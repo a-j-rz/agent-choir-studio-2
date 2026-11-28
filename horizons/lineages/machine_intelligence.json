@@ -1,0 +1,179 @@
+{
+  "schema_version": "1",
+  "lineage_id": "machine_intelligence",
+  "label": "Machines that act or think as minds do",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "senses": [
+    {
+      "sense_id": "machine_intelligence.automata",
+      "label": "Self-moving artefacts",
+      "summary": "A craftsman's works move, serve and answer of themselves, as if alive.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -700,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "automaton",
+        "automata"
+      ],
+      "markers": [
+        "made things move and serve of their own accord"
+      ],
+      "hazards": [
+        "Homer's automata are a god's craft, not mechanism: no theory of machines lies behind them."
+      ],
+      "sources": [
+        {
+          "citation": "Homer, Iliad XVIII 373–377",
+          "note": "Hephaestus' twenty tripods on golden wheels, which go of themselves to the gods' assembly and return."
+        },
+        {
+          "citation": "Homer, Iliad XVIII 417–420",
+          "note": "Golden handmaidens like living young women, with mind, voice and strength. Homer's date is conventional (eighth to seventh century BCE); 'century' is the evidence's precision."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "machine_intelligence.analytical_engine",
+      "label": "A programmable calculating engine",
+      "summary": "A machine performs whatever sequence of operations it is ordered to, on numbers or on symbols, and originates nothing.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1843,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "machine_intelligence.automata"
+      ],
+      "terms": [
+        "analytical engine",
+        "programmable machine"
+      ],
+      "markers": [
+        "a machine can be ordered to perform any sequence of operations, but originates nothing"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ada Lovelace, Notes to her translation of Menabrea's 'Sketch of the Analytical Engine invented by Charles Babbage', Taylor's Scientific Memoirs III (1843), Note G",
+          "note": "'The Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform.' Babbage's design dates from the 1830s; the engine was never built."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "machine_intelligence.thinking_machines",
+      "label": "Machines that might think (artificial intelligence)",
+      "summary": "Whether a machine can think, judged by whether its conversation can be told from a person's; the field that set out to make machines simulate every feature of intelligence.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1950,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "machine_intelligence.analytical_engine"
+      ],
+      "terms": [
+        "artificial intelligence",
+        "AI",
+        "AIs",
+        "thinking machine",
+        "Turing test",
+        "imitation game"
+      ],
+      "markers": [
+        "a machine may be said to think if its answers cannot be told from a person's",
+        "every feature of intelligence can in principle be simulated by a machine"
+      ],
+      "hazards": [
+        "The phrase 'artificial intelligence' dates from 1955; the concept, from Turing's 1950 question."
+      ],
+      "sources": [
+        {
+          "citation": "A. M. Turing, 'Computing Machinery and Intelligence', Mind 59 (1950)",
+          "note": "Opens: 'I propose to consider the question, \"Can machines think?\"'; the imitation game."
+        },
+        {
+          "citation": "J. McCarthy, M. L. Minsky, N. Rochester, C. E. Shannon, 'A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence', 31 August 1955",
+          "note": "The phrase's first known use; the 1956 workshop founded the field."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "machine_intelligence.machine_learning",
+      "label": "Machine learning",
+      "summary": "Programs that improve their own performance from examples or experience instead of being explicitly programmed.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1959,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "machine_intelligence.thinking_machines"
+      ],
+      "terms": [
+        "machine learning",
+        "training data"
+      ],
+      "markers": [
+        "a program improves itself from experience rather than being told what to do"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "A. L. Samuel, 'Some Studies in Machine Learning Using the Game of Checkers', IBM Journal of Research and Development 3 (1959)",
+          "note": "The term's popularising use; a checkers program that learned from play."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "machine_intelligence.large_language_models",
+      "label": "Large language models",
+      "summary": "Very large neural networks trained on vast amounts of text to predict the next word, which answer, converse and write.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2020,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "machine_intelligence.machine_learning"
+      ],
+      "terms": [
+        "large language model",
+        "LLM",
+        "LLMs",
+        "generative AI"
+      ],
+      "markers": [
+        "a machine writes fluent text by predicting the next word",
+        "a conversational system trained on much of the written web"
+      ],
+      "hazards": [
+        "The instrument's own figures run on such a model: its general knowledge is the leakage the Detective measures."
+      ],
+      "sources": [
+        {
+          "citation": "T. B. Brown et al., 'Language Models are Few-Shot Learners' (GPT-3), 2020",
+          "note": "Announced 28 May 2020; scale as the step change. Background: the transformer (Vaswani et al., 2017)."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

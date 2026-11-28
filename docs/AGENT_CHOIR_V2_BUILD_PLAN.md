@@ -311,8 +311,8 @@ decision recorded either way. Also confirm, on the first Editor call that report
 top — left open in Phase 1, where the demo task was too easy to make the model reason.
 
 *Plan, agreed 2026-11-26 (Decisions K1–K8). Status 2026-11-28: 5a, 5b and 5c are committed; C1 is
-done (corpus and Horizon); the toolkit slice T is done; C2's corpus and Horizon are done (its
-coverage probe is not); nothing else in the content track, or below, is built.* Two tracks meet at the first
+done (corpus and Horizon); the toolkit slice T is done; C2 is done (corpus, Horizon and coverage
+probe); nothing else in the content track, or below, is built.* Two tracks meet at the first
 four-figure run; the machinery is tested offline until all four corpora pass the token gate.
 
 ```mermaid
@@ -379,14 +379,16 @@ re-anchored on earlier sources. The gate, run as evidence, found 554 hits on his
 terms; a lineage pass (re-date or split where the concept existed for him, re-term or drop where it
 did not) took it to 0 for all three figures, with Marcus's and Darwin's breach sets unchanged. The
 owner confirmed the window: 13 lineages available at their edges, 4 empty by design; 161 breach
-terms. The pre-flight guard is refined and case 18 made figure-agnostic (K12). The blind coverage
-probe (step 12) is next; Douglass (C3) follows; then figures 5–8 (K13).
+terms. The pre-flight guard is refined and case 18 made figure-agnostic (K12).
+
+*C2 note (2026-11-28, coverage probe):* the probe's extraction prompt now handles BCE horizons and
+no longer excludes "antiquity" for any figure (Marcus's probe had been blind to 180–500 CE).
+Plato's blind probe: 12 calls, $0.0071; 47 terms, 31 unmapped, most of them broad modern
+vocabulary or extractor errors. One lineage grown, `machine_intelligence`; the rest recorded, not
+seeded (Decisions K4). C2 is done. Douglass (C3) is next; then figures 5–8 (K13).
 
 *Parked at C1 (2026-11-27; updated 2026-11-28):*
 
-- **The probe's BCE template,** for C2's step 12: `horizon_coverage_probe` prints "before -347 CE"
-  for a BCE figure, and its instruction to leave out "concepts that already existed in antiquity"
-  would hide the band between Plato and late antiquity. Not fixed.
 - **The gate's selftest** checks live state for Darwin and Marcus only; Plato is gated by `--all`
   but absent from the selftest.
 - **Lineage data:** `stimulant_drinks.tea` is dated 1658 (an English source) in

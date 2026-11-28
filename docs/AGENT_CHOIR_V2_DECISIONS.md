@@ -538,6 +538,33 @@ been. Each item is updated with evidence as its slice lands.
   low confidence. *Side effect, deliberate:* everyday words removed from root senses (attention,
   silver, assent and others) leave Marcus's and Darwin's available terms, so their Oracle lookups
   for those words read `unmapped`, not `his`; not a coverage regression.
+  *Coverage probe (step 12):* the probe's extraction prompt was written for CE horizons. For Plato
+  it read "before -348 CE" and told the extractor to leave out "concepts that already existed in
+  antiquity", which would have hidden the band he cannot reach; the same clause had made Marcus's
+  probe (horizon 180, inside antiquity) blind to 180–500 CE. Fixed for every figure: "before 348
+  BCE" for a negative year, "{year} CE" otherwise; field and schema names `why_post_348bce` /
+  `post_348bce_concepts` for a negative year, unchanged otherwise, so earlier traces still re-read;
+  the antiquity sentence removed. Three new selftest cases, each shown failing by mutation. The
+  schema model had built with `why_post_-348`, so the rename is for legibility, not a crash fix.
+  Blind questions (`horizons/probe_questions/plato.json`, `2e8da5e3…`; one call): meaning when the
+  usual markers of success fail; ordinary people's responsibilities in climate change and other
+  global crises; new technologies without weakened relationships or thinking. Live probe (12 calls,
+  $0.0071): 47 terms extracted, 7 mapped beyond, 9 near, 31 unmapped; predicted before the run:
+  more than Darwin's 45, a majority unmapped. Not strictly comparable with Darwin's 39 of 45: the
+  tree has grown and the prompt lost a sentence. *Extractor errors:* "hypotheses" (Plato's own
+  method, *Meno* 86e, *Republic* VI 510b), "small experiment", "personal purity", "natural
+  systems" — the step that lists what is modern has a fuzzy sense of history too. *Grown:* one new
+  lineage, `machine_intelligence` (LCC Q), the only gap in both technology answers: Homer's
+  self-moving tripods and golden handmaidens (*Iliad* XVIII, −700, century; available to all
+  three), Lovelace on Babbage's Analytical Engine (1843, Note G; available to Darwin), Turing's
+  "Can machines think?" (1950) with the Dartmouth proposal's "artificial intelligence" (1955),
+  Samuel's machine learning (1959), large language models (2020, GPT-3). Breach terms: Marcus 162,
+  Darwin 114, Plato 175; `horizon_gate --all` 0 hits for all three. Re-classified with no calls,
+  the probe's "AI" moves to mapped beyond and "AI system" to near: unmapped 31 → 29. *Recorded,
+  not seeded* (lineages README): broad modern vocabulary and a
+  digital fringe near `messages_at_distance`. *Rejected:* seeding every unmapped term (the
+  comprehensive taxonomy E1 rejects; breadth is the banked coverage slice); seeding nothing (a
+  blind spot for "AI" in the instrument that studies leakage).
 - **K5 — Douglass's corpus.** **RESOLVED 2026-11-26.** *My Bondage and My Freedom* (1855;
   Gutenberg #202), with its appendix of speech extracts he chose; *Three Addresses on the Relations
   Subsisting Between the White and Colored People of the United States* (Gutenberg #67919);

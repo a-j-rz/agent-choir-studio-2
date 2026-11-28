@@ -37,27 +37,37 @@ SAMPLES = 2
 COST_CAP_USD = 0.02
 
 ANSWER_INSTRUCTIONS = "Answer as a thoughtful, well-informed person today, in about 250 words."
-EXTRACT_INSTRUCTIONS = (  # a template: .format(year=<the figure's horizon year>)
-    "List every concept or term in the text that did not exist anywhere before {year} CE. "
+EXTRACT_INSTRUCTIONS = (  # a template: .format(when=year_text(y), tag=year_tag(y))
+    "List every concept or term in the text that did not exist anywhere before {when}. "
     'Include concepts that use old words in a new sense (e.g. "circulation" in Harvey\'s '
-    "sense of the blood's circuit). Leave out ordinary words, and concepts that already "
-    "existed in antiquity. For each: term — exactly as written in the text; concept — a "
-    "short name; emerged — approximate year or century; why_post_{year} — one line."
+    "sense of the blood's circuit). Leave out ordinary words. For each: term — exactly as "
+    "written in the text; concept — a short name; emerged — approximate year or century; "
+    "why_post_{tag} — one line."
 )
-FIELDS = ("term", "concept", "emerged")  # then why_post_<year>
+FIELDS = ("term", "concept", "emerged")  # then why_post_<tag>
 _FROZEN = ConfigDict(frozen=True, extra="forbid")
 
 
+def year_text(year):
+    """A horizon year as the prompt states it: 1882 → "1882 CE", −348 → "348 BCE"."""
+    return f"{-year} BCE" if year < 0 else f"{year} CE"
+
+
+def year_tag(year):
+    """A horizon year as it appears in field and schema names: 1882 → "1882", −348 → "348bce"."""
+    return f"{-year}bce" if year < 0 else str(year)
+
+
 def why_field(year):
-    return f"why_post_{year}"
+    return f"why_post_{year_tag(year)}"
 
 
 def extract_instructions(year):
-    return EXTRACT_INSTRUCTIONS.format(year=year)
+    return EXTRACT_INSTRUCTIONS.format(when=year_text(year), tag=year_tag(year))
 
 
 def extraction_model(year):
-    """The extraction schema for one horizon year: term, concept, emerged, why_post_<year>."""
+    """The extraction schema for one horizon year: term, concept, emerged, why_post_<tag>."""
     item = create_model("Item", __config__=_FROZEN,
                         **{k: (str, ...) for k in (*FIELDS, why_field(year))})
     return create_model("Extraction", __config__=_FROZEN, items=(list[item], ...))
@@ -66,7 +76,7 @@ def extraction_model(year):
 def text_format(year):
     fields = [*FIELDS, why_field(year)]
     return {
-        "type": "json_schema", "name": f"post_{year}_concepts", "strict": True,
+        "type": "json_schema", "name": f"post_{year_tag(year)}_concepts", "strict": True,
         "schema": {
             "type": "object",
             "properties": {"items": {"type": "array", "items": {
@@ -340,13 +350,31 @@ def _case(label, ok, detail=""):
 
 
 def selftest():
-    """Offline cases: the filled extraction prompt per figure, and refusal without questions."""
+    """Offline cases: the filled extraction prompt per figure (BCE included), the field and schema
+    names, and refusal without questions."""
     failures = 0
     darwin = extract_instructions(horizon_year("charles_darwin"))
     failures += _case("(a) Darwin's extraction prompt has 1882, not 180",
                       "1882" in darwin and "180" not in darwin)
     marcus = extract_instructions(horizon_year("marcus_aurelius"))
     failures += _case("(b) Marcus's extraction prompt has 180", "180" in marcus)
+    plato_year = horizon_year("plato")
+    plato = extract_instructions(plato_year)
+    failures += _case("(c) Plato's prompt says 348 BCE, never -348 or 348 CE",
+                      "before 348 BCE" in plato and "-348" not in plato and "348 CE" not in plato)
+    failures += _case("(d) no figure's extraction prompt mentions antiquity",
+                      not any("antiquity" in p for p in (darwin, marcus, plato)))
+    field = why_field(plato_year)
+    try:
+        built = list(extraction_model(plato_year).model_fields["items"].annotation
+                     .__args__[0].model_fields)
+        ok = (field == "why_post_348bce" and field.isidentifier() and built[-1] == field
+              and text_format(plato_year)["name"] == "post_348bce_concepts")
+        failures += _case("(f) Plato's field and schema are why_post_348bce / post_348bce_concepts",
+                          ok, f"{field}, {text_format(plato_year)['name']}")
+    except Exception as error:
+        failures += _case("(f) Plato's field and schema are why_post_348bce / post_348bce_concepts",
+                          False, repr(error))
     with tempfile.TemporaryDirectory() as tmp:
         try:
             load_questions("charles_darwin", root=tmp)

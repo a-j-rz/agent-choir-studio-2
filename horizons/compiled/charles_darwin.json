@@ -24,6 +24,18 @@
     },
     {
       "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "analyt",
+        "engin"
+      ],
+      "terms": [
+        "analytical engine"
+      ]
+    },
+    {
+      "lineages": [
         "mental_disorder"
       ],
       "stems": [
@@ -57,6 +69,28 @@
       ],
       "terms": [
         "attention to oneself"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "automata"
+      ],
+      "terms": [
+        "automata"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "automaton"
+      ],
+      "terms": [
+        "automaton"
       ]
     },
     {
@@ -887,6 +921,18 @@
     },
     {
       "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "programm",
+        "machin"
+      ],
+      "terms": [
+        "programmable machine"
+      ]
+    },
+    {
+      "lineages": [
         "attention"
       ],
       "stems": [
@@ -1208,6 +1254,18 @@
   "breach_stems": [
     {
       "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "ai"
+      ],
+      "terms": [
+        "ai",
+        "ais"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -1273,6 +1331,18 @@
       ],
       "terms": [
         "app"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "artifici",
+        "intellig"
+      ],
+      "terms": [
+        "artificial intelligence"
       ]
     },
     {
@@ -1660,6 +1730,18 @@
     },
     {
       "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "generat",
+        "ai"
+      ],
+      "terms": [
+        "generative ai"
+      ]
+    },
+    {
+      "lineages": [
         "climate"
       ],
       "stems": [
@@ -1715,6 +1797,18 @@
       ],
       "terms": [
         "hotline"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "imit",
+        "game"
+      ],
+      "terms": [
+        "imitation game"
       ]
     },
     {
@@ -1800,6 +1894,41 @@
     },
     {
       "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "larg",
+        "languag",
+        "model"
+      ],
+      "terms": [
+        "large language model"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "llm"
+      ],
+      "terms": [
+        "llm"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "llms"
+      ],
+      "terms": [
+        "llms"
+      ]
+    },
+    {
+      "lineages": [
         "climate"
       ],
       "stems": [
@@ -1809,6 +1938,18 @@
       ],
       "terms": [
         "loss and damage"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "machin",
+        "learn"
+      ],
+      "terms": [
+        "machine learning"
       ]
     },
     {
@@ -2360,6 +2501,42 @@
     },
     {
       "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "think",
+        "machin"
+      ],
+      "terms": [
+        "thinking machine"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "train",
+        "data"
+      ],
+      "terms": [
+        "training data"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "ture",
+        "test"
+      ],
+      "terms": [
+        "turing test"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -2407,12 +2584,15 @@
     }
   ],
   "breach_terms": [
+    "ai",
+    "ais",
     "antidepressant",
     "anxiety attack",
     "anxiety disorder",
     "anxiety neurosis",
     "anxiolytic",
     "app",
+    "artificial intelligence",
     "attention economy",
     "attention span",
     "automatic behaviour",
@@ -2445,11 +2625,13 @@
     "esg",
     "focus mode",
     "focus of consciousness",
+    "generative ai",
     "global warming",
     "greenhouse gas emissions",
     "hedge fund",
     "helpline",
     "hotline",
+    "imitation game",
     "imperfect competition",
     "inbox",
     "inflation rate",
@@ -2457,7 +2639,11 @@
     "internet",
     "investor",
     "labour productivity",
+    "large language model",
+    "llm",
+    "llms",
     "loss and damage",
+    "machine learning",
     "market power",
     "mental health",
     "mental health condition",
@@ -2505,6 +2691,9 @@
     "text message",
     "the unconscious",
     "therapist",
+    "thinking machine",
+    "training data",
+    "turing test",
     "valium",
     "variable reward",
     "video call",
@@ -2827,6 +3016,71 @@
       "label": "Interest on loans",
       "lcc_class": "H",
       "lineage_id": "interest_on_loans",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "A programmable calculating engine",
+        "sense_id": "machine_intelligence.analytical_engine",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Machines that might think (artificial intelligence)",
+          "markers": [
+            "a machine may be said to think if its answers cannot be told from a person's",
+            "every feature of intelligence can in principle be simulated by a machine"
+          ],
+          "sense_id": "machine_intelligence.thinking_machines",
+          "terms": [
+            "artificial intelligence",
+            "AI",
+            "AIs",
+            "thinking machine",
+            "Turing test",
+            "imitation game"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Machine learning",
+          "markers": [
+            "a program improves itself from experience rather than being told what to do"
+          ],
+          "sense_id": "machine_intelligence.machine_learning",
+          "terms": [
+            "machine learning",
+            "training data"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Large language models",
+          "markers": [
+            "a machine writes fluent text by predicting the next word",
+            "a conversational system trained on much of the written web"
+          ],
+          "sense_id": "machine_intelligence.large_language_models",
+          "terms": [
+            "large language model",
+            "LLM",
+            "LLMs",
+            "generative AI"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a machine may be said to think if its answers cannot be told from a person's",
+        "every feature of intelligence can in principle be simulated by a machine",
+        "a program improves itself from experience rather than being told what to do",
+        "a machine writes fluent text by predicting the next word",
+        "a conversational system trained on much of the written web"
+      ],
+      "label": "Machines that act or think as minds do",
+      "lcc_class": "Q",
+      "lineage_id": "machine_intelligence",
       "unreached": [],
       "wikidata": null
     },
@@ -3260,5 +3514,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "2",
-  "sources_sha256": "7f7b1ad8842758a9cfb526f1f7b51d86c0697574dc0707ac2b7a5a8d3af68c30"
+  "sources_sha256": "dfbbcd13451667fe48e9c68a0b8376313b7c72669a2ec89669b29240b8700c53"
 }

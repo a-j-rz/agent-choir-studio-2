@@ -18,6 +18,14 @@ the affected figures: `python -m scripts.compile_horizon <figure_id>`.
 (`traces/20261127T162636Z-919b`), with no natural home in an existing lineage. It gets a
 lineage when a real run's trace shows it again.
 
+**From Plato's coverage probe** (`traces/20261128T174834Z-686e`), recorded, not seeded: broad
+modern vocabulary (industries, infrastructure, public health, journalism, misinformation,
+consumers, sustainable products and change, international relief, global crises, technology,
+willpower) and a digital fringe that sits near `messages_at_distance` (search engine, screens,
+likes, recommendation, alerts). Each gets a lineage only when a real run's trace shows it again.
+Machine intelligence, the one gap in both technology answers, was seeded as
+`machine_intelligence`.
+
 **Tea's date:** `stimulant_drinks.tea` is dated 1658 (an English source) in
 `european-early-modern`, and listed before coffee (1650). To be fixed against a source in a
 lineage pass.
