@@ -19,10 +19,13 @@ import tempfile
 from corpus_kit import chunker, source, spans
 
 failures = []
+total = 0
 
 
 def check(label, body):
     """Run body() -> ok or (ok, detail); any exception it raises is a FAIL with its text."""
+    global total
+    total += 1
     try:
         result = body()
         ok, detail = result if isinstance(result, tuple) else (result, "")
@@ -195,6 +198,32 @@ def test_chunker():
           lambda: "c-p1" in (raises(chunker.end_check, [("c-p1", "ends Mr."), ("c-p2", "x")],
                                     frozenset({"Mr"}), True) or ""))
 
+    # Abbreviations behind attached punctuation: the candidate is the trailing letter run.
+    def no_cut_after(token, **options):
+        text = f"{filler} {token} Brown {tail}"  # 21 words; the boundary after token is nearest midpoint
+        pieces = split(text, 20, **options)
+        return not any(p.endswith(token) for p in pieces[:-1]), f"{pieces}"
+    check("abbreviations={'Mr'}: no cut lands after 'driver—Mr.'",
+          lambda: no_cut_after("driver—Mr.", abbreviations={"Mr"}))
+    check("abbreviations={'Mr'}: no cut lands after '“Mr.'",
+          lambda: no_cut_after("“Mr.", abbreviations={"Mr"}))
+    check("abbreviations={'Capt'}: no cut lands after '(Capt.'",
+          lambda: no_cut_after("(Capt.", abbreviations={"Capt"}))
+    check("initials=True: no cut lands after '“L.'",
+          lambda: no_cut_after("“L.", initials=True))
+    dash = f"{filler} driver—Mr. Brown {tail}"
+    check("defaults: a cut is still allowed after 'driver—Mr.'",
+          lambda: (split(dash, 20)[0].endswith("driver—Mr."), f"{split(dash, 20)}"))
+    check("end_check: raises on a piece ending 'driver—Mr.' with {'Mr'}",
+          lambda: "c-p1" in (raises(chunker.end_check, [("c-p1", "oxen and driver—Mr."),
+                                                        ("c-p2", "x")], frozenset({"Mr"}), False) or ""))
+    check("end_check: raises on a piece ending '(Capt.' with {'Capt'}",
+          lambda: "c-p1" in (raises(chunker.end_check, [("c-p1", "troubling him (Capt."),
+                                                        ("c-p2", "x")], frozenset({"Capt"}), False) or ""))
+    check("end_check: no raise on a piece ending 'Mrs.' with {'Mr'}",
+          lambda: raises(chunker.end_check, [("c-p1", "ends Mrs."), ("c-p2", "x")],
+                         frozenset({"Mr"}), False) is None)
+
     def stats():
         got = chunker.word_stats([{"word_count": n} for n in (5, 1, 3, 2, 4, 10, 7, 6, 9, 8)])
         return got == {"min": 1, "median": 5.5, "p90": 9, "max": 10}, f"{got}"
@@ -212,7 +241,8 @@ def main():
     test_source()
     test_fetch_scripts()
     test_chunker()
-    print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({len(failures)})")
+    print("\nSELFTEST", f"PASSED ({total} checks)" if not failures
+          else f"FAILED ({len(failures)} of {total} checks)")
     return 0 if not failures else 1
 
 
