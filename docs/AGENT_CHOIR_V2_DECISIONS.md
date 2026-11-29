@@ -294,6 +294,11 @@ commit author metadata. V2 must expose no corporate identity of any kind.*
   *Rejected:* a variable cast of 2–4 (re-specifies the ring, the stop rule and the failure rule; adds
   a third steered variable; and lets a coarse metadata judgement pre-empt the figure's finer one at
   retrieval).
+  *Refined 2026-11-29 (C3), the probe case:* `host_probe`'s J6 case ("a not-built figure rated
+  strong") named Douglass as its not-built figure, so building him broke it. It now patches
+  `load_roster` with the real roster, its first built figure marked `not_built` (derived, not
+  named; figure-agnostic, like K12's case 18). Shown failing by mutation in the build session;
+  `host_probe` 46/46 (`bd90dfc`).
 - **J7 — Clarify and correction need an in-run pause; it is built once, in Phase 5.** **RESOLVED
   2026-11-25.** Resubmitting as a new run cannot serve the correction boundary: the new run's Host
   could choose a different cast from the one the user reviewed. *Rejected:* building the pause in
@@ -353,6 +358,8 @@ been. Each item is updated with evidence as its slice lands.
   the Manifest, empty except for Plato (K4). *Rejected:* dossiers first (four content builds on an
   undesigned prompt, adding a per-figure variable); a short handwritten persona per figure (an
   unreviewed dossier by another name); repeating the Horizon A/B inside Phase 5.
+  *Refined 2026-11-29 (C3):* the reading-rule slot is no longer Plato's alone: Douglass's
+  Manifest carries one (K5). Marcus's and Darwin's are null.
 - **K3 — Darwin's corpus.** **RESOLVED 2026-11-26.** *The Origin of Species*, 6th edition (1872;
   Gutenberg #2009), and *The Descent of Man*, 2nd edition (1874; Gutenberg #2300). Horizon year
   1882, knowledge at death, as for Marcus. The 6th edition is his final text, answers later critics,
@@ -576,6 +583,81 @@ been. Each item is updated with evidence as its slice lands.
   and post-1851 Douglass mixed); the *Narrative* instead of *Bondage* (the earlier view, no
   speeches); *Life and Times* (a third telling, and Gutenberg's text is the 1881 edition, not the
   1892 revision; the first Phase 9 addition if traces show postwar gaps); third-party anthologies.
+  *Built 2026-11-29 (the corpus recipe; slice C3):* sources #202, *My Bondage and My Freedom*
+  (1855; `d47cded1…`, 798,777 bytes); #67919, *Three Addresses* (Gibson Bros., Washington, 1886;
+  `8bd0cd63…`); #99, *Collected Articles* (`4368565a…`), which holds "Reconstruction" (*Atlantic
+  Monthly*, 1866) and "My Escape from Slavery" (*Century*, 1881); CRLF bytes pinned. Fetched by
+  rsync from gutenberg.pglaf.org (owner-supplied; K14): #202 on 2026-11-27, the other two before
+  that, date not recorded. `fetch.sh` lists 202, 67919 and 99. *Design decisions (owner,
+  2026-11-29):* **provenance decides, not substance:** a complete document of his is kept;
+  excerpts of his inside another's argument are not. Douglass's letter of 2 July 1855 inside the
+  Editor's Preface is kept as its own unit (`bondage-letter`); the rest of the Preface, James
+  McCune Smith's Introduction including the Douglass passages it quotes, Dr. Campbell's Reply and
+  Prof. Gregory's remarks are stripped. *Rejected:* stripping the whole Preface; extracting
+  Smith's non-duplicate quotations. *Footnotes:* all eleven stripped, Douglass's own notes 6 and 7
+  included, by the owner's rule: when keep-or-strip is in doubt, strip; notes are "more likely to
+  be distracting or narrative or superfluous Latin than useful" (owner). The Manifest names 6 and
+  7 as his, stripped by rule. Note 8's bill of sale and manumission are the Aulds' documents.
+  *Transcriber insertions are apparatus:* 30 `(sic)` markers in #202 (27 in kept text; 3 inside
+  stripped spans, one in the Ch. XIV synopsis and two in notes 7 and 8) and one `[sic]` in #99
+  are stripped; the marked words stay as printed, PENDING source defects (28). Two further
+  misprints in excluded matter are recorded in the Manifest's caveats. The 25 chapter synopses
+  are stripped, as Darwin's were (K3). *Nothing inside his text is cut:* the Louisville address
+  (1883) is kept and attributed to Douglass as the edition attributes it, though it speaks as the
+  convention's "we"; quotations inside his text are kept, "because the passage won't make sense
+  if they are missing" (owner). The strip-more rule works at provenance boundaries, never inside
+  the author's text. *Dating rule:* a unit's date comes from the edition's own heading, framing
+  or citation line; otherwise from a sourced external date named in the Manifest; never
+  inferred; precision recorded (day, month, season or year). External: "Reconstruction",
+  December 1866 (*Atlantic Monthly* vol. 18 no. 110); the letter to Thomas Auld, September 1848
+  by month (Foner: the 3rd; the Douglass Papers: the 8th). Note 11's "written in England"
+  contradicts both. *Voice:* `prompt_edition` "in the original English" (Darwin's precedent);
+  the reading rule, verbatim from the Manifest: "Your writings span forty years, from 1846 to
+  1886, and each passage carries its date. Where passages from different years disagree, say so
+  and name the year of each. Words you quote from others are not your view, and an address you
+  delivered for a convention speaks in its voice as well as yours." *Rejected:* null (forty
+  years and a known reversal); a prefer-the-later rule (a conclusion rule; it undoes keeping the
+  pre-1851 appendix).
+  *Build:* recipe by ChatGPT (New Figure step 3); 39 units (the letter, 25 chapters, 8 appendix
+  extracts, 3 addresses, 2 articles); conservation difference 0 for all three sources; 122
+  ledger spans, every expected count matched. `max_words` 340 (Darwin's); abbreviations Darwin's
+  16 plus Col, Gen, Messrs, Gid, Sol, Esq, Wm and Mass; initials on. *Recipe-level rule
+  (authorised):* the end-of-chunk abbreviation check applies to sentence and semicolon cuts
+  only; a paragraph cut is exempt and logged (`paragraph_end_abbreviations`: one entry,
+  `fd-adr1883-019`, ending "…etc., etc."). The guard was shown firing at sentence level by
+  mutation (`fd-art1881-008`). *Result:* 724 chunks; words min/median/p90/max 24/214/306/340;
+  190 sentence-level splits, 0 semicolon-level; `chunks.jsonl` `94f9f055…` (after the kit fix,
+  K11; `27c9b69b…` before). Token gate on the owner's machine (owner-supplied): tokens
+  40/270.5/385/448, none over 512; median 1.263 tokens per word. *Verification:* Claude rebuilt the
+  corpus byte-identically in the design chat's workspace (Python 3.13) and checked its content:
+  notes 6 and 7 and Smith's quotation absent, the letter present. It also found two bad cuts that
+  every check had passed, `fd-ch15-006` after "driver—Mr." and `fd-ch16-010` after "(Capt.", which
+  led to the kit fix (K11, refined 2026-11-29). *Lesson:* ChatGPT's project holds the whole design
+  pack, which still showed Douglass at step 2, so it reopened design. Every recipe prompt now opens
+  with rule 0: design is closed, and this prompt overrides the docs (New Figure).
+  *Horizon (2026-11-29; slice C3):* profile `horizons/profiles/frederick_douglass.json`
+  (`f66e01d8…`); horizon year 1895, knowledge at death (K15); traditions european-modern,
+  european-early-modern and greco-roman (high) and latin-medieval (medium); Oracle epoch "An
+  educated person in the United States in the later nineteenth century.", which omits slavery,
+  abolition and race: epoch, not identity (C5). The gate's first run found 0 hits; the window
+  was confirmed by the owner; at the Horizon commit (`30a3890`), 18 lineages and 103 breach
+  terms. *What a tradition means:* without greco-roman, 22 senses read "unreached" (wine, letters
+  and couriers, lending at interest, the climate of a region). A tradition is the strands of
+  thought the figure's world carried, not what the figure studied; Claude's first draft read it
+  as schooling. *Blind probe:* questions `horizons/probe_questions/frederick_douglass.json`
+  (`080db24f…`); the coverage probe, live (13 calls, $0.0057; trace `20261129T152716Z-600c`),
+  extracted 41 terms: mapped_beyond 6, near 12, unmapped 23; predicted before the run: about 45
+  terms, 20–30 unmapped. *Grown:* one new lineage, `refuge` (LCC J), seven senses from
+  Aeschylus's suppliants (−463) to internal displacement (1998), each sourced. Edges: sanctuary
+  for Marcus and Plato, political asylum (1833) for Darwin and Douglass. Re-classified with no
+  calls, unmapped 23 → 21 ("refugees" → his; "refugee status" → beyond). `refuge.environmental`
+  and `refuge.internal_displacement` carry hazards for the coexisting-kinds slice (K17).
+  *Recorded, not seeded* (lineages README): data and algorithmic accountability; migration
+  administration. *Compiled after `refuge`:* 19 lineages; breach terms Marcus 180, Darwin 127,
+  Plato 193, Douglass 116; Marcus `c7ae34ec…`, Darwin `634b8e3c…`, Plato `1176e398…`, Douglass
+  `b0950028…`; `horizon_gate --all` 0 hits for all four. *Known limit, recorded:* "refugees" in
+  the 1951 sense is not flagged, because it is his own word; the parked "his lookups send later
+  senses" and marker-level checking address it.
 - **K6 — The canonical question and clarify.** **RESOLVED 2026-11-26.** One call-1 prompt change,
   one new hash. First-person questions are restated in the third person with the material facts of
   the situation as facts ("Should a person who …"), since a figure may read "I" as itself and never
@@ -728,6 +810,16 @@ been. Each item is updated with evidence as its slice lands.
   uses the kit for source and chunker only. *Rejected:* retrofitting, which would be a corpus
   change. *Recipes import the kit through one `sys.path` line,* so the documented commands
   (`python corpora/<figure_id>/acquire.py`) are unchanged. *Rejected:* `python -m`.
+  *Refined 2026-11-29 (`ff308fd`), abbreviations behind attached punctuation:* `split_section`
+  and `end_check` tested the whole token, so "driver—Mr." and "(Capt." passed both. Both now test
+  the token's trailing letter run (`abbreviation_candidate`: "driver—Mr." → "Mr", "(Capt." →
+  "Capt", "“L." → "L"). Eight new selftest checks: six cases, each shown failing on the old code,
+  and two controls (a cut is still allowed after "driver—Mr." with no abbreviations; "Mrs." is not
+  taken for "Mr"); a mutation of the fix fails the six; restored by hash (`corpus_kit/chunker.py`
+  `9eb14484…`). Marcus, Darwin and Plato rebuilt byte-identical; Douglass's two bad cuts (ch. XV,
+  XVI) moved to real sentence ends. The selftest now prints its total (46 at `bd90dfc`), which
+  closes that parked item. *Lesson,* the third of its kind (initials, paragraph-final "etc.",
+  attached punctuation): a guard that shares the splitter's tokenisation shares its blind spot.
 - **K12 — The Horizon pre-flight guard.** **RESOLVED 2026-11-28.** `horizon_preflight()` in
   `choir/deliberation.py` runs first in `deliberation_run`, before `host_decide` and before any
   model call: for every figure the roster marks `built`, `horizon.check` must find a current
@@ -786,6 +878,35 @@ been. Each item is updated with evidence as its slice lands.
   www.gutenberg.org canonical (its terms bar automated access, and every pin would stay
   provisional); an rsync path inside the kit (automated access again; every agent-run file transfer
   from that host on 2026-11-28 stalled at 0 bytes).
+- **K15 — A Horizon is the year of death.** **RESOLVED 2026-11-29 (owner).** A figure's horizon
+  year is the year of death when that year is known; the earlier candidate only when the year
+  itself is uncertain (Plato, −348; K4). It is never moved for a particular concept ("or you'll
+  introduce a lot of what-about-ary", owner). *Consequence, recorded:* at year granularity
+  Douglass (died 20 February 1895) is credited with Freud's two 1895 senses,
+  `mental_disorder.anxiety_neurosis` and `talking_cures.psychoanalysis`, both his edges.
+  *Rejected:* 1894 for Douglass (Claude's recommendation, misapplying the Plato precedent: the
+  year of his death is not in doubt).
+- **K16 — Tradition inheritance.** **RESOLVED 2026-11-29 (owner), as design; not built.** Later
+  traditions inherit earlier ones by a declared `inherits` list in `horizons/traditions.json`
+  (for example latin-medieval ← greco-roman; european-early-modern ← latin-medieval,
+  greco-roman; european-modern ← european-early-modern; global-modern ← european-modern;
+  han-chinese inherits none of them). The figure's understanding stays the **edge**, one sense
+  per lineage, the latest available, so inheritance changes reach, never belief: Jung will not
+  talk of humours. Built as its own slice before Jung (figure 7; K13), proving every compiled
+  Horizon byte-identical; `traditions.json` has no `inherits` field today. *Rejected:* building
+  it inside C3 (no effect on Douglass).
+- **K17 — Coexisting kinds are separate lineages.** **RESOLVED 2026-11-29 (owner), as design; not
+  built.** A lineage is a chain of supersession. Kinds that coexist (wine, tea and coffee;
+  physical energy and energy as a commodity) belong in separate lineages, so an edge never treats
+  wine as replaced by caffeine. Built in the same slice as K16. `refuge.environmental` and
+  `refuge.internal_displacement` carry hazards naming this item, for that slice.
+- **K18 — The roster flip goes with the corpus commit.** **RESOLVED 2026-11-29.** `load_roster`
+  requires a figure's manifest to exist exactly when the roster says `built`, so the flip lands
+  in the commit that adds the manifest. C1 and C2 did it that way; New Figure's table placed it at
+  step 13, and Claude followed the table: at `5ca3dde` Douglass's manifest existed while the
+  roster said `not_built`, so `load_roster` raised until `bd90dfc` flipped it. New Figure is
+  corrected. *Rejected:* the flip at step 13 (the table's order, which leaves the repository
+  failing between two commits).
 
 ---
 
