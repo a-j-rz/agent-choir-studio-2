@@ -37,6 +37,17 @@
     },
     {
       "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "asylum"
+      ],
+      "terms": [
+        "asylum"
+      ]
+    },
+    {
+      "lineages": [
         "attention"
       ],
       "stems": [
@@ -540,6 +551,17 @@
     },
     {
       "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "sanctuari"
+      ],
+      "terms": [
+        "sanctuary"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -581,6 +603,18 @@
       ],
       "terms": [
         "stoic therapy"
+      ]
+    },
+    {
+      "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "suppliant"
+      ],
+      "terms": [
+        "suppliant",
+        "suppliants"
       ]
     },
     {
@@ -1278,6 +1312,19 @@
     },
     {
       "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "environment",
+        "refuge"
+      ],
+      "terms": [
+        "environmental refugee",
+        "environmental refugees"
+      ]
+    },
+    {
+      "lineages": [
         "business_duties"
       ],
       "stems": [
@@ -1411,6 +1458,20 @@
     },
     {
       "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "high",
+        "commission",
+        "for",
+        "refuge"
+      ],
+      "terms": [
+        "high commissioner for refugees"
+      ]
+    },
+    {
+      "lineages": [
         "emergency_help"
       ],
       "stems": [
@@ -1418,6 +1479,18 @@
       ],
       "terms": [
         "hotline"
+      ]
+    },
+    {
+      "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "idp"
+      ],
+      "terms": [
+        "idp",
+        "idps"
       ]
     },
     {
@@ -1477,6 +1550,19 @@
       ],
       "terms": [
         "information overload"
+      ]
+    },
+    {
+      "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "internal",
+        "displac"
+      ],
+      "terms": [
+        "internal displacement",
+        "internally displaced"
       ]
     },
     {
@@ -1804,6 +1890,18 @@
     },
     {
       "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "nansen",
+        "passport"
+      ],
+      "terms": [
+        "nansen passport"
+      ]
+    },
+    {
+      "lineages": [
         "energy"
       ],
       "stems": [
@@ -1847,6 +1945,18 @@
       ],
       "terms": [
         "neurosis"
+      ]
+    },
+    {
+      "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "non",
+        "refoul"
+      ],
+      "terms": [
+        "non-refoulement"
       ]
     },
     {
@@ -1939,6 +2049,31 @@
       ],
       "terms": [
         "phone call"
+      ]
+    },
+    {
+      "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "polit",
+        "asylum"
+      ],
+      "terms": [
+        "political asylum"
+      ]
+    },
+    {
+      "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "polit",
+        "refuge"
+      ],
+      "terms": [
+        "political refugee",
+        "political refugees"
       ]
     },
     {
@@ -2115,6 +2250,42 @@
       ],
       "terms": [
         "quantity of money"
+      ]
+    },
+    {
+      "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "refuge"
+      ],
+      "terms": [
+        "refugee",
+        "refugees"
+      ]
+    },
+    {
+      "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "refuge",
+        "convent"
+      ],
+      "terms": [
+        "refugee convention"
+      ]
+    },
+    {
+      "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "refuge",
+        "status"
+      ],
+      "terms": [
+        "refugee status"
       ]
     },
     {
@@ -2310,6 +2481,18 @@
       ],
       "terms": [
         "stakeholders"
+      ]
+    },
+    {
+      "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "stateless",
+        "refuge"
+      ],
+      "terms": [
+        "stateless refugees"
       ]
     },
     {
@@ -2537,6 +2720,17 @@
     },
     {
       "lineages": [
+        "refuge"
+      ],
+      "stems": [
+        "unhcr"
+      ],
+      "terms": [
+        "unhcr"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -2635,6 +2829,8 @@
     "energy bill",
     "energy drink",
     "energy prices",
+    "environmental refugee",
+    "environmental refugees",
     "esg",
     "focus mode",
     "focus of consciousness",
@@ -2646,12 +2842,17 @@
     "heat-trapping gases",
     "hedge fund",
     "helpline",
+    "high commissioner for refugees",
     "hotline",
+    "idp",
+    "idps",
     "imitation game",
     "imperfect competition",
     "inbox",
     "inflation rate",
     "information overload",
+    "internal displacement",
+    "internally displaced",
     "internet",
     "investor",
     "invisible hand",
@@ -2679,10 +2880,12 @@
     "morphine",
     "morse code",
     "multitasking",
+    "nansen passport",
     "national grid",
     "negative reinforcement",
     "nervous disorder",
     "neurosis",
+    "non-refoulement",
     "notification",
     "online",
     "online platform",
@@ -2691,6 +2894,9 @@
     "personal productivity",
     "phone",
     "phone call",
+    "political asylum",
+    "political refugee",
+    "political refugees",
     "portfolio",
     "positive reinforcement",
     "power grid",
@@ -2706,6 +2912,10 @@
     "psychiatry",
     "psychoanalysis",
     "quantity of money",
+    "refugee",
+    "refugee convention",
+    "refugee status",
+    "refugees",
     "reward schedule",
     "scientific management",
     "scrolling",
@@ -2723,6 +2933,7 @@
     "ssri",
     "ssris",
     "stakeholders",
+    "stateless refugees",
     "stock exchange",
     "stock market",
     "stress hormone",
@@ -2742,6 +2953,7 @@
     "thinking machine",
     "training data",
     "turing test",
+    "unhcr",
     "valium",
     "variable reward",
     "video call",
@@ -3592,6 +3804,106 @@
     },
     {
       "available_sense": {
+        "label": "Sanctuary for suppliants",
+        "sense_id": "refuge.sanctuary",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Refugees fleeing persecution abroad",
+          "markers": [
+            "people forced from their country find safety in another"
+          ],
+          "sense_id": "refuge.refugee",
+          "terms": [
+            "refugee",
+            "refugees"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Asylum for political offenders",
+          "markers": [
+            "a state will not hand over a man wanted for a political crime"
+          ],
+          "sense_id": "refuge.political_asylum",
+          "terms": [
+            "political asylum",
+            "political refugee",
+            "political refugees"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Refugees recognised by an international body",
+          "markers": [
+            "an international office gives papers to people no state will protect"
+          ],
+          "sense_id": "refuge.international_status",
+          "terms": [
+            "Nansen passport",
+            "High Commissioner for Refugees",
+            "stateless refugees"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Convention refugee status",
+          "markers": [
+            "a refugee may not be sent back to where he faces persecution"
+          ],
+          "sense_id": "refuge.convention",
+          "terms": [
+            "refugee status",
+            "Refugee Convention",
+            "non-refoulement",
+            "UNHCR"
+          ]
+        },
+        {
+          "bridge_distance": 5,
+          "label": "Environmental refugees",
+          "markers": [
+            "people driven out by a ruined land, not by a persecutor"
+          ],
+          "sense_id": "refuge.environmental",
+          "terms": [
+            "environmental refugee",
+            "environmental refugees"
+          ]
+        },
+        {
+          "bridge_distance": 6,
+          "label": "Internally displaced persons",
+          "markers": [
+            "the displaced who never leave their own country"
+          ],
+          "sense_id": "refuge.internal_displacement",
+          "terms": [
+            "internally displaced",
+            "internal displacement",
+            "IDP",
+            "IDPs"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "people forced from their country find safety in another",
+        "a state will not hand over a man wanted for a political crime",
+        "an international office gives papers to people no state will protect",
+        "a refugee may not be sent back to where he faces persecution",
+        "people driven out by a ruined land, not by a persecutor",
+        "the displaced who never leave their own country"
+      ],
+      "label": "Refuge and displacement",
+      "lcc_class": "J",
+      "lineage_id": "refuge",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Roman debased coinage",
         "sense_id": "rising_prices.roman_debasement",
         "via": "tradition"
@@ -3876,5 +4188,5 @@
   ],
   "oracle_epoch": "An educated person of the Roman world in the late second century CE.",
   "schema_version": "2",
-  "sources_sha256": "d4c4c86e6ba611b0a51757dd298f794f97842a2700ebf352c5b3da8d88ceab75"
+  "sources_sha256": "46b0b3d4787e86ef69280cd3f60401f6005c8cde1adacf1f3d43f571911f4019"
 }

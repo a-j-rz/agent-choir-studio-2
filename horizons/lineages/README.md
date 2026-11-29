@@ -26,6 +26,14 @@ likes, recommendation, alerts). Each gets a lineage only when a real run's trace
 Machine intelligence, the one gap in both technology answers, was seeded as
 `machine_intelligence`.
 
+**From Douglass's coverage probe** (`traces/20261129T152716Z-600c`), recorded, not seeded: data
+and algorithmic accountability (bias checks, algorithmic bias, meaningful consent, secondary
+uses, independent audits, automated systems, human accountability), and migration
+administration (temporary and humanitarian visas, labour and family pathways, regional mobility
+agreements, planned relocation). Several extracted terms are old words given modern senses by
+the extractor (output, deployment, bias, privacy; privacy as "the right to be let alone" dates
+from 1890). Refuge and displacement, the gap in the climate question, was seeded as `refuge`.
+
 **Tea's date:** `stimulant_drinks.tea` is dated 1658 (an English source) in
 `european-early-modern`, and listed before coffee (1650). To be fixed against a source in a
 lineage pass.

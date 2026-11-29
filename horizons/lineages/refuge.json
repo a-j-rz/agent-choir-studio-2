@@ -1,0 +1,233 @@
+{
+  "schema_version": "1",
+  "lineage_id": "refuge",
+  "label": "Refuge and displacement",
+  "lcc_class": "J",
+  "wikidata": null,
+  "senses": [
+    {
+      "sense_id": "refuge.sanctuary",
+      "label": "Sanctuary for suppliants",
+      "summary": "A stranger who flees to a god's altar as a suppliant may claim protection, and the city that receives him owes it on pain of the gods' anger.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -463,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "suppliant",
+        "suppliants",
+        "sanctuary",
+        "asylum"
+      ],
+      "markers": [
+        "a fugitive at the altar is under the god's protection"
+      ],
+      "hazards": [
+        "Protection is religious, owed to the god; there is no status a state confers."
+      ],
+      "sources": [
+        {
+          "citation": "Aeschylus, Suppliants",
+          "note": "The daughters of Danaus flee Egypt and claim sanctuary at the altar of Argos; King Pelasgus grants them asylum. Most probably first performed in 463 BCE; not before 468 (Sophocles' first competition). 'decade' is the evidence's precision."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "refuge.refugee",
+      "label": "Refugees fleeing persecution abroad",
+      "summary": "People who flee their own country for safety in another, at first the Protestants driven from France, soon anyone so forced to flee.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1685,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "refuge.sanctuary"
+      ],
+      "terms": [
+        "refugee",
+        "refugees"
+      ],
+      "markers": [
+        "people forced from their country find safety in another"
+      ],
+      "hazards": [
+        "No legal status attaches: a refugee is whoever has fled, and the receiving state owes nothing defined."
+      ],
+      "sources": [
+        {
+          "citation": "Merriam-Webster, 'The Origin of Refugee'",
+          "note": "From French réfugié, the Protestants who fled France after the revocation of the Edict of Nantes in 1685; within a decade used generally in English for anyone forced to flee to safety. The word appears in English from the early 1680s."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "refuge.political_asylum",
+      "label": "Asylum for political offenders",
+      "summary": "A state refuses to surrender a foreigner wanted for a political offence, so that it becomes a place of refuge from another government's persecution.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1833,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "refuge.refugee"
+      ],
+      "terms": [
+        "political asylum",
+        "political refugee",
+        "political refugees"
+      ],
+      "markers": [
+        "a state will not hand over a man wanted for a political crime"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Belgium, Loi du 1er octobre 1833 sur les extraditions, section 6",
+          "note": "The first statute prohibiting the extradition of political offenders; France included the exception in treaties from 1833, the United States from 1843, England from 1852."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "refuge.international_status",
+      "label": "Refugees recognised by an international body",
+      "summary": "An international authority recognises people without a state's protection as refugees and issues them identity and travel papers that states honour.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1922,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "refuge.political_asylum"
+      ],
+      "terms": [
+        "Nansen passport",
+        "High Commissioner for Refugees",
+        "stateless refugees"
+      ],
+      "markers": [
+        "an international office gives papers to people no state will protect"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Intergovernmental Conference on Identity Certificates for Russian Refugees, Geneva, 3–5 July 1922 (League of Nations)",
+          "note": "The Nansen passport: internationally recognised travel documents for stateless refugees, issued 1922–1938 by the League's High Commissioner for Refugees."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "refuge.convention",
+      "label": "Convention refugee status",
+      "summary": "International law defines who is a refugee, by a well-founded fear of persecution, and forbids returning a refugee to a country where life or freedom is threatened.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1951,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "refuge.international_status"
+      ],
+      "terms": [
+        "refugee status",
+        "Refugee Convention",
+        "non-refoulement",
+        "UNHCR"
+      ],
+      "markers": [
+        "a refugee may not be sent back to where he faces persecution"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Convention Relating to the Status of Refugees, Geneva, July 1951, Articles 1 and 33",
+          "note": "Article 1 defines a refugee; Article 33 states non-refoulement. The 1967 Protocol removed its time and geographic limits."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "refuge.environmental",
+      "label": "Environmental refugees",
+      "summary": "People forced from their homes by drought, flood, disaster or environmental degradation are counted as refugees, though no persecution is involved.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1985,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "refuge.convention"
+      ],
+      "terms": [
+        "environmental refugee",
+        "environmental refugees"
+      ],
+      "markers": [
+        "people driven out by a ruined land, not by a persecutor"
+      ],
+      "hazards": [
+        "Widens who counts as displaced alongside Convention status rather than replacing it (Decisions, coexisting kinds): revisit in the slice before Jung."
+      ],
+      "sources": [
+        {
+          "citation": "Essam El-Hinnawi, Environmental Refugees (Nairobi: UNEP, 1985)",
+          "note": "The first official use and first formal definition of the term."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "refuge.internal_displacement",
+      "label": "Internally displaced persons",
+      "summary": "People forced to flee their homes who remain inside their own country are recognised as a category owed protection, though they cross no border.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1998,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "refuge.convention"
+      ],
+      "terms": [
+        "internally displaced",
+        "internal displacement",
+        "IDP",
+        "IDPs"
+      ],
+      "markers": [
+        "the displaced who never leave their own country"
+      ],
+      "hazards": [
+        "Widens who counts as displaced alongside Convention status rather than replacing it (Decisions, coexisting kinds): revisit in the slice before Jung."
+      ],
+      "sources": [
+        {
+          "citation": "Guiding Principles on Internal Displacement, U.N. Doc. E/CN.4/1998/53/Add.2 (1998)",
+          "note": "The first international standards for internally displaced persons, presented to the UN Commission on Human Rights in April 1998."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}
