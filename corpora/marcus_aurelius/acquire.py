@@ -133,7 +133,7 @@ def strip_source(source, manifest):
 def main():
     manifest = json.loads((BASE / "manifest.json").read_text(encoding="utf-8"))
     provenance = manifest["source_provenance"]
-    source = load_pinned(BASE / "data/raw/pg15877.txt", provenance["url"], provenance["sha256"])
+    source = load_pinned(BASE / "data/raw/pg15877.txt", provenance["sha256"], BASE / "fetch.sh")
     clean, report = strip_source(source, manifest)
     target = BASE / "data/clean"
     target.mkdir(parents=True, exist_ok=True)

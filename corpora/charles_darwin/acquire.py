@@ -23,7 +23,7 @@ EXCEPTIONS = [
 ]
 
 def acquire(n):
-    s = load_pinned(BASE / f'data/raw/pg{n}.txt', f'https://www.gutenberg.org/cache/epub/{n}/pg{n}.txt', SOURCES[n])
+    s = load_pinned(BASE / f'data/raw/pg{n}.txt', SOURCES[n], BASE / 'fetch.sh')
     if '[[' in s: raise ValueError('Reserved marker in source')
     return s
 

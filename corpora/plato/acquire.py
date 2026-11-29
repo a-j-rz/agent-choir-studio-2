@@ -189,7 +189,7 @@ BRACKETS = [('brk-01', 55201, 'republic-02', 'ifice not a common [', '] pig, but
   True)]
 
 def acquire(n):
-    s = load_pinned(BASE / f'data/raw/pg{n}.txt', f'https://www.gutenberg.org/cache/epub/{n}/pg{n}.txt', SOURCES[n])
+    s = load_pinned(BASE / f'data/raw/pg{n}.txt', SOURCES[n], BASE / 'fetch.sh')
     if '[[' in s:
         raise ValueError(f'Reserved marker in source {n}')
     return s

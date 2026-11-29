@@ -1,4 +1,5 @@
-"""Unit tests for the recipe kit, on synthetic strings only: no raw files, no network.
+"""Unit tests for the recipe kit, on synthetic strings and the committed fetch scripts and
+Manifests only: no raw files, no network (the fetch scripts run against a stand-in rsync).
 
     python -m corpus_kit.selftest
 
@@ -7,7 +8,11 @@ its text, and the remaining checks still run.
 """
 
 import hashlib
+import json
+import os
 from pathlib import Path
+import re
+import subprocess
 import sys
 import tempfile
 
@@ -71,34 +76,91 @@ def test_source():
     check("envelope: duplicated raises",
           lambda: raises(source.envelope, text + "\n*** START OF Y ***\n") is not None)
 
-    url = "https://www.gutenberg.org/cache/epub/1/pg1.txt"
     payload = b"line one\r\nline two\r\n"
     good = hashlib.sha256(payload).hexdigest()
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "pg1.txt"
         path.write_bytes(payload)
         check("load_pinned: a matching local file loads, CRLF converted",
-              lambda: source.load_pinned(path, url, good) == "line one\nline two\n")
+              lambda: source.load_pinned(path, good, "corpora/x/fetch.sh") == "line one\nline two\n")
 
         def mismatch():
-            error = raises(source.load_pinned, path, url, "0" * 64)
+            error = raises(source.load_pinned, path, "0" * 64, "corpora/x/fetch.sh")
             return error is not None and good in error and "0" * 64 in error, f"{error}"
         check("load_pinned: a mismatched hash raises, naming both", mismatch)
 
-        def host_rejected():
-            calls = []
-            real = source.urlopen
-            source.urlopen = lambda *a, **k: calls.append(a) or (_ for _ in ()).throw(
-                AssertionError("network reached"))
+        def missing_names_script():
+            missing = Path(tmp) / "absent.txt"
             try:
-                missing = Path(tmp) / "absent.txt"
-                error = raises(source.load_pinned, missing, "https://mirror.example.org/pg1.txt",
-                               good)
-            finally:
-                source.urlopen = real
-            return error is not None and calls == [] and not missing.exists(), f"{error}"
-        check("load_pinned: a non-gutenberg.org URL is rejected before any network call",
-              host_rejected)
+                source.load_pinned(missing, good, "corpora/x/fetch.sh")
+            except FileNotFoundError as error:
+                return "sh corpora/x/fetch.sh" in str(error) and not missing.exists(), f"{error}"
+            return False, "no FileNotFoundError"
+        check("load_pinned: a missing file raises, naming the fetch script to run", missing_names_script)
+
+    def no_network():
+        text = Path(source.__file__).read_text()
+        found = [word for word in ("urllib", "urlopen", "socket", "http", "requests") if word in text]
+        return not found, f"found {found}"
+    check("source: the kit has no network code (Decision 16)", no_network)
+
+
+FETCH_LINE = re.compile(r"(?m)^for n in ([0-9 ]+); do$")
+
+
+def fetch_numbers(script):
+    match = FETCH_LINE.findall(script.read_text())
+    return [int(n) for n in match[0].split()] if len(match) == 1 else None
+
+
+def test_fetch_scripts():
+    print("\nfetch scripts")
+    root = Path(__file__).resolve().parents[1]
+    scripts = sorted(root.glob("corpora/*/fetch.sh"))
+    check("fetch scripts: at least one found", lambda: (bool(scripts), f"{len(scripts)}"))
+    for script in scripts:
+        figure = script.parent.name
+        manifest = root / "corpora" / figure / "manifest.json"
+
+        def matches_manifest():
+            provenance = json.loads(manifest.read_text())["source_provenance"]
+            pinned = sorted(p["gutenberg_number"] for p in
+                            (provenance if isinstance(provenance, list) else [provenance]))
+            numbers = fetch_numbers(script)
+            return numbers is not None and sorted(numbers) == pinned, f"script {numbers}, manifest {pinned}"
+        check(f"{figure}: fetch.sh fetches exactly the Manifest's pinned numbers", matches_manifest)
+
+        def runs_against_stand_in():
+            numbers = fetch_numbers(script)
+            if not numbers:
+                return False, "no numbers"
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                copy = tmp / "corpora" / figure / "fetch.sh"
+                copy.parent.mkdir(parents=True)
+                copy.write_bytes(script.read_bytes())
+                raw = copy.parent / "data" / "raw"
+                raw.mkdir(parents=True)
+                kept = raw / f"pg{numbers[0]}.txt"
+                kept.write_text("kept")
+                bin_dir = tmp / "bin"
+                bin_dir.mkdir()
+                log = tmp / "rsync.log"
+                stand_in = bin_dir / "rsync"
+                stand_in.write_text('#!/bin/sh\nfor a in "$@"; do last="$a"; done\n'
+                                    f'echo "$@" >> "{log}"\necho fetched > "$last"\n')
+                stand_in.chmod(0o755)
+                env = dict(os.environ, PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
+                result = subprocess.run(["sh", str(copy)], cwd=tmp, env=env,
+                                        capture_output=True, text=True)
+                calls = log.read_text().splitlines() if log.exists() else []
+                expected = [f"-v gutenberg.pglaf.org::gutenberg-epub/{n}/pg{n}.txt "
+                            f"{copy.parent}/data/raw/pg{n}.txt" for n in numbers[1:]]
+                ok = (result.returncode == 0 and kept.read_text() == "kept" and calls == expected
+                      and all((raw / f"pg{n}.txt").read_text() == "fetched\n" for n in numbers[1:]))
+                return ok, f"exit {result.returncode}, calls {calls}, kept {kept.read_text()!r}"
+        check(f"{figure}: fetch.sh skips a present file and rsyncs each absent one from pglaf",
+              runs_against_stand_in)
 
 
 def test_chunker():
@@ -148,6 +210,7 @@ def test_chunker():
 def main():
     test_spans()
     test_source()
+    test_fetch_scripts()
     test_chunker()
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({len(failures)})")
     return 0 if not failures else 1

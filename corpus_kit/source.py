@@ -1,37 +1,26 @@
-"""Pinned sources: load or fetch, verify, normalise; and the Gutenberg envelope."""
+"""Pinned sources: verify local bytes, normalise; and the Gutenberg envelope.
+
+The kit never fetches (Decision 16). Sources are acquired by hand with each figure's `fetch.sh`,
+from Project Gutenberg's own rsync host; this module only checks the bytes against the pin.
+"""
 
 import hashlib
 from pathlib import Path
 import re
-from urllib.parse import urlparse
-from urllib.request import urlopen
-
-ALLOWED_HOST = "www.gutenberg.org"  # no mirrors: a different source is a new pin, set by hand
 
 
-def load_pinned(path, url, sha256) -> str:
+def load_pinned(path, sha256, fetch_script) -> str:
     """The pinned source as LF text, verified against its SHA-256.
 
-    Guarantees: a URL whose host is not www.gutenberg.org is rejected before anything else, so
-    no fetch can reach a mirror. If `path` exists its bytes are used; otherwise `url` is fetched
-    and written to `path` only after the bytes verify. Either way the bytes must match `sha256`
-    (the error names both hashes). Decoded as UTF-8, CRLF converted to LF.
+    Guarantees: no network access. A missing file raises FileNotFoundError naming `fetch_script`,
+    the figure's acquisition script to run by hand. The bytes must match `sha256` (the error names
+    both hashes). Decoded as UTF-8, CRLF converted to LF.
     """
-    host = urlparse(url).hostname
-    if host != ALLOWED_HOST:
-        raise ValueError(f"Source URL host {host!r} is not {ALLOWED_HOST}: {url}")
     path = Path(path)
-    if path.exists():
-        payload = path.read_bytes()
-    else:
-        with urlopen(url, timeout=60) as response:
-            payload = response.read()
-        digest = hashlib.sha256(payload).hexdigest()
-        if digest != sha256:
-            raise ValueError(f"Downloaded SHA-256 mismatch for {path.name}: expected {sha256}, "
-                             f"got {digest}; raw file was not written")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(payload)
+    if not path.exists():
+        raise FileNotFoundError(f"{path.name} is missing: acquire it with `sh {fetch_script}`, "
+                                f"run from the repository root")
+    payload = path.read_bytes()
     digest = hashlib.sha256(payload).hexdigest()
     if digest != sha256:
         raise ValueError(f"Raw SHA-256 mismatch for {path.name}: expected {sha256}, got {digest}")
