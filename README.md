@@ -528,11 +528,11 @@ agent-choir-studio-2/
     host_score.md
     host_cast.md
   corpora/
-    marcus_aurelius/     # the recipe only: acquire, chunk, Manifest, chunking config
+    marcus_aurelius/     # the recipe only: fetch.sh, acquire, chunk, Manifest, chunking config
     charles_darwin/      # the recipe only, as above
     plato/               # the recipe only, as above
   corpus_kit/            # shared recipe mechanics, standard library only (Decisions K11)
-    source.py            # pinned fetch from www.gutenberg.org only, SHA-256, CRLF to LF, envelope
+    source.py            # pinned local bytes, no network (K14), SHA-256, CRLF to LF, envelope
     spans.py             # unique, balanced, Ledger, nc, contamination
     chunker.py           # split_section, end_check, word_stats, serialise
     selftest.py          # unit tests on synthetic text

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Acquire Darwin's pinned sources from Project Gutenberg's own rsync host (Decision 16).
+# Acquire Darwin's pinned sources from Project Gutenberg's own rsync host (Decisions K14).
 # Run by hand, from the repository root:  sh corpora/charles_darwin/fetch.sh
 # A file already present is never overwritten. acquire.py verifies every file against its pin.
 set -eu

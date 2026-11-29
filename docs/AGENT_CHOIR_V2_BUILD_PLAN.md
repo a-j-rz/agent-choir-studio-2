@@ -385,7 +385,8 @@ terms. The pre-flight guard is refined and case 18 made figure-agnostic (K12).
 no longer excludes "antiquity" for any figure (Marcus's probe had been blind to 180–500 CE).
 Plato's blind probe: 12 calls, $0.0071; 47 terms, 31 unmapped, most of them broad modern
 vocabulary or extractor errors. One lineage grown, `machine_intelligence`; the rest recorded, not
-seeded (Decisions K4). C2 is done. Douglass (C3) is next; then figures 5–8 (K13).
+seeded (Decisions K4). C2 is done. Since 2026-11-29 sources come by hand from Project Gutenberg's own rsync host and
+the kit never fetches (K14). Douglass (C3) is next; then figures 5–8 (K13).
 
 *Parked at C1 (2026-11-27; updated 2026-11-28):*
 
@@ -479,14 +480,14 @@ seeded (Decisions K4). C2 is done. Douglass (C3) is next; then figures 5–8 (K1
   others are listed. The availability logic is shared with the compiler; the compiled files are
   byte-identical, and `--check` reports both current.
 - **T3 — `corpus_kit/`:** `source` (pinned fetch, www.gutenberg.org only, checked before anything
-  else; SHA-256; CRLF to LF; the envelope), `spans` (`unique`, `balanced`, `Ledger`, `nc`,
+  else, until K14 removed fetching; SHA-256; CRLF to LF; the envelope), `spans` (`unique`, `balanced`, `Ledger`, `nc`,
   `contamination`) and `chunker` (`split_section` with optional abbreviation and initials
   exclusions, `end_check`, `word_stats`, `serialise`). Darwin migrated fully; Marcus for source and
   chunker only, with no exclusions, as before. All nine outputs are byte-identical before and
   after. Recipes keep their documented commands through one `sys.path` line. The kit selftest is
-  28 checks on synthetic text; three mutations were shown failing. A fresh machine fetches Darwin's
-  sources from gutenberg.org, and they must match the pinned hashes: still pending, and it is the
-  re-fetch that clears K3's provisional provenance.
+  28 checks on synthetic text; three mutations were shown failing. The pending re-fetch from
+  gutenberg.org that was to clear K3's provisional provenance is superseded: K14 (2026-11-29) makes
+  Project Gutenberg's own rsync host canonical, and the kit no longer fetches.
 - **The two docs** (a new-figure procedure and a corpus-recipe standard) are one:
   [New Figure](AGENT_CHOIR_V2_NEW_FIGURE.md).
 

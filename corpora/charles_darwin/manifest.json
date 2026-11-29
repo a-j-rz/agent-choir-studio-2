@@ -23,14 +23,14 @@
       "gutenberg_number": 2009,
       "sha256": "2b13c8524d813e706ad23336d81a142d48b44f1f96788b41494a0a83e1b82f88",
       "retrieval_date": "2026-11-27",
-      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decision 16). corpora/charles_darwin/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/charles_darwin/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
     },
     {
       "url": "https://www.gutenberg.org/cache/epub/2300/pg2300.txt",
       "gutenberg_number": 2300,
       "sha256": "2911dfcc2b0b498fe92ad9bd7e2c712046edb448eb6fe3bd669bcf9629adf8fd",
       "retrieval_date": "2026-11-27",
-      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decision 16). corpora/charles_darwin/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/charles_darwin/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
     }
   ],
   "chronology": {

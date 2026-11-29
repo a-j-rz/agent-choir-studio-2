@@ -102,7 +102,7 @@ def test_source():
         text = Path(source.__file__).read_text()
         found = [word for word in ("urllib", "urlopen", "socket", "http", "requests") if word in text]
         return not found, f"found {found}"
-    check("source: the kit has no network code (Decision 16)", no_network)
+    check("source: the kit has no network code (Decisions K14)", no_network)
 
 
 FETCH_LINE = re.compile(r"(?m)^for n in ([0-9 ]+); do$")

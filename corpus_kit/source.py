@@ -1,6 +1,6 @@
 """Pinned sources: verify local bytes, normalise; and the Gutenberg envelope.
 
-The kit never fetches (Decision 16). Sources are acquired by hand with each figure's `fetch.sh`,
+The kit never fetches (Decisions K14). Sources are acquired by hand with each figure's `fetch.sh`,
 from Project Gutenberg's own rsync host; this module only checks the bytes against the pin.
 """
 

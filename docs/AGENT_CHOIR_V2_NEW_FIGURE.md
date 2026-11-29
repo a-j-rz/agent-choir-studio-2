@@ -21,7 +21,7 @@ The true-delta principle is **planned, not yet applied to a figure**; C2 is its 
 
 | # | Step | Who | Kind |
 |---:|---|---|---|
-| 1 | Survey: `python -m scripts.corpus_survey <figure_id>` | Claude Code runs it on the owner's machine; design chat reads it | mechanical |
+| 1 | Acquire and survey: `sh corpora/<figure_id>/fetch.sh`, then `python -m scripts.corpus_survey <figure_id>` | owner fetches by hand (K14); Claude Code runs the survey on the owner's machine; design chat reads it | mechanical |
 | 2 | Design session | design chat with the owner | judgement: texts and voice (edition, translation, `prompt_edition`, `reading_rule`) |
 | 3 | Recipe on the kit (`corpus_kit/`) | ChatGPT, from one design-chat prompt | mechanical |
 | 4 | Verify | design chat (files against report, scripts re-run); owner (second-machine hashes) | confirmation: structure and defects |
@@ -37,7 +37,7 @@ The true-delta principle is **planned, not yet applied to a figure**; C2 is its 
 
 ```mermaid
 flowchart TD
-    S1["1 · Survey<br/>Claude Code; design chat reads<br/><i>mechanical</i>"]
+    S1["1 · Acquire and survey<br/>owner fetches; Claude Code surveys<br/><i>mechanical</i>"]
     S2["2 · Design session<br/>design chat with the owner<br/><i>judgement: texts and voice</i>"]
     S3["3 · Recipe<br/>ChatGPT, one design-chat prompt<br/><i>mechanical</i>"]
     S4["4 · Verify<br/>design chat; owner (second machine)<br/><i>confirmation: structure, defects</i>"]
@@ -56,6 +56,9 @@ flowchart TD
 
 **Detail.**
 
+- **The kit never fetches** (K14). The design chat writes `fetch.sh` for the candidate texts; the
+  owner runs it by hand from the repository root. It is committed with the recipe (step 3), once
+  the Manifest exists, because the kit selftest checks its numbers against the Manifest's.
 - **The survey reports; it never decides** (K11). Its candidates go to the design session, which
   decides what the recipe strips.
 - **The gate runs over every built figure** (`--all`, from the roster), because lineages are shared
@@ -77,7 +80,8 @@ part covers recipe mechanics only.
 
 | Requirement | The kit provides | Stays figure judgement |
 |---|---|---|
-| A pinned source from gutenberg.org | `source.load_pinned`: www.gutenberg.org only, checked before anything else; SHA-256 verified; CRLF to LF | Which edition, and its pinned hash (in the Manifest) |
+| A pinned source from Project Gutenberg | `source.load_pinned`: local bytes only, no network (K14); SHA-256 verified; a missing file names the figure's `fetch.sh`; CRLF to LF | Which edition, and its pinned hash (in the Manifest) |
+| Acquisition by hand | The `fetch.sh` pattern: rsync from gutenberg.pglaf.org, never overwriting; the selftest runs it against a stand-in `rsync` and checks its numbers against the Manifest | The Gutenberg numbers, in `corpora/<figure_id>/fetch.sh` |
 | The envelope found exactly once | `source.envelope` | — |
 | Markers located exactly once | `spans.unique` | The marker strings and the regions they bound |
 | Balanced-bracket scanning | `spans.balanced` | Which brackets delimit which spans |

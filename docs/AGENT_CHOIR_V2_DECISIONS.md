@@ -362,8 +362,9 @@ been. Each item is updated with evidence as its slice lands.
   his final view; inconsistent with a horizon at death); *Origin* alone; *Beagle*, *Expression* and
   the letters (Phase 9, on trace evidence).
   *Built 2026-11-27 (the corpus recipe; slice C1):* sources *Origin* 6th edition (#2009,
-  `2b13c852…`) and *Descent* 2nd edition (#2300, `2911dfcc…`), CRLF bytes pinned; fetched 2026-11-27 by rsync from gutenberg.pglaf.org (owner-supplied) while www.gutenberg.org returned 503 —
-  **provisional** until a re-fetch from gutenberg.org matches the SHA. *Rule:* keep only prose
+  `2b13c852…`) and *Descent* 2nd edition (#2300, `2911dfcc…`), CRLF bytes pinned; fetched 2026-11-27 by rsync from gutenberg.pglaf.org (owner-supplied),
+  Project Gutenberg's own host and the canonical source (K14; the earlier "provisional" label is
+  withdrawn). *Rule:* keep only prose
   Darwin wrote as argument. Stripped: the Gutenberg wrapper, title and edition matter, *Origin*'s
   three epigraphs, contents lists, part titles, chapter synopses (15 + 21), Dallas's glossary,
   indexes, Huxley's note on the brain, 57 figure captions, two tables, the *Nature* reprint line,
@@ -446,8 +447,8 @@ been. Each item is updated with evidence as its slice lands.
   compared against #76464 showed the same wording apart from speaker labels, inlined notes and
   American spelling (similarity 0.957 and 0.980, nearly all the differences speaker labels; from a
   read-only comparison run in this build session on 2026-11-28, not committed). The five duplicate
-  1999 etexts were dropped. Fetched 2026-11-27 by rsync from gutenberg.pglaf.org (owner-supplied);
-  **provisional** until a re-fetch from www.gutenberg.org matches the pinned bytes. *Correction:*
+  1999 etexts were dropped. Fetched 2026-11-27 by rsync from gutenberg.pglaf.org (owner-supplied), the
+  canonical source (K14; the earlier "provisional" label is withdrawn). *Correction:*
   #76464 was in the fetch script; K4 had not named it. *Speaker labels:* normalised to `NAME:` from
   each dialogue's persons list, 1,779 replacements in #76464; an unmapped label fails the build, and
   the guard was shown firing (removing one map entry failed the build); conservation accounts for
@@ -767,6 +768,24 @@ been. Each item is updated with evidence as its slice lands.
   the strip rule mostly covers, and his era overlaps Darwin's); Austen and Saint Paul (Shakespeare
   and Sun Tzu cover their hard parts). *Recorded gap:* none of 5–8 is a woman; no pipeline effect,
   but the scripted veneer's forms of address need one, from 9–24.
+- **K14 — Where sources come from.** **RESOLVED 2026-11-29.** Project Gutenberg reserves
+  www.gutenberg.org for human users and sends automated downloads elsewhere; its own host,
+  gutenberg.pglaf.org, serves its `cache/epub` files by rsync (module `gutenberg-epub`).
+  *That host is the canonical source, and the kit never fetches:* `corpus_kit/source.load_pinned`
+  takes `(path, sha256, fetch_script)`, verifies the bytes on disk and holds no network code; a
+  missing file raises, naming the figure's script. Each figure's `corpora/<figure_id>/fetch.sh`,
+  run by hand from the repository root, rsyncs each pinned number into `data/raw/` and never
+  overwrites a file already present; `acquire.py` verifies. "No mirrors" now means no third-party
+  mirrors. Committed in `dcbfdde`, whose subject says "K16", the build chat's working number.
+  *Evidence:* the kit selftest went from 28 checks to 36; five guards were shown failing by
+  mutation (a missing file names the script; no network code; a present file is skipped; the
+  script's numbers equal the Manifest's; the host is pglaf); every Marcus, Darwin and Plato build
+  output was byte-identical before and after. `fetch.sh` has run only against a stand-in `rsync`,
+  never against the real host, and Marcus's one-book script exercises only the skip. No comparison
+  with www.gutenberg.org's bytes was made: the pin is the guarantee. *Rejected:* keeping
+  www.gutenberg.org canonical (its terms bar automated access, and every pin would stay
+  provisional); an rsync path inside the kit (automated access again; every agent-run file transfer
+  from that host on 2026-11-28 stalled at 0 bytes).
 
 ---
 
