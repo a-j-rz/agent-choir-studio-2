@@ -1,9 +1,10 @@
 # Agent Choir Studio V2 — Choir & Corpus
 
 *The historical-agent canon: the roster, the machine-proving four, what a corpus is and how a
-figure reasons over it, the three frozen artefacts per figure, the retrieval tool loop, and
-the per-figure special rules. The orchestration that selects and coordinates figures lives in
-Topology & Steering; the leakage audit lives in Leakage & Detective.*
+figure reasons over it, the three frozen artefacts per figure, the retrieval tool loop, the
+per-figure special rules, and how the pieces combine into a figure at run time. The
+orchestration that selects and coordinates figures lives in Topology & Steering; the leakage
+audit lives in Leakage & Detective.*
 
 ---
 
@@ -80,11 +81,11 @@ from day one. Rights are clean for all four in public-domain English.
 Species*, 6th edition (1872), and *The Descent of Man*, 2nd edition (1874); horizon year 1882;
 corpus built 2026-11-27, Horizon compiled 2026-11-28.
 Plato — eight dialogues in Jowett's 3rd-edition translation: *Republic*, *Apology*, *Crito*,
-*Phaedo*, *Gorgias*, *Meno*, *Symposium*, *Phaedrus*. Douglass — *My Bondage and My Freedom*
-(1855) with its appendix of speech extracts, *Three Addresses* (1880s) and *Collected Articles*;
-horizon year 1895. Plato's corpus is built and his Horizon compiled (2026-11-28). Douglass is not
-yet built. Marcus is built: George Long's
-translation of the *Meditations*.
+*Phaedo*, *Gorgias*, *Meno*, *Symposium*, *Phaedrus*; corpus built and Horizon compiled
+2026-11-28. Douglass — *My Bondage and My Freedom* (1855) with its appendix of speech extracts,
+*Three Addresses* (1886) and two articles from *Collected Articles* (1866, 1881); horizon year
+1895; corpus built and Horizon compiled 2026-11-29. Marcus is built: George Long's translation of
+the *Meditations*. All four are built.
 
 **Darwin was kept over Descartes** (the strongest reserve pick) deliberately: Descartes'
 corpus shape (structured treatise/meditation) overlaps Plato's, whereas Darwin's scientific
@@ -199,6 +200,9 @@ flowchart TD
 All three are generated offline, human-reviewed, frozen and versioned. When the priorities
 conflict, the higher one wins: a figure's voice never outranks its evidence.
 
+*As built in Phase 5:* there is no Dossier yet, and the Horizon does not reach the figure; §9
+shows what does.
+
 ### Epistemic Horizon — *what the figure could know without a bridge*
 
 A separate first-class artefact recording: lifetime dates / epoch; concepts and vocabulary
@@ -239,6 +243,14 @@ grew the tree by four pieces: new `climate` and `productivity` lineages, and new
 now checks that no breach term matches the figure's own text by stem; its first run caught five
 committed terms that matched Darwin's or Marcus's own words. Re-run on the same answers with no
 calls, the probe's unmapped terms fell from 39 to 16 (Decisions K3).
+
+*As built for Douglass:* the same four traditions as Darwin. A first draft left out greco-roman,
+reading a tradition as what the figure studied; 22 senses then read unreached (wine, letters and
+couriers, lending at interest, the climate of a region). A tradition is the strands of thought
+the figure's world carried (§9). With it, all 19 lineages have an edge for him and none is
+unreached. His blind coverage probe grew the tree by one lineage, `refuge`, from Aeschylus's
+suppliants to internal displacement; re-classified with no calls, the probe's unmapped terms fell
+from 23 to 21 (Decisions K5).
 
 ---
 
@@ -325,6 +337,13 @@ locator records the Stephanus range a chunk spans, or a paragraph range where th
 none. 320, not 380, because normalised speaker labels made rapid exchanges token-dense: one
 372-word chunk measured 552 tokens. 1,248 chunks, the largest 447 tokens.
 
+*As built for Douglass:* only his own text is kept. Other people's prefaces and introductions,
+all eleven footnotes (his own two included), the chapter synopses and the transcriber's `(sic)`
+markers are stripped; his letter inside the Editor's Preface is kept as its own unit, and the
+quotations inside his text stay (K5). Each chapter, appendix extract, address and article is one
+unit, split as Darwin's are at 340 words, with eight more abbreviations. Every unit is dated, and
+its locator carries the date (`Bondage (1855), Ch. XV`). 724 chunks, the largest 448 tokens.
+
 The trace exposes, per turn: original search query; lexical candidates; semantic candidates;
 merged/ranked results; passages opened; passages cited; whether fresh retrieval occurred.
 (Retrieval quality is one of the seven observables — see the Frame.)
@@ -409,8 +428,131 @@ when a reading is interpretive. Socrates is not simply Plato's mouthpiece (the *
 all). This rule reaches the figure through the stand-in prompt's reading-rule slot (Decisions K2,
 K4).
 
+**Frederick Douglass.** His writings span forty years, 1846 to 1886, across a known change of
+view (Decisions K5), and every passage carries its date. Where passages from different years
+disagree, the figure says so and names the year of each; it does not settle the disagreement by
+preferring the later one. Words he quotes from others are not his view, and the Louisville
+address of 1883 speaks for the Convention of Colored Men as well as for him. This rule reaches the
+figure through the reading-rule slot, verbatim from the Manifest (Decisions K2, K5).
+
 **Carl Jung.** Intentionally in the local roster despite rights complications. Use only
 **United States public-domain editions** for the local experiment. This does **not** establish
 UK organisational deployment rights (Jung died in 1961; UK rights may run through ~2031
 depending on work and translation). Re-check per source and translation before any wider
 deployment.
+
+---
+
+## 9. How the pieces combine into a figure
+
+*As built in Phase 5, from the code. The Persona Dossier is not built: it belongs to Phase 9 and
+its generation prompt is OPEN (Decisions E1, K2), so every figure runs on the stand-in prompt,
+`prompts/figure_standin.md`. No four-figure run has been made live yet: what follows is what the
+code does, exercised offline by `scripts/choir_probe.py`.*
+
+A figure is not one file. It is assembled for each turn from pieces built offline, and each seat
+sees a different, deliberately limited set of them.
+
+```mermaid
+flowchart TB
+    subgraph BUILD["Build time — offline, once per figure"]
+        SRC["Pinned sources<br/>gutenberg.pglaf.org"] --> RCP["Recipe<br/>acquire · strip · chunk"]
+        RCP --> MAN["Manifest<br/><i>committed</i>"]
+        RCP --> CHK[("Chunks and indexes<br/>BM25 · vectors<br/><i>local only</i>")]
+        LIN["Lineages<br/><i>shared</i>"] --> CMP{"Compile"}
+        TRD["traditions.json"] --> CMP
+        PRO["Profile<br/><i>one per figure</i>"] --> CMP
+        CMP --> HZN[("Compiled Horizon<br/><i>committed</i>")]
+        HZN -.->|"gate: no breach term<br/>in its own text"| CHK
+    end
+    subgraph RUN["Run time — one turn per figure"]
+        HOST["Host · call 3<br/>casts four"]
+        FIG["Figure<br/>stand-in prompt"]
+        ORA["Oracle"]
+        RCN["Reconciliation<br/><i>code, no model</i>"]
+        ED["Editor"]
+        FIG -->|"concept"| ORA
+        ORA -->|"bridge"| FIG
+        FIG --> RCN
+        FIG -->|"contribution · cited passages<br/>· bridges, labelled modern"| ED
+    end
+    MAN -->|"works · period · genre · audience"| HOST
+    MAN -->|"works · edition · reading rule"| FIG
+    PRO -->|"lived years"| FIG
+    CHK -->|"through its tools only"| FIG
+    PRO -->|"epoch line"| ORA
+    HZN -->|"edge · target sense · distance"| ORA
+    HZN -->|"breach terms"| RCN
+    HZN -.->|"checks the prompt (E3);<br/>never sent (K2)"| FIG
+```
+
+**Build time** happens offline, once per figure, and holds until something is rebuilt.
+
+- The **recipe** (`corpora/<figure_id>/`) turns pinned sources into chunks, and the chunks into a
+  BM25 index and a vector index. Texts, chunks and indexes stay on the owner's machine; the recipe
+  and the **Manifest** are committed (§4).
+- The figure's **profile**, the shared **lineages** and `horizons/traditions.json` compile into
+  the **compiled Horizon**, committed and stamped with the hash of its sources. Nothing compiled
+  is committed until `horizon_gate --all` finds no breach term in any built figure's own chunks
+  (Decisions K11, K12).
+- The roster says `built` exactly when the Manifest exists, so the roster flip lands in the
+  corpus commit (K18).
+
+**Run time** is one deliberation. Before any model call, the pre-flight guard refuses the run if
+a built figure's compiled Horizon is missing or stale (K12). The Host then casts four figures,
+and each takes one turn that receives nothing from the Host but the canonical question (K9).
+What each seat receives:
+
+| Piece | Host (call 3) | Figure | Oracle | Reconciliation (code) | Editor |
+|---|---|---|---|---|---|
+| Manifest | works, period, genre, audience, translator | author, works, edition phrase and reading rule (prompt); works, translator, period (`list_my_works`) | none; code reads the author's name, to redact it | none | none |
+| Corpus | none | only through its tools: previews, then what it opens | none | the passages it opened | the passages it cited, one neighbour each side |
+| Profile | none | birth and death years (prompt) | the epoch line | none | none |
+| Compiled Horizon | none | never sent; code checks the filled prompt for breach terms (E3) | the figure's edge, the target sense and the bridge distance | breach terms | none |
+| Oracle answers | none | the answers it asked for | none | a sanctioned channel | as modern references, labelled |
+
+Three things follow from the table.
+
+- **The Horizon never reaches the figure** (K2). It is the instrument's knowledge *about* the
+  figure: it guards the prompt, places a concept for the Oracle, and audits the answer afterwards.
+  Telling the figure what it cannot know would hand it the modern vocabulary (E3's rejected
+  alternative). Condition B of the 3c experiment, which adds a block of the figure's edges to the
+  prompt, exists in code; `deliberation_run` defaults to condition A and nothing calls it with B.
+  B is reachable only from the single-figure script `scripts/figure_turn.py`.
+- **The corpus is never in the prompt.** The figure reaches it only through its tools, so what it
+  opens and cites is its own choice, and an observable (§6).
+- **The Oracle never learns who is asking** (Decisions C5): it gets the epoch line, never a name,
+  and the figure's name is redacted from the asker's words.
+
+**Lineages, senses and the edge.** A lineage is one concept through time, as senses in date order
+(§5). A sense is available to a figure when one of the figure's traditions carries it by the horizon
+year, or when a profile exception includes it. The figure's **edge** in a lineage is its latest
+available sense. Earlier available senses still count as its own words: their terms are never breach
+terms. Later senses are **beyond**, numbered by bridge distance; senses that existed by then only in
+traditions outside the figure's world are **unreached**. Of the figure's own senses, only the edge
+is ever described: the Oracle is told it as "what their world already understands". So the figure's
+understanding is one sense per lineage, the latest it could have held. Douglass has an edge in all
+19 lineages and nothing unreached; his edge in `refuge` is political asylum (1833).
+
+**What a tradition means.** A tradition is the strands of thought the figure's world carried, not
+what the figure studied. Douglass's world carried wine, letters and couriers, lending at interest
+and the climate of a region down from the Greek and Roman world, whatever he read; without
+greco-roman, 22 of his senses read unreached (K5). The profile records traditions by milieu, as §5
+says: an educated reader of the day knew far more than they wrote.
+
+**Three rules, settled in C3** (Decisions K15–K17):
+
+- **A Horizon is the year of death** when that year is known; the earlier candidate only when the
+  year itself is uncertain (Plato, −348). It is never moved for a particular concept. At year
+  granularity Douglass, who died in February 1895, is credited with Freud's two 1895 senses,
+  anxiety neurosis and psychoanalysis: recorded, not patched (K15).
+- **Traditions will inherit.** A declared `inherits` list in `traditions.json` will let later
+  traditions carry earlier ones (european-modern ← european-early-modern, and so on). The edge
+  stays one sense per lineage, so inheritance changes reach, never belief: Jung will not talk of
+  humours. Design only; built as its own slice before Jung, proving every compiled Horizon
+  byte-identical (K16).
+- **Coexisting kinds are separate lineages.** Because the edge supersedes, a lineage must be a chain
+  in which each sense replaces the one before. Kinds that coexist belong in separate lineages. Today
+  `stimulant_drinks` runs wine → tea → coffee → caffeine → energy drink, and `energy` runs from
+  energy as a physical quantity to energy as a supplied commodity, so an edge can treat wine as
+  replaced by caffeine. Design only; built in the same slice as inheritance (K17).
