@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "figure_id": "frederick_douglass",
+  "author": "Frederick Douglass",
+  "included_works": [
+    "My Bondage and My Freedom (1855), with its appendix of speeches and letters",
+    "Three Addresses on the Relations Subsisting Between the White and Colored People of the United States (1886)",
+    "Reconstruction, Atlantic Monthly (1866)",
+    "My Escape from Slavery, Century Magazine (1881)"
+  ],
+  "period": "Speeches and letters 1846–1855; autobiography 1855; essays 1866 and 1881; addresses 1883–1886",
+  "genre": "Autobiography, oration and essay",
+  "audience_context": "A narrative autobiography, and speeches and essays for American and British audiences, many first delivered aloud.",
+  "authorship_status": "Douglass's own English, as printed. Excluded as other people's text: the Editor's Preface (except Douglass's letter of 2 July 1855, which is kept), James McCune Smith's Introduction (including the Douglass passages it quotes), Dr. Campbell's Reply, Prof. J. M. Gregory's remarks, and all framing lines. All eleven footnotes are excluded by rule, including Douglass's own notes 6 and 7. Quotations Douglass embeds in his own text are retained. The Louisville address of 1883 is the address of the Convention of Colored Men, delivered by Douglass, and is attributed to him as the edition attributes it.",
+  "prompt_edition": "in the original English",
+  "reading_rule": "Your writings span forty years, from 1846 to 1886, and each passage carries its date. Where passages from different years disagree, say so and name the year of each. Words you quote from others are not your view, and an address you delivered for a convention speaks in its voice as well as yours.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 202,
+        "edition": "1855; copyright entered by Frederick Douglass in the Northern District of New York; publisher not stated in the Gutenberg text"
+      },
+      {
+        "gutenberg_number": 67919,
+        "edition": "Gibson Bros., Washington, 1886"
+      },
+      {
+        "gutenberg_number": 99,
+        "edition": "Compiled by Project Gutenberg from The Century Illustrated Magazine (Nov. 1881) and the Atlantic Monthly (Dec. 1866), per its citation lines"
+      }
+    ],
+    "note": "Not a translation; Douglass wrote in English."
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/202/pg202.txt",
+      "gutenberg_number": 202,
+      "sha256": "d47cded1b5f559155f05184c353ea8dc51a15d15c37efc6a5eaa62930a8cf5f2",
+      "retrieval_date": "2026-11-27",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org on 2026-11-27, the canonical source (Decisions K14); size matched pglaf's listing (owner-supplied). corpora/frederick_douglass/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/67919/pg67919.txt",
+      "gutenberg_number": 67919,
+      "sha256": "8bd0cd632c83b4071a4cb5b7ed4f715ae5fe451e4d5fb771a0c4999d4e31b2ca",
+      "retrieval_date": "before 2026-11-27 (not recorded)",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org before 2026-11-27; the exact date was not recorded (owner-supplied). The SHA-256 pin is the guarantee (Decisions K14). corpora/frederick_douglass/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/99/pg99.txt",
+      "gutenberg_number": 99,
+      "sha256": "4368565a5aef33e7842e674fcd7608ae9fd5d885f28543fae6df6cce3b0c5a89",
+      "retrieval_date": "before 2026-11-27 (not recorded)",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org before 2026-11-27; the exact date was not recorded (owner-supplied). The SHA-256 pin is the guarantee (Decisions K14). corpora/frederick_douglass/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "A unit's date comes from the edition's own heading, framing or citation line; where the edition gives none or only a year, from a sourced external date named here; never inferred. Precision is recorded per unit.",
+    "units": [
+      {
+        "unit_id": "bondage-letter",
+        "date": "1855-07-02",
+        "date_precision": "day",
+        "date_label": "2 Jul 1855",
+        "basis": "ROCHESTER, N. Y. _July_ 2, 1855."
+      },
+      {
+        "unit_id": "bondage-01",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-02",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-03",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-04",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-05",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-06",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-07",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-08",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-09",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-10",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-11",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-12",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-13",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-14",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-15",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-16",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-17",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-18",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-19",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-20",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-21",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-22",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-23",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-24",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-25",
+        "date": "1855",
+        "date_precision": "year",
+        "date_label": "1855",
+        "basis": "Publication, 1855."
+      },
+      {
+        "unit_id": "bondage-app-01",
+        "date": "1846-05-12",
+        "date_precision": "day",
+        "date_label": "12 May 1846",
+        "basis": "RECEPTION SPEECH 10. At Finsbury Chapel, Moorfields, England, May 12, 1846"
+      },
+      {
+        "unit_id": "bondage-app-02",
+        "date": "1848-09",
+        "date_precision": "month",
+        "date_label": "Sep 1848",
+        "basis": "No date in the edition. September 1848 per Foner (ed.), Selected Speeches and Writings (3 September) and the Frederick Douglass Papers (8 September); the day is disputed, so the month is recorded. Note 11's claim that the letter was written in England is contradicted by both and is stripped with the notes."
+      },
+      {
+        "unit_id": "bondage-app-03",
+        "date": "1850-12-01",
+        "date_precision": "day",
+        "date_label": "1 Dec 1850",
+        "basis": "THE NATURE OF SLAVERY. Extract from a Lecture on Slavery, at Rochester, December 1, 1850"
+      },
+      {
+        "unit_id": "bondage-app-04",
+        "date": "1850-12-08",
+        "date_precision": "day",
+        "date_label": "8 Dec 1850",
+        "basis": "INHUMANITY OF SLAVERY. Extract from A Lecture on Slavery, at Rochester, December 8, 1850"
+      },
+      {
+        "unit_id": "bondage-app-05",
+        "date": "1852-07-05",
+        "date_precision": "day",
+        "date_label": "5 Jul 1852",
+        "basis": "WHAT TO THE SLAVE IS THE FOURTH OF JULY?. Extract from an Oration, at Rochester, July 5, 1852"
+      },
+      {
+        "unit_id": "bondage-app-06",
+        "date": "1852-07-05",
+        "date_precision": "day",
+        "date_label": "5 Jul 1852",
+        "basis": "THE INTERNAL SLAVE TRADE. Extract from an Oration, at Rochester, July 5, 1852"
+      },
+      {
+        "unit_id": "bondage-app-07",
+        "date": "1853-05",
+        "date_precision": "month",
+        "date_label": "May 1853",
+        "basis": "THE SLAVERY PARTY. Extract from a Speech Delivered before the A. A. S. Society, in New York, May, 1853."
+      },
+      {
+        "unit_id": "bondage-app-08",
+        "date": "1855",
+        "date_precision": "season",
+        "date_label": "winter 1855",
+        "basis": "THE ANTI-SLAVERY MOVEMENT. Extracts from a Lecture before Various Anti-Slavery Bodies, in the Winter of 1855."
+      },
+      {
+        "unit_id": "addresses-1883",
+        "date": "1883-09-24",
+        "date_precision": "day",
+        "date_label": "24 Sep 1883",
+        "basis": "In Louisville, KY., 1883. The following was delivered by FREDERICK DOUGLASS as an address to the people of the United States at a Convention of Colored Men held in Louisville, Ky., September 24, 1883:"
+      },
+      {
+        "unit_id": "addresses-1885",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "IN WASHINGTON, D. C., 1885. On being introduced by Hon. B. K. BRUCE, on the occasion of the twenty-third anniversary of the abolition of slavery in the District of Columbia, FREDERICK DOUGLASS spoke as follows:"
+      },
+      {
+        "unit_id": "addresses-1886",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "IN WASHINGTON, D. C., 1886. In introducing Mr. FREDERICK DOUGLASS, on the occasion of the Twenty-fourth Anniversary of Emancipation in the District of Columbia, Prof. J. M. GREGORY made the following remarks:"
+      },
+      {
+        "unit_id": "article-1881",
+        "date": "1881-11",
+        "date_precision": "month",
+        "date_label": "Nov 1881",
+        "basis": "Douglass, Frederick. “My Escape from Slavery.” The Century Illustrated Magazine 23, n.s. 1 (Nov. 1881): 125-131."
+      },
+      {
+        "unit_id": "article-1866",
+        "date": "1866-12",
+        "date_precision": "month",
+        "date_label": "Dec 1866",
+        "basis": "Citation line gives 1866; December per the Atlantic Monthly, vol. 18, no. 110, pp. 761–765 (December 1866)."
+      }
+    ]
+  },
+  "locators": "Bondage (1855), Ch. <ROMAN> for chapters; Bondage (1855), Letter to the Editor, 2 Jul 1855; Bondage (1855), Appendix — <title>, <place>, <date> for the appendix; Three Addresses — <place>, <date>, with the section for Louisville; <magazine> (<month year>) — <title> for the articles. Dates are never inferred.",
+  "exclusions": [
+    "bondage: title_matter: 1 spans",
+    "bondage: editors_preface: 2 spans",
+    "bondage: letter_dateline: 1 spans",
+    "bondage: letter_signature: 1 spans",
+    "bondage: introduction: 1 spans",
+    "bondage: chapter_heading: 25 spans",
+    "bondage: synopsis: 25 spans",
+    "bondage: sic: 27 spans",
+    "bondage: note_marker: 4 spans",
+    "bondage: part_title: 1 spans",
+    "bondage: appendix_heading: 8 spans",
+    "bondage: framing: 1 spans",
+    "bondage: other_speaker: 1 spans",
+    "bondage: footnotes_section: 1 spans",
+    "addresses: title_matter: 1 spans",
+    "addresses: address_heading: 3 spans",
+    "addresses: framing: 4 spans",
+    "addresses: section_heading: 8 spans",
+    "addresses: other_speaker: 1 spans",
+    "articles: title_matter: 1 spans",
+    "articles: citation_line: 2 spans",
+    "articles: article_title: 2 spans",
+    "articles: sic: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes are pinned.",
+    "27 (sic)-marked misprints in pg202 and the one [sic]-marked word in pg99 are preserved as printed; PENDING source defects, not corrected.",
+    "The appendix's two 5 July 1852 units are separate extracts from one oration, kept as the edition prints them.",
+    "The 1855 escape chapters and the 1881 article are different tellings: 1855 withholds the means of escape; 1881 gives it.",
+    "Verse line breaks were flattened.",
+    "pg202: 'FREDERICK DOUGLAS.' (LF line 63) is a PENDING source misprint in excluded matter. Stripped with title_matter; no correction.",
+    "pg202: 'LLOYD S PLANTATION' (LF line 1492) is a PENDING source misprint in excluded matter. Stripped with synopsis; no correction.",
+    "Three other (sic) markers in pg202 are inside the stripped Ch. XIV synopsis (one) and footnotes 7 and 8 (two). Note 8 is balanced across blank lines; no source exception is required.",
+    "The edition’s note 11 says the letter to Thomas Auld was written in England; the authorised chronology records September 1848 and the disputed day. The note is stripped by rule."
+  ],
+  "rights_status": {
+    "source_statement": "The supplied Gutenberg licence states that this electronic work is derived from texts not protected by U.S. copyright law and requires users elsewhere to check local law.",
+    "scope": "Public-domain source for the local experiment; no worldwide rights clearance asserted. Corpus text and generated data are excluded from the public repository."
+  }
+}
