@@ -107,7 +107,6 @@ class OwnedEncoder(StandInEncoder):
 MODEL = OwnedEncoder()
 LOADS: list[tuple[float, float]] = []  # (start, end) of each fake figure load, for case 12
 STATE = {"load_delay": 0.0, "unbuilt": set()}
-_real_load_figure = hybrid.load_figure
 _real_load_context = oracle.load_context
 _real_horizon_preflight = deliberation.horizon_preflight
 _marcus_ctx = None
@@ -115,7 +114,8 @@ _marcus_ctx = None
 
 def fake_load_figure(figure_id, model, allow_build=True):
     if figure_id in STATE["unbuilt"]:
-        return _real_load_figure(figure_id, model, allow_build=allow_build)  # the real failure
+        raise vectors.CorpusUnavailable(f"vector cache for {figure_id} is unusable (no cache) "
+                                        "and building is not allowed in a run")
     started = time.perf_counter()
     if STATE["load_delay"]:
         time.sleep(STATE["load_delay"])  # blocks its thread, as a real index load does
