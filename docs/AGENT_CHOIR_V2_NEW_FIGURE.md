@@ -8,7 +8,7 @@ decisions behind the tools are Decisions K11.*
 
 ## 1. The procedure
 
-**Thirteen steps, in order. Each says who does it and what kind of input the figure supplies.**
+**Twelve steps, in order. Each says who does it and what kind of input the figure supplies.**
 The kinds name a figure's *true delta*, what only that figure can supply:
 
 - **judgement:** the texts and the voice;
@@ -16,7 +16,7 @@ The kinds name a figure's *true delta*, what only that figure can supply:
 - **confirmation:** structure, defects and the window;
 - **mechanical:** everything else.
 
-The true-delta principle is **planned, not yet applied to a figure**; C2 is its first use.
+The true-delta principle was applied in C2 (Plato) and C3 (Douglass).
 **Step 2 is where the texts and the voice are decided.**
 
 | # | Step | Who | Kind |
@@ -26,14 +26,13 @@ The true-delta principle is **planned, not yet applied to a figure**; C2 is its 
 | 3 | Recipe on the kit (`corpus_kit/`) | ChatGPT, from one design-chat prompt | mechanical |
 | 4 | Verify | design chat (files against report, scripts re-run); owner (second-machine hashes) | confirmation: structure and defects |
 | 5 | Chunk | ChatGPT's recipe; verified as step 4 | mechanical |
-| 6 | Token gate | owner | mechanical |
+| 6 | Token gate, then the corpus commit: recipe, `fetch.sh`, `chunking.json`, Manifest, and the roster flip to `built` | owner runs the gate; Claude Code flips the roster; owner commits | mechanical |
 | 7 | Profile | design chat drafts from sources; owner agrees | sourced fact |
 | 8 | Lineage changes | design chat designs; Claude Code applies | sourced fact (dates) |
 | 9 | Compile: `python -m scripts.compile_horizon <figure_id>` | Claude Code | mechanical |
 | 10 | Gate: `python -m scripts.horizon_gate --all` | Claude Code | mechanical |
 | 11 | Window confirmation: `python -m scripts.compile_horizon <figure_id> --window` | design chat with the owner | confirmation: window |
 | 12 | Probe: blind probe-question generation, then the coverage probe | Claude Code; live calls only on the owner's go | mechanical |
-| 13 | Roster flip to `built` | Claude Code; owner commits | mechanical |
 
 ```mermaid
 flowchart TD
@@ -42,23 +41,23 @@ flowchart TD
     S3["3 · Recipe<br/>ChatGPT, one design-chat prompt<br/><i>mechanical</i>"]
     S4["4 · Verify<br/>design chat; owner (second machine)<br/><i>confirmation: structure, defects</i>"]
     S5["5 · Chunk<br/>ChatGPT's recipe; verified as 4<br/><i>mechanical</i>"]
-    S6["6 · Token gate<br/>owner<br/><i>mechanical</i>"]
+    S6["6 · Token gate, then the corpus commit<br/>with the roster flip<br/>owner; Claude Code flips; owner commits<br/><i>mechanical</i>"]
     S7["7 · Profile<br/>design chat drafts; owner agrees<br/><i>sourced fact</i>"]
     S8["8 · Lineage changes<br/>design chat designs; Claude Code applies<br/><i>sourced fact: dates</i>"]
     S9["9 · Compile<br/>Claude Code<br/><i>mechanical</i>"]
     S10["10 · Gate --all<br/>Claude Code<br/><i>mechanical</i>"]
     S11["11 · Window confirmation<br/>design chat with the owner<br/><i>confirmation: window</i>"]
-    S12["12 · Probe<br/>Claude Code; live calls on the owner's go<br/><i>mechanical</i>"]
-    S13(["13 · Roster flip<br/>Claude Code; owner commits<br/><i>mechanical</i>"])
+    S12(["12 · Probe<br/>Claude Code; live calls on the owner's go<br/><i>mechanical</i>"])
     S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7
-    S7 --> S8 --> S9 --> S10 --> S11 --> S12 --> S13
+    S7 --> S8 --> S9 --> S10 --> S11 --> S12
 ```
 
 **Detail.**
 
 - **The kit never fetches** (K14). The design chat writes `fetch.sh` for the candidate texts; the
-  owner runs it by hand from the repository root. It is committed with the recipe (step 3), once
-  the Manifest exists, because the kit selftest checks its numbers against the Manifest's.
+  owner runs it by hand from the repository root. It is committed with the recipe in the corpus
+  commit (step 6), once the Manifest exists, because the kit selftest checks its numbers against
+  the Manifest's.
 - **The survey reports; it never decides** (K11). Its candidates go to the design session, which
   decides what the recipe strips.
 - **The gate runs over every built figure** (`--all`, from the roster), because lineages are shared
@@ -68,6 +67,16 @@ flowchart TD
 - **Probe questions are generated blind,** written once and never curated (Decisions E1).
 - **Nothing compiled is committed until the gate passes** (Decisions K12): the pre-flight guard
   checks that a Horizon is current, not that it is free of collisions with the figure's own text.
+- **The roster flip goes with the corpus commit** (Decisions K18). `load_roster` requires a
+  figure's manifest to exist exactly when the roster says `built`, so a commit carrying one
+  without the other leaves the repository failing. C1 and C2 flipped in the corpus commit; C3
+  followed this table's earlier order, which put the flip last, and flipped one commit late.
+- **Every recipe prompt opens with rule 0:** design is closed, and this prompt overrides the docs.
+  ChatGPT's project holds the whole design pack, which can lag the design session: in C3 it still
+  showed Douglass at step 2, and ChatGPT reopened design (Decisions K5).
+- **Profile and lineage content reach the repo as values in a brief.** The design chat writes the
+  values into a brief, and Claude Code writes the files; the owner never moves a file by hand
+  (owner, 2026-11-29).
 
 ---
 

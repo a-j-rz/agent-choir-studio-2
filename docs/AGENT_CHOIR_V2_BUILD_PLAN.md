@@ -297,8 +297,8 @@ self-contained HTML file — replacing the parked "human-readable Detective repo
 Wire the four figures in parallel (each independent, private Oracle, no cross-talk), persist the
 four as the independent baseline, then the Editor's audit + synthesis.
 *Prerequisites, from Phase 4:* corpora, Manifests and compiled Horizons for Plato, Frederick
-Douglass and Charles Darwin — Marcus's exist; Darwin's corpus and compiled Horizon are built
-(C1). *Moved in from Phase 4:* the in-run pause, built
+Douglass and Charles Darwin — Marcus's exist; all three are built (C1–C3, by 2026-11-29). *Moved
+in from Phase 4:* the in-run pause, built
 once, first for the user correction boundary (Topology & Steering §2), then reused for the clarify
 loop and "Before we go on, what do you think?" (Decisions J7). Phase 5 may need to split.
 *Trace evidence:* a full hub-and-spoke run; four independent contributions; an Editor synthesis
@@ -310,10 +310,13 @@ decision recorded either way. Also confirm, on the first Editor call that report
 `reasoning_tokens > 0`, that its estimated cost counts reasoning inside output tokens and not on
 top — left open in Phase 1, where the demo task was too easy to make the model reason.
 
-*Plan, agreed 2026-11-26 (Decisions K1–K8). Status 2026-11-28: 5a, 5b and 5c are committed; C1 is
-done (corpus and Horizon); the toolkit slice T is done; C2 is done (corpus, Horizon and coverage
-probe); nothing else in the content track, or below, is built.* Two tracks meet at the first
-four-figure run; the machinery is tested offline until all four corpora pass the token gate.
+*Plan, agreed 2026-11-26 (Decisions K1–K8). Status 2026-11-29: 5a, 5b and 5c are committed, and
+the content track is complete: C1, the toolkit slice T, C2 and C3, each figure with its corpus,
+Horizon and coverage probe. All four corpora pass the token gate. Next is the first live
+four-figure run, then 5d and 5e.* Two tracks meet at the first four-figure run. **Before it, an
+entry point:** `deliberation_run` is reached today only from `scripts/choir_probe.py` and
+`scripts/editor_smoke.py`, both on fake figures; no route or script runs a live deliberation, so
+the first run needs one.
 
 ```mermaid
 flowchart LR
@@ -327,6 +330,10 @@ flowchart LR
     E --> RUN
     RUN --> T["5d · Editor model test<br/>offline script"]
     RUN --> P["5e · the pause"]
+    class C1,TK,C2,C3,A,B,E done
+    class RUN next
+    classDef done fill:#d4edda,stroke:#2e7d32,color:#1b5e20
+    classDef next fill:#fff3cd,stroke:#b8860b,color:#5d4200
 ```
 
 | Slice | What it adds | Decisions |
@@ -386,12 +393,30 @@ no longer excludes "antiquity" for any figure (Marcus's probe had been blind to 
 Plato's blind probe: 12 calls, $0.0071; 47 terms, 31 unmapped, most of them broad modern
 vocabulary or extractor errors. One lineage grown, `machine_intelligence`; the rest recorded, not
 seeded (Decisions K4). C2 is done. Since 2026-11-29 sources come by hand from Project Gutenberg's own rsync host and
-the kit never fetches (K14). Douglass (C3) is next; then figures 5–8 (K13).
+the kit never fetches (K14). Douglass (C3) was next; then figures 5–8 (K13).
 
-*Parked at C1 (2026-11-27; updated 2026-11-28):*
+*C3 note (2026-11-29):* Douglass's corpus is done (Decisions K5): *My Bondage and My Freedom* with
+its appendix, *Three Addresses* and two articles; 39 units, 724 chunks at 340 words; the token
+gate passed on the owner's machine (max 448 tokens). Provenance decides what is stripped: his
+letter inside the Editor's Preface is kept; other people's prefaces and introductions, and all
+footnotes, are not; every unit is dated. Claude's verification found two bad cuts that every check
+had passed, which led to a kit fix (`ff308fd`, K11); Marcus, Darwin and Plato rebuilt
+byte-identical. The roster flip landed one commit late (K18); New Figure now puts it in the
+corpus commit.
 
-- **The gate's selftest** checks live state for Darwin and Marcus only; Plato is gated by `--all`
-  but absent from the selftest.
+*C3 note (2026-11-29, Horizon):* horizon year 1895, at death (K15); the same four traditions as
+Darwin. Greco-roman was first left out, reading a tradition as schooling, and 22 senses read
+unreached. The owner confirmed the window. Blind probe: 13 calls, $0.0057; 41 terms, 23 unmapped.
+One lineage grown, `refuge`; re-classified with no calls, unmapped 23 → 21. All four Horizons
+recompiled; `horizon_gate --all` 0 hits. Known limit: "refugees" in its 1951 sense is his own word
+and is not flagged, one more case for the parked `his`-lookup and marker-level items (Phase 3).
+Two rules wait for their own slice before Jung (figure 7): tradition inheritance, and coexisting
+kinds as separate lineages (K16, K17). C3 is done, and with it the content track.
+
+*Parked at C1 (2026-11-27; updated 2026-11-29):*
+
+- **The gate's selftest** checks live state for Darwin and Marcus only; Plato and Douglass are
+  gated by `--all` but absent from the selftest.
 - **Lineage data:** `stimulant_drinks.tea` is dated 1658 (an English source) in
   `european-early-modern`, and listed before coffee (1650). To be fixed against a source in a
   lineage pass.
