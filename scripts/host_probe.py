@@ -117,6 +117,17 @@ DEFAULT_CAST = [cast_out()]
 OTHERS = [assess(f, corpus=roster_rating(f)) for f in ROSTER_IDS[1:]]  # the other three, rated from the roster
 MARCUS = assess("marcus_aurelius", corpus="adequate")
 
+# J6's not-built rule needs a not-built figure, and every roster figure may be built. That case
+# gets its own roster: the real one with its first built figure marked not_built (derived, not named).
+UNBUILT = next(fid for fid, corpus in ROSTER_CORPUS.items() if corpus == "built")
+
+
+def roster_with_unbuilt(real=host_cast.load_roster):
+    """The real roster with UNBUILT marked not_built. `real` is bound here, so it stays the real
+    loader while host_cast.load_roster is patched to this function."""
+    return [f.model_copy(update={"corpus": "not_built"}) if f.figure_id == UNBUILT else f
+            for f in real()]
+
 
 def fake_call_model(texts: list[str], calls: list):
     async def call_model(*, role, instructions, input_items, tools, handlers, trace,
@@ -140,12 +151,13 @@ def fake_call_model(texts: list[str], calls: list):
 
 
 def case(name, question, triage_texts, status, outcome, score_texts=DEFAULT_SCORE,
-         cast_texts=DEFAULT_CAST, **expect):
+         cast_texts=DEFAULT_CAST, roster=None, **expect):
     """expect: research_needed, researcher_status, invalid, guard (call 1);
     scoring (a subset of Scoring), score_invalid, classification_null (call 2);
-    cast (a subset of CastRecord), cast_invalid (call 3)."""
+    cast (a subset of CastRecord), cast_invalid (call 3).
+    roster: a stand-in for host_cast.load_roster during this case's run and checks."""
     return dict(name=name, question=question, triage=triage_texts, score=score_texts,
-                cast=cast_texts, status=status, outcome=outcome, expect=expect)
+                cast=cast_texts, status=status, outcome=outcome, roster=roster, expect=expect)
 
 
 PROCEED = dict(outcome="proceed", canonical_question="Should a city ban private cars from its centre?",
@@ -268,9 +280,9 @@ CASES_5B = [
 ]
 
 CASES_4C = [
-    case("valid cast: Marcus, Darwin and Plato adequate, one unassessable", CITY, P, "complete", "framed", C,
-         cast={"would_reject": [], "gate_unassessable": ["frederick_douglass"],
-               "gate_not_applied": "roster exhausted",
+    case("valid cast: all four adequate, none unassessable", CITY, P, "complete", "framed", C,
+         cast={"would_reject": [], "gate_unassessable": [],
+               "gate_not_applied": None,
                "near_miss_note": "roster of four; none to miss"}),
     case("valid cast: Marcus corpus weak", CITY, P, "complete", "framed", C,
          [cast_out([assess("marcus_aurelius", corpus="weak")] + OTHERS)],
@@ -284,8 +296,10 @@ CASES_4C = [
          [cast_out([MARCUS] + OTHERS + [assess("socrates")])],
          cast_invalid="unknown figure socrates assessed"),
     case("not-built figure rated strong", CITY, P, "failed", None, C,
-         [cast_out([MARCUS, OTHERS[0], assess("frederick_douglass", corpus="strong"), OTHERS[2]])],
-         cast_invalid="frederick_douglass: corpus_suitability is strong, but its corpus is not_built"),
+         [cast_out([assess(f, corpus="strong" if f == UNBUILT else roster_rating(f))
+                    for f in ROSTER_IDS])],
+         roster=roster_with_unbuilt,
+         cast_invalid=f"{UNBUILT}: corpus_suitability is strong, but its corpus is not_built"),
     case("built figure rated unassessable", CITY, P, "failed", None, C,
          [cast_out([assess("marcus_aurelius")] + OTHERS)],
          cast_invalid="marcus_aurelius: corpus_suitability is unassessable, but its corpus is built"),
@@ -458,16 +472,21 @@ async def offline() -> int:
             print(f"\n######## [{group}] {c['name']}  question={c['question']!r}")
             calls = {"triage": [], "score": [], "cast": []}
             real = host_triage.call_model, host_score.call_model, host_cast.call_model
-            host_triage.call_model = fake_call_model(c["triage"], calls["triage"])
-            host_score.call_model = fake_call_model(c["score"], calls["score"])
-            host_cast.call_model = fake_call_model(c["cast"], calls["cast"])
+            real_roster = host_cast.load_roster
+            host_cast.load_roster = c["roster"] or real_roster  # through the checks: they rebuild call 3's input
             try:
-                events, error = await run_one(c["question"])
+                host_triage.call_model = fake_call_model(c["triage"], calls["triage"])
+                host_score.call_model = fake_call_model(c["score"], calls["score"])
+                host_cast.call_model = fake_call_model(c["cast"], calls["cast"])
+                try:
+                    events, error = await run_one(c["question"])
+                finally:
+                    host_triage.call_model, host_score.call_model, host_cast.call_model = real
+                run_id = events[-1].run_id
+                summary = json.loads((TRACES_DIR / run_id / "summary.json").read_text())
+                misses = check_case(c, events, summary, calls, TRACES_DIR / run_id)
             finally:
-                host_triage.call_model, host_score.call_model, host_cast.call_model = real
-            run_id = events[-1].run_id
-            summary = json.loads((TRACES_DIR / run_id / "summary.json").read_text())
-            misses = check_case(c, events, summary, calls, TRACES_DIR / run_id)
+                host_cast.load_roster = real_roster
             if error:
                 print(f"run failed: {error}")
             ann = summary["annotations"]
