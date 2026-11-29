@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "figure_id": "frederick_douglass",
+  "lived": {
+    "born": 1818,
+    "died": 1895
+  },
+  "horizon_year": 1895,
+  "horizon_year_basis": "Knowledge as of death (Decisions K5, as for Marcus, Darwin and Plato); the corpus spans 1846–1886.",
+  "milieu": "Born enslaved in Talbot County, Maryland, about February 1818 (the year is an estimate; he himself later gave 1817). Spent boyhood years in Baltimore, where he learned to read, first from his mistress and then by himself, with the Columbian Orator and the Bible as his earliest books; worked as a ship caulker. Escaped on 3 September 1838 to New York, then New Bedford, Massachusetts; licensed preacher of the African Methodist Episcopal Zion Church (1839). Lecturer for the Massachusetts Anti-Slavery Society from 1841; in Britain and Ireland 1845–47; editor of the North Star at Rochester from 1847. United States Marshal for the District of Columbia (1877–81), its Recorder of Deeds (1881–86); travelled in Europe and Africa (1886–87); Minister Resident and Consul General to Haiti (1889–91). Died in Washington, D.C., on 20 February 1895.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1818–1895 in the United States, with long stays in Britain and Ireland; the politics, law, press and reform movements of the Atlantic world of his era.",
+      "confidence": "high"
+    },
+    {
+      "tradition": "european-early-modern",
+      "basis": "His self-education rested on it: the English Bible of 1611, and American law and institutions inherited from early-modern England.",
+      "confidence": "high"
+    },
+    {
+      "tradition": "greco-roman",
+      "basis": "The ancient concepts the nineteenth-century Atlantic world carried in its language, law, religion and commerce; the tree records these roots under greco-roman alone, so this tradition is his route to them, as for any figure of his era.",
+      "confidence": "high"
+    },
+    {
+      "tradition": "latin-medieval",
+      "basis": "A licensed Methodist preacher (AME Zion, 1839); Protestant Christianity rests on the medieval Christian tradition.",
+      "confidence": "medium"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in the United States in the later nineteenth century."
+}
