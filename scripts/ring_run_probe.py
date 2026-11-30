@@ -18,7 +18,7 @@ The Host scores token-ring (governing total 5) unless a case runs hub-and-spoke.
     4  early stop: all four no_material_change in round 2 → two rounds, all_no_material_change
     5  the guard: a figure fails in round 2 → seat empty after, no early stop, round_cap; a
        question to it voided
-    6  a second failure → ChoirHardFail, ring.json written, no further turn
+    6  a second failure → ChoirHardFail, ring.json written, no further turn; no stop check
     7  notices reach the trace: a second question → ring_notice limit_exceeded
     8  Oracle (1): a fellow cast member's name in where_encountered is redacted in what is sent
     9  Oracle (2): "?" and seven words → not_a_concept, no call, budget unspent; two words go
@@ -30,6 +30,9 @@ The Host scores token-ring (governing total 5) unless a case runs hub-and-spoke.
    13  show_ring on case 5's trace prints, with its stop records
    14  an abort mid-round cancels the turn in flight: no round trip after it, no ring.json, and
        show_ring prints the trace from events.jsonl alone
+   15  round 1 hard fail with a cancelled lane seated before both failures: cancelled is its own
+       outcome, never failed in the registry; both failures recorded; ring.json names them; no
+       stop check on a hard fail (stop null, hard_fail true)
 """
 
 import argparse
@@ -146,10 +149,11 @@ CLIENT = SimpleNamespace(responses=SimpleNamespace(with_raw_response=SimpleNames
 
 
 async def run(ring=None, round1=None, scores=RING_SCORES, delay=None, on_event=None,
-              lane_delay=None):
-    """lane_delay: choir_probe's per-figure sleep before each response it serves (round 1)."""
+              lane_delay=None, figures=None):
+    """lane_delay: choir_probe's per-figure sleep before each response it serves (round 1);
+    figures: choir_probe's named round 1 scripts per figure (e.g. "invalid")."""
     SCRIPT.reset(ring, round1, delay)
-    return await probe.run_case(probe.Scenario(scores=scores, delay=lane_delay),
+    return await probe.run_case(probe.Scenario(figure=figures, scores=scores, delay=lane_delay),
                                 on_event=on_event)
 
 
@@ -329,6 +333,11 @@ async def case_6():
           "A's ring turn was requested", misses)
     check(of(events, "ring_complete") and of(events, "run_failed"), "ring_complete / run_failed",
           misses)
+    last = of(events, "round_complete")[-1].payload
+    check(last["round"] == 2 and last["stop"] is None and last["hard_fail"] is True,
+          f"round 2 round_complete: stop {last['stop']}, hard_fail {last.get('hard_fail')}", misses)
+    check(json.loads(ring_file.read_text())["rounds"][-1]["stop"] is None,
+          "ring.json round 2 has a stop record", misses)
     return run_dir, misses
 
 
@@ -497,6 +506,47 @@ async def case_14():
     return run_dir, misses
 
 
+async def case_15():
+    # Seats: A, B, C, D. B and D fail at once; A and C are slow, so the second failure cancels
+    # them: A is cancelled and seated before both failures.
+    events, error, run_dir, summary = await run(
+        figures={B: "invalid", D: "invalid"}, lane_delay={A: 0.4, C: 0.4})
+    misses = []
+    check(summary["status"] == "failed" and error and "ChoirHardFail" in error,
+          f"status {summary['status']}, error {error}", misses)
+    ring_file = run_dir / "ring.json"
+    if not ring_file.exists():
+        return run_dir, misses + ["no ring.json"]
+    ring = json.loads(ring_file.read_text())
+    entries = {t["figure_id"]: (t["seat"], t["outcome"], t.get("failure_class"))
+               for t in ring["rounds"][0]["turns"]}
+    want = {A: (1, "cancelled_by_hard_fail", None), B: (2, "failed", "contribution_invalid"),
+            C: (3, "cancelled_by_hard_fail", None), D: (4, "failed", "contribution_invalid")}
+    check(entries == want, f"round 1 entries {entries}", misses)
+    check(ring["registry"]["failed"] == {B: 1}, f"registry.failed {ring['registry']['failed']}",
+          misses)
+    check(ring["outcome"] == "hard_fail", f"outcome {ring['outcome']}", misses)
+    check(B in error and D in error and A not in error, f"hard fail names {error}", misses)
+    rc = of(events, "round_complete")[0].payload
+    check(rc["stop"] is None and rc["hard_fail"] is True and ring["rounds"][0]["stop"] is None,
+          f"round 1: stop {rc['stop']}, hard_fail {rc.get('hard_fail')}", misses)
+    statuses = {t["figure"]: t["status"] for t in rc["turns"]}
+    check(statuses == {A: "cancelled_by_hard_fail", B: "failed", C: "cancelled_by_hard_fail",
+                       D: "failed"}, f"round_complete statuses {statuses}", misses)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        show_ring.main([str(run_dir)])
+    text = out.getvalue()
+    for line in (f"seat 1  {probe.NAMES[A]}  — CANCELLED (by hard fail)",
+                 f"seat 2  {probe.NAMES[B]}  — FAILED (contribution_invalid)",
+                 f"seat 3  {probe.NAMES[C]}  — CANCELLED (by hard fail)",
+                 f"seat 4  {probe.NAMES[D]}  — FAILED (contribution_invalid)"):
+        check(line in text, f"show_ring lacks {line!r}", misses)
+    check("FAILED (None)" not in text, "show_ring prints FAILED (None)", misses)
+    check("STOP CHECK  not run (hard fail)" in text, "show_ring lacks the not-run stop", misses)
+    return run_dir, misses
+
+
 CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("2  what a seat sees (and never sees)", case_2),
          ("3  consulted_oracle from the record, not the text", case_3),
@@ -510,7 +560,8 @@ CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("11 second-hand term: turn → bridge", case_11),
          ("12 timeout per role: Editor 600, figure 180", case_12),
          ("13 show_ring on case 5's trace", case_13),
-         ("14 abort mid-round: in-flight turn cancelled", case_14)]
+         ("14 abort mid-round: in-flight turn cancelled", case_14),
+         ("15 round 1 hard fail: cancelled ≠ failed", case_15)]
 
 
 async def offline() -> int:

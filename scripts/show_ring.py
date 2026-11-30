@@ -38,6 +38,9 @@ def wrap(label: str, text: str, indent: int = 6) -> str:
 
 def print_turn(turn: dict, registered: set[str], full: bool) -> None:
     head = f"  seat {turn['seat']}  {turn['speaker']}"
+    if turn["outcome"] == "cancelled_by_hard_fail":
+        print(f"{head}  — CANCELLED (by hard fail)")
+        return
     if turn["outcome"] != "contributed":
         print(f"{head}  — FAILED ({turn.get('failure_class')})")
         for n in turn.get("notices", []):
@@ -82,7 +85,10 @@ def print_turn(turn: dict, registered: set[str], full: bool) -> None:
         print(wrap("notice", f"{n['kind']} · {n['figure']} · {n['ref']} · {n['reason']}"))
 
 
-def print_stop(stop: dict) -> None:
+def print_stop(stop: dict | None) -> None:
+    if stop is None:
+        print("  STOP CHECK  not run (hard fail)")
+        return
     print(f"  STOP CHECK  {stop['decision']} · {stop['reason']}")
     print(wrap("votes", ", ".join(f"{f}: {v}" for f, v in stop["votes"].items())))
     blockers = ", ".join(f"{b['kind']} {b['id']} ({b['from']} → {b['to']})"
