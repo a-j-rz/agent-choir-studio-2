@@ -15,12 +15,14 @@ cancelled, a `finally` cancels any lane still pending — or an aborted run keep
 
 import asyncio
 import json
-from typing import Any, NamedTuple
+import time
+from typing import Any, Awaitable, Callable, NamedTuple
 
 from choir.contribution import ContributionInvalid
 from choir.figure_turn import RoundTripCapReached, figure_turn
+from choir.ring_turn import RingTurnInvalid
 from core.llm import TransientExhausted
-from core.trace import RunTrace
+from core.trace import LaneTrace, RunTrace
 from host.records import ChoirInput
 from retrieval import vectors
 
@@ -42,6 +44,8 @@ def classify(error: BaseException) -> str:
         return "transient_exhausted"
     if isinstance(error, ContributionInvalid):
         return "contribution_invalid"
+    if isinstance(error, RingTurnInvalid):
+        return "ring_turn_invalid"
     if isinstance(error, RoundTripCapReached):
         return "round_trip_cap"
     if isinstance(error, FileNotFoundError):  # includes vectors.CorpusUnavailable
@@ -49,13 +53,16 @@ def classify(error: BaseException) -> str:
     return "other"
 
 
-async def _lane(trace: RunTrace, figure_id: str, choir_input: ChoirInput, condition: str,
-                model) -> dict[str, Any]:
-    """One figure's turn. Returns its result; never raises, except when cancelled."""
+async def _lane(trace: RunTrace, figure_id: str,
+                turn: Callable[[LaneTrace], Awaitable[dict[str, Any]]]) -> dict[str, Any]:
+    """One figure's turn (`turn(lane)`). Returns its result, with the turn's wall time;
+    never raises, except when cancelled. Token-ring runs its sequential turns through it too."""
     lane = trace.for_figure(figure_id)
+    started = time.monotonic()
     try:
-        result = await figure_turn(lane, choir_input, condition, model)
-        return {"figure_id": figure_id, "outcome": "contributed", "result": result}
+        result = await turn(lane)
+        return {"figure_id": figure_id, "outcome": "contributed", "result": result,
+                "latency_s": round(time.monotonic() - started, 3)}
     except asyncio.CancelledError as cancel:
         reason = str(cancel.args[0]) if cancel.args else "cancelled"
         try:
@@ -67,7 +74,7 @@ async def _lane(trace: RunTrace, figure_id: str, choir_input: ChoirInput, condit
         failure = classify(error)
         lane.emit("figure_failed", "figure", {"failure_class": failure, "error": repr(error)})
         return {"figure_id": figure_id, "outcome": "failed", "failure_class": failure,
-                "error": repr(error)}
+                "error": repr(error), "latency_s": round(time.monotonic() - started, 3)}
 
 
 def _lane_costs(trace: RunTrace) -> dict[str, dict[str, Any]]:
@@ -93,7 +100,8 @@ def _lane_costs(trace: RunTrace) -> dict[str, dict[str, Any]]:
 
 
 def _baseline(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
-              lanes: dict[str, dict[str, Any]], run_outcome: str) -> dict[str, Any]:
+              lanes: dict[str, dict[str, Any]], run_outcome: str,
+              topology: str = "hub_and_spoke") -> dict[str, Any]:
     costs = _lane_costs(trace)
     figures = []
     for figure_id in cast:
@@ -110,16 +118,18 @@ def _baseline(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
             entry.update({"failure_class": lane.get("failure_class"), "error": lane.get("error")})
         figures.append(entry)
     return {"schema_version": BASELINE_SCHEMA_VERSION, "run_id": trace.run_id,
-            "topology": "hub_and_spoke", "choir_input": choir_input.model_dump(),
+            "topology": topology, "choir_input": choir_input.model_dump(),
             "cast": list(cast), "figures": figures, "run_outcome": run_outcome}
 
 
-async def hub_and_spoke(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
-                        condition: str = "A") -> ChoirResult:
-    trace.annotate("condition", condition)
-    model = await vectors.on_model(vectors.get_model)
-    tasks = {asyncio.create_task(_lane(trace, fid, choir_input, condition, model),
-                                 name=f"lane:{fid}"): fid for fid in cast}
+async def run_lanes(trace: RunTrace, choir_input: ChoirInput, cast: list[str], condition: str,
+                    model, oracle_cast: list[str] | None = None) -> dict[str, dict[str, Any]]:
+    """The four blind turns at once, one lane each; a second failure cancels the rest. Shared by
+    hub-and-spoke and token-ring's round 1. oracle_cast: token-ring's cast, for redaction."""
+    def turn(lane):
+        return figure_turn(lane, choir_input, condition, model, oracle_cast=oracle_cast)
+    tasks = {asyncio.create_task(_lane(trace, fid, turn), name=f"lane:{fid}"): fid
+             for fid in cast}
     lanes: dict[str, dict[str, Any]] = {}
     try:
         pending = set(tasks)
@@ -146,6 +156,14 @@ async def hub_and_spoke(trace: RunTrace, choir_input: ChoirInput, cast: list[str
         for task in tasks:
             if not task.done():
                 task.cancel("run cancelled while lanes were running")
+    return lanes
+
+
+async def hub_and_spoke(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
+                        condition: str = "A") -> ChoirResult:
+    trace.annotate("condition", condition)
+    model = await vectors.on_model(vectors.get_model)
+    lanes = await run_lanes(trace, choir_input, cast, condition, model)
 
     failed = [fid for fid in cast if lanes[fid]["outcome"] == "failed"]
     run_outcome = "complete" if not failed else "degraded" if len(failed) == 1 else "hard_fail"

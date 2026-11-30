@@ -2,10 +2,17 @@
 
 List A: post-horizon terms the figure actually used (find_breaches over its contribution).
 List B: the sanctioned channels that could account for each — the question, an Oracle answer
-the figure received, or a passage it opened. A term in A with no channel in B is a candidate
-hard breach: `unbridged`. These are signals, not verdicts.
+the figure received, or a passage it opened; under token-ring (Decisions L5(2)) also each
+transcript turn the figure was shown (`turn:{round}.{seat}:{figure}`) and its own bridges from
+earlier rounds (`oracle:{round}.{number}`), so a second-hand term chains to the turn it came
+from, whose own reconciliation chains to a bridge. A term in A with no channel in B is a
+candidate hard breach: `unbridged`. These are signals, not verdicts.
+
+The text reconciled is ring.said_text, for every turn in both topologies: exactly what the
+transcript shows, so anything a seat is shown was reconciled where it was written (6b, owner).
 """
 
+from choir.ring import said_text
 from epistemic.horizon import find_breaches, term_stems
 from retrieval.bm25 import analyse
 
@@ -14,11 +21,10 @@ METHOD = ("Term matching by stem, on mapped lineages only. Markers (old words in
 ANSWERED = ("bridged", "cannot_bridge")
 
 
-def figure_text(contribution) -> str:
-    """Everything the figure asserted: position, reasoning, extrapolation, citation supports."""
-    parts = [contribution.position, contribution.reasoning, *contribution.extrapolation,
-             *(c.supports for c in contribution.citations)]
-    return "\n".join(parts)
+def figure_text(turn) -> str:
+    """Everything the figure said: ring.said_text, what the transcript shows (6b). Before 6b it
+    left out the insufficiency fields."""
+    return said_text(turn)
 
 
 def _stems(text):
@@ -30,9 +36,12 @@ def _occurs(seq, stems):
     return n > 0 and any(stems[i:i + n] == seq for i in range(len(stems) - n + 1))
 
 
-def reconcile(contribution, question, oracle_requests, opened_passages, compiled) -> dict:
-    """oracle_requests: the Oracle binding's state(); opened_passages: [(passage_id, text)]."""
-    text = figure_text(contribution)
+def reconcile(turn, question, oracle_requests, opened_passages, compiled, transcript=(),
+              prior_bridges=()) -> dict:
+    """oracle_requests: the Oracle binding's state(); opened_passages: [(passage_id, text)];
+    transcript: [(key, said text)] of the turns shown; prior_bridges: the figure's own earlier
+    request records, each with its `round`. Both default empty: hub-and-spoke is unchanged."""
+    text = figure_text(turn)
     text_stems = _stems(text)
     answered = [r for r in oracle_requests if r.get("outcome") in ANSWERED]
 
@@ -42,6 +51,12 @@ def reconcile(contribution, question, oracle_requests, opened_passages, compiled
                          _stems(r["answer"]["explanation"]), _stems(r["concept"])))
     for passage_id, passage_text in opened_passages:
         channels.append((f"passage:{passage_id}", _stems(passage_text)))
+    for key, said in transcript:
+        channels.append((key, _stems(said)))
+    for r in prior_bridges:
+        if r.get("outcome") in ANSWERED:
+            channels.append((f"oracle:{r['round']}.{r['number']}",
+                             _stems(r["answer"]["explanation"]), _stems(r["concept"])))
 
     hits = []
     for hit in find_breaches(text, compiled):

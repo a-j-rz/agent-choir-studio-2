@@ -1,8 +1,9 @@
 """A deliberation run: the Host, then the Choir in the topology the Host's score chose (K1, K9).
 
     host_decide → not proceed: the Host's outcome, as host_run returns it
-                → token_ring: topology_not_built, run complete (Phase 6; never a silent
-                  hub-and-spoke — there is no threshold override)
+                → token_ring: the ring (rounds, the stop), then outcome editor_not_built: the
+                  token-ring Editor is 6c's, and a ring never falls back to the hub-and-spoke
+                  Editor (6b)
                 → hub_and_spoke: four lanes over the cast, then the independent baseline,
                   then the Editor (K10): it runs on a complete or degraded Choir, never after
                   a Choir hard fail (which has already raised) or an unbuilt topology
@@ -18,6 +19,7 @@ from typing import Any
 
 from choir.editor import run_editor
 from choir.hub_and_spoke import hub_and_spoke
+from choir.token_ring import token_ring
 from core.pause import ask_user
 from core.trace import RunTrace
 from epistemic import horizon
@@ -58,15 +60,14 @@ async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
     if decision.choir_input is None:
         return decision.returned
     scoring = decision.scored.scoring
-    if scoring.topology == "token_ring":
-        trace.emit("topology_not_built", "system", {"topology": scoring.topology,
-                                                    "rule": scoring.rule})
-        trace.annotate("outcome", "topology_not_built")
-        return {**decision.returned, "outcome": "topology_not_built"}
+    cast = list(decision.cast.record.output.selected)
     if ask is not None and decision.triaged.output.factual_posture in ("normative", "mixed"):
         await ask("view", {"question": VIEW_QUESTION})  # recorded in the trace; no seat reads it
-    choir = await hub_and_spoke(trace, decision.choir_input,
-                                list(decision.cast.record.output.selected), condition)
+    if scoring.topology == "token_ring":
+        ring = await token_ring(trace, decision.choir_input, cast, condition)
+        trace.annotate("outcome", "editor_not_built")
+        return {**decision.returned, "choir": ring.summary, "outcome": "editor_not_built"}
+    choir = await hub_and_spoke(trace, decision.choir_input, cast, condition)
     names = {f.figure_id: f.name for f in load_roster()}
     editor = await run_editor(trace, decision.choir_input, decision.record, choir, names,
                               degraded=choir.summary["run_outcome"] == "degraded")

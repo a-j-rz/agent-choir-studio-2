@@ -22,13 +22,15 @@ RunStatus = Literal["complete", "failed", "aborted"]
 BASELINE_FILE = "baseline.json"
 EDITOR_INPUT_FILE = "editor_input.json"
 EDITOR_OUTPUT_FILE = "editor_output.json"
+RING_FILE = "ring.json"
 
 # summary.json's own shape version, separate from the event schema (core.events).
+# 7: config gains calls.role_timeout_s and oracle.concept_max_words (6b).
 # 6: config gains pause (5e: the in-run pause timeout).
 # 5: config gains calls (5a: timeout and retry waits).
 # 4: annotations (3c). 3: config gains oracle (3b). 2: config nested as {roles, embedding, retrieval} (2e).
 # 1: config was {role: ...} flat.
-SUMMARY_SCHEMA_VERSION = "6"
+SUMMARY_SCHEMA_VERSION = "7"
 
 
 def new_run_id(now: datetime) -> str:
@@ -120,6 +122,11 @@ class RunTrace:
         """Write baseline.json once; return (file name, SHA-256). A second call raises."""
         data = (json.dumps(obj, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
         return self._write_once(BASELINE_FILE, data)
+
+    def write_ring(self, obj: Any) -> tuple[str, str]:
+        """Write ring.json once (6b): every turn, notice and stop record; return (name, SHA-256)."""
+        data = (json.dumps(obj, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        return self._write_once(RING_FILE, data)
 
     def write_editor_input(self, text: str) -> tuple[str, str]:
         """Write the frozen Editor input, exactly this text, once (Decisions K10)."""

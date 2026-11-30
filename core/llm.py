@@ -22,7 +22,7 @@ import openai
 from openai import AsyncOpenAI
 from pydantic import BaseModel
 
-from core.config import CALLS, ModelPrice, RoleConfig, price_for, role_config
+from core.config import CALLS, ModelPrice, RoleConfig, price_for, role_config, timeout_for
 from core.events import utc_iso
 from core.trace import RunTrace
 
@@ -84,11 +84,14 @@ def _retry_wait(error: Exception) -> tuple[float, str]:
     return CALLS.retry_wait_s, "config"
 
 
-async def _create(client, request: dict[str, Any], trace: RunTrace, role: str, trip: int):
-    """The request, with one logged retry on a transient error. Raises after logging."""
+async def _create(client, request: dict[str, Any], trace: RunTrace, role: str, trip: int,
+                  timeout: float):
+    """The request, with one logged retry on a transient error. Raises after logging.
+    `timeout` is the client's per-request option (the role's, Decisions L5(4)): not part of the
+    request body, so raw/ records it on the round_trip event instead."""
     for attempt in (1, 2):
         try:
-            return await client.responses.with_raw_response.create(**request)
+            return await client.responses.with_raw_response.create(**request, timeout=timeout)
         except Exception as error:
             transient = _is_transient(error)
             if transient and attempt == 1:
@@ -157,6 +160,7 @@ async def call_model(
         raise ValueError(f"max_round_trips must be at least 1, got {max_round_trips}")
     cfg = config if config is not None else role_config(role)  # an override: model, effort, price
     price = price_for(cfg.model)
+    timeout = timeout_for(role)
     client = get_client()
     items = list(input_items)  # our own copy: the caller's list is never mutated
     totals = dict(input=0, cached=0, cache_write=0, output=0, reasoning=0)
@@ -174,7 +178,7 @@ async def call_model(
             request["text"] = {"format": text_format}  # part of the request, so raw/ records it
         started_at = utc_iso()
         t0 = time.monotonic()
-        raw = await _create(client, request, trace, role, trip)
+        raw = await _create(client, request, trace, role, trip, timeout)
         latency_s = round(time.monotonic() - t0, 3)
         body = json.loads(raw.text)  # the HTTP body exactly as returned
         response = raw.parse()  # the SDK's typed view of the same body
@@ -211,6 +215,7 @@ async def call_model(
                 "reasoning_tokens": reasoning,
                 "tool_calls_requested": requested,
                 "est_cost_usd": round(trip_cost, 8),  # 8 dp: hides float noise, keeps every real digit
+                "timeout_s": timeout,
                 "raw_file": raw_file,
             },
         )

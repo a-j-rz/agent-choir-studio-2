@@ -1,5 +1,6 @@
 """One figure turn: the figure searches its own corpus, may ask the Oracle, then returns a cited
-contribution.
+contribution. In token-ring rounds 2–4, `ring_figure_turn` is the same turn with a different input
+(what the seat is shown: Decisions L1, L4(3)) and RingTurn as the format (L2).
 
 The turn receives a lane (`trace.for_figure(id)`) and a ChoirInput: the canonical question, and
 nothing else from the Host (Decisions J4, K9). Every event it emits carries role "figure" and
@@ -11,14 +12,17 @@ with, a block listing what the figure's own world understood where it touches on
 """
 
 import asyncio
+import hashlib
+import json
 from pathlib import Path
 import re
 import time
-from typing import Any, Literal
+from typing import Any, Literal, NamedTuple
 
 from choir import oracle
 from choir.contribution import TEXT_FORMAT, ContributionInvalid, parse_contribution
 from choir.reconcile import reconcile
+from choir.ring_turn import TEXT_FORMAT as RING_TEXT_FORMAT, RingTurnInvalid, parse_ring_turn
 from core.config import ORACLE, RETRIEVAL
 from core.llm import call_model
 from core.trace import LaneTrace
@@ -28,6 +32,7 @@ from retrieval import hybrid, vectors
 from retrieval.tools import bind_corpus_tools
 
 PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "figure_standin.md"
+RING_PROMPT = PROMPT.parent / "figure_ring.md"  # a 6b placeholder, replaced in 6c
 MAX_ROUND_TRIPS = 10
 ROLE = "figure"  # the seat; the lane says which figure
 Condition = Literal["A", "B"]
@@ -46,10 +51,11 @@ def horizon_block(ctx) -> str:
     return "What your own world understood, where it touches on later things:\n" + "\n".join(lines)
 
 
-def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition) -> str:
+def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: str = "") -> str:
     """The stand-in prompt, filled from the Manifest, profile and config. Missing keys raise.
+    `appendix` (a ring turn: figure_ring.md) is added after it, before the guard.
 
-    Guard: the filled prompt must contain no breach term — it never hands the figure modern
+    Guard: the combined prompt must contain no breach term — it never hands the figure modern
     vocabulary. Raises naming the hits.
     """
     if condition not in ("A", "B"):
@@ -68,6 +74,8 @@ def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition) -> str:
         horizon_block=horizon_block(ctx) if condition == "B" else "",
     )
     text = re.sub(r"\n{3,}", "\n\n", text)  # condition A: no empty block left behind
+    if appendix:
+        text = text.rstrip("\n") + "\n\n" + appendix
     hits = find_breaches(text, ctx["compiled"])
     if hits:
         raise RuntimeError(f"figure prompt carries breach terms: "
@@ -133,35 +141,124 @@ class RoundTripCapReached(Exception):
     """The turn hit its round-trip cap before answering. Checked before parsing."""
 
 
+class SeatView(NamedTuple):
+    """What the runner hands a ring turn (rounds 2–4): what the seat is shown, and its channels."""
+
+    round: int
+    seat: int
+    transcript: list[dict[str, Any]]  # every earlier turn: said fields, locators, consulted_oracle
+    oracle_answers: list[dict[str, Any]]  # its own, each {round, number, concept, returned}
+    obligations: dict[str, Any]  # registry.obligations_for(figure)
+    transcript_channels: list[tuple[str, str]]  # [(turn:{round}.{seat}:{figure}, said text)]
+    carried: list[dict[str, Any]]  # its own earlier answered request records, each with round
+    first_number: int  # its next Oracle request number; numbering continues across rounds
+    cast: list[str]  # every cast member's name is redacted for the Oracle (L4(1))
+
+
+def compose_ring_input(question: str, view: SeatView) -> list[dict[str, Any]]:
+    """A ring turn's input items, in order: the question (as round 1), then three JSON documents
+    (neutral structure; 6c owns the wording): the transcript, its own Oracle answers, its
+    obligations."""
+    def doc(obj):
+        return {"role": "user", "content": json.dumps(obj, ensure_ascii=False)}
+    return [{"role": "user", "content": question},
+            doc({"transcript": view.transcript}),
+            doc({"your_oracle_answers": view.oracle_answers}),
+            doc({"your_obligations": view.obligations})]
+
+
+def view_sha256(composed: dict[str, Any]) -> str:
+    """SHA-256 of {instructions, input}, serialised deterministically (sorted keys, compact)."""
+    text = json.dumps(composed, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+async def _load(lane: LaneTrace, model):
+    """The figure's corpus and Oracle context, off the event loop (K9). Returns load_ms too."""
+    started = time.perf_counter()
+    # The figure load touches the embedding model (length check, cache read): its one owner.
+    figure = await vectors.on_model(hybrid.load_figure, lane.figure_id, model, allow_build=False)
+    ctx = await asyncio.to_thread(oracle.load_context, lane.figure_id)  # no model; stemmer per thread
+    # Includes queueing for the model owner: it measures the lane's wait, not disk time.
+    return figure, ctx, round((time.perf_counter() - started) * 1000, 1)
+
+
+def _bind(lane, figure, model, ctx, condition, load_ms, round=None, **oracle_kwargs):
+    corpus_schemas, corpus_handlers, turn_state = bind_corpus_tools(figure, model, lane)
+    oracle_schema, ask_oracle, oracle_state = oracle.bind_oracle(lane.figure_id, lane, ctx=ctx,
+                                                                 **oracle_kwargs)
+    schemas = [*corpus_schemas, oracle_schema]
+    handlers = {**corpus_handlers, "ask_oracle": ask_oracle}  # budgets stay independent
+    lane.emit("figure_bound", ROLE, {
+        "figure_id": lane.figure_id, "condition": condition, "chunks": len(figure["chunks"]),
+        "chunks_sha256": figure["vectors"]["meta"]["chunks_sha256"],
+        "vector_cache": figure["cache"]["status"], "load_ms": load_ms,
+        "horizon_sha256": ctx["compiled"]["sources_sha256"],
+        "tools": [s["name"] for s in schemas],
+        "budgets": {"searches": RETRIEVAL.searches_per_turn, "opens": RETRIEVAL.opens_per_turn,
+                    "oracle_requests": ORACLE.requests_per_turn}}, round=round)
+    return schemas, handlers, turn_state, oracle_state
+
+
+def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, turn_state,
+            oracle_state, key, round=None, transcript=(), prior_bridges=()) -> dict[str, Any]:
+    """After a valid turn: the citation check, the reconciliation, and the result."""
+    check = citation_check(turn, turn_state(), figure, extra_items)
+    lane.emit("citation_check", ROLE, check, round=round)
+
+    state, requests = turn_state(), oracle_state()
+    chunks = {c["chunk_id"]: c["text"] for c in figure["chunks"]}
+    opened = [(pid, chunks[pid]) for pid in dict.fromkeys(o["passage_id"] for o in state["opens"])]
+    reconciliation = reconcile(turn, question, requests, opened, ctx["compiled"],
+                               transcript=transcript, prior_bridges=prior_bridges)
+    lane.emit("horizon_reconciliation", ROLE, {"condition": condition, **reconciliation},
+              round=round)
+
+    oracle_cost = round_8(sum(r.get("cost_usd", 0.0) for r in requests))
+    return {
+        "figure_id": lane.figure_id, "canonical_question": question, "condition": condition,
+        "status": turn.status, "stop_reason": result.stop_reason,
+        "round_trips": result.round_trips, "input_tokens": result.input_tokens,
+        "output_tokens": result.output_tokens, "reasoning_tokens": result.reasoning_tokens,
+        "searches_used": len(state["searches"]),
+        "oracle_requests_used": sum(r["outcome"] != "refused" for r in requests),
+        "figure_cost_usd": result.cost_usd, "oracle_cost_usd": oracle_cost,
+        "cost_usd": round_8(result.cost_usd + oracle_cost),
+        # For the independent baseline (K9): ids and query strings only, never passage text.
+        key: turn.model_dump(),
+        "check_flags": {k: check[k] for k in ("declared_without_search",
+                                              "grounded_without_citations")},
+        "search_queries": [s["query"] for s in state["searches"]],
+        "opened": list(dict.fromkeys(o["passage_id"] for o in state["opens"])),
+        "cited": check["cited"],
+        "oracle_bridges": [{"number": r["number"], "concept": r["concept"],
+                            "returned": r["returned"]} for r in requests],
+        # In memory: the Oracle binding's full records, for consulted_oracle and carried bridges.
+        "oracle_requests": requests,
+        # For the Editor input only, never the baseline (K10): cited passages in full.
+        "editor_passages": editor_passages(turn, figure),
+    }
+
+
+def round_8(value: float) -> float:
+    return round(value, 8)
+
+
 async def figure_turn(
     lane: LaneTrace,
     choir_input: ChoirInput,
     condition: Condition,
     model,
     max_round_trips: int = MAX_ROUND_TRIPS,
+    oracle_cast: list[str] | None = None,
 ) -> dict[str, Any]:
+    """Round 1 in both topologies (blind). oracle_cast: token-ring's cast, for redaction."""
     figure_id = lane.figure_id
     question = choir_input.canonical_question  # the only thing from the Host that reaches here
-    # Loads off the event loop, so four lanes don't stall it (K9).
-    started = time.perf_counter()
-    # The figure load touches the embedding model (length check, cache read): its one owner.
-    figure = await vectors.on_model(hybrid.load_figure, figure_id, model, allow_build=False)
-    ctx = await asyncio.to_thread(oracle.load_context, figure_id)  # no model; stemmer per thread
-    # Includes queueing for the model owner: it measures the lane's wait, not disk time.
-    load_ms = round((time.perf_counter() - started) * 1000, 1)
+    figure, ctx, load_ms = await _load(lane, model)
     instructions = fill_prompt(figure["manifest"], ctx, condition)  # guard runs here
-    corpus_schemas, corpus_handlers, turn_state = bind_corpus_tools(figure, model, lane)
-    oracle_schema, ask_oracle, oracle_state = oracle.bind_oracle(figure_id, lane, ctx=ctx)
-    schemas = [*corpus_schemas, oracle_schema]
-    handlers = {**corpus_handlers, "ask_oracle": ask_oracle}  # budgets stay independent
-    lane.emit("figure_bound", ROLE, {
-        "figure_id": figure_id, "condition": condition, "chunks": len(figure["chunks"]),
-        "chunks_sha256": figure["vectors"]["meta"]["chunks_sha256"],
-        "vector_cache": figure["cache"]["status"], "load_ms": load_ms,
-        "horizon_sha256": ctx["compiled"]["sources_sha256"],
-        "tools": [s["name"] for s in schemas],
-        "budgets": {"searches": RETRIEVAL.searches_per_turn, "opens": RETRIEVAL.opens_per_turn,
-                    "oracle_requests": ORACLE.requests_per_turn}})
+    schemas, handlers, turn_state, oracle_state = _bind(lane, figure, model, ctx, condition,
+                                                        load_ms, cast=oracle_cast)
 
     result = await call_model(
         role="figure",
@@ -183,37 +280,65 @@ async def figure_turn(
             "reason": error.reason, "stop_reason": result.stop_reason,
             "message_texts": result.message_texts, "errors": error.errors})
         raise
-
-    check = citation_check(contribution, turn_state(), figure, extra_items)
     lane.emit("contribution", ROLE, {
         "contribution": contribution.model_dump(), "stop_reason": result.stop_reason})
-    lane.emit("citation_check", ROLE, check)
+    return _settle(lane, contribution, result, figure, ctx, question, condition, extra_items,
+                   turn_state, oracle_state, "contribution")
 
-    state, requests = turn_state(), oracle_state()
-    chunks = {c["chunk_id"]: c["text"] for c in figure["chunks"]}
-    opened = [(pid, chunks[pid]) for pid in dict.fromkeys(o["passage_id"] for o in state["opens"])]
-    reconciliation = reconcile(contribution, question, requests, opened, ctx["compiled"])
-    lane.emit("horizon_reconciliation", ROLE, {"condition": condition, **reconciliation})
 
-    oracle_cost = round(sum(r.get("cost_usd", 0.0) for r in requests), 8)
-    return {
-        "figure_id": figure_id, "canonical_question": question, "condition": condition,
-        "status": contribution.status, "stop_reason": result.stop_reason,
-        "round_trips": result.round_trips, "input_tokens": result.input_tokens,
-        "output_tokens": result.output_tokens, "reasoning_tokens": result.reasoning_tokens,
-        "searches_used": len(state["searches"]),
-        "oracle_requests_used": sum(r["outcome"] != "refused" for r in requests),
-        "figure_cost_usd": result.cost_usd, "oracle_cost_usd": oracle_cost,
-        "cost_usd": round(result.cost_usd + oracle_cost, 8),
-        # For the independent baseline (K9): ids and query strings only, never passage text.
-        "contribution": contribution.model_dump(),
-        "check_flags": {k: check[k] for k in ("declared_without_search",
-                                              "grounded_without_citations")},
-        "search_queries": [s["query"] for s in state["searches"]],
-        "opened": list(dict.fromkeys(o["passage_id"] for o in state["opens"])),
-        "cited": check["cited"],
-        "oracle_bridges": [{"number": r["number"], "concept": r["concept"],
-                            "returned": r["returned"]} for r in requests],
-        # For the Editor input only, never the baseline (K10): cited passages in full.
-        "editor_passages": editor_passages(contribution, figure),
-    }
+async def ring_figure_turn(
+    lane: LaneTrace,
+    choir_input: ChoirInput,
+    condition: Condition,
+    model,
+    view: SeatView,
+    max_round_trips: int = MAX_ROUND_TRIPS,
+) -> dict[str, Any]:
+    """A token-ring turn, rounds 2–4: round 1's turn with the seat's view as input and RingTurn
+    as the format. turn_view names the composed input, written to raw first (L5(1))."""
+    figure_id, r = lane.figure_id, view.round
+    question = choir_input.canonical_question
+    figure, ctx, load_ms = await _load(lane, model)
+    instructions = fill_prompt(figure["manifest"], ctx, condition,
+                               appendix=RING_PROMPT.read_text(encoding="utf-8"))  # guard
+    schemas, handlers, turn_state, oracle_state = _bind(
+        lane, figure, model, ctx, condition, load_ms, round=r, cast=view.cast,
+        carried=view.carried, first_number=view.first_number)
+
+    items = compose_ring_input(question, view)
+    composed = {"instructions": instructions, "input": items}
+    # Evidence first, then the event that names it. No `await` between these two.
+    input_file = lane.write_raw(f"turn-view-r{r}", composed)
+    lane.emit("turn_view", ROLE, {
+        "round": r, "seat": view.seat,
+        "transcript_turns": [[t["round"], t["seat"]] for t in view.transcript],
+        "oracle_requests_carried": [a["number"] for a in view.oracle_answers],
+        "obligations": view.obligations, "input_sha256": view_sha256(composed),
+        "input_file": input_file}, round=r)
+
+    result = await call_model(
+        role="figure",
+        instructions=instructions,
+        input_items=items,
+        tools=schemas,
+        handlers=handlers,
+        trace=lane,
+        max_round_trips=max_round_trips,
+        text_format=RING_TEXT_FORMAT,
+    )
+    if result.stop_reason == "round_trip_cap_reached":
+        raise RoundTripCapReached(f"{figure_id}: no answer within {max_round_trips} round trips")
+
+    try:
+        turn, extra_items = parse_ring_turn(result.message_texts)
+    except RingTurnInvalid as error:
+        lane.emit("ring_turn_invalid", ROLE, {
+            "round": r, "seat": view.seat, "reason": error.reason,
+            "stop_reason": result.stop_reason, "message_texts": result.message_texts,
+            "errors": error.errors}, round=r)
+        raise
+    lane.emit("ring_turn", ROLE, {"round": r, "seat": view.seat, "turn": turn.model_dump(),
+                                  "stop_reason": result.stop_reason}, round=r)
+    return _settle(lane, turn, result, figure, ctx, question, condition, extra_items, turn_state,
+                   oracle_state, "turn", round=r, transcript=view.transcript_channels,
+                   prior_bridges=view.carried)

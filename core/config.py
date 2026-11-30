@@ -128,22 +128,30 @@ class OracleConfig(BaseModel):
 
     requests_per_turn: int  # per figure per turn, separate from corpus budgets
     where_encountered_max_chars: int  # the figure's own words, cut to this before sending
+    # A concept is a term, not a question (Decisions L4(2)): longer than this, or with a "?", is
+    # refused before any call. The longest term in the Horizon tree is four words ("High
+    # Commissioner for Refugees", 245 terms); six leaves room without admitting a sentence.
+    concept_max_words: int
 
 
 # The Oracle's per-turn limits (CHOIR_AND_CORPUS §6; System §7).
-ORACLE = OracleConfig(requests_per_turn=3, where_encountered_max_chars=300)
+ORACLE = OracleConfig(requests_per_turn=3, where_encountered_max_chars=300, concept_max_words=6)
 
 
 class CallsConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    timeout_s: float  # per request, passed to the client explicitly
+    timeout_s: float  # per request, passed to the client explicitly: the default for every role
+    role_timeout_s: dict[str, float]  # per-role overrides of timeout_s (Decisions L5(4))
     retry_wait_s: float  # before the one retry, when the error gives no Retry-After
     max_retry_wait_s: float  # a Retry-After longer than this is capped
 
 
 # One logged retry per failed request, for every role (Topology & Steering §14; Decisions K9).
-CALLS = CallsConfig(timeout_s=180, retry_wait_s=2, max_retry_wait_s=30)
+# The Editor starts at 600 s: 0fe6's took 94.5 s on 12,133 input tokens, and a ring's input is
+# several times that (L5(4)).
+CALLS = CallsConfig(timeout_s=180, role_timeout_s={"editor": 600}, retry_wait_s=2,
+                    max_retry_wait_s=30)
 
 
 class PauseConfig(BaseModel):
@@ -164,6 +172,11 @@ def role_config(role: str) -> RoleConfig:
         raise KeyError(f"unknown role {role!r}; known roles: {', '.join(ROLES)}") from None
 
 
+def timeout_for(role: str) -> float:
+    """The request timeout for one role: its override, else the default."""
+    return CALLS.role_timeout_s.get(role, CALLS.timeout_s)
+
+
 def price_for(model: str) -> ModelPrice:
     """The price of one model. A model with no price raises; cost is never silently zero."""
     try:
@@ -175,6 +188,8 @@ def price_for(model: str) -> ModelPrice:
 # Every role must have a price, checked at import: a promoted seat without one fails here.
 for _role, _cfg in ROLES.items():
     price_for(_cfg.model)
+# An override for a role that does not exist is a typo: fail at import.
+assert set(CALLS.role_timeout_s) <= set(ROLES), set(CALLS.role_timeout_s) - set(ROLES)
 
 
 def config_snapshot() -> dict[str, dict[str, Any]]:

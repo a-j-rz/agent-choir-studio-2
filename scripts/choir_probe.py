@@ -216,6 +216,15 @@ def cast_out(marcus_weak=False):
     return {"candidate_assessments": assessments, "selected": CAST,
             "panel_diversity": "probe", "panel_redundancy": "probe", "panel_tension": "probe",
             "near_misses": []}
+def ring_turn_default():
+    """A ring turn (rounds 2–4, 6b) that declares no material change: the ring stops at round 2."""
+    return {"answer": None, "status": "grounded", "position": "I hold my position.",
+            "reasoning": "Nothing said this round moves me.", "citations": [],
+            "extrapolation": [], "insufficiency": None, "declarations": ["no_material_change"],
+            "change_reasons": [], "withdrawals": [], "stances": [], "question": None,
+            "challenges": [], "challenge_moves": []}
+
+
 ORACLE_ANSWER = {"status": "bridged", "explanation": "A thing a traveller carries.",
                  "anchors": ["couriers"], "left_out": []}
 
@@ -360,7 +369,7 @@ class FakeResponses:
     async def _create(self, **request):
         fmt = request["text"]["format"]["name"]
         fid = None
-        if fmt in ("contribution",):
+        if fmt in ("contribution", "ring_turn"):
             author = re.search(r"You are (.+?)\. You answer", request["instructions"]).group(1)
             fid = next(f for f, n in NAMES.items() if n == author)
         elif fmt == "oracle_answer":
@@ -386,6 +395,8 @@ class FakeResponses:
             output = [message(ORACLE_ANSWER)]
         elif fmt == "editor_output":
             output = [message(editor_output(request["input"][0]["content"], SCENARIO.editor))]
+        elif fmt == "ring_turn":
+            output = [message(ring_turn_default())]
         else:
             output = figure_script(SCENARIO.figure.get(fid, "clean"), fid, trip)
         return FakeRaw({"output": output}, request)
@@ -723,16 +734,21 @@ async def case_12():
 
 
 async def case_13():
+    """6b: a token-ring routing runs the ring, then ends editor_not_built (was: 5a's
+    topology_not_built, which is no longer reachable). The ring's own cases are ring_run_probe's."""
     events, error, run_dir, summary = await run_case(Scenario(scores=(2, 2, 1, 0, 0)))
     misses = []
     types = [e.type for e in events]
-    check("topology_not_built" in types, "no topology_not_built", misses)
+    check("topology_not_built" not in types, "topology_not_built on the live path", misses)
     check(summary["status"] == "complete", f"status {summary['status']}", misses)
-    check(summary["annotations"].get("outcome") == "topology_not_built", "outcome", misses)
-    check(not [e for e in events if e.figure], "figure events on a token-ring run", misses)
-    check(not (run_dir / "baseline.json").exists(), "baseline on a token-ring run", misses)
-    nb = next((e for e in events if e.type == "topology_not_built"), None)
-    check(nb and nb.payload["rule"] == "governing total 5 ≥ 5 → token_ring", "rule", misses)
+    check(summary["annotations"].get("outcome") == "editor_not_built",
+          f"outcome {summary['annotations'].get('outcome')}", misses)
+    check(summary["annotations"].get("topology") == "token_ring", "topology annotation", misses)
+    check((baseline(run_dir) or {}).get("topology") == "token_ring", "baseline topology", misses)
+    check((run_dir / "ring.json").exists(), "no ring.json", misses)
+    check(not editor_events(events), f"Editor events {len(editor_events(events))}", misses)
+    rounds = [e.payload["round"] for e in events if e.type == "round_complete"]
+    check(rounds == [1, 2], f"rounds {rounds}", misses)
     return run_dir, misses
 
 
@@ -1155,7 +1171,7 @@ async def offline() -> int:
         await run("10 baseline once, hashed, after lanes", case_10(runs))
         await run("11 abort mid-lane", case_11())
         await run("12 loads off the loop", case_12())
-        await run("13 token-ring → topology_not_built", case_13())
+        await run("13 token-ring → the ring, editor_not_built", case_13())
         await run("14 unbuilt corpus → cannot_access_corpus", case_14())
         await run("15 stemmer under threads", case_15())
         await run("17 null translator → list_my_works", case_17())

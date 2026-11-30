@@ -7,11 +7,15 @@ The Oracle is told the asker's epoch, where the concept sits on its lineage rela
 asker, the concept, and the asker's own words about where they met it — and nothing else: never
 the figure's name, corpus, dossier, or the user's question. Its input is composed here, in code.
 
-Per request, in order: budget → Horizon lookup (deterministic) → truncate the asker's words →
+Per request, in order: the concept check (a term, not a question: Decisions L4(2)) → budget →
+Horizon lookup (deterministic) → truncate the asker's words →
 identity flag on the figure's own words (concept, where_encountered), whose name tokens are then
 replaced with "[name]" in what is sent; the trace keeps the original → identity guarantee on the
 whole composed input after redaction (raises if broken) → write the composed input, emit
 oracle_request → call → parse (H4).
+Under token-ring (Decisions L4) the binding also takes the cast, and redacts every cast member's
+name, not only the asker's; and it is seeded with the figure's own earlier answered requests, so
+`repeat_of` reaches across rounds and numbering continues.
 A technical failure returns an error to the figure and never fails the figure (Topology §14).
 The request gets the same one logged retry as every role (core.llm; Decisions K9): the former
 "no retry" was in fact two silent SDK retries.
@@ -157,6 +161,26 @@ def identity_stems(manifest, figure_id) -> set[str]:
     return {stem for _, stem in analyse(words)}
 
 
+def load_manifest(figure_id):
+    return json.loads((ROOT / "corpora" / figure_id / "manifest.json").read_text(encoding="utf-8"))
+
+
+def cast_name_stems(cast) -> set[str]:
+    """The union of identity_stems over every cast figure (Decisions L4(1))."""
+    return set().union(*(identity_stems(load_manifest(fid), fid) for fid in cast))
+
+
+NOT_A_CONCEPT = ("not_a_concept: name one term, not a question, in at most {n} words, and say "
+                 "where you met it")
+
+
+def not_a_concept(concept) -> str | None:
+    """Why `concept` is not a term (a "?" or too many words), or None. Before budget (L4(2))."""
+    if "?" in concept or len(concept.split()) > ORACLE.concept_max_words:
+        return NOT_A_CONCEPT.format(n=ORACLE.concept_max_words)
+    return None
+
+
 def compose(epoch, concept, look, where):
     """The Oracle's whole input: instructions from prompts/oracle.md, and the concept."""
     lines = []
@@ -195,7 +219,7 @@ def load_context(figure_id):
         raise RuntimeError(f"compiled Horizon for {figure_id} is stale: {stale}")
     compiled = json.loads(horizon.compiled_path(root, figure_id).read_text(encoding="utf-8"))
     _, lineages, profile, _ = horizon.load(root, figure_id)
-    manifest = json.loads((ROOT / "corpora" / figure_id / "manifest.json").read_text(encoding="utf-8"))
+    manifest = load_manifest(figure_id)
     return {"compiled": compiled, "profile": profile,
             "senses": {s.sense_id: s for lin in lineages for s in lin.senses},
             "name_stems": identity_stems(manifest, figure_id)}
@@ -239,21 +263,36 @@ def parse_answer(message_texts):
 ROLE = "oracle"  # the seat; the lane says which figure asked (Decisions K9)
 
 
-def bind_oracle(figure_id, lane, ctx=None):
+def bind_oracle(figure_id, lane, ctx=None, cast=None, carried=(), first_number=1):
     """(tool_schema, async handler, state) for one figure's turn, recorded in its lane.
 
-    Budget lives here only. ctx: an already-loaded load_context(figure_id) (a run loads it in a
-    worker thread); loaded here when not given. Each request record keeps `returned`, exactly
-    what the figure received.
+    Budget lives here only, per turn. ctx: an already-loaded load_context(figure_id) (a run loads
+    it in a worker thread); loaded here when not given. Each request record keeps `returned`,
+    exactly what the figure received.
+    cast: token-ring's cast; every member's name stems are redacted and guarded (L4(1)).
+    carried: the figure's own earlier answered request records, for repeat_of only (L4(3)).
+    first_number: this turn's first request number; numbering continues across rounds.
     """
     if ctx is None:
         ctx = load_context(figure_id)
+    if cast:
+        ctx = {**ctx, "name_stems": ctx["name_stems"] | cast_name_stems(cast)}
     requests = []
+    earlier = [r for r in carried if r.get("outcome") in ("bridged", "cannot_bridge")]
 
     async def ask_oracle(concept, where_encountered):
-        number = len(requests) + 1
+        number = first_number + len(requests)
         used = sum(r["outcome"] != "refused" for r in requests)
         limit = ORACLE.requests_per_turn
+        why = not_a_concept(concept)
+        if why is not None:  # before budget: nothing is spent
+            lane.emit("oracle_request_refused", ROLE, {
+                "number": number, "concept": concept, "reason": "not_a_concept",
+                "detail": why, "requests_used": used})
+            returned = {"error": why}
+            requests.append({"number": number, "concept": concept, "outcome": "refused",
+                             "reason": "not_a_concept", "returned": returned})
+            return returned
         if used >= limit:
             reason = f"oracle budget exhausted ({used}/{limit})"
             lane.emit("oracle_request_refused", ROLE, {
@@ -266,8 +305,8 @@ def bind_oracle(figure_id, lane, ctx=None):
         prep = prepare(concept, where_encountered, ctx)
         composed, look = prep["composed"], prep["lookup"]
         stems = list(horizon.term_stems(concept))
-        repeat_of = next((r["number"] for r in requests if r["outcome"] != "refused"
-                          and r["stems"] == stems), None)
+        repeat_of = next((r["number"] for r in [*earlier, *requests]
+                          if r["outcome"] != "refused" and r["stems"] == stems), None)
 
         record = {"number": number, "concept": concept, "stems": stems, "lookup": look,
                   "where_encountered": prep["where_encountered"], "truncated": prep["truncated"],
