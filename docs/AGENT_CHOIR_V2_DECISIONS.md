@@ -711,6 +711,18 @@ been. Each item is updated with evidence as its slice lands.
   entropy question, now answered directly 3 of 3 (owner: should proceed; Claude: settled physics;
   possibly an effect of "no causes the asker did not raise"), and on whether one of four job
   restatements dropped the stated need to progress. Recorded, not tuned.
+  *Closed 2026-11-30, in 5e (`b0464c6`):* `host_triage.md` v3 (`a60d972a…`, was `d0195313…`):
+  clarify asks one question for every fact only the asker can supply that the answer needs, never
+  values; a new section says an answer or a correction is part of the question, its facts carried as
+  facts and any view left out, and not to ask again unless the answer leaves the question as open as
+  it was. *Live, three clarifies, each one question of facts only:* a job offer
+  (`20261130T131632Z-7bd3`) and the retirement question twice (`20261130T132829Z-3c33`,
+  `20261130T133204Z-61cb`). The asker's facts reached the canonical question as facts. A
+  refusal ("it's just hypothetical") was read as leave to answer the general case: the run proceeded
+  with "a hypothetical mid-life investor", not a second clarify. v3 clarifies where v2 did not: the
+  retirement question went straight through at 12:17 under v2 (scored 4) and asked for facts both
+  times under v3. With the facts, it scored 6; declined, 5. A fuller question scores higher, so
+  hub-and-spoke is reached mostly by under-specified questions (few samples).
 - **K7 — The Editor's input and output.** **RESOLVED 2026-11-26.** *In:* the decision record
   (answer criterion, `would_reject`, cast assessments); the original wording and any clarification
   record, read-only; the four contributions; each cited passage in full with one neighbour each
@@ -745,6 +757,29 @@ been. Each item is updated with evidence as its slice lands.
   analysis of whether a synthesis drifts toward the asker. *Rejected:* persisting a paused run across
   restarts (production hardening); unlimited corrections (cast override by attrition); passing the
   user's view to call 1 (the Phase 4 leak path) or to the Editor (invites pandering).
+  *Built 2026-11-30 (5e, `b0464c6`):* `core/pause.py` holds one open slot per live run; `run_work`
+  registers every run at start and removes it at finish, so nothing outlives a run. `POST
+  /run/{id}/respond` answers it (404 unknown run, 409 wrong kind or answered twice, 422 a malformed
+  answer); the timeout (900 s, in the config snapshot, summary schema 6) aborts the run, recorded as
+  an abort, not a failure. *Owner's decision:* the asker answers in the terminal now
+  (`run_deliberation` interactive, `--auto` for scripts and probes, recording `correction:
+  auto_accepted`), the browser later with the deliberation view. *Rejected:* browser controls now;
+  auto-accept for every command-line run, as first designed (the owner works in the terminal and
+  would never see the boundary). Calls 2 and 3 never see a correction (J2), so it can change only
+  the canonical question, never topology or cast directly. The decision record is schema 4, with a
+  `clarification` field the Editor reads, read-only. Accepted interpretations: no view question on a
+  token-ring routing (the run ends there); an unattended clarify keeps `awaiting_clarification`
+  (J5); a clarify after a correction ends the run `clarification_unresolved`. *Live (each run
+  once):* clarify answered, refused and asked three times (K6); the boundary accepted by Enter four
+  times; token-ring routings show the boundary, then `topology_not_built`. *A slip, and its fix:*
+  the owner typed "that's the question, yes" meaning yes; any typed text was a correction, so calls
+  1–3 re-ran (`7bd3`) and the score moved 5 → 6 on an unchanged question: the Phase 4 scoring noise,
+  here with no correction at all. A typed correction now needs a confirming "y" (`pause_probe` case
+  11, shown failing by mutation). *Not yet exercised live:* a deliberate correction, the view
+  question and the figures after a boundary: all six of the owner's live questions routed to
+  token-ring or were answered directly. Each is proven offline (`pause_probe`, 11 cases; the
+  view-leak, single-clarify, single-boundary, timeout and registry guards each shown failing by
+  mutation).
 - **K9 — The four-figure substrate (slice 5a).** **RESOLVED 2026-11-26**, as design before code.
   *Lanes:* every event carries `role`, the seat that acted (`host`, `figure`, `oracle`, `editor`,
   `system`), and `figure`, whose lane it belongs to (none for Host and Editor); event schema 2. A

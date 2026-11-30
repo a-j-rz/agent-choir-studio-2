@@ -15,8 +15,9 @@ from where it shouldn't have.
 > substrate, the call-1 revision, the Editor), the whole content track (C1–C3: Darwin, Plato and
 > Douglass, each with corpus, Epistemic Horizon and coverage probe; the toolkit slice T), and the
 > first live four-figure runs, the first complete one among them, with the Editor's prompt fixed
-> and checked by replay, and 5d (the Editor model test: no promotion). **Next: 5e (the in-run
-> pause).** See [Build status](#build-status).
+> and checked by replay; 5d (the Editor model test: no promotion); and 5e (the in-run pause:
+> clarify, the correction boundary, "what do you think?"). **Next: the Phase 5 checkpoint, then
+> token-ring (Phase 6).** See [Build status](#build-status).
 
 ---
 
@@ -506,6 +507,7 @@ agent-choir-studio-2/
     config.py            # the one place for each role's model, effort and prices
     llm.py               # call_model(): async, traced tool-call loop on the Responses API
     runner.py            # run lifecycle as a task; relay to browser or terminal
+    pause.py             # the in-run pause: one open slot per live run, answered by respond()
   retrieval/
     bm25.py              # keyword search, every score broken down by term
     vectors.py           # local embeddings: pinned model, length gate, cache, search
@@ -551,7 +553,7 @@ agent-choir-studio-2/
                          # compile_horizon --window, horizon_gate, corpus_survey,
                          # generate_probe_questions, horizon_coverage_probe, oracle_probe,
                          # host_probe, score_stability, choir_probe, editor_smoke,
-                         # run_deliberation, editor_replay, editor_blind
+                         # run_deliberation, editor_replay, editor_blind, pause_probe
   frontend/index.html    # vanilla page: renders any event type, live
   spikes/                # Phase 0 evidence, frozen
     tool_loop.py         # Phase 0 spike: model → tool → model round trip

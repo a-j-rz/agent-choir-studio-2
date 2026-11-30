@@ -310,11 +310,12 @@ decision recorded either way. Also confirm, on the first Editor call that report
 `reasoning_tokens > 0`, that its estimated cost counts reasoning inside output tokens and not on
 top — left open in Phase 1, where the demo task was too easy to make the model reason.
 
-*Plan, agreed 2026-11-26 (Decisions K1–K8). Status 2026-11-30: 5a, 5b and 5c are committed, and
-the content track is complete: C1, the toolkit slice T, C2 and C3, each figure with its corpus,
+*Plan, agreed 2026-11-26 (Decisions K1–K8). Status 2026-11-30: 5a–5e are committed, and the
+content track is complete: C1, the toolkit slice T, C2 and C3, each figure with its corpus,
 Horizon and coverage probe. All four corpora pass the token gate. The first live four-figure
-runs are made, the first complete one among them, and 5d is done (see "First live runs" below);
-next is 5e.* Two tracks meet at the first four-figure run.
+runs are made, the first complete one among them; 5d is done, and 5e's pause is built (see
+"First live runs" below). Next is the Phase 5 checkpoint (below), then Phase 6.* Two tracks meet
+at the first four-figure run.
 
 ```mermaid
 flowchart LR
@@ -331,7 +332,7 @@ flowchart LR
     class C1,TK,C2,C3,A,B,E done
     class RUN done
     class T done
-    class P next
+    class P done
     classDef done fill:#d4edda,stroke:#2e7d32,color:#1b5e20
     classDef next fill:#fff3cd,stroke:#b8860b,color:#5d4200
 ```
@@ -448,6 +449,17 @@ main trace evidence, in one trace. Its reconciliation shows the first live breac
 *5d (2026-11-30):* the Editor model test is done, and the Editor is not promoted (Decisions H1).
 Luna at `max` timed out; Terra and Sol 6.2 were valid on the same frozen input; the owner, reading
 blind, preferred Terra's answer; one sample each, to be revisited on token-ring runs.
+
+*5e (2026-11-30, `b0464c6`):* the in-run pause is built (Decisions K8, K6): clarify, the correction
+boundary and "what do you think?", answered in the terminal. Live, clarify and the boundary worked;
+a deliberate correction, the view question and the figures after a boundary are proven offline only,
+because every live question routed to token-ring or was answered directly. A fuller question scores
+higher, so the clarify that v3 adds pushes questions towards token-ring.
+
+*The Phase 5 checkpoint, next:* where the Detective goes (it has no phase yet); the run report's
+scorecard; `insufficient_corpus_basis`, still undefined (J10), now with evidence: 9 of 12 figure
+turns in the hub-and-spoke runs declared it; the Editor's split audit and synthesis for Phase 6
+(Decisions H1, C3); and a sweep of the owner's kind of questions, which routed to token-ring.
 
 *Parked at C1 (2026-11-27; updated 2026-11-29):*
 
