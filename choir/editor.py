@@ -361,7 +361,14 @@ async def run_editor(trace: RunTrace, choir_input, record, choir_result, names: 
     trace.emit("editor_input", ROLE, {"file": input_file, "sha256": input_sha})
     # Exactly what was written is what is sent: read back, never rebuilt.
     sent = (trace.dir / input_file).read_text(encoding="utf-8")
+    return await call_editor(trace, sent, input_sha, baseline, list(record.cast.would_reject),
+                             degraded)
 
+
+async def call_editor(trace: RunTrace, sent: str, input_sha: str, baseline: dict[str, Any],
+                      would_reject: list[str], degraded: bool) -> dict[str, Any]:
+    """Send one frozen input (`sent`, already written to the trace) to the Editor; record and
+    check. Returns the disposition; raises EditorInvalid. run_editor and the replay use it."""
     prompt, prompt_sha = load_prompt()
     trace.annotate("editor_prompt_sha256", prompt_sha)
     trace.emit("editor_bound", ROLE, {
@@ -389,8 +396,7 @@ async def run_editor(trace: RunTrace, choir_input, record, choir_result, names: 
             errors.append(error.args[0])
             errors.extend(e for e in error.args[1])
     if parsed is not None:
-        violations = check_editor_output(parsed, baseline, list(record.cast.would_reject),
-                                         degraded)
+        violations = check_editor_output(parsed, baseline, would_reject, degraded)
     valid = parsed is not None and not violations
 
     out_file, out_sha = trace.write_editor_output({

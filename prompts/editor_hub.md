@@ -14,7 +14,8 @@ Everything you write must be traceable to the document.
   clarification are included read-only: use them to judge whether the answer meets what was
   asked, never as evidence.
 - `host`: how the question was classified and scored, and how each figure was assessed before
-  the deliberation, including any prediction that a figure's writings would be weak for it.
+  the deliberation. Each figure's `would_reject` records whether the host predicted that its
+  writings would be weak for this question.
 - `figures`: one block per figure. Each holds its outcome and, if it contributed, its
   contribution, its check flags, the searches it ran, every passage it cited (in full, with its
   neighbours marked as context, not cited), and any explanations of modern concepts it received.
@@ -40,9 +41,8 @@ For each figure, in order:
 - `evidence`: for every passage it cited, a `note` on what the passage says, then a `verdict`:
   `supports`, `partly`, `does_not_support`, or `out_of_context` (the neighbours show the passage
   means something else in place).
-- `gate_check`: only where the host predicted this figure's writings would be weak. Give a
-  `reason`, then `borne_out`: whether what the figure found bears that prediction out. Otherwise
-  null.
+- `gate_check`: present exactly when this figure's `would_reject` is true, and null otherwise.
+  Give a `reason`, then `borne_out`: whether what the figure found bears that prediction out.
 - `modern_knowledge`: any claim that relies on modern knowledge the figure was not given by the
   question or a modern explanation. Empty if none.
 

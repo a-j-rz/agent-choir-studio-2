@@ -791,6 +791,24 @@ been. Each item is updated with evidence as its slice lands.
   as support, with an unsupporting passage left to the audit. *Rejected:* waiting for real runs
   (the gap is known; the first expensive runs would only rediscover it); a code check on what the
   fields mean (a form check is what was just met without its substance).
+  *Refined 2026-11-30, on the first live four-figure runs:* both failed check 4, in opposite
+  directions. `20261129T193538Z-d1a3` gave Plato a `gate_check` that `would_reject` (Douglass,
+  Darwin) did not name; `20261130T102223Z-b517` gave none to Marcus and Plato, whom `would_reject`
+  (Marcus, Plato, Darwin) named: three of eight figure entries wrong. The input carried the flag
+  (`host.figures[].would_reject`), but v2 never named it, only "where the host predicted this
+  figure's writings would be weak", so the Editor judged weakness for itself. `editor_hub.md` v3
+  (`9ce76204…`, was `e75fdf7d…`) names the field: `gate_check` is "present exactly when this
+  figure's `would_reject` is true, and null otherwise". Check 4 is unchanged. *Tested by replay:*
+  `scripts/editor_replay.py` sends a run's frozen `editor_input.json` through `call_editor`, the
+  code a run uses, extracted from `run_editor` unchanged (all 19 of `choir_probe`'s Editor cases
+  pass); it refuses before any call unless the file's SHA-256 matches the source's
+  `editor_input` event, shown by mutation. Both replays valid, every check passed: dispositions
+  `insufficient_basis` (`20261130T112551Z-8c02`, $0.0030) and `recommended_conclusion`
+  (`20261130T112647Z-f468`, $0.0047). Two samples, one per input: evidence, not proof. *Lesson:* a
+  check that fails in both directions means the model is not using the signal, not misreading it.
+  *Rejected:* loosening check 4 (the check is right; the prompt was vague); moving the presence
+  rule into code (cleaner, since copying a flag is code's job, but a schema change; the fallback
+  if v3 fails on later runs).
 - **K11 — The toolkit slice (T1–T3).** **RESOLVED 2026-11-28.** Three tools for building a figure,
   committed in `30e009c`, `3a17071` and `193b894`; the procedure they serve is New Figure. *The
   survey reports and never decides:* `scripts/corpus_survey.py` lists candidates per section and

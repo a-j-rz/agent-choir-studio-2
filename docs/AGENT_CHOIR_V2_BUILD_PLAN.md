@@ -310,13 +310,11 @@ decision recorded either way. Also confirm, on the first Editor call that report
 `reasoning_tokens > 0`, that its estimated cost counts reasoning inside output tokens and not on
 top — left open in Phase 1, where the demo task was too easy to make the model reason.
 
-*Plan, agreed 2026-11-26 (Decisions K1–K8). Status 2026-11-29: 5a, 5b and 5c are committed, and
+*Plan, agreed 2026-11-26 (Decisions K1–K8). Status 2026-11-30: 5a, 5b and 5c are committed, and
 the content track is complete: C1, the toolkit slice T, C2 and C3, each figure with its corpus,
-Horizon and coverage probe. All four corpora pass the token gate. Next is the first live
-four-figure run, then 5d and 5e.* Two tracks meet at the first four-figure run. **Before it, an
-entry point:** `deliberation_run` is reached today only from `scripts/choir_probe.py` and
-`scripts/editor_smoke.py`, both on fake figures; no route or script runs a live deliberation, so
-the first run needs one.
+Horizon and coverage probe. All four corpora pass the token gate. The first live four-figure
+runs are made (see "First live runs" below); next are 5d and 5e.* Two tracks meet at the first
+four-figure run.
 
 ```mermaid
 flowchart LR
@@ -331,7 +329,8 @@ flowchart LR
     RUN --> T["5d · Editor model test<br/>offline script"]
     RUN --> P["5e · the pause"]
     class C1,TK,C2,C3,A,B,E done
-    class RUN next
+    class RUN done
+    class T next
     classDef done fill:#d4edda,stroke:#2e7d32,color:#1b5e20
     classDef next fill:#fff3cd,stroke:#b8860b,color:#5d4200
 ```
@@ -412,6 +411,31 @@ recompiled; `horizon_gate --all` 0 hits. Known limit: "refugees" in its 1951 sen
 and is not flagged, one more case for the parked `his`-lookup and marker-level items (Phase 3).
 Two rules wait for their own slice before Jung (figure 7): tradition inheritance, and coexisting
 kinds as separate lineages (K16, K17). C3 is done, and with it the content track.
+
+*First live runs (2026-11-29 and 30):* `scripts/run_deliberation.py` (`0308198`) runs one
+deliberation from the command line, after a no-call `--check` that every built figure loads as a
+lane would. Five runs, each run once and none re-run:
+
+| Question, as asked | Host | Outcome | Calls · cost |
+|---|---|---|---|
+| A path to earning citizenship for immigrants | 8 → token-ring | `topology_not_built` | 3 · $0.0015 |
+| A better-paid job, against being happy, marrying and buying a house | 6 → token-ring | `topology_not_built` | 3 · $0.0019 |
+| Hours of television a day | clarify: asked for age | ends; clarify is terminal until 5e | 1 · $0.0003 |
+| The same, "I am an adult" | 2 → hub-and-spoke | four contributed, all `insufficient_corpus_basis`; Editor invalid (check 4) | 24 · $0.0083 |
+| Is 3% a good annual pay rise | 2 → hub-and-spoke | four contributed: Marcus, Plato and Douglass `grounded`, Darwin `insufficient_corpus_basis`; Editor invalid (check 4) | 24 · $0.0095 |
+
+Both Editor failures were one prompt gap, fixed in `editor_hub.md` v3 and tested by replaying each
+run's frozen Editor input: both valid (Decisions K10). So Phase 5's trace evidence now stands as
+four independent contributions in a live run, and a valid Editor synthesis over that run's frozen
+input by replay; no single run has yet completed end to end with a valid Editor.
+
+- **Contested questions route to token-ring.** Both scored 5 or more, so the panel-worthy
+  questions wait for Phase 6; hub-and-spoke was reached by narrower ones. Two samples.
+- **The cast gate's first live tests (J6).** On the pay rise the Host predicted Marcus, Plato and
+  Darwin weak: Marcus and Plato came back `grounded`, Darwin declared insufficiency.
+- **Every figure asked the Oracle before searching,** in both hub-and-spoke runs (Phase 3's
+  ordering pattern), and every figure turn reasoned for 0 tokens at `low`. "Television" has no
+  lineage: recorded as a Horizon gap.
 
 *Parked at C1 (2026-11-27; updated 2026-11-29):*
 

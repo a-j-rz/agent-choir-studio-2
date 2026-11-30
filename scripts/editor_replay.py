@@ -1,0 +1,141 @@
+"""Replay one run's frozen Editor input through the current Editor prompt: one Editor call.
+
+    python -m scripts.editor_replay <trace_dir> --check   # no model calls
+    python -m scripts.editor_replay <trace_dir>           # live: --check, then one Editor call
+
+An offline script over a frozen input, as Decisions K1 and K10 intend for the Editor model test:
+nothing from a past run enters a run. --check reads the source trace's editor_input.json and
+baseline.json, refuses unless the input's SHA-256 equals the one its editor_input event recorded,
+and derives would_reject (from the input's host.figures) and degraded (from the baseline). A live
+replay is a new traced run: it records editor_replay naming the source, writes the same input
+bytes, and sends them through choir.editor.call_editor, exactly the code a run uses. One call,
+never a retry.
+"""
+
+import argparse
+import asyncio
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+from choir.editor import ROLE, call_editor, load_prompt
+from core.events import Event
+from core.runner import relay
+from core.trace import EDITOR_INPUT_FILE
+
+
+def line(event: Event) -> str:
+    p = event.payload
+    if event.type == "round_trip":
+        d = (f"{p['latency_s']}s · in {p['input_tokens']} / out {p['output_tokens']} "
+             f"(reasoning {p['reasoning_tokens']}) · ${p['est_cost_usd']:.6f}")
+    else:
+        d = json.dumps(p, ensure_ascii=False)[:200]
+    return f"#{event.seq:<3} {event.type:<22} {event.role:<7} {d}"
+
+
+def load_source(source: Path) -> dict | None:
+    """The source run's frozen input and what the replay needs from it, or None after saying why."""
+    paths = {name: source / name for name in (EDITOR_INPUT_FILE, "baseline.json", "events.jsonl")}
+    missing = [name for name, path in paths.items() if not path.is_file()]
+    if missing:
+        print(f"FAIL  {source}: missing {', '.join(missing)}")
+        return None
+    events = [json.loads(l) for l in paths["events.jsonl"].read_text(encoding="utf-8").splitlines()]
+    recorded = [e["payload"]["sha256"] for e in events if e["type"] == "editor_input"]
+    bound = [e["payload"]["prompt_sha256"] for e in events if e["type"] == "editor_bound"]
+    raw = paths[EDITOR_INPUT_FILE].read_bytes()
+    actual = hashlib.sha256(raw).hexdigest()
+    if len(recorded) != 1:
+        print(f"FAIL  {source}: {len(recorded)} editor_input events; exactly one required")
+        return None
+    if actual != recorded[0]:
+        print(f"FAIL  {source}: {EDITOR_INPUT_FILE} SHA-256 mismatch: file {actual}, "
+              f"editor_input event {recorded[0]}")
+        return None
+    text = raw.decode("utf-8")
+    editor_input = json.loads(text)
+    baseline = json.loads(paths["baseline.json"].read_text(encoding="utf-8"))
+    return {"run_id": source.name, "text": text, "sha256": actual, "baseline": baseline,
+            "would_reject": [f["figure_id"] for f in editor_input["host"]["figures"]
+                             if f["would_reject"]],
+            "degraded": baseline["run_outcome"] == "degraded",
+            "source_prompt_sha256": bound[0] if bound else None}
+
+
+def check(source: Path) -> dict | None:
+    """--check: print what a replay would send, then check: ok. No model calls."""
+    loaded = load_source(source)
+    if loaded is None:
+        print("check: FAILED")
+        return None
+    _, prompt_sha = load_prompt()
+    print(f"source run          {loaded['run_id']}")
+    print(f"input sha256        {loaded['sha256']}")
+    print(f"would_reject        {loaded['would_reject']}")
+    print(f"degraded            {loaded['degraded']}")
+    print(f"source prompt       {loaded['source_prompt_sha256']}")
+    print(f"current prompt      {prompt_sha}")
+    print("check: ok")
+    return loaded
+
+
+async def replay(trace, loaded: dict) -> dict:
+    """The run body: record the source, write the same bytes, then the Editor call a run makes."""
+    trace.emit("editor_replay", "system", {
+        "source_run_id": loaded["run_id"], "source_input_sha256": loaded["sha256"],
+        "source_prompt_sha256": loaded["source_prompt_sha256"]})
+    input_file, input_sha = trace.write_editor_input(loaded["text"])
+    assert input_sha == loaded["sha256"], f"written input {input_sha} != source {loaded['sha256']}"
+    trace.emit("editor_input", ROLE, {"file": input_file, "sha256": input_sha})  # as run_editor does
+    sent = (trace.dir / input_file).read_text(encoding="utf-8")
+    return await call_editor(trace, sent, input_sha, loaded["baseline"],
+                             loaded["would_reject"], loaded["degraded"])
+
+
+async def live(source: Path) -> int:
+    loaded = check(source)
+    if loaded is None:
+        print("no replay started: --check failed (0 model calls)")
+        return 1
+    events, error = [], None
+    try:
+        async for event in relay(lambda trace: replay(trace, loaded),
+                                 f"Editor replay of {loaded['run_id']}", render=lambda e: e):
+            print(line(event), flush=True)
+            events.append(event)
+    except Exception as exc:  # the run failed; it is in the trace as run_failed
+        error = repr(exc)
+    if not events:
+        print(f"REPLAY FAILED before any event: {error}")
+        return 1
+    output = next((e.payload for e in events if e.type == "editor_output"), None)
+    invalid = next((e.payload for e in events if e.type == "editor_invalid"), None)
+    synthesis = next((e.payload for e in events if e.type == "editor_synthesis"), None)
+    trips = [e.payload for e in events if e.type == "round_trip"]
+    print("\n--- replay")
+    print(f"editor       {'valid' if output and output['valid'] else 'invalid'}")
+    for message in (invalid or {}).get("errors", []) + (invalid or {}).get("violations", []):
+        print(f"  {message}")
+    if synthesis:
+        print(f"disposition  {synthesis['disposition']}")
+    print(f"calls        {len(trips)} · estimated cost ${sum(t['est_cost_usd'] for t in trips):.6f}")
+    if error:
+        print(f"run failed   {error}")
+    print(f"trace: traces/{events[-1].run_id}")
+    return 0 if events[-1].type == "run_complete" else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("trace_dir", type=Path)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if args.check:
+        sys.exit(0 if check(args.trace_dir) else 1)
+    sys.exit(asyncio.run(live(args.trace_dir)))
+
+
+if __name__ == "__main__":
+    main()
