@@ -112,9 +112,9 @@ flowchart TD
 
 ## If you only read three
 
-- **New to the whole thing** → 3 (Frame), then 4 (System), then 5 (Choir & Corpus).
-- **About to build** → 10 (Build Plan), then 9 (Decisions), then 11 (Trace).
-- **Here for the interesting idea** → 3 (Frame), then 8 (Leakage & Detective).
+- **New to the whole thing** → 2 (Purpose), then 4 (Frame), then 5 (System).
+- **About to build** → 11 (Build Plan), then 10 (Decisions), then 12 (Trace).
+- **Here for the interesting idea** → 4 (Frame), then 9 (Leakage & Detective).
 
 ---
 
