@@ -14,8 +14,9 @@ from where it shouldn't have.
 > **Status:** Phase 5 in progress — hub-and-spoke and the Editor. Done: 5a–5c (the four-figure
 > substrate, the call-1 revision, the Editor), the whole content track (C1–C3: Darwin, Plato and
 > Douglass, each with corpus, Epistemic Horizon and coverage probe; the toolkit slice T), and the
-> first live four-figure runs, with the Editor's prompt fixed and checked by replay. **Next: 5d
-> (the Editor model test) and 5e (the in-run pause).** See [Build status](#build-status).
+> first live four-figure runs, the first complete one among them, with the Editor's prompt fixed
+> and checked by replay, and 5d (the Editor model test: no promotion). **Next: 5e (the in-run
+> pause).** See [Build status](#build-status).
 
 ---
 
@@ -550,7 +551,7 @@ agent-choir-studio-2/
                          # compile_horizon --window, horizon_gate, corpus_survey,
                          # generate_probe_questions, horizon_coverage_probe, oracle_probe,
                          # host_probe, score_stability, choir_probe, editor_smoke,
-                         # run_deliberation, editor_replay
+                         # run_deliberation, editor_replay, editor_blind
   frontend/index.html    # vanilla page: renders any event type, live
   spikes/                # Phase 0 evidence, frozen
     tool_loop.py         # Phase 0 spike: model → tool → model round trip

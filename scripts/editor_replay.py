@@ -2,6 +2,8 @@
 
     python -m scripts.editor_replay <trace_dir> --check   # no model calls
     python -m scripts.editor_replay <trace_dir>           # live: --check, then one Editor call
+    python -m scripts.editor_replay <trace_dir> [--check] --model gpt-6.2-sol --effort max
+                                                          # either mode: override model and effort
 
 An offline script over a frozen input, as Decisions K1 and K10 intend for the Editor model test:
 nothing from a past run enters a run. --check reads the source trace's editor_input.json and
@@ -9,7 +11,8 @@ baseline.json, refuses unless the input's SHA-256 equals the one its editor_inpu
 and derives would_reject (from the input's host.figures) and degraded (from the baseline). A live
 replay is a new traced run: it records editor_replay naming the source, writes the same input
 bytes, and sends them through choir.editor.call_editor, exactly the code a run uses. One call,
-never a retry.
+never a retry. --model and --effort override the configured Editor for the replay only (the
+Editor model test, 5d); with neither, the replay is the configured Editor exactly.
 """
 
 import argparse
@@ -19,7 +22,10 @@ import json
 from pathlib import Path
 import sys
 
+from pydantic import ValidationError
+
 from choir.editor import ROLE, call_editor, load_prompt
+from core.config import RoleConfig, price_for, role_config
 from core.events import Event
 from core.runner import relay
 from core.trace import EDITOR_INPUT_FILE
@@ -64,12 +70,34 @@ def load_source(source: Path) -> dict | None:
             "source_prompt_sha256": bound[0] if bound else None}
 
 
-def check(source: Path) -> dict | None:
+def editor_config(model: str | None, effort: str | None) -> RoleConfig | None:
+    """The override, or None for the configured Editor. Raises naming a bad effort or an unpriced model."""
+    if model is None and effort is None:
+        return None
+    base = role_config(ROLE)
+    try:
+        cfg = RoleConfig(model=model or base.model, reasoning_effort=effort or base.reasoning_effort)
+    except ValidationError as error:
+        raise ValueError(f"effort {effort!r} is not a reasoning effort: "
+                         f"{error.errors()[0]['msg']}") from None
+    price_for(cfg.model)  # a model with no price raises KeyError naming it
+    return cfg
+
+
+def check(source: Path, model: str | None = None, effort: str | None = None) -> dict | None:
     """--check: print what a replay would send, then check: ok. No model calls."""
+    try:
+        config = editor_config(model, effort)
+    except (ValueError, KeyError) as error:
+        print(f"FAIL  {error.args[0]}")
+        print("check: FAILED")
+        return None
     loaded = load_source(source)
     if loaded is None:
         print("check: FAILED")
         return None
+    cfg = config or role_config(ROLE)
+    price = price_for(cfg.model)
     _, prompt_sha = load_prompt()
     print(f"source run          {loaded['run_id']}")
     print(f"input sha256        {loaded['sha256']}")
@@ -77,25 +105,30 @@ def check(source: Path) -> dict | None:
     print(f"degraded            {loaded['degraded']}")
     print(f"source prompt       {loaded['source_prompt_sha256']}")
     print(f"current prompt      {prompt_sha}")
+    print(f"model · effort      {cfg.model} · {cfg.reasoning_effort}"
+          + (" (override)" if config else " (configured Editor)"))
+    print(f"price per 1M        input ${price.input} · cached ${price.cached_input} · "
+          f"cache write ${price.cache_write} · output ${price.output}")
     print("check: ok")
-    return loaded
+    return {**loaded, "config": config, "used": cfg}
 
 
 async def replay(trace, loaded: dict) -> dict:
     """The run body: record the source, write the same bytes, then the Editor call a run makes."""
     trace.emit("editor_replay", "system", {
         "source_run_id": loaded["run_id"], "source_input_sha256": loaded["sha256"],
-        "source_prompt_sha256": loaded["source_prompt_sha256"]})
+        "source_prompt_sha256": loaded["source_prompt_sha256"],
+        "model": loaded["used"].model, "reasoning_effort": loaded["used"].reasoning_effort})
     input_file, input_sha = trace.write_editor_input(loaded["text"])
     assert input_sha == loaded["sha256"], f"written input {input_sha} != source {loaded['sha256']}"
     trace.emit("editor_input", ROLE, {"file": input_file, "sha256": input_sha})  # as run_editor does
     sent = (trace.dir / input_file).read_text(encoding="utf-8")
     return await call_editor(trace, sent, input_sha, loaded["baseline"],
-                             loaded["would_reject"], loaded["degraded"])
+                             loaded["would_reject"], loaded["degraded"], config=loaded["config"])
 
 
-async def live(source: Path) -> int:
-    loaded = check(source)
+async def live(source: Path, model: str | None, effort: str | None) -> int:
+    loaded = check(source, model, effort)
     if loaded is None:
         print("no replay started: --check failed (0 model calls)")
         return 1
@@ -131,10 +164,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("trace_dir", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--model")
+    parser.add_argument("--effort")
     args = parser.parse_args()
     if args.check:
-        sys.exit(0 if check(args.trace_dir) else 1)
-    sys.exit(asyncio.run(live(args.trace_dir)))
+        sys.exit(0 if check(args.trace_dir, args.model, args.effort) else 1)
+    sys.exit(asyncio.run(live(args.trace_dir, args.model, args.effort)))
 
 
 if __name__ == "__main__":

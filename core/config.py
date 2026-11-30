@@ -38,13 +38,20 @@ class ModelPrice(BaseModel):
 
 # Every seat starts here; a seat is promoted only on trace evidence (Decisions H1, H3).
 LUNA = "gpt-6-luna"
+TERRA = "gpt-6.1-terra"
+SOL = "gpt-6.2-sol"
 
 # Checked against OpenAI's model page 2026-11-12 (Decisions H3). Prices drift; re-check on change.
 # Re-checked 2026-11-25, before the Host's first live call: prices unchanged; structured outputs,
 # the Responses API and `medium` reasoning effort all supported.
+# Re-checked 2026-11-30 for the Editor model test (5d): Luna unchanged. Terra (6.1) is one tier
+# above Luna, Sol (6.2) two; both priced, neither assigned to a role. gpt-6-sol is superseded and
+# removed. Sol 6.2 rejects reasoning effort "none".
 PRICES: Mapping[str, ModelPrice] = MappingProxyType(
     {
         LUNA: ModelPrice(input=0.10, cached_input=0.01, cache_write=0.125, output=0.50),
+        TERRA: ModelPrice(input=1.00, cached_input=0.05, cache_write=1.25, output=5.00),
+        SOL: ModelPrice(input=2.00, cached_input=0.10, cache_write=2.50, output=10.00),
     }
 )
 

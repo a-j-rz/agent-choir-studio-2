@@ -6,7 +6,9 @@
 The deliberation is the offline probe's synthetic one — fake Host, fake figures, fake passages,
 all through scripts.choir_probe's fakes. Only the Editor call differs: in --live it goes to the
 real API, once per run. This tests mechanics (schema accepted, output parsed, checks, length,
-reasoning tokens, cost), not quality: the content is filler.
+reasoning tokens, cost), not quality: the content is filler. Offline only, a third case replays
+the clean run's frozen input through call_editor with a config override (Sol at max; 5d) and
+checks the override reaches the request, the editor_bound event and the price.
 """
 
 import argparse
@@ -17,7 +19,10 @@ import sys
 import core.llm as llm
 import scripts.choir_probe as probe
 from choir import editor
-from core.config import price_for, role_config
+from core.config import SOL, RoleConfig, price_for, role_config
+from core.llm import estimate_cost
+from core.runner import relay
+from core.trace import TRACES_DIR
 
 RUNS = [("clean", {}), ("degraded (one figure's contribution invalid)",
                         {"figure": {"plato": "invalid"}})]
@@ -86,21 +91,68 @@ async def one_run(label, scenario_kwargs):
     return len(trips), sum(t["est_cost_usd"] for t in trips)
 
 
+async def override_case() -> bool:
+    """5d: call_editor with config=RoleConfig(SOL, max) reaches the request, the editor_bound
+    event and the price. Offline only (the fake Editor answers); its own clean run as input."""
+    print("\n################ override: Sol at max through call_editor (offline)")
+    events, error, run_dir, summary = await probe.run_case(probe.Scenario())
+    record = next(e.payload for e in events if e.type == "host_decision_record")
+    baseline = json.loads((run_dir / "baseline.json").read_text())
+    text = (run_dir / "editor_input.json").read_text(encoding="utf-8")
+    config = RoleConfig(model=SOL, reasoning_effort="max")
+
+    async def body(trace):
+        input_file, input_sha = trace.write_editor_input(text)
+        sent = (trace.dir / input_file).read_text(encoding="utf-8")
+        return await editor.call_editor(trace, sent, input_sha, baseline,
+                                        record["cast"]["would_reject"],
+                                        baseline["run_outcome"] == "degraded", config=config)
+    replayed, error = [], None
+    try:
+        async for event in relay(body, "editor_smoke: config override (5d)", render=lambda e: e):
+            replayed.append(event)
+    except Exception as exc:
+        error = repr(exc)
+    replay_dir = TRACES_DIR / replayed[0].run_id
+    bound = next(e.payload for e in replayed if e.type == "editor_bound")
+    trip = next(e.payload for e in replayed if e.type == "round_trip")
+    request = json.loads((replay_dir / "raw" / trip["raw_file"]).read_text())["request"]
+    tokens = (trip["input_tokens"], trip["cached_input_tokens"], trip["cache_write_tokens"],
+              trip["output_tokens"])
+    sol = round(estimate_cost(price_for(SOL), *tokens), 8)
+    luna = round(estimate_cost(price_for(role_config("editor").model), *tokens), 8)
+    checks = [
+        ("request model", request["model"] == SOL, request["model"]),
+        ("request reasoning.effort", request["reasoning"]["effort"] == "max",
+         request["reasoning"]["effort"]),
+        ("editor_bound role_config", bound["role_config"] == config.model_dump(),
+         bound["role_config"]),
+        ("priced at Sol's rates", trip["est_cost_usd"] == sol != luna,
+         f"recorded {trip['est_cost_usd']:.8f}, Sol {sol:.8f}, Luna {luna:.8f}"),
+        ("run complete", replayed[-1].type == "run_complete", error or replayed[-1].type)]
+    for label, ok, detail in checks:
+        print(f"  {'PASS' if ok else 'FAIL'}  {label}: {detail}")
+    print(f"trace: traces/{replay_dir.name}")
+    return all(ok for _, ok, _ in checks)
+
+
 async def main(live: bool) -> int:
     real_client = llm.get_client() if live else None  # before the fakes replace it
     restore = probe.install_fakes()
     probe.EDITOR_LIVE = real_client.responses.with_raw_response.create if live else None
-    calls, cost = 0, 0.0
+    calls, cost, override_ok = 0, 0.0, True
     try:
         for label, kwargs in RUNS:
             n, c = await one_run(label, kwargs)
             calls, cost = calls + n, cost + c
+        if not live:  # never live: the override case's Editor call must be the fake's
+            override_ok = await override_case()
     finally:
         probe.EDITOR_LIVE = None
         restore()
     print(f"\nEditor calls: {calls} ({'live' if live else 'offline: fake Editor'}) · "
           f"estimated cost: ${cost:.8f}")
-    return 0
+    return 0 if override_ok else 1
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from core.config import role_config
+from core.config import RoleConfig, role_config
 from core.llm import call_model
 from core.trace import RunTrace
 
@@ -366,14 +366,17 @@ async def run_editor(trace: RunTrace, choir_input, record, choir_result, names: 
 
 
 async def call_editor(trace: RunTrace, sent: str, input_sha: str, baseline: dict[str, Any],
-                      would_reject: list[str], degraded: bool) -> dict[str, Any]:
+                      would_reject: list[str], degraded: bool,
+                      config: RoleConfig | None = None) -> dict[str, Any]:
     """Send one frozen input (`sent`, already written to the trace) to the Editor; record and
-    check. Returns the disposition; raises EditorInvalid. run_editor and the replay use it."""
+    check. Returns the disposition; raises EditorInvalid. run_editor and the replay use it.
+    `config` overrides the Editor's model and effort (the replay's model test); a run passes none."""
+    cfg = config if config is not None else role_config(ROLE)
     prompt, prompt_sha = load_prompt()
     trace.annotate("editor_prompt_sha256", prompt_sha)
     trace.emit("editor_bound", ROLE, {
         "prompt_file": str(PROMPT.relative_to(ROOT)), "prompt_sha256": prompt_sha,
-        "role_config": role_config(ROLE).model_dump(), "max_round_trips": MAX_ROUND_TRIPS,
+        "role_config": cfg.model_dump(), "max_round_trips": MAX_ROUND_TRIPS,
         "input_sha256": input_sha})
 
     result, call_error = None, None
@@ -381,7 +384,7 @@ async def call_editor(trace: RunTrace, sent: str, input_sha: str, baseline: dict
         result = await call_model(role=ROLE, instructions=prompt,
                                   input_items=[{"role": "user", "content": sent}], tools=[],
                                   handlers={}, trace=trace, max_round_trips=MAX_ROUND_TRIPS,
-                                  text_format=EDITOR_FORMAT)
+                                  text_format=EDITOR_FORMAT, config=config)
     except Exception as error:  # transient exhausted, or final: recorded below, then the run fails
         call_error = error
 

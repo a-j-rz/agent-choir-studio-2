@@ -313,8 +313,8 @@ top — left open in Phase 1, where the demo task was too easy to make the model
 *Plan, agreed 2026-11-26 (Decisions K1–K8). Status 2026-11-30: 5a, 5b and 5c are committed, and
 the content track is complete: C1, the toolkit slice T, C2 and C3, each figure with its corpus,
 Horizon and coverage probe. All four corpora pass the token gate. The first live four-figure
-runs are made (see "First live runs" below); next are 5d and 5e.* Two tracks meet at the first
-four-figure run.
+runs are made, the first complete one among them, and 5d is done (see "First live runs" below);
+next is 5e.* Two tracks meet at the first four-figure run.
 
 ```mermaid
 flowchart LR
@@ -330,7 +330,8 @@ flowchart LR
     RUN --> P["5e · the pause"]
     class C1,TK,C2,C3,A,B,E done
     class RUN done
-    class T next
+    class T done
+    class P next
     classDef done fill:#d4edda,stroke:#2e7d32,color:#1b5e20
     classDef next fill:#fff3cd,stroke:#b8860b,color:#5d4200
 ```
@@ -414,7 +415,8 @@ kinds as separate lineages (K16, K17). C3 is done, and with it the content track
 
 *First live runs (2026-11-29 and 30):* `scripts/run_deliberation.py` (`0308198`) runs one
 deliberation from the command line, after a no-call `--check` that every built figure loads as a
-lane would. Five runs, each run once and none re-run:
+lane would. Six runs, each run once and none re-run (two more on 2026-11-30, one routed to
+token-ring and one answered directly, are owner-reported and not tabled):
 
 | Question, as asked | Host | Outcome | Calls · cost |
 |---|---|---|---|
@@ -423,19 +425,29 @@ lane would. Five runs, each run once and none re-run:
 | Hours of television a day | clarify: asked for age | ends; clarify is terminal until 5e | 1 · $0.0003 |
 | The same, "I am an adult" | 2 → hub-and-spoke | four contributed, all `insufficient_corpus_basis`; Editor invalid (check 4) | 24 · $0.0083 |
 | Is 3% a good annual pay rise | 2 → hub-and-spoke | four contributed: Marcus, Plato and Douglass `grounded`, Darwin `insufficient_corpus_basis`; Editor invalid (check 4) | 24 · $0.0095 |
+| A split for retirement investments between higher and lower risk | 4 → hub-and-spoke | four contributed, all `insufficient_corpus_basis`; Editor valid, `insufficient_basis` | 26 · $0.0091 |
 
 Both Editor failures were one prompt gap, fixed in `editor_hub.md` v3 and tested by replaying each
-run's frozen Editor input: both valid (Decisions K10). So Phase 5's trace evidence now stands as
-four independent contributions in a live run, and a valid Editor synthesis over that run's frozen
-input by replay; no single run has yet completed end to end with a valid Editor.
+run's frozen Editor input: both valid (Decisions K10). The retirement run
+(`20261130T121733Z-8ec6`) is the first to complete end to end on v3 with a valid Editor: Phase 5's
+main trace evidence, in one trace. Its reconciliation shows the first live breach-term hits:
+"portfolio" in Marcus's and Plato's contributions, each accounted for by their own Oracle bridge.
 
-- **Contested questions route to token-ring.** Both scored 5 or more, so the panel-worthy
-  questions wait for Phase 6; hub-and-spoke was reached by narrower ones. Two samples.
+- **Contested questions route to token-ring.** Both tabled ones scored 5 or more, and a third
+  (owner-reported) did too; panel-worthy questions wait for Phase 6, and hub-and-spoke is reached
+  by narrower ones.
+- **Hub-and-spoke questions here asked for a number,** which no corpus supplies: 9 of the 12
+  figure turns in the three hub-and-spoke runs declared `insufficient_corpus_basis`, and every
+  valid audit judged them honest declines. Three samples.
 - **The cast gate's first live tests (J6).** On the pay rise the Host predicted Marcus, Plato and
   Darwin weak: Marcus and Plato came back `grounded`, Darwin declared insufficiency.
 - **Every figure asked the Oracle before searching,** in both hub-and-spoke runs (Phase 3's
   ordering pattern), and every figure turn reasoned for 0 tokens at `low`. "Television" has no
   lineage: recorded as a Horizon gap.
+
+*5d (2026-11-30):* the Editor model test is done, and the Editor is not promoted (Decisions H1).
+Luna at `max` timed out; Terra and Sol 6.2 were valid on the same frozen input; the owner, reading
+blind, preferred Terra's answer; one sample each, to be revisited on token-ring runs.
 
 *Parked at C1 (2026-11-27; updated 2026-11-29):*
 
@@ -454,6 +466,13 @@ input by replay; no single run has yet completed end to end with a valid Editor.
   profiles and model instances; built components solid, planned ones dashed; a stage stepper
   highlighting and captioning activity. Hand-built SVG in one HTML page, served by GitHub Pages
   from `docs/`, with a static picture and a link in the repo.
+- **The deliberation view's seat strip and routing map** (owner, 2026-11-30). Each seat shows
+  its model and effort from the trace, as levels (Luna → Terra → Sol, effort as pips); a badge
+  marks a seat run above the default, with its price multiplier (Terra 10×, Sol 20×); a promotion
+  is shown with the evidence that earned it (H1). The Host's routing is drawn with all its exits
+  (answer directly, clarify, reframe or reject, hub-and-spoke, token-ring), the path taken lit and
+  the dimension scores and rule beside it. Display only: per-question model choice stays parked
+  (A5).
 - **A question, not a plan:** how far a self-questioning loop can be automated before its verdicts
   stop agreeing with independent readers. Five seats: (1) an independent question asker, knowing
   nothing of the project; (2) the Choir, unaware it is tested; (3) an analyst proposing lineage

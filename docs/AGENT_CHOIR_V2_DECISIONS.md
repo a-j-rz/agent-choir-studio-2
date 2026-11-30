@@ -229,6 +229,33 @@ commit author metadata. V2 must expose no corporate identity of any kind.*
   promote the model second.** Effort is the fine dial, the model the coarse one, topology coarser
   still. And if a seat struggles on a task it judges easy, more effort won't help — that points
   straight at promotion or at the prompt.
+  *Refined 2026-11-30, the Editor model test (5d; owner's decision):* **no promotion; the Editor
+  stays on Luna at `high`.** One frozen input (the pay-rise run, `20261130T102223Z-b517`), three
+  Editor versions, one sample each; all three valid, every check passed, all
+  `recommended_conclusion`: Luna `high` ($0.0047, 5,794 reasoning tokens), `gpt-6.1-terra` at `high`
+  ($0.029, 1,870), `gpt-6.2-sol` at `high` ($0.049, 985). Effort came first, as above: Luna at `max`
+  did not finish within the 180-second request timeout on either attempt (owner-reported), so `max`
+  is impractical for this seat. Read blind from a shuffled packet (`scripts/editor_blind.py`, its
+  key sealed by SHA-256 until scored), the owner preferred Terra's answer. Claude, not blind (it had
+  seen the replays' output), judged Luna's audit the most precise and Terra's answer the most
+  useful, and noted that Terra's answer adds a caveat no figure raised (hours and deductions): a
+  small breach of "not a fifth voice" (System §5). The owner's reading: Sol tighter but less
+  complete; Luna the least willing to opine. The owner's prediction before the data, that any gain
+  would come from the model and not from effort, held. *Rejected:* promoting Terra on one sample at
+  six times the cost, part of its edge a fifth-voice addition. To revisit in Phase 6. *Owner's
+  hypothesis:* in token-ring the figures reason across rounds, so the Editor needs less reasoning
+  and more synthesis, while its audit grows with the transcript. With 5d's split (Luna's audit the
+  most precise, Terra's answer preferred), that points at C3's two-call Editor: an audit and a
+  synthesis, each with its own model and effort. A hypothesis for Phase 6's design, not a decision.
+  The preference was partly for the answer's voice, a prompt question too (Luna wrote "the
+  recipient", after a third-person canonical question). *Mechanics:* `gpt-6.1-terra` and
+  `gpt-6.2-sol` priced in `core/config.py` (H3, checked 2026-11-30), assigned to no role;
+  `call_model` and `call_editor` take an optional config; `editor_replay` takes `--model` and
+  `--effort`. *Lessons:* with the override deliberately dropped inside `call_model`, `editor_bound`
+  still reported Sol while the request went to Luna, so the request and its price prove which model
+  ran, not the event that announces it. Claude's design first priced a superseded `gpt-6-sol` and
+  called Sol one step above Luna; the owner caught that Terra (6.1) sits between them, before any
+  call was made on the old model.
 - **H2 — The Responses API is the only model-call surface.** **RESOLVED 2026-11-12.** Current
   models require it for tool calling (or allow Chat Completions tool calls only with reasoning
   switched off), and a single call shape keeps the Phase 1 model-call wrapper simple. Proven live

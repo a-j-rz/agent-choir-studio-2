@@ -22,7 +22,7 @@ import openai
 from openai import AsyncOpenAI
 from pydantic import BaseModel
 
-from core.config import CALLS, ModelPrice, price_for, role_config
+from core.config import CALLS, ModelPrice, RoleConfig, price_for, role_config
 from core.events import utc_iso
 from core.trace import RunTrace
 
@@ -151,10 +151,11 @@ async def call_model(
     trace: RunTrace,
     max_round_trips: int = 8,
     text_format: dict[str, Any] | None = None,
+    config: RoleConfig | None = None,
 ) -> LLMResult:
     if max_round_trips < 1:
         raise ValueError(f"max_round_trips must be at least 1, got {max_round_trips}")
-    cfg = role_config(role)
+    cfg = config if config is not None else role_config(role)  # an override: model, effort, price
     price = price_for(cfg.model)
     client = get_client()
     items = list(input_items)  # our own copy: the caller's list is never mutated
