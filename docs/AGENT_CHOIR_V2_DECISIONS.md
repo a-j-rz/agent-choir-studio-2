@@ -1153,6 +1153,14 @@ been. Each item is updated with evidence as its slice lands.
   by code (new identifiers in every view; code deciding what counts as a claim); failing the turn
   for bookkeeping (a degraded run, contaminating the failed-figure rule); silently dropping an
   object (repair); the Editor judging end states (inferring a change of mind on a figure's behalf).
+  *Built 2026-11-30 (6a, `a9f1f94`),* with readings agreed before the build: anchors match within
+  one said field, never across two (`said_fields`; `said_text` joins them for the transcript);
+  citation locators stay out of the said text, and 6b adds them to the transcript; within a turn,
+  the answer is applied first, then withdrawals, stances, moves, the question and challenges, so a
+  close frees a slot in the same turn; a challenge's id is `c{round}.{seat}.{n}`, `n` its place in
+  the turn's list; a stance at the figure itself or outside the cast is `bad_target`;
+  `target_failed` marks only a challenge never responded to (one responded to keeps
+  `addressed_unresolved`) and frees the raiser's slot. Evidence in the Build Plan (6a).
 - **L3 — The stop.** **RESOLVED 2026-11-30 (owner, on Claude's recommendation; corrected before any
   write-up).** Checked by code at each round's end from Round 2; Round 1 never stops. *Blockers:* an
   outstanding direct question; a challenge whose target has not had a turn since it was raised
@@ -1177,6 +1185,12 @@ been. Each item is updated with evidence as its slice lands.
   its own making); blocking to the cap on a question no one can answer; ignoring challenges in the
   stop (a late challenge becomes free); a model judging the weight now (C2); stopping only at the
   cap (four honest declines would grind through four rounds; J10's runs suggest that is not rare).
+  *Built 2026-11-30 (6a, `a9f1f94`):* an open challenge blocks only while its target has not spoken
+  since it was raised; closed, escalated and `target_failed` challenges never block (an escalated
+  one blocks through its question). Votes read `no_material_change`, `movement`, `other` (neither,
+  e.g. `direct_challenge_remains` alone) or `failed`; a `continue` carries `blocked` or
+  `no_stop_signal`. The guard is proven by mutation: a failed figure voting `no_material_change`
+  fails the guard and persistent-insufficiency cases.
 - **L4 — The Oracle under token-ring.** **RESOLVED 2026-11-30 (owner, on Claude's
   recommendation).** (1) *Every cast member's name is redacted* in what is sent, not only the
   asker's: in token-ring `where_encountered` may quote another figure ("Darwin claims …"), which

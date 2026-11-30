@@ -589,6 +589,8 @@ timeout that token-ring's larger inputs will press.
   whether the figure says why (moved by an argument is a peer; moved by presence is a holodeck).
   The larger step is memory: a colleague remembers last week, and V2 forbids cross-run state;
   what a figure may carry forward without becoming a new leak is a V3 design question.
+  *Placed 2026-11-30 (owner):* this is V3, a distinct construct sharing V2's apparatus, not a V2
+  extension; Phase 11 is the handoff.
 - **A coverage slice and a review model, before Phase 9** (owner, 2026-11-28). Breadth (which
   concepts have lineages) comes from questions, not from figures; figures correct the lineages that
   exist. Proposed: a coverage map of lineages by Library of Congress main class against tradition,
@@ -681,6 +683,24 @@ veneer's turn-state needs (K23) are met by L2, and the "Oracle" name question ab
 before orchestration can hide them; a registry bug would otherwise surface as an odd transcript,
 two layers from its cause. The veneer's renderer waits for the deliberation view (K23).
 
+*6a (2026-11-30, `a9f1f94`):* the deterministic core is built, with zero model calls.
+`choir/ring_turn.py` holds `RingTurn` (schema 3; schema 2's six fields taken from `Contribution`'s
+`TEXT_FORMAT` by reference, so they cannot drift); `choir/ring.py` holds `seat_order`,
+`said_fields` / `said_text`, quote anchors, `RingRegistry` and `stop_check`.
+`scripts/ring_probe.py --offline` runs 15 cases. Claude Code's report: eight mutations (rotation,
+the failed-figure vote, voiding, the challenge blocker, the question limit, anchors, persistent
+insufficiency, the `no_material_change` exclusivity) each failed the cases expected and were
+restored by hash; case 15 and its mutation (the challenge-slot rule) were added after that report.
+Re-run in the design chat on a second machine: 15 of 15; three mutations applied there (the vote,
+the blocker, the slot rule), each failing the expected cases and restored by hash; `choir_probe`
+39, `pause_probe` 11, `host_probe` 46. Readings agreed with the owner
+before the build (Decisions L2, L3): anchors match within one field; votes are
+`no_material_change`, `movement`, `other` or `failed`; `target_failed` marks only challenges never
+responded to, and frees the raiser's slot. *Carried to 6b:* `mark_failed` asserts at most one
+failure, so the runner decides the hard fail before a second call; a `RingTurn` that breaks a
+parse rule fails the turn, and under L3 that figure is failed for the run: 6c's prompt must make
+the rules plain, and 6d's traces will show how often it happens.
+
 **Phase 7 — Researcher + factual freezing.**
 Pre-panel research (≤3 gap-tied queries, source hierarchy, distilled fact pack), the frozen
 substrate, and the one exceptional Host-approved token-ring intervention.
@@ -709,6 +729,21 @@ clarification-required, quantitative dependency, likely anchoring, likely counte
 insufficient-basis, modern-concept-requiring-Oracle). Then — and only then — a **trace-comparison
 utility that lives entirely outside runtime** (Host drift, cast/topology stability, retrieval
 variation, leakage distributions across completed traces). It never feeds back into runtime.
+
+**Phase 11 — Handoff to V3** (owner, 2026-11-30). V2 is an instrument, stateless so that it can be
+measured; V3, a choir to work with over time, is a tool, stateful so that it can be useful: a
+distinct construct that shares V2's apparatus. The handoff, after Phase 10: (1) V2 frozen as the
+reference instrument, a tagged release with the regression set and its traces, so V3's first runs
+compare against it; (2) a lift inventory, per module (corpus kit, Horizons, retrieval, Oracle,
+trace, the ring core, the Detective): its interface, what in it is V2-specific, whether it imports
+as it stands (an audit, not a refactor); (3) a findings pack, what V2 showed with evidence: the
+leakage channels and how far each was measured, which drift measures worked, which guards held,
+where deterministic checks fell short; (4) V3's design brief as questions, not answers: memory as
+a third source with provenance (corpus, session, the user) and its own reconciliation channel,
+separate stores for knowledge and for the relationship, the human seat measured against a blind
+baseline, the Detective as a standing guardrail; (5) the repository visibility call (G6).
+*Out:* any V3 code. *Done when* V3 could start cold from the pack. (Not yet drawn in the phase
+diagram above.)
 
 ---
 
