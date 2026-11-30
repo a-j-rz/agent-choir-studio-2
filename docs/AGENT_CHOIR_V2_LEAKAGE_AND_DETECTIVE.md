@@ -153,6 +153,11 @@ ideas expressed in old words. Old words in new senses are the hard case at every
 probe, the Oracle lookup. Markers exist for them; checking markers needs matching by meaning, not
 by word.
 
+*A bridge can carry an argument, not only a term (2026-11-30, Decisions K22).* In
+`20261130T150207Z-0fe6` Douglass's bridge answered the question, and his reasoning built on it; the
+reconciliation reported every bridge unused, because uptake is measured by breach terms. The Editor's
+audit named the use. Uptake by idea is the Detective's to measure; term matching cannot.
+
 ---
 
 ## 6. The self-limitation clause — mandatory in every report

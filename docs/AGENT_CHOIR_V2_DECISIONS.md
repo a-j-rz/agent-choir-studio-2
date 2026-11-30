@@ -112,6 +112,8 @@ Decisions resolved during the build carry the date they were settled, e.g. **RES
   ideas); full context (the Oracle drifts into answering the question); blocking a flagged request
   (loses a legitimate bridge); sending a flagged name (breaks "Oracle knows epoch not identity").
   Descriptions cannot be redacted — the barrier stays soft, as System §7 says.
+  *Live evidence 2026-11-30 (K22):* the question reaches the Oracle through the figure's own
+  words, and one bridge answered it.
 
 ## D. Trace storage
 
@@ -365,6 +367,11 @@ commit author metadata. V2 must expose no corporate identity of any kind.*
   token-ring, so the questions reaching hub-and-spoke have been narrow, and these asked for a
   number, which no corpus supplies. Hub-and-spoke may draw declines systematically: a topology ×
   corpus effect, three samples. Numbers are meant to enter through Phase 7's fact pack.
+  *Broadened 2026-11-30, a fourth run (`20261130T150207Z-0fe6`):* a narrow question asking for no
+  number (bedtime reading at 30) drew two declines, and the Editor classed the other two
+  `under_declared`. Triage had flagged a `needs_research` gap and the Researcher is not built. The
+  pattern is modern facts with no fact pack, of which numbers are one case: in the four
+  hub-and-spoke runs, 11 of 16 figure turns declared insufficiency.
   *Rejected:* a partial status (a safe middle option a model reaches for, which would swallow the
   signal).
 
@@ -794,6 +801,12 @@ been. Each item is updated with evidence as its slice lands.
   token-ring or were answered directly. Each is proven offline (`pause_probe`, 11 cases; the
   view-leak, single-clarify, single-boundary, timeout and registry guards each shown failing by
   mutation).
+  *Live, 2026-11-30 (`20261130T150207Z-0fe6`):* a narrow question routed hub-and-spoke (2 ≤ 4); the
+  boundary was accepted with Enter (#13), the view question asked and answered (#16–#17), then four
+  figure turns and a valid Editor ran after the boundary. Two of the three paths are now proven
+  live. *Still offline only:* a deliberate correction. *Not yet verified live:* that no model
+  received the view; `events.jsonl` records it once (#17), and a search of the run's `raw/` files
+  and `editor_input.json` is what would show it.
 - **K9 — The four-figure substrate (slice 5a).** **RESOLVED 2026-11-26**, as design before code.
   *Lanes:* every event carries `role`, the seat that acted (`host`, `figure`, `oracle`, `editor`,
   `system`), and `figure`, whose lane it belongs to (none for Host and Editor); event schema 2. A
@@ -1043,6 +1056,31 @@ been. Each item is updated with evidence as its slice lands.
   sees before then is a regression check only. The threshold stays locked (Topology & Steering
   §6); the sweep is evidence for a future governed version, not a reason to move it. *Rejected:*
   one list (every question would be seen while Phase 6's prompts are written).
+  *Amended 2026-11-30 (owner), before it ran:* **no sweep.** Its one concrete payoff, live proof of
+  5e's offline-only paths, needs a single narrow question, not a list; the main finding (contested
+  questions route to token-ring) is already in hand, and Phase 6's runs will produce more routing
+  evidence than a Host-only list would. The held-out questions are written on the day Phase 6's
+  prompts are frozen, not now: the guarantee (written after the freeze, never seen while
+  writing a prompt) is the same, with nothing to seal. The narrow run is
+  `20261130T150207Z-0fe6` (K8). *Rejected:* the sweep as designed (owner: writing question after
+  question is tedious, for evidence largely in hand).
+- **K22 — The Oracle answered the question.** **Recorded 2026-11-30, a finding, not a decision;**
+  carried to Phase 6 and 7 design and to the Detective slice (K19). In `20261130T150207Z-0fe6`
+  every figure asked the Oracle before searching, and every request named the question itself
+  ("a 30-year-old … reading before bed"), not a modern concept; each `where_encountered` restated
+  the question, which C5 allows as the figure's own words. Douglass's bridge (#43) went beyond
+  explaining terms and answered: the effects are "not determined simply by the fiction/nonfiction
+  label", and thirty is "not a known boundary". His reasoning cites it ("The Oracle explains …
+  On that basis …"). Plato's extrapolation repeats his bridge's `left_out` (the modern categories
+  do not map onto ancient divisions). The deterministic reconciliation lists all four bridges as
+  unused, with no uptake, because it measures uptake by breach terms and these bridges carried an
+  argument, not a term; the Editor's audit names both uses under `modern_knowledge`. *What it
+  shows:* the drift C5 rejected (the Oracle answering the question) arrives through a channel C5
+  permits, and a figure with no fact pack and no corpus basis pulls the missing fact through the
+  Oracle: the same gap as J10's. Uptake by idea, the parked Phase 3 item, now has a live case.
+  *Also seen:* the lookup matched Marcus's request as `his` through "practice" and Darwin's
+  through "habit", both landing on `habit.hexis`, so the Oracle was told an irrelevant asker sense;
+  Plato's and Douglass's were unmapped and recorded as Horizon gaps. One run; nothing changed.
 
 ---
 

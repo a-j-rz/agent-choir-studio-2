@@ -16,9 +16,9 @@ from where it shouldn't have.
 > Douglass, each with corpus, Epistemic Horizon and coverage probe; the toolkit slice T), and the
 > first live four-figure runs, the first complete one among them, with the Editor's prompt fixed
 > and checked by replay; 5d (the Editor model test: no promotion); and 5e (the in-run pause:
-> clarify, the correction boundary, "what do you think?"). The Phase 5 checkpoint is decided.
-> **Next: its sweep of the owner's questions, then token-ring (Phase 6), which closes with the
-> Detective and the run report's scorecard.** See [Build status](#build-status).
+> clarify, the correction boundary, "what do you think?"). The Phase 5 checkpoint is decided and
+> its live run made. **Next: token-ring (Phase 6), which closes with the Detective and the run
+> report's scorecard.** See [Build status](#build-status).
 
 ---
 

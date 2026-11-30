@@ -314,8 +314,8 @@ top — left open in Phase 1, where the demo task was too easy to make the model
 content track is complete: C1, the toolkit slice T, C2 and C3, each figure with its corpus,
 Horizon and coverage probe. All four corpora pass the token gate. The first live four-figure
 runs are made, the first complete one among them; 5d is done, and 5e's pause is built (see
-"First live runs" below). The Phase 5 checkpoint's decisions are recorded (below); its sweep is
-next, then Phase 6.* Two tracks meet
+"First live runs" below). The Phase 5 checkpoint's decisions are recorded (below), and its one
+live run is made; next is Phase 6.* Two tracks meet
 at the first four-figure run.
 
 ```mermaid
@@ -471,9 +471,21 @@ higher, so the clarify that v3 adds pushes questions towards token-ring.
   corpus supplies.
 - **The Editor** enters Phase 6 as one call; the split is tested on frozen token-ring inputs
   (K20).
-- **The sweep** of the owner's questions, next (K21): a sweep set through the Host, with full runs
-  for any that route hub-and-spoke, the live test 5e lacks; a held-out set sealed until Phase 6's
-  prompts are frozen.
+- **The sweep** of the owner's questions (K21) was dropped before it ran (owner): one narrow run
+  replaced it, and the held-out questions are written on the day Phase 6's prompts are frozen.
+
+*The checkpoint's run (2026-11-30, `20261130T150207Z-0fe6`):* "Should a 30-year-old read fiction or
+non-fiction before bed?" scored 2 → hub-and-spoke; 26 calls, $0.011. The boundary was accepted with
+Enter, then the view question was asked and answered, and four figure turns and a valid Editor ran
+after it: two of 5e's three offline-only paths are now live. A deliberate correction is still
+offline only, and that no model received the view is not yet verified (K8). Marcus and Plato
+`grounded`, Darwin and Douglass `insufficient_corpus_basis`; the Editor classed Marcus and Plato
+`under_declared`, judged the consensus counterfeit and returned `insufficient_basis`; the cast gate's
+three predictions were all borne out. Triage flagged a research gap the unbuilt Researcher could not
+fill, which broadens J10's finding from numbers to modern facts. The Oracle was asked to explain the
+question itself, and one bridge answered it; the reconciliation called every bridge unused while the
+Editor named two uses (K22). The Editor took 94.5 s on 12,133 input tokens, against a 180 s request
+timeout that token-ring's larger inputs will press.
 
 *Parked at C1 (2026-11-27; updated 2026-11-29):*
 
@@ -602,7 +614,8 @@ the run report's scorecard**, built together; the Detective is replayed over eve
 before its own live runs (K19). So the trace records, per round: what each figure was shown (the
 transcript slice and seat order in its input, not only the round's outputs); the per-turn
 reconciliation on every figure turn; latency and cost. The owner's held-out questions (K21) are
-opened only after this phase's prompts are frozen.
+written on the day this phase's prompts are frozen. Design inputs from K22: what the Oracle may be
+asked once figures can see a transcript, and the Editor's request timeout.
 
 **Phase 7 — Researcher + factual freezing.**
 Pre-panel research (≤3 gap-tied queries, source hierarchy, distilled fact pack), the frozen
