@@ -1081,6 +1081,31 @@ been. Each item is updated with evidence as its slice lands.
   *Also seen:* the lookup matched Marcus's request as `his` through "practice" and Darwin's
   through "habit", both landing on `habit.hexis`, so the Oracle was told an irrelevant asker sense;
   Plato's and Douglass's were unmapped and recorded as Horizon gaps. One run; nothing changed.
+- **K23 — The scripted veneer.** **RESOLVED 2026-11-30 (owner, on Claude's recommendation), as
+  design; not built.** The banked veneer (Build Plan, "A scripted veneer") is settled in four
+  decisions and two rules. (1) *Figures address the Oracle and each other only;* the Host and the
+  Editor get narrator lines in neutral modern vocabulary, because no field carries a figure
+  addressing them (J4) and they have no corpus. (2) *Sequencing:* the veneer's field needs enter
+  token-ring's turn-state schema now (a declared stance toward a named figure; question and
+  challenge objects with asker and target; answer-to-question link; seat order and failed seats
+  per round; stop reason); phrase lists are sourced per figure in parallel (a deterministic miner
+  on the owner's machine, selection here, frozen and hashed; a fourteenth New Figure step); the
+  renderer, one pure function from event to line, is built with the deliberation view after
+  token-ring traces exist. (3) *A missing attested phrase* falls back to the narrator form, and
+  the gap is recorded in the figure's phrase file. (4) *School register is deferred* until two
+  built figures share a school. *Rule: register varies by speaker, never by addressee;* the
+  addressee contributes only a name form, and rank, era, fame, race or sex never change the
+  register; this subsumes the gendered-register exclusion. *Rule: name forms are sourced facts,
+  never computed,* keyed by (speaker's convention, addressee), held with the addressee's profile,
+  stopping at a plain social title; with no sourced form, the bare name; no default title, and
+  nothing inferred from a name, pronoun or sex field (the owner asked how a woman avoids "Mr":
+  K13's recorded gap; "Miss Austen" was Cassandra, so a gender rule would name the wrong sister).
+  *Guards,* each to be proven by mutation: no literal title in a template; no template branches on
+  the addressee. Declared lines are styled as declarations, so a stance that the prose
+  contradicts shows as a contradiction. *Rejected:* a "chair" form of address; building the
+  renderer before token-ring (only the Oracle line would render); borrowing a modern courteous
+  form for a missing phrase; school register now (a second sourcing pass for no visible
+  difference); a gender rule for titles; rank or reverential forms.
 
 ---
 

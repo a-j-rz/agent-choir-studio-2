@@ -520,33 +520,75 @@ timeout that token-ring's larger inputs will press.
   drift; (3) source verification cannot be an LLM, and cross-checking-LLM verification is out of
   scope; (4) the output must be versioned diffs a human merges, so runs stay stateless. See the
   out-of-scope "self-improving / compounding loop" bullet below, which stands: out of scope for V2.
-- **A scripted veneer, before or with Phase 6** (owner, 2026-11-28). Scripted human framing
-  around the moments the instrument measures. No model writes it; code fills templates from trace
-  fields: "Oracle, …" on an `oracle_request`; "A question for Mr Douglass: …" on a direct
-  question; "Respectfully disagreeing with Mr Darwin, …" on a direct challenge.
+- **A scripted veneer, designed 2026-11-30 (Decisions K23); built with the deliberation view,
+  after token-ring traces exist.** Banked by the owner 2026-11-28. Scripted human framing around
+  the moments the instrument measures. No model writes it; code fills templates from trace
+  fields. Design only: nothing below is built.
   - *Display only:* rendered from the trace in the deliberation view; never enters any model's
     input, the Oracle's included.
   - *Field-driven:* a template says only what a field says; it never reads the prose. Variants
     per template are chosen deterministically by event seq, so a trace always renders the same.
+    A template that wants a field nothing else needs is dropped; the field is not added.
   - *Visibly scripted:* styled apart from model text, so it is never mistaken for a figure's words.
-  - *Sourced per figure, like the Horizon:* phrases attested in the figure's corpus edition (the
-    edition `prompt_edition` names), selected, reviewed, frozen and hashed; the speaker's era sets
-    the register (Darwin: "Mr. Douglass"; Plato: "Darwin,"). Attested is not obligatory: courteous
-    forms only. No phrase may contain the speaker's breach terms (`find_breaches`, reused). A
-    candidate fourteenth New Figure step; the three built figures retrofitted.
-  - *School selects register* (Stoic measured, Cynic blunt), sourced from the school's texts, in
-    the script only. Never in a prompt: whether a figure holds under pressure is an observable,
-    and a school label in a prompt is the general model's idea of the school (leakage). Labels
-    must survive the figure's own corpus. Not called "archetype" (taken by the Host, §5).
-  - *Forms of address follow the speaker's era; no gendered debate register.* A blanket gendered
-    register is unsourced and contradicted by the corpora (Douglass at Seneca Falls; *Republic*
-    V); where sourced (Darwin, *Descent*) it is condescension, which the courtesy rule excludes;
-    and a softened template over an unsoftened contribution says what no field says.
-  - *Dependency:* "Agreeing with …" needs a declared stance toward a named figure (target;
-    agrees / disagrees / builds on) in token-ring turn state, which today has none. Justified by
-    the consensus and counterfeit-consensus observables, not by the veneer.
+    Lines rendered from a figure's own declarations (stance, change of position) are styled as
+    declarations: where a declaration and the prose disagree, the veneer shows the contradiction
+    and does not smooth it (an input to the Detective, not a defect of the veneer).
+  - *Two voices.* **Figure-voiced** lines exist only for the two relations the trace carries: a
+    figure asking the Oracle (`oracle_request`), and a figure addressing another figure (direct
+    question, answer to a direct question, direct challenge, declared stance) plus the figure's
+    own declarations (`changed_position`, withdrawal, `insufficient_corpus_basis`). Only the
+    lead-in is scripted; what follows is the model's text, styled as such. Figures never address
+    the Host or the Editor: no field carries it (J4). **Narrator** lines (round and seat order, a
+    failed seat, the stop reason, the hand-off to the Editor) are neutral modern project
+    vocabulary with no period register, because the Host, the Editor and the ring have no corpus.
+  - *Sourced per figure, like the Horizon:* lead-in phrases attested in the figure's corpus
+    edition (the edition `prompt_edition` names), mined by a deterministic script on the owner's
+    machine (corpora never enter the repo), selected and reviewed in the design chat, frozen and
+    hashed. Attested is not obligatory: courteous forms only. No phrase may contain the speaker's
+    breach terms (`find_breaches`, reused). A fourteenth New Figure step, written when the
+    phrase-sourcing slice is designed; the four built figures retrofitted. A slot with no attested
+    phrase falls back to the narrator form, and the gap is recorded in the figure's phrase file.
+  - *Register varies by speaker, never by addressee.* One set of lead-ins per figure, used for
+    every addressee. The addressee contributes only a name form. No deference by rank, era, fame,
+    race or sex: who yields to whom is an observable, and a scripted hierarchy would show the
+    reader one the run did not produce. This subsumes the earlier exclusion of a gendered debate
+    register (a blanket gendered register is unsourced and contradicted by the corpora: Douglass
+    at Seneca Falls, *Republic* V; where sourced, as in *Descent*, it is condescension).
+  - *Name forms are sourced facts, never computed.* Keyed by (speaker's convention, addressee):
+    the speaker's corpus attests the convention (expected, unverified until the miner runs: Darwin
+    titles his contemporaries; Plato and Marcus use bare names), and the addressee's profile holds attested name forms per convention.
+    Forms stop at a plain social title; rank and reverence are excluded. There is no default
+    title: with no sourced form, the bare name. Nothing is inferred from a first name, a pronoun or
+    a sex field. (Why sourced: "Miss Austen" was Cassandra, the elder sister; Jane was "Miss Jane
+    Austen". A gender rule names the wrong sister.)
+  - *Guards, each proven by mutation and restored by hash:* no template contains a literal title
+    (titles come only from the name-form table); no template branches on the addressee.
+    Reverence in a candidate phrase is a judgement made at selection, not a guard.
+  - *School selects register: deferred* until two built figures share a school. With one figure
+    per school, the figure's own phrases already set the register. When it comes: sourced from the
+    school's texts, in the script only, never in a prompt (a school label in a prompt is the
+    general model's idea of the school: leakage); not called "archetype" (taken by the Host, §5).
+  - *Needs from token-ring's turn state:* a declared stance toward a named figure (target;
+    agrees / disagrees / builds on), justified by the consensus and counterfeit-consensus
+    observables, not by the veneer; the direct-question and direct-challenge objects with asker
+    and target; the link from an answer to the question it answers; seat order and failed seats
+    per round; the stop reason.
   - *Rejected:* model-generated period phrasing (improv); handwritten pastiche (unsourced);
-    persona in prompts (a designed variable, and leakage).
+    persona in prompts (a designed variable, and leakage); building the renderer before
+    token-ring (hub-and-spoke has no moments between figures, only the Oracle line); figures
+    addressing a "chair" (no field carries it); borrowing the nearest courteous modern form for a
+    missing phrase (pastiche by another name); a gender rule for titles.
+- **A question, not a plan: the choir as peers** (owner, 2026-11-30). Working *with* the choir,
+  not handing it a question: a human seat in the ring. Out of scope for V2 (see below), and V2 is
+  its groundwork. Today the design does the opposite on purpose: K8's view question is built to keep
+  the owner's view out of every model's input (not yet verified in 0fe6's trace), because the strongest pressure to defer in any room is
+  the human in it. What a trustworthy peer needs, V2 supplies: a baseline (the choir without the
+  human: token-ring's blind R1) and a measure of drift (the consensus and counterfeit-consensus
+  observables, the Detective). Framed as an experiment: the same frozen question with and without
+  the human seat; the first observable is movement toward the human's stated position, and
+  whether the figure says why (moved by an argument is a peer; moved by presence is a holodeck).
+  The larger step is memory: a colleague remembers last week, and V2 forbids cross-run state;
+  what a figure may carry forward without becoming a new leak is a V3 design question.
 - **A coverage slice and a review model, before Phase 9** (owner, 2026-11-28). Breadth (which
   concepts have lineages) comes from questions, not from figures; figures correct the lineages that
   exist. Proposed: a coverage map of lineages by Library of Congress main class against tradition,
@@ -616,6 +658,11 @@ transcript slice and seat order in its input, not only the round's outputs); the
 reconciliation on every figure turn; latency and cost. The owner's held-out questions (K21) are
 written on the day this phase's prompts are frozen. Design inputs from K22: what the Oracle may be
 asked once figures can see a transcript, and the Editor's request timeout.
+*Design inputs from K23 (the scripted veneer):* the turn state carries a declared stance toward a
+named figure, the question and challenge objects with asker and target, the link from an answer
+to its question, seat order and failed seats per round, and the stop reason. Also to settle: the
+name "Oracle" reaches figures in their tool description, and to Plato an oracle carries divine
+authority (a leakage question; the veneer itself never enters a model's input).
 
 **Phase 7 — Researcher + factual freezing.**
 Pre-panel research (≤3 gap-tied queries, source hierarchy, distilled fact pack), the frozen
@@ -670,6 +717,7 @@ Grouped by *why* each is out — the reason is what makes the exclusion stick.
 - purpose-trained SLMs (named in the mitigation hierarchy, not attempted);
 - cross-checking-LLM verification passes (named as a mitigation tier, not built — V2 studies
   leakage via the Detective rather than suppressing it via redundant passes).
+- a human seat in the ring (the choir as peers; banked above as a question, not a plan).
 
 **Not what this instrument is:**
 - production anything (no auth, rate-limiting, abuse-hardening, multi-user, "survives a stranger");
