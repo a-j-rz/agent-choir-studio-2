@@ -271,6 +271,9 @@ claim, a missed distinction). **Only the figure itself may declare its own chang
 others and the Editor may observe inconsistency or narrowing but may not infer internal change
 on its behalf. A figure may explicitly withdraw an earlier claim.
 
+*Refined 2026-11-30 (Decisions L1, L2):* what the transcript carries (what each figure said,
+labelled where it consulted the Oracle; never passages or bridges), and the ring turn's schema.
+
 ---
 
 ## 11. Direct questions and direct challenges
@@ -323,6 +326,11 @@ A figure in `insufficient_corpus_basis` may still ask a genuinely exploratory di
 At termination, the Editor distinguishes ignored challenges, addressed-but-unresolved
 challenges, and classifies unresolved disagreement as empirical, normative/principled or mixed.
 
+
+*Refined 2026-11-30 (Decisions L2):* quote anchors on every reference; limits are registered, not
+failed; challenge end states (ignored, addressed but unresolved, resolved, escalated, target failed)
+are read from moves.
+
 ---
 
 ## 12. Token-ring termination
@@ -371,6 +379,13 @@ If ambiguous cases turn out to matter in practice, a narrow model adjudicator ca
 Persist an explicit stop reason, e.g. *"Stopped after Round 3: positions stabilised; remaining
 disagreement is principled, not evidential."* Unresolved challenges may legitimately remain at a
 valid stop.
+
+
+*Refined 2026-11-30 (Decisions L3):* the "other signals" branch has one deterministic signal so far,
+persistent insufficient basis (every live figure, two consecutive rounds); with a failed figure the
+ring otherwise runs to the cap. "Principled disagreement" waits for C2. A challenge blocks the early
+stop until its target has had a turn; a failure is permanent; a question to a failed figure is
+voided.
 
 ---
 

@@ -663,6 +663,23 @@ named figure, the question and challenge objects with asker and target, the link
 to its question, seat order and failed seats per round, and the stop reason. Also to settle: the
 name "Oracle" reaches figures in their tool description, and to Plato an oracle carries divine
 authority (a leakage question; the veneer itself never enters a model's input).
+*Designed 2026-11-30 (Decisions L1–L5):* what a seat sees (L1), the ring turn (L2), the stop (L3),
+the Oracle under token-ring (L4), and what the phase records with the Editor's timeout (L5). The
+veneer's turn-state needs (K23) are met by L2, and the "Oracle" name question above stays open.
+*Slices (agreed 2026-11-30; owner, on Claude's recommendation):*
+
+| Slice | What | Model calls |
+|---|---|---|
+| 6a | The deterministic core: `RingTurn`, seat rotation, the obligation registry (questions, challenges, limits, quote anchors, voiding, end states), the stop with permanent failure. Pure functions over turn records; every guard proven by mutation | 0 |
+| 6b | The ring runner: composing what each seat sees, sequential rounds, `turn_view` and `round_complete`, the new reconciliation channels, the three Oracle changes, per-role timeouts, `scripts/show_ring.py` (a plain terminal printout, so the owner reads rings before any view). End to end on scripted fake turns | 0 |
+| 6c | Prompts: the figure ring-turn prompt and the token-ring Editor prompt, designed in the design chat, then frozen; the held-out questions written the same day (K21) | 0 |
+| 6d | Live runs: a fixed number, each run once, read first in `show_ring` | live |
+| 6e | The Editor split test on frozen token-ring inputs (K20) | live |
+| 6f | The Detective and the scorecard (K19), replayed over every 6d trace before their own live runs | live |
+
+6a stands apart from 6b so that the rules (stop, limits, end states) are checked as mechanics
+before orchestration can hide them; a registry bug would otherwise surface as an odd transcript,
+two layers from its cause. The veneer's renderer waits for the deliberation view (K23).
 
 **Phase 7 — Researcher + factual freezing.**
 Pre-panel research (≤3 gap-tied queries, source hierarchy, distilled fact pack), the frozen

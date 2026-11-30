@@ -1109,6 +1109,111 @@ been. Each item is updated with evidence as its slice lands.
 
 ---
 
+## L. Phase 6 — token-ring
+
+Agreed 2026-11-30 as design, before any Phase 6 code: these record what will be built, not what has
+been. Each item is updated with evidence as its slice lands.
+
+- **L1 — What a seat sees.** **RESOLVED 2026-11-30 (owner, on Claude's recommendation).** The
+  transcript carries what each figure *said*: position, reasoning, extrapolation, any answer,
+  question or challenge text, and citation locators. Never passage text, never Oracle answers, never
+  retrieval. Each turn in the transcript is labelled, by code from the trace, "this figure consulted
+  the Oracle". Speaking is sequential, so a later seat sees earlier seats' turns in the same round
+  (Topology & Steering §10). *Second-hand leakage is allowed and measured:* a figure may repeat what
+  its bridge told it ("The Oracle explains …", `0fe6`, K22), and the transcript carries it to the
+  others; the trace chains each such term back to its bridge (L5). The owner sees everything in the
+  trace and the view (bridges, passages, searches): "private" restricts model inputs only.
+  *Rejected:* the full turn record (hands one figure another's corpus text, breaks Oracle privacy,
+  triples context); stripping or marking Oracle-derived text (needs uptake by idea, which K22 showed
+  is not built: a deterministic filter would report clean while it leaked); forbidding figures to
+  repeat Oracle content (a naming rule).
+- **L2 — The ring turn.** **RESOLVED 2026-11-30 (owner, on Claude's recommendation).** Three kinds
+  of field: *declared* by the figure (its change of mind, stance, question, challenges), *registered*
+  by code (obligations, limits, lifecycles), *derived* by code (Oracle use, searches, seat, round:
+  never asked of the model). Round 1 keeps `Contribution` schema 2 unchanged, so the blind baseline
+  compares field for field with hub-and-spoke. Rounds 2–4 use `RingTurn` (schema 3): schema 2's
+  fields plus `answer` (first in the schema, so "answer first" is structural), `declarations` (the
+  locked seven; `no_material_change` excludes every movement and any withdrawal;
+  `insufficient_corpus_basis` iff the status says so), `change_reasons` (required for
+  `changed_position`, `refined_position` or a withdrawal; kind from the five locked reasons, with a
+  reference: a passage, a figure or an Oracle request), `withdrawals`, `stances` (to a figure:
+  agrees / disagrees / builds on), `question` (at most one; one "?"; may escalate the figure's own
+  open challenge), `challenges` and `challenge_moves` (respond, close). *Quote anchors:* every
+  reference to words (stance, question, challenge, withdrawal) carries a short verbatim quote, and
+  code checks it occurs in that figure's earlier said text in the transcript. It gives "respond
+  only to what another figure actually said" a deterministic floor; it proves the words exist, not
+  that the response is about them (uptake by term again). *Limits: register, don't repair or fail.*
+  The figure's input states its open obligations; an object over a limit, or with an anchor not
+  found, stays in the raw output and the trace, is not registered, and is reported
+  (`limit_exceeded`, `anchor_not_found`). *Challenge end states come from moves, never inference:*
+  only the target may `respond`; only the raiser may `close` or escalate; at the stop code reads
+  ignored (never responded to), addressed but unresolved (responded to, not closed), resolved
+  (closed), and, as mechanical consequences, escalated (became a question) and target failed. The
+  Editor receives these as facts. *Rejected:* free-text references (uncheckable); claim ids assigned
+  by code (new identifiers in every view; code deciding what counts as a claim); failing the turn
+  for bookkeeping (a degraded run, contaminating the failed-figure rule); silently dropping an
+  object (repair); the Editor judging end states (inferring a change of mind on a figure's behalf).
+- **L3 — The stop.** **RESOLVED 2026-11-30 (owner, on Claude's recommendation; corrected before any
+  write-up).** Checked by code at each round's end from Round 2; Round 1 never stops. *Blockers:* an
+  outstanding direct question; a challenge whose target has not had a turn since it was raised
+  (the target need not respond, only have had the chance: "challenges weigh" made mechanical).
+  *Signals, in order:* `all_no_material_change` (no figure failed, all four declare
+  `no_material_change` this round, no blockers); `persistent_insufficient_basis` (every live figure's
+  status is `insufficient_corpus_basis` this round and the round before, no blockers; Round 1
+  counts by status). Otherwise the ring continues; at Round 4 the reason is `round_cap`, with every
+  signal recorded. *The failed-figure guard (Topology & Steering §12):* with a failed figure the
+  vote pattern cannot stop the ring; the record says `strong_pattern_unavailable`, and the ring runs
+  to the cap unless persistent insufficiency fires. *A failure is permanent* for the run (after the
+  one transport retry); the seat is empty thereafter. *A question to a failed figure is voided*
+  (`void_target_failed`) and stops blocking; a challenge to a failed figure ends `target_failed`.
+  The stop record carries each figure's position from consecutive rounds side by side: the rule
+  trusts declarations, and a figure can declare `no_material_change` while rewriting its position;
+  judging that is the Detective's and the Editor's. The judged signal ("remaining disagreement is
+  principled") waits for C2's adjudicator, built only if traces show it is needed. *Correction,
+  recorded:* Claude first proposed that three of three live votes stop a ring with one failure, and
+  the owner agreed; Claude found the contradiction with §12 while drafting this entry ("a three-way
+  agreement plus one silenced dropout is not consensus"), and the owner agreed the corrected rule.
+  *Rejected:* that first rule; re-entry after failure (a figure voting on a transcript with a hole of
+  its own making); blocking to the cap on a question no one can answer; ignoring challenges in the
+  stop (a late challenge becomes free); a model judging the weight now (C2); stopping only at the
+  cap (four honest declines would grind through four rounds; J10's runs suggest that is not rare).
+- **L4 — The Oracle under token-ring.** **RESOLVED 2026-11-30 (owner, on Claude's
+  recommendation).** (1) *Every cast member's name is redacted* in what is sent, not only the
+  asker's: in token-ring `where_encountered` may quote another figure ("Darwin claims …"), which
+  would tell the Oracle who is on the panel and hint at who asks. The existing guard covers all four
+  sets of name stems. Descriptions stay unredactable (C5's soft barrier). (2) *A concept is a term,
+  not a question:* code refuses, before any call, a `concept` containing "?" or longer than six
+  words (`not_a_concept`), returns the reason to the figure, and spends no budget. The longest term
+  in the Horizon tree is four words ("High Commissioner for Refugees", 245 terms); the cap is a
+  config constant with that reason. It stops the blatant form `0fe6` showed; a term-shaped question
+  ("safe retirement allocation") still passes, for the Detective. (3) *A figure carries its own
+  bridges forward, privately:* Rounds 2–4 include the Oracle answers that figure received earlier,
+  and no one else's; `repeat_of` extends across rounds. (4) *The budget stays three requests per
+  turn* (up to twelve per figure over four rounds); the per-round cost in the first traces sets any
+  per-run cap. *Rejected:* forbidding quotes in `where_encountered` (where a figure met a concept is
+  often another figure's sentence); a model check of "is this a concept" (cross-checking, out of
+  scope); forgetting bridges between rounds (reasoning from a paraphrase of a paraphrase, misread as
+  leakage); a per-run cap before evidence.
+- **L5 — What Phase 6 records, and the Editor's timeout.** **RESOLVED 2026-11-30 (owner, on
+  Claude's recommendation),** completing K19's list. (1) *`turn_view`,* before every figure turn:
+  round, seat, the transcript turns shown, the figure's own bridges included, the obligations stated,
+  and the SHA-256 of the whole composed input; evidence first, as for the Oracle and the Editor.
+  (2) *Reconciliation gains two channels:* the transcript turns the figure was shown, and its own
+  earlier bridges, so a second-hand term is attributed to the turn it came from, whose own
+  reconciliation chains to a bridge. Still by term: an argument carried without its vocabulary
+  passes clean. (3) *`round_complete`* per round: seat order, each turn's status, input tokens,
+  latency and cost, the round's total, and the full stop check. (4) *A request timeout per role:*
+  `CALLS.timeout_s` becomes the default with per-role overrides; the Editor starts at 600 s, others
+  stay 180 s; recorded in the config snapshot. `0fe6`'s Editor took 94.5 s on 12,133 input tokens,
+  a full ring will be several times that, and an Editor failure hard-fails the run, its retry paid
+  twice. The token-ring Editor's input is designed in its own slice. *Rejected:* parsing the raw
+  request for what a figure saw (fragile; a replay should not depend on reconstruction); keeping the
+  old channels (every second-hand use reads `unbridged`); counting transcript terms as clean (hides
+  the path L1 measures); one longer timeout for every role (a figure hanging for ten minutes is a
+  failure to see quickly).
+
+---
+
 ## Locked product behaviour (do not reopen during implementation)
 
 Carried from the source design as settled: exactly four figures per run; roster of twenty-four;
