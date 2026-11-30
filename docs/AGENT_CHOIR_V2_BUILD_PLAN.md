@@ -581,6 +581,8 @@ timeout that token-ring's larger inputs will press.
     observables, not by the veneer; the direct-question and direct-challenge objects with asker
     and target; the link from an answer to the question it answers; seat order and failed seats
     per round; the stop reason.
+  - *Narrator line added 2026-11-30 (owner; Decisions L7):* "X's case rests" on each figure's final
+    turn, from the trace: no pronoun, the name form only.
   - *Rejected:* model-generated period phrasing (improv); handwritten pastiche (unsourced);
     persona in prompts (a designed variable, and leakage); building the renderer before
     token-ring (hub-and-spoke has no moments between figures, only the Oracle line); figures
@@ -740,6 +742,12 @@ records no stop check (`stop: null`, `hard_fail: true`), since a stop record the
 question nobody asks and labels unplayed seats `failed`. Re-checked in the design chat against the
 fixed code. *Not done, recorded:* events inside a ring turn (`round_trip`, `oracle_request`) carry
 no `round`; `turn_view` brackets each turn, and per-turn costs are split at it.
+
+*6c (designed 2026-11-30, Decisions L6–L8):* the Oracle keeps its name (L6); the figure's ring-turn
+prompt (L7) and the token-ring Editor (L8) are written and read by the owner, with `speaker_id`
+added to the transcript; both prompts freeze at 6c's commit, and the owner writes the held-out
+questions that day (K21). The veneer gains a narrator line, "X's case rests", on each figure's
+final turn (K23).
 
 **Phase 7 — Researcher + factual freezing.**
 Pre-panel research (≤3 gap-tied queries, source hierarchy, distilled fact pack), the frozen

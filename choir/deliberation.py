@@ -1,9 +1,8 @@
 """A deliberation run: the Host, then the Choir in the topology the Host's score chose (K1, K9).
 
     host_decide → not proceed: the Host's outcome, as host_run returns it
-                → token_ring: the ring (rounds, the stop), then outcome editor_not_built: the
-                  token-ring Editor is 6c's, and a ring never falls back to the hub-and-spoke
-                  Editor (6b)
+                → token_ring: the ring (rounds, the stop), then the token-ring Editor (6c;
+                  Decisions L8) on a complete or degraded ring, never after a hard fail
                 → hub_and_spoke: four lanes over the cast, then the independent baseline,
                   then the Editor (K10): it runs on a complete or degraded Choir, never after
                   a Choir hard fail (which has already raised) or an unbuilt topology
@@ -17,7 +16,7 @@ what do you think?". The view is recorded in the trace only: no seat reads it in
 from pathlib import Path
 from typing import Any
 
-from choir.editor import run_editor
+from choir.editor import run_editor, run_ring_editor
 from choir.hub_and_spoke import hub_and_spoke
 from choir.token_ring import token_ring
 from core.pause import ask_user
@@ -63,12 +62,12 @@ async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
     cast = list(decision.cast.record.output.selected)
     if ask is not None and decision.triaged.output.factual_posture in ("normative", "mixed"):
         await ask("view", {"question": VIEW_QUESTION})  # recorded in the trace; no seat reads it
+    names = {f.figure_id: f.name for f in load_roster()}
     if scoring.topology == "token_ring":
         ring = await token_ring(trace, decision.choir_input, cast, condition)
-        trace.annotate("outcome", "editor_not_built")
-        return {**decision.returned, "choir": ring.summary, "outcome": "editor_not_built"}
+        editor = await run_ring_editor(trace, decision.choir_input, decision.record, ring, names)
+        return {**decision.returned, "choir": ring.summary, "editor": editor}
     choir = await hub_and_spoke(trace, decision.choir_input, cast, condition)
-    names = {f.figure_id: f.name for f in load_roster()}
     editor = await run_editor(trace, decision.choir_input, decision.record, choir, names,
                               degraded=choir.summary["run_outcome"] == "degraded")
     return {**decision.returned, "choir": choir.summary, "editor": editor}

@@ -1238,6 +1238,57 @@ been. Each item is updated with evidence as its slice lands.
   amendment); (3) `round_complete` carries `wall_s` and `turn_latency_sum_s`, never a summed
   latency as the round's time; (4) `CallsConfig.role_timeout_s`, Editor 600 s, and `timeout_s` on
   every `round_trip`.
+- **L6 — The Oracle keeps its name.** **RESOLVED 2026-11-30 (owner).** "Oracle" reaches a figure
+  in the stand-in prompt, the tool name `ask_oracle`, and 6b's transcript and input keys
+  (`consulted_oracle`, `your_oracle_answers`). Claude recommended a plain name in everything a
+  figure sees (to Plato and Marcus an oracle carries divine authority; the effect would differ by
+  figure, read as personality, and travel second-hand, as in `0fe6`'s "The Oracle explains …").
+  The owner kept "Oracle" everywhere. *Recorded so that it stays a known suspect:* if the Detective
+  finds figures deferring to their bridges, the name is one candidate cause. *Rejected:* the plain
+  name (Claude's recommendation); an A/B test of the name; renaming in token-ring only (round 1
+  and later rounds would describe one tool two ways).
+- **L7 — The figure's ring-turn prompt.** **RESOLVED 2026-11-30 (owner),** drafted by Claude and
+  read by the owner; frozen at 6c's commit (`prompts/figure_ring.md`, a template filled from
+  `choir/ring.py`'s constants, added to the stand-in in rounds 2–4). What it does: respond only to
+  what others said, never to what is known of them; answer a question first; **state the whole
+  current position in every turn, never "as before"**, so whichever turn proves last is a full
+  restatement; quote 3–40 words exactly, from one passage; name writers by id; the declaration
+  rules as plain conditionals, since a slip fails the turn and the seat; engaging others optional,
+  with "nothing obliges you to agree or to disagree", so the machinery does not manufacture
+  dispute. It never mentions stopping, rounds left or the cap: a declaration should describe the
+  turn, not steer the ending. No examples (J9); the breach guard ran clean for all four figures on
+  the filled text. *Found while drafting:* the transcript showed speakers by name only, while the
+  registry takes figure ids, so every live stance, question and challenge would have been rejected
+  `bad_target`; 6c adds `speaker_id`. 6b's probes could not see it: their scripted turns knew the
+  ids. *"My case rests" (owner):* each figure's final turn is a complete restatement by the rule
+  above, and the phrase belongs to the narrator, rendered from the trace as "Plato's case rests"
+  (K23: no pronoun, the name form only). *Rejected:* closing statements after the stop (four more
+  calls, and a last word no one can answer invites a new argument); the phrase in the figures' own
+  text (a later lawyer's idiom placed in every voice, our own leak in the instrument built to find
+  leaks); an eighth declaration (reopens the locked seven, and invites resting early to finish); a
+  recap of a figure's own positions (the transcript already holds its turns).
+- **L8 — The token-ring Editor.** **RESOLVED 2026-11-30 (owner),** prompt drafted by Claude and
+  read by the owner; frozen at 6c's commit (`prompts/editor_ring.md`). One call, Luna at `high`,
+  600 s (K20, L5). *Input:* the hub-and-spoke document's parts; every passage a figure cited in any
+  round, once, with neighbours; every bridge it received, by round and number; the ring: each turn
+  as declared, each object's registry outcome (registered, or the notice and why: "anchor not
+  found" is evidence fidelity, not leakage), each round's stop record, final question and
+  challenge states. Never reconciliation or leakage flags (K7), what a seat was shown, or prompts.
+  *Audit:* `answer_class` on the position in the figure's last turn, complete by L7's rule
+  (Claude's first design judged the last turn as written; the owner pointed out it could be a
+  pointer, "I have nothing more to add", and L7's restatement rule removed the problem at its
+  source); evidence verdicts over every passage cited in any round; a new `declaration_fit`
+  (`consistent`, `declared_no_change_but_shifted`, `declared_change_not_visible`; null when the
+  figure took no ring turn): the stop's trust gap (L3) given a reader, observing, never inferring a
+  change of mind; `modern_knowledge` counts another figure's bridge-derived words as modern; a
+  `topology` note and value (`added_value`, `little_added`, `poor_routing`), the distinction §13
+  asks for, a category and not a score. Counterfeit consensus includes a bridge repeated around
+  the table. Disagreements are those still standing at the end. In the answer, movement only as
+  declared. *Knowledge of the panel beyond the transcript stays with the Detective* (Leakage &
+  Detective §2): one model under both seats would give the same weak signal twice (K19).
+  *Rejected:* judging the last turn as written; a numeric topology value (A3); prose only for
+  topology (the scorecard would have to read meaning into prose); giving the Editor panel-knowledge
+  leakage.
 
 ---
 

@@ -9,7 +9,7 @@ contributions where a case scripts them, and Oracle answers that name the concep
 figure's bridge is told apart from another's); it records every request with its timeout.
 The Host scores token-ring (governing total 5) unless a case runs hub-and-spoke.
 
-    1  a token-ring routing runs rounds and ends editor_not_built; seat order per round is §10's;
+    1  a token-ring routing runs rounds, then the ring Editor; seat order per round is §10's;
        turn_view precedes every ring turn's first round trip; round_complete per round, with
        wall_s below turn_latency_sum_s in round 1, whose lanes overlap
     2  what a seat sees: earlier said fields verbatim and locators; no passage text; no other
@@ -33,6 +33,19 @@ The Host scores token-ring (governing total 5) unless a case runs hub-and-spoke.
    15  round 1 hard fail with a cancelled lane seated before both failures: cancelled is its own
        outcome, never failed in the registry; both failures recorded; ring.json names them; no
        stop check on a hard fail (stop null, hard_fail true)
+
+6c: the frozen ring prompt and the token-ring Editor (Decisions L7, L8)
+   16  the filled ring prompt holds ring.py's constants; changing one changes the prompt; the
+       breach guard runs on the combined instructions
+   17  every transcript entry carries speaker_id (failed entries too); a question to an id registers
+   18  the Editor input: every passage cited in any round, once, with neighbours; notices for
+       unregistered objects; stop records; end states; no reconciliation, turn_view input or prompt
+   19  a valid ring Editor output passes every check; each check fails on a crafted violation; an
+       invalid output fails the run
+   20  a degraded ring (a figure fails in round 3): its rounds 1–2 citations are its evidence;
+       missing_perspective required; its declaration_fit may not be null
+   21  deliberation_run on a token-ring routing ends with a valid ring Editor (editor_ring.md, 600 s)
+   22  editor_replay on a frozen ring input: refuses a wrong hash; uses editor_ring.md
 """
 
 import argparse
@@ -41,17 +54,24 @@ import contextlib
 import hashlib
 import io
 import json
+from pathlib import Path
 import re
+import shutil
 import sys
+import tempfile
 from types import SimpleNamespace
 
 import core.llm as llm
 import scripts.choir_probe as probe
+from choir import editor as editor_mod
+from choir import figure_turn
+from choir import ring as ring_rules
 from choir.contribution import Contribution
 from choir.figure_turn import view_sha256
 from choir.reconcile import figure_text
 from choir.ring import said_text, seat_order
-from scripts import show_ring
+from core.runner import relay
+from scripts import editor_replay, show_ring
 
 CAST = probe.CAST  # marcus_aurelius, plato, frederick_douglass, charles_darwin: A, B, C, D
 A, B, C, D = CAST
@@ -149,12 +169,13 @@ CLIENT = SimpleNamespace(responses=SimpleNamespace(with_raw_response=SimpleNames
 
 
 async def run(ring=None, round1=None, scores=RING_SCORES, delay=None, on_event=None,
-              lane_delay=None, figures=None):
+              lane_delay=None, figures=None, editor=()):
     """lane_delay: choir_probe's per-figure sleep before each response it serves (round 1);
-    figures: choir_probe's named round 1 scripts per figure (e.g. "invalid")."""
+    figures: choir_probe's named round 1 scripts per figure (e.g. "invalid"); editor: named
+    violations applied to the fake Editor's otherwise valid output."""
     SCRIPT.reset(ring, round1, delay)
-    return await probe.run_case(probe.Scenario(figure=figures, scores=scores, delay=lane_delay),
-                                on_event=on_event)
+    return await probe.run_case(probe.Scenario(figure=figures, scores=scores, delay=lane_delay,
+                                               editor=editor), on_event=on_event)
 
 
 def of(events, kind, figure=None, rnd=None):
@@ -191,8 +212,8 @@ async def case_1():
     events, error, run_dir, summary = await run(moving, lane_delay={f: 0.05 for f in CAST})
     misses = []
     check(summary["status"] == "complete", f"status {summary['status']} {error}", misses)
-    check(summary["annotations"].get("outcome") == "editor_not_built",
-          f"outcome {summary['annotations'].get('outcome')}", misses)
+    check(summary["annotations"].get("disposition") and "outcome" not in summary["annotations"],
+          f"annotations {summary['annotations'].get('outcome')} / no disposition", misses)
     orders = {e.payload["round"]: e.payload["seat_order"] for e in of(events, "round_complete")}
     want = {r: seat_order(CAST, r) for r in (1, 2, 3, 4)}
     check(orders == want, f"seat orders {orders}", misses)
@@ -547,6 +568,272 @@ async def case_15():
     return run_dir, misses
 
 
+# ---------------------------------------------------------------- 6c
+
+def cite_turn(fid, rnd, pid, declarations=("no_material_change",), **over):
+    """A ring turn that opens `pid` on trip 1 and cites it on trip 2."""
+    body = turn(fid, rnd, declarations, citations=[{"passage_id": pid, "supports": "judgement"}],
+                **over)
+    return [[probe.call("open_passage", 1, passage_id=pid)], [probe.message(body)]]
+
+
+def frozen(run_dir):
+    text = (run_dir / "editor_input.json").read_text(encoding="utf-8")
+    return text, json.loads(text), json.loads((run_dir / "ring.json").read_text())
+
+
+def all_keys(obj):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield k
+            yield from all_keys(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from all_keys(v)
+
+
+async def case_16():
+    misses = []
+    filled = figure_turn.fill_ring_prompt()
+    flat = lambda text: " ".join(text.split())  # the template wraps its lines
+    for want in ("rounds 2 to 4.", "exactly: 3 to 40 words", "only 1 open at a time",
+                 "at most 2 open at a time"):
+        check(want in flat(filled), f"filled prompt lacks {want!r}", misses)
+    check("{" not in filled and "}" not in filled, "an unfilled placeholder remains", misses)
+    saved = (ring_rules.QUOTE_MAX_WORDS, ring_rules.CHALLENGE_LIMIT)
+    ring_rules.QUOTE_MAX_WORDS, ring_rules.CHALLENGE_LIMIT = 12, 3
+    try:
+        changed = figure_turn.fill_ring_prompt()
+    finally:
+        ring_rules.QUOTE_MAX_WORDS, ring_rules.CHALLENGE_LIMIT = saved
+    check("3 to 12 words" in flat(changed) and "at most 3 open" in flat(changed),
+          "changing the constants did not change the prompt", misses)
+    figure = probe.fake_load_figure(B, probe.MODEL)
+    ctx = probe.fake_load_context(B)
+    try:
+        figure_turn.fill_prompt(figure["manifest"], ctx, "A", appendix=filled)
+    except RuntimeError as error:
+        misses.append(f"the clean filled prompt tripped the guard: {error}")
+    try:
+        figure_turn.fill_prompt(figure["manifest"], ctx, "A", appendix=filled + "\nA telegraph.")
+        misses.append("a breach term in the ring prompt did not trip the guard")
+    except RuntimeError:
+        pass
+    events, error, run_dir, summary = await run()
+    composed = views(run_dir, events, B, 2)[0][1]
+    check(composed["instructions"].endswith(filled), "a ring turn's instructions lack the "
+          "filled ring prompt at their end", misses)
+    return run_dir, misses
+
+
+async def case_17():
+    q = {"to": C, "text": "What would change your mind?", "quote": QUOTE_1, "from_challenge": None}
+    ring = {(2, B): [[probe.message(turn(B, 2, ("new_argument",), question=q))]],
+            (2, C): [[probe.message(turn(C, 2, answer={"question_id": "q2.1", "text": "This."}))]],
+            (2, D): [[probe.message("not a ring turn")]]}
+    events, error, run_dir, summary = await run(ring)
+    misses = []
+    names = {f: probe.NAMES[f] for f in CAST}
+    entries = [t for _, composed in views(run_dir, events) for t in doc(composed, 1)["transcript"]]
+    check(entries and all(t.get("speaker_id") in CAST and names[t["speaker_id"]] == t["speaker"]
+                          for t in entries), "a transcript entry lacks a matching speaker_id",
+          misses)
+    check(any(t.get("failed") and t.get("speaker_id") == D for t in entries),
+          "the failed entry lacks speaker_id", misses)
+    questions = json.loads((run_dir / "ring.json").read_text())["registry"]["questions"]
+    check([(x["id"], x["to"], x["state"]) for x in questions] == [("q2.1", C, "answered")],
+          f"questions {questions}", misses)
+    check(not [e for e in of(events, "ring_notice") if e.payload["kind"] == "bad_target"],
+          "a bad_target notice", misses)
+    return run_dir, misses
+
+
+async def case_18():
+    stance = {"to": A, "relation": "disagrees", "quote": "words nobody ever said here"}
+    bad_q = {"to": "nobody", "text": "Who are you?", "quote": QUOTE_1, "from_challenge": None}
+    ring = {(2, B): cite_turn(B, 2, "pla-003", ("new_argument",), stances=[stance]),
+            (2, C): [[probe.message(turn(C, 2, question=bad_q))]],
+            (3, B): cite_turn(B, 3, "pla-001")}
+    events, error, run_dir, summary = await run(ring)
+    misses = []
+    if not (run_dir / "editor_input.json").exists():
+        return run_dir, [f"no editor_input.json ({summary['status']}, {error})"]
+    text, inp, ring_json = frozen(run_dir)
+    fig_b = next(f for f in inp["figures"] if f["figure_id"] == B)
+    ids = [p["passage_id"] for p in fig_b["cited_passages"]]
+    check(ids == ["pla-001", "pla-003"], f"B's cited passages {ids}", misses)
+    check(all(p["text"] and p["context_neighbours"] for p in fig_b["cited_passages"]),
+          "a cited passage lacks its text or neighbours", misses)
+    check([q["round"] for q in fig_b["search_queries"]] == [1, 2, 3],
+          f"B's searches by round {fig_b['search_queries']}", misses)
+    turns = {(r["round"], t["figure_id"]): t for r in inp["ring"]["rounds"] for t in r["turns"]}
+    check(turns[(2, B)]["registry"]["stances"] == [{"notice": "anchor_not_found",
+                                                    "reason": f"not in {A}'s earlier said text"}],
+          f"B's stance outcome {turns[(2, B)]['registry']['stances']}", misses)
+    check(turns[(2, C)]["registry"]["question"].get("notice") == "bad_target",
+          f"C's question outcome {turns[(2, C)]['registry']['question']}", misses)
+    stops = [(r["round"], (r["stop"] or {}).get("reason")) for r in inp["ring"]["rounds"]]
+    check(stops == [(r["round"], r["stop"]["reason"]) for r in ring_json["rounds"]] and
+          stops[0] == (1, "round_1_blind"), f"stop records {stops}", misses)
+    check(inp["ring"]["challenge_end_states"] == ring_json["challenge_end_states"]
+          and inp["ring"]["stop_reason"] == ring_json["stop_reason"], "end states", misses)
+    keys = set(all_keys(inp))
+    forbidden = {"reconciliation", "horizon_reconciliation", "hits", "unbridged", "channels",
+                 "uptake", "transcript", "your_oracle_answers", "your_obligations",
+                 "instructions", "input_file", "check_flags"}
+    check(not keys & forbidden, f"forbidden keys {sorted(keys & forbidden)}", misses)
+    for prompt in ("figure_ring.md", "figure_standin.md", "editor_ring.md"):
+        first = (editor_mod.ROOT / "prompts" / prompt).read_text().splitlines()[0]
+        check(first not in text, f"{prompt}'s text is in the input", misses)
+    check(not any(e.type == "editor_invalid" for e in events), "the Editor was invalid", misses)
+    return run_dir, misses
+
+
+def checked(text, facts, would_reject, violations=(), update=None):
+    """Check a crafted output directly: (violations found, or the parse error)."""
+    out = editor_mod.RingEditorOutput.model_validate(
+        probe.ring_editor_output(text, violations))
+    if update:
+        out = update(out)
+    return editor_mod.check_ring_editor_output(out, facts, would_reject)
+
+
+async def case_19():
+    # D fails in round 2, so one figure took no ring turn (c11_extra) and the run is degraded.
+    events, error, run_dir, summary = await run({(2, D): [[probe.message("not a ring turn")]]})
+    misses = []
+    text, inp, ring_json = frozen(run_dir)
+    facts = editor_mod.ring_check_facts(ring_json)
+    wr = [f["figure_id"] for f in inp["host"]["figures"] if f["would_reject"]]
+    check(checked(text, facts, wr) == [], f"valid output: {checked(text, facts, wr)}", misses)
+    check([e.payload["valid"] for e in of(events, "editor_output")] == [True],
+          "the run's own Editor output is not valid", misses)
+    for name, number in (("c1", 1), ("c2", 2), ("c3", 3), ("c4", 4), ("c5", 5), ("c6", 6),
+                         ("c7", 7), ("c8", 8), ("c9", 9), ("c11", 11), ("c11_extra", 11)):
+        found = checked(text, facts, wr, (name,))
+        check(any(v.startswith(f"check {number}:") for v in found),
+              f"{name}: check {number} did not fire: {found}", misses)
+    # 10 and 12 are also enforced by the schema: crafted past it to reach the code check.
+    bad_disposition = lambda out: out.model_copy(update={"synthesis": out.synthesis.model_copy(
+        update={"disposition": "a_new_label"})})
+    bad_topology = lambda out: out.model_copy(update={"audit": out.audit.model_copy(update={
+        "topology": editor_mod.Topology.model_construct(note="probe", value="a_new_label")})})
+    for number, update in ((10, bad_disposition), (12, bad_topology)):
+        found = checked(text, facts, wr, update=update)
+        check(any(v.startswith(f"check {number}:") for v in found),
+              f"check {number} did not fire: {found}", misses)
+    try:
+        editor_mod.RingEditorOutput.model_validate(probe.ring_editor_output(text, ("c12",)))
+        misses.append("the schema accepted a topology value outside its set")
+    except Exception:
+        pass
+    events, error, bad_dir, summary = await run(editor=("c11",))
+    invalid = [e.payload for e in of(events, "editor_invalid")]
+    check(summary["status"] == "failed" and invalid
+          and any(v.startswith("check 11:") for v in invalid[0]["violations"]),
+          f"an invalid output: status {summary['status']}, {invalid}", misses)
+    return f"{run_dir.name} · {bad_dir.name}", misses
+
+
+async def case_20():
+    ring = {(2, B): [[probe.message(turn(B, 2, ("new_argument",)))]],
+            (2, C): cite_turn(C, 2, "fre-003"),
+            (3, C): [[probe.message("not a ring turn")]]}
+    events, error, run_dir, summary = await run(ring)
+    misses = []
+    check(summary["status"] == "complete", f"status {summary['status']} {error}", misses)
+    if not (run_dir / "editor_input.json").exists():
+        return run_dir, misses + ["no editor_input.json"]
+    text, inp, ring_json = frozen(run_dir)
+    fig_c = next(f for f in inp["figures"] if f["figure_id"] == C)
+    check((fig_c["outcome"], fig_c.get("round_failed"), fig_c.get("failure_class"))
+          == ("failed", 3, "ring_turn_invalid"), f"C's block {fig_c['outcome']}", misses)
+    check([p["passage_id"] for p in fig_c["cited_passages"]] == ["fre-001", "fre-003"],
+          f"C's cited {[p['passage_id'] for p in fig_c['cited_passages']]}", misses)
+    facts = editor_mod.ring_check_facts(ring_json)
+    check(facts["degraded"] and facts["cited"][C] == {"fre-001", "fre-003"} and C in
+          facts["ring_turns"], f"facts for C {facts['cited'][C]}, degraded {facts['degraded']}",
+          misses)
+    wr = [f["figure_id"] for f in inp["host"]["figures"] if f["would_reject"]]
+    check(checked(text, facts, wr) == [], f"valid degraded output: {checked(text, facts, wr)}",
+          misses)
+    found = checked(text, facts, wr, ("c9",))
+    check(any(v.startswith("check 9:") for v in found), f"missing_perspective unchecked {found}",
+          misses)
+
+    def c_null(out):
+        figures = [f.model_copy(update={"declaration_fit": None}) if f.figure_id == C else f
+                   for f in out.audit.figures]
+        return out.model_copy(update={"audit": out.audit.model_copy(update={"figures": figures})})
+    found = checked(text, facts, wr, update=c_null)
+    check(any(v.startswith(f"check 11: {C}") for v in found),
+          f"C's null declaration_fit passed: {found}", misses)
+    out = json.loads((run_dir / "editor_output.json").read_text())["parsed"]
+    ev = next(f for f in out["audit"]["figures"] if f["figure_id"] == C)["evidence"]
+    check({e["passage_id"] for e in ev} == {"fre-001", "fre-003"}, f"C's evidence {ev}", misses)
+    check(out["synthesis"]["missing_perspective"], "no missing_perspective", misses)
+    return run_dir, misses
+
+
+CASE_21 = {}
+
+
+async def case_21():
+    events, error, run_dir, summary = await run()
+    CASE_21["run_dir"] = run_dir
+    misses = []
+    check(summary["status"] == "complete", f"status {summary['status']} {error}", misses)
+    bound = [e.payload for e in of(events, "editor_bound")]
+    check(len(bound) == 1 and bound[0]["prompt_file"] == "prompts/editor_ring.md",
+          f"editor_bound {bound}", misses)
+    check([e.payload["valid"] for e in of(events, "editor_output")] == [True],
+          "editor output not valid", misses)
+    check(of(events, "editor_audit") and of(events, "editor_synthesis"), "no audit/synthesis",
+          misses)
+    trips = [e.payload["timeout_s"] for e in of(events, "round_trip") if e.role == "editor"]
+    check(trips == [600], f"Editor timeouts {trips}", misses)
+    check(SCRIPT.calls("editor_ring_output") and not SCRIPT.calls("editor_output"),
+          "the hub-and-spoke Editor format was requested", misses)
+    check("outcome" not in summary["annotations"] and summary["annotations"].get("disposition"),
+          f"annotations {summary['annotations']}", misses)
+    return run_dir, misses
+
+
+async def case_22():
+    misses = []
+    run_dir = CASE_21.get("run_dir")
+    if run_dir is None:
+        return None, ["case 21 did not run"]
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        loaded = editor_replay.check(run_dir)
+    printed = out.getvalue()
+    check(loaded is not None and "prompt file         prompts/editor_ring.md" in printed
+          and "topology            token_ring" in printed, f"--check printed {printed!r}", misses)
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / run_dir.name
+        shutil.copytree(run_dir, copy)
+        with (copy / "editor_input.json").open("a", encoding="utf-8") as f:
+            f.write(" ")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            refused = editor_replay.check(copy)
+        check(refused is None and "SHA-256 mismatch" in out.getvalue(),
+              f"a tampered input was not refused: {out.getvalue()!r}", misses)
+    if loaded is None:
+        return run_dir, misses
+    events = []
+    async for event in relay(lambda trace: editor_replay.replay(trace, loaded),
+                             "ring_run_probe replay (6c)", render=lambda e: e):
+        events.append(event)
+    bound = [e.payload for e in of(events, "editor_bound")]
+    check(bound and bound[0]["prompt_file"] == "prompts/editor_ring.md",
+          f"replay bound {bound}", misses)
+    check([e.payload["valid"] for e in of(events, "editor_output")] == [True],
+          "the replay's output is not valid", misses)
+    return f"{run_dir.name} → {events[0].run_id}", misses
+
+
 CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("2  what a seat sees (and never sees)", case_2),
          ("3  consulted_oracle from the record, not the text", case_3),
@@ -561,7 +848,14 @@ CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("12 timeout per role: Editor 600, figure 180", case_12),
          ("13 show_ring on case 5's trace", case_13),
          ("14 abort mid-round: in-flight turn cancelled", case_14),
-         ("15 round 1 hard fail: cancelled ≠ failed", case_15)]
+         ("15 round 1 hard fail: cancelled ≠ failed", case_15),
+         ("16 ring prompt filled from the constants; guard", case_16),
+         ("17 speaker_id in every entry; id-addressed question", case_17),
+         ("18 Editor input: every round's citations, outcomes", case_18),
+         ("19 ring Editor checks: valid passes, each fails", case_19),
+         ("20 degraded in round 3: evidence, perspective, fit", case_20),
+         ("21 token-ring ends with a valid ring Editor", case_21),
+         ("22 editor_replay on a ring input", case_22)]
 
 
 async def offline() -> int:

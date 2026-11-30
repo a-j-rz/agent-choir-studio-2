@@ -20,6 +20,7 @@ import time
 from typing import Any, Literal, NamedTuple
 
 from choir import oracle
+from choir import ring as ring_rules
 from choir.contribution import TEXT_FORMAT, ContributionInvalid, parse_contribution
 from choir.reconcile import reconcile
 from choir.ring_turn import TEXT_FORMAT as RING_TEXT_FORMAT, RingTurnInvalid, parse_ring_turn
@@ -32,7 +33,7 @@ from retrieval import hybrid, vectors
 from retrieval.tools import bind_corpus_tools
 
 PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "figure_standin.md"
-RING_PROMPT = PROMPT.parent / "figure_ring.md"  # a 6b placeholder, replaced in 6c
+RING_PROMPT = PROMPT.parent / "figure_ring.md"  # frozen at 6c (Decisions L7): a template
 MAX_ROUND_TRIPS = 10
 ROLE = "figure"  # the seat; the lane says which figure
 Condition = Literal["A", "B"]
@@ -81,6 +82,17 @@ def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: s
         raise RuntimeError(f"figure prompt carries breach terms: "
                            f"{[h['matched_surface'] for h in hits]}")
     return text
+
+
+def fill_ring_prompt() -> str:
+    """figure_ring.md filled from choir.ring's constants, read at call time: never literals."""
+    return RING_PROMPT.read_text(encoding="utf-8").format(
+        last_round=ring_rules.LAST_ROUND,
+        quote_min=ring_rules.QUOTE_MIN_WORDS,
+        quote_max=ring_rules.QUOTE_MAX_WORDS,
+        question_limit=ring_rules.QUESTION_LIMIT,
+        challenge_limit=ring_rules.CHALLENGE_LIMIT,
+    )
 
 
 def citation_check(contribution, state, figure, extra_items: int) -> dict[str, Any]:
@@ -237,6 +249,8 @@ def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, t
         "oracle_requests": requests,
         # For the Editor input only, never the baseline (K10): cited passages in full.
         "editor_passages": editor_passages(turn, figure),
+        # In memory only: the Detective's (K7). Never in the baseline, ring.json or Editor input.
+        "reconciliation": reconciliation,
     }
 
 
@@ -300,7 +314,7 @@ async def ring_figure_turn(
     question = choir_input.canonical_question
     figure, ctx, load_ms = await _load(lane, model)
     instructions = fill_prompt(figure["manifest"], ctx, condition,
-                               appendix=RING_PROMPT.read_text(encoding="utf-8"))  # guard
+                               appendix=fill_ring_prompt())  # the guard runs on both
     schemas, handlers, turn_state, oracle_state = _bind(
         lane, figure, model, ctx, condition, load_ms, round=r, cast=view.cast,
         carried=view.carried, first_number=view.first_number)

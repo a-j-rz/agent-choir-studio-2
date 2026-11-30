@@ -134,8 +134,10 @@ def from_ring(ring: dict, events: list[dict], summary: dict | None, full: bool) 
     all_t = list(totals.values())
     print(f"totals: {len(ring['rounds'])} rounds · {sum(t['input_tokens'] for t in all_t)} input "
           f"tokens · ${sum(t['cost_usd'] for t in all_t):.6f}")
-    note = (summary or {}).get("annotations", {}).get("outcome")
-    print(f"ring outcome: {ring['outcome']} · stop: {ring['stop_reason']} · run outcome: {note} · "
+    editor_out = next((e["payload"] for e in events if e["type"] == "editor_output"), None)
+    disposition = (summary or {}).get("annotations", {}).get("disposition")
+    editor = (disposition if disposition else "invalid" if editor_out else "did not run")
+    print(f"ring outcome: {ring['outcome']} · stop: {ring['stop_reason']} · editor: {editor} · "
           f"status: {(summary or {}).get('status')}")
 
 

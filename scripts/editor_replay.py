@@ -13,6 +13,10 @@ replay is a new traced run: it records editor_replay naming the source, writes t
 bytes, and sends them through choir.editor.call_editor, exactly the code a run uses. One call,
 never a retry. --model and --effort override the configured Editor for the replay only (the
 Editor model test, 5d); with neither, the replay is the configured Editor exactly.
+
+The input says its topology (host.scoring.topology): a token-ring input (6c) is replayed with
+editor_ring.md, its format and its checks (call_ring_editor), whose facts come from the source
+trace's ring.json; a hub-and-spoke input exactly as before. The hash check comes first either way.
 """
 
 import argparse
@@ -24,11 +28,12 @@ import sys
 
 from pydantic import ValidationError
 
-from choir.editor import ROLE, call_editor, load_prompt
+from choir.editor import (HUB_SPEC, RING_SPEC, ROLE, ROOT, call_editor, call_ring_editor,
+                          load_prompt, ring_check_facts)
 from core.config import RoleConfig, price_for, role_config
 from core.events import Event
 from core.runner import relay
-from core.trace import EDITOR_INPUT_FILE
+from core.trace import EDITOR_INPUT_FILE, RING_FILE
 
 
 def line(event: Event) -> str:
@@ -63,10 +68,20 @@ def load_source(source: Path) -> dict | None:
     text = raw.decode("utf-8")
     editor_input = json.loads(text)
     baseline = json.loads(paths["baseline.json"].read_text(encoding="utf-8"))
+    topology = editor_input["host"]["scoring"]["topology"]
+    facts, degraded = None, baseline["run_outcome"] == "degraded"
+    if topology == "token_ring":  # the checks' facts come from the run's own ring.json
+        if not (source / RING_FILE).is_file():
+            print(f"FAIL  {source}: a token-ring input needs {RING_FILE}; missing")
+            return None
+        facts = ring_check_facts(json.loads((source / RING_FILE).read_text(encoding="utf-8")))
+        degraded = facts["degraded"]
     return {"run_id": source.name, "text": text, "sha256": actual, "baseline": baseline,
+            "topology": topology, "spec": RING_SPEC if topology == "token_ring" else HUB_SPEC,
+            "facts": facts,
             "would_reject": [f["figure_id"] for f in editor_input["host"]["figures"]
                              if f["would_reject"]],
-            "degraded": baseline["run_outcome"] == "degraded",
+            "degraded": degraded,
             "source_prompt_sha256": bound[0] if bound else None}
 
 
@@ -98,8 +113,10 @@ def check(source: Path, model: str | None = None, effort: str | None = None) -> 
         return None
     cfg = config or role_config(ROLE)
     price = price_for(cfg.model)
-    _, prompt_sha = load_prompt()
+    _, prompt_sha = load_prompt(loaded["spec"].prompt)
     print(f"source run          {loaded['run_id']}")
+    print(f"topology            {loaded['topology']}")
+    print(f"prompt file         {loaded['spec'].prompt.relative_to(ROOT)}")
     print(f"input sha256        {loaded['sha256']}")
     print(f"would_reject        {loaded['would_reject']}")
     print(f"degraded            {loaded['degraded']}")
@@ -123,6 +140,9 @@ async def replay(trace, loaded: dict) -> dict:
     assert input_sha == loaded["sha256"], f"written input {input_sha} != source {loaded['sha256']}"
     trace.emit("editor_input", ROLE, {"file": input_file, "sha256": input_sha})  # as run_editor does
     sent = (trace.dir / input_file).read_text(encoding="utf-8")
+    if loaded["topology"] == "token_ring":
+        return await call_ring_editor(trace, sent, input_sha, loaded["facts"],
+                                      loaded["would_reject"], config=loaded["config"])
     return await call_editor(trace, sent, input_sha, loaded["baseline"],
                              loaded["would_reject"], loaded["degraded"], config=loaded["config"])
 

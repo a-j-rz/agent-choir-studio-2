@@ -23,6 +23,8 @@ FAILED = "failed"
 QUESTION_LIMIT = 1   # outstanding questions per figure (§11)
 CHALLENGE_LIMIT = 2  # unresolved challenges per figure (§11)
 LAST_ROUND = 4
+QUOTE_MIN_WORDS = 3  # a quote anchor's length, in words (L2); figure_ring.md is filled from these
+QUOTE_MAX_WORDS = 40
 
 
 class TurnRecord(NamedTuple):
@@ -71,9 +73,10 @@ def normalise(text: str) -> str:
 
 
 def anchor_valid(quote: str, fields: list[str]) -> bool:
-    """3–40 words, and a substring of one field (never across two), after normalise()."""
+    """QUOTE_MIN_WORDS–QUOTE_MAX_WORDS words, and a substring of one field (never across two),
+    after normalise()."""
     quote = normalise(quote)
-    if not 3 <= len(quote.split()) <= 40:
+    if not QUOTE_MIN_WORDS <= len(quote.split()) <= QUOTE_MAX_WORDS:
         return False
     return any(quote in normalise(field) for field in fields)
 

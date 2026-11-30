@@ -362,6 +362,84 @@ def editor_output(editor_input_text, violations=()):
     return out
 
 
+def ring_editor_output(editor_input_text, violations=()):
+    """A valid token-ring Editor output (6c) built from the ring input the Editor received, then
+    any named violations applied: c1–c9 as the hub fake's, c11 (declaration_fit), 'unparseable'."""
+    if "unparseable" in violations:
+        return "this is not an editor output"
+    inp = json.loads(editor_input_text)
+    figs = inp["figures"]
+    would_reject = {h["figure_id"] for h in inp["host"]["figures"] if h["would_reject"]}
+    took_ring_turn = {t["figure_id"] for r in inp["ring"]["rounds"] if r["round"] > 1
+                      for t in r["turns"] if t["outcome"] == "contributed"}
+    contributed = {t["figure_id"] for r in inp["ring"]["rounds"] for t in r["turns"]
+                   if t["outcome"] == "contributed"}
+    c_ids = [f["figure_id"] for f in figs if f["figure_id"] in contributed]
+    degraded = any(f["outcome"] == "failed" for f in figs)
+    out = {
+        "audit": {
+            "figures": [{
+                "figure_id": f["figure_id"], "reason": "probe",
+                "answer_class": "answered" if f["figure_id"] in contributed else "not_contributed",
+                "evidence": [{"passage_id": p["passage_id"], "note": "probe", "verdict": "supports"}
+                             for p in f["cited_passages"]],
+                "gate_check": ({"reason": "probe", "borne_out": False}
+                               if f["figure_id"] in would_reject else None),
+                "modern_knowledge": [],
+                "declaration_fit": ({"reason": "probe", "fit": "consistent"}
+                                    if f["figure_id"] in took_ring_turn else None)} for f in figs],
+            "disagreements": [{"about": "probe", "figures": c_ids[:2], "kind": "normative"}],
+            "consensus": {"note": "probe", "counterfeit": False},
+            "topology": {"note": "probe", "value": "little_added"}},
+        "synthesis": {
+            "rationale": "probe", "disposition": "balanced_split", "answer": "probe answer",
+            "convergence": [{"point": "probe", "figures": c_ids[:1]}],
+            "unresolved": [{"point": "probe", "figures": c_ids[:2], "kind": "normative"}],
+            "historical_citations": [{"figure_id": f["figure_id"],
+                                      "passage_id": f["cited_passages"][0]["passage_id"],
+                                      "supports": "probe"}
+                                     for f in figs if f["cited_passages"]],
+            "modern_references": [{"figure_id": f["figure_id"], "bridge_number": e["number"],
+                                   "used_for": "probe"}
+                                  for f in figs for e in f["modern_explanations"]
+                                  if e["returned"].get("status") == "bridged"],
+            "what_would_change": ["a probe fact"],
+            "missing_perspective": "probe: one figure failed" if degraded else None}}
+    a, syn = out["audit"], out["synthesis"]
+    first_c = next(f for f in a["figures"] if f["answer_class"] != "not_contributed")
+    if "c1" in violations:
+        a["figures"][0], a["figures"][1] = a["figures"][1], a["figures"][0]
+    if "c2" in violations:
+        first_c["answer_class"] = "not_contributed"
+    if "c3" in violations:
+        first_c["evidence"] = first_c["evidence"][:-1] or [
+            {"passage_id": "zzz-999", "note": "probe", "verdict": "supports"}]
+    if "c4" in violations:
+        target = next(f for f in a["figures"] if f["figure_id"] not in would_reject)
+        target["gate_check"] = {"reason": "probe", "borne_out": True}
+    if "c5" in violations:
+        a["disagreements"][0]["figures"] = c_ids[:1]
+    if "c6" in violations:
+        syn["historical_citations"].append({"figure_id": c_ids[0], "passage_id": "zzz-999",
+                                            "supports": "probe"})
+    if "c7" in violations:
+        syn["modern_references"].append({"figure_id": c_ids[0], "bridge_number": 99,
+                                         "used_for": "probe"})
+    if "c8" in violations:
+        syn["what_would_change"] = []
+    if "c9" in violations:
+        syn["missing_perspective"] = None if degraded else "probe: nobody was missing"
+    if "c11" in violations:
+        target = next(f for f in a["figures"] if f["figure_id"] in took_ring_turn)
+        target["declaration_fit"] = None
+    if "c11_extra" in violations:
+        target = next(f for f in a["figures"] if f["figure_id"] not in took_ring_turn)
+        target["declaration_fit"] = {"reason": "probe", "fit": "consistent"}
+    if "c12" in violations:
+        a["topology"]["value"] = "some_value"
+    return out
+
+
 EDITOR_LIVE = None  # editor_smoke --live: the real client's create, for the Editor call only
 
 
@@ -374,9 +452,9 @@ class FakeResponses:
             fid = next(f for f, n in NAMES.items() if n == author)
         elif fmt == "oracle_answer":
             fid = "oracle"
-        elif fmt == "editor_output":
+        elif fmt in ("editor_output", "editor_ring_output"):
             fid = "editor"
-            if EDITOR_LIVE is not None:
+            if EDITOR_LIVE is not None and fmt == "editor_output":
                 return await EDITOR_LIVE(**request)
         trip = 1 + sum(1 for i in request["input"] if i.get("type") == "function_call_output")
         key = (fid, trip)
@@ -397,6 +475,9 @@ class FakeResponses:
             output = [message(editor_output(request["input"][0]["content"], SCENARIO.editor))]
         elif fmt == "ring_turn":
             output = [message(ring_turn_default())]
+        elif fmt == "editor_ring_output":
+            output = [message(ring_editor_output(request["input"][0]["content"],
+                                                 SCENARIO.editor))]
         else:
             output = figure_script(SCENARIO.figure.get(fid, "clean"), fid, trip)
         return FakeRaw({"output": output}, request)
@@ -734,19 +815,22 @@ async def case_12():
 
 
 async def case_13():
-    """6b: a token-ring routing runs the ring, then ends editor_not_built (was: 5a's
-    topology_not_built, which is no longer reachable). The ring's own cases are ring_run_probe's."""
+    """A token-ring routing runs the ring, then the token-ring Editor (6c; was 6b's
+    editor_not_built, and 5a's topology_not_built). The ring's own cases are ring_run_probe's."""
     events, error, run_dir, summary = await run_case(Scenario(scores=(2, 2, 1, 0, 0)))
     misses = []
     types = [e.type for e in events]
     check("topology_not_built" not in types, "topology_not_built on the live path", misses)
     check(summary["status"] == "complete", f"status {summary['status']}", misses)
-    check(summary["annotations"].get("outcome") == "editor_not_built",
+    check("outcome" not in summary["annotations"],
           f"outcome {summary['annotations'].get('outcome')}", misses)
+    bound = [e.payload for e in events if e.type == "editor_bound"]
+    check(len(bound) == 1 and bound[0]["prompt_file"] == "prompts/editor_ring.md",
+          f"editor_bound {bound}", misses)
+    check(any(e.type == "editor_synthesis" for e in events), "no editor_synthesis", misses)
     check(summary["annotations"].get("topology") == "token_ring", "topology annotation", misses)
     check((baseline(run_dir) or {}).get("topology") == "token_ring", "baseline topology", misses)
     check((run_dir / "ring.json").exists(), "no ring.json", misses)
-    check(not editor_events(events), f"Editor events {len(editor_events(events))}", misses)
     rounds = [e.payload["round"] for e in events if e.type == "round_complete"]
     check(rounds == [1, 2], f"rounds {rounds}", misses)
     return run_dir, misses
@@ -969,8 +1053,9 @@ async def case_e18():
     check(not (run_dir / "editor_input.json").exists(), "editor_input.json on a hard fail", misses)
     events, error, run_dir, summary = await run_case(Scenario(scores=(2, 2, 1, 0, 0)))
     dirs.append(run_dir.name)
-    check(summary["status"] == "complete" and not editor_events(events),
-          f"token-ring: Editor events {len(editor_events(events))}", misses)
+    output = [e.payload for e in events if e.type == "editor_output"]
+    check(summary["status"] == "complete" and len(output) == 1 and output[0]["valid"],
+          f"token-ring: status {summary['status']}, editor_output {output}", misses)
     return " · ".join(dirs), misses
 
 
@@ -1171,7 +1256,7 @@ async def offline() -> int:
         await run("10 baseline once, hashed, after lanes", case_10(runs))
         await run("11 abort mid-lane", case_11())
         await run("12 loads off the loop", case_12())
-        await run("13 token-ring → the ring, editor_not_built", case_13())
+        await run("13 token-ring → the ring, the ring Editor", case_13())
         await run("14 unbuilt corpus → cannot_access_corpus", case_14())
         await run("15 stemmer under threads", case_15())
         await run("17 null translator → list_my_works", case_17())
@@ -1196,7 +1281,7 @@ async def offline() -> int:
         await run("E15 unparseable → invalid, no retry", case_e15())
         await run("E16 one transient error, recovered", case_e16())
         await run("E17 degraded: Editor runs, perspective", case_e17())
-        await run("E18 hard fail, token-ring: no Editor", case_e18())
+        await run("E18 hard fail: no Editor; token-ring: ring Editor", case_e18())
     finally:
         restore()
 

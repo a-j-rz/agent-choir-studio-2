@@ -7,16 +7,22 @@
     → write editor_output.json once, always: the raw texts and, if it parsed, the output
     → parse (H4) and run every check → editor_audit + editor_synthesis, or editor_invalid
 
+The token-ring Editor (6c; Decisions L8) is the same step with its own input, prompt
+(prompts/editor_ring.md), output model and checks: compile_ring_editor_input, call_ring_editor,
+run_ring_editor. The two share the question and host blocks, the output models where the job is
+the same, the checks they have in common, and one call path.
+
 The input is the point where probabilistic contributions become a fixed document: 5d re-runs the
 same bytes offline. Code checks the structured lists (cast, cited passages, received bridges,
 would_reject, degraded state), never the prose. Any failure is an Editor failure and fails the
 run (§14), with the baseline, the input and the raw output kept. Nothing is repaired or re-called.
 """
 
+import copy
 import hashlib
 import json
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Callable, Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
@@ -26,15 +32,20 @@ from core.trace import RunTrace
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "prompts" / "editor_hub.md"
+RING_PROMPT = ROOT / "prompts" / "editor_ring.md"
 MAX_ROUND_TRIPS = 1
 ROLE = "editor"
 INPUT_SCHEMA_VERSION = 1
+RING_INPUT_SCHEMA_VERSION = 1
+ANSWERED = ("bridged", "cannot_bridge")
 
 AnswerClass = Literal["answered", "answered_neighbour", "declined_on_evidence", "over_declared",
                       "under_declared", "not_contributed"]
 Verdict = Literal["supports", "partly", "does_not_support", "out_of_context"]
 Kind = Literal["empirical", "normative", "mixed"]
 Disposition = Literal["recommended_conclusion", "balanced_split", "insufficient_basis"]
+Fit = Literal["consistent", "declared_no_change_but_shifted", "declared_change_not_visible"]
+TopologyValue = Literal["added_value", "little_added", "poor_routing"]
 
 
 class EditorInvalid(Exception):
@@ -125,6 +136,35 @@ class EditorOutput(_Model):
     synthesis: Synthesis
 
 
+# The token-ring Editor (L8): the hub-and-spoke models where the job is the same.
+
+class DeclarationFit(_Model):
+    reason: str
+    fit: Fit
+
+
+class Topology(_Model):
+    note: str
+    value: TopologyValue
+
+
+class RingAuditFigure(AuditFigure):
+    declaration_fit: DeclarationFit | None  # null exactly when no turn after round 1
+
+
+class RingAudit(_Model):
+    figures: list[RingAuditFigure]
+    disagreements: list[Disagreement]
+    consensus: Consensus
+    topology: Topology
+
+
+class RingEditorOutput(_Model):
+    schema_version: Literal[1] = 1  # added by our code; the model never writes it
+    audit: RingAudit
+    synthesis: Synthesis
+
+
 def _obj(properties: dict[str, Any]) -> dict[str, Any]:
     return {"type": "object", "properties": properties, "required": list(properties),
             "additionalProperties": False}
@@ -196,6 +236,35 @@ def _drift(schema: dict[str, Any], model: type[BaseModel], skip=("schema_version
 _drift(EDITOR_FORMAT["schema"], EditorOutput)
 
 
+def _ring_format() -> dict[str, Any]:
+    """EDITOR_FORMAT's parts, plus declaration_fit (last in each audit figure) and topology."""
+    fmt = copy.deepcopy(EDITOR_FORMAT)
+    fmt["name"] = "editor_ring_output"
+    audit = fmt["schema"]["properties"]["audit"]
+    figure = audit["properties"]["figures"]["items"]
+    figure["properties"]["declaration_fit"] = {"anyOf": [
+        _obj({"reason": _S, "fit": _enum(Fit.__args__)}), {"type": "null"}]}
+    figure["required"] = list(figure["properties"])
+    audit["properties"]["topology"] = _obj({"note": _S, "value": _enum(TopologyValue.__args__)})
+    audit["required"] = list(audit["properties"])
+    return fmt
+
+
+EDITOR_RING_FORMAT = _ring_format()
+_drift(EDITOR_RING_FORMAT["schema"], RingEditorOutput)
+
+
+class EditorSpec(NamedTuple):
+    """What differs between the two Editors' calls."""
+    prompt: Path
+    text_format: dict[str, Any]
+    model: type[BaseModel]
+
+
+HUB_SPEC = EditorSpec(PROMPT, EDITOR_FORMAT, EditorOutput)
+RING_SPEC = EditorSpec(RING_PROMPT, EDITOR_RING_FORMAT, RingEditorOutput)
+
+
 def load_prompt(path: Path = PROMPT) -> tuple[str, str]:
     text = path.read_text(encoding="utf-8")
     return text, hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -211,13 +280,6 @@ def compile_editor_input(choir_input, record, baseline: dict[str, Any],
     Never included: passages opened but not cited, reconciliation or leakage flags, candidate
     lists, prompts, anything from another run.
     """
-    cast_record = record.cast
-    would_reject = set(cast_record.would_reject)
-    assessments = {a.figure_id: a for a in cast_record.output.candidate_assessments}
-    classification, scoring = record.classification, record.scoring
-    dims = ["value_conflict", "interpretive_ambiguity", "cross_domain_interaction",
-            "challenge_value", "consequence_stakes"]
-
     figures = []
     for entry in baseline["figures"]:
         fid = entry["figure_id"]
@@ -248,30 +310,169 @@ def compile_editor_input(choir_input, record, baseline: dict[str, Any],
 
     return {
         "schema_version": INPUT_SCHEMA_VERSION,
-        "question": {
-            "canonical_question": choir_input.canonical_question,
-            "answer_criterion": record.triage.answer_criterion,
-            "read_only": {"original_question": record.original_question,
-                          "clarification": (record.clarification.model_dump()
-                                            if record.clarification else None)},
-        },
-        "host": {
-            "primary_archetype": classification.primary_archetype,
-            "secondary_archetypes": list(classification.secondary_archetypes),
-            "scoring": {
-                "units": [{"text": u.text, **{d: getattr(u, d).score for d in dims}}
-                          for u in classification.units],
-                "governing_total": scoring.governing_total,
-                "topology": scoring.topology,
-                "rule": scoring.rule,
-            },
-            "figures": [{"figure_id": fid,
-                         "assessment": assessments[fid].model_dump(exclude={"figure_id"}),
-                         "would_reject": fid in would_reject}
-                        for fid in baseline["cast"]],
-        },
+        "question": _question_block(choir_input, record),
+        "host": _host_block(record, baseline["cast"]),
         "figures": figures,
     }
+
+
+def _question_block(choir_input, record) -> dict[str, Any]:
+    """The question as both Editors receive it."""
+    return {
+        "canonical_question": choir_input.canonical_question,
+        "answer_criterion": record.triage.answer_criterion,
+        "read_only": {"original_question": record.original_question,
+                      "clarification": (record.clarification.model_dump()
+                                        if record.clarification else None)},
+    }
+
+
+def _host_block(record, cast: list[str]) -> dict[str, Any]:
+    """The Host's classification, scoring and per-figure assessment, as both Editors receive it."""
+    cast_record = record.cast
+    would_reject = set(cast_record.would_reject)
+    assessments = {a.figure_id: a for a in cast_record.output.candidate_assessments}
+    classification, scoring = record.classification, record.scoring
+    dims = ["value_conflict", "interpretive_ambiguity", "cross_domain_interaction",
+            "challenge_value", "consequence_stakes"]
+    return {
+        "primary_archetype": classification.primary_archetype,
+        "secondary_archetypes": list(classification.secondary_archetypes),
+        "scoring": {
+            "units": [{"text": u.text, **{d: getattr(u, d).score for d in dims}}
+                      for u in classification.units],
+            "governing_total": scoring.governing_total,
+            "topology": scoring.topology,
+            "rule": scoring.rule,
+        },
+        "figures": [{"figure_id": fid,
+                     "assessment": assessments[fid].model_dump(exclude={"figure_id"}),
+                     "would_reject": fid in would_reject}
+                    for fid in cast],
+    }
+
+
+def _passage_block(p: dict[str, Any]) -> dict[str, Any]:
+    return {"passage_id": p["passage_id"], "locator": p["locator"], "text": p["text"],
+            "context_neighbours": [{"side": n["side"], "passage_id": n["passage_id"],
+                                    "locator": n["locator"], "text": n["text"]}
+                                   for n in p["neighbours"]]}
+
+
+def compile_ring_editor_input(choir_input, record, ring: dict[str, Any],
+                              results: dict[tuple[int, str], dict[str, Any]],
+                              names: dict[str, str]) -> dict[str, Any]:
+    """The token-ring Editor's whole input (L8), built deterministically, keys in a fixed order.
+
+    ring: what ring.json holds; results: every turn's in-memory result, (round, figure) → result.
+    Never included: reconciliation or leakage flags (K7), what a seat was shown (turn_view
+    inputs), prompts, passages opened but not cited, anything from another run.
+    """
+    cast, failed = ring["cast"], ring["registry"]["failed"]
+    turns_of: dict[str, list[dict[str, Any]]] = {fid: [] for fid in cast}
+    for rnd in ring["rounds"]:
+        for t in rnd["turns"]:
+            turns_of[t["figure_id"]].append(t)
+
+    figures = []
+    for fid in cast:
+        mine = turns_of[fid]
+        block: dict[str, Any] = {"figure_id": fid, "name": names[fid]}
+        if fid in failed:
+            lost = next(t for t in mine if t["outcome"] == "failed")
+            block.update(outcome="failed", failure_class=lost.get("failure_class"),
+                         round_failed=failed[fid])
+        elif any(t["outcome"] == "cancelled_by_hard_fail" for t in mine):
+            block["outcome"] = "cancelled_by_hard_fail"
+        else:
+            block["outcome"] = "contributed"
+        rounds = [t["round"] for t in mine if t["outcome"] == "contributed"]
+        cited, seen = [], set()
+        for r in rounds:  # every passage cited in any round, once, first citation first
+            for p in results[(r, fid)]["editor_passages"]:
+                if p["passage_id"] not in seen:
+                    seen.add(p["passage_id"])
+                    cited.append(_passage_block(p))
+        block.update({
+            "search_queries": [{"round": r, "queries": results[(r, fid)]["search_queries"]}
+                               for r in rounds],
+            "cited_passages": cited,
+            "modern_explanations": [{"round": r, "number": q["number"], "concept": q["concept"],
+                                     "returned": q["returned"]}
+                                    for r in rounds for q in results[(r, fid)]["oracle_requests"]
+                                    if q.get("outcome") in ANSWERED],
+        })
+        figures.append(block)
+
+    registered = ({q["id"] for q in ring["registry"]["questions"]}
+                  | {c["id"] for c in ring["registry"]["challenges"]})
+    rounds_out = []
+    for rnd in ring["rounds"]:
+        turns = []
+        for t in rnd["turns"]:
+            item: dict[str, Any] = {"seat": t["seat"], "figure_id": t["figure_id"],
+                                    "outcome": t["outcome"]}
+            if t["outcome"] == "contributed":
+                body = {k: v for k, v in t["turn"].items() if k != "schema_version"}
+                item["turn"] = body
+                if rnd["round"] > 1:
+                    item["registry"] = _turn_outcomes(body, t["notices"], rnd["round"], t["seat"],
+                                                      registered)
+            elif t["outcome"] == "failed":
+                item["failure_class"] = t.get("failure_class")
+            item["notices"] = [{k: n[k] for k in ("kind", "figure", "ref", "reason")}
+                               for n in t.get("notices", [])]
+            turns.append(item)
+        rounds_out.append({"round": rnd["round"], "seat_order": rnd["seat_order"],
+                           "turns": turns, "stop": rnd["stop"],
+                           "hard_fail": rnd.get("hard_fail", False)})
+
+    return {
+        "schema_version": RING_INPUT_SCHEMA_VERSION,
+        "question": _question_block(choir_input, record),
+        "host": _host_block(record, cast),
+        "figures": figures,
+        "ring": {
+            "rounds": rounds_out,
+            "questions": [{k: q[k] for k in ("id", "asker", "to", "text", "state",
+                                             "from_challenge")}
+                          for q in ring["registry"]["questions"]],
+            "challenge_end_states": ring["challenge_end_states"],
+            "stop_reason": ring["stop_reason"],
+        },
+    }
+
+
+def _turn_outcomes(body: dict[str, Any], notices: list[dict[str, Any]], round: int, seat: int,
+                   registered: set[str]) -> dict[str, Any]:
+    """What the registry did with each object the turn declared: its registered id, or the
+    notice's kind and reason. Matched by the notice's ref (6a's ids and list positions)."""
+    def refused(ref, kinds=None):
+        n = next((n for n in notices if n["ref"] == ref and (kinds is None or n["kind"] in kinds)),
+                 None)
+        return {"notice": n["kind"], "reason": n["reason"]} if n else None
+
+    out: dict[str, Any] = {}
+    if body.get("answer") is not None:
+        qid = body["answer"]["question_id"]
+        out["answer"] = refused(qid, ("answer_unmatched",)) or {"outcome": "matched",
+                                                                 "question_id": qid}
+    if body.get("question") is not None:
+        qid = f"q{round}.{seat}"
+        out["question"] = ({"id": qid, "outcome": "registered"} if qid in registered
+                           else {"id": qid, **(refused(qid) or {"notice": "unknown"})})
+    out["challenges"] = []
+    for n, _ in enumerate(body.get("challenges", []), 1):
+        cid = f"c{round}.{seat}.{n}"
+        out["challenges"].append({"id": cid, "outcome": "registered"} if cid in registered
+                                 else {"id": cid, **(refused(cid) or {"notice": "unknown"})})
+    out["stances"] = [refused(f"stances[{i}]") or {"outcome": "accepted"}
+                      for i, _ in enumerate(body.get("stances", []), 1)]
+    out["withdrawals"] = [refused(f"withdrawals[{i}]") or {"outcome": "accepted"}
+                          for i, _ in enumerate(body.get("withdrawals", []), 1)]
+    out["challenge_moves"] = [refused(m["challenge_id"], ("bad_move",)) or {"outcome": "applied"}
+                              for m in body.get("challenge_moves", [])]
+    return out
 
 
 def serialise(editor_input: dict[str, Any]) -> str:
@@ -280,12 +481,12 @@ def serialise(editor_input: dict[str, Any]) -> str:
 
 # ---------------------------------------------------------------- parsing and checks
 
-def parse_editor_output(message_texts: list[str]) -> EditorOutput:
+def parse_editor_output(message_texts: list[str], model: type[BaseModel] = EditorOutput):
     """H4: exactly one message item must validate. Never repaired."""
     valid, errors = [], []
     for text in message_texts:
         try:
-            valid.append(EditorOutput.model_validate_json(text))
+            valid.append(model.model_validate_json(text))
         except ValidationError as error:
             errors.append(str(error))
     if len(valid) != 1:
@@ -303,6 +504,52 @@ def check_editor_output(out: EditorOutput, baseline: dict[str, Any], would_rejec
     cited = {fid: set(f.get("cited", [])) for fid, f in entries.items()}
     bridged = {fid: {b["number"] for b in f.get("oracle_bridges", [])
                      if b["returned"].get("status") == "bridged"} for fid, f in entries.items()}
+    return _common_checks(out, cast, contributed, cited, bridged, would_reject, degraded)
+
+
+def ring_check_facts(ring: dict[str, Any]) -> dict[str, Any]:
+    """What the ring Editor's checks compare against, from ring.json (the run's own record), as
+    hub-and-spoke's come from baseline.json: per figure, any contribution, the passages cited in
+    any round, the bridged answers received in any round, and whether it took a ring turn."""
+    cast = list(ring["cast"])
+    contributed: set[str] = set()
+    ring_turns: set[str] = set()
+    cited: dict[str, set[str]] = {fid: set() for fid in cast}
+    bridged: dict[str, set[int]] = {fid: set() for fid in cast}
+    for rnd in ring["rounds"]:
+        for t in rnd["turns"]:
+            if t["outcome"] != "contributed":
+                continue
+            fid = t["figure_id"]
+            contributed.add(fid)
+            cited[fid] |= set(t["cited"])
+            bridged[fid] |= {o["number"] for o in t["oracle"] if o["outcome"] == "bridged"}
+            if rnd["round"] > 1:
+                ring_turns.add(fid)
+    return {"cast": cast, "contributed": contributed, "cited": cited, "bridged": bridged,
+            "ring_turns": ring_turns, "degraded": ring["outcome"] == "degraded"}
+
+
+def check_ring_editor_output(out: RingEditorOutput, facts: dict[str, Any],
+                             would_reject: list[str]) -> list[str]:
+    """Checks 1–10 as hub-and-spoke's, over every round; then 11 and 12 (L8)."""
+    v = _common_checks(out, facts["cast"], facts["contributed"], facts["cited"],
+                       facts["bridged"], would_reject, facts["degraded"])
+    for f in out.audit.figures:  # 11
+        took = f.figure_id in facts["ring_turns"]
+        if (f.declaration_fit is not None) != took:
+            v.append(f"check 11: {f.figure_id} declaration_fit "
+                     f"{'present' if f.declaration_fit else 'null'} but it "
+                     f"{'took' if took else 'took no'} turn after round 1")
+    if out.audit.topology.value not in TopologyValue.__args__:  # 12 (also enforced by the schema)
+        v.append(f"check 12: topology value {out.audit.topology.value!r} is not a locked label")
+    return v
+
+
+def _common_checks(out, cast: list[str], contributed: set[str], cited: dict[str, set[str]],
+                   bridged: dict[str, set[int]], would_reject: list[str],
+                   degraded: bool) -> list[str]:
+    """Checks 1–10, shared by both Editors. Every check runs; every violation is returned."""
     audit, synth = out.audit, out.synthesis
     v = []
 
@@ -367,17 +614,45 @@ async def run_editor(trace: RunTrace, choir_input, record, choir_result, names: 
                              degraded)
 
 
+async def run_ring_editor(trace: RunTrace, choir_input, record, ring_result,
+                          names: dict[str, str]) -> dict[str, Any]:
+    """The token-ring Editor (L8): compile, freeze, call, record, check. Raises EditorInvalid."""
+    ring = ring_result.ring
+    editor_input = compile_ring_editor_input(choir_input, record, ring, ring_result.results, names)
+    input_file, input_sha = trace.write_editor_input(serialise(editor_input))
+    trace.emit("editor_input", ROLE, {"file": input_file, "sha256": input_sha})
+    sent = (trace.dir / input_file).read_text(encoding="utf-8")  # read back, never rebuilt
+    return await call_ring_editor(trace, sent, input_sha, ring_check_facts(ring),
+                                  list(record.cast.would_reject))
+
+
 async def call_editor(trace: RunTrace, sent: str, input_sha: str, baseline: dict[str, Any],
                       would_reject: list[str], degraded: bool,
                       config: RoleConfig | None = None) -> dict[str, Any]:
-    """Send one frozen input (`sent`, already written to the trace) to the Editor; record and
-    check. Returns the disposition; raises EditorInvalid. run_editor and the replay use it.
-    `config` overrides the Editor's model and effort (the replay's model test); a run passes none."""
+    """Send one frozen hub-and-spoke input (`sent`, already written to the trace) to the Editor;
+    record and check. Returns the disposition; raises EditorInvalid. run_editor and the replay
+    use it. `config` overrides the Editor's model and effort (the replay's model test)."""
+    return await _call(trace, sent, input_sha, HUB_SPEC,
+                       lambda out: check_editor_output(out, baseline, would_reject, degraded),
+                       config)
+
+
+async def call_ring_editor(trace: RunTrace, sent: str, input_sha: str, facts: dict[str, Any],
+                           would_reject: list[str],
+                           config: RoleConfig | None = None) -> dict[str, Any]:
+    """As call_editor, for a frozen token-ring input: editor_ring.md, its format and checks."""
+    return await _call(trace, sent, input_sha, RING_SPEC,
+                       lambda out: check_ring_editor_output(out, facts, would_reject), config)
+
+
+async def _call(trace: RunTrace, sent: str, input_sha: str, spec: EditorSpec,
+                check: Callable[[Any], list[str]], config: RoleConfig | None) -> dict[str, Any]:
+    """One Editor call on a frozen input: bind, call, write the output, parse (H4), check."""
     cfg = config if config is not None else role_config(ROLE)
-    prompt, prompt_sha = load_prompt()
+    prompt, prompt_sha = load_prompt(spec.prompt)
     trace.annotate("editor_prompt_sha256", prompt_sha)
     trace.emit("editor_bound", ROLE, {
-        "prompt_file": str(PROMPT.relative_to(ROOT)), "prompt_sha256": prompt_sha,
+        "prompt_file": str(spec.prompt.relative_to(ROOT)), "prompt_sha256": prompt_sha,
         "role_config": cfg.model_dump(), "max_round_trips": MAX_ROUND_TRIPS,
         "input_sha256": input_sha})
 
@@ -386,7 +661,7 @@ async def call_editor(trace: RunTrace, sent: str, input_sha: str, baseline: dict
         result = await call_model(role=ROLE, instructions=prompt,
                                   input_items=[{"role": "user", "content": sent}], tools=[],
                                   handlers={}, trace=trace, max_round_trips=MAX_ROUND_TRIPS,
-                                  text_format=EDITOR_FORMAT, config=config)
+                                  text_format=spec.text_format, config=config)
     except Exception as error:  # transient exhausted, or final: recorded below, then the run fails
         call_error = error
 
@@ -396,12 +671,12 @@ async def call_editor(trace: RunTrace, sent: str, input_sha: str, baseline: dict
         errors.append(f"call failed: {call_error!r}")
     else:
         try:
-            parsed = parse_editor_output(texts)
+            parsed = parse_editor_output(texts, spec.model)
         except EditorInvalid as error:
             errors.append(error.args[0])
             errors.extend(e for e in error.args[1])
     if parsed is not None:
-        violations = check_editor_output(parsed, baseline, would_reject, degraded)
+        violations = check(parsed)
     valid = parsed is not None and not violations
 
     out_file, out_sha = trace.write_editor_output({

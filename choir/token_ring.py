@@ -40,6 +40,9 @@ class RingResult(NamedTuple):
     summary: dict[str, Any]  # what the run returns
     baseline: dict[str, Any]  # exactly what baseline.json holds (round 1)
     ring: dict[str, Any]  # exactly what ring.json holds
+    # In memory only: every turn's full result, (round, figure) → result; the ring Editor's input
+    # is built from these (cited passages in full, bridges received).
+    results: dict[tuple[int, str], dict[str, Any]]
 
 
 def consulted_oracle(result: dict[str, Any]) -> bool:
@@ -61,10 +64,11 @@ class _Ring:
     def transcript_entry(self, record: TurnRecord) -> dict[str, Any]:
         speaker = self.names[record.figure_id]
         if record.turn == FAILED:
-            return {"round": record.round, "seat": record.seat, "speaker": speaker, "failed": True}
+            return {"round": record.round, "seat": record.seat, "speaker": speaker,
+                    "speaker_id": record.figure_id, "failed": True}
         result = self.results[(record.round, record.figure_id)]
         return {"round": record.round, "seat": record.seat, "speaker": speaker,
-                "said": said_fields(record.turn),
+                "speaker_id": record.figure_id, "said": said_fields(record.turn),
                 "citations": [{"passage_id": p["passage_id"], "locator": p["locator"]}
                               for p in result["editor_passages"]],
                 "consulted_oracle": consulted_oracle(result)}
@@ -279,7 +283,8 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
                "figures": {fid: "failed" if fid in ring.registry.failed else "contributed"
                            for fid in cast},
                "baseline_sha256": base_sha, "ring_sha256": record["sha256"]}
-    return RingResult(summary, baseline, {k: v for k, v in record.items() if k != "sha256"})
+    return RingResult(summary, baseline, {k: v for k, v in record.items() if k != "sha256"},
+                      dict(ring.results))
 
 
 def _hard_message(lanes: dict[str, dict[str, Any]], failed: list[str]) -> str:
