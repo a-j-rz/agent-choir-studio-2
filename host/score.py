@@ -203,5 +203,4 @@ async def score_canonical(trace: RunTrace, canonical_question: str,
 
     scoring = compute_scoring(out, research_needed)
     trace.emit("host_scoring", "host", scoring.model_dump())
-    trace.annotate("topology", scoring.topology)
     return Scored(out, scoring, sha)

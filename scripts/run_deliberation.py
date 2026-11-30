@@ -3,6 +3,7 @@
     python -m scripts.run_deliberation --prepare          # no model calls: build missing vector caches
     python -m scripts.run_deliberation --check            # no model calls: would a run load every figure?
     python -m scripts.run_deliberation "<question>"       # live: --check, then one deliberation run
+    python -m scripts.run_deliberation --auto "<question>"   # live, unattended: no pause
 
 It adds no run logic: a live run is choir.deliberation.deliberation_run (condition A) through
 core.runner.relay, as host_probe runs host_run. --prepare and --check make no model calls and
@@ -10,6 +11,11 @@ write no trace; they need the embedding model in the local Hugging Face cache (v
 --download). --check is the guard before any paid call: the Horizon pre-flight, then, for every
 built figure, the exact load a run's lane makes (allow_build=False). A live run is one run,
 never retried, whatever happens.
+
+A live run is interactive (5e; Decisions K8): when it pauses (a clarifying question, the
+correction boundary, "Before we go on, what do you think?") the question is shown here and the
+answer typed here. At the boundary, Enter accepts and text is a correction; for the view, Enter
+skips. --auto runs unattended: the boundary is recorded auto_accepted, a clarify ends the run.
 """
 
 import argparse
@@ -20,6 +26,7 @@ import sys
 import time
 
 from choir.deliberation import deliberation_run, horizon_preflight
+from core import pause
 from core.events import Event
 from core.runner import relay
 from core.trace import TRACES_DIR
@@ -95,18 +102,72 @@ def check() -> int:
     return 0 if not problems else 1
 
 
-async def live(question: str) -> int:
+def show(asked: dict, kind: str) -> str:
+    """What the asker sees at a pause, and the prompt for their answer."""
+    bar = "=" * 72
+    lines = [bar]
+    if kind == "clarify":
+        lines += ["THE HOST ASKS (answer, then Enter):", "", f"  {asked['question']}"]
+        prompt = "your answer> "
+    elif kind == "correction":
+        lines += ["THE CORRECTION BOUNDARY: is this the question you meant?", "",
+                  f"  question   {asked['canonical_question']}",
+                  f"  answered   {asked['answer_criterion']}",
+                  f"  topology   {asked['topology']} · {asked['rule']}",
+                  f"  cast       {', '.join(asked['cast'])}", "",
+                  "Enter accepts; or type a correction, then Enter."]
+        prompt = "accept or correct> "
+    else:
+        lines += [asked["question"], "(recorded in the trace only; no figure reads it. Enter skips.)"]
+        prompt = "your view> "
+    print("\n".join(lines + [bar]), flush=True)
+    return prompt
+
+
+async def read_answer(kind: str, asked: dict) -> object:
+    """The asker's answer, read without blocking the event loop. At the boundary, typed text is
+    shown back and sent as a correction only on "y" or "yes"; anything else returns to the
+    boundary prompt, where Enter still accepts."""
+    prompt = show(asked, kind)
+    while True:
+        text = (await asyncio.to_thread(input, prompt)).strip()
+        if kind == "clarify":
+            if text:
+                return text
+            print("an answer is needed (the run waits)")
+        elif kind == "view":
+            return text
+        elif not text:
+            return {"accept": True}
+        else:
+            print(f'  your correction: "{text}"')
+            confirm = (await asyncio.to_thread(input, "Correct the question with this? [y/N] "))
+            if confirm.strip().lower() in ("y", "yes"):
+                return {"correction": text}
+            print("  not sent. Enter accepts the question; or type a correction.")
+
+
+async def answer_pause(event: Event) -> None:
+    """Read the asker's answer from the terminal, then respond(via="terminal")."""
+    answer = await read_answer(event.payload["kind"], event.payload["asked"])
+    pause.respond(event.run_id, event.payload["kind"], answer, via="terminal")
+
+
+async def live(question: str, interactive: bool = True) -> int:
     """--check, then exactly one deliberation run. Never a retry."""
     if check() != 0:
         print("no run started: --check failed (0 model calls)")
         return 1
     events, error = [], None
     try:
-        async for event in relay(partial(deliberation_run, question=question, condition="A"),
-                                 "deliberation run (first live four-figure run)",
+        async for event in relay(partial(deliberation_run, question=question, condition="A",
+                                         interactive=interactive),
+                                 "deliberation run" + ("" if interactive else " (--auto)"),
                                  render=lambda e: e):
             print(line(event), flush=True)
             events.append(event)
+            if event.type == "awaiting_user":
+                await answer_pause(event)
     except Exception as exc:  # the run failed; it is in the trace as run_failed
         error = repr(exc)
     if not events:
@@ -134,6 +195,14 @@ async def live(question: str) -> int:
             extra = f" ({failures[figure_id]})" if figure_id in failures else ""
             print(f"  {figure_id:<20} {status}{extra}")
         print(f"choir        {baseline['run_outcome']}")
+    for e in events:
+        if e.type == "user_response":
+            p = e.payload
+            print(f"pause        {p['kind']} · via {p['via']} · {json.dumps(p['answer'], ensure_ascii=False)}"
+                  + (f" · {p['correction']}" if "correction" in p else ""))
+        elif e.type == "decision_delta":
+            print(f"delta        before {json.dumps(e.payload['before'], ensure_ascii=False)}")
+            print(f"             after  {json.dumps(e.payload['after'], ensure_ascii=False)}")
     editor_invalid = any(e.type == "editor_invalid" for e in events)
     print(f"editor       {notes.get('disposition') or ('invalid' if editor_invalid else 'did not run')}")
     print(f"calls        {len(trips)} · estimated cost ${sum(t['est_cost_usd'] for t in trips):.6f}")
@@ -147,6 +216,7 @@ def main():
     parser.add_argument("question", nargs="?")
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--auto", action="store_true", help="unattended: no pause (Decisions K8)")
     args = parser.parse_args()
     if sum((args.prepare, args.check, args.question is not None)) != 1:
         parser.error("give exactly one of --prepare, --check or a question")
@@ -154,7 +224,9 @@ def main():
         sys.exit(prepare())
     if args.check:
         sys.exit(check())
-    sys.exit(asyncio.run(live(args.question)))
+    if args.auto and args.question is None:
+        parser.error("--auto goes with a question")
+    sys.exit(asyncio.run(live(args.question, interactive=not args.auto)))
 
 
 if __name__ == "__main__":

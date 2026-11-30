@@ -20,6 +20,7 @@ go on making paid model calls for nobody. So the generator cancels the task on i
 import asyncio
 from typing import Any, AsyncIterator, Awaitable, Callable, TypeVar
 
+from core import pause
 from core.events import Event
 from core.trace import RunStatus, RunTrace
 
@@ -34,6 +35,7 @@ async def run_work(trace: RunTrace, body: RunBody, note: str) -> None:
     """Own one run's lifecycle, from run_started to finish(). Runs as a task."""
     status: RunStatus = "aborted"  # guilty until proven: only a known outcome overwrites this
     abort_reason = "unknown"
+    pause.open_run(trace.run_id)  # a live run may pause (5e); closed below, at finish
     try:
         trace.emit("run_started", "system", {"note": note})
         outcome = await body(trace)
@@ -44,6 +46,10 @@ async def run_work(trace: RunTrace, body: RunBody, note: str) -> None:
         # The canceller says why in the message; we record it and let the cancellation proceed.
         abort_reason = str(exc.args[0]) if exc.args else "cancelled"
         raise
+    except pause.RunAborted as exc:
+        # The body chose to abort (e.g. a pause timed out): aborted, not failed, reason recorded.
+        abort_reason = exc.reason
+        raise
     except Exception as exc:
         status = "failed"
         trace.emit("run_failed", "system", {"error": repr(exc)})
@@ -52,6 +58,7 @@ async def run_work(trace: RunTrace, body: RunBody, note: str) -> None:
         # No `yield` or `await` in here: we may be mid-cancellation. Synchronous writes only.
         if status == "aborted":
             trace.emit("run_aborted", "system", {"reason": abort_reason})
+        pause.close_run(trace.run_id)  # nothing outlives the run
         trace.finish(status)  # also puts None on trace.live: the relay's signal to stop
 
 

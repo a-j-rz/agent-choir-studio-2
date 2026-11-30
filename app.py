@@ -6,10 +6,11 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, AsyncIterator
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from core import pause
 from core.llm import get_client
 from core.runner import stream_run
 from core.trace import RunTrace
@@ -83,3 +84,25 @@ def run_host(body: HostRequest):
     """Costs money: up to three Host calls (triage; then scoring and cast on proceed). POST, so
     a prefetch or link preview cannot fire it."""
     return sse(stream_run(partial(host_run, question=body.question), "host run (4c)"))
+
+
+class RespondRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: str
+    answer: Any
+
+
+@app.post("/run/{run_id}/respond")
+def respond(run_id: str, body: RespondRequest):
+    """Answer a live run's pause (Decisions K8): 404 no such live run; 409 not waiting for this
+    kind, or already answered; 422 an answer of the wrong shape. No model call here."""
+    try:
+        pause.respond(run_id, body.kind, body.answer, via="http")
+    except pause.UnknownRun as error:
+        raise HTTPException(status_code=404, detail=str(error)) from None
+    except pause.PauseConflict as error:
+        raise HTTPException(status_code=409, detail=str(error)) from None
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+    return {"status": "accepted", "run_id": run_id, "kind": body.kind}

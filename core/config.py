@@ -146,6 +146,16 @@ class CallsConfig(BaseModel):
 CALLS = CallsConfig(timeout_s=180, retry_wait_s=2, max_retry_wait_s=30)
 
 
+class PauseConfig(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    timeout_s: float  # how long a run waits for the asker before it aborts (Decisions K8)
+
+
+# The in-run pause (5e): the run waits in memory; on timeout it aborts, the reason recorded.
+PAUSE = PauseConfig(timeout_s=900)
+
+
 def role_config(role: str) -> RoleConfig:
     """The config for one role. An unknown role raises; there is no silent default."""
     try:
@@ -181,4 +191,5 @@ def config_snapshot() -> dict[str, dict[str, Any]]:
         "retrieval": RETRIEVAL.model_dump(),
         "oracle": ORACLE.model_dump(),
         "calls": CALLS.model_dump(),
+        "pause": PAUSE.model_dump(),
     }

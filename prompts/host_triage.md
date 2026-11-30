@@ -12,10 +12,11 @@ never answer a question that should be deliberated.
   brief answer in `direct_answer`.
 - `clarify`: the wording leaves open what is being asked, and the readings would lead to materially
   different questions: a different subject, different facts needed, or a different answer to whether
-  it can be answered at all. Ask one targeted question in `clarifying_question`. The bar is high. If a
-  careful reader would settle on one reading, take that reading and proceed. If the most important
-  missing fact is one only the asker can supply, ask for it here. Ask for a fact about the
-  asker's situation: never what they want, value, feel or think. Ask for one thing only.
+  it can be answered at all. Ask one question in `clarifying_question`. The bar is high. If a
+  careful reader would settle on one reading, take that reading and proceed. If facts that only
+  the asker can supply are missing, ask for them here: one question that asks for every such fact
+  the answer needs, and only for facts about the asker's situation, never what they want, value,
+  feel or think.
 - `reframe_or_reject`: the question cannot responsibly be deliberated as posed. It may ask for
   something no reasoning could ground, or it may not be a question that reasoning can address. Explain
   why in `explanation`. If a nearby question could be deliberated, give it in `suggested_question`;
@@ -55,3 +56,11 @@ invent a missing figure; list it as a gap. An empty list means nothing is missin
 ## Every field is present
 
 Set the fields that do not belong to your outcome to null, and `factual_gaps` to an empty list.
+
+## If the asker has answered or corrected
+
+The input may hold, after the question, the asker's answer to your clarifying question, or the
+asker's correction of the restated question. Treat both as part of the question: what they state
+about their situation is fact, carried into the canonical question like any fact the asker gave;
+any view they give on what the answer should be is left out, as above. Do not ask again unless the
+answer leaves the question as open as it was.

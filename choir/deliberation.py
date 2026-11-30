@@ -6,6 +6,11 @@
                 → hub_and_spoke: four lanes over the cast, then the independent baseline,
                   then the Editor (K10): it runs on a complete or degraded Choir, never after
                   a Choir hard fail (which has already raised) or an unbuilt topology
+
+Interactive (5e; Decisions K8, J7), the run pauses for the asker: a clarifying question, the
+correction boundary (always, before any figure turn; unattended it is recorded auto_accepted),
+and, when call 1's posture is normative or mixed and the Choir is about to run, "Before we go on,
+what do you think?". The view is recorded in the trace only: no seat reads it in Phase 5 (K8).
 """
 
 from pathlib import Path
@@ -13,6 +18,7 @@ from typing import Any
 
 from choir.editor import run_editor
 from choir.hub_and_spoke import hub_and_spoke
+from core.pause import ask_user
 from core.trace import RunTrace
 from epistemic import horizon
 from host.cast import load_roster
@@ -41,9 +47,14 @@ def horizon_preflight(root: Path = horizon.HORIZONS_DIR) -> None:
                            + "; compile its Horizon before a deliberation run")
 
 
-async def deliberation_run(trace: RunTrace, question: str, condition: str = "A") -> dict[str, Any]:
+VIEW_QUESTION = "Before we go on, what do you think?"
+
+
+async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
+                           interactive: bool = False) -> dict[str, Any]:
     horizon_preflight()
-    decision = await host_decide(trace, question)
+    ask = (lambda kind, payload: ask_user(trace, kind, payload)) if interactive else None
+    decision = await host_decide(trace, question, ask=ask, boundary=True)
     if decision.choir_input is None:
         return decision.returned
     scoring = decision.scored.scoring
@@ -52,6 +63,8 @@ async def deliberation_run(trace: RunTrace, question: str, condition: str = "A")
                                                     "rule": scoring.rule})
         trace.annotate("outcome", "topology_not_built")
         return {**decision.returned, "outcome": "topology_not_built"}
+    if ask is not None and decision.triaged.output.factual_posture in ("normative", "mixed"):
+        await ask("view", {"question": VIEW_QUESTION})  # recorded in the trace; no seat reads it
     choir = await hub_and_spoke(trace, decision.choir_input,
                                 list(decision.cast.record.output.selected), condition)
     names = {f.figure_id: f.name for f in load_roster()}

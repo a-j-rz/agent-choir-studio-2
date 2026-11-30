@@ -1,6 +1,7 @@
 """Host call 1: triage and framing, as a run body (System §3; Topology & Steering §1, §3, §8).
 
-The model sees the original question, verbatim, and nothing else. It judges; code enforces:
+The model sees the original question, verbatim, and nothing else; after a pause (5e), the asker's
+answer or correction follows it as plain text. It judges; code enforces:
 
     load prompt (tripwire on the prompt itself) → call → parse (H4: exactly one item validates)
     → consistency (exactly the fields for the outcome) → on proceed, tripwire on the canonical
@@ -152,8 +153,12 @@ def host_outcome(out: TriageOutput) -> str:
             "proceed": "framed"}[out.outcome]
 
 
-async def run_triage(trace: RunTrace, question: str) -> Triaged:
-    """Call 1. Raises (run failed) on invalid output or a tripped guard."""
+async def run_triage(trace: RunTrace, question: str,
+                     asker_texts: list[str] | None = None) -> Triaged:
+    """Call 1 on `question` (the original, or the original with the asker's exchange appended).
+    The J4 tripwire allows only the asker's own words: `asker_texts` (original, answer,
+    correction), never the Host's clarifying question. Raises (run failed) on invalid output or
+    a tripped guard."""
     prompt, sha = load_prompt()
     trace.annotate("host_prompt_sha256", {"triage": sha})
     trace.emit("host_bound", "host", {
@@ -189,7 +194,8 @@ async def run_triage(trace: RunTrace, question: str) -> Triaged:
         "extra_message_items": extra_items, "stop_reason": result.stop_reason})
 
     if out.outcome == "proceed":
-        hits = tripwire_hits(out.canonical_question, original=question)
+        own_words = "\n".join(asker_texts) if asker_texts is not None else question
+        hits = tripwire_hits(out.canonical_question, original=own_words)
         if hits:
             trace.emit("host_guard_tripped", "host", {
                 "guard": "canonical_question", "phrases": hits,

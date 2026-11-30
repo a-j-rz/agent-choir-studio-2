@@ -343,15 +343,26 @@ class ChoirInput(BaseModel):
     fact_pack: None = None  # stays None until the Researcher exists (Phase 7)
 
 
+class Clarification(BaseModel):
+    """What the asker added in the run (5e): the clarify exchange and any correction. Trace, user
+    and the Editor's read-only block only (K7); never the Choir (Topology & Steering §3)."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    question: str | None  # call 1's clarifying question, if one was asked and answered
+    answer: str | None  # the asker's answer to it
+    correction: str | None  # the asker's correction at the boundary, if any
+
+
 class HostDecisionRecord(BaseModel):
     """What the Host decided and on what input. Trace and user only; never reaches the Choir.
 
-    2: classification and scoring (4b). 3: cast (4c).
+    2: classification and scoring (4b). 3: cast (4c). 4: clarification (5e).
     """
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    schema_version: Literal["3"] = "3"
+    schema_version: Literal["4"] = "4"
     original_question: str  # verbatim
     prompt_sha256: dict[str, str]  # {"triage": ...}, plus "score" and "cast" when they ran
     triage: TriageOutput
@@ -360,3 +371,4 @@ class HostDecisionRecord(BaseModel):
     classification: ClassificationOutput | None  # call 2; None unless call 1 returned proceed
     scoring: Scoring | None  # computed from classification; None unless call 1 returned proceed
     cast: CastRecord | None  # call 3; None unless scored
+    clarification: Clarification | None  # what the asker added in the run (5e); None if nothing

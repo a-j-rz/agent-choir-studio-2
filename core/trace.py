@@ -24,10 +24,11 @@ EDITOR_INPUT_FILE = "editor_input.json"
 EDITOR_OUTPUT_FILE = "editor_output.json"
 
 # summary.json's own shape version, separate from the event schema (core.events).
+# 6: config gains pause (5e: the in-run pause timeout).
 # 5: config gains calls (5a: timeout and retry waits).
 # 4: annotations (3c). 3: config gains oracle (3b). 2: config nested as {roles, embedding, retrieval} (2e).
 # 1: config was {role: ...} flat.
-SUMMARY_SCHEMA_VERSION = "5"
+SUMMARY_SCHEMA_VERSION = "6"
 
 
 def new_run_id(now: datetime) -> str:

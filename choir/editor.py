@@ -251,7 +251,9 @@ def compile_editor_input(choir_input, record, baseline: dict[str, Any],
         "question": {
             "canonical_question": choir_input.canonical_question,
             "answer_criterion": record.triage.answer_criterion,
-            "read_only": {"original_question": record.original_question, "clarification": None},
+            "read_only": {"original_question": record.original_question,
+                          "clarification": (record.clarification.model_dump()
+                                            if record.clarification else None)},
         },
         "host": {
             "primary_archetype": classification.primary_archetype,

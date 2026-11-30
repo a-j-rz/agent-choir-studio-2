@@ -400,7 +400,7 @@ def check_case(c, events, summary, calls, run_dir) -> list[str]:
     if len(records) != (1 if status == "complete" else 0):
         misses.append(f"{len(records)} host_decision_record events")
     record = records[0] if records else {}
-    if record and record["schema_version"] != "3":
+    if record and record["schema_version"] != "4":
         misses.append(f"record schema_version {record['schema_version']}")
     for key in ("research_needed", "researcher_status"):
         if key in expect and record.get(key) != expect[key]:
