@@ -314,7 +314,8 @@ top — left open in Phase 1, where the demo task was too easy to make the model
 content track is complete: C1, the toolkit slice T, C2 and C3, each figure with its corpus,
 Horizon and coverage probe. All four corpora pass the token gate. The first live four-figure
 runs are made, the first complete one among them; 5d is done, and 5e's pause is built (see
-"First live runs" below). Next is the Phase 5 checkpoint (below), then Phase 6.* Two tracks meet
+"First live runs" below). The Phase 5 checkpoint's decisions are recorded (below); its sweep is
+next, then Phase 6.* Two tracks meet
 at the first four-figure run.
 
 ```mermaid
@@ -354,7 +355,8 @@ lifecycle once that lifecycle holds four figures.
 
 - **The Detective has no phase.** Its design is in Leakage & Detective; no phase of this plan builds
   it. It depends on the Editor and runs last in every run (C4), so its natural place is a slice
-  straight after 5c/5d. To be settled at the Phase 5 checkpoint.
+  straight after 5c/5d. To be settled at the Phase 5 checkpoint. *Settled 2026-11-30 (K19):* it
+  closes Phase 6, built with the scorecard.
 - **The full run report opens with the question and a scorecard** (owner's requirement): one tile
   per observable, each coloured red / amber / green by a rule in code from a fact in the trace —
   run status, cost and speed against a budget, retrieval discipline (citations never opened,
@@ -364,7 +366,8 @@ lifecycle once that lifecycle holds four figures.
   labelled *signal, not verdict*; quality itself is shown uncoloured, as "read the synthesis",
   linked to the audit. **No overall run colour and no quality colour** (A3, Topology & Steering
   §13: a scalar quality score is counterfeit certainty one level up). Thresholds are decisions,
-  recorded and versioned like rubric anchors.
+  recorded and versioned like rubric anchors. *Placed 2026-11-30 (K19):* built with the Detective
+  at the end of Phase 6, its thresholds fixed constants set from runs in both topologies.
 
 *C1 note (2026-11-27):* Darwin's corpus is done — recipe landed, rebuilt byte-identically, token
 gate passed, roster flipped to `built` (Decisions K3).
@@ -456,10 +459,21 @@ a deliberate correction, the view question and the figures after a boundary are 
 because every live question routed to token-ring or was answered directly. A fuller question scores
 higher, so the clarify that v3 adds pushes questions towards token-ring.
 
-*The Phase 5 checkpoint, next:* where the Detective goes (it has no phase yet); the run report's
-scorecard; `insufficient_corpus_basis`, still undefined (J10), now with evidence: 9 of 12 figure
-turns in the hub-and-spoke runs declared it; the Editor's split audit and synthesis for Phase 6
-(Decisions H1, C3); and a sweep of the owner's kind of questions, which routed to token-ring.
+*The Phase 5 checkpoint (2026-11-30):* five items, four decided and one to run.
+
+- **The Detective and the scorecard** close Phase 6, built together (K19, owner): hub-and-spoke
+  gives the Detective too little to read, and token-ring runs give it full test cycles. It is
+  replayed over every Phase 6 trace once built, so Phase 6 must record what it will need (see
+  Phase 6).
+- **`insufficient_corpus_basis`** is defined and stays binary, with no partial form (J10). Of the
+  12 figure turns in the hub-and-spoke runs, 9 declared it and every valid audit judged them
+  honest, but no independent reader has read them; those questions asked for numbers, which no
+  corpus supplies.
+- **The Editor** enters Phase 6 as one call; the split is tested on frozen token-ring inputs
+  (K20).
+- **The sweep** of the owner's questions, next (K21): a sweep set through the Host, with full runs
+  for any that route hub-and-spoke, the live test 5e lacks; a held-out set sealed until Phase 6's
+  prompts are frozen.
 
 *Parked at C1 (2026-11-27; updated 2026-11-29):*
 
@@ -582,6 +596,13 @@ figure is not a `no_material_change` vote).
 *Trace evidence:* a run reaching reasoned early stop with an explicit stop reason; seat order
 persisted per round; a direct question blocking termination until answered; per-round context
 growth and cost visible.
+*Set at the Phase 5 checkpoint (Decisions K19–K21):* the Editor enters as 5c's one call; the
+split is tested on frozen token-ring Editor inputs (K20). The phase closes with **the Detective and
+the run report's scorecard**, built together; the Detective is replayed over every Phase 6 trace
+before its own live runs (K19). So the trace records, per round: what each figure was shown (the
+transcript slice and seat order in its input, not only the round's outputs); the per-turn
+reconciliation on every figure turn; latency and cost. The owner's held-out questions (K21) are
+opened only after this phase's prompts are frozen.
 
 **Phase 7 — Researcher + factual freezing.**
 Pre-panel research (≤3 gap-tied queries, source hierarchy, distilled fact pack), the frozen

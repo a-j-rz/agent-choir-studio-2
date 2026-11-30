@@ -94,10 +94,12 @@ Decisions resolved during the build carry the date they were settled, e.g. **RES
 - **C3 — Editor is one call, two phases (audit → synthesis), built to split if forced.** The
   target is one call; the code must allow audit and synthesis to become two calls if a long
   token-ring run's context or quality demands, without baking "one call" into the schema.
+  *Refined 2026-11-30:* token-ring starts on the one call; the split is tested on frozen
+  token-ring inputs (K20).
 - **C4 — Detective runs inside the run boundary but terminal and read-only**, emitting its
   verdict to the trace and instrumentation panel (not the main user answer). *Rejected:* a fully
   external post-run utility (would make leakage optional rather than a headline output of every
-  run).
+  run). *Placed 2026-11-30:* built at the end of Phase 6, with the scorecard (K19).
 - **C5 — What the Oracle receives, and how identity is kept out.** **RESOLVED 2026-11-25.** Our code
   composes the input: the profile's epoch line; the concept; from the figure's compiled Horizon,
   the asker's own sense of that lineage, the target sense and its bridge distance (or, for an
@@ -346,13 +348,25 @@ commit author metadata. V2 must expose no corporate identity of any kind.*
   prompt is frozen and never in it; each prompt asserted at load free of vocabulary its call must not
   see. *Rejected:* few-shot examples (imprinting); templated instructions (no meaningful hash, no
   cache).
-- **J10 — `insufficient_corpus_basis`: OPEN, hypothesis stated.** For Phase 5 to build against and
-  confirm or revise. Figure side, checkable in code: no declaration without at least one search, and
-  the declaration states what was searched for and what was missing. Editor side, against the answer
-  criterion: answered / answered a neighbour / declined on evidence / over-declared / under-declared.
-  The Host's `would_reject` is the third view. Whether the status needs a partial form is a Phase 5
-  question. *Phase 5 design (K1, K7):* the figure-side fields arrive with `Contribution` schema 2;
-  the Editor's five classes are its per-figure audit entry.
+- **J10 — `insufficient_corpus_basis`.** **RESOLVED 2026-11-30 (owner, on Claude's
+  recommendation),** at the Phase 5 checkpoint. *Definition:* a figure declares it when its
+  writings, as searched, give no defensible basis for the answer the question's criterion asks
+  for. *The status stays binary; there is no partial form.* A figure with a basis for the principle
+  but not for the quantity answers `grounded` and records the rest in `extrapolation`; the Editor's
+  `answered_neighbour` classifies an answer to a nearby question. *Checks, as built:* figure side,
+  `declared_without_search` (`choir/figure_turn.py`) and the `insufficiency` block (what was looked
+  for, what was not found), present exactly when the status is declared (`Contribution` schema 2,
+  K9); Editor side, the per-figure `answer_class` (`prompts/editor_hub.md`): `answered`,
+  `answered_neighbour`, `declined_on_evidence`, `over_declared`, `under_declared`, and
+  `not_contributed` for a failed lane; the Host's `would_reject` is the third view. *Evidence, and
+  its limit:* in the three hub-and-spoke runs, 9 of 12 figure turns declared it, and every valid
+  audit judged them honest declines. Those audits were written by the same model as the figures;
+  no independent reader has read the 12 turns. *Finding:* the rubric routes contested questions to
+  token-ring, so the questions reaching hub-and-spoke have been narrow, and these asked for a
+  number, which no corpus supplies. Hub-and-spoke may draw declines systematically: a topology ×
+  corpus effect, three samples. Numbers are meant to enter through Phase 7's fact pack.
+  *Rejected:* a partial status (a safe middle option a model reaches for, which would swallow the
+  signal).
 
 ---
 
@@ -987,6 +1001,48 @@ been. Each item is updated with evidence as its slice lands.
   roster said `not_built`, so `load_roster` raised until `bd90dfc` flipped it. New Figure is
   corrected. *Rejected:* the flip at step 13 (the table's order, which leaves the repository
   failing between two commits).
+- **K19 — The Detective and the scorecard close Phase 6.** **RESOLVED 2026-11-30 (owner),** at
+  the Phase 5 checkpoint. Both are built as Phase 6's last slices, together, not straight after
+  5c/5d as the Build Plan had proposed. *Why (owner):* the Choir is not yet firing enough to give
+  the Detective telemetry; token-ring runs give it full test cycles of the apparatus. Evidence:
+  the only live breach-term hits recorded are two, both bridged ("portfolio", in
+  `20261130T121733Z-8ec6`), and 9 of the 12 figure turns in the hub-and-spoke
+  runs declared insufficiency (J10). The scorecard moves with it (owner), so its Detective tile
+  exists from the first report and its thresholds are set from runs in both topologies.
+  *What makes the deferral safe:* the Detective is read-only over a frozen trace (C4), so once
+  built it is replayed over every Phase 6 trace, which become its first test material. That holds
+  only if those traces hold what it will need, so Phase 6 records, per round: what each figure was
+  shown (the transcript slice and seat order in its input, not only the round's outputs), without
+  which knowledge of the panel beyond the transcript (Leakage & Detective §2) cannot be judged; the
+  per-turn reconciliation (`choir/reconcile.py`) on every figure turn; and latency and cost
+  (Trace & Instrumentation §5, §7), from which tiles are coloured. Scorecard thresholds are fixed,
+  versioned constants: a threshold relative to earlier runs would be cross-run state, out of scope.
+  *Proposed by Claude, carried to the slice's design, not decided:* a model pass for soft breaches
+  as well as the deterministic reconciliation, which on its own would report clean nearly every
+  time; the Editor's synthesis in scope (5d's Terra answer added a caveat no figure raised, H1);
+  the Detective's input excluding the Editor's audit labels, `modern_knowledge` included, with code
+  comparing the two afterwards (one model under both, so agreement is a weak signal, not
+  convergence); its catch rate tested by planted breaches in copies of frozen contributions,
+  written after its prompt is frozen, sealed by SHA-256, with clean controls.
+  *Rejected:* the Detective as slice 5f before token-ring (Claude's recommendation: token-ring
+  runs would go unmeasured, which replay answers); the scorecard as slice 5g with the Detective
+  tile marked "not built".
+- **K20 — The Editor enters Phase 6 as one call.** **RESOLVED 2026-11-30 (owner, on Claude's
+  recommendation).** Token-ring starts on 5c's one-call Editor, Luna at `high` (H1). The split
+  (C3) and H1's hypothesis, an audit and a synthesis each with its own model and effort, are
+  tested on frozen token-ring Editor inputs, as in 5d: the one call on Luna against a Luna audit
+  followed by a Terra synthesis. The code allows it: `Audit` and `Synthesis` are separate models in
+  `choir/editor.py`, emitted as separate events. *Rejected:* the split from Phase 6's start
+  (topology and Editor shape would change in the same runs).
+- **K21 — The sweep of the owner's questions.** **RESOLVED 2026-11-30 (owner, on Claude's
+  recommendation), as design; not run.** The owner writes two lists. The *sweep set* is seen by
+  Claude and run through the Host alone: its routing, dimension scores and rule are the
+  evidence. A question that routes hub-and-spoke gets a full run, the live test 5e lacks (a
+  deliberate correction, the view question, the figures after a boundary). The *held-out set* is
+  sealed by SHA-256 and opened only after Phase 6's prompts are frozen (J8, J9): a question Claude
+  sees before then is a regression check only. The threshold stays locked (Topology & Steering
+  §6); the sweep is evidence for a future governed version, not a reason to move it. *Rejected:*
+  one list (every question would be seen while Phase 6's prompts are written).
 
 ---
 
