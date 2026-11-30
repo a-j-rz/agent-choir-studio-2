@@ -497,13 +497,21 @@ timeout that token-ring's larger inputs will press.
 
 *Banked for later (owner, 2026-11-28):*
 
-- **An architecture page, after Phase 5.** A deterministic/probabilistic split: one-third
+- **An architecture page, in Phase 11** (moved by the owner, 2026-11-30, from "after Phase 5": drawn
+  earlier it would keep changing). A deterministic/probabilistic split: one-third
   probabilistic above a horizontal line, two-thirds deterministic below. Every role drawn as a
   column straddling the line; the embedding model below the line, labelled "a model, run as a
   function"; a build-time/run-time vertical divider; nested *n* stacks for corpora, indexes,
   profiles and model instances; built components solid, planned ones dashed; a stage stepper
   highlighting and captioning activity. Hand-built SVG in one HTML page, served by GitHub Pages
-  from `docs/`, with a static picture and a link in the repo.
+  from `docs/`, with a static picture and a link in the repo. *Every component inspectable*
+  (owner, 2026-11-30), at two levels: what it is, the same for every run (probabilistic or
+  deterministic; model and effort; inputs, outputs and what it is never given; its guards; its
+  code and the Decisions that shaped it), and what it did in a chosen trace (its events, read
+  from the trace: a view, adding nothing). The panels are rendered from a component file (id,
+  kind, inputs, outputs, files, config keys, decisions) checked by a script against the code;
+  values such as budgets and models are read from the config snapshot, never typed. The trace
+  level is designed with the deliberation view, which it overlaps.
 - **The deliberation view's seat strip and routing map** (owner, 2026-11-30). Each seat shows
   its model and effort from the trace, as levels (Luna → Terra → Sol, effort as pips); a badge
   marks a seat run above the default, with its price multiplier (Terra 10×, Sol 20×); a promotion
@@ -701,6 +709,38 @@ failure, so the runner decides the hard fail before a second call; a `RingTurn` 
 parse rule fails the turn, and under L3 that figure is failed for the run: 6c's prompt must make
 the rules plain, and 6d's traces will show how often it happens.
 
+*6b (2026-11-30, `c3d16b4`, fixed in `1d9dc32`):* the ring runs, with zero model calls. A
+token-ring routing now asks the view question when posture is normative or mixed, runs round 1
+blind and concurrent on hub-and-spoke's lane machinery (extracted, not copied), then rounds 2–4 in
+sequence over 6a's registry, and ends `editor_not_built` (the token-ring Editor is 6c's).
+`choir/token_ring.py` is the runner; `ring.json` is written once on completion or hard fail, never
+on abort. Each ring turn's composed input is written to raw and named by SHA-256 in `turn_view`;
+`round_complete` records each turn's tokens, latency and cost, the round's `wall_s` and
+`turn_latency_sum_s` (round 1's lanes overlap, so its wall time is the smaller), and the stop
+record. Reconciliation runs on `ring.said_text` in both topologies (`figure_text` delegates to it,
+so hub-and-spoke now also reconciles a declined contribution's insufficiency fields; no probe
+expectation changed), with transcript and prior-bridge channels in token-ring. The Oracle redacts
+the whole cast in token-ring, refuses `not_a_concept` in both topologies, and carries a figure's
+own bridges across rounds with numbering continued. Per-role timeouts: the Editor 600 s, others 180
+s, and `timeout_s` on every `round_trip`. `scripts/show_ring.py` prints a ring from its trace, an
+aborted one from `events.jsonl` alone. `prompts/figure_ring.md` is a placeholder for 6c. *Evidence
+(Claude Code's reports):* `ring_run_probe` 15 cases; eight mutations (passage text in the
+transcript, `consulted_oracle` read from text, another figure's bridge carried, asker-only
+redaction, no concept check, no transcript channel, the hard-fail check after `mark_failed`, seats
+in cast order) each failed the expected cases and were restored by hash, as were the wall-time
+and cancelled-lane mutations. *Re-run in the design chat:* the stop-on-hard-fail mutation (calling
+`stop_check` on a hard-failed round) failed cases 6 and 15 and was restored by hash; all five
+offline probes pass (`ring_run_probe` 15, `ring_probe` 15, `choir_probe` 39, `pause_probe` 11,
+`host_probe` 46). *Found on review, fixed in `1d9dc32`:* in a round-1 hard fail, a lane cancelled
+by the hard fail was marked failed in the registry when it sat before the real failures in seat
+order, so `ring.json` named the wrong figure (reproduced in the design chat: `failed:
+{marcus_aurelius: 1}` where Plato and Darwin failed). Now a cancelled lane is recorded as
+`cancelled_by_hard_fail`, the hard fail is decided from actual failures, and a hard-failed round
+records no stop check (`stop: null`, `hard_fail: true`), since a stop record there answers a
+question nobody asks and labels unplayed seats `failed`. Re-checked in the design chat against the
+fixed code. *Not done, recorded:* events inside a ring turn (`round_trip`, `oracle_request`) carry
+no `round`; `turn_view` brackets each turn, and per-turn costs are split at it.
+
 **Phase 7 — Researcher + factual freezing.**
 Pre-panel research (≤3 gap-tied queries, source hierarchy, distilled fact pack), the frozen
 substrate, and the one exceptional Host-approved token-ring intervention.
@@ -742,7 +782,10 @@ where deterministic checks fell short; (4) V3's design brief as questions, not a
 a third source with provenance (corpus, session, the user) and its own reconciliation channel,
 separate stores for knowledge and for the relationship, the human seat measured against a blind
 baseline, the Detective as a standing guardrail; (5) the repository visibility call (G6).
-*Out:* any V3 code. *Done when* V3 could start cold from the pack. (Not yet drawn in the phase
+The order (owner, 2026-11-30): first the component file and its check, then the inspectable
+architecture page rendered from it (see "An architecture page", banked above), then the lift
+inventory, which reads the same file. *Out:* any V3 code. *Done when* V3 could start cold from
+the pack. (Not yet drawn in the phase
 diagram above.)
 
 ---

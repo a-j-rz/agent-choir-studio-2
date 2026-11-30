@@ -789,7 +789,9 @@ been. Each item is updated with evidence as its slice lands.
   would never see the boundary). Calls 2 and 3 never see a correction (J2), so it can change only
   the canonical question, never topology or cast directly. The decision record is schema 4, with a
   `clarification` field the Editor reads, read-only. Accepted interpretations: no view question on a
-  token-ring routing (the run ends there); an unattended clarify keeps `awaiting_clarification`
+  token-ring routing (the run ends there; *superseded 2026-11-30, 6b `c3d16b4`:* the run no longer
+  ends there, so the view question is asked before a token-ring Choir as before hub-and-spoke, by
+  this item's own rule); an unattended clarify keeps `awaiting_clarification`
   (J5); a clarify after a correction ends the run `clarification_unresolved`. *Live (each run
   once):* clarify answered, refused and asked three times (K6); the boundary accepted by Enter four
   times; token-ring routings show the boundary, then `topology_not_built`. *A slip, and its fix:*
@@ -1191,6 +1193,9 @@ been. Each item is updated with evidence as its slice lands.
   e.g. `direct_challenge_remains` alone) or `failed`; a `continue` carries `blocked` or
   `no_stop_signal`. The guard is proven by mutation: a failed figure voting `no_material_change`
   fails the guard and persistent-insufficiency cases.
+  *Run end to end 2026-11-30 (6b, `c3d16b4`, `1d9dc32`):* a hard-failed round records no stop check
+  (`stop: null`, `hard_fail: true`); a lane cancelled by a round-1 hard fail is recorded as
+  `cancelled_by_hard_fail` and never as a failed figure.
 - **L4 — The Oracle under token-ring.** **RESOLVED 2026-11-30 (owner, on Claude's
   recommendation).** (1) *Every cast member's name is redacted* in what is sent, not only the
   asker's: in token-ring `where_encountered` may quote another figure ("Darwin claims …"), which
@@ -1208,6 +1213,9 @@ been. Each item is updated with evidence as its slice lands.
   often another figure's sentence); a model check of "is this a concept" (cross-checking, out of
   scope); forgetting bridges between rounds (reasoning from a paraphrase of a paraphrase, misread as
   leakage); a per-run cap before evidence.
+  *Built 2026-11-30 (6b, `c3d16b4`):* (1) in token-ring, every round including round 1; (2) in both
+  topologies, `ORACLE.concept_max_words` 6, words counted by whitespace, a refused request numbered
+  but unspent; (3) answered requests only are carried, each with exactly what it returned.
 - **L5 — What Phase 6 records, and the Editor's timeout.** **RESOLVED 2026-11-30 (owner, on
   Claude's recommendation),** completing K19's list. (1) *`turn_view`,* before every figure turn:
   round, seat, the transcript turns shown, the figure's own bridges included, the obligations stated,
@@ -1225,6 +1233,11 @@ been. Each item is updated with evidence as its slice lands.
   old channels (every second-hand use reads `unbridged`); counting transcript terms as clean (hides
   the path L1 measures); one longer timeout for every role (a figure hanging for ten minutes is a
   failure to see quickly).
+  *Built 2026-11-30 (6b, `c3d16b4`):* (2) reconciliation runs on `ring.said_text` in both
+  topologies, so what any seat is shown has been reconciled where it was written (owner-agreed
+  amendment); (3) `round_complete` carries `wall_s` and `turn_latency_sum_s`, never a summed
+  latency as the round's time; (4) `CallsConfig.role_timeout_s`, Editor 600 s, and `timeout_s` on
+  every `round_trip`.
 
 ---
 
