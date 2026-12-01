@@ -794,6 +794,18 @@ held-out rings (A the 6d one call, reused; B a Luna audit and a Luna synthesis; 
 Terra synthesis), read blind on answers only, against a rule fixed before reading. Also in the
 slice: `_turn_outcomes` asserts instead of reporting an `unknown` notice, and K8's view check.
 
+*6e run (2026-12-01; built in `45d1f59`, Decisions L11): the Editor stays one call on Luna.* Twelve
+live calls, each once, $0.226. Arm B (Luna audit, Luna synthesis) failed check 5 on questions 2–4,
+naming figures by display name where ids are required, and was disqualified on validity before any
+key was opened; arm C (the same audit, a Terra synthesis) and arm A passed every check. Read blind
+on answers only: the owner preferred A on all four questions, Claude on two (C on the other two);
+no clause of the rule is met. Two Luna audits of the same input agreed on 109 of 142 fields; with
+one sample per arm, the split's effect and sampling noise cannot be separated. A full C arm costs
+about six to twelve times the one call. *K8, offline:* no model received the view in `0fe6` (a
+49-character answer; no file but `events.jsonl` holds it); 30c4's one-character answer had no hits
+either, and the other four 6d rings skipped the view question, so token-ring's view path has not
+yet carried a real answer.
+
 *Carried to 6f (owner, 2026-12-01):* **voice convergence** as a deterministic signal beside the
 Detective. A first probe on question 1's round 1: the four answers shared 10–20 times more
 three-word phrases than the passages they cited, and what they shared was framing ("I would not",

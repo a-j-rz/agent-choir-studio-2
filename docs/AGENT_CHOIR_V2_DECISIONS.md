@@ -282,6 +282,10 @@ commit author metadata. V2 must expose no corporate identity of any kind.*
   ran, not the event that announces it. Claude's design first priced a superseded `gpt-6-sol` and
   called Sol one step above Luna; the owner caught that Terra (6.1) sits between them, before any
   call was made on the old model.
+  *Closed for the Editor 2026-12-01 (6e, L11):* on four frozen token-ring inputs, read blind, the
+  one call on Luna at `high` was kept against a Luna audit followed by a Luna or a Terra synthesis;
+  the owner preferred the one call on all four. No promotion. The Detective is the next seat to
+  examine, as above.
 - **H2 — The Responses API is the only model-call surface.** **RESOLVED 2026-11-12.** Current
   models require it for tool calling (or allow Chat Completions tool calls only with reasoning
   switched off), and a single call shape keeps the Phase 1 model-call wrapper simple. Proven live
@@ -1071,7 +1075,8 @@ been. Each item is updated with evidence as its slice lands.
   followed by a Terra synthesis. The code allows it: `Audit` and `Synthesis` are separate models in
   `choir/editor.py`, emitted as separate events. *Rejected:* the split from Phase 6's start
   (topology and Editor shape would change in the same runs).
-  *Refined 2026-12-01:* three arms, not two, and a rule fixed before reading (L11).
+  *Refined 2026-12-01:* three arms, not two, and a rule fixed before reading (L11). *Run
+  2026-12-01:* the Editor stays one call on Luna at `high` (L11).
 - **K21 — The sweep of the owner's questions.** **RESOLVED 2026-11-30 (owner, on Claude's
   recommendation), as design; not run.** The owner writes two lists. The *sweep set* is seen by
   Claude and run through the Host alone: its routing, dimension scores and rule are the
@@ -1378,6 +1383,47 @@ been. Each item is updated with evidence as its slice lands.
   *Rejected:* K20's two arms (the split and the model change together, so a difference names
   neither); a fresh one-call run for A (the 6d output is a sample of exactly that
   configuration); full packets (the shared audit unblinds B and C).
+  *Run 2026-12-01 (`45d1f59`): the one call stays.* Twelve calls, each once, $0.226. Every split
+  audit was valid; **B's assembled output failed check 5 on questions 2–4** (its Luna synthesis
+  named figures by display name, not id, in `convergence` and `unresolved`: 3, 2 and 1
+  violations); Terra's synthesis on the same audit and input passed every check on all four, as
+  did A. *Before any key was opened (owner, on Claude's recommendation):* B is disqualified on its
+  validity record. In a live run an invalid Editor output fails the run, and the rule as written
+  could have adopted B on C's picks (`B or C on at least three`): a hole in the rule, found when
+  it bit. Packets: A against C for questions 2–4, all three arms for question 5. *Picks,* Claude's
+  sealed first (salted SHA-256 `03b1dba4…`, verified on reveal), keys verified against their seals:
+  the owner picked A on all four questions; Claude picked C on questions 2 and 4 and A on 3 and 5;
+  both picked A on questions 3 and 5, so no clause is met. *Cost:* a full C arm $0.047–0.054 per
+  question, the one call $0.004–0.009. *Findings, recorded, nothing changed:* (1) *The id
+  convention is carried by context, not stated.* Neither ring Editor prompt says that
+  `convergence` and `unresolved` take figure ids; the one call, which first writes its own audit
+  keyed by `figure_id`, used ids on all four, and Luna's synthesis alone did not on three of four
+  (that the audit carries the convention is a reading, not shown). A latent
+  fault in `editor_ring.md` too, for its next revision. (2) *The split synthesis names its
+  machinery:* B's answer on question 5 says "as the audit notes" to the reader. (3) *Two Luna
+  audits of one input agree on 109 of 142 fields* (the one call's against the split's: 29/36,
+  25/35, 26/34, 29/37); the split's graded `supports` where the one call said `partly` 21 times,
+  the reverse twice; on question 4 they differ on whether Marcus and Plato answered, on Plato's
+  `declaration_fit` (the split's `declared_no_change_but_shifted`, the first non-`consistent`
+  reading since `61fc`), and on Darwin's gate. One sample per arm, so the split's effect and
+  sampling noise cannot be separated; either way the Editor's labels carry a noise floor of about
+  a quarter of fields, which bears on L10 (4) and on how 6f reads the Editor beside the Detective.
+  (4) *The owner's blind preference reversed 5d's:* the one call over Terra on every question here.
+  *His criterion (owner-supplied, after the keys):* the answer that leads with the verdict and gives
+  the reasons as one argument, over one that runs as a roll-call, a paragraph per figure. Checked
+  against the keys, every pick led with the verdict and every answer passed over was a roll-call
+  (Terra's three times, and on question 5 Luna's split synthesis too). The roll-call is partly the
+  prompt's doing ("each material line tied to the figure it came from by name", read literally), so,
+  as in 5d, the preference is for a form more than a model: a design input for the next Editor
+  prompt revision ("lead with the answer; attribution inside the argument"), the owner's product
+  choice, tested on a fresh held-out set and never by re-running these inputs. (5) *Topology,
+  open:* the owner's 5d hypothesis (token-ring needs less synthesis from the Editor) fits this
+  result but is not shown: topology, questions, Editor shape and reading all changed between 5d and
+  6e. A narrower alternative fits as well: these rings did not contest (L10), and convergent inputs
+  leave little to synthesise. The test is the same three arms on a contested ring's frozen input
+  (about $0.25), once a ring contests.
+  *Mechanics, kept:* the split remains in `choir/editor.py` and `editor_replay --split`, wired into
+  no run.
 
 ---
 
