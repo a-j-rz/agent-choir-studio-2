@@ -22,6 +22,7 @@ RunStatus = Literal["complete", "failed", "aborted"]
 BASELINE_FILE = "baseline.json"
 EDITOR_INPUT_FILE = "editor_input.json"
 EDITOR_OUTPUT_FILE = "editor_output.json"
+EDITOR_AUDIT_FILE = "editor_audit_output.json"  # the split Editor's audit call (6e)
 RING_FILE = "ring.json"
 
 # summary.json's own shape version, separate from the event schema (core.events).
@@ -136,6 +137,10 @@ class RunTrace:
         """Write what the Editor returned (raw texts, and the parsed output if any), once."""
         data = (json.dumps(obj, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
         return self._write_once(EDITOR_OUTPUT_FILE, data)
+
+    def write_editor_audit_output(self, data: bytes) -> tuple[str, str]:
+        """Write the split Editor's audit output, exactly these bytes, once (6e; Decisions L11)."""
+        return self._write_once(EDITOR_AUDIT_FILE, data)
 
     def annotate(self, key: str, value: Any) -> None:
         """Record a run-level fact (e.g. an experimental condition) for summary.json.

@@ -51,6 +51,10 @@ The Host scores token-ring (governing total 5) unless a case runs hub-and-spoke.
    23  an inconsistent declaration (changed_position, no change_reasons) completes the ring: the
        figure is not failed; its notice is in the trace and the Editor input; it votes other; the
        ring does not stop early on it
+
+6e: nothing is silently relabelled (Decisions L2)
+   24  the Editor input's registry outcomes: a question or a challenge the registry neither
+       registered nor noticed raises, naming the object; registered and noticed ones do not
 """
 
 import argparse
@@ -870,6 +874,27 @@ async def case_23():
     return run_dir, misses
 
 
+async def case_24():
+    misses = []
+    q = {"to": B, "text": "Why?", "quote": QUOTE_1, "from_challenge": None}
+    c = {"to": B, "claim": "probe", "quote": QUOTE_1}
+    for body, ref in (({"question": q}, "q2.1"), ({"question": None, "challenges": [c]}, "c2.1.1")):
+        try:
+            got = editor_mod._turn_outcomes(body, [], 2, 1, set())
+            misses.append(f"{ref} dropped without a notice was reported as {got}")
+        except AssertionError as error:
+            check(ref in str(error) and "registry bug" in str(error),
+                  f"the assertion does not name {ref}: {error}", misses)
+    noticed = [{"kind": "limit_exceeded", "figure": A, "ref": "q2.1", "reason": "probe"}]
+    got = editor_mod._turn_outcomes({"question": q}, noticed, 2, 1, set())
+    check(got["question"] == {"id": "q2.1", "notice": "limit_exceeded", "reason": "probe"},
+          f"a noticed question: {got['question']}", misses)
+    got = editor_mod._turn_outcomes({"question": None, "challenges": [c]}, [], 2, 1, {"c2.1.1"})
+    check(got["challenges"] == [{"id": "c2.1.1", "outcome": "registered"}],
+          f"a registered challenge: {got['challenges']}", misses)
+    return "-", misses
+
+
 CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("2  what a seat sees (and never sees)", case_2),
          ("3  consulted_oracle from the record, not the text", case_3),
@@ -892,7 +917,8 @@ CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("20 degraded in round 3: evidence, perspective, fit", case_20),
          ("21 token-ring ends with a valid ring Editor", case_21),
          ("22 editor_replay on a ring input", case_22),
-         ("23 inconsistent declaration: registered, not failed", case_23)]
+         ("23 inconsistent declaration: registered, not failed", case_23),
+         ("24 an object neither registered nor noticed raises", case_24)]
 
 
 async def offline() -> int:

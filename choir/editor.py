@@ -12,6 +12,13 @@ The token-ring Editor (6c; Decisions L8) is the same step with its own input, pr
 run_ring_editor. The two share the question and host blocks, the output models where the job is
 the same, the checks they have in common, and one call path.
 
+The split Editor (6e; Decisions L11) is a test, not wired into runs (K20): call_ring_editor_split
+sends the same frozen input to an audit call (editor_ring_audit.md), then the input unchanged and
+the audit as a second document to a synthesis call (editor_ring_synthesis.md), assembles the two
+into one RingEditorOutput and runs every check on it, so a split arm's trace reads as a one-call
+trace downstream. The audit may instead be reused, byte for byte, from another trace on the same
+input (audit_from): one variable at a time.
+
 The input is the point where probabilistic contributions become a fixed document: 5d re-runs the
 same bytes offline. Code checks the structured lists (cast, cited passages, received bridges,
 would_reject, degraded state), never the prose. Any failure is an Editor failure and fails the
@@ -33,6 +40,8 @@ from core.trace import RunTrace
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "prompts" / "editor_hub.md"
 RING_PROMPT = ROOT / "prompts" / "editor_ring.md"
+RING_AUDIT_PROMPT = ROOT / "prompts" / "editor_ring_audit.md"
+RING_SYNTHESIS_PROMPT = ROOT / "prompts" / "editor_ring_synthesis.md"
 MAX_ROUND_TRIPS = 1
 ROLE = "editor"
 INPUT_SCHEMA_VERSION = 1
@@ -50,6 +59,10 @@ TopologyValue = Literal["added_value", "little_added", "poor_routing"]
 
 class EditorInvalid(Exception):
     """The Editor's output did not parse, failed a check, or the call failed: the run fails."""
+
+
+class AuditSourceRefused(ValueError):
+    """audit_from: the source trace's audit cannot be reused on this input (6e)."""
 
 
 # ---------------------------------------------------------------- output types (field order matters)
@@ -265,6 +278,21 @@ HUB_SPEC = EditorSpec(PROMPT, EDITOR_FORMAT, EditorOutput)
 RING_SPEC = EditorSpec(RING_PROMPT, EDITOR_RING_FORMAT, RingEditorOutput)
 
 
+def _part_format(name: str, part: str) -> dict[str, Any]:
+    """One part of EDITOR_RING_FORMAT as a format of its own. The schema is the one call's own
+    object, by reference, never a copy: the split cannot ask for a different shape (6e)."""
+    return {"type": "json_schema", "name": name, "strict": True,
+            "schema": EDITOR_RING_FORMAT["schema"]["properties"][part]}
+
+
+EDITOR_RING_AUDIT_FORMAT = _part_format("editor_ring_audit", "audit")
+EDITOR_RING_SYNTHESIS_FORMAT = _part_format("editor_ring_synthesis", "synthesis")
+_drift(EDITOR_RING_AUDIT_FORMAT["schema"], RingAudit, skip=())
+_drift(EDITOR_RING_SYNTHESIS_FORMAT["schema"], Synthesis, skip=())
+RING_AUDIT_SPEC = EditorSpec(RING_AUDIT_PROMPT, EDITOR_RING_AUDIT_FORMAT, RingAudit)
+RING_SYNTHESIS_SPEC = EditorSpec(RING_SYNTHESIS_PROMPT, EDITOR_RING_SYNTHESIS_FORMAT, Synthesis)
+
+
 def load_prompt(path: Path = PROMPT) -> tuple[str, str]:
     text = path.read_text(encoding="utf-8")
     return text, hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -446,11 +474,20 @@ def compile_ring_editor_input(choir_input, record, ring: dict[str, Any],
 def _turn_outcomes(body: dict[str, Any], notices: list[dict[str, Any]], round: int, seat: int,
                    registered: set[str]) -> dict[str, Any]:
     """What the registry did with each object the turn declared: its registered id, or the
-    notice's kind and reason. Matched by the notice's ref (6a's ids and list positions)."""
+    notice's kind and reason. Matched by the notice's ref (6a's ids and list positions).
+    A question or challenge neither registered nor noticed is a registry bug: it raises, naming
+    the object, and is never relabelled (L2: register, don't repair; 6e)."""
     def refused(ref, kinds=None):
         n = next((n for n in notices if n["ref"] == ref and (kinds is None or n["kind"] in kinds)),
                  None)
         return {"notice": n["kind"], "reason": n["reason"]} if n else None
+
+    def noticed(ref):
+        found = refused(ref)
+        if found is None:
+            raise AssertionError(f"registry bug: {ref} (round {round}, seat {seat}) was neither "
+                                 "registered nor given a notice")
+        return found
 
     out: dict[str, Any] = {}
     if body.get("answer") is not None:
@@ -460,12 +497,12 @@ def _turn_outcomes(body: dict[str, Any], notices: list[dict[str, Any]], round: i
     if body.get("question") is not None:
         qid = f"q{round}.{seat}"
         out["question"] = ({"id": qid, "outcome": "registered"} if qid in registered
-                           else {"id": qid, **(refused(qid) or {"notice": "unknown"})})
+                           else {"id": qid, **noticed(qid)})
     out["challenges"] = []
     for n, _ in enumerate(body.get("challenges", []), 1):
         cid = f"c{round}.{seat}.{n}"
         out["challenges"].append({"id": cid, "outcome": "registered"} if cid in registered
-                                 else {"id": cid, **(refused(cid) or {"notice": "unknown"})})
+                                 else {"id": cid, **noticed(cid)})
     out["stances"] = [refused(f"stances[{i}]") or {"outcome": "accepted"}
                       for i, _ in enumerate(body.get("stances", []), 1)]
     out["withdrawals"] = [refused(f"withdrawals[{i}]") or {"outcome": "accepted"}
@@ -694,3 +731,144 @@ async def _call(trace: RunTrace, sent: str, input_sha: str, spec: EditorSpec,
     trace.annotate("disposition", parsed.synthesis.disposition)
     return {"disposition": parsed.synthesis.disposition, "input_sha256": input_sha,
             "output_sha256": out_sha}
+
+
+# ---------------------------------------------------------------- the split Editor (6e; L11)
+
+def load_audit_from(source: Path, input_sha: str) -> dict[str, Any]:
+    """A source trace's audit, verified for reuse, or AuditSourceRefused naming why: its bytes
+    must match the SHA-256 its editor_audit_output event recorded, and the source must have read
+    this same input. Returns the bytes, their SHA-256, the parsed audit and the config that
+    wrote it."""
+    events = [json.loads(l) for l in
+              (source / "events.jsonl").read_text(encoding="utf-8").splitlines()]
+    audits = [e["payload"] for e in events if e["type"] == "editor_audit_output"]
+    if len(audits) != 1:
+        raise AuditSourceRefused(f"{source.name}: {len(audits)} editor_audit_output events; "
+                                 "exactly one required")
+    data = (source / audits[0]["file"]).read_bytes()
+    actual = hashlib.sha256(data).hexdigest()
+    if actual != audits[0]["sha256"]:
+        raise AuditSourceRefused(f"{source.name}: {audits[0]['file']} SHA-256 {actual} does not "
+                                 f"match its event's {audits[0]['sha256']}")
+    source_inputs = [e["payload"]["sha256"] for e in events if e["type"] == "editor_input"]
+    if source_inputs != [input_sha]:
+        raise AuditSourceRefused(f"{source.name}: its audit read input {source_inputs}, not this "
+                                 f"input {input_sha}")
+    parsed = json.loads(data)["parsed"]
+    if parsed is None:
+        raise AuditSourceRefused(f"{source.name}: its audit did not parse; nothing to reuse")
+    split = [e["payload"] for e in events if e["type"] == "editor_split"]
+    return {"run_id": source.name, "bytes": data, "sha256": actual,
+            "audit": RingAudit.model_validate(parsed),
+            "config": split[0]["audit"] if len(split) == 1 else None}
+
+
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+async def _split_call(trace: RunTrace, spec: EditorSpec, bound: str, cfg: RoleConfig,
+                      content, record: dict[str, Any]):
+    """Bind and call one half of the split, as _call does: its own bound event (prompt file and
+    hash, role config, what was sent). Returns (texts, stop_reason, call_error); never raises."""
+    prompt, prompt_sha = load_prompt(spec.prompt)
+    trace.annotate(f"{bound.removesuffix('_bound')}_prompt_sha256", prompt_sha)
+    trace.emit(bound, ROLE, {
+        "prompt_file": str(spec.prompt.relative_to(ROOT)), "prompt_sha256": prompt_sha,
+        "role_config": cfg.model_dump(), "max_round_trips": MAX_ROUND_TRIPS, **record})
+    try:
+        result = await call_model(role=ROLE, instructions=prompt,
+                                  input_items=[{"role": "user", "content": content}], tools=[],
+                                  handlers={}, trace=trace, max_round_trips=MAX_ROUND_TRIPS,
+                                  text_format=spec.text_format, config=cfg)
+    except Exception as error:  # transient exhausted, or final: recorded by the caller
+        return [], None, error
+    return result.message_texts, result.stop_reason, None
+
+
+def _parse_part(texts: list[str], call_error, model: type[BaseModel]):
+    """H4 on one half: (parsed or None, errors)."""
+    if call_error is not None:
+        return None, [f"call failed: {call_error!r}"]
+    try:
+        return parse_editor_output(texts, model), []
+    except EditorInvalid as error:
+        return None, [error.args[0], *error.args[1]]
+
+
+def _output_bytes(texts: list[str], parsed, stop_reason, call_error) -> dict[str, Any]:
+    return {"message_texts": texts, "parsed": parsed.model_dump() if parsed else None,
+            "stop_reason": stop_reason, "call_error": repr(call_error) if call_error else None}
+
+
+async def call_ring_editor_split(trace: RunTrace, sent: str, input_sha: str,
+                                 facts: dict[str, Any], would_reject: list[str],
+                                 audit_config: RoleConfig | None = None,
+                                 synthesis_config: RoleConfig | None = None,
+                                 audit_from: Path | None = None) -> dict[str, Any]:
+    """The split Editor on one frozen token-ring input (`sent`, already written to the trace).
+
+    1. Audit: one call on `sent` (editor_audit_bound), written to editor_audit_output.json with
+       its SHA-256; if it fails, recorded and raised, with no synthesis call. Or, with
+       audit_from, no call: the source's audit bytes, verified (load_audit_from), copied as is.
+    2. Synthesis: one user message, two input-text parts: `sent` unchanged, then the audit as
+       serialise writes it; both parts' SHA-256 in editor_synthesis_bound. Parsed as Synthesis.
+    3. Assembled into a RingEditorOutput, every check run, written as editor_output.json with
+       the editor_output event, exactly as the one call does. Raises EditorInvalid.
+    """
+    if audit_from is not None and audit_config is not None:
+        raise ValueError("audit_from reuses an audit; an audit config would never be used")
+    reused = load_audit_from(audit_from, input_sha) if audit_from is not None else None
+    audit_cfg = audit_config or role_config(ROLE)
+    synthesis_cfg = synthesis_config or role_config(ROLE)
+    trace.emit("editor_split", ROLE, {
+        "audit": reused["config"] if reused else audit_cfg.model_dump(),
+        "synthesis": synthesis_cfg.model_dump(),
+        "audit_from": reused["run_id"] if reused else None})
+
+    if reused:  # no call: the source's bytes, already verified
+        audit = reused["audit"]
+        audit_file, audit_sha = trace.write_editor_audit_output(reused["bytes"])
+        trace.emit("editor_audit_output", ROLE, {"file": audit_file, "sha256": audit_sha,
+                                                 "valid": True, "reused_from": reused["run_id"]})
+    else:
+        texts, stop, call_error = await _split_call(
+            trace, RING_AUDIT_SPEC, "editor_audit_bound", audit_cfg, sent,
+            {"input_sha256": input_sha})
+        audit, errors = _parse_part(texts, call_error, RingAudit)
+        data = (json.dumps(_output_bytes(texts, audit, stop, call_error), indent=2,
+                           ensure_ascii=False) + "\n").encode("utf-8")
+        audit_file, audit_sha = trace.write_editor_audit_output(data)
+        trace.emit("editor_audit_output", ROLE, {"file": audit_file, "sha256": audit_sha,
+                                                 "valid": audit is not None, "reused_from": None})
+        if audit is None:  # no synthesis on a failed audit
+            trace.emit("editor_invalid", ROLE, {"stage": "audit", "errors": errors,
+                                                "violations": []})
+            raise EditorInvalid(f"Editor audit invalid: {len(errors)} error(s)") from call_error
+
+    audit_text = serialise(audit.model_dump())
+    parts = [sent, audit_text]  # the frozen input exactly as sent, then the audit
+    texts, stop, call_error = await _split_call(
+        trace, RING_SYNTHESIS_SPEC, "editor_synthesis_bound", synthesis_cfg,
+        [{"type": "input_text", "text": part} for part in parts],
+        {"input_sha256": input_sha, "audit_output_sha256": audit_sha,
+         "parts_sha256": [_sha(part) for part in parts]})
+    synthesis, errors = _parse_part(texts, call_error, Synthesis)
+    out = RingEditorOutput(audit=audit, synthesis=synthesis) if synthesis is not None else None
+    violations = check_ring_editor_output(out, facts, would_reject) if out is not None else []
+    valid = out is not None and not violations
+
+    out_file, out_sha = trace.write_editor_output(_output_bytes(texts, out, stop, call_error))
+    trace.emit("editor_output", ROLE, {"file": out_file, "sha256": out_sha, "valid": valid,
+                                       "parsed": out is not None})
+    if not valid:
+        trace.emit("editor_invalid", ROLE, {"stage": "synthesis", "errors": errors,
+                                            "violations": violations})
+        raise EditorInvalid(f"Editor output invalid: {len(errors)} error(s), "
+                            f"{len(violations)} check violation(s)") from call_error
+    trace.emit("editor_audit", ROLE, out.audit.model_dump())
+    trace.emit("editor_synthesis", ROLE, out.synthesis.model_dump())
+    trace.annotate("disposition", out.synthesis.disposition)
+    return {"disposition": out.synthesis.disposition, "input_sha256": input_sha,
+            "audit_output_sha256": audit_sha, "output_sha256": out_sha}

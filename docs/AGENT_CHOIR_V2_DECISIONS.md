@@ -1071,6 +1071,7 @@ been. Each item is updated with evidence as its slice lands.
   followed by a Terra synthesis. The code allows it: `Audit` and `Synthesis` are separate models in
   `choir/editor.py`, emitted as separate events. *Rejected:* the split from Phase 6's start
   (topology and Editor shape would change in the same runs).
+  *Refined 2026-12-01:* three arms, not two, and a rule fixed before reading (L11).
 - **K21 — The sweep of the owner's questions.** **RESOLVED 2026-11-30 (owner, on Claude's
   recommendation), as design; not run.** The owner writes two lists. The *sweep set* is seen by
   Claude and run through the Host alone: its routing, dimension scores and rule are the
@@ -1355,6 +1356,28 @@ been. Each item is updated with evidence as its slice lands.
   one shift; `topology` moved to `little_added` for questions 3–5. Same model as the figures (H1):
   a weak signal of agreement, not convergence. Nothing changed on these findings; the prompts stay
   frozen at `4213e0cb…` and `470589fa…`.
+- **L11 — The Editor split test (6e).** **RESOLVED 2026-12-01 (owner, on Claude's
+  recommendation), as design; not run.** Refines K20. *Arms,* on the frozen Editor inputs of the
+  four complete held-out rings (questions 2–5; question 1 hard-failed before its Editor): A, the
+  one call on Luna at `high`: the 6d output itself, the same input bytes and prompt
+  (`470589fa…`), so no new call; B, a Luna `high` audit followed by a Luna `high` synthesis; C,
+  B's audit reused byte for byte, followed by a `gpt-6.1-terra` `high` synthesis. A against B
+  tests the split; B against C tests the model. *Prompts:* `editor_ring_audit.md` and
+  `editor_ring_synthesis.md` are cut from `editor_ring.md` without rewording: only the titles, the
+  line saying what the Editor does, and the section headers change, and a probe holds every other
+  line to the frozen prompt. The synthesis keeps the audit section, as the meaning of what it
+  receives, so B differs from A in the split alone. The synthesis receives the frozen input
+  unchanged and the audit as a second document. *Reading:* synthesis-only blind packets (B and C
+  share an audit, which would name them); the owner picks one preferred answer per question;
+  Claude's picks are sealed by SHA-256 first. *Rule, fixed before any output is read:* C is
+  adopted if, on at least three of the four questions, both readers pick C; otherwise B, if on at
+  least three both pick B or C; otherwise the one call stays. An arm whose assembled output fails
+  a check counts as not picked on that question. The audits are compared field by field by code
+  (A against B), as evidence beside the rule, not part of it. *Known limits of the blind:*
+  Terra's voice may be recognisable from 5d; the Build Plan's 6d table shows A's dispositions.
+  *Rejected:* K20's two arms (the split and the model change together, so a difference names
+  neither); a fresh one-call run for A (the 6d output is a sample of exactly that
+  configuration); full packets (the shared audit unblinds B and C).
 
 ---
 

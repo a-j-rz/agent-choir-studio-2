@@ -4,6 +4,9 @@
     python -m scripts.editor_replay <trace_dir>           # live: --check, then one Editor call
     python -m scripts.editor_replay <trace_dir> [--check] --model gpt-6.2-sol --effort max
                                                           # either mode: override model and effort
+    python -m scripts.editor_replay <trace_dir> [--check] --split \
+        [--audit-model M --audit-effort E | --audit-from <trace_dir>] \
+        [--synthesis-model M --synthesis-effort E]        # the split Editor (6e): two calls, or one
 
 An offline script over a frozen input, as Decisions K1 and K10 intend for the Editor model test:
 nothing from a past run enters a run. --check reads the source trace's editor_input.json and
@@ -17,6 +20,14 @@ Editor model test, 5d); with neither, the replay is the configured Editor exactl
 The input says its topology (host.scoring.topology): a token-ring input (6c) is replayed with
 editor_ring.md, its format and its checks (call_ring_editor), whose facts come from the source
 trace's ring.json; a hub-and-spoke input exactly as before. The hash check comes first either way.
+
+--split (6e; Decisions L11) replays a token-ring input through the split Editor
+(choir.editor.call_ring_editor_split): an audit call, then a synthesis call; refused on a
+hub-and-spoke input. Each half has its own --*-model and --*-effort (unset: the configured
+Editor). --audit-from <trace_dir> makes no audit call: that trace's audit is reused byte for byte,
+after its bytes and its input SHA-256 are checked against this input (refused otherwise), so the
+arm is one call. --check --split does everything up to the first call: the source hash check, the
+audit source check, then the input's size and hashes and both prompts' hashes. Not wired into runs.
 """
 
 import argparse
@@ -28,8 +39,9 @@ import sys
 
 from pydantic import ValidationError
 
-from choir.editor import (HUB_SPEC, RING_SPEC, ROLE, ROOT, call_editor, call_ring_editor,
-                          load_prompt, ring_check_facts)
+from choir.editor import (HUB_SPEC, RING_AUDIT_SPEC, RING_SPEC, RING_SYNTHESIS_SPEC, ROLE, ROOT,
+                          AuditSourceRefused, call_editor, call_ring_editor,
+                          call_ring_editor_split, load_audit_from, load_prompt, ring_check_facts)
 from core.config import RoleConfig, price_for, role_config
 from core.events import Event
 from core.runner import relay
@@ -130,16 +142,92 @@ def check(source: Path, model: str | None = None, effort: str | None = None) -> 
     return {**loaded, "config": config, "used": cfg}
 
 
+def check_split(source: Path, audit: tuple, synthesis: tuple,
+                audit_from: Path | None) -> dict | None:
+    """--check --split: everything up to the first call, then check: ok. No model calls.
+    audit and synthesis are (model, effort) pairs; either may be (None, None)."""
+    try:
+        audit_cfg, synthesis_cfg = editor_config(*audit), editor_config(*synthesis)
+    except (ValueError, KeyError) as error:
+        print(f"FAIL  {error.args[0]}")
+        print("check: FAILED")
+        return None
+    if audit_from is not None and audit_cfg is not None:
+        print("FAIL  --audit-from reuses an audit: --audit-model/--audit-effort would never be used")
+        print("check: FAILED")
+        return None
+    loaded = load_source(source)  # the source hash check comes first
+    if loaded is None:
+        print("check: FAILED")
+        return None
+    if loaded["topology"] != "token_ring":
+        print(f"FAIL  {source}: --split is for a token-ring input; this one is "
+              f"{loaded['topology']}")
+        print("check: FAILED")
+        return None
+    reused = None
+    if audit_from is not None:
+        try:
+            reused = load_audit_from(audit_from, loaded["sha256"])
+        except (AuditSourceRefused, OSError) as error:
+            print(f"FAIL  --audit-from refused: {error}")
+            print("check: FAILED")
+            return None
+    used = {"audit": audit_cfg or role_config(ROLE), "synthesis": synthesis_cfg or role_config(ROLE)}
+    print(f"source run          {loaded['run_id']}")
+    print(f"topology            {loaded['topology']} · split")
+    print(f"input size          {len(loaded['text'].encode('utf-8'))} bytes · "
+          f"{len(loaded['text'])} characters")
+    print(f"input sha256        {loaded['sha256']} (= the source's editor_input event)")
+    print(f"would_reject        {loaded['would_reject']}")
+    print(f"degraded            {loaded['degraded']}")
+    print(f"source prompt       {loaded['source_prompt_sha256']} (the one call)")
+    for half, spec in (("audit", RING_AUDIT_SPEC), ("synthesis", RING_SYNTHESIS_SPEC)):
+        _, prompt_sha = load_prompt(spec.prompt)
+        print(f"{half + ' prompt':<20}{spec.prompt.relative_to(ROOT)} · {prompt_sha}")
+    if reused:
+        cfg = reused["config"] or {}
+        print(f"audit               reused from {reused['run_id']} · no call · output sha256 "
+              f"{reused['sha256']} (matches its event; same input)")
+        print(f"audit model         {cfg.get('model')} · {cfg.get('reasoning_effort')} "
+              "(the source's call)")
+    else:
+        print(f"audit model         {used['audit'].model} · {used['audit'].reasoning_effort}"
+              + (" (override)" if audit_cfg else " (configured Editor)"))
+    print(f"synthesis model     {used['synthesis'].model} · {used['synthesis'].reasoning_effort}"
+          + (" (override)" if synthesis_cfg else " (configured Editor)"))
+    for half in (() if reused else ("audit",)) + ("synthesis",):
+        price = price_for(used[half].model)
+        print(f"{half + ' price/1M':<20}input ${price.input} · cached ${price.cached_input} · "
+              f"cache write ${price.cache_write} · output ${price.output}")
+    print(f"calls               {1 if reused else 2}")
+    print("check: ok")
+    return {**loaded, "split": True, "audit_config": audit_cfg,
+            "synthesis_config": synthesis_cfg, "audit_from": audit_from,
+            "audit_from_run_id": reused["run_id"] if reused else None}
+
+
 async def replay(trace, loaded: dict) -> dict:
     """The run body: record the source, write the same bytes, then the Editor call a run makes."""
-    trace.emit("editor_replay", "system", {
-        "source_run_id": loaded["run_id"], "source_input_sha256": loaded["sha256"],
-        "source_prompt_sha256": loaded["source_prompt_sha256"],
-        "model": loaded["used"].model, "reasoning_effort": loaded["used"].reasoning_effort})
+    if loaded.get("split"):
+        trace.emit("editor_replay", "system", {
+            "source_run_id": loaded["run_id"], "source_input_sha256": loaded["sha256"],
+            "source_prompt_sha256": loaded["source_prompt_sha256"], "split": True,
+            "audit_from": loaded["audit_from_run_id"]})
+    else:
+        trace.emit("editor_replay", "system", {
+            "source_run_id": loaded["run_id"], "source_input_sha256": loaded["sha256"],
+            "source_prompt_sha256": loaded["source_prompt_sha256"],
+            "model": loaded["used"].model, "reasoning_effort": loaded["used"].reasoning_effort})
     input_file, input_sha = trace.write_editor_input(loaded["text"])
     assert input_sha == loaded["sha256"], f"written input {input_sha} != source {loaded['sha256']}"
     trace.emit("editor_input", ROLE, {"file": input_file, "sha256": input_sha})  # as run_editor does
     sent = (trace.dir / input_file).read_text(encoding="utf-8")
+    if loaded.get("split"):
+        return await call_ring_editor_split(
+            trace, sent, input_sha, loaded["facts"], loaded["would_reject"],
+            audit_config=loaded["audit_config"], synthesis_config=loaded["synthesis_config"],
+            audit_from=loaded["audit_from"])
     if loaded["topology"] == "token_ring":
         return await call_ring_editor(trace, sent, input_sha, loaded["facts"],
                                       loaded["would_reject"], config=loaded["config"])
@@ -147,8 +235,7 @@ async def replay(trace, loaded: dict) -> dict:
                              loaded["would_reject"], loaded["degraded"], config=loaded["config"])
 
 
-async def live(source: Path, model: str | None, effort: str | None) -> int:
-    loaded = check(source, model, effort)
+async def live(loaded: dict | None) -> int:
     if loaded is None:
         print("no replay started: --check failed (0 model calls)")
         return 1
@@ -186,10 +273,27 @@ def main():
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--model")
     parser.add_argument("--effort")
+    parser.add_argument("--split", action="store_true")
+    parser.add_argument("--audit-model")
+    parser.add_argument("--audit-effort")
+    parser.add_argument("--synthesis-model")
+    parser.add_argument("--synthesis-effort")
+    parser.add_argument("--audit-from", type=Path)
     args = parser.parse_args()
+    halves = (args.audit_model, args.audit_effort, args.synthesis_model, args.synthesis_effort,
+              args.audit_from)
+    if args.split and (args.model or args.effort):
+        parser.error("--split takes --audit-*/--synthesis-*, not --model/--effort")
+    if not args.split and any(x is not None for x in halves):
+        parser.error("--audit-*, --synthesis-* and --audit-from need --split")
+    if args.split:
+        loaded = check_split(args.trace_dir, (args.audit_model, args.audit_effort),
+                             (args.synthesis_model, args.synthesis_effort), args.audit_from)
+    else:
+        loaded = check(args.trace_dir, args.model, args.effort)
     if args.check:
-        sys.exit(0 if check(args.trace_dir, args.model, args.effort) else 1)
-    sys.exit(asyncio.run(live(args.trace_dir, args.model, args.effort)))
+        sys.exit(0 if loaded else 1)
+    sys.exit(asyncio.run(live(loaded)))
 
 
 if __name__ == "__main__":

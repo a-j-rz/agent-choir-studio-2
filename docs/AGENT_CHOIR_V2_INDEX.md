@@ -120,7 +120,7 @@ flowchart TD
 
 ## Status
 
-*As of 2026-11-28, during Phase 5.* V2 started greenfield. **Phase 0 is complete:** the repository
+*As of 2026-12-01, during Phase 6.* V2 started greenfield. **Phase 0 is complete:** the repository
 stands up with identity hygiene verified before commit one, a FastAPI skeleton streams
 events to a vanilla page, and a live spike has proven the model → tool → model loop on
 `gpt-6-luna` through the Responses API. Its findings are recorded in the Build Plan.
@@ -134,11 +134,13 @@ concepts beyond his time, which explains them from what his world already knew (
 and every turn ends with a deterministic reconciliation of the modern vocabulary he used against
 the channels that sanctioned it. **Phase 4, the Host, is complete (2026-11-26):** three structured calls triage the question, score it
 and choose the cast, with code doing every count, threshold and check (Decisions J1–J10); the rubric's
-anchors were calibrated against two blind readers. **Phase 5, hub-and-spoke and the Editor, is in
-progress:** the four-figure substrate, the call-1 revision and the Editor are committed (5a–5c);
-Charles Darwin is built, corpus and Epistemic Horizon (C1, Decisions K3); and the toolkit slice T
-(Decisions K11) gives each new figure a corpus survey, a Horizon gate and window, and a shared
-recipe kit, with the procedure in New Figure. Plato and Frederick Douglass are next (C2, C3).
+anchors were calibrated against two blind readers. **Phase 5, hub-and-spoke and the Editor, is complete (2026-11-30):** four figures, each with its
+own corpus and Epistemic Horizon (Marcus Aurelius, Plato, Frederick Douglass, Charles Darwin),
+answer independently and in parallel; the Editor audits their contributions and writes the
+answer; the run can pause for the user (clarify, the correction boundary, the view question).
+**Phase 6, token-ring, is in progress:** the deterministic core, the ring runner and the ring
+prompts are built, and five rings have run on held-out questions written after the prompts
+froze. Next: the Editor split test, then the Detective and the scorecard.
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

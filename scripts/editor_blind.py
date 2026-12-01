@@ -1,6 +1,7 @@
 """Write a blind side-by-side packet of Editor outputs over one frozen input. No model calls.
 
     python -m scripts.editor_blind <trace_dir> <trace_dir> <trace_dir>
+    python -m scripts.editor_blind --synthesis-only <trace_dir> <trace_dir> <trace_dir>
 
 For the Editor model test (5d; Decisions H1, K10): the same frozen input through several Editor
 versions, read without knowing which is which. Refuses unless every trace has a valid
@@ -10,6 +11,12 @@ question, the answer criterion, then each label's audit and synthesis, every fie
 in the same layout, and nothing that names the arm (no model, effort, tokens, cost, latency, run
 id, trace path or prompt hash). key.json beside it maps label → source run id, model, effort. The
 script prints the packet path and the key file's SHA-256 (the seal), never the key.
+
+6e (Decisions L11): an arm may be a token-ring output (RingEditorOutput, chosen by the input's
+topology) and one-call or split (an editor_split event). The key records per arm its shape
+(one_call or split), each call's model and effort, and audit_from. --synthesis-only, required
+for ring packets, shows the question, the answer criterion and each label's synthesis fields in
+schema order, and nothing else: no audit (two split arms may share one, which would name them).
 """
 
 import argparse
@@ -23,7 +30,7 @@ import sys
 
 from pydantic import BaseModel
 
-from choir.editor import EditorOutput
+from choir.editor import EditorOutput, RingEditorOutput
 from core.trace import TRACES_DIR
 
 
@@ -36,7 +43,19 @@ def load_arm(trace_dir: Path) -> dict:
         if len(found) != 1:
             raise ValueError(f"{trace_dir.name}: {len(found)} {kind} events; exactly one required")
         return found[0]
-    output_event, input_event, bound = one("editor_output"), one("editor_input"), one("editor_bound")
+    output_event, input_event = one("editor_output"), one("editor_input")
+    split = [e["payload"] for e in events if e["type"] == "editor_split"]
+    if split:  # the split Editor: each call's config is on the editor_split event
+        s = one("editor_split")
+        shape, audit_from = "split", s["audit_from"]
+        calls = [{"call": half, "model": (s[half] or {}).get("model"),
+                  "effort": (s[half] or {}).get("reasoning_effort")}
+                 for half in ("audit", "synthesis")]
+    else:
+        bound = one("editor_bound")
+        shape, audit_from = "one_call", None
+        calls = [{"call": "editor", "model": bound["role_config"]["model"],
+                  "effort": bound["role_config"]["reasoning_effort"]}]
     if not output_event["valid"]:
         raise ValueError(f"{trace_dir.name}: editor_output is not valid")
     raw = (trace_dir / output_event["file"]).read_bytes()
@@ -46,10 +65,12 @@ def load_arm(trace_dir: Path) -> dict:
     if parsed is None:
         raise ValueError(f"{trace_dir.name}: editor_output.json has no parsed output")
     editor_input = json.loads((trace_dir / input_event["file"]).read_text(encoding="utf-8"))
+    topology = editor_input["host"]["scoring"]["topology"]
+    model = RingEditorOutput if topology == "token_ring" else EditorOutput
     return {"run_id": trace_dir.name, "input_sha256": input_event["sha256"],
-            "question": editor_input["question"], "output": EditorOutput.model_validate(parsed),
-            "model": bound["role_config"]["model"],
-            "effort": bound["role_config"]["reasoning_effort"]}
+            "question": editor_input["question"], "topology": topology,
+            "output": model.model_validate(parsed),
+            "shape": shape, "calls": calls, "audit_from": audit_from}
 
 
 def render(value, depth: int) -> list[str]:
@@ -79,44 +100,65 @@ def render(value, depth: int) -> list[str]:
     return [f"{indent}- {value}"]
 
 
-def packet(arms: dict[str, dict]) -> str:
+def packet(arms: dict[str, dict], synthesis_only: bool = False) -> str:
     question = next(iter(arms.values()))["question"]
-    lines = ["# Blind Editor comparison", "",
+    lines = ["# Blind Editor comparison" + (" (answers only)" if synthesis_only else ""), "",
              "## Question", "", question["canonical_question"], "",
              "## Answer criterion", "", question["answer_criterion"], ""]
     for label, arm in arms.items():
         out = arm["output"]
+        if synthesis_only:
+            lines += [f"## Editor {label}", ""] + render(out.synthesis, 0) + [""]
+            continue
         lines += [f"## Editor {label}", "", "### Audit", ""] + render(out.audit, 0)
         lines += ["", "### Synthesis", ""] + render(out.synthesis, 0) + [""]
     return "\n".join(lines)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("trace_dirs", type=Path, nargs="+")
-    args = parser.parse_args()
+class Refused(ValueError):
+    """The packet cannot be written; the message says why."""
+
+
+def write_packet(trace_dirs: list[Path], synthesis_only: bool = False,
+                 out_root: Path = TRACES_DIR) -> tuple[Path, str]:
+    """Load, check, shuffle, write packet.md and key.json. Returns (packet path, key SHA-256)."""
     try:
-        arms = [load_arm(d) for d in args.trace_dirs]
+        arms = [load_arm(d) for d in trace_dirs]
     except (OSError, ValueError, KeyError) as error:
-        print(f"FAIL  {error}")
-        sys.exit(1)
+        raise Refused(str(error)) from None
     shas = {arm["input_sha256"] for arm in arms}
     if len(shas) != 1:
-        print("FAIL  the traces do not share one editor_input: "
-              + ", ".join(f"{a['run_id']} {a['input_sha256'][:12]}…" for a in arms))
-        sys.exit(1)
+        raise Refused("the traces do not share one editor_input: "
+                      + ", ".join(f"{a['run_id']} {a['input_sha256'][:12]}…" for a in arms))
+    if any(a["topology"] == "token_ring" for a in arms) and not synthesis_only:
+        raise Refused("a token-ring packet needs --synthesis-only (Decisions L11)")
     secrets.SystemRandom().shuffle(arms)
     labelled = dict(zip(string.ascii_uppercase, arms))
 
-    out_dir = TRACES_DIR / f"blind-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+    out_dir = out_root / f"blind-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}"
     out_dir.mkdir(parents=True)
-    (out_dir / "packet.md").write_text(packet(labelled), encoding="utf-8")
-    key = {label: {"run_id": a["run_id"], "model": a["model"], "effort": a["effort"]}
+    (out_dir / "packet.md").write_text(packet(labelled, synthesis_only), encoding="utf-8")
+    key = {label: {"run_id": a["run_id"], "shape": a["shape"], "calls": a["calls"],
+                   "audit_from": a["audit_from"]}
            for label, a in labelled.items()}
     key_bytes = (json.dumps(key, indent=2) + "\n").encode("utf-8")
     (out_dir / "key.json").write_bytes(key_bytes)
-    print(f"packet: traces/{out_dir.name}/packet.md")
-    print(f"key sealed: key.json sha256 {hashlib.sha256(key_bytes).hexdigest()}")
+    return out_dir / "packet.md", hashlib.sha256(key_bytes).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("trace_dirs", type=Path, nargs="+")
+    parser.add_argument("--synthesis-only", action="store_true",
+                        help="answers only: required for token-ring packets")
+    args = parser.parse_args()
+    try:
+        path, seal = write_packet(args.trace_dirs, args.synthesis_only)
+    except Refused as error:
+        print(f"FAIL  {error}")
+        sys.exit(1)
+    print(f"packet: traces/{path.parent.name}/packet.md")
+    print(f"key sealed: key.json sha256 {seal}")
 
 
 if __name__ == "__main__":

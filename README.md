@@ -15,7 +15,7 @@ from where it shouldn't have.
 > seat rotation, obligation registry, the stop with the failed-figure guard), 6b (the ring
 > runner), 6c and 6c.1 (the ring prompts, frozen, and the token-ring Editor), and 6d (five live
 > rings on held-out questions written after the freeze: four complete, one hard fail that led to
-> 6c.1). Phase 5's work is complete; its status flag waits on the owner. **Next: 6e (the Editor
+> 6c.1). Phase 5 is done. **Next: 6e (the Editor
 > split test) and 6f (the Detective and the run report's scorecard), which close Phase 6.** See
 > [Build status](#build-status).
 
@@ -306,7 +306,7 @@ Built in thin vertical slices. "Done" means the trace shows it, not that the cod
 | 2 | **Keystone:** one figure, one real corpus, hybrid index, grounded turn | ✅ Done |
 | 3 | Oracle loop, on a shared tree of concept lineages | ✅ Done |
 | 4 | Host flow: triage, scoring, topology, cast | ✅ Done |
-| 5 | Hub-and-spoke + Editor | In progress |
+| 5 | Hub-and-spoke + Editor | ✅ Done |
 | 6 | Token-ring | In progress |
 | 7 | Researcher + frozen fact pack | |
 | 8 | Failure and degraded-run hardening | |

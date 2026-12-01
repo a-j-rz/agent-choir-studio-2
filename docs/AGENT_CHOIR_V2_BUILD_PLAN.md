@@ -310,6 +310,10 @@ decision recorded either way. Also confirm, on the first Editor call that report
 `reasoning_tokens > 0`, that its estimated cost counts reasoning inside output tokens and not on
 top — left open in Phase 1, where the demo task was too easy to make the model reason.
 
+✅ **Done 2026-11-30** (flagged by the owner, 2026-12-01). Carried: the Editor's shape to 6e (K20,
+L11); a deliberate correction, still proven offline only; and K8's check that no model received
+the view, scripted in 6e (`scripts/view_leak_check.py`).
+
 *Plan, agreed 2026-11-26 (Decisions K1–K8). Status 2026-11-30: 5a–5e are committed, and the
 content track is complete: C1, the toolkit slice T, C2 and C3, each figure with its corpus,
 Horizon and coverage probe. All four corpora pass the token gate. The first live four-figure
@@ -784,6 +788,11 @@ which 1 `disagrees`); **the opening frame converges** (15 of the 20 round-1 posi
 `consistent` (16 of 16) and no consensus counterfeit, and its topology verdicts moved to
 `little_added` for questions 3–5. Owner-reported: questions 1–5 came from Gemini with no project
 context.
+
+*6e (designed 2026-12-01, Decisions L11):* the Editor split test: three arms on the four complete
+held-out rings (A the 6d one call, reused; B a Luna audit and a Luna synthesis; C B's audit and a
+Terra synthesis), read blind on answers only, against a rule fixed before reading. Also in the
+slice: `_turn_outcomes` asserts instead of reporting an `unknown` notice, and K8's view check.
 
 *Carried to 6f (owner, 2026-12-01):* **voice convergence** as a deterministic signal beside the
 Detective. A first probe on question 1's round 1: the four answers shared 10–20 times more
