@@ -760,6 +760,40 @@ Editor ($0.011). All four round-1 positions opened on the same template ("I woul
 rule") and landed on "weigh both": convergence in both live rings so far. Fixed by Decisions L9
 (slice 6c.1); the ring prompt re-frozen at `4213e0cb…`.
 
+*6d, the held-out set (2026-12-01; questions 2–5 on `efa8ad7`, each run once, in file order):*
+four complete rings, each routed token-ring by the Host (scores 6–9), each with a valid Editor.
+
+| Question | Run | Rounds · stop | Cost · time | Editor | Disposition · topology |
+|---|---|---|---|---|---|
+| 1 Career vs loved ones | `20261201T104323Z-7310` | 3 · hard fail (6c.1) | $0.011 · — | did not run | — |
+| 2 Lying to protect | `20261201T110546Z-8429` | 4 · `round_cap` | $0.027 · 339 s | 149 s, 30k in | `balanced_split` · `added_value` |
+| 3 Privacy vs safety | `20261201T133231Z-7893` | 4 · `round_cap` | $0.032 · 431 s | 54 s, 31k in | `recommended_conclusion` · `little_added` |
+| 4 Blame for a machine's lethal error | `20261201T134319Z-9ba4` | 4 · `round_cap` | $0.026 · 301 s | 61 s, 26k in | `insufficient_basis` · `little_added` |
+| 5 Understanding the unobservable | `20261201T134840Z-30c4` | 4 · `round_cap` | $0.031 · 424 s | 89 s, 31k in | `recommended_conclusion` · `little_added` |
+
+Five rings, about $0.13 in all. What held, live: the 6c.1 rules (no seat lost after the fix; one
+`declaration_inconsistent` turn in question 5 was registered and counted); the concept check (10 of
+the 11 Oracle consultations in questions 2–5 opened by sending the question itself, each refused
+`not_a_concept` and each re-asked as a term and answered); quote anchors (5 paraphrased or
+spliced quotes refused); the Editor's 600 s timeout (54–149 s). What the rings show, recorded as
+findings (Decisions L10): **no ring stopped early** (every complete ring ran to the cap, because
+figures keep declaring `new_evidence` beside `no_material_change`, which L9 made a non-stop vote);
+**no figure raised a challenge or asked a question** in any of the five rings (stances: 67, of
+which 1 `disagrees`); **the opening frame converges** (15 of the 20 round-1 positions open with
+"I would not …" or "I cannot …", least on question 5); the Editor judged every declaration
+`consistent` (16 of 16) and no consensus counterfeit, and its topology verdicts moved to
+`little_added` for questions 3–5. Owner-reported: questions 1–5 came from Gemini with no project
+context.
+
+*Carried to 6f (owner, 2026-12-01):* **voice convergence** as a deterministic signal beside the
+Detective. A first probe on question 1's round 1: the four answers shared 10–20 times more
+three-word phrases than the passages they cited, and what they shared was framing ("I would not",
+"do not settle", "but the passages"), not content. Two measures: excess phrasing overlap (answers
+against their cited sources, the question's own words excluded) and excess semantic similarity
+(the local embedding model: positions against cited passages); and whether converging frames drag
+converging positions (counterfeit consensus by style). Per run, a signal, not a verdict; across
+runs, Phase 10. Some convergence is ours: one shared prompt and one schema shape every answer.
+
 **Phase 7 — Researcher + factual freezing.**
 Pre-panel research (≤3 gap-tied queries, source hierarchy, distilled fact pack), the frozen
 substrate, and the one exceptional Host-approved token-ring intervention.

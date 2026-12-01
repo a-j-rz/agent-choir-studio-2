@@ -1338,6 +1338,23 @@ been. Each item is updated with evidence as its slice lands.
   (fights a reading two figures chose independently, and each slip still costs a seat); leaving
   it (more hard fails teaching nothing new); a fresh held-out set (the strict alternative, offered
   and declined).
+- **L10 — What the first held-out rings show.** **Recorded 2026-12-01, findings, not decisions;**
+  design input for 6e, 6f and any revision of the ring prompt or stop. Evidence: the five held-out
+  runs (Build Plan, 6d). (1) *The early stop is unreachable in practice.* Every complete ring ran
+  to the cap: figures keep adding `new_evidence` or `new_argument` beside `no_material_change`, and
+  L9 counts that as a non-stop vote, as §12 asks ("no materially new evidence"). Either the figures
+  over-declare new material, or §12's strong pattern is too strict for how they work; the cost is
+  four rounds every time (about $0.03 a ring). (2) *No contest.* No challenge and no question in
+  five rings; 66 of 67 stances agree or build on. The machinery works (offline, every object
+  registers); the figures do not use it. Candidate causes, untested: the base model's agreeableness,
+  and the ring prompt's "nothing obliges you to agree or to disagree" read as leave to agree.
+  (3) *The question goes to the Oracle first.* 10 of 11 consultations opened with the question
+  itself; L4's check refused each, and each figure re-asked with a term. K22's drift is
+  systematic, and the guard holds. (4) *The Editor's own readings.* `declaration_fit` was
+  `consistent` for all 16 figure audits, where the first ring (`61fc`, before the freeze) caught
+  one shift; `topology` moved to `little_added` for questions 3–5. Same model as the figures (H1):
+  a weak signal of agreement, not convergence. Nothing changed on these findings; the prompts stay
+  frozen at `4213e0cb…` and `470589fa…`.
 
 ---
 

@@ -11,14 +11,13 @@ from where it shouldn't have.
 
 **Not a product.** The trace is the point; the final answer is a by-product.
 
-> **Status:** Phase 5 in progress — hub-and-spoke and the Editor. Done: 5a–5c (the four-figure
-> substrate, the call-1 revision, the Editor), the whole content track (C1–C3: Darwin, Plato and
-> Douglass, each with corpus, Epistemic Horizon and coverage probe; the toolkit slice T), and the
-> first live four-figure runs, the first complete one among them, with the Editor's prompt fixed
-> and checked by replay; 5d (the Editor model test: no promotion); and 5e (the in-run pause:
-> clarify, the correction boundary, "what do you think?"). The Phase 5 checkpoint is decided and
-> its live run made. **Next: token-ring (Phase 6), which closes with the Detective and the run
-> report's scorecard.** See [Build status](#build-status).
+> **Status:** Phase 6 in progress — token-ring. Done: 6a (the deterministic core: turn schema,
+> seat rotation, obligation registry, the stop with the failed-figure guard), 6b (the ring
+> runner), 6c and 6c.1 (the ring prompts, frozen, and the token-ring Editor), and 6d (five live
+> rings on held-out questions written after the freeze: four complete, one hard fail that led to
+> 6c.1). Phase 5's work is complete; its status flag waits on the owner. **Next: 6e (the Editor
+> split test) and 6f (the Detective and the run report's scorecard), which close Phase 6.** See
+> [Build status](#build-status).
 
 ---
 
@@ -308,7 +307,7 @@ Built in thin vertical slices. "Done" means the trace shows it, not that the cod
 | 3 | Oracle loop, on a shared tree of concept lineages | ✅ Done |
 | 4 | Host flow: triage, scoring, topology, cast | ✅ Done |
 | 5 | Hub-and-spoke + Editor | In progress |
-| 6 | Token-ring | |
+| 6 | Token-ring | In progress |
 | 7 | Researcher + frozen fact pack | |
 | 8 | Failure and degraded-run hardening | |
 | 9 | Scale toward 24 (cast steering finally gets real choices) | |
