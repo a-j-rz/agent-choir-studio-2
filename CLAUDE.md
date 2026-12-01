@@ -34,7 +34,8 @@ evidence-bounded historical agents, topology effects and epistemic leakage. Not 
 - **Every run is stateless.** Nothing from one run may reach another.
 - **No identifying information** in any file you write: no employer or personal names, no email addresses, no hostnames, no absolute paths from this machine. The project-owned domain named in Decisions G4 is known and accepted — don't flag it.
 Before you finish a slice, run
-  `git grep` for identifying strings over tracked files and report the result.
+  `python3 scripts/identity_scan.py --all` and report the result. Its terms live outside the
+  repository; never print, copy or commit them. The same scan runs as a pre-commit hook.
 - **Never read, print or echo `.env`.** Read secrets only through the environment at runtime.
 - **Corpus texts and built indexes never enter the repo.** Commit the recipe, not the texts.
   `traces/` stays gitignored.

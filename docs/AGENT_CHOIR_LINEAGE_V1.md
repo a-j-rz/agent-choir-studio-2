@@ -32,13 +32,11 @@ Repository: `a-j-rz/agent-choir-studio`.
 
 ## 2. Why it existed
 
-V1 was explicitly built as grounded preparation for **Project Elbereth** — a strategic
-capability venture to make an enterprise's work intent-led, machine-interrogable and
-selectively automatable. Elbereth's architecture has a dedicated **Context Aggregation
-layer**: a component that assembles colleague identity, role, permissions, policy, system
-state and governance constraints into a usable context object before an Orchestrator
-routes work. V1 existed to build first-hand intuition about how that layer could behave —
-and fail — across different coordination patterns.
+V1 was built as grounded preparation for thinking about a broader class of system: one that
+assembles context (who is asking, in what role, with what permissions, under what constraints)
+into a usable object before routing work to models. V1 existed to build first-hand intuition
+about how such a context-assembly layer could behave, and fail, across different coordination
+patterns.
 
 The stated bargain: *the code will never be reused; the judgement will be.*
 
@@ -90,7 +88,7 @@ object be assembled?*
   through a shared store (SQLite), each reading the accumulating state and appending its
   own fragment before the next runs. Sequential and durable, at the cost of latency
   stacking. Included as a **deliberate anti-pattern** — durable state on the hot path,
-  exactly what Elbereth's architecture avoids — so the owner could *feel why* it is an
+  exactly what a well-designed context-assembly system avoids — so the owner could *feel why* it is an
   anti-pattern, not just read that it is.
 - **Token-ring** *(shared transcript; one speaks per turn; everyone reacts)* — satellites
   speak in turn around a shared transcript, each reading everything said so far, for up to

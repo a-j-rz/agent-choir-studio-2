@@ -1,7 +1,7 @@
 # Agent Choir Studio V2 — Purpose
 
-*What the endeavour is for: the problem, the bet, what the build has shown so far, and where it
-could matter beyond the instrument. V2 itself stays what the README says it is, a learning
+*What the endeavour is for: the problem, the bet, what the build has shown so far, and what it
+has yet to show. V2 itself stays what the README says it is, a learning
 instrument and not a product; this page says why the learning is worth having. The framing is the
 owner's (2026-11-30); the evidence lines cite the runs, commits and decisions they rest on.*
 
@@ -42,7 +42,18 @@ What the build is meant to teach, in the owner's terms:
    combines exact words and meaning, over a canonical restatement of the question, narrows what
    reaches it.
 2. **Whether deliberation helps:** whether several bounded voices, arguing in rounds, reach a
-   better-grounded answer than one, or only a more confident one.
+   better-grounded answer than one, or only a more confident one. The voices need not be
+   historical figures, and they can be set up to contest each other (owner, 2026-12-01): one
+   making the commercial case for growth, another contesting it on risk, another holding the
+   actual numbers and projections, another speaking from policy. Two kinds of voice, kept
+   distinct: an **evidence-bound** voice argues only from its own body of evidence (the finance
+   data, the policy library), so its disagreement means the evidence conflicts; a **mandated**
+   voice is given a position to argue (the growth case, the challenge on risk), so its
+   disagreement is by design, and the question is whether the case survives the evidence. V2
+   uses only the first kind (a stance in a prompt would be a designed variable, Decisions K23),
+   and its first held-out rings suggest why the second may be needed: voices that share only a
+   question tend to agree politely (no challenge was raised in any of the first three live
+   rings).
 3. **How much machine a question deserves:** the Host's steering of topology and cast (and, parked,
    model and effort; Decisions A5), from arithmetic answered directly to a contested question
    argued over four rounds. A version of the iron triangle: answer quality against time and cost.
@@ -70,30 +81,15 @@ Memory across sessions and document uploads belong to the next version (Build Pl
 - **Not yet shown:** that the engine gives better answers than a single model. That is the
   experiment, not a result.
 
-## Where it could matter
-
-The transferable pattern is bounded reasoning over a defined body of evidence, with provenance,
-measured leakage, compute sized to the question, and a trust scorecard. Outside the instrument the
-"figures" would be document sets (a rulebook, a policy library, a contract estate), never
-role-played people.
-
-| Use | The question it answers | Why this, not a chatbot | Readiness |
-|---|---|---|---|
-| AI assurance | Is an AI system answering from its documents, or from its memory? | Leakage is measured and traced, not assumed away | Closest: the instrumentation exists |
-| Point-in-time answers | What did the rules require then, without hindsight? | Each source carries a dated horizon; later knowledge is flagged | Needs dated corpora |
-| Evidence-bounded regulatory answers | Where do regulation, policy and precedent agree or conflict? | Each source argues only from its own text; conflict is surfaced, not blended | Needs faster corpus building |
-| Compute governance | How much AI does this question deserve? | Triage by an inspectable rubric, with cost and time on every run | Pattern proven; needs packaging |
-| Synthesis that keeps disagreement | What do the sources say, and where do they split? | Attributed answers; disagreement kept; false consensus flagged | Works on the built corpora |
-
-## What has to be true first
+## What it has yet to show
 
 - **It beats a single model on something measurable** (fewer unsupported claims, more honest
   declines, or disagreement a single model would have smoothed away), on a fixed question set
   (Build Plan, Phase 10).
 - **The scorecard is credible:** the Detective's catch rate proven on planted leaks before any tile
   may look reassuring (Decisions K19).
-- **New evidence sets are cheap to add.** Turning a document set into a bounded, dated corpus is
-  today the slowest step (Build Plan, Phase 9).
+- **New corpora are cheap to add.** Turning a body of texts into a bounded, dated corpus is today
+  the slowest step (Build Plan, Phase 9).
 - **Memory and uploads arrive with their guardrails,** since both open new leakage channels.
 
 ## What happens next

@@ -61,7 +61,7 @@ Read in this order for a cold start. Skip freely once oriented.
 | # | File | What it gives you |
 |---:|---|---|
 | 1 | **AGENT_CHOIR_V2_INDEX.md** *(this file)* | Orientation and the map. |
-| 2 | [**AGENT_CHOIR_V2_PURPOSE.md**](AGENT_CHOIR_V2_PURPOSE.md) | What the endeavour is for — the problem, the bet, what the build has shown so far, where it could matter beyond the instrument, and what has to be true first. The short read for a newcomer. |
+| 2 | [**AGENT_CHOIR_V2_PURPOSE.md**](AGENT_CHOIR_V2_PURPOSE.md) | What the endeavour is for — the problem, the bet, what the build has shown so far, and what it has yet to show. The short read for a newcomer. |
 | 3 | [**AGENT_CHOIR_LINEAGE_V1.md**](AGENT_CHOIR_LINEAGE_V1.md) | The first experiment: what it was, why, what it proved, what carried forward. Skippable if you already know V1. |
 | 4 | [**AGENT_CHOIR_V2_EXPERIMENTAL_FRAME.md**](AGENT_CHOIR_V2_EXPERIMENTAL_FRAME.md) | The intellectual spine — the *why*. The layered purpose, the seven observables, the knowing-everything paradox, the mitigation hierarchy, deliberation triage. The anchor document. |
 | 5 | [**AGENT_CHOIR_V2_SYSTEM.md**](AGENT_CHOIR_V2_SYSTEM.md) | The *what* — roles and their contracts (Host, Choir, Editor, Detective, Researcher, Oracle), the stateless run boundary, the technology posture. |

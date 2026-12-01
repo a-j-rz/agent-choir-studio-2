@@ -212,6 +212,28 @@ commit author metadata. V2 must expose no corporate identity of any kind.*
 - **G7 — The existing V1 repo's historical commits still contain the corporate address.**
   Leaving, history-rewriting, or deleting V1 is the owner's separate call and is **not** part of
   the V2 build; the G2 fix does not reach backwards into V1.
+- **G8 — The identity scan is a script and a pre-commit hook, its terms kept outside the
+  repository.** **RESOLVED 2026-12-01 (owner, on Claude's recommendation).** `scripts/
+  identity_scan.py` scans the staged diff (the hook, installed by `--install`) or every tracked
+  file (`--all`) for terms read from a file outside the repository, so the guard never names what
+  it guards; a missing or empty terms file refuses rather than passes. Proven in the design chat:
+  its self-test; a scratch repository where a clean commit landed and a commit with a listed term
+  was refused; a mutation of the matcher caught by the self-test and restored by hash. *Its first
+  run over the repository* found six mentions, since the first commit, of a project name from
+  outside this one, in Lineage V1, the Experimental Frame (§9) and Leakage & Detective (§9): no
+  corporate identifier, so the earlier `git grep` never looked for it. The passages were reworded to
+  keep their facts without the name (V1 prepared for "a broader class of system"; §9 became "The
+  transfer to real systems"). Git history is deliberately left unchanged: rewriting a public
+  history removes no copies and makes the record less trustworthy. *Rejected:* a terms list
+  committed to the repository (it would publish what it protects); a scan that passes when it has
+  no terms (a guard with nothing to look for is not a guard); rewriting history.
+- **G9 — All rights reserved; the repository stays public.** **RESOLVED 2026-12-01 (owner).** A
+  `LICENSE` and a README line state copyright, held under the GitHub handle `a-j-rz` (a personal
+  name would link the repository to an employer, against G1), with no licence granted beyond what
+  the law and GitHub's terms allow. The owner keeps the repository public (G6 unchanged). The
+  Purpose page keeps to the learning case; its table of possible applications moved out of the
+  repository. *Rejected:* an open-source licence (grants rights the owner may want to keep); making
+  the repository private now (Claude's recommendation; the owner's call is public).
 
 ## H. Model identifiers
 

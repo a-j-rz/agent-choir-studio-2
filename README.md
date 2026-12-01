@@ -581,3 +581,5 @@ agent-choir-studio-2/
 | The plumbing, in plain words | [`GLOSSARY_NON_TECHNICAL`](AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md) |
 
 > The code is disposable. The judgement is the asset.
+
+Copyright (c) 2026 a-j-rz. All rights reserved; see [`LICENSE`](LICENSE).

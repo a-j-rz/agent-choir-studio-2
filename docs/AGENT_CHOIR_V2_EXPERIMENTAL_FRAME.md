@@ -258,9 +258,9 @@ large enough to force a genuine choice — during corpus scaling toward twenty-f
 
 ---
 
-## 9. The transfer to Elbereth
+## 9. The transfer to real systems
 
-V2 is no longer a direct simulation of Elbereth's context-aggregation layer, as V1 was. Its
+V2 is no longer a direct simulation of a context-assembly layer, as V1 was. Its
 value is more general and arguably deeper. It builds first-hand competence in:
 
 - orchestration and bounded tool use;

@@ -256,9 +256,7 @@ passages they cite; and the self-limitation and coverage statements at the end.
 
 ## 9. Naming lineage
 
-"Detective" is not a new coinage. In Project Elbereth's architecture, the governance rail
-(Tester, Detective) is the monitoring/validation/gap-detection function, and V1 mapped its Risk &
-Gaps satellite onto it. V2 gives that Detective role its **first dedicated agent-level
-implementation** — leakage detection finally gets its own seat instead of being smeared across an
-Editor's audit categories. The continuity is deliberate: the governance-rail concept from the
-real system gets its first honest instrument here.
+"Detective" names a familiar governance function: monitoring, validation and gap detection. V1
+mapped its Risk & Gaps satellite onto that function. V2 gives the Detective its **first dedicated
+agent-level implementation**: leakage detection gets its own seat instead of being smeared across
+an Editor's audit categories.
