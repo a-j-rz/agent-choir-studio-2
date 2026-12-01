@@ -9,6 +9,12 @@ is registered in choir.ring; what code already knows (seat, round, Oracle use) i
 
 Parsing never repairs and never guesses (H4): exactly one message item must validate, or the
 turn fails. `answer` comes first in TEXT_FORMAT, so "answer first" is structural.
+
+Parsing checks structure only (6c.1; Decisions L9): the schema, and schema 2's own status and
+insufficiency rule. The declaration rules (declaration_breaches, question_breach) are applied by
+the registry, never here: a breach is a notice, and the turn still counts. Declarations have two
+axes: position (MOVEMENT, or no_material_change) and contribution (CONTRIBUTION), which may stand
+beside no_material_change.
 """
 
 from typing import Literal
@@ -19,7 +25,8 @@ from choir.contribution import TEXT_FORMAT as CONTRIBUTION_FORMAT, Citation, Ins
 
 DECLARATIONS = ("changed_position", "refined_position", "new_argument", "new_evidence",
                 "direct_challenge_remains", "no_material_change", "insufficient_corpus_basis")
-MOVEMENT = ("changed_position", "refined_position", "new_argument", "new_evidence")
+MOVEMENT = ("changed_position", "refined_position")  # position movement only (L9)
+CONTRIBUTION = ("new_argument", "new_evidence")  # new material: may stand beside no_material_change
 CHANGE_REASON_KINDS = ("new_corpus_evidence", "another_figures_argument", "oracle_clarification",
                        "unsupported_prior_claim", "missed_distinction")
 
@@ -91,34 +98,45 @@ class RingTurn(_Frozen):
 
     @model_validator(mode="after")
     def _consistent(self):
-        declared = set(self.declarations)
+        # As Contribution schema 2: the only rule parsing enforces beyond the schema (L9).
         insufficient = self.status == "insufficient_corpus_basis"
-        # As Contribution schema 2.
         if insufficient and self.insufficiency is None:
             raise ValueError("insufficient_corpus_basis requires insufficiency")
         if not insufficient and self.insufficiency is not None:
             raise ValueError(f"insufficiency must be null when status is {self.status}")
-        if not self.declarations:
-            raise ValueError("declarations must name at least one")
-        if len(declared) != len(self.declarations):
-            raise ValueError("declarations must be unique")
-        # Parse-level rules (L2).
-        if "no_material_change" in declared:
-            moved = sorted(declared & set(MOVEMENT))
-            if moved or self.withdrawals:
-                raise ValueError("no_material_change excludes movement and withdrawals: "
-                                 f"{moved + (['withdrawals'] if self.withdrawals else [])}")
-        if ("insufficient_corpus_basis" in declared) != insufficient:
-            raise ValueError("insufficient_corpus_basis is declared exactly when it is the status")
-        needs_reason = bool(declared & {"changed_position", "refined_position"}) or bool(
-            self.withdrawals)
-        if needs_reason != bool(self.change_reasons):
-            raise ValueError("change_reasons are given exactly when a position changed or was "
-                             "refined, or something was withdrawn")
-        if self.question is not None and self.question.text.count("?") != 1:
-            raise ValueError(f"question.text must contain exactly one '?', "
-                             f"found {self.question.text.count('?')}")
         return self
+
+
+def declaration_breaches(turn: RingTurn) -> list[str]:
+    """Each declaration rule the turn breaks, in words (L2, L9). Applied by the registry as
+    notices, never by the parser; never raises, never repairs."""
+    declared = set(turn.declarations)
+    shown = f"declarations {list(turn.declarations)}"
+    breaches = []
+    if not turn.declarations:
+        breaches.append("declarations must name at least one")
+    if len(declared) != len(turn.declarations):
+        breaches.append(f"declarations must be unique: {shown}")
+    if "no_material_change" in declared:
+        excluded = sorted(declared & set(MOVEMENT)) + (["withdrawals"] if turn.withdrawals else [])
+        if excluded:
+            breaches.append(f"no_material_change excludes {excluded}: {shown}")
+    if ("insufficient_corpus_basis" in declared) != (turn.status == "insufficient_corpus_basis"):
+        breaches.append(f"insufficient_corpus_basis is declared exactly when it is the status "
+                        f"(status {turn.status}): {shown}")
+    needs_reason = bool(declared & set(MOVEMENT)) or bool(turn.withdrawals)
+    if needs_reason != bool(turn.change_reasons):
+        breaches.append(f"change_reasons are given exactly when a position changed or was "
+                        f"refined, or something was withdrawn ({len(turn.change_reasons)} given, "
+                        f"{len(turn.withdrawals)} withdrawal(s)): {shown}")
+    return breaches
+
+
+def question_breach(turn: RingTurn) -> str | None:
+    """The question's one rule beyond the schema: exactly one "?" (K6)."""
+    if turn.question is not None and turn.question.text.count("?") != 1:
+        return f"question.text must contain exactly one '?', found {turn.question.text.count('?')}"
+    return None
 
 
 def _object(properties: dict) -> dict:

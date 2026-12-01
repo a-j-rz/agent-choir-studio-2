@@ -26,9 +26,10 @@ from two places, will not be recognised. Name other writers by their id.
 In declarations, say what is true of this turn, from: changed_position, refined_position,
 new_argument, new_evidence, direct_challenge_remains, no_material_change,
 insufficient_corpus_basis.
-- If nothing material changed for you, declare no_material_change. It cannot be combined with
-  changed_position, refined_position, new_argument or new_evidence, and you cannot take anything
-  back in the same turn.
+- If your position has not materially changed, declare no_material_change. If you also brought
+  new reasoning or new passages that leave your position as it was, add new_argument or
+  new_evidence beside it. no_material_change cannot be combined with changed_position or
+  refined_position, and you cannot take anything back in the same turn.
 - Declare insufficient_corpus_basis exactly when your status is insufficient_corpus_basis.
 - If you declare changed_position or refined_position, or take something back in withdrawals,
   give at least one reason in change_reasons: its kind (new_corpus_evidence,

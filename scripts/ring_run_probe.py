@@ -46,6 +46,11 @@ The Host scores token-ring (governing total 5) unless a case runs hub-and-spoke.
        missing_perspective required; its declaration_fit may not be null
    21  deliberation_run on a token-ring routing ends with a valid ring Editor (editor_ring.md, 600 s)
    22  editor_replay on a frozen ring input: refuses a wrong hash; uses editor_ring.md
+
+6c.1: register, don't fail (Decisions L9)
+   23  an inconsistent declaration (changed_position, no change_reasons) completes the ring: the
+       figure is not failed; its notice is in the trace and the Editor input; it votes other; the
+       ring does not stop early on it
 """
 
 import argparse
@@ -834,6 +839,37 @@ async def case_22():
     return f"{run_dir.name} → {events[0].run_id}", misses
 
 
+async def case_23():
+    # Round 2: B (seat 1) declares a change with no reason; everyone else no_material_change.
+    ring = {(2, B): [[probe.message(turn(B, 2, ("changed_position",)))]]}
+    events, error, run_dir, summary = await run(ring)
+    misses = []
+    check(summary["status"] == "complete", f"status {summary['status']} {error}", misses)
+    check(not of(events, "figure_failed"), "a figure was failed", misses)
+    notices = [e for e in of(events, "ring_notice", B, 2)
+               if e.payload["kind"] == "declaration_inconsistent"]
+    check(len(notices) == 1 and "change_reasons" in notices[0].payload["reason"],
+          f"B's notices {[e.payload for e in of(events, 'ring_notice', B)]}", misses)
+    s = stops(events)
+    check(s[2]["votes"][B] == "other" and s[2]["decision"] == "continue"
+          and s[2]["reason"] == "no_stop_signal", f"round 2 {s[2]['votes']} {s[2]['reason']}",
+          misses)
+    check(sorted(s) == [1, 2, 3] and s[3]["reason"] == "all_no_material_change",
+          f"stops {[(r, s[r]['reason']) for r in sorted(s)]}", misses)
+    if (run_dir / "editor_input.json").exists():
+        _, inp, _ = frozen(run_dir)
+        b2 = next(t for r in inp["ring"]["rounds"] if r["round"] == 2 for t in r["turns"]
+                  if t["figure_id"] == B)
+        check(b2["outcome"] == "contributed" and b2["turn"]["declarations"] == ["changed_position"]
+              and [n["kind"] for n in b2["notices"]] == ["declaration_inconsistent"],
+              f"Editor input turn {b2.get('notices')}", misses)
+    else:
+        misses.append("no editor_input.json")
+    check([e.payload["valid"] for e in of(events, "editor_output")] == [True],
+          "the Editor did not run valid", misses)
+    return run_dir, misses
+
+
 CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("2  what a seat sees (and never sees)", case_2),
          ("3  consulted_oracle from the record, not the text", case_3),
@@ -855,7 +891,8 @@ CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("19 ring Editor checks: valid passes, each fails", case_19),
          ("20 degraded in round 3: evidence, perspective, fit", case_20),
          ("21 token-ring ends with a valid ring Editor", case_21),
-         ("22 editor_replay on a ring input", case_22)]
+         ("22 editor_replay on a ring input", case_22),
+         ("23 inconsistent declaration: registered, not failed", case_23)]
 
 
 async def offline() -> int:

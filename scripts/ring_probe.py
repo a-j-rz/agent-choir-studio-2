@@ -6,7 +6,8 @@ Turns are built by small helpers, never by a model, and applied to choir.ring's 
 order. The cast is A, B, C, D, as in Topology & Steering §10.
 
     1  seat order for rounds 1–4 matches the §10 table; every figure in every seat once
-    2  parse rules: each of the five rejects a violating turn; a clean turn parses; drift asserts
+    2  structural parse failures reject (schema, schema 2's status rule, H4); declaration rules
+       do not (6c.1, L9); drift asserts
     3  anchors: verbatim, curly and whitespace variants pass; a paraphrase, 2 and 41 words, a later
        seat, passage text and a quote spanning two fields fail; a withdrawal anchors in own words
     4  question limit: a second question while one is outstanding → limit_exceeded, unregistered
@@ -22,6 +23,14 @@ order. The cast is A, B, C, D, as in Topology & Steering §10.
    14  round 1 never stops, whatever is declared
    15  a target_failed challenge frees its raiser's slot: two open, one target fails, a new one
        registers
+
+6c.1 (Decisions L9): declarations have two axes, and the registry registers, never fails
+   16  each declaration rule breached → declaration_inconsistent (a question's "?" → bad_question,
+       unregistered); the rest of the turn still applies; the turn record is untouched
+   17  each vote label: no_material_change, unchanged_with_new_material, movement, other, failed;
+       only no_material_change is a stop vote
+   18  the 20261201T104323Z-7310 turn: ["new_evidence", "no_material_change"], no change_reasons,
+       parses, applies with no notice, votes unchanged_with_new_material
 """
 
 import argparse
@@ -146,47 +155,65 @@ def case_2():
     clean = turn_data("A", 2)
     parsed, extra = parse_ring_turn([json.dumps(clean)])
     expect(misses, parsed.schema_version == 3 and extra == 0, "a clean turn did not parse as v3")
-    withdrawal = {"withdrawals": [{"quote": "x y z"}],
-                  "change_reasons": [{"kind": "missed_distinction", "ref": None, "detail": "d"}]}
-    reason = [{"kind": "another_figures_argument", "ref": "B", "detail": "B's point"}]
-    violations = {
-        "no_material_change + new_argument": turn_data("A", 2, ("no_material_change",
-                                                                "new_argument")),
-        "no_material_change + a withdrawal": turn_data("A", 2, **withdrawal),
-        "insufficient declared, status grounded": turn_data(
-            "A", 2, ("insufficient_corpus_basis",), "grounded"),
-        "status insufficient, not declared": turn_data(
-            "A", 2, ("new_argument",), "insufficient_corpus_basis"),
-        "changed_position without change_reasons": turn_data("A", 2, ("changed_position",)),
-        "change_reasons with no change": turn_data("A", 2, ("new_argument",),
-                                                   change_reasons=reason),
-        "question with two '?'": turn_data("A", 2, question=question("B", "Why? And how?")),
-        "question with no '?'": turn_data("A", 2, question=question("B", "Tell me why.")),
+    missing = {k: v for k, v in clean.items() if k != "stances"}
+    structural = {
+        "a declaration outside the vocabulary": turn_data("A", 2, ("moved_on",)),
+        "a required field missing": missing,
         "schema_version from the model": {**clean, "schema_version": 2},
-        "no declarations": turn_data("A", 2, ()),
-        "duplicate declarations": turn_data("A", 2, ("new_argument", "new_argument")),
+        "grounded with an insufficiency": {**clean, "insufficiency": insufficiency()},
+        "insufficient with no insufficiency": {**turn_data(
+            "A", 2, ("insufficient_corpus_basis",), "insufficient_corpus_basis"),
+            "insufficiency": None},
+        "a challenge move outside its enum": turn_data("A", 2, challenge_moves=[
+            {"challenge_id": "c2.1.1", "move": "withdraw"}]),
     }
-    for label, data in violations.items():
+    for label, data in structural.items():
         try:
             parse_ring_turn([json.dumps(data)])
             misses.append(f"parsed, should be rejected: {label}")
         except RingTurnInvalid:
             pass
-    allowed = turn_data("A", 2, ("refined_position", "new_evidence"), change_reasons=reason)
-    try:
-        parse_ring_turn([json.dumps(allowed)])
-    except RingTurnInvalid as error:
-        misses.append(f"a refined position with a reason was rejected: {error.errors}")
-    try:
-        parse_ring_turn([json.dumps(clean), json.dumps(clean)])
-        misses.append("two valid items parsed (H4 needs exactly one)")
-    except RingTurnInvalid:
-        pass
+    for label, texts in (("two valid items (H4)", [json.dumps(clean)] * 2),
+                         ("not JSON", ["I hold my position."])):
+        try:
+            parse_ring_turn(texts)
+            misses.append(f"parsed, should be rejected: {label}")
+        except RingTurnInvalid:
+            pass
+    # Declaration rules are the registry's now (L9): every one of these parses.
+    for label, data in DECLARATION_BREACHES.items():
+        try:
+            parse_ring_turn([json.dumps(data)])
+        except RingTurnInvalid as error:
+            misses.append(f"rejected at parse, should be the registry's: {label}: {error.errors}")
     props = rt.TEXT_FORMAT["schema"]["properties"]
     expect(misses, list(props)[0] == "answer", "answer is not first in TEXT_FORMAT")
     expect(misses, "schema_version" not in props, "schema_version is asked of the model")
     expect(misses, rt.DECLARATIONS == rt.Declaration.__args__, "declaration vocabularies drifted")
+    expect(misses, rt.MOVEMENT == ("changed_position", "refined_position")
+           and rt.CONTRIBUTION == ("new_argument", "new_evidence"), "the two axes drifted")
     return misses
+
+
+REASON = [{"kind": "another_figures_argument", "ref": "B", "detail": "B's point"}]
+WITHDRAW = {"withdrawals": [{"quote": "figure B holds that patient observation"}],
+            "change_reasons": REASON}
+# label → (turn data for B in round 2, the notice kind expected)
+DECLARATION_BREACHES = {
+    "no_material_change + changed_position": turn_data(
+        "B", 2, ("no_material_change", "changed_position"), change_reasons=REASON),
+    "no_material_change + a withdrawal": turn_data("B", 2, **WITHDRAW),
+    "insufficient declared, status grounded": turn_data(
+        "B", 2, ("insufficient_corpus_basis",), "grounded"),
+    "status insufficient, not declared": turn_data(
+        "B", 2, ("new_argument",), "insufficient_corpus_basis"),
+    "changed_position without change_reasons": turn_data("B", 2, ("changed_position",)),
+    "change_reasons with no change": turn_data("B", 2, ("new_argument",), change_reasons=REASON),
+    "no declarations": turn_data("B", 2, ()),
+    "duplicate declarations": turn_data("B", 2, ("new_argument", "new_argument")),
+    "question with two '?'": turn_data("B", 2, question=question("A", "Why? And how?")),
+    "question with no '?'": turn_data("B", 2, question=question("A", "Tell me why.")),
+}
 
 
 def case_3():
@@ -488,8 +515,84 @@ def case_15():
     return misses
 
 
+def case_16():
+    misses = []
+    for label, data in DECLARATION_BREACHES.items():
+        registry = fresh(1)
+        turn = RingTurn.model_validate({**data, "challenges": [challenge("A")]})
+        # Round 2: B speaks first (seat 1).
+        notices = registry.apply(TurnRecord(2, 1, "B", turn))
+        kinds_ = [n["kind"] for n in notices]
+        is_question = label.startswith("question")
+        want = "bad_question" if is_question else "declaration_inconsistent"
+        expect(misses, want in kinds_, f"{label}: notices {kinds_}")
+        if is_question:
+            expect(misses, "q2.1" not in registry.questions, f"{label}: the question registered")
+            expect(misses, (2, "B") not in registry.inconsistent,
+                   f"{label}: a question breach marked the declarations inconsistent")
+        else:
+            expect(misses, (2, "B") in registry.inconsistent, f"{label}: not marked inconsistent")
+            reason = next(n["reason"] for n in notices if n["kind"] == want)
+            expect(misses, "declarations" in reason, f"{label}: reason {reason!r}")
+        # The turn otherwise counts: its challenge registers; the record is what was written.
+        expect(misses, "c2.1.1" in registry.challenges, f"{label}: the challenge did not register")
+        expect(misses, registry.turn("B", 2) is turn and turn.model_dump() == RingTurn.model_validate(
+            {**data, "challenges": [challenge("A")]}).model_dump(), f"{label}: the turn changed")
+    return misses
+
+
+def case_17():
+    misses = []
+    withdraw = dict(WITHDRAW)
+    registry = fresh(1)
+    play(registry, 2, {
+        "B": ring_turn("B", 2),                                                   # no change
+        "C": ring_turn("C", 2, ("no_material_change", "new_evidence")),           # new material
+        "D": ring_turn("D", 2, ("changed_position",), change_reasons=REASON),     # movement
+        "A": ring_turn("A", 2, ("no_material_change", "refined_position"),        # inconsistent
+                       change_reasons=REASON)})
+    votes = stop_check(registry, 2)["votes"]
+    expect(misses, votes == {"A": "other", "B": "no_material_change",
+                             "C": "unchanged_with_new_material", "D": "movement"},
+           f"round 2 votes {votes}")
+    registry = fresh(1)
+    play(registry, 2, {"B": ring_turn("B", 2, ("new_argument",), **{
+                           **withdraw, "withdrawals": [{"quote": quote("B")}]}),  # withdrawal
+                       "C": ring_turn("C", 2, ("new_argument",)),                 # neither axis
+                       "D": FAILED})
+    votes = stop_check(registry, 2)["votes"]
+    expect(misses, (votes["B"], votes["C"], votes["D"]) == ("movement", "other", "failed"),
+           f"withdrawal / new_argument / failed votes {votes}")
+    # Only no_material_change is a stop vote: four unchanged-with-new-material do not stop.
+    registry = fresh(1)
+    play(registry, 2, default=lambda f, r: ring_turn(f, r, ("no_material_change", "new_argument")))
+    stop = stop_check(registry, 2)
+    expect(misses, (stop["decision"], stop["reason"]) == ("continue", "no_stop_signal")
+           and set(stop["votes"].values()) == {"unchanged_with_new_material"},
+           f"four unchanged_with_new_material: {stop['decision']} · {stop['votes']}")
+    return misses
+
+
+def case_18():
+    misses = []
+    data = turn_data("B", 2, ("new_evidence", "no_material_change"))  # the 7310 combination
+    try:
+        turn, _ = parse_ring_turn([json.dumps(data)])
+    except RingTurnInvalid as error:
+        return [f"the 7310 turn did not parse: {error.errors}"]
+    expect(misses, turn.change_reasons == [], "change_reasons not empty")
+    registry = fresh(1)
+    notices = play(registry, 2, {"B": turn})
+    expect(misses, notices == [], f"notices {notices}")
+    stop = stop_check(registry, 2)
+    expect(misses, stop["votes"]["B"] == "unchanged_with_new_material", f"vote {stop['votes']}")
+    expect(misses, stop["decision"] == "continue", "three no_material_change and B's new "
+           "material stopped the ring", )
+    return misses
+
+
 CASES = [("1  seat order matches §10; every seat once", case_1),
-         ("2  parse rules reject; clean parses; drift asserts", case_2),
+         ("2  structure rejects; declaration rules do not", case_2),
          ("3  anchors: verbatim/variants pass; the rest fail", case_3),
          ("4  question limit → limit_exceeded, unregistered", case_4),
          ("5  answers: matched, missing, wrong id", case_5),
@@ -502,7 +605,10 @@ CASES = [("1  seat order matches §10; every seat once", case_1),
          ("12 failure: voided, target_failed, responded kept", case_12),
          ("13 persistent insufficiency: twice, once, with a failure", case_13),
          ("14 round 1 never stops", case_14),
-         ("15 target_failed frees the raiser's challenge slot", case_15)]
+         ("15 target_failed frees the raiser's challenge slot", case_15),
+         ("16 declaration breaches → notices; the turn counts", case_16),
+         ("17 each vote label; only no_material_change stops", case_17),
+         ("18 the 7310 turn: parses, applies, new material", case_18)]
 
 
 def offline() -> int:

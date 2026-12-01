@@ -17,7 +17,8 @@ import re
 from typing import NamedTuple
 
 from choir.contribution import Contribution
-from choir.ring_turn import MOVEMENT, RingTurn
+from choir.ring_turn import (CONTRIBUTION, MOVEMENT, RingTurn, declaration_breaches,
+                             question_breach)
 
 FAILED = "failed"
 QUESTION_LIMIT = 1   # outstanding questions per figure (§11)
@@ -116,6 +117,7 @@ class RingRegistry:
         self.failed: dict[str, int] = {}  # figure → round it failed
         self.questions: dict[str, _Question] = {}
         self.challenges: dict[str, _Challenge] = {}
+        self.inconsistent: set[tuple[int, str]] = set()  # (round, figure) with a declaration breach
 
     # --- reading the records
 
@@ -169,6 +171,11 @@ class RingRegistry:
         notices: list[dict] = []
         owed = [q for q in self.questions.values() if q.to == figure and q.state == "outstanding"]
 
+        # 0. Declarations (L9): a breach is a notice and an `other` vote; the turn still counts.
+        for breach in declaration_breaches(turn):
+            notices.append(notice("declaration_inconsistent", figure, "declarations", breach))
+            self.inconsistent.add((round, figure))
+
         # 1. The answer (first, as in the schema).
         if turn.answer is not None:
             q = self.questions.get(turn.answer.question_id)
@@ -215,7 +222,8 @@ class RingRegistry:
         # 5. The question.
         if turn.question is not None:
             qd, qid = turn.question, f"q{round}.{seat}"
-            problem = self._target_problem(figure, qd.to)
+            bad = question_breach(turn)
+            problem = ("bad_question", bad) if bad else self._target_problem(figure, qd.to)
             escalates = self.challenges.get(qd.from_challenge) if qd.from_challenge else None
             if problem is None and len(self._outstanding_from(figure)) >= QUESTION_LIMIT:
                 problem = ("limit_exceeded", f"{figure} already has an outstanding question: "
@@ -320,13 +328,20 @@ class RingRegistry:
         return found
 
 
-def _vote(turn) -> str:
+def _vote(turn, inconsistent: bool = False) -> str:
+    """failed · other (any declaration breach) · no_material_change (the only stop vote) ·
+    unchanged_with_new_material (beside new_argument / new_evidence) · movement (position:
+    changed, refined, or a withdrawal) · other (L9)."""
     if turn is None or turn == FAILED:
         return "failed"
     if isinstance(turn, RingTurn):
-        if "no_material_change" in turn.declarations:
-            return "no_material_change"
-        if set(turn.declarations) & set(MOVEMENT):
+        if inconsistent:
+            return "other"
+        declared = set(turn.declarations)
+        if "no_material_change" in declared:
+            return ("unchanged_with_new_material" if declared & set(CONTRIBUTION)
+                    else "no_material_change")
+        if declared & set(MOVEMENT) or turn.withdrawals:
             return "movement"
     return "other"
 
@@ -338,7 +353,8 @@ def _insufficient(turn) -> bool:
 def stop_check(registry: RingRegistry, round: int) -> dict:
     """The stop record at the end of `round` (L3). JSON-serialisable."""
     cast = registry.cast
-    votes = {f: ("failed" if f in registry.failed else _vote(registry.turn(f, round)))
+    votes = {f: ("failed" if f in registry.failed
+                 else _vote(registry.turn(f, round), (round, f) in registry.inconsistent))
              for f in cast}
     positions = {}
     for f in cast:
@@ -355,7 +371,8 @@ def stop_check(registry: RingRegistry, round: int) -> dict:
     blocked = bool(record["blockers"])
     live = [f for f in cast if f not in registry.failed]
     holds = []
-    # The strong pattern: a failed figure votes "failed", never no_material_change (§12 guard).
+    # The strong pattern: a failed figure votes "failed", never no_material_change (§12 guard);
+    # unchanged_with_new_material is no stop vote: §12 asks for no new evidence (L9).
     if not blocked and all(v == "no_material_change" for v in votes.values()):
         holds.append("all_no_material_change")
     if not blocked and live and all(_insufficient(registry.turn(f, round))
