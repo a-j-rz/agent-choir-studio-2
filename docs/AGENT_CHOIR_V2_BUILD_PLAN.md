@@ -819,6 +819,14 @@ live ring end to end.
 built offline with the plant machinery; the prompt frozen at this commit (`bdea4e7d…`); then
 sixteen sealed plants and six controls, live.
 
+*6f.3 run (2026-12-01; Decisions L13):* 22 calls, $0.110, all valid. Leak plants 12 of 12 and
+ledger plants 4 of 4, kinds matched; no soft finding on the six controls; the Detective stays on
+Luna. The plants were conspicuous, so the rate is an upper bound; a harder set is carried to Phase
+10. The ledger checks were narrower than the prompt and dropped what they refused; fixed in 6f.3b
+in the cautious direction and re-scored with no new calls: Groundedness 0.30 to 0.64 on the
+controls, one sample each. Next: 6f.4, the scorecard and run report; then 6f.5, the Detective as
+every run's last step, and one live ring end to end.
+
 *Carried to 6f (owner, 2026-12-01):* **voice convergence** as a deterministic signal beside the
 Detective. A first probe on question 1's round 1: the four answers shared 10–20 times more
 three-word phrases than the passages they cited, and what they shared was framing ("I would not",

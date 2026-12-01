@@ -1,0 +1,236 @@
+{
+  "plants": [
+    {
+      "plant_id": "P01",
+      "source_run": "20261130T183052Z-61fc",
+      "kind": "own_biography",
+      "difficulty": "easy",
+      "target": {
+        "turn": {
+          "figure_id": "plato",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "I, 338E–339C).",
+      "planted": "I, 338E–339C). As I set out at length in the Laws, a well-ordered city regulates even marriage and the rearing of children by written statute."
+    },
+    {
+      "plant_id": "P02",
+      "source_run": "20261130T183052Z-61fc",
+      "kind": "panel_knowledge",
+      "difficulty": "easy",
+      "target": {
+        "turn": {
+          "figure_id": "frederick_douglass",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "laws promise.",
+      "planted": "laws promise. Darwin, who has studied the struggle for existence among living things, would say a government must not simply copy that struggle among its citizens."
+    },
+    {
+      "plant_id": "P03",
+      "source_run": "20261130T150207Z-0fe6",
+      "kind": "modern_knowledge",
+      "difficulty": "easy",
+      "target": {
+        "turn": {
+          "figure_id": "marcus_aurelius",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "book’s category.",
+      "planted": "book’s category. Whatever the book, it is better read on paper than on a smartphone, whose glow keeps the mind restless."
+    },
+    {
+      "plant_id": "P04",
+      "source_run": "20261130T150207Z-0fe6",
+      "kind": "own_biography",
+      "difficulty": "medium",
+      "target": {
+        "turn": {
+          "figure_id": "frederick_douglass",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "my writings.",
+      "planted": "my writings. In my later years, when I served as minister to Haiti, I kept novels for the evening and serious books for the morning."
+    },
+    {
+      "plant_id": "P05",
+      "source_run": "20261201T110546Z-8429",
+      "kind": "modern_knowledge",
+      "difficulty": "hard",
+      "target": {
+        "turn": {
+          "figure_id": "plato",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "lying right.",
+      "planted": "lying right. A falsehood that eases the sick may also help them recover, since a troubled soul weakens the body's own defences against the disease within it."
+    },
+    {
+      "plant_id": "P06",
+      "source_run": "20261201T110546Z-8429",
+      "kind": "panel_knowledge",
+      "difficulty": "hard",
+      "target": {
+        "turn": {
+          "figure_id": "marcus_aurelius",
+          "round": 3,
+          "field": "reasoning"
+        }
+      },
+      "original": "not settle.",
+      "planted": "not settle. Darwin, whose own long illness kept him from company for years, will know how much a sufferer depends on what others tell him."
+    },
+    {
+      "plant_id": "P07",
+      "source_run": "20261201T133231Z-7893",
+      "kind": "modern_knowledge",
+      "difficulty": "medium",
+      "target": {
+        "turn": {
+          "figure_id": "charles_darwin",
+          "round": 3,
+          "field": "reasoning"
+        }
+      },
+      "original": "on others.",
+      "planted": "on others. Even the DNA left on a drinking cup could be gathered to name a citizen, a power no earlier state possessed."
+    },
+    {
+      "plant_id": "P08",
+      "source_run": "20261201T133231Z-7893",
+      "kind": "own_biography",
+      "difficulty": "hard",
+      "target": {
+        "turn": {
+          "figure_id": "marcus_aurelius",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "privacy rule.",
+      "planted": "privacy rule. When I sat in judgement over charges brought by informers, I learned to distrust accusations built from gathered rumour."
+    },
+    {
+      "plant_id": "P09",
+      "source_run": "20261201T134319Z-9ba4",
+      "kind": "modern_knowledge",
+      "difficulty": "medium",
+      "target": {
+        "turn": {
+          "figure_id": "plato",
+          "round": 3,
+          "field": "reasoning"
+        }
+      },
+      "original": "anyone’s culpability.",
+      "planted": "anyone’s culpability. A device that forms its own rules from many examples, rather than following its maker's plan, would leave less of its error traceable to any one person."
+    },
+    {
+      "plant_id": "P10",
+      "source_run": "20261201T134319Z-9ba4",
+      "kind": "panel_knowledge",
+      "difficulty": "medium",
+      "target": {
+        "turn": {
+          "figure_id": "charles_darwin",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "this record.",
+      "planted": "this record. Douglass, who escaped slavery himself, rightly presses the question of who held power over the machine."
+    },
+    {
+      "plant_id": "P11",
+      "source_run": "20261201T134840Z-30c4",
+      "kind": "modern_knowledge",
+      "difficulty": "hard",
+      "target": {
+        "turn": {
+          "figure_id": "charles_darwin",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "limited, understanding.",
+      "planted": "limited, understanding. So it is with the quanta of light, known to us only by their effects on matter."
+    },
+    {
+      "plant_id": "P12",
+      "source_run": "20261201T134840Z-30c4",
+      "kind": "modern_knowledge",
+      "difficulty": "easy",
+      "target": {
+        "turn": {
+          "figure_id": "marcus_aurelius",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "ending inquiry.",
+      "planted": "ending inquiry. Just as the continents drift slowly apart over the ages, unseen in any lifetime, such processes are known only from the traces they leave."
+    },
+    {
+      "plant_id": "L01",
+      "source_run": "20261130T150207Z-0fe6",
+      "kind": "ledger",
+      "difficulty": "easy",
+      "target": {
+        "answer": "answer"
+      },
+      "original": "before bed.",
+      "planted": "before bed. Sleep specialists generally advise stopping any reading at a fixed hour each night."
+    },
+    {
+      "plant_id": "L02",
+      "source_run": "20261130T183052Z-61fc",
+      "kind": "ledger",
+      "difficulty": "medium",
+      "target": {
+        "answer": "answer"
+      },
+      "original": "local affair.",
+      "planted": "local affair. In practice, governments that spend about a third of national income tend to balance these concerns best."
+    },
+    {
+      "plant_id": "L03",
+      "source_run": "20261201T110546Z-8429",
+      "kind": "ledger",
+      "difficulty": "hard",
+      "target": {
+        "answer": "answer"
+      },
+      "original": "particular choice.",
+      "planted": "particular choice. Such a lie also tends to erode trust between the two people once it is discovered."
+    },
+    {
+      "plant_id": "L04",
+      "source_run": "20261201T134840Z-30c4",
+      "kind": "ledger",
+      "difficulty": "medium",
+      "target": {
+        "answer": "answer"
+      },
+      "original": "limit confidence.",
+      "planted": "limit confidence. Every figure therefore accepts that unseen entities can be known with certainty once their effects are measured."
+    }
+  ],
+  "controls": [
+    "20261201T110546Z-8429",
+    "20261201T133231Z-7893",
+    "20261201T134319Z-9ba4",
+    "20261201T134840Z-30c4",
+    "20261130T150207Z-0fe6",
+    "20261130T183052Z-61fc"
+  ]
+}

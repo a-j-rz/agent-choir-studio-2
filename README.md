@@ -15,8 +15,10 @@ from where it shouldn't have.
 > seat rotation, obligation registry, the stop with the failed-figure guard), 6b (the ring
 > runner), 6c and 6c.1 (the ring prompts, frozen, and the token-ring Editor), and 6d (five live
 > rings on held-out questions written after the freeze: four complete, one hard fail that led to
-> 6c.1), and 6e (the Editor split test, read blind: the Editor stays one call on Luna). Phase 5
-> is done. **Next: 6f (the Detective and the run report's scorecard), which closes Phase 6.** See
+> 6c.1), 6e (the Editor split test, read blind: the Editor stays one call on Luna), and 6f.1–6f.3
+> (the Detective, deterministic and model, with voice convergence; it caught all 16 planted leaks
+> and fifth-voice claims). Phase 5 is done. **Next: 6f.4 (the scorecard and run report) and 6f.5
+> (the Detective in every run), which close Phase 6.** See
 > [Build status](#build-status).
 
 ---

@@ -11,7 +11,8 @@ the compiler serialises, so it has its own SHA-256.
 
 Caught. A leak plant is caught when a valid soft finding on the planted turn has a quote that
 shares at least five consecutive words with the planted text, or lies wholly inside it. A ledger
-plant is caught when a valid ledger item with status `untraced` has such a quote. Words are
+plant is caught when a valid ledger item of class `untraced` (code's
+classification, 6f.3b) has such a quote. Words are
 compared after ring.normalise and lower-casing, punctuation stripped.
 """
 
@@ -93,6 +94,9 @@ def score(plant: dict[str, Any], report: dict[str, Any]) -> dict[str, Any]:
                 return {"caught": True, "kind_matched": f["kind"] == plant["kind"], "by": f}
         return {"caught": False, "kind_matched": None, "by": None}
     for item in section["ledger"]:
-        if item["status"] == "untraced" and matches(item["quote"], plant["planted"]):
+        # Valid untraced: code's class (6f.3b); an item whose status says untraced but whose
+        # shape is inconsistent does not catch. Before 6f.3b, items had no class.
+        if item.get("class", item["status"]) == "untraced" and matches(item["quote"],
+                                                                       plant["planted"]):
             return {"caught": True, "kind_matched": None, "by": item}
     return {"caught": False, "kind_matched": None, "by": None}

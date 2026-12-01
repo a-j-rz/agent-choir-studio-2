@@ -1468,6 +1468,34 @@ been. Each item is updated with evidence as its slice lands.
   controls run on Terra (H1, one variable at a time). *Rejected:* showing the Detective the code's
   findings (saves repeated work, costs independence); no ledger plants (an untested Groundedness
   tile); a Detective failure failing the run (it is terminal and read-only).
+  *Run 2026-12-01 (stage 2 at `9270e7c`, 6f.3b re-score at this commit):* plants sealed after the
+  freeze (`heldout/plants_6f3.json`, `f281eb2d…`, verified before the run); 22 calls, each once,
+  all valid, $0.110. **Leak plants 12 of 12, ledger plants 4 of 4,** every leak caught with its
+  kind matched, at every difficulty; each leak copy drew exactly one finding, the plant. The six
+  controls drew no soft finding. Fewer than 8 was the Terra trigger: not met, so the Detective stays
+  on Luna. *What it shows, and its limit:* the Detective catches an inserted leak and names its
+  kind. The plants were Claude's: confident sentences added at the end of hedged turns, which a
+  reader can notice as out of place before judging them as leaks. So the rate is an upper bound for
+  leaks a figure makes in its own voice, mid-argument; and no findings on the controls cannot tell
+  a clean run from a leak below what the Detective notices (Leakage & Detective §6). A harder set
+  (an outside author, mid-sentence, the figure's register) is carried to Phase 10. *Bridges:* of
+  the controls' 15 explanations, 8 travelled as a term, 5 as an argument, none unused, and two
+  quotes were not verbatim (notices): K22's case, an explanation carried as an argument, is now
+  measured. *The ledger rule, changed after the data and only in the cautious direction (6f.3b,
+  owner, on Claude's recommendation):* stage 2's checks refused 145 ledger items, so Groundedness
+  rested on subsets, and a refused item left the denominator, which can only raise the ratio. Two
+  causes in the checks, not the model: quotes were anchored only in the answer's text, while the
+  prompt's "the answer" is the whole answer object (69 refusals); and an item whose fields did not
+  fit its status was dropped. Now a quote anchored in any one string of the answer object is a
+  claim; an item that does not fit its status is `inconsistent` and counts as not traced; a
+  malformed item can lower Groundedness, never raise it; plant scoring reads the code's class.
+  Re-scored from the saved outputs with no new calls: every quote anchored; plants unchanged;
+  Groundedness on the controls 0.30 to 0.64 (`8429` 0.545, `7893` 0.636, `9ba4` 0.300, `30c4`
+  0.400, `0fe6` 0.520, `61fc` 0.579); 26 items `inconsistent`, 20 of them `unsupported` while
+  listing passages the figure cited and opened (the model lists the passages it checked, so
+  counting them as not traced agrees with its own verdict). One sample per run, the claim split the
+  model's. The prompt stays frozen. *Lesson:* the check was narrower than the prompt it enforced,
+  and the narrowing was invisible until the ratios were read.
 
 ---
 

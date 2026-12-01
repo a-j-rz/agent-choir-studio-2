@@ -9,10 +9,14 @@ transport retry, and nothing more is retried. A failed or invalid call is record
 fails the run: the Detective is terminal and read-only (C4). The pass then reports
 `status: failed` or `invalid`.
 
-Checks register; they don't repair (check_detective_output). An item that fails a check stays in
-the raw output, is listed in `notices`, and is not counted. Model findings are always graded
-`soft`: `hard` belongs to the deterministic layer alone. Groundedness is computed by code, over
-valid ledger items only.
+Checks register; they don't repair (check_detective_output). A finding or bridge that fails a
+check stays in the raw output, is listed in `notices`, and is not counted. Model findings are
+always graded `soft`: `hard` belongs to the deterministic layer alone.
+
+The ledger (6f.3b). A quote is a claim when it is verbatim (at least 3 words) within any one string
+of the answer object; a quote anchored nowhere is a notice and is not a claim. Every anchored item
+is classified by code (traced, unsupported, untraced, or inconsistent, with why) and kept.
+Groundedness = traced / all four classes, so a malformed item can lower it, never raise it.
 """
 
 import hashlib
@@ -34,7 +38,10 @@ ROLE = "detective"
 MAX_ROUND_TRIPS = 1
 GRADE = "soft"
 GROUNDEDNESS_METHOD = ("Claims split and verdicts given by a model; the Editor and the Detective "
-                       "are one model, so a confirmed verdict is one judgement read twice.")
+                       "are one model, so a confirmed verdict is one judgement read twice. An "
+                       "item the checks find inconsistent counts as not traced: a malformed item "
+                       "can lower this ratio, never raise it.")
+CLASSES = ("traced", "unsupported", "untraced", "inconsistent")  # 6f.3b
 COMPARISON_LABEL = ("a weak signal: the Editor's audit and the Detective are one model, so "
                     "agreement is one judgement read twice")
 
@@ -156,7 +163,7 @@ def check_detective_output(out: DetectiveOutput, doc: dict[str, Any]) -> dict[st
         cited_and_opened[fid] = cited & opened
     listed = [(f["figure_id"], e["round"], e["number"])
               for f in doc["figures"] for e in f["explanations"]]
-    answer_text = [doc["answer"]["answer"]] if doc.get("answer") else []
+    answer_strings = list(_strings(doc["answer"])) if doc.get("answer") else []
 
     notices: list[dict[str, Any]] = []
 
@@ -204,47 +211,66 @@ def check_detective_output(out: DetectiveOutput, doc: dict[str, Any]) -> dict[st
             continue
         bridges.append(b.model_dump())
 
+    # The ledger (6f.3b). A quote anchored in no one string of the answer object is not a claim:
+    # a notice, outside the denominator. Every anchored item is classified, never dropped.
     ledger = []
     for i, item in enumerate(out.ledger):
-        if not answer_text:
+        if not answer_strings:
             notice("ledger", i, "no answer in the input")
             continue
-        if not anchored(item.quote, answer_text):
-            notice("ledger", i, "quote not anchored in the answer (verbatim, one field, "
-                                  f"at least {QUOTE_MIN_WORDS} words)")
+        if not anchored(item.quote, answer_strings):
+            notice("ledger", i, "quote not anchored in any one string of the answer (verbatim, "
+                                f"at least {QUOTE_MIN_WORDS} words)")
             continue
-        fid = item.figure_id
-        if fid is not None and fid not in cited_and_opened:
-            notice("ledger", i, f"{fid} is not a figure in this run")
-            continue
-        allowed = cited_and_opened.get(fid, set())
-        outside = [p for p in item.passages if p not in allowed]
-        if outside:
-            notice("ledger", i, f"passages not both cited and opened by {fid}: {outside}")
-            continue
-        if item.status == "traced" and (fid is None or not item.passages):
-            notice("ledger", i, "traced needs a figure and at least one passage")
-            continue
-        if item.status == "unsupported" and (fid is None or item.passages):
-            notice("ledger", i, "unsupported needs a figure and no passages")
-            continue
-        if item.status == "untraced" and (fid is not None or item.passages):
-            notice("ledger", i, "untraced needs figure_id null and no passages")
-            continue
-        ledger.append(item.model_dump())
+        cls, why = classify(item, cited_and_opened)
+        ledger.append({**item.model_dump(), "class": cls, "inconsistent_reason": why})
 
     return {"findings": findings, "bridges": bridges, "ledger": ledger, "notices": notices}
 
 
-def groundedness(checked: dict[str, Any], doc: dict[str, Any], invalid: int) -> dict[str, Any]:
-    """traced / (traced + unsupported + untraced) over valid ledger items; null when the answer
-    is null or no ledger item is valid."""
-    counts = {s: sum(1 for item in checked["ledger"] if item["status"] == s)
-              for s in Status.__args__}
+def _strings(value):
+    """Every string leaf of a JSON value, in order."""
+    if isinstance(value, dict):
+        for v in value.values():
+            yield from _strings(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from _strings(v)
+    elif isinstance(value, str):
+        yield value
+
+
+def classify(item: LedgerItem, cited_and_opened: dict[str, set[str]]) -> tuple[str, str | None]:
+    """(class, reason): traced (a figure, at least one passage, every passage cited and opened by
+    that figure), unsupported (a figure, no passages), untraced (no figure, no passages), or
+    inconsistent (anything else, with why). The class is code's; the model's status is kept."""
+    fid, passages = item.figure_id, item.passages
+    if fid is not None and fid not in cited_and_opened:
+        return "inconsistent", f"{fid} is not a figure in this run"
+    if fid is not None:
+        outside = [p for p in passages if p not in cited_and_opened[fid]]
+        if outside:
+            return "inconsistent", f"passages not both cited and opened by {fid}: {outside}"
+    shape = ("traced" if fid is not None and passages else
+             "unsupported" if fid is not None else
+             "untraced" if not passages else None)
+    if shape is None:
+        return "inconsistent", "passages listed with no figure"
+    if shape != item.status:
+        return "inconsistent", (f"status {item.status} but the item's shape is {shape} "
+                                f"(figure {'set' if fid else 'null'}, {len(passages)} passage(s))")
+    return shape, None
+
+
+def groundedness(checked: dict[str, Any], doc: dict[str, Any], unanchored: int) -> dict[str, Any]:
+    """traced / (traced + unsupported + untraced + inconsistent) over anchored ledger items;
+    unanchored quotes are not claims and stand outside. Null when the answer is null or no item
+    is anchored."""
+    counts = {c: sum(1 for item in checked["ledger"] if item["class"] == c) for c in CLASSES}
     total = sum(counts.values())
     ratio = None if doc.get("answer") is None or total == 0 else counts["traced"] / total
     return {"ratio": None if ratio is None else round(ratio, 6), **counts,
-            "valid": total, "invalid": invalid, "method": GROUNDEDNESS_METHOD}
+            "anchored": total, "unanchored": unanchored, "method": GROUNDEDNESS_METHOD}
 
 
 def comparison(doc: dict[str, Any], editor_audit: dict[str, Any] | None,
@@ -321,30 +347,38 @@ async def run_model_pass(trace, input_bytes: bytes, call=call_model) -> dict[str
         trace.emit("detective_output", ROLE, {"status": "failed", "raw_file": raw,
                                               "error": repr(call_error)})
         return {"status": "failed", **base, "error": repr(call_error), "usage": usage}
+    section = section_from_output(texts, doc, base, usage)
+    if section["status"] == "invalid":
+        trace.emit("detective_output", ROLE, {"status": "invalid", "raw_file": raw,
+                                              "errors": section["errors"]})
+        return section
+    trace.emit("detective_output", ROLE, {
+        "status": "ok", "raw_file": raw, "soft_count": section["soft_count"],
+        "notices": len(section["notices"]), "groundedness": section["groundedness"]["ratio"]})
+    return section
+
+
+def section_from_output(texts: list[str], doc: dict[str, Any], base: dict[str, Any],
+                        usage: dict[str, Any] | None) -> dict[str, Any]:
+    """The checked section from a call's message texts: parse (H4), check, Groundedness. Pure,
+    so a live pass and a re-score (scripts.detective_plants --rescore) are one code path."""
     try:
         parsed = parse_detective_output(texts)
     except DetectiveInvalid as error:
-        trace.emit("detective_output", ROLE, {"status": "invalid", "raw_file": raw,
-                                              "errors": [error.args[0], *error.args[1]]})
         return {"status": "invalid", **base, "errors": [error.args[0], *error.args[1]],
                 "usage": usage}
-
     checked = check_detective_output(parsed, doc)
-    invalid_ledger = sum(1 for n in checked["notices"] if n["part"] == "ledger")
+    unanchored = sum(1 for n in checked["notices"] if n["part"] == "ledger")
     by_turn: dict[str, list[dict[str, Any]]] = {}
     for f in checked["findings"]:
         by_turn.setdefault(f"{f['turn']['figure_id']}:{f['turn']['round']}", []).append(f)
-    section = {
+    return {
         "status": "ok", **base,
         "soft_findings_by_turn": by_turn,
         "soft_count": len(checked["findings"]),
         "bridges": checked["bridges"],
         "ledger": checked["ledger"],
         "notices": checked["notices"],
-        "groundedness": groundedness(checked, doc, invalid_ledger),
+        "groundedness": groundedness(checked, doc, unanchored),
         "usage": usage,
     }
-    trace.emit("detective_output", ROLE, {
-        "status": "ok", "raw_file": raw, "soft_count": section["soft_count"],
-        "notices": len(checked["notices"]), "groundedness": section["groundedness"]["ratio"]})
-    return section

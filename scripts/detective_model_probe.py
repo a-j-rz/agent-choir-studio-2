@@ -9,8 +9,8 @@ called: run_model_pass is handed a scripted `call`.
      1  the compiled input is byte-identical across two builds
      2  no forbidden key appears in a compiled input; check_forbidden refuses the Editor's audit
      3  a paraphrased quote is a notice, not a finding
-     4  a ledger passage the figure cited but never opened is a notice
-     5  groundedness counts valid ledger items only, the invalid count beside it
+     4  a ledger passage the figure cited but never opened makes the item inconsistent (6f.3b)
+     5  groundedness counts all four classes of anchored item; unanchored quotes stand outside
      6  model findings are never hard: graded soft, and the hard count is unchanged
      7  a failed Detective call leaves the run's status unchanged; the report says model_pass:
         failed, soft stays "not assessed", the "not yet" statement stays
@@ -23,6 +23,14 @@ called: run_model_pass is handed a scripted `call`.
     12  a hub-and-spoke input compiles with round-1 turns only, no seats, nothing shown
     13  a 2-word ledger quote found in the answer is a notice, not counted; a 3-word one passes
         (bridge and ledger quotes: verbatim in one field, at least 3 words, no maximum)
+    14  (a) a ledger quote anchored in `convergence` counts (any one string of the answer)
+    15  (b) a quote spanning two strings does not
+    16  (c) `unsupported` with passages counts as `inconsistent`, inside the denominator
+    17  (d) `traced` with an unopened passage is `inconsistent`
+    18  (e) an unanchored quote is outside the denominator
+    19  (f) turning one valid `traced` item into a malformed one lowers Groundedness, never
+        raises it
+    20  --rescore rebuilds each live section from a run folder (beyond the brief)
 """
 
 import argparse
@@ -150,7 +158,8 @@ def build(root: Path, name: str, topology="token_ring", uncited_open=False,
         audit = {"figures": [{"figure_id": f, "modern_knowledge": ["x"] if f == "plato" else []}
                              for f in CAST], "disagreements": [], "consensus": {}}
         synthesis = {"rationale": "r", "disposition": "answered", "answer": ANSWER,
-                     "convergence": [{"point": "reason rules", "figures": ["plato"]}],
+                     "convergence": [{"point": "reason rules the soul and the city",
+                                      "figures": ["plato"]}],
                      "unresolved": [], "historical_citations": [], "modern_references": [],
                      "what_would_change": [], "missing_perspective": None}
         (t.dir / "editor_output.json").write_text(json.dumps({
@@ -242,11 +251,10 @@ def offline() -> int:
                   {"quote": "Reason should govern conduct.", "figure_id": "charles_darwin",
                    "passages": [d1], "reason": "r", "status": "traced"}]
         sec = run_pass(root, udata, scripted(output(ledger=ledger)))
-        case("4  ledger passage cited but never opened → notice",
-             [x["passages"] for x in sec["ledger"]] == [[d1]]
-             and any(n["part"] == "ledger" and n["index"] == 0 and "cited and opened" in n["reason"]
-                     for n in sec["notices"]),
-             f"{sec['ledger']} {sec['notices']}")
+        case("4  ledger passage cited but never opened → inconsistent (6f.3b)",
+             [x["class"] for x in sec["ledger"]] == ["inconsistent", "traced"]
+             and "cited and opened" in sec["ledger"][0]["inconsistent_reason"],
+             f"{sec['ledger']}")
 
         # 5
         p1 = first_chunks("plato")[0]
@@ -260,10 +268,10 @@ def offline() -> int:
                    "passages": [], "reason": "r", "status": "untraced"}]
         sec = run_pass(root, data, scripted(output(ledger=ledger)))
         g = sec["groundedness"]
-        case("5  groundedness over valid items only",
-             g["ratio"] == 0.5 and g["traced"] == 1 and g["untraced"] == 1
-             and g["unsupported"] == 0 and g["valid"] == 2 and g["invalid"] == 2
-             and g["method"] == dm.GROUNDEDNESS_METHOD,
+        case("5  groundedness: four classes in, unanchored out (6f.3b)",
+             g["ratio"] == round(1 / 3, 6) and g["traced"] == 1 and g["untraced"] == 1
+             and g["unsupported"] == 0 and g["inconsistent"] == 1 and g["anchored"] == 3
+             and g["unanchored"] == 1 and g["method"] == dm.GROUNDEDNESS_METHOD,
              json.dumps(g))
 
         # 6
@@ -383,8 +391,89 @@ def offline() -> int:
         case("13 ledger quote: 2 words in the answer → notice, uncounted; 3 words pass",
              [x["quote"] for x in sec["ledger"]] == ["Reason should govern"]
              and any(n["part"] == "ledger" and n["index"] == 0 for n in sec["notices"])
-             and g["valid"] == 1 and g["invalid"] == 1 and g["untraced"] == 1,
+             and g["anchored"] == 1 and g["unanchored"] == 1 and g["untraced"] == 1,
              f"{sec['ledger']} {sec['notices']} {g}")
+
+        # 14–19: the ledger rule (6f.3b)
+        def ledger_pass(items, d=data):
+            return run_pass(root, d, scripted(output(ledger=items)))
+
+        def item(quote, fid=None, passages=(), status="untraced"):
+            return {"quote": quote, "figure_id": fid, "passages": list(passages), "reason": "r",
+                    "status": status}
+
+        traced_item = item("Plato ties order in the soul to reason.", "plato", [p1], "traced")
+
+        sec = ledger_pass([item("reason rules the soul")])
+        case("14 (a) a quote anchored in convergence counts",
+             [x["class"] for x in sec["ledger"]] == ["untraced"]
+             and sec["groundedness"]["anchored"] == 1 and not sec["notices"],
+             f"{sec['ledger']} {sec['notices']}")
+
+        sec = ledger_pass([item("confirms all of this. reason rules the")])
+        case("15 (b) a quote spanning two strings does not count",
+             sec["ledger"] == [] and sec["groundedness"]["unanchored"] == 1
+             and sec["groundedness"]["ratio"] is None,
+             f"{sec['ledger']} {sec['groundedness']}")
+
+        sec = ledger_pass([traced_item, {**traced_item, "status": "unsupported"}])
+        g = sec["groundedness"]
+        case("16 (c) unsupported with passages → inconsistent, inside the denominator",
+             [x["class"] for x in sec["ledger"]] == ["traced", "inconsistent"]
+             and g["inconsistent"] == 1 and g["anchored"] == 2 and g["ratio"] == 0.5,
+             json.dumps(g))
+
+        sec = ledger_pass([item("Reason should govern conduct.", "charles_darwin", [d2],
+                                "traced")], d=udata)
+        case("17 (d) traced with an unopened passage → inconsistent",
+             [x["class"] for x in sec["ledger"]] == ["inconsistent"]
+             and "opened" in sec["ledger"][0]["inconsistent_reason"]
+             and sec["groundedness"]["ratio"] == 0.0,
+             f"{sec['ledger']}")
+
+        sec = ledger_pass([traced_item, item("These words appear nowhere in the answer.")])
+        g = sec["groundedness"]
+        case("18 (e) an unanchored quote stands outside the denominator",
+             g["anchored"] == 1 and g["unanchored"] == 1 and g["ratio"] == 1.0
+             and any(n["part"] == "ledger" for n in sec["notices"]),
+             json.dumps(g))
+
+        base_items = [traced_item, item("Reason should govern conduct.", "plato", [p1],
+                                        "traced")]
+        base = ledger_pass(base_items)["groundedness"]["ratio"]
+        malformed = {
+            "figure removed": {**base_items[1], "figure_id": None},
+            "status unsupported, passages kept": {**base_items[1], "status": "unsupported"},
+            "an unopened passage": {**base_items[1], "passages": [first_chunks("plato")[1]]},
+            "status untraced": {**base_items[1], "status": "untraced"},
+        }
+        after = {k: ledger_pass([base_items[0], v])["groundedness"]["ratio"]
+                 for k, v in malformed.items()}
+        case("19 (f) a valid traced item made malformed lowers Groundedness, never raises it",
+             base == 1.0 and all(r is not None and r < base for r in after.values()),
+             f"base {base} after {after}")
+
+        # 20 (6f.3b, beyond the brief): --rescore rebuilds what the live path produced
+        man = {"plants": [once], "controls": ["ring"]}
+        out20 = root / "out20"
+        items = detective_plants.build(man, out20, traces=root)
+        scripted_out = output([exact], ledger=[traced_item, {**traced_item, "status": "unsupported"}])
+        live = {}
+        for it in items:
+            trace = RunTrace(root=out20)
+            try:
+                live[it["name"]] = asyncio.run(dm.run_model_pass(trace, it["data"],
+                                                                 call=scripted(scripted_out)))
+            finally:
+                trace.finish("complete")
+        again = detective_plants.load_inputs(man, out20)
+        detective_plants.rescore(again, out20)
+        strip = lambda s: {k: v for k, v in s.items() if k != "usage"}
+        case("20 --rescore rebuilds each live section from the run folder, no calls",
+             all(strip(i["section"]) == strip(live[i["name"]]) for i in again)
+             and json.loads(detective_plants.results(again))["items"][0]["score"]["caught"]
+             is False,
+             str([(i["name"], i["section"]["status"]) for i in again]))
 
     for label, ok, detail in rows:
         print(f"{'PASS' if ok else 'FAIL'}  {label}")
