@@ -1424,6 +1424,30 @@ been. Each item is updated with evidence as its slice lands.
   (about $0.25), once a ring contests.
   *Mechanics, kept:* the split remains in `choir/editor.py` and `editor_replay --split`, wired into
   no run.
+- **L12 — The Detective, groundedness and the parts of quality (6f).** **RESOLVED 2026-12-01
+  (owner, on Claude's recommendation), as design; not built.** *The model pass is built* (6f.3):
+  without it the report is clean nearly every time, since the 6d rings carried almost no breach
+  terms. *One call per run,* not per turn: the Detective must see the whole conversation to judge
+  knowledge of the panel. *Planted leaks are written by Claude after the Detective's prompt is
+  frozen,* to a mix fixed now: twelve plants in four kinds (a modern term, a modern idea in old
+  words, later-life biography, knowledge of the panel), graded by difficulty, and six clean
+  controls, sealed by SHA-256 before the Detective reads them; the prompt is never revised on
+  them. *The Detective's tile is never green:* its best state reads "nothing found; caught n of
+  12 planted", because absence is not evidence (Leakage & Detective §6). *Groundedness, not
+  certainty:* the model pass also writes a claim ledger for the Editor's answer (each claim
+  traced to a figure and a passage it cited and opened, attributed but unsupported, or untraced,
+  a fifth voice), and the scorecard shows **Groundedness** as one ratio, traced claims over all
+  claims, with its funnel, its denominator and its method (claim split and verdicts by model;
+  Editor and Detective one model, so a confirmed verdict is one judgement read twice). *Quality
+  stays a reader's judgement,* and is approached through measured parts, each its own tile and
+  never summed: groundedness, boundedness, retrieval discipline, disagreement kept, directness,
+  independence. A part earns the name "quality" only by predicting what independent readers
+  prefer blind, tested over the Phase 10 regression set; until then no tile is called quality.
+  *Rejected:* deterministic only (blind to ideas, biography and the panel); per-turn calls
+  (sixteen calls a ring, blind across turns); plants from an outside model (more independent,
+  more of the owner's time, when the risk is tuning, which the freeze handles); a green Detective
+  tile; a composite certainty or quality score out of 100 (invented weights over unlike things,
+  read as trust: A3 one level up).
 
 ---
 

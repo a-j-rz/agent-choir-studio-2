@@ -54,5 +54,8 @@ Before you finish a slice, run
 ## Testing
 
 - Test against `http://127.0.0.1:8000` with `curl` (use `-N` for streams). Stop the server when done.
+- **Mutation runs use `PYTHONDONTWRITEBYTECODE=1`.** Python reuses a `.pyc` when the source's
+  mtime (in whole seconds) and size match, so a same-length mutation made and restored within a
+  second can leave the wrong bytecode running after a hash restore (found in 6f.1).
 - **Live model calls cost money.** Make one only when the brief says to, and say how many you made.
   The API key has a hard spend cap — an unexpected API error may be the cap, not the code.

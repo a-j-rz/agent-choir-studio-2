@@ -806,6 +806,15 @@ about six to twelve times the one call. *K8, offline:* no model received the vie
 either, and the other four 6d rings skipped the view question, so token-ring's view path has not
 yet carried a real answer.
 
+*6f (designed 2026-12-01, Decisions K19, L12):* five slices. **6f.1** the deterministic Detective,
+aggregating the trace's reconciliation, citation, registry and Oracle records into a per-run
+report with hard findings, second-hand chains and signals, and the mandatory statements; **6f.2**
+voice convergence, phrasing and meaning beyond the cited sources; both replayed over the Phase 5
+and 6 traces, zero calls. **6f.3** the model pass and its claim ledger, frozen before twelve
+sealed plants and six controls test its catch rate. **6f.4** the scorecard and run report, one
+HTML file from a trace with no model call. **6f.5** the Detective as every run's last step, one
+live ring end to end.
+
 *Carried to 6f (owner, 2026-12-01):* **voice convergence** as a deterministic signal beside the
 Detective. A first probe on question 1's round 1: the four answers shared 10–20 times more
 three-word phrases than the passages they cited, and what they shared was framing ("I would not",
