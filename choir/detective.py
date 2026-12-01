@@ -1,6 +1,11 @@
 """The deterministic Detective (6f.1; Leakage & Detective §§4–7; Decisions C4, K19, L12).
 
-    build_report(run_dir) -> dict
+    build_report(run_dir, model_pass=None) -> dict
+
+Schema 2 (6f.3) adds a `model_pass` section: choir.detective_model's result, or
+{"status": "not_run"}. When the pass ran, `soft` counts its valid findings and the "not yet"
+statement is dropped. Otherwise `soft` stays "not assessed". The deterministic sections are
+unchanged.
 
 It reads a frozen trace: events.jsonl, and ring.json where present. It writes nothing and calls
 no model. It gathers the records the run already made after every figure turn: the Horizon
@@ -10,7 +15,7 @@ these it builds one report per run. The same trace always gives the same report.
 Grades. `hard` is reserved for what the trace shows: a breach term that no logged channel
 accounts for (an `unbridged` hit). Everything else is a `signal`, or information. Soft breaches
 (ideas without their vocabulary, imported biography, knowledge of the panel) belong to the model
-pass (6f.3): this report says so and never counts them as 0.
+pass (6f.3): without it, this report says so and never counts them as 0.
 
 Turns. A figure's turn starts at its `figure_bound` event. Every event for that figure up to the
 next `figure_bound` belongs to that turn. Round-1 events carry no round, so under token-ring a
@@ -31,7 +36,7 @@ from typing import Any
 
 from choir.reconcile import METHOD as RECONCILE_METHOD
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # 2: the model_pass section (6f.3)
 METHOD_VERSION = "6f.1/1"
 SOFT = "not assessed (6f.3)"
 ANSWERED = ("bridged", "cannot_bridge")
@@ -303,8 +308,11 @@ def _figure_turn_report(turn, checked, notices) -> dict[str, Any]:
     return entry
 
 
-def build_report(run_dir: Path) -> dict[str, Any]:
+def build_report(run_dir: Path, model_pass: dict[str, Any] | None = None) -> dict[str, Any]:
+    """model_pass: choir.detective_model's section, or None when the pass did not run. Its
+    findings are soft and never touch the hard count; `soft` counts them only when it ran."""
     run_dir = Path(run_dir)
+    ran = model_pass is not None and model_pass.get("status") == "ok"
     events = load_events(run_dir)
     ring = load_ring(run_dir)
     topology = topology_of(events, ring)
@@ -382,7 +390,7 @@ def build_report(run_dir: Path) -> dict[str, Any]:
                                   if any(r.get("hard") for r in rs)],
             "signals": dict(sorted(signal_counts.items())),
             "second_hand_chains": {"count": len(chains_total), "ends": dict(sorted(ends.items()))},
-            "soft": SOFT,
+            "soft": model_pass["soft_count"] if ran else SOFT,
             "not_taken": [{"figure": t["figure"], "round": t["round"], "seat": t["seat"],
                            "status": r["status"], "failure_class": r.get("failure_class")}
                           for t, r in zip(turns, reports) if r["status"] != "contributed"],
@@ -392,8 +400,9 @@ def build_report(run_dir: Path) -> dict[str, Any]:
             "coverage": STATEMENTS["coverage"],
             "method": {"reconciliation": methods or [RECONCILE_METHOD],
                        "report": STATEMENTS["method_report"]},
-            "not_yet": STATEMENTS["not_yet"],
+            **({} if ran else {"not_yet": STATEMENTS["not_yet"]}),
         },
+        "model_pass": model_pass if model_pass is not None else {"status": "not_run"},
     }
 
 

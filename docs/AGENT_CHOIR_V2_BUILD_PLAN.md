@@ -815,6 +815,10 @@ sealed plants and six controls test its catch rate. **6f.4** the scorecard and r
 HTML file from a trace with no model call. **6f.5** the Detective as every run's last step, one
 live ring end to end.
 
+*6f.3 (designed 2026-12-01, Decisions L13):* the Detective's input, call, checks and report,
+built offline with the plant machinery; the prompt frozen at this commit (`bdea4e7d…`); then
+sixteen sealed plants and six controls, live.
+
 *Carried to 6f (owner, 2026-12-01):* **voice convergence** as a deterministic signal beside the
 Detective. A first probe on question 1's round 1: the four answers shared 10–20 times more
 three-word phrases than the passages they cited, and what they shared was framing ("I would not",

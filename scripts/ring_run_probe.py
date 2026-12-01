@@ -482,7 +482,8 @@ async def case_12():
     check(trips == {("host", 180), ("figure", 180), ("oracle", 180), ("editor", 600)},
           f"round_trip timeout_s {sorted(trips)}", misses)
     calls = summary["config"]["calls"]
-    check(calls["timeout_s"] == 180 and calls["role_timeout_s"] == {"editor": 600},
+    check(calls["timeout_s"] == 180
+          and calls["role_timeout_s"] == {"editor": 600, "detective": 600},  # 6f.3: Detective
           f"config snapshot {calls}", misses)
     return run_dir, misses
 

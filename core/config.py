@@ -149,8 +149,9 @@ class CallsConfig(BaseModel):
 
 # One logged retry per failed request, for every role (Topology & Steering §14; Decisions K9).
 # The Editor starts at 600 s: 0fe6's took 94.5 s on 12,133 input tokens, and a ring's input is
-# several times that (L5(4)).
-CALLS = CallsConfig(timeout_s=180, role_timeout_s={"editor": 600}, retry_wait_s=2,
+# several times that (L5(4)). The Detective reads a whole run in one call: 600 s too (6f.3).
+CALLS = CallsConfig(timeout_s=180, role_timeout_s={"editor": 600, "detective": 600},
+                    retry_wait_s=2,
                     max_retry_wait_s=30)
 
 

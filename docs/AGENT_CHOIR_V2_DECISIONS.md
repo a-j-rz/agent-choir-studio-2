@@ -1448,6 +1448,26 @@ been. Each item is updated with evidence as its slice lands.
   more of the owner's time, when the risk is tuning, which the freeze handles); a green Detective
   tile; a composite certainty or quality score out of 100 (invented weights over unlike things,
   read as trust: A3 one level up).
+- **L13 — The Detective's model pass (6f.3).** **RESOLVED 2026-12-01 (owner, on Claude's
+  recommendation), as design; prompt frozen at this slice's commit.** *Input:* compiled by code
+  from the trace and the corpora, frozen and hashed: the canonical question; per figure its
+  lifetime, horizon year, works, every passage it opened in full and every explanation it
+  received; each turn's said text, passages, explanations held and the earlier turns it was
+  shown; the Editor's answer. Never the Editor's audit or any deterministic finding: the model
+  would anchor on them, and agreeing with what it was shown proves nothing; code compares
+  afterwards. *Output:* soft findings in three kinds (modern knowledge, however worded; own
+  biography; knowledge of the panel), each with an exact quote and the missing channel; how each
+  explanation travelled (as a term, an argument, or unused: K22's case, which term matching
+  cannot see); and the claim ledger. Code checks quotes and passages, registers failures as
+  notices, never repairs, never grades a model finding hard, and computes Groundedness. *The
+  catch-rate test:* twelve leak plants (L12) and **four ledger plants** (claims no figure made,
+  slipped into Editor answers), one plant per copy, written and sealed after the freeze; six
+  controls, the unplanted inputs (the four 6d rings, `0fe6`, `61fc`); caught means a valid
+  finding (or an `untraced` ledger item) sharing five consecutive words with the plant. *Fixed
+  before any plant exists:* if fewer than 8 of the 12 leak plants are caught, the same plants and
+  controls run on Terra (H1, one variable at a time). *Rejected:* showing the Detective the code's
+  findings (saves repeated work, costs independence); no ledger plants (an untested Groundedness
+  tile); a Detective failure failing the run (it is terminal and read-only).
 
 ---
 
