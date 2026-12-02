@@ -1,0 +1,34 @@
+{
+  "Wrenmouth ferry passenger numbers 2025": {
+    "requestId": "fixture-1",
+    "results": [
+      {"id": "{PAGES}/wrenmouth-harbour.test/annual-statement-2025.html", "url": "{PAGES}/wrenmouth-harbour.test/annual-statement-2025.html",
+       "title": "Annual Statement 2025", "publishedDate": "2026-03-14T00:00:00.000Z", "author": null, "score": 0.91},
+      {"id": "{PAGES}/brackley-transport.test/coastal-survey-2025.pdf", "url": "{PAGES}/brackley-transport.test/coastal-survey-2025.pdf",
+       "title": "Coastal Transport Survey 2025", "publishedDate": "2026-01-20T00:00:00.000Z", "score": 0.84},
+      {"id": "{PAGES}/wrenmouth-gazette.test/ferry-numbers.txt", "url": "{PAGES}/wrenmouth-gazette.test/ferry-numbers.txt",
+       "title": "Ferry numbers climb again", "publishedDate": "2026-02-03T00:00:00.000Z", "score": 0.77}
+    ]
+  },
+  "ferry terminal construction cost comparison": {
+    "requestId": "fixture-2",
+    "results": [
+      {"id": "{PAGES}/harbour-engineering.test/terminal-costs-2024.html", "url": "{PAGES}/harbour-engineering.test/terminal-costs-2024.html",
+       "title": "Comparative Costs Bulletin 2024", "publishedDate": "2024-11-02T00:00:00.000Z", "score": 0.88,
+       "text": "CONTENT-FIELD-MUST-BE-DROPPED full page text", "highlights": ["CONTENT-FIELD-MUST-BE-DROPPED highlight"],
+       "highlightScores": [0.5], "summary": "CONTENT-FIELD-MUST-BE-DROPPED summary"},
+      {"id": "{PAGES}/wrenmouth-gazette.test/ferry-numbers.txt", "url": "{PAGES}/wrenmouth-gazette.test/ferry-numbers.txt",
+       "title": "Ferry numbers climb again", "score": 0.41,
+       "text": "CONTENT-FIELD-MUST-BE-DROPPED more text"}
+    ]
+  },
+  "Wrenmouth population projection 2035": {
+    "requestId": "fixture-3",
+    "results": [
+      {"id": "{PAGES}/wrenmouth-council.test/population.html", "url": "{PAGES}/wrenmouth-council.test/population.html",
+       "title": "Population projections", "score": 0.52},
+      {"id": "{PAGES}/wrenmouth-gazette.test/ferry-numbers.txt", "url": "{PAGES}/wrenmouth-gazette.test/ferry-numbers.txt",
+       "title": "Ferry numbers climb again", "score": 0.20}
+    ]
+  }
+}

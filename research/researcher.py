@@ -1,0 +1,219 @@
+"""The Researcher (Phase 7a; Topology & Steering §8): two bound tools, one call, then verify().
+
+    tools, handlers, state = bind_research(research_input, trace, search_backend, fetch_backend)
+    pack = await research(research_input, trace, search_backend, fetch_backend)
+
+Budgets live in the handlers, as in bind_oracle, and are counted per run:
+
+    search(gap_id, query)   refused if gap_id is not an input gap, or RESEARCH_MAX_QUERIES have run.
+                            Each result keeps rank, url, title, publishedDate, score; every other
+                            field (text, highlights, summary, …) is dropped and named in the event.
+    fetch(url)              refused if no search in this run returned the URL (exact string match),
+                            if RESEARCH_MAX_FETCHES have run, or if its query (the first to return
+                            it) already has RESEARCH_MAX_FETCHES_PER_QUERY.
+
+A refusal is returned to the model as something it can read, and emitted as research_refused; it
+never raises. Fetched bytes and text go to raw/; search responses never do, only the kept fields.
+
+research() composes the prompt and one input message, runs call_model, parses the output (H4:
+exactly one message item must validate), runs verify(), and emits the pack and its Choir view.
+An invalid output emits research_invalid and raises ResearchFailed: no repair, no guess.
+
+Not wired into a run in 7a. Never imports choir.oracle: the Oracle and the Researcher never
+invoke each other.
+"""
+
+import base64
+import copy
+import hashlib
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+from pydantic import ValidationError
+
+from core.config import (RESEARCH_MAX_FETCHES, RESEARCH_MAX_FETCHES_PER_QUERY,
+                         RESEARCH_MAX_QUERIES, RESEARCH_MAX_ROUND_TRIPS)
+from core.llm import call_model
+from research.factpack import (TEXT_FORMAT, FactPack, ResearchFailed, ResearcherOutput,
+                               ResearchInput, choir_view, verify)
+
+ROOT = Path(__file__).resolve().parent.parent
+PROMPT = ROOT / "prompts" / "researcher.md"
+ROLE = "researcher"
+KEPT_FIELDS = ("url", "title", "publishedDate", "score")
+
+SEARCH_TOOL = {
+    "type": "function",
+    "name": "search",
+    "description": (f"Search the web for one gap. Returns titles, addresses and dates, no page "
+                    f"text. At most {RESEARCH_MAX_QUERIES} searches in total."),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "gap_id": {"type": "string", "description": "The id of the gap this search serves"},
+            "query": {"type": "string", "description": "The search query"},
+        },
+        "required": ["gap_id", "query"],
+        "additionalProperties": False,
+    },
+    "strict": True,
+}
+FETCH_TOOL = {
+    "type": "function",
+    "name": "fetch",
+    "description": (f"Return the text of one page a search returned. At most "
+                    f"{RESEARCH_MAX_FETCHES_PER_QUERY} per search, {RESEARCH_MAX_FETCHES} in total."),
+    "parameters": {
+        "type": "object",
+        "properties": {"url": {"type": "string", "description": "An address a search returned"}},
+        "required": ["url"],
+        "additionalProperties": False,
+    },
+    "strict": True,
+}
+
+
+def keep(results: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """(kept results, sorted names of every dropped field). Rank is the result's position."""
+    kept, dropped = [], set()
+    for rank, result in enumerate(results, 1):
+        kept.append({"rank": rank, **{k: result[k] for k in KEPT_FIELDS if k in result}})
+        dropped |= set(result) - set(KEPT_FIELDS) - {"rank"}
+    return kept, sorted(dropped)
+
+
+def bind_research(research_input: ResearchInput, trace, search_backend, fetch_backend):
+    """(tools, handlers, state) for one Researcher run. state() is a copy of what happened."""
+    gap_ids = [g.gap_id for g in research_input.gaps]
+    queries: list[dict[str, Any]] = []  # {query_id, gap_id, query, urls}
+    fetches: list[dict[str, Any]] = []  # {query_id, url, status}
+    fetched_ok: dict[str, str] = {}  # url → text as returned to the model
+
+    def refuse(tool: str, arguments: dict[str, Any], reason: str, detail: str,
+               **extra: Any) -> dict[str, Any]:
+        trace.emit("research_refused", ROLE, {"tool": tool, "arguments": arguments,
+                                              "reason": reason, "detail": detail, **extra})
+        return {"refused": reason, "detail": detail}
+
+    async def search(gap_id: str, query: str) -> dict[str, Any]:
+        args = {"gap_id": gap_id, "query": query}
+        if gap_id not in gap_ids:
+            return refuse("search", args, "unknown_gap",
+                          f"{gap_id!r} is not a gap in this task; the gaps are {', '.join(gap_ids)}")
+        if len(queries) >= RESEARCH_MAX_QUERIES:
+            return refuse("search", args, "query_budget_exhausted",
+                          f"all {RESEARCH_MAX_QUERIES} searches have been used")
+        query_id = f"Q{len(queries) + 1}"
+        record = {"query_id": query_id, "gap_id": gap_id, "query": query, "urls": []}
+        queries.append(record)  # a sent search spends budget, whatever comes back
+        response = await search_backend.search(query)
+        # After the request, because it records what the backend actually sent (never headers);
+        # still before research_results, so the order the trace shows is query, then results.
+        trace.emit("research_query", ROLE, {"query_id": query_id, "gap_id": gap_id,
+                                            "query": query, "request": response["request"]})
+        if response["error"]:
+            return refuse("search", args, "search_failed", response["error"], query_id=query_id,
+                          http_status=response["http_status"], rate_limit=response["rate_limit"])
+        kept, dropped = keep(response["results"])
+        record["urls"] = [r["url"] for r in kept if "url" in r]
+        trace.emit("research_results", ROLE, {
+            "query_id": query_id, "results": kept, "dropped_fields": dropped,
+            "rate_limit": response["rate_limit"],
+            "est_cost_usd": search_backend.price_per_request_usd})
+        return {"query_id": query_id, "results": kept}
+
+    async def fetch(url: str) -> dict[str, Any]:
+        args = {"url": url}
+        owner = next((q for q in queries if url in q["urls"]), None)  # the first query charges
+        if owner is None:
+            return refuse("fetch", args, "url_not_from_search",
+                          "only an address a search returned in this task can be fetched")
+        if len(fetches) >= RESEARCH_MAX_FETCHES:
+            return refuse("fetch", args, "fetch_budget_exhausted",
+                          f"all {RESEARCH_MAX_FETCHES} fetches have been used")
+        if sum(f["query_id"] == owner["query_id"] for f in fetches) >= RESEARCH_MAX_FETCHES_PER_QUERY:
+            return refuse("fetch", args, "query_fetch_budget_exhausted",
+                          f"{owner['query_id']} already has {RESEARCH_MAX_FETCHES_PER_QUERY} fetches")
+        fetches.append({"query_id": owner["query_id"], "url": url, "status": None})
+        page = await fetch_backend.fetch(url)
+        fetches[-1]["status"] = page["status"]
+        data, text = page["data"], page["text"]
+        raw_file = None
+        if data is not None:  # evidence first, then the event that names it; no await between
+            raw_file = trace.write_raw(f"{ROLE}-fetch{len(fetches)}", {
+                "url": url, "final_url": page["final_url"], "content_type": page["content_type"],
+                "bytes_b64": base64.b64encode(data).decode("ascii"), "text": text})
+        trace.emit("research_fetch", ROLE, {
+            "query_id": owner["query_id"], "url": url, "final_url": page["final_url"],
+            "status": page["status"], "http_status": page["http_status"],
+            "content_type": page["content_type"],
+            "byte_count": None if data is None else len(data),
+            "sha256": None if data is None else hashlib.sha256(data).hexdigest(),
+            "text_sha256": None if text is None else hashlib.sha256(text.encode()).hexdigest(),
+            "truncated": page["truncated"], "error": page["error"],
+            "error_class": page["error_class"], "raw_file": raw_file})
+        if page["status"] == "ok":
+            fetched_ok[url] = text
+        returned = {"status": page["status"], "url": url, "final_url": page["final_url"],
+                    "content_type": page["content_type"],
+                    "text": text if page["status"] == "ok" else None}
+        if page["status"] == "fetch_failed":
+            returned["error_class"] = page["error_class"]
+            if page["error_class"] == "http_status":
+                returned["http_status"] = page["http_status"]
+        return returned
+
+    def state() -> dict[str, Any]:
+        return copy.deepcopy({"queries": queries, "fetches": fetches, "fetched_ok": fetched_ok})
+
+    return [SEARCH_TOOL, FETCH_TOOL], {"search": search, "fetch": fetch}, state
+
+
+def compose(research_input: ResearchInput) -> tuple[str, list[dict[str, Any]]]:
+    """(instructions, input items): the prompt, then one message: the question as context, the gaps."""
+    gaps = "\n".join(f"{g.gap_id}: {g.text}" for g in research_input.gaps)
+    message = (f"The question (context only; do not research it):\n"
+               f"{research_input.canonical_question}\n\nThe gaps:\n{gaps}")
+    return PROMPT.read_text(encoding="utf-8"), [{"role": "user", "content": message}]
+
+
+def parse_output(message_texts: list[str]) -> ResearcherOutput:
+    """H4: exactly one message item must validate."""
+    valid = []
+    for text in message_texts:
+        try:
+            valid.append(ResearcherOutput.model_validate_json(text))
+        except ValidationError:
+            pass
+    if len(valid) != 1:
+        raise ResearchFailed(["unparseable"], {
+            "detail": f"{len(valid)} of {len(message_texts)} message item(s) validated; "
+                      "exactly 1 required", "message_texts": message_texts})
+    return valid[0]
+
+
+async def research(research_input: ResearchInput, trace, search_backend,
+                   fetch_backend) -> FactPack:
+    trace.emit("research_input", ROLE, {"input": research_input.model_dump(),
+                                        "machine_label": os.environ.get("MACHINE_LABEL") or None})
+    tools, handlers, state = bind_research(research_input, trace, search_backend, fetch_backend)
+    instructions, items = compose(research_input)
+    result = await call_model(role=ROLE, instructions=instructions, input_items=items,
+                              tools=tools, handlers=handlers, trace=trace,
+                              max_round_trips=RESEARCH_MAX_ROUND_TRIPS, text_format=TEXT_FORMAT)
+    try:
+        if result.stop_reason != "answered":
+            raise ResearchFailed([result.stop_reason], {"message_texts": result.message_texts})
+        output = parse_output(result.message_texts)
+        pack = verify(output, research_input, state()["fetched_ok"])
+    except ResearchFailed as failure:
+        trace.emit("research_invalid", ROLE, {"reasons": failure.reasons,
+                                              "detail": failure.detail})
+        raise
+    trace.emit("fact_pack", ROLE, {"pack": pack.model_dump()})
+    view = choir_view(pack)
+    trace.emit("fact_pack_choir_view", ROLE, {
+        "text": view, "sha256": hashlib.sha256(view.encode("utf-8")).hexdigest()})
+    return pack

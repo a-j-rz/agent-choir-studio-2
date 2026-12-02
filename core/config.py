@@ -138,6 +138,26 @@ class OracleConfig(BaseModel):
 ORACLE = OracleConfig(requests_per_turn=3, where_encountered_max_chars=300, concept_max_words=6)
 
 
+# Exa search (Decisions C1, as settled 2026-12-02). Search only: page contents are never requested.
+# Price checked against exa.ai/docs/reference/pricing 2026-12-02 ($7 per 1k, up to 10 results).
+# Re-check before the first live call (H3).
+EXA_SEARCH_URL = "https://api.exa.ai/search"
+EXA_SEARCH_TYPE = "auto"
+EXA_NUM_RESULTS = 10
+EXA_PRICE_PER_REQUEST_USD = 0.007
+
+RESEARCH_MAX_QUERIES = 3          # per run, across all gaps
+RESEARCH_MAX_FETCHES_PER_QUERY = 2
+RESEARCH_MAX_FETCHES = 6
+RESEARCH_MAX_CLAIMS_PER_GAP = 3
+RESEARCH_EXTRACT_MIN_WORDS = 8
+RESEARCH_EXTRACT_MAX_WORDS = 60
+RESEARCH_PAGE_TEXT_MAX_CHARS = 120_000   # ~30k tokens; cut with a visible marker
+RESEARCH_FETCH_MAX_BYTES = 5_000_000
+RESEARCH_FETCH_TIMEOUT_S = 20
+RESEARCH_MAX_ROUND_TRIPS = 12
+
+
 class CallsConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
