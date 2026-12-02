@@ -251,11 +251,18 @@ def render(card) -> str:
     strip = (f'<button type="button" class="strip" data-m="independence" aria-pressed="false">'
              f'<strong>Independence</strong><span>{e(ind["display"])}</span>'
              f'<span class="st st-{colour(ind)}">{e(ind["status_word"])}</span></button>')
-    ans = f["answer"]
-    answer = (f'<h2>Quality: yours to judge <span class="chip">{e(ans["disposition"])}</span></h2>'
-              f'<p class="a"><span class="lead">A:</span>{e(ans["answer"])}</p>' if ans else
-              '<h2>Quality: yours to judge</h2><p class="a"><span class="lead">A:</span>'
-              'No Editor answer in this run.</p>')
+    ans, host = f["answer"], f.get("host_answer")
+    if ans:
+        answer = (f'<h2>Quality: yours to judge <span class="chip">{e(ans["disposition"])}</span>'
+                  f'</h2><p class="a"><span class="lead">A:</span>{e(ans["answer"])}</p>')
+    elif host:  # the Host ended the run itself: its own words, no disposition chip
+        answer = (f'<h2>{e(host["label"])}</h2>'
+                  f'<p class="a"><span class="lead">A:</span>{e(host["text"])}</p>'
+                  + (f'<p class="asked">Suggested question: "{e(host["suggested_question"])}"</p>'
+                     if host.get("suggested_question") else ""))
+    else:
+        answer = ('<h2>Quality: yours to judge</h2><p class="a"><span class="lead">A:</span>'
+                  'No Editor answer in this run.</p>')
     inputs = "".join(
         f"<p>Input · {e(name)}: {e(ref['file'])} · <code>{e(ref['sha256'])}</code>"
         + (f" · {e(ref['used'])}" if ref.get("used") else "") + "</p>"

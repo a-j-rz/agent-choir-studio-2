@@ -252,6 +252,29 @@ def editor_answer(run_dir: Path, events) -> dict[str, Any] | None:
             "answer": parsed["synthesis"]["answer"]}
 
 
+HOST_ANSWER_LABELS = {"answered_directly": "Answered directly by the Host",
+                      "reframed": "Reframed by the Host", "rejected": "Rejected by the Host"}
+
+
+def host_answer(events) -> dict[str, Any] | None:
+    """What the Host said when it ended the run itself: its direct answer (from run_complete),
+    or, for a reframed or rejected question, its explanation and any suggested question (from
+    host_triage). None for any other outcome."""
+    done = _first(events, "run_complete")
+    outcome = (done or {}).get("payload", {}).get("host_outcome")
+    if outcome not in HOST_ANSWER_LABELS:
+        return None
+    if outcome == "answered_directly":
+        text, suggested = done["payload"].get("answer"), None
+    else:
+        triage = ((_first(events, "host_triage") or {}).get("payload") or {}).get("triage") or {}
+        text, suggested = triage.get("explanation"), triage.get("suggested_question")
+    if not text:
+        return None
+    return {"outcome": outcome, "label": HOST_ANSWER_LABELS[outcome], "text": text,
+            "suggested_question": suggested}
+
+
 # ---------------------------------------------------------------- the run cluster
 
 
@@ -595,10 +618,11 @@ def measure_challenges(events, facts) -> dict[str, Any]:
     turns = _ring_turns(events)
     if not turns:
         return _not("challenges", "Challenges", "inner", "no ring turn after round 1")
-    rows, challenges, questions = [], 0, 0
+    rows, challenges, questions, disagrees = [], 0, 0, 0
     for e in turns:
         t, rnd = e["payload"]["turn"], str(e["payload"]["round"])
         for s in t["stances"]:
+            disagrees += s["relation"] == "disagrees"
             rows.append([rnd, e["figure"], f"stance: {s['relation']} → {s['to']}", s["quote"]])
         for c in t["challenges"]:
             challenges += 1
@@ -614,7 +638,8 @@ def measure_challenges(events, facts) -> dict[str, Any]:
                     value=raised, share=raised / len(turns), status="signal",
                     breakdown={"columns": ["Round", "Figure", "Object", "Quote"], "rows": rows,
                                "after": []},
-                    extra={"challenges": challenges, "questions": questions})
+                    extra={"challenges": challenges, "questions": questions,
+                           "disagrees": disagrees})
 
 
 def measure_independence(convergence) -> dict[str, Any]:
@@ -721,6 +746,21 @@ def _check_run(data: dict[str, Any] | None, facts: dict[str, Any], label: str,
                             "events.jsonl" + (f" (up to seq {upto})" if upto is not None else ""))
 
 
+def deliberation_centre(challenges: dict[str, Any]) -> list[str]:
+    """The deliberation cluster's headline. "No contest" only when the ring raised no challenge,
+    no direct question and no disagreeing stance; otherwise the counts. Never "None": a run with
+    no topology, or no ring turn, reads "not assessed"."""
+    if challenges["status"] == "not_in_topology":
+        return ["not in this topology", ""]
+    if challenges["status"] == "not_assessed":
+        return ["not assessed", ""]
+    c, q, d = challenges["challenges"], challenges["questions"], challenges["disagrees"]
+    if c + q + d == 0:
+        return ["No contest", ""]
+    line = f"{c} challenges · {d} disagrees"
+    return [line + (f" · {q} questions" if q else ""), ""]
+
+
 def build_scorecard(run_dir: Path, detective: Path | None = None,
                     convergence: Path | None = None,
                     model_pass: Path | None = None) -> dict[str, Any]:
@@ -773,7 +813,8 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
         statements.append(STATEMENTS["not_yet"])
     return {
         "rules_version": RULES_VERSION,
-        "facts": {**facts, "answer": editor_answer(run_dir, events)},
+        "facts": {**facts, "answer": editor_answer(run_dir, events),
+                  "host_answer": host_answer(events)},
         "inputs": {"run": {"file": "events.jsonl", "run_id": facts["run_id"],
                            "sha256": facts["events_sha256"]},
                    "detective": det_ref, "convergence": conv_ref, "model_pass": mp_ref},
@@ -794,9 +835,7 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
                        "Detective by the share of turns audited.")},
             {"key": "deliberation", "title": "The deliberation",
              "subtitle": "How they argued", "measures": deliberation,
-             "centre": (["not in this topology", ""] if challenges["status"] == "not_in_topology"
-                        else ["No contest", ""] if challenges.get("value") == 0
-                        else [str(challenges.get("value", "—")), "challenges and questions"]),
+             "centre": deliberation_centre(challenges),
              "fills": ("Steering fills by the Host's score out of 10, the tick at the threshold; "
                        "stop votes and challenges by their share of ring turns.")},
         ],

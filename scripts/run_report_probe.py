@@ -19,6 +19,11 @@ temporary folder. --list writes test 13's per-run statuses (every run with run_c
     12  the reports page: newest first, every target exists, --all byte-identical to alone
     14  live runs only: a probe-style trace is excluded; a live failed run is listed, marked
     15  inputs given by absolute path: no absolute path or home-directory segment in the HTML
+    16  a run the Host ended itself shows the Host's words, led "A:", labelled by its outcome
+        (answered directly, reframed, rejected), with no disposition chip
+    17  a run with no topology: the deliberation centre reads "not assessed", never "None"
+    18  the deliberation centre counts disagreement: 5f55 → "0 challenges · 1 disagrees"; 7893
+        → "No contest"; the Challenges measure itself is unchanged
     13  every local trace with run_complete renders, in both topologies
 """
 
@@ -41,6 +46,10 @@ RESCORE = TRACES_DIR / "detective-replay-20261201T181833064320Z" / "rescore.json
 DET = REPLAY_61 / "20261201T133231Z-7893.detective.json"
 CONV = REPLAY_61 / "20261201T133231Z-7893.convergence.json"
 HUB = TRACES_DIR / "20261130T150207Z-0fe6"
+DIRECT = TRACES_DIR / "20261202T135947Z-2298"  # live; the Host answered directly
+REFRAMED = TRACES_DIR / "20261126T174125Z-2768"  # live; the Host reframed the question
+REJECTED = TRACES_DIR / "20261125T174216Z-65b6"  # a host_probe trace (no live run was rejected)
+DISAGREES = TRACES_DIR / "20261202T140713Z-5f55"  # live ring: one disagrees stance, no challenge
 COPY_FILES = ("events.jsonl", "summary.json", "editor_output.json", "editor_input.json",
               "ring.json", "baseline.json")
 COMPOSITE = re.compile(r"overall|composite|grade|aggregate|quality|total_score|run_score|"
@@ -49,7 +58,8 @@ COMPOSITE = re.compile(r"overall|composite|grade|aggregate|quality|total_score|r
 MEASURE_OWN = {"run_cost_usd", "detective_cost_usd", "duration_s", "waiting_s", "waits",
                "cast_size", "counts", "unanchored", "method", "cited", "never_opened",
                "outside", "turns_audited", "hard", "soft", "catch_line", "threshold",
-               "threshold_share", "topology", "ring_turns", "challenges", "questions"}
+               "threshold_share", "topology", "ring_turns", "challenges", "questions",
+               "disagrees"}
 
 
 def statuses(card) -> list[tuple[str, str]]:
@@ -245,6 +255,47 @@ def offline(list_file: Path | None) -> int:
     case("15 inputs by absolute path: no absolute path, no home-directory segment",
          not leaks and all(f"{p.name} · <code>" in abs_html for p in absolute.values()),
          f"{len(leaks)} leak(s)")
+
+    # 16: the Host's own words when it ended the run
+    import html as html_lib
+    seen = {}
+    for name, run, label in (("direct", DIRECT, "Answered directly by the Host"),
+                             ("reframed", REFRAMED, "Reframed by the Host"),
+                             ("rejected", REJECTED, "Rejected by the Host")):
+        c = sc.build_scorecard(run)
+        page = rr.render(c)
+        host = c["facts"]["host_answer"]
+        answer = page[page.index('<section class="answer">'):page.index("</section>",
+                                                                       page.index('<section class="answer">'))]
+        seen[name] = (host is not None and host["label"] == label
+                      and f"<h2>{label}</h2>" in answer
+                      and f'<span class="lead">A:</span>{html_lib.escape(host["text"], quote=True)}'
+                      in answer
+                      and 'class="chip"' not in answer and "Quality: yours to judge" not in answer
+                      and "No Editor answer" not in answer)
+    direct_text = sc.load_events(DIRECT)[-1]["payload"]["answer"]
+    case("16 the Host's answer or explanation, labelled by outcome, no chip",
+         all(seen.values()) and sc.build_scorecard(DIRECT)["facts"]["host_answer"]["text"]
+         == direct_text, str(seen))
+
+    # 17: no "None" in the centre
+    c = sc.build_scorecard(DIRECT)
+    page = rr.render(c)
+    centres = [cl["centre"] for cl in c["clusters"]]
+    case("17 no topology: the deliberation centre reads not assessed, never None",
+         c["facts"]["topology"] is None and centres[2] == ["not assessed", ""]
+         and ">None<" not in page and "None" not in " ".join(sum(centres, [])), str(centres))
+
+    # 18: disagreement in the centre; the Challenges measure unchanged
+    rows18 = {}
+    for name, run in (("5f55", DISAGREES), ("7893", RUN)):
+        c = sc.build_scorecard(run)
+        m = c["clusters"][2]["measures"][2]
+        rows18[name] = (c["clusters"][2]["centre"][0], m["display"], m["status"], m["rule"])
+    case("18 the centre counts disagreement; the Challenges measure unchanged",
+         rows18["5f55"][0] == "0 challenges · 1 disagrees" and rows18["7893"][0] == "No contest"
+         and all(r[1:] == ("No contest", "signal", sc.RULES["challenges"])
+                 for r in rows18.values()), str(rows18))
 
     # 13
     tally: Counter = Counter()
