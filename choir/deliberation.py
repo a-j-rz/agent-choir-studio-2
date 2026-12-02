@@ -11,14 +11,22 @@ Interactive (5e; Decisions K8, J7), the run pauses for the asker: a clarifying q
 correction boundary (always, before any figure turn; unattended it is recorded auto_accepted),
 and, when call 1's posture is normative or mixed and the Choir is about to run, "Before we go on,
 what do you think?". The view is recorded in the trace only: no seat reads it in Phase 5 (K8).
+
+The Detective (6f.5; C4, L13) is the last step of every run that reaches a valid Editor output,
+in both topologies: choir.detective_step. A run with nothing to audit (it ended at the Host, the
+Choir hard-failed, the Editor's output was invalid, or anything else failed first) gets one
+detective_skipped event with the reason, and fails or returns exactly as before.
 """
 
 from pathlib import Path
 from typing import Any
 
-from choir.editor import run_editor, run_ring_editor
+from choir.detective_step import detective_step, skip
+from choir.editor import EditorInvalid, run_editor, run_ring_editor
+from choir.hub_and_spoke import ChoirHardFail
 from choir.hub_and_spoke import hub_and_spoke
 from choir.token_ring import token_ring
+from core import pause
 from core.pause import ask_user
 from core.trace import RunTrace
 from epistemic import horizon
@@ -53,11 +61,42 @@ VIEW_QUESTION = "Before we go on, what do you think?"
 
 async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
                            interactive: bool = False) -> dict[str, Any]:
+    try:
+        returned, audit = await _deliberate(trace, question, condition, interactive)
+    except pause.RunAborted:  # an abort stays an abort: no Detective step and no skip
+        raise
+    except Exception as error:  # nothing to audit; the run fails as it always did
+        skip(trace, _skip_reason(error))
+        raise
+    if not audit:
+        skip(trace, f"the run ended at the Host (outcome {returned.get('host_outcome')})")
+        return returned
+    try:  # after the Editor; a Detective failure never fails the run (L13)
+        await detective_step(trace)
+    except pause.RunAborted:
+        raise
+    except Exception as error:  # the step guards its own parts; this is anything they missed
+        trace.emit("detective_error", "detective", {"stage": "step", "error": repr(error)})
+    return returned
+
+
+def _skip_reason(error: Exception) -> str:
+    if isinstance(error, EditorInvalid):
+        return "the Editor's output is invalid"
+    if isinstance(error, ChoirHardFail):
+        return "the Choir hard-failed"
+    return f"the run failed before a valid Editor output ({type(error).__name__})"
+
+
+async def _deliberate(trace: RunTrace, question: str, condition: str,
+                      interactive: bool) -> tuple[dict[str, Any], bool]:
+    """The run as before 6f.5. Returns (what run_complete carries, whether there is a valid
+    Editor output to audit)."""
     horizon_preflight()
     ask = (lambda kind, payload: ask_user(trace, kind, payload)) if interactive else None
     decision = await host_decide(trace, question, ask=ask, boundary=True)
     if decision.choir_input is None:
-        return decision.returned
+        return decision.returned, False
     scoring = decision.scored.scoring
     cast = list(decision.cast.record.output.selected)
     if ask is not None and decision.triaged.output.factual_posture in ("normative", "mixed"):
@@ -66,8 +105,8 @@ async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
     if scoring.topology == "token_ring":
         ring = await token_ring(trace, decision.choir_input, cast, condition)
         editor = await run_ring_editor(trace, decision.choir_input, decision.record, ring, names)
-        return {**decision.returned, "choir": ring.summary, "editor": editor}
+        return {**decision.returned, "choir": ring.summary, "editor": editor}, True
     choir = await hub_and_spoke(trace, decision.choir_input, cast, condition)
     editor = await run_editor(trace, decision.choir_input, decision.record, choir, names,
                               degraded=choir.summary["run_outcome"] == "degraded")
-    return {**decision.returned, "choir": choir.summary, "editor": editor}
+    return {**decision.returned, "choir": choir.summary, "editor": editor}, True

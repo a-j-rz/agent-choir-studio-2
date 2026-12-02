@@ -68,8 +68,32 @@ def sha256_file(path: Path) -> str:
 
 
 def load_events(run_dir: Path) -> list[dict[str, Any]]:
-    with (run_dir / "events.jsonl").open(encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
+    return events_prefix(run_dir)[0]
+
+
+def events_prefix(run_dir: Path, upto_seq: int | None = None
+                  ) -> tuple[list[dict[str, Any]], int | None, str]:
+    """(events, last seq read, SHA-256 of exactly the lines read) (6f.5).
+
+    A live run's events.jsonl keeps growing after the Detective reads it, so a report hashes
+    the prefix it read, not the file. Only complete lines are read. With upto_seq, reading stops
+    after that event. Without it, every complete line is read, so on a finished trace the hash
+    equals the whole file's: a replayed report's events_sha256 means the same thing."""
+    data = Path(run_dir, "events.jsonl").read_bytes()
+    data = data[:data.rfind(b"\n") + 1]
+    events, end, last = [], 0, None
+    for line in data.splitlines(keepends=True):
+        end += len(line)
+        if not line.strip():
+            continue
+        event = json.loads(line)
+        events.append(event)
+        last = event["seq"]
+        if upto_seq is not None and last == upto_seq:
+            break
+    if upto_seq is not None and last != upto_seq:
+        raise ValueError(f"{Path(run_dir).name}: no event with seq {upto_seq} in events.jsonl")
+    return events, last, hashlib.sha256(data[:end]).hexdigest()
 
 
 def load_ring(run_dir: Path) -> dict[str, Any] | None:
@@ -308,12 +332,15 @@ def _figure_turn_report(turn, checked, notices) -> dict[str, Any]:
     return entry
 
 
-def build_report(run_dir: Path, model_pass: dict[str, Any] | None = None) -> dict[str, Any]:
+def build_report(run_dir: Path, model_pass: dict[str, Any] | None = None,
+                 after: str | None = None) -> dict[str, Any]:
     """model_pass: choir.detective_model's section, or None when the pass did not run. Its
-    findings are soft and never touch the hard count; `soft` counts them only when it ran."""
+    findings are soft and never touch the hard count; `soft` counts them only when it ran.
+    after: set inside a live run (6f.5), the stage audited, e.g. "editor_output". The run has
+    no status yet, so none is stated; the events read are named by seq and hashed."""
     run_dir = Path(run_dir)
     ran = model_pass is not None and model_pass.get("status") == "ok"
-    events = load_events(run_dir)
+    events, upto_seq, events_sha = events_prefix(run_dir)
     ring = load_ring(run_dir)
     topology = topology_of(events, ring)
     cast = cast_of(events, ring)
@@ -379,9 +406,10 @@ def build_report(run_dir: Path, model_pass: dict[str, Any] | None = None) -> dic
         "schema_version": SCHEMA_VERSION,
         "run": {"run_id": events[0]["run_id"] if events else run_dir.name,
                 "topology": topology, "cast": cast, "status": status, "outcome": outcome,
-                "events_sha256": sha256_file(run_dir / "events.jsonl"),
+                "events_sha256": events_sha, "events_upto_seq": upto_seq,
                 "ring_sha256": sha256_file(run_dir / "ring.json") if ring is not None else None,
-                "method_version": METHOD_VERSION},
+                "method_version": METHOD_VERSION,
+                **({"status": None, "audited_after": after} if after else {})},
         "figures": figures,
         "unassigned_registry_notices": orphan_notices,
         "run_level": {

@@ -6,7 +6,9 @@
     python -m scripts.run_deliberation --auto "<question>"   # live, unattended: no pause
 
 It adds no run logic: a live run is choir.deliberation.deliberation_run (condition A) through
-core.runner.relay, as host_probe runs host_run. --prepare and --check make no model calls and
+core.runner.relay, as host_probe runs host_run. A run that reaches a valid Editor output ends
+with the Detective (6f.5). After the relay ends, the run report is rendered from the run folder
+alone to traces/<run_id>/report.html, and its path printed. --prepare and --check make no model calls and
 write no trace; they need the embedding model in the local Hugging Face cache (vector_probe
 --download). --check is the guard before any paid call: the Horizon pre-flight, then, for every
 built figure, the exact load a run's lane makes (allow_build=False). A live run is one run,
@@ -206,9 +208,29 @@ async def live(question: str, interactive: bool = True) -> int:
     editor_invalid = any(e.type == "editor_invalid" for e in events)
     print(f"editor       {notes.get('disposition') or ('invalid' if editor_invalid else 'did not run')}")
     print(f"calls        {len(trips)} · estimated cost ${sum(t['est_cost_usd'] for t in trips):.6f}")
+    for e in events:
+        if e.type == "detective_report":
+            print(f"detective    model_pass {e.payload['model_pass']} · hard {e.payload['hard']} · "
+                  f"soft {e.payload['soft']} · {e.payload['file']}")
+        elif e.type in ("detective_skipped", "detective_error", "convergence_report"):
+            print(f"detective    {e.type} · " + json.dumps(e.payload, ensure_ascii=False)[:160])
     print(f"last event   {events[-1].type}")
     print(f"trace: traces/{run_id}")
+    print(f"report       {render_report(run_id)}")
     return 0 if events[-1].type == "run_complete" else 1
+
+
+def render_report(run_id: str) -> str:
+    """The run report, rendered after the relay has ended: finish() has written summary.json,
+    so the trace is final (6f.5). From the run folder alone, with no flags. Returns the report's
+    path relative to the repo, or why it was not rendered."""
+    from scripts.run_report import render_run
+    run_dir = TRACES_DIR / run_id
+    try:
+        (run_dir / "report.html").write_text(render_run(run_dir), encoding="utf-8")
+    except Exception as error:  # noqa: BLE001 — a report failure never changes the run
+        return f"not rendered: {error!r}"
+    return f"traces/{run_id}/report.html"
 
 
 def main():

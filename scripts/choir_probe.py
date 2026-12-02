@@ -29,6 +29,7 @@ import numpy as np
 import openai
 
 import choir.deliberation as deliberation
+import choir.detective_input as detective_input
 import choir.editor as editor
 import choir.oracle as oracle
 import core.llm as llm
@@ -137,6 +138,19 @@ def fake_load_figure(figure_id, model, allow_build=True):
                         "meta": {"chunks_sha256": f"probe-{figure_id}"},
                         "cache": {"status": "hit"}},
             "cache": {"status": "hit"}}
+
+
+def fake_chunks(figure_id):
+    """The fake figure's chunks as the Detective's input compiler reads them (6f.5): the same
+    ids and text fake_load_figure serves, and a stand-in file hash."""
+    chunks = {f"{PREFIX[figure_id]}-{i:03d}": {"chunk_id": f"{PREFIX[figure_id]}-{i:03d}",
+                                               "locator": f"{i}", "text": passage_text(figure_id, i)}
+              for i in range(1, 7)}
+    return chunks, f"probe-{figure_id}"
+
+
+# The Detective's canned output (6f.5): valid, nothing found. Probes that need more script it.
+DETECTIVE_OUTPUT = {"findings": [], "bridges": [], "ledger": []}
 
 
 def fake_load_context(figure_id):
@@ -452,6 +466,8 @@ class FakeResponses:
             fid = next(f for f, n in NAMES.items() if n == author)
         elif fmt == "oracle_answer":
             fid = "oracle"
+        elif fmt == "detective_output":
+            fid = "detective"  # so a case can script its errors and delay (6f.5)
         elif fmt in ("editor_output", "editor_ring_output"):
             fid = "editor"
             if EDITOR_LIVE is not None and fmt == "editor_output":
@@ -478,6 +494,8 @@ class FakeResponses:
         elif fmt == "editor_ring_output":
             output = [message(ring_editor_output(request["input"][0]["content"],
                                                  SCENARIO.editor))]
+        elif fmt == "detective_output":  # 6f.5: every run with a valid Editor ends with it
+            output = [message(DETECTIVE_OUTPUT)]
         else:
             output = figure_script(SCENARIO.figure.get(fid, "clean"), fid, trip)
         return FakeRaw({"output": output}, request)
@@ -593,7 +611,9 @@ async def case_1():
             check(re.match(rf"^\d{{4}}-{lane}-(figure|oracle)-", name) is not None,
                   f"raw name {name}", misses)
         else:
-            check(re.match(r"^\d{4}-(host|editor)-", name) is not None, f"raw name {name}",
+            # run-level seats: the Host, the Editor and (6f.5) the Detective
+            check(re.match(r"^\d{4}-(host|editor|detective)-", name) is not None,
+                  f"raw name {name}",
                   misses)
     labels = [e.figure for e in events if e.figure]
     switches = sum(1 for a, b in zip(labels, labels[1:]) if a != b)
@@ -1218,6 +1238,7 @@ def install_fakes():
     patches = [(llm, "_client", FAKE_CLIENT), (hybrid, "load_figure", fake_load_figure),
                (oracle, "load_context", fake_load_context),
                (deliberation, "horizon_preflight", lambda: None),
+               (detective_input, "_chunks", fake_chunks),
                (vectors, "get_model", lambda: MODEL)]
     saved = [(obj, name, getattr(obj, name)) for obj, name, _ in patches]
     for obj, name, value in patches:

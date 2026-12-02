@@ -23,6 +23,9 @@ BASELINE_FILE = "baseline.json"
 EDITOR_INPUT_FILE = "editor_input.json"
 EDITOR_OUTPUT_FILE = "editor_output.json"
 EDITOR_AUDIT_FILE = "editor_audit_output.json"  # the split Editor's audit call (6e)
+DETECTIVE_INPUT_FILE = "detective_input.json"  # the Detective step's compiled input (6f.5)
+DETECTIVE_FILE = "detective.json"  # the Detective's report (6f.5; L13)
+CONVERGENCE_FILE = "convergence.json"  # voice convergence (6f.5; L10)
 RING_FILE = "ring.json"
 
 # summary.json's own shape version, separate from the event schema (core.events).
@@ -141,6 +144,18 @@ class RunTrace:
     def write_editor_audit_output(self, data: bytes) -> tuple[str, str]:
         """Write the split Editor's audit output, exactly these bytes, once (6e; Decisions L11)."""
         return self._write_once(EDITOR_AUDIT_FILE, data)
+
+    def write_detective_input(self, data: bytes) -> tuple[str, str]:
+        """Write the Detective's compiled input, exactly these bytes, once (6f.5)."""
+        return self._write_once(DETECTIVE_INPUT_FILE, data)
+
+    def write_detective(self, data: bytes) -> tuple[str, str]:
+        """Write detective.json, exactly these bytes, once (6f.5)."""
+        return self._write_once(DETECTIVE_FILE, data)
+
+    def write_convergence(self, data: bytes) -> tuple[str, str]:
+        """Write convergence.json, exactly these bytes, once (6f.5)."""
+        return self._write_once(CONVERGENCE_FILE, data)
 
     def annotate(self, key: str, value: Any) -> None:
         """Record a run-level fact (e.g. an experimental condition) for summary.json.

@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any
 
 from choir.contribution import Contribution
-from choir.detective import (ANSWERED, cast_of, load_events, load_ring, segment_turns,
+from choir.detective import (ANSWERED, cast_of, events_prefix, load_ring, segment_turns,
                              topology_of, turn_status)
 from choir.editor import serialise as editor_serialise
 from choir.ring_turn import RingTurn
@@ -131,9 +131,12 @@ def _editor_answer(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any
     return {k: synthesis[k] for k in ANSWER_FIELDS}
 
 
-def build_detective_input(run_dir: Path) -> dict[str, Any]:
+def build_detective_input(run_dir: Path, upto_seq: int | None = None) -> dict[str, Any]:
+    """upto_seq (6f.5): read events only up to this seq, as a live run's Detective step does,
+    and record it, so the same input can be compiled again from the finished trace. Without it
+    the whole file is read and the bytes are exactly as before 6f.5."""
     run_dir = Path(run_dir)
-    events = load_events(run_dir)
+    events, _, events_sha = events_prefix(run_dir, upto_seq)
     ring = load_ring(run_dir)
     topology = topology_of(events, ring)
     cast = cast_of(events, ring)
@@ -219,12 +222,13 @@ def build_detective_input(run_dir: Path) -> dict[str, Any]:
         "provenance": {
             "schema_version": SCHEMA_VERSION, "run_id": events[0]["run_id"],
             "topology": topology,
-            "events_sha256": hashlib.sha256((run_dir / "events.jsonl").read_bytes()).hexdigest(),
+            "events_sha256": events_sha,
+            **({} if upto_seq is None else {"upto_seq": upto_seq}),
             "chunks_sha256": chunk_shas},
     }
     check_forbidden(doc)
     return doc
 
 
-def compile_detective_input(run_dir: Path) -> bytes:
-    return serialise(build_detective_input(run_dir))
+def compile_detective_input(run_dir: Path, upto_seq: int | None = None) -> bytes:
+    return serialise(build_detective_input(run_dir, upto_seq))

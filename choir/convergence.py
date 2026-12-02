@@ -32,7 +32,7 @@ from typing import Any, Callable
 import numpy as np
 
 from choir.contribution import Contribution
-from choir.detective import load_events, sha256_file, topology_of, cast_of, load_ring
+from choir.detective import events_prefix, sha256_file, topology_of, cast_of, load_ring
 from choir.ring import said_fields
 from choir.ring_turn import RingTurn
 from retrieval.bm25 import tokenise
@@ -46,6 +46,23 @@ PLACES = 6
 NO_EDITOR_INPUT = "no editor_input.json in this trace: no cited passage text"
 
 Embedder = Callable[[list[str]], np.ndarray]
+
+
+def embedder_name() -> str:
+    """How the real embedder is recorded in a report: the pinned model, passages mode."""
+    from core.config import EMBEDDING
+    return f"{EMBEDDING.model_id}@{EMBEDDING.revision[:12]} (passages, no instruction)"
+
+
+def passages_embedder(model) -> Embedder:
+    """Texts embedded exactly as passages are (retrieval.vectors.embed_passages), with a model
+    already loaded. Call it only on the model's one owner thread (K9)."""
+    from retrieval import vectors
+
+    def embed(texts):
+        chunks = [{"chunk_id": f"text-{i}", "locator": "-", "text": t} for i, t in enumerate(texts)]
+        return vectors.embed_passages(model, chunks)
+    return embed
 
 
 def trigrams(text: str) -> set[tuple[str, str, str]]:
@@ -97,7 +114,8 @@ def passage_texts(run_dir: Path) -> dict[str, dict[str, str]] | None:
     if not path.is_file():
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
-    return {f["figure_id"]: {p["passage_id"]: p["text"] for p in f["cited_passages"]
+    # A failed figure's entry (a degraded run) has no cited_passages.
+    return {f["figure_id"]: {p["passage_id"]: p["text"] for p in f.get("cited_passages", [])
                              if p.get("text")}
             for f in data["figures"]}
 
@@ -180,7 +198,8 @@ def snapshot(picked: dict[str, tuple[int, Any]], question: set, texts, embedder)
 
 def measure(run_dir: Path, embedder: Embedder, embedder_name: str = "injected") -> dict[str, Any]:
     run_dir = Path(run_dir)
-    events = load_events(run_dir)
+    # The prefix read, named and hashed (6f.5): inside a live run events.jsonl keeps growing.
+    events, upto_seq, events_sha = events_prefix(run_dir)
     ring = load_ring(run_dir)
     topology = topology_of(events, ring)
     cast = cast_of(events, ring)
@@ -201,7 +220,7 @@ def measure(run_dir: Path, embedder: Embedder, embedder_name: str = "injected") 
         "schema_version": SCHEMA_VERSION,
         "run": {"run_id": events[0]["run_id"] if events else run_dir.name,
                 "topology": topology, "cast": cast,
-                "events_sha256": sha256_file(run_dir / "events.jsonl"),
+                "events_sha256": events_sha, "events_upto_seq": upto_seq,
                 "editor_input_sha256": (sha256_file(run_dir / "editor_input.json")
                                         if texts is not None else None),
                 "method_version": METHOD_VERSION},

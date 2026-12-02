@@ -14,7 +14,6 @@ from pathlib import Path
 import sys
 
 from choir import convergence, detective
-from core.config import EMBEDDING
 from retrieval import vectors
 from scripts.detective import ReplayRefused, check_out, default_out, write_replay
 
@@ -22,12 +21,7 @@ from scripts.detective import ReplayRefused, check_out, default_out, write_repla
 def local_embedder():
     """The pinned model, every B4 setting asserted; texts embedded exactly as passages are."""
     model, _ = vectors.load_model()
-
-    def embed(texts):
-        chunks = [{"chunk_id": f"text-{i}", "locator": "-", "text": t} for i, t in enumerate(texts)]
-        return vectors.embed_passages(model, chunks)
-
-    return embed, f"{EMBEDDING.model_id}@{EMBEDDING.revision[:12]} (passages, no instruction)"
+    return convergence.passages_embedder(model), convergence.embedder_name()
 
 
 def summary(report: dict, path: Path) -> str:

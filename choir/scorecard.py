@@ -200,8 +200,9 @@ def run_facts(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any]:
     summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
     done = [e for e in events if e["type"] in ("run_complete", "run_failed", "run_aborted")]
     end = done[-1] if done else None
-    status = {"run_complete": "complete", "run_failed": "failed",
-              "run_aborted": "aborted"}.get(end["type"] if end else "", summary.get("status"))
+    # The run's status comes from summary.json only (6f.5): finish() writes it once the trace is
+    # final. A report built inside the run states none.
+    status = summary.get("status")
     complete = (end or {}).get("payload", {}) if end and end["type"] == "run_complete" else {}
     choir = complete.get("choir") or {}
     record = (_first(events, "host_decision_record") or {}).get("payload", {})
@@ -266,21 +267,30 @@ def measure_cost(events, model_pass) -> dict[str, Any]:
             by_role.setdefault(e["role"], []).append(e["payload"])
     seats = [("host", "Host"), ("figure", "Figures"), ("oracle", "Oracle"),
              ("editor", "Editor")]
-    seats += [(r, r.capitalize()) for r in sorted(by_role) if r not in dict(seats)]
+    seats += [(r, r.capitalize()) for r in sorted(by_role)
+              if r not in dict(seats) and r != "detective"]
     rows, run_cost = [], 0.0
     for role, label in seats:
         trips = by_role.get(role, [])
         cost = sum(t["est_cost_usd"] for t in trips)
         run_cost += cost
         rows.append([label, f"${cost:.6f}", f"{_calls(trips)} call(s), {len(trips)} round trip(s)"])
+    # The Detective once (6f.5). In a run that made the call itself, its round trips are the
+    # run's own and counted from events; the model pass's usage is that same call, never added.
+    # A replayed pass (no detective round trip in the run) adds its usage, in its own row.
     detective_cost = None
+    own = by_role.get("detective", [])
     usage = (model_pass or {}).get("usage") or {}
-    if model_pass is not None and usage.get("cost_usd") is not None:
+    if own:
+        detective_cost = sum(t["est_cost_usd"] for t in own)
+        rows.append(["Detective", f"${detective_cost:.6f}",
+                     f"{_calls(own)} call(s), {len(own)} round trip(s), in this run"])
+    elif model_pass is not None and usage.get("cost_usd") is not None:
         detective_cost = usage["cost_usd"]
-        rows.append(["Detective (model pass)", f"${detective_cost:.6f}",
+        rows.append(["Detective (model pass, replayed)", f"${detective_cost:.6f}",
                      f"{usage.get('round_trips', 1)} call(s)"])
     else:
-        rows.append(["Detective (model pass)", "—", "not given"])
+        rows.append(["Detective", "—", "no call"])
     total = run_cost + (detective_cost or 0.0)
     share, over = cost_share(total)
     display = f"${total:.4f}" + (" over scale" if over else "")
@@ -327,6 +337,11 @@ def stages(events, facts) -> list[dict[str, Any]]:
         out.append({"stage": label, "from": start, "to": end})
         start = end
     tail = "Editor" if _first(events, "editor_bound") else "End"
+    detective = next((e for e in events if e["role"] == "detective"
+                      and e["type"] != "detective_skipped"), None)
+    if detective is not None:  # the Detective's step, from its first event to the run's end
+        out.append({"stage": tail, "from": start, "to": _ts(detective["ts"])})
+        start, tail = _ts(detective["ts"]), "Detective"
     out.append({"stage": tail, "from": start, "to": _ts(facts["ended_at"])})
     return out
 
@@ -678,15 +693,32 @@ def pick_model_pass(data: Any, run_id: str) -> tuple[dict[str, Any] | None, str 
     raise InputMismatch("--model-pass is neither a section, a Detective report nor a rescore.json")
 
 
-def _check_run(data: dict[str, Any] | None, facts: dict[str, Any], label: str) -> None:
+def events_hash_upto(run_dir: Path, upto_seq: int | None) -> str:
+    """The SHA-256 a report's events_sha256 must equal: of events.jsonl's lines up to and
+    including seq upto_seq (6f.5), or of the whole file when a report names no seq (a 6f.1
+    replay)."""
+    from choir.detective import events_prefix
+    if upto_seq is None:
+        return sha256_bytes((Path(run_dir) / "events.jsonl").read_bytes())
+    try:
+        return events_prefix(run_dir, upto_seq)[2]
+    except ValueError as error:
+        raise InputMismatch(str(error)) from None
+
+
+def _check_run(data: dict[str, Any] | None, facts: dict[str, Any], label: str,
+               run_dir: Path) -> None:
     if data is None:
         return
     run = data.get("run", {})
     if run.get("run_id") not in (None, facts["run_id"]):
         raise InputMismatch(f"{label} is for {run.get('run_id')}, not {facts['run_id']}")
-    if run.get("events_sha256") not in (None, facts["events_sha256"]):
+    if run.get("events_sha256") is None:
+        return
+    if run["events_sha256"] != events_hash_upto(run_dir, run.get("events_upto_seq")):
+        upto = run.get("events_upto_seq")
         raise InputMismatch(f"{label} was built from another version of {facts['run_id']}'s "
-                            "events.jsonl")
+                            "events.jsonl" + (f" (up to seq {upto})" if upto is not None else ""))
 
 
 def build_scorecard(run_dir: Path, detective: Path | None = None,
@@ -699,11 +731,12 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
                               else run_dir / "detective.json")
     conv, conv_ref = read_input(convergence if convergence is not None
                                 else run_dir / "convergence.json")
-    _check_run(det, facts, "the Detective report")
-    _check_run(conv, facts, "the convergence report")
+    _check_run(det, facts, "the Detective report", run_dir)
+    _check_run(conv, facts, "the convergence report", run_dir)
     mp_data, mp_ref = read_input(model_pass)
     section, which = pick_model_pass(mp_data, facts["run_id"])
-    if section is None and det is not None and (det.get("model_pass") or {}).get("status") == "ok":
+    if section is None and det is not None and \
+            (det.get("model_pass") or {}).get("status", "not_run") != "not_run":
         section, which, mp_ref = det["model_pass"], "the Detective report's model_pass section", \
             det_ref
     if mp_ref is not None:
@@ -711,11 +744,20 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
     if section is not None and section.get("input_sha256"):
         # The pass must have read this run's own compiled input (6f.3), not a planted copy.
         from choir.detective_input import compile_detective_input
-        compiled = sha256_bytes(compile_detective_input(run_dir))
-        if compiled != section["input_sha256"]:
-            raise InputMismatch(f"the model pass read input {section['input_sha256'][:12]}…, "
-                                f"not this run's compiled input {compiled[:12]}…")
-        mp_ref = {**mp_ref, "input_sha256": compiled, "input_matches_run": True}
+        try:
+            compiled = sha256_bytes(compile_detective_input(
+                run_dir, section.get("input_events_upto_seq")))  # a live pass names its prefix
+        except (OSError, KeyError, ValueError) as error:
+            # Its input cannot be compiled again here (a corpus missing, say), so the pass cannot
+            # be verified: it is not used, and the report says why.
+            mp_ref = {**mp_ref, "input_matches_run": None,
+                      "used": f"not used: its input could not be compiled again ({error!r})"}
+            section = None
+        else:
+            if compiled != section["input_sha256"]:
+                raise InputMismatch(f"the model pass read input {section['input_sha256'][:12]}…, "
+                                    f"not this run's compiled input {compiled[:12]}…")
+            mp_ref = {**mp_ref, "input_sha256": compiled, "input_matches_run": True}
 
     run = [measure_cost(events, section), measure_time(events, facts),
            measure_figures(events, facts)]

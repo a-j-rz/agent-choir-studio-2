@@ -479,7 +479,8 @@ async def case_12():
     check(by_fmt.get("contribution") == {180}, f"figure timeouts {by_fmt.get('contribution')}",
           misses)
     trips = {(e.role, e.payload["timeout_s"]) for e in of(events, "round_trip")}
-    check(trips == {("host", 180), ("figure", 180), ("oracle", 180), ("editor", 600)},
+    check(trips == {("host", 180), ("figure", 180), ("oracle", 180), ("editor", 600),
+                    ("detective", 600)},  # 6f.5: the Detective is every run's last call
           f"round_trip timeout_s {sorted(trips)}", misses)
     calls = summary["config"]["calls"]
     check(calls["timeout_s"] == 180
