@@ -195,9 +195,11 @@ def parse_output(message_texts: list[str]) -> ResearcherOutput:
 
 
 async def research(research_input: ResearchInput, trace, search_backend,
-                   fetch_backend) -> FactPack:
+                   fetch_backend, source_run_id: str | None = None) -> FactPack:
+    """source_run_id: the run whose triage supplied the gaps, when there is one (7a stage 2)."""
     trace.emit("research_input", ROLE, {"input": research_input.model_dump(),
-                                        "machine_label": os.environ.get("MACHINE_LABEL") or None})
+                                        "machine_label": os.environ.get("MACHINE_LABEL") or None,
+                                        "source_run_id": source_run_id})
     tools, handlers, state = bind_research(research_input, trace, search_backend, fetch_backend)
     instructions, items = compose(research_input)
     result = await call_model(role=ROLE, instructions=instructions, input_items=items,

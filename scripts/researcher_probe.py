@@ -27,9 +27,8 @@ from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-# Before any research import: the stand-in must receive this marker, never a real key.
+# --offline sets this before any search: the stand-in must receive the marker, never a real key.
 MARKER = "probe-key-MARKER-7a-not-a-real-key"
-os.environ["EXA_API_KEY"] = MARKER
 
 import research.researcher as researcher  # noqa: E402
 from core.config import RESEARCH_PAGE_TEXT_MAX_CHARS, RESEARCH_FETCH_MAX_BYTES  # noqa: E402
@@ -757,6 +756,7 @@ async def section8():
 
 
 async def main() -> int:
+    os.environ["EXA_API_KEY"] = MARKER  # before any search; offline only
     servers = Servers()
     await section1(servers)
     await section2(servers)
@@ -773,9 +773,261 @@ async def main() -> int:
     return 0 if not FAILURES else 1
 
 
+# ==== stage 2 (BRIEF_7A_STAGE2_LIVE): --list-gaps (no network) and --live ===================
+
+LIVE_MAX_RUNS = 5
+LIVE_MAX_SEARCHES = 15
+LIVE_MAX_OPENAI_USD = 1.00
+LIVE_MAX_EXA_USD = 0.15
+BLIND_DIR = TRACES_DIR / "blind_7a"
+PASSED_KIND = "needs_research"
+EXCLUDED_KINDS = ("user_can_supply", "unknowable")
+
+
+def host_record(run_dir: Path) -> dict | None:
+    with (run_dir / "events.jsonl").open(encoding="utf-8") as f:
+        for line in f:
+            if '"host_decision_record"' in line:
+                event = json.loads(line)
+                if event["type"] == "host_decision_record":
+                    return event["payload"]
+    return None
+
+
+def select_sources(live_only: bool) -> list[dict]:
+    """The fixed rule: finished runs with at least one needs_research gap, most recent first, at
+    most LIVE_MAX_RUNS. live_only adds one mechanical filter: every round trip a live API body
+    (scripts.run_report.liveness, the reports.html rule). Nothing here reads a gap's text."""
+    from collections import Counter
+    from research.factpack import Gap
+    from scripts.run_report import finished_runs, liveness
+    chosen = []
+    for run_dir in finished_runs(TRACES_DIR):
+        record = host_record(run_dir)
+        if record is None:
+            continue
+        triage = record.get("triage") or {}
+        gaps = triage.get("factual_gaps") or []
+        passed = [x for x in gaps if x["kind"] == PASSED_KIND]
+        if not passed:
+            continue
+        kind = liveness(run_dir)
+        if live_only and kind != "live":
+            continue
+        excluded = Counter(x["kind"] for x in gaps if x["kind"] != PASSED_KIND)
+        assert all(x["kind"] == PASSED_KIND for x in passed)  # never another kind
+        assert set(excluded) <= set(EXCLUDED_KINDS), excluded
+        question = triage.get("canonical_question")
+        chosen.append({
+            "source_run": run_dir.name, "liveness": kind, "question": question,
+            "excluded": {k: excluded.get(k, 0) for k in EXCLUDED_KINDS},
+            "input": None if question is None else ResearchInput(
+                canonical_question=question,
+                gaps=[Gap(gap_id=f"G{i}", text=x["gap"]) for i, x in enumerate(passed, 1)])})
+        if len(chosen) == LIVE_MAX_RUNS:
+            break
+    return chosen
+
+
+def list_gaps() -> int:
+    """Counts only: no gap text, no question. A tag marks runs whose canonical questions are
+    identical (A, B, …), so repeats are visible without showing the text."""
+    for live_only, label in ((False, "rule as written (every finished run)"),
+                             (True, "live runs only (reports.html rule)")):
+        chosen = select_sources(live_only)
+        tags: dict[str, str] = {}
+        print(f"\n{label}: {len(chosen)} selected")
+        print(f"  {'source run':<24} {'liveness':<10} {'q':<2} {'passed':>6}  excluded "
+              f"{' · '.join(EXCLUDED_KINDS)}")
+        for c in chosen:
+            tag = tags.setdefault(c["question"] or "", chr(ord("A") + len(tags)))
+            n = 0 if c["input"] is None else len(c["input"].gaps)
+            print(f"  {c['source_run']:<24} {c['liveness']:<10} {tag:<2} {n:>6}  "
+                  f"{c['excluded']['user_can_supply']} · {c['excluded']['unknowable']}"
+                  + ("  (no canonical question: not runnable)" if c["input"] is None else ""))
+    print("\nnetwork calls: 0")
+    return 0
+
+
+async def live_batch(live_only: bool) -> int:
+    from dotenv import load_dotenv
+    from core.config import EXA_PRICE_PER_REQUEST_USD, RESEARCH_MAX_QUERIES
+    load_dotenv()  # MACHINE_LABEL and the keys, into the environment; never printed
+    if os.environ.get("EXA_API_KEY") == MARKER or not os.environ.get("EXA_API_KEY"):
+        print("no Exa key in the environment: no run started")
+        return 1
+    sources = [s for s in select_sources(live_only) if s["input"] is not None]
+    assert len(sources) <= LIVE_MAX_RUNS
+    assert len(sources) * RESEARCH_MAX_QUERIES <= LIVE_MAX_SEARCHES
+    openai_usd = exa_usd = 0.0
+    searches = 0
+    batch = []
+    for n, src in enumerate(sources, 1):
+        if openai_usd > LIVE_MAX_OPENAI_USD or exa_usd > LIVE_MAX_EXA_USD:
+            print(f"ceiling crossed (OpenAI ${openai_usd:.4f}, Exa ${exa_usd:.4f}): batch stopped")
+            break
+
+        async def body(trace, src=src):
+            pack = await researcher.research(src["input"], trace, ExaSearch(), LiveFetch(),
+                                             source_run_id=src["source_run"])
+            return {"gaps": [g.status for g in pack.gaps]}
+
+        run_id, error = None, None
+        try:
+            async for event in relay(body, f"researcher live (7a stage 2) for {src['source_run']}",
+                                     render=lambda e: e):
+                run_id = event.run_id
+                if event.type == "run_failed":
+                    error = event.payload["error"]
+        except Exception as exc:  # recorded; the batch moves on
+            error = error or repr(exc)
+        events = events_of(run_id) if run_id else []
+        trips = [e["payload"] for e in events if e["type"] == "round_trip"]
+        run_searches = sum(e["type"] == "research_query" for e in events)
+        searches += run_searches
+        assert searches <= LIVE_MAX_SEARCHES, searches
+        openai_usd += sum(t["est_cost_usd"] for t in trips)
+        exa_usd += run_searches * EXA_PRICE_PER_REQUEST_USD
+        statuses = [e["payload"].get("http_status") for e in events
+                    if e["type"] == "research_refused" and e["payload"]["reason"] == "search_failed"]
+        fetches = sum(e["type"] == "research_fetch" for e in events)
+        print(f"[{n}/{len(sources)}] {src['source_run']} → traces/{run_id} · "
+              f"{'FAILED ' + error[:80] if error else 'complete'} · trips {len(trips)} · "
+              f"searches {run_searches} · fetches {fetches} · OpenAI ${openai_usd:.4f} · "
+              f"Exa ${exa_usd:.4f} (cumulative)", flush=True)
+        batch.append({"source_run": src["source_run"], "run_id": run_id, "error": error})
+        if any(code in (401, 402) for code in statuses):
+            print(f"Exa HTTP {statuses}: key or credit; batch stopped")
+            break
+    BLIND_DIR.mkdir(parents=True, exist_ok=True)
+    (BLIND_DIR / "batch.json").write_text(json.dumps(batch, indent=2) + "\n", encoding="utf-8")
+    print(live_report(batch))
+    return 0
+
+
+def _domain(url: str, keep: int = 70) -> str:
+    from urllib.parse import urlparse
+    parts = urlparse(url)
+    rest = parts.path + (("?" + parts.query) if parts.query else "")
+    return parts.netloc + (rest if len(parts.netloc + rest) <= keep else rest[:keep - len(parts.netloc)] + "…")
+
+
+def live_report(batch: list[dict]) -> str:
+    """Per-run blocks, the cross-run table and the blind packet (written to traces/blind_7a/)."""
+    import random
+    import secrets
+    import statistics
+    from collections import Counter
+    out, packet_items, durations = [], [], []
+    totals = Counter()
+    fetch_status, rejected_by, gap_status = Counter(), Counter(), Counter()
+    for b in batch:
+        run_id = b["run_id"]
+        if run_id is None:
+            out.append(f"\n=== {b['source_run']}: no trace ({b['error']})")
+            continue
+        run_dir = TRACES_DIR / run_id
+        events = events_of(run_id)
+        summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+        durations.append(summary["duration_s"])
+        first = next(e["payload"] for e in events if e["type"] == "research_input")
+        out += [f"\n=== source run {first['source_run_id']} · traces/{run_id} · "
+                f"machine label {'set' if first['machine_label'] else 'MISSING'}"
+                f" ({first['machine_label']})",
+                f"question: {first['input']['canonical_question']}"]
+        out += [f"  {g['gap_id']}: {g['text']}" for g in first["input"]["gaps"]]
+        results = {e["payload"]["query_id"]: e["payload"] for e in events
+                   if e["type"] == "research_results"}
+        for e in events:
+            p = e["payload"]
+            if e["type"] == "research_query":
+                r = results.get(p["query_id"])
+                out.append(f"  {p['query_id']} {p['gap_id']} {p['query']!r} · "
+                           + (f"{len(r['results'])} results · dropped {r['dropped_fields']} · "
+                              f"rate-limit {r['rate_limit']}" if r else "no results event"))
+            elif e["type"] == "research_refused":
+                out.append(f"    refused {p['tool']} {p['reason']}"
+                           + (f" HTTP {p.get('http_status')}" if p.get("http_status") else "")
+                           + f" {json.dumps(p['arguments'], ensure_ascii=False)[:120]}")
+            elif e["type"] == "research_fetch":
+                fetch_status[p["status"]] += 1
+                out.append(f"    fetch {p['query_id']} {_domain(p['url'])} · {p['status']}"
+                           + (f" ({p['error_class']}{' ' + str(p['http_status']) if p['error_class'] == 'http_status' else ''})"
+                              if p.get("error_class") else "")
+                           + f" · {p['byte_count']} bytes · truncated {p['truncated']}")
+            elif e["type"] == "research_invalid":
+                out.append(f"  RESEARCH INVALID: {p['reasons']} {json.dumps(p['detail'], ensure_ascii=False)[:300]}")
+            elif e["type"] == "run_failed":
+                out.append(f"  RUN FAILED: {p['error'][:300]}")
+        pack = next((e["payload"]["pack"] for e in events if e["type"] == "fact_pack"), None)
+        if pack:
+            for gap in pack["gaps"]:
+                gap_status[gap["status"]] += 1
+                out.append(f"  {gap['gap_id']} {gap['status']}")
+                for c in gap["accepted"]:
+                    totals["accepted"] += 1
+                    out.append(f"    ✓ {c['id']} tier {c['source_type']} · {c['date'] or 'undated'}"
+                               f" · {c['claim']}"
+                               + (f" · references_dropped {c['references_dropped']}"
+                                  if c["references_dropped"] else ""))
+                    packet_items.append({"claim": c["claim"], "extract": c["extract"],
+                                         "_key": {"run": run_id, "source_run": first["source_run_id"],
+                                                  "claim_id": c["id"]}})
+                for r in gap["rejected"]:
+                    totals["rejected"] += 1
+                    rejected_by.update(r["reasons"])
+                    out.append(f"    ✗ {r['claim']['id']} {r['reasons']}")
+            view = next(e["payload"] for e in events if e["type"] == "fact_pack_choir_view")
+            out += ["  choir view:"] + [f"    | {x}" for x in view["text"].splitlines()]
+            out.append(f"    sha256 {view['sha256']}")
+        trips = [e["payload"] for e in events if e["type"] == "round_trip"]
+        n_search = sum(e["type"] == "research_query" for e in events)
+        from core.config import EXA_PRICE_PER_REQUEST_USD
+        cost = sum(t["est_cost_usd"] for t in trips)
+        totals["openai"] += cost
+        totals["exa"] += n_search * EXA_PRICE_PER_REQUEST_USD
+        totals["searches"] += n_search
+        totals["trips"] += len(trips)
+        totals["runs"] += 1
+        out.append(f"  tokens in {sum(t['input_tokens'] for t in trips)} (cached "
+                   f"{sum(t['cached_input_tokens'] for t in trips)}) · out "
+                   f"{sum(t['output_tokens'] for t in trips)} (reasoning "
+                   f"{sum(t['reasoning_tokens'] for t in trips)}) · round trips {len(trips)} · "
+                   f"${cost:.6f} · Exa {n_search} searches ${n_search * EXA_PRICE_PER_REQUEST_USD:.3f}"
+                   f" · {summary['duration_s']} s · status {summary['status']}")
+    out += ["\n=== across runs",
+            f"runs {totals['runs']} · searches {totals['searches']} · OpenAI round trips "
+            f"{totals['trips']} · fetches {sum(fetch_status.values())} {dict(fetch_status)}",
+            f"claims accepted {totals['accepted']} · rejected {totals['rejected']} "
+            f"by reason {dict(rejected_by)}",
+            f"gaps by final status {dict(gap_status)}",
+            f"cost OpenAI ${totals['openai']:.6f} · Exa ${totals['exa']:.3f}",
+            f"run time median {statistics.median(durations) if durations else '-'} s · max "
+            f"{max(durations) if durations else '-'} s"]
+    seed = secrets.randbits(64)
+    random.Random(seed).shuffle(packet_items)
+    packet = [{"item": i, "claim": x["claim"], "extract": x["extract"]}
+              for i, x in enumerate(packet_items, 1)]
+    key = {"seed": seed, "items": {str(i): x["_key"] for i, x in enumerate(packet_items, 1)}}
+    BLIND_DIR.mkdir(parents=True, exist_ok=True)
+    (BLIND_DIR / "packet.json").write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n",
+                                           encoding="utf-8")
+    (BLIND_DIR / "key.json").write_text(json.dumps(key, indent=2) + "\n", encoding="utf-8")
+    out += [f"\n=== blind packet (traces/blind_7a/packet.json, {len(packet)} items; key written "
+            "separately, not shown)", json.dumps(packet, indent=2, ensure_ascii=False)]
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--offline", action="store_true", required=True,
-                        help="the only mode in 7a")
-    parser.parse_args()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--offline", action="store_true", help="stage 1: every guard, no network")
+    mode.add_argument("--list-gaps", action="store_true", help="stage 2: the selection, counts only")
+    mode.add_argument("--live", choices=("as-written", "live-only"),
+                      help="stage 2: live Researcher runs on the selected sources")
+    args = parser.parse_args()
+    if args.list_gaps:
+        sys.exit(list_gaps())
+    if args.live:
+        sys.exit(asyncio.run(live_batch(live_only=args.live == "live-only")))
     sys.exit(asyncio.run(main()))
