@@ -588,6 +588,9 @@ def render(card) -> str:
         f"{defs()}<div class=\"wrap\"><header><div class=\"meta\"><span>{e(f['run_id'])}</span>"
         f"<span>{e(when)}</span><span>{e(topo)}{e(rounds)}</span><span>{e(cast)}</span></div>"
         f"<p class=\"q\"><span class=\"lead\">Q:</span>{e(question)}</p>{asked}</header>"
+        # The owner's pyramid: question, answer, the scorecard and its panels, the deliberation,
+        # then the research (what the figures were given; the detail behind one click).
+        f"<section class=\"answer\">{answer}</section>"
         f"<section class=\"card\" id=\"band\" data-view=\"{DEFAULT_VIEW}\" aria-label=\"Scorecard\">"
         f"<div class=\"legend\">{legend}{toggle}</div>"
         f"<div id=\"rings\" class=\"clusters\"{view_hidden['rings']}>{rings}</div>"
@@ -595,8 +598,8 @@ def render(card) -> str:
         f"{''.join(panel(m) for m in measures)}"
         "<div id=\"live\" class=\"sr\" aria-live=\"polite\" style=\"position:absolute;left:-9999px\">"
         "</div>"
+        f"{record_html(card['record'])}"
         f"{research_html(card['record'].get('research'))}"
-        f"<section class=\"answer\">{answer}</section>{record_html(card['record'])}"
         f"<footer>{statements}{inputs}<p>Rendered from the trace by code, with no model call. "
         f"Rules v{RULES_VERSION}.</p></footer></div><script>{SCRIPT}</script></body></html>\n")
 
