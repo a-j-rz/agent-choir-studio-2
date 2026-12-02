@@ -1496,6 +1496,45 @@ been. Each item is updated with evidence as its slice lands.
   counting them as not traced agrees with its own verdict). One sample per run, the claim split the
   model's. The prompt stays frozen. *Lesson:* the check was narrower than the prompt it enforced,
   and the narrowing was invisible until the ratios were read.
+- **L14 — The scorecard and run report, rules v1 (6f.4).** **RESOLVED 2026-12-02 (owner; the
+  scales and budgets are the owner's, the layout designed together in a mockup).** *Built at
+  `54f615e`.* One HTML file per run, rendered by code from the run folder and its optional
+  Detective, convergence and model-pass files, with no model call, no URL and no absolute path;
+  inputs are named by file name and SHA-256. Nine measures in three clusters (the run, the
+  evidence, the deliberation) plus an Independence strip; each shows its value, its status and the
+  rule that set it. **No overall colour, no quality colour, no sum across measures** (A3, L12).
+  *The rules, versioned constants in `choir/scorecard.py` (`RULES_VERSION = "1"`):*
+  - **Cost:** green ≤ $0.05, amber ≤ $0.15, red above. The ring is linear from $0 to $0.50, half a
+    cent per 1% (owner); above $0.50 it fills and reads "over scale".
+  - **Time:** machine time only, the duration less every wait for the asker; the waits are shown,
+    never judged. **Never coloured** (owner: a long run may be a good one). The ring is linear from
+    0 to 600 s, 6 s per 1%.
+  - **Figures:** green complete, amber a figure failed, red the run failed.
+  - **Groundedness:** green ≥ 80% with none untraced, amber 50–80% or any untraced, red below 50%;
+    no model pass reads "not assessed".
+  - **Citations:** green all opened, amber any never opened, red any outside the corpus. A passage
+    counts as opened only if it was opened in every turn that cited it.
+  - **Detective:** never green; red any hard finding, amber any soft; otherwise "nothing found"
+    with the catch-rate line, shown only while the Detective's prompt hash is the one that was
+    tested (`bdea4e7d…`).
+  - **Steering, stop votes, challenges, independence:** signals, uncoloured.
+  A missing input never fails a report: what depends on it reads "not assessed", in grey.
+  *The view:* rings by default, tiles by the reader's toggle, one breakdown per measure. *Switching
+  runs:* a separate page, `traces/reports.html`, a run picker over each run's own report. A report
+  never lists other runs, so it stays byte-identical as runs accumulate and stands alone when
+  downloaded. Building the page reads finished traces after the fact and feeds no run (System §8).
+  *Which runs are listed:* only runs with at least one completed call whose every raw body carries
+  the API's own response envelope (`"object": "response"`, an id starting `resp_`), written
+  verbatim by `core/llm.py` and produced by no fake in the repo; failed and aborted live runs are
+  listed and marked. *Gaps, recorded:* a live run whose every call failed before a response cannot
+  be told from an offline probe's scripted failure, so it is not listed (one such run,
+  `20261130T122843Z-da44`); two early probe runs that made one real Editor call on scripted figures
+  are not listed either; and offline probes write into the same `traces/` as live runs, which is
+  why a filter was needed at all. The thresholds are the owner's budgets, not yet calibrated on runs
+  in both topologies, as K19 proposed: the five 6d rings cost $0.011 to $0.032 before the
+  Detective. *Rejected:* a log scale for cost (finer where runs land, but no longer "percent of
+  $0.50"); budgets per topology (a rule nothing could test with one topology live); a run list
+  inside each report; a heuristic for liveness where the trace holds no fact.
 
 ---
 

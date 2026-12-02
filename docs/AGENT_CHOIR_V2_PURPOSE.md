@@ -60,7 +60,7 @@ What the build is meant to teach, in the owner's terms:
 4. **How far the answer can be trusted,** told by a Detective and a scorecard, not by the answer's
    own tone.
 
-Memory across sessions and document uploads belong to the next version (Build Plan, Phase 11).
+Memory across sessions and document uploads belong to the next version (Build Plan, Phase 12).
 
 ## What the build has shown so far
 
@@ -94,8 +94,9 @@ Memory across sessions and document uploads belong to the next version (Build Pl
 
 ## What happens next
 
-1. Live token-ring runs on held-out questions written after the prompts froze (6d).
-2. The Editor split test (6e), then the Detective and the scorecard, tested on planted leaks (6f).
-3. Failure hardening, scaling the roster, and the regression set against a single model (Phases
+1. The Detective as every run's last step, and one live ring end to end (6f.5), closing Phase 6.
+2. Failure hardening, scaling the roster, and the regression set against a single model (Phases
    7–10).
-4. The handoff to V3, a choir to work with over time (Phase 11).
+3. A behaviour study: a hundred questions on the finished instrument, read as distributions
+   (Phase 11).
+4. The handoff to V3, a choir to work with over time (Phase 12).

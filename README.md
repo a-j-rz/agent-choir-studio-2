@@ -17,8 +17,8 @@ from where it shouldn't have.
 > rings on held-out questions written after the freeze: four complete, one hard fail that led to
 > 6c.1), 6e (the Editor split test, read blind: the Editor stays one call on Luna), and 6f.1–6f.3
 > (the Detective, deterministic and model, with voice convergence; it caught all 16 planted leaks
-> and fifth-voice claims). Phase 5 is done. **Next: 6f.4 (the scorecard and run report) and 6f.5
-> (the Detective in every run), which close Phase 6.** See
+> and fifth-voice claims), and 6f.4 (the scorecard and run report, rendered from a trace by code).
+> Phase 5 is done. **Next: 6f.5 (the Detective in every run), which closes Phase 6.** See
 > [Build status](#build-status).
 
 ---

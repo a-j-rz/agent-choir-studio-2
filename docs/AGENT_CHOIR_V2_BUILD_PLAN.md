@@ -26,12 +26,14 @@ flowchart TD
     P1 --> P2["2 · KEYSTONE<br/>one figure, one real corpus"]:::keydone
     P2 --> P3["3 · Oracle loop"]:::done
     P3 --> P4["4 · Host flow"]:::done
-    P4 --> P5["5 · Hub-and-spoke + Editor<br/>+ Editor model test — next"]:::next
-    P5 --> P6["6 · Token-ring"]
+    P4 --> P5["5 · Hub-and-spoke + Editor<br/>+ Editor model test"]:::done
+    P5 --> P6["6 · Token-ring<br/>+ Detective and scorecard — next"]:::next
     P6 --> P7["7 · Researcher + fact freezing"]
     P7 --> P8["8 · Failure hardening"]
     P8 --> P9["9 · Scale toward 24<br/>cast-steering checkpoint"]:::check
     P9 --> P10["10 · Regression set +<br/>external trace comparison"]
+    P10 --> P11["11 · Behaviour study<br/>a hundred questions"]
+    P11 --> P12["12 · Handoff to V3"]
 
     subgraph Machine["Prove the machine — on four figures"]
         P1
@@ -501,7 +503,7 @@ timeout that token-ring's larger inputs will press.
 
 *Banked for later (owner, 2026-11-28):*
 
-- **An architecture page, in Phase 11** (moved by the owner, 2026-11-30, from "after Phase 5": drawn
+- **An architecture page, in Phase 12** (moved by the owner, 2026-11-30, from "after Phase 5": drawn
   earlier it would keep changing). A deterministic/probabilistic split: one-third
   probabilistic above a horizontal line, two-thirds deterministic below. Every role drawn as a
   column straddling the line; the embedding model below the line, labelled "a model, run as a
@@ -604,7 +606,8 @@ timeout that token-ring's larger inputs will press.
   The larger step is memory: a colleague remembers last week, and V2 forbids cross-run state;
   what a figure may carry forward without becoming a new leak is a V3 design question.
   *Placed 2026-11-30 (owner):* this is V3, a distinct construct sharing V2's apparatus, not a V2
-  extension; Phase 11 is the handoff.
+  extension; Phase 12 is the handoff (renumbered from 11 on 2026-12-02, when the behaviour study
+  became Phase 11).
 - **A coverage slice and a review model, before Phase 9** (owner, 2026-11-28). Breadth (which
   concepts have lineages) comes from questions, not from figures; figures correct the lineages that
   exist. Proposed: a coverage map of lineages by Library of Congress main class against tradition,
@@ -824,8 +827,20 @@ ledger plants 4 of 4, kinds matched; no soft finding on the six controls; the De
 Luna. The plants were conspicuous, so the rate is an upper bound; a harder set is carried to Phase
 10. The ledger checks were narrower than the prompt and dropped what they refused; fixed in 6f.3b
 in the cautious direction and re-scored with no new calls: Groundedness 0.30 to 0.64 on the
-controls, one sample each. Next: 6f.4, the scorecard and run report; then 6f.5, the Detective as
-every run's last step, and one live ring end to end.
+controls, one sample each.
+
+*6f.4 (2026-12-02; Decisions L14):* the scorecard and run report, built offline, zero calls.
+`choir/scorecard.py` computes each measure's value, status and rule from a run folder, rules v1 as
+constants; `scripts/run_report.py` renders one self-contained HTML file (rings by default, tiles
+by toggle, a breakdown per measure), and `--all` writes `traces/reports.html`, a run picker over
+live runs only. Fifteen offline acceptance tests, each shown failing under a mutation and
+restored by hash. Rendered over the privacy ring (`7893`) with its 6f.1, 6f.2 and 6f.3b inputs:
+cost $0.0385 (the Detective's replay included) green; machine time 4 min 16 s of 7 min 11 s (174 s
+waiting at the correction boundary), uncoloured; 4 of 4 figures green; Groundedness 7 of 11 amber;
+citations 15 of 15 green; Detective "nothing found; caught 12 of 12 planted (an upper bound)",
+grey; steering 9 of 10, stop votes 1 of 12, no challenges, all signals. Of the local traces, 129
+runs carry the API's own response envelope on every call and are listed; offline probe runs are
+not. Next: 6f.5, the Detective as every run's last step, and one live ring end to end.
 
 *Carried to 6f (owner, 2026-12-01):* **voice convergence** as a deterministic signal beside the
 Detective. A first probe on question 1's round 1: the four answers shared 10–20 times more
@@ -865,9 +880,46 @@ insufficient-basis, modern-concept-requiring-Oracle). Then — and only then —
 utility that lives entirely outside runtime** (Host drift, cast/topology stability, retrieval
 variation, leakage distributions across completed traces). It never feeds back into runtime.
 
-**Phase 11 — Handoff to V3** (owner, 2026-11-30). V2 is an instrument, stateless so that it can be
+**Phase 11 — Behaviour study: a hundred questions** (owner, 2026-12-02). *A plan, not a result.*
+Phase 10's regression set shows whether the machine breaks; this phase measures how it behaves.
+It runs on the apparatus as tagged at the end of Phase 10, after Phase 10's comparison utility
+exists, and its results feed the handoff's findings pack. The runs are stateless, so each is an
+independent sample and order cannot matter.
+
+- **The set.** About 100 questions, written after every prompt is frozen and never shown to one.
+  They cover the archetypes, both topology bands and controls (answer directly, reframe,
+  insufficient basis, needs the Oracle). Authors: the owner, Claude, and at least one author who
+  has not seen the pack. Each question is tagged with its author, and the set is sealed by SHA-256
+  before the first run.
+- **Question against noise.** Every question runs once; then about 20, chosen by a draw sealed
+  before the batch, run three more times each.
+- **The batch runner,** new apparatus, built offline and proven by mutation first:
+  - it reads the sealed list and resumes; a question with a run folder is skipped, a started run
+    is never re-run, and a failure stays recorded;
+  - it runs two at a time;
+  - stop rules in code: a spend ceiling, and three failures in a row;
+  - every in-run pause gets the batch's fixed answer, decided when the runner is designed and
+    recorded in the trace as the batch's, not the owner's;
+  - a status file;
+  - a machine label set in config, never a hostname.
+- **Where.** The whole batch on one machine (the owner's Mac Mini), its corpora rebuilt from the
+  recipe with chunk hashes identical to the laptop's, and one frozen retrieval probe compared
+  across both machines before the batch. Its own API key, with a hard cap just above the batch
+  budget, set from real per-run costs at the time, the Researcher included.
+- **Reading it.** Code reads every trace through Phase 10's comparison utility: distributions,
+  not averages. Leakage by figure and question type, routing, cast stability and refusals, the
+  mix of dispositions, Groundedness, early stops and direct questions (carried from Phase 6), cost
+  and latency tails. People read a random 15 to 20 blind, sealed as now. No model grader, no
+  composite score.
+
+*Trace evidence:* the sealed set and draw; one run folder per question run, none run twice; a batch
+killed mid-run and resumed without repeating a question, shown offline and once live; the
+distribution report, from code; the blind sample's sealed scores. *Out:* changing anything on the
+results during the study; a prompt change mid-batch voids the batch.
+
+**Phase 12 — Handoff to V3** (owner, 2026-11-30; Phase 11 until 2026-12-02). V2 is an instrument, stateless so that it can be
 measured; V3, a choir to work with over time, is a tool, stateful so that it can be useful: a
-distinct construct that shares V2's apparatus. The handoff, after Phase 10: (1) V2 frozen as the
+distinct construct that shares V2's apparatus. The handoff, after Phase 11: (1) V2 frozen as the
 reference instrument, a tagged release with the regression set and its traces, so V3's first runs
 compare against it; (2) a lift inventory, per module (corpus kit, Horizons, retrieval, Oracle,
 trace, the ring core, the Detective): its interface, what in it is V2-specific, whether it imports

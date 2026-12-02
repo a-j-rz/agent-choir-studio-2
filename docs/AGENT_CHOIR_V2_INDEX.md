@@ -140,7 +140,9 @@ answer independently and in parallel; the Editor audits their contributions and 
 answer; the run can pause for the user (clarify, the correction boundary, the view question).
 **Phase 6, token-ring, is in progress:** the deterministic core, the ring runner and the ring
 prompts are built, and five rings have run on held-out questions written after the prompts
-froze; a blind test kept the Editor as one call. Next: the Detective and the scorecard.
+froze; a blind test kept the Editor as one call; the Detective is built and tested on planted
+leaks, and every live run has a scorecard and report rendered by code. Next: the Detective in
+every run (6f.5).
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

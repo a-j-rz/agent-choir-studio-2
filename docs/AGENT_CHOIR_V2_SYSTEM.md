@@ -285,8 +285,8 @@ per-role dial. A seat is promoted to a stronger model only when its trace shows 
 
 | Role | Hypothesis: where capability converts to quality | Now | Promotion trigger |
 |---|---|---|---|
-| Editor | Highest — audit + synthesis over the whole run | `gpt-6-luna` | **First candidate.** Phase 5: same frozen deliberation through Luna and a stronger tier, syntheses compared side by side |
-| Detective | High — adversarial audit | `gpt-6-luna` | Next to examine if the Editor is promoted; a suspiciously clean catch rate is the signal |
+| Editor | Highest — audit + synthesis over the whole run | `gpt-6-luna` | Tested twice, kept on Luna: 5d (Terra preferred blind on one sample, at six times the cost) and 6e (one call kept on all four rings; Decisions L11) |
+| Detective | High — adversarial audit | `gpt-6-luna` | Tested on sealed plants, kept on Luna: 12 of 12 leaks against a Terra trigger below 8, an upper bound (Decisions L13) |
 | Host | Medium — framing, scoring, cast rationale | `gpt-6-luna` | Phase 4 traces: poor triage, unstable scores or weak cast rationale |
 | Researcher | Medium — claim-by-claim source judgement | `gpt-6-luna` | Phase 7 traces: weak source hierarchy or flattened disagreement |
 | Historical figures | Low — narrow, bounded role | `gpt-6-luna` | Unlikely; effort is the first lever |
