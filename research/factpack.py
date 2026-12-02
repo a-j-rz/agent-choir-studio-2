@@ -22,7 +22,11 @@ hyphen U+00AD is removed). If the extract is not found, it gets a second chance 
 copies of the page where a word split at a line break ("ver-\nsus", or "ver- sus") is joined:
 first with the hyphen dropped ("versus": matched_on "dehyphenated"), then with it kept
 ("socio-\neconomic" → "socio-economic": matched_on "rejoined_hyphen"). The joins are made on the
-page text only; the extract is never changed. matched_on is "exact" otherwise. Because the exact
+page text only; the extract is never changed. Last (7b.1 stage 3), a whitespace-insensitive
+chance: with every whitespace character removed from both sides (the page as it is and in both
+joins), so a PDF whose extracted text runs words together ("studied.However,pornographyconsumption")
+or splits a token ("- .10") still matches; letters, digits and punctuation must match exactly
+(matched_on "whitespace_insensitive"). matched_on is "exact" otherwise. Because the exact
 match is tried first, a hyphen the page really has can never make a correct extract fail.
 
 Dates (7a.5): the model's `date` string is kept as written; code adds date_iso (YYYY, YYYY-MM or
@@ -163,7 +167,8 @@ class AcceptedClaim(Claim):
     """A claim that passed, as code leaves it after pass 2: references to rejected claims gone.
     Every added field is code's, never the model's."""
     references_dropped: list[str] = []  # e.g. "F4: rejected (contestation)"
-    matched_on: Literal["exact", "dehyphenated", "rejoined_hyphen"] = "exact"
+    matched_on: Literal["exact", "dehyphenated", "rejoined_hyphen",
+                        "whitespace_insensitive"] = "exact"
     date_iso: str | None = None
     date_precision: Literal["year", "month", "day"] | None = None
 
@@ -238,9 +243,14 @@ def dehyphenate(text: str, keep_hyphen: bool = False) -> str:
     return _LINE_BREAK_HYPHEN.sub(join, text)
 
 
+_WHITESPACE = re.compile(r"\s+")
+
+
 def match_extract(extract: str, page: str
-                  ) -> Literal["exact", "dehyphenated", "rejoined_hyphen"] | None:
-    """Exact first; then, as a second chance, the two joins of the page. Never the extract."""
+                  ) -> Literal["exact", "dehyphenated", "rejoined_hyphen",
+                               "whitespace_insensitive"] | None:
+    """Exact first; then the two joins of the page; then, last, whitespace ignored on both sides
+    (the only change ever made to the extract's side, and whitespace only)."""
     wanted = normalise(extract)
     if wanted in normalise(page):
         return "exact"
@@ -248,6 +258,10 @@ def match_extract(extract: str, page: str
         return "dehyphenated"
     if wanted in normalise(dehyphenate(page, keep_hyphen=True)):
         return "rejoined_hyphen"
+    squeezed = _WHITESPACE.sub("", wanted)
+    for variant in (page, dehyphenate(page), dehyphenate(page, keep_hyphen=True)):
+        if squeezed in _WHITESPACE.sub("", normalise(variant)):
+            return "whitespace_insensitive"
     return None
 
 

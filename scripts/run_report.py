@@ -20,6 +20,7 @@ and aborted ones marked.
 """
 
 import argparse
+from collections import Counter
 from html import escape
 import json
 import math
@@ -107,6 +108,17 @@ padding:2px 10px;color:var(--muted)}
 .a{font-size:16px;white-space:pre-wrap;margin:0}
 footer{margin-top:26px;color:var(--muted);font-size:12px}
 footer p{margin:6px 0}footer code{font-size:11px}
+.research{margin-top:18px;overflow-wrap:anywhere}.research h2{font-size:16px;margin:0 0 6px}
+.research h3{font-size:14px;margin:12px 0 4px}.research .line{margin:4px 0;font-size:14px}
+.research .meta2{color:var(--muted);font-size:12px}
+.research ul.given{margin:4px 0;padding-left:0;list-style:none}
+.research ul.given li{margin:4px 0;font-size:14px;line-height:1.45}
+.research .fid{font-weight:600;margin-right:4px}.research .gap{color:var(--muted)}
+.research .dispute{margin:2px 0 0 22px;font-size:13px;color:var(--muted)}
+.research .research-detail table{border-collapse:collapse;font-size:13px;margin:4px 0;width:100%}
+.research .research-detail th,.research .research-detail td{border-top:1px solid var(--line);
+padding:4px 6px;text-align:left;vertical-align:top;width:auto}
+.research details.rejected{font-size:13px;margin:4px 0}
 .record{margin-top:22px}.record>summary{cursor:pointer;font-weight:600;font-size:16px}
 .record h3{font-size:15px;margin:18px 0 6px}.record h4{font-size:14px;margin:12px 0 4px}
 .record .turn{border-top:1px solid var(--line);padding:8px 0}
@@ -384,59 +396,112 @@ PACK_CAVEAT = ("7b.1: the deterministic Horizon reconciliation knows the fact pa
                "on statements a figure took from it are not meaningful in this run.")
 
 
+def _domain(url: str) -> str:
+    from urllib.parse import urlparse
+    return urlparse(url).netloc or url[:40]
+
+
+def _source(url: str) -> str:
+    """A source as its domain, linked to the full URL: no URL is printed in full in the body."""
+    return f'<a href="{e(url)}" rel="noopener">{e(_domain(url))}</a>'
+
+
+CAVEAT_CHIP = '<a class="chip" href="#caveat-7b1">7b.1</a>'
+
+
 def research_html(r) -> str:
-    """The Researcher's part of the run (7b.1): visible, not collapsed."""
+    """The Researcher's part of the run (7b.1): a compact card, always visible, between the
+    scorecard and the answer (what the figures were given, then what they concluded), and the
+    detail behind one click, "Read the research"."""
     if r is None:
         return ""
-    parts = [f"<p>Researcher: {e(r['status'])}</p>"]
+    c, sp, sf, ch = r["cost"], r["scoring_provisional"], r["scoring"], r["score_change"]
+    gaps = r["gaps"] or []
+    statuses = Counter(f["status"] for f in r["fetches"])
+    ok_first = ["ok", "fetch_blocked", "fetch_challenged", "fetch_empty", "fetch_failed",
+                "fetch_unsupported", "fetch_too_large"]
+    pages = ", ".join(f"{statuses[k]} {k.replace('fetch_', '')}" for k in ok_first if statuses[k])
+    facts = sum(len(g["accepted"]) for g in gaps)
+    rejected = sum(len(g["rejected"]) for g in gaps)
+    cost = c["openai_usd"] + c["exa_usd_est"]
+    lines = [f'<p class="line">Research: {e(c["searches"])} searches · {len(r["fetches"])} pages'
+             + (f" ({e(pages)})" if pages else "") + f" · {facts} facts, {rejected} rejected · "
+             f"${e(f'{cost:.4f}')}</p>"]
     if r["failure"]:
-        parts.append(f"<p>Failure: {e(r['failure'].get('error'))} · reasons "
-                     f"{val(r['failure'].get('reasons'))}</p>")
-    sp, sf, ch = r["scoring_provisional"], r["scoring"], r["score_change"]
-    if sp or sf:
-        rows = [("Provisional score", f"{sp['governing_total']} → {sp['topology']}" if sp else None),
-                ("Final score", f"{sf['governing_total']} → {sf['topology']}" if sf else None)]
+        lines.append(f'<p class="line">The Researcher failed: '
+                     f'{e(", ".join(r["failure"].get("reasons") or []) or r["failure"].get("error"))}'
+                     "</p>")
+    if sf or sp:
         if ch:
-            rows.append(("Score change", "units changed" if ch["note"] else
-                         (f"{len(ch['dimensions'])} dimension(s) changed"
-                          if ch["dimensions"] else "no dimension changed")))
-        parts.append(dl(rows))
-        for d in (ch or {}).get("dimensions", []):
-            parts.append(f"<h4>Unit {e(d['unit'])} · {e(d['dimension'])}: "
-                         f"{e(d['score'][0])} → {e(d['score'][1])}</h4>"
-                         + dl([("Before", d["rationale"][0]), ("After", d["rationale"][1])]))
+            changed = ", ".join(f"{d['dimension'].replace('_', ' ')} {d['score'][0]}→{d['score'][1]}"
+                                for d in ch["dimensions"]) or (
+                "units changed" if ch["note"] else "unchanged")
+        else:
+            changed = "not rescored"
+        line = (f"Score {val(sp['governing_total']) if sp else '–'} → "
+                f"{val(sf['governing_total']) if sf else '–'} · "
+                f"{e((sf or sp)['topology'].replace('_', '-'))} · changed: {e(changed)}")
+        lines.append(f'<p class="line">{line}</p>')
+    given = []
+    for g in gaps:
+        for a in g["accepted"]:
+            chip = f"tier {a['tier']} · {a['date'] or 'undated'}"
+            given.append(f'<li><span class="fid">{e(a["id"])}</span> {e(a["claim"])} '
+                         f'<span class="chip">{e(chip)}</span>'
+                         + (f'<div class="dispute">Disputed: {e(a["contestation"])}</div>'
+                            if a.get("contestation") else "") + "</li>")
+        if not g["accepted"]:
+            word = {"searched_not_found": "Searched, not found", "not_searched": "Not searched",
+                    "claims_rejected": "Claims did not pass checks"}.get(g["status"], g["status"])
+            given.append(f'<li class="gap"><span class="fid">{e(g["gap_id"])}</span> '
+                         f'{e(word)}: {e(g["text"])}</li>')
+    if given:
+        lines.append(f'<h3>What the figures were given</h3><ul class="given">{"".join(given)}</ul>')
     if r["view"]:
-        parts.append(f"<h4>What the figures were given</h4><pre>{e(r['view']['text'])}</pre>"
-                     f"<p class=\"meta2\">sha256 {e(r['view']['sha256'])}</p>")
-    for g in r["gaps"] or []:
-        rows = "".join(f"<tr><td>{e(c['id'])}</td><td>tier {e(c['tier'])}</td>"
-                       f"<td>{val(c['date'], 'undated')}</td><td>{e(c['claim'])}</td>"
-                       f"<td>{e(c['url'])}</td><td>{val(c['matched_on'])}</td></tr>"
-                       for c in g["accepted"])
-        rows += "".join(f"<tr><td>{e(c['id'])}</td><td colspan=\"2\">rejected: "
-                        f"{e(', '.join(c['reasons']))}</td><td colspan=\"3\">{e(c['claim'])}</td></tr>"
-                        for c in g["rejected"])
-        parts.append(f"<h4>{e(g['gap_id'])} · {e(g['status'])}: {e(g['text'])}</h4>"
-                     + (f"<table>{rows}</table>" if rows else ""))
-    if r["queries"] or r["refusals"]:
-        parts.append("<h4>Queries</h4><table>" + "".join(
-            f"<tr><td>{e(q['query_id'])}</td><td>{e(q['gap_id'])}</td><td>{e(q['query'])}</td>"
-            f"<td>{e(q['results'])} results</td></tr>" for q in r["queries"]) + "".join(
-            f"<tr><td colspan=\"2\">refused {e(x['tool'])}</td><td>{e(x['reason'])}</td>"
-            f"<td>{kv(x['arguments'])}</td></tr>" for x in r["refusals"]) + "</table>")
+        lines.append(f'<p class="line meta2">The Editor and Detective did not see this pack '
+                     f'(7b.1). {CAVEAT_CHIP}</p>')
+
+    detail = []
+    for g in gaps:
+        rows = "".join(f"<tr><td>{e(a['id'])}</td><td>tier {e(a['tier'])}</td>"
+                       f"<td>{val(a['date'], 'undated')}</td><td>{val(a['matched_on'])}</td>"
+                       f"<td>{_source(a['url'])}</td><td>{e(a['claim'])}</td></tr>"
+                       for a in g["accepted"])
+        head = ("<tr><th>id</th><th>tier</th><th>date</th><th>matched on</th><th>source</th>"
+                "<th>claim</th></tr>")
+        rej = "".join(f"<li>{e(x['id'])}: {e(', '.join(x['reasons']))} — {e(x['claim'])}</li>"
+                      for x in g["rejected"])
+        detail.append(f"<h4>{e(g['gap_id'])} · {e(g['status'])}: {e(g['text'])}</h4>"
+                      + (f"<table>{head}{rows}</table>" if rows else "")
+                      + (f'<details class="rejected"><summary>{len(g["rejected"])} rejected '
+                         f"claim(s)</summary><ul>{rej}</ul></details>" if rej else ""))
+    if r["queries"]:
+        detail.append("<h4>Queries</h4><table><tr><th>query</th><th>gap</th><th>results</th></tr>"
+                      + "".join(f"<tr><td>{e(q['query_id'])} · {e(q['query'])}</td>"
+                                f"<td>{e(q['gap_id'])}</td><td>{e(q['results'])}</td></tr>"
+                                for q in r["queries"]) + "</table>")
+    if r["refusals"]:
+        detail.append("<h4>Refused</h4><table><tr><th>tool</th><th>reason</th></tr>"
+                      + "".join(f"<tr><td>{e(x['tool'])}</td><td>{e(x['reason'])}</td></tr>"
+                                for x in r["refusals"]) + "</table>")
     if r["fetches"]:
-        parts.append("<h4>Fetches</h4><table>" + "".join(
-            f"<tr><td>{val(f['charged_to'])}</td><td>{e(f['url'])}</td><td>{e(f['status'])}"
-            + (f" ({e(f['error_class'] or f['challenge_marker'])})"
-               if f["error_class"] or f["challenge_marker"] else "")
-            + f"</td><td>{val(f['byte_count'])} bytes</td></tr>" for f in r["fetches"])
-            + "</table>")
-    c = r["cost"]
-    parts.append(f"<p>Cost: {e(c['round_trips'])} Researcher round trips, ${e(f"{c['openai_usd']:.6f}")}; "
-                 f"{e(c['searches'])} searches, est. ${e(_f(c['exa_usd_est']))}</p>")
-    if r["view"]:
-        parts.append(f"<p><strong>{e(PACK_CAVEAT)}</strong></p>")
-    return f'<section class="card research"><h2>Research</h2>{"".join(parts)}</section>'
+        detail.append("<h4>Fetches</h4><table><tr><th>source</th><th>status</th>"
+                      "<th>error class</th><th>size</th></tr>"
+                      + "".join(f"<tr><td>{_source(f['url'])}</td><td>{e(f['status'])}</td>"
+                                f"<td>{val(f['error_class'] or f['challenge_marker'], '–')}</td>"
+                                f"<td>{val(f['byte_count'], '–')} bytes</td></tr>"
+                                for f in r["fetches"]) + "</table>")
+    for d in (ch or {}).get("dimensions", []):
+        detail.append(f"<h4>Unit {e(d['unit'])} · {e(d['dimension'].replace('_', ' '))}: "
+                      f"{e(d['score'][0])} → {e(d['score'][1])}</h4>"
+                      + dl([("Before", d["rationale"][0]), ("After", d["rationale"][1])]))
+    openai_usd, exa_usd = c["openai_usd"], c["exa_usd_est"]
+    detail.append(f"<p>Cost: {e(c['round_trips'])} Researcher round trips, ${openai_usd:.6f} · "
+                  f"{e(c['searches'])} searches, est. ${exa_usd:.3f}</p>")
+    fold = ('<details class="record research-detail"><summary>Read the research</summary>'
+            + "".join(detail) + "</details>")
+    return (f'<section class="card research" aria-label="Research"><h2>Research</h2>'
+            f'{"".join(lines)}{fold}</section>')
 
 
 def record_html(rec) -> str:
@@ -458,8 +523,7 @@ def record_html(rec) -> str:
         figs = "".join(f"<h4>Audit: {e(f.get('figure_id'))}</h4>{kv(f)}"
                        for f in audit.get("figures", []))
         run = {k: v for k, v in audit.items() if k != "figures"}
-        caveat = (f"<p><strong>{e(PACK_CAVEAT)}</strong></p>"
-                  if (rec.get("research") or {}).get("view") else "")
+        caveat = (f"<p>{CAVEAT_CHIP}</p>" if (rec.get("research") or {}).get("view") else "")
         parts.append(f'<section class="rec-editor"><h3>The Editor\'s audit</h3>{caveat}{figs}'
                      f"<h4>Audit: the run</h4>{kv(run)}</section>")
     if not parts:
@@ -514,7 +578,7 @@ def render(card) -> str:
         for name, ref in card["inputs"].items())
     statements = "".join(f"<p>{e(s)}</p>" for s in card["statements"])
     if (card["record"].get("research") or {}).get("view"):  # 7b.1: beside the Detective's
-        statements += f"<p><strong>{e(PACK_CAVEAT)}</strong></p>"
+        statements += f'<p id="caveat-7b1"><strong>{e(PACK_CAVEAT)}</strong></p>'
     view_hidden = {"rings": "" if DEFAULT_VIEW == "rings" else " hidden",
                    "tiles": "" if DEFAULT_VIEW == "tiles" else " hidden"}
     return (
@@ -531,8 +595,8 @@ def render(card) -> str:
         f"{''.join(panel(m) for m in measures)}"
         "<div id=\"live\" class=\"sr\" aria-live=\"polite\" style=\"position:absolute;left:-9999px\">"
         "</div>"
-        f"<section class=\"answer\">{answer}</section>{research_html(card['record'].get('research'))}"
-        f"{record_html(card['record'])}"
+        f"{research_html(card['record'].get('research'))}"
+        f"<section class=\"answer\">{answer}</section>{record_html(card['record'])}"
         f"<footer>{statements}{inputs}<p>Rendered from the trace by code, with no model call. "
         f"Rules v{RULES_VERSION}.</p></footer></div><script>{SCRIPT}</script></body></html>\n")
 

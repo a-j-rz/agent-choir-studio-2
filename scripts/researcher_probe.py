@@ -841,6 +841,20 @@ async def section10():
             ("genuine 'pre- and post-' quoted as written → exact", "accepted", "exact",
              "Both pre- and post-treatment scores were recorded for every participant in the trial.",
              "Both pre- and post-treatment scores were recorded for every participant"),
+            ("PDF text with words run together → whitespace_insensitive", "accepted",
+             "whitespace_insensitive",
+             "The Wrenmouth trial found that readers slept longer.However,thegainwassmallin "
+             "olderadults and the cost was modest.",
+             "readers slept longer. However, the gain was small in older adults and the cost"),
+            ("a token split by a space ('- .10') → whitespace_insensitive", "accepted",
+             "whitespace_insensitive",
+             "Frequency of reading was associated with sleep quality (β = - .10, p = .001) in "
+             "the Wrenmouth sample.",
+             "Frequency of reading was associated with sleep quality (β = -.10, p = .001)"),
+            ("whitespace ignored, a changed word still fails", "rejected", ["extract_not_verbatim"],
+             "The Wrenmouth trial found that readers slept longer.However,thegainwassmallin "
+             "olderadults and the cost was modest.",
+             "readers slept longer. However, the gain was large in older adults and the cost"),
             ("the extract is never de-hyphenated: 'ver- sus' over a page saying 'versus'",
              "rejected", ["extract_not_verbatim"],
              "Since 1990 the deviation of bond returns was 13.2% versus 23.0% for equities.",
@@ -940,6 +954,9 @@ async def main() -> int:
 
 STAGE2_RUNS = ("20261202T162759Z-751d", "20261202T162831Z-7001", "20261202T162901Z-9957",
                "20261202T162920Z-1d69", "20261202T162946Z-bae8")
+# 7b.1 stage 2's deliberation runs (the Researcher inside the run), for §2 (7b.1 stage 3, A1).
+PACK_RUNS_7B1 = ("20261202T173454Z-1510", "20261202T173829Z-f4eb", "20261202T174430Z-5e33",
+                 "20261202T175025Z-6b35")
 
 
 def _stored_pages(run_dir: Path):
@@ -986,7 +1003,8 @@ def stage2_proofs() -> int:
     print("\n######## §2 verify() re-run on the recorded model outputs and stored page texts")
     print(f"  {'run':<5} {'claim':<5} {'before':<46} {'after':<46} matched_on")
     flips = []
-    for run in STAGE2_RUNS:
+    present_7b1 = [r for r in PACK_RUNS_7B1 if (TRACES_DIR / r / "events.jsonl").is_file()]
+    for run in STAGE2_RUNS + tuple(present_7b1):
         run_dir = TRACES_DIR / run
         events = events_of(run)
         first = next(e["payload"] for e in events if e["type"] == "research_input")
@@ -1009,9 +1027,15 @@ def stage2_proofs() -> int:
     # The brief expected two flips (7001 F2, 1d69 F3). Two more are ours too, verified on the
     # stored text: 7001 F3 (the page has "in-\nflation") and 1d69 F2 (\x02 in "a day\x02 on").
     # Stage 2's report had called those two model misquotes; that diagnosis was wrong.
-    check("verdicts that changed: the four rejections that were ours, all now accepted",
-          [("7001", "F2", "accepted", "dehyphenated"), ("7001", "F3", "accepted", "dehyphenated"),
-           ("1d69", "F2", "accepted", "exact"), ("1d69", "F3", "accepted", "exact")], flips)
+    # 7b.1 stage 3: 6ad3 (f4eb) F1 and F2 were ours too: PDF text with words run together and
+    # "- .10"; the whitespace-insensitive chance accepts them. 0fe6 (1510) F1 (one letter
+    # capitalised) and b517 (6b35) F2 (a sentence left out) are the model's and stay rejected.
+    expected = [("7001", "F2", "accepted", "dehyphenated"), ("7001", "F3", "accepted", "dehyphenated"),
+                ("1d69", "F2", "accepted", "exact"), ("1d69", "F3", "accepted", "exact")]
+    if len(present_7b1) == len(PACK_RUNS_7B1):
+        expected += [("f4eb", "F1", "accepted", "whitespace_insensitive"),
+                     ("f4eb", "F2", "accepted", "whitespace_insensitive")]
+    check("verdicts that changed: every rejection that was ours, all now accepted", expected, flips)
 
     print("\n######## §3 1d69's recorded tool calls, replayed through the handlers (replay backends)")
     run = "20261202T162920Z-1d69"

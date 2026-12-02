@@ -215,7 +215,8 @@ def research_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
     """The Researcher's part of a run (7b.1), or None when it did not run."""
     rec = (_first(events, "host_decision_record") or {}).get("payload") or {}
     failed = _first(events, "researcher_failed")
-    if not rec.get("researcher_status") and failed is None:
+    # "not_built" is what pre-7b.1 runs recorded when a gap needed research: nothing ran.
+    if rec.get("researcher_status") not in ("ran", "failed") and failed is None:
         return None
     from core.config import EXA_PRICE_PER_REQUEST_USD
     mine = [e for e in events if e["role"] == "researcher"]
@@ -240,6 +241,7 @@ def research_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
                  "accepted": [{"id": c["id"], "tier": c["source_type"],
                                "date": c.get("date_iso") or c.get("date"), "url": c["url"],
                                "claim": c["claim"], "matched_on": c.get("matched_on"),
+                               "contestation": c.get("contestation"),
                                "references_dropped": c.get("references_dropped")}
                               for c in g["accepted"]],
                  "rejected": [{"id": r["claim"]["id"], "reasons": r["reasons"],
