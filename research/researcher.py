@@ -9,8 +9,9 @@ Budgets live in the handlers, as in bind_oracle, and are counted per run:
                             Each result keeps rank, url, title, publishedDate, score; every other
                             field (text, highlights, summary, …) is dropped and named in the event.
     fetch(url)              refused if no search in this run returned the URL (exact string match),
-                            if RESEARCH_MAX_FETCHES have run, or if its query (the first to return
-                            it) already has RESEARCH_MAX_FETCHES_PER_QUERY.
+                            or if RESEARCH_MAX_FETCHES have run. It is charged to the earliest
+                            query that returned it and is under RESEARCH_MAX_FETCHES_PER_QUERY
+                            (7a.5); only if every such query is at the cap is it refused.
 
 A refusal is returned to the model as something it can read, and emitted as research_refused; it
 never raises. Fetched bytes and text go to raw/; search responses never do, only the kept fields.
@@ -124,19 +125,28 @@ def bind_research(research_input: ResearchInput, trace, search_backend, fetch_ba
             "est_cost_usd": search_backend.price_per_request_usd})
         return {"query_id": query_id, "results": kept}
 
+    def used(query_id: str) -> int:
+        return sum(f["query_id"] == query_id for f in fetches)
+
     async def fetch(url: str) -> dict[str, Any]:
         args = {"url": url}
-        owner = next((q for q in queries if url in q["urls"]), None)  # the first query charges
-        if owner is None:
+        returned_by = [q["query_id"] for q in queries if url in q["urls"]]
+        if not returned_by:
             return refuse("fetch", args, "url_not_from_search",
                           "only an address a search returned in this task can be fetched")
         if len(fetches) >= RESEARCH_MAX_FETCHES:
             return refuse("fetch", args, "fetch_budget_exhausted",
                           f"all {RESEARCH_MAX_FETCHES} fetches have been used")
-        if sum(f["query_id"] == owner["query_id"] for f in fetches) >= RESEARCH_MAX_FETCHES_PER_QUERY:
+        # Charged to the earliest query that returned it and still has budget (7a.5).
+        charged_to = next((q for q in returned_by if used(q) < RESEARCH_MAX_FETCHES_PER_QUERY),
+                          None)
+        if charged_to is None:
             return refuse("fetch", args, "query_fetch_budget_exhausted",
-                          f"{owner['query_id']} already has {RESEARCH_MAX_FETCHES_PER_QUERY} fetches")
-        fetches.append({"query_id": owner["query_id"], "url": url, "status": None})
+                          f"{', '.join(returned_by)} already "
+                          f"{'has' if len(returned_by) == 1 else 'have'} "
+                          f"{RESEARCH_MAX_FETCHES_PER_QUERY} fetches each",
+                          returned_by=returned_by)
+        fetches.append({"query_id": charged_to, "url": url, "status": None})
         page = await fetch_backend.fetch(url)
         fetches[-1]["status"] = page["status"]
         data, text = page["data"], page["text"]
@@ -146,19 +156,24 @@ def bind_research(research_input: ResearchInput, trace, search_backend, fetch_ba
                 "url": url, "final_url": page["final_url"], "content_type": page["content_type"],
                 "bytes_b64": base64.b64encode(data).decode("ascii"), "text": text})
         trace.emit("research_fetch", ROLE, {
-            "query_id": owner["query_id"], "url": url, "final_url": page["final_url"],
+            "query_id": charged_to, "charged_to": charged_to, "returned_by": returned_by,
+            "url": url, "final_url": page["final_url"],
             "status": page["status"], "http_status": page["http_status"],
             "content_type": page["content_type"],
             "byte_count": None if data is None else len(data),
             "sha256": None if data is None else hashlib.sha256(data).hexdigest(),
             "text_sha256": None if text is None else hashlib.sha256(text.encode()).hexdigest(),
             "truncated": page["truncated"], "error": page["error"],
-            "error_class": page["error_class"], "raw_file": raw_file})
+            "error_class": page["error_class"], "challenge_marker": page["challenge_marker"],
+            "raw_file": raw_file})
         if page["status"] == "ok":
             fetched_ok[url] = text
         returned = {"status": page["status"], "url": url, "final_url": page["final_url"],
                     "content_type": page["content_type"],
                     "text": text if page["status"] == "ok" else None}
+        if page["status"] == "fetch_challenged":
+            returned["note"] = ("the address returned a bot challenge, not the page; "
+                                "its text was not read")
         if page["status"] == "fetch_failed":
             returned["error_class"] = page["error_class"]
             if page["error_class"] == "http_status":

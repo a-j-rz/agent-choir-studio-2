@@ -16,7 +16,17 @@ nothing changes (at most once per claim). A pack whose structure is
 wrong (gap ids, claim counts, duplicate ids) is invalid: verify() raises ResearchFailed.
 
 The extract is checked against the page text exactly as it was returned to the model (cut at
-RESEARCH_PAGE_TEXT_MAX_CHARS, marker included): the model can only quote what it saw.
+RESEARCH_PAGE_TEXT_MAX_CHARS, marker included): the model can only quote what it saw. Both sides
+are normalised (7a.5: C0 control characters other than tab and newline become spaces; the soft
+hyphen U+00AD is removed). If the extract is not found, it gets a second chance against two
+copies of the page where a word split at a line break ("ver-\nsus", or "ver- sus") is joined:
+first with the hyphen dropped ("versus": matched_on "dehyphenated"), then with it kept
+("socio-\neconomic" → "socio-economic": matched_on "rejoined_hyphen"). The joins are made on the
+page text only; the extract is never changed. matched_on is "exact" otherwise. Because the exact
+match is tried first, a hyphen the page really has can never make a correct extract fail.
+
+Dates (7a.5): the model's `date` string is kept as written; code adds date_iso (YYYY, YYYY-MM or
+YYYY-MM-DD) and date_precision (year, month, day) where it parses (parse_date), else both null.
 
 choir_view() is the only text 7b will hand a figure: claim, tier and date. Never a URL, an extract,
 a tier_reason, a rejected claim or the canonical question.
@@ -28,6 +38,8 @@ Known gaps (what code does not check):
     caught. That is left for blind reading in stage 2.
 """
 
+import calendar
+import datetime
 import re
 import unicodedata
 from typing import Literal, Mapping
@@ -148,8 +160,12 @@ class RejectedClaim(BaseModel):
 
 
 class AcceptedClaim(Claim):
-    """A claim that passed, as code leaves it after pass 2: references to rejected claims gone."""
+    """A claim that passed, as code leaves it after pass 2: references to rejected claims gone.
+    Every added field is code's, never the model's."""
     references_dropped: list[str] = []  # e.g. "F4: rejected (contestation)"
+    matched_on: Literal["exact", "dehyphenated", "rejoined_hyphen"] = "exact"
+    date_iso: str | None = None
+    date_precision: Literal["year", "month", "day"] | None = None
 
 
 class CheckedGap(BaseModel):
@@ -184,6 +200,8 @@ _TO_ASCII = str.maketrans({
     "“": '"', "”": '"', "„": '"', "‟": '"', "″": '"',
     "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "―": "-",
     "−": "-",
+    # 7a.5: C0 controls other than tab and newline become spaces; the soft hyphen is removed
+    **{chr(i): " " for i in range(0x20) if chr(i) not in "\t\n"}, "\u00ad": "",
 })
 _SPACE = re.compile(r"\s+")
 # A digit run with optional thousands separators (1,200), an optional decimal part (3.5) and an
@@ -194,7 +212,8 @@ _CLAIM_ID = re.compile(r"\bF\d+\b")
 
 
 def normalise(text: str) -> str:
-    """NFKC; curly quotes and dashes to ASCII; every whitespace run to one space; trimmed."""
+    """NFKC; curly quotes and dashes to ASCII; C0 controls (but tab and newline) to spaces; the
+    soft hyphen removed; every whitespace run to one space; trimmed."""
     text = unicodedata.normalize("NFKC", text).translate(_TO_ASCII)
     return _SPACE.sub(" ", text).strip()
 
@@ -202,6 +221,72 @@ def normalise(text: str) -> str:
 def numbers(text: str) -> list[str]:
     """The numbers in a text, thousands separators removed: "1,200" → "1200"; "12%" stays "12%"."""
     return [m.replace(",", "") for m in _NUMBER.findall(normalise(text))]
+
+
+# A letter, a hyphen, then a line break (with any spaces around it) or exactly one space, then a
+# lower-case letter: a word split at a line break. Lookarounds, so "a- b- c" joins both.
+_LINE_BREAK_HYPHEN = re.compile(r"(?<=[^\W\d_])[-\u2010\u2011](?:[^\S\n]*\n\s*| )(?=([^\W\d_]))")
+
+
+def dehyphenate(text: str, keep_hyphen: bool = False) -> str:
+    """The page text with words split at a line break joined: "ver- sus" → "versus", or with
+    keep_hyphen, "socio- economic" → "socio-economic"."""
+    def join(m):
+        if not m.group(1).islower():
+            return m.group(0)
+        return m.group(0)[0] if keep_hyphen else ""
+    return _LINE_BREAK_HYPHEN.sub(join, text)
+
+
+def match_extract(extract: str, page: str
+                  ) -> Literal["exact", "dehyphenated", "rejoined_hyphen"] | None:
+    """Exact first; then, as a second chance, the two joins of the page. Never the extract."""
+    wanted = normalise(extract)
+    if wanted in normalise(page):
+        return "exact"
+    if wanted in normalise(dehyphenate(page)):
+        return "dehyphenated"
+    if wanted in normalise(dehyphenate(page, keep_hyphen=True)):
+        return "rejoined_hyphen"
+    return None
+
+
+_MONTHS = {name.lower(): i for i, name in enumerate(calendar.month_name) if name}
+_MONTHS |= {name.lower(): i for i, name in enumerate(calendar.month_abbr) if name}
+_MONTHS["sept"] = 9
+_DATE_FORMS = (  # (pattern, the groups' meaning)
+    (re.compile(r"(\d{4})-(\d{2})-(\d{2})(?:[T ][\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?"), "ymd"),
+    (re.compile(r"(\d{4})-(\d{2})"), "ym"),
+    (re.compile(r"(\d{4})"), "y"),
+    (re.compile(r"([A-Za-z]+)\.? (\d{1,2}),? (\d{4})"), "Mdy"),
+    (re.compile(r"(\d{1,2}) ([A-Za-z]+)\.?,? (\d{4})"), "dMy"),
+    (re.compile(r"([A-Za-z]+)\.?,? (\d{4})"), "My"),
+)
+
+
+def parse_date(raw: str | None) -> tuple[str | None, str | None]:
+    """(date_iso, date_precision) from the source's date string, or (None, None)."""
+    text = " ".join((raw or "").split())
+    for pattern, form in _DATE_FORMS:
+        m = pattern.fullmatch(text)
+        if not m:
+            continue
+        parts = dict(zip(form, m.groups()))
+        if "M" in parts:
+            if parts["M"].lower() not in _MONTHS:
+                return None, None
+            parts["m"] = str(_MONTHS[parts["M"].lower()])
+        year, month, day = int(parts["y"]), int(parts.get("m", 1)), int(parts.get("d", 1))
+        try:
+            datetime.date(year, month, day)
+        except ValueError:
+            return None, None
+        if "d" in parts:
+            return f"{year:04d}-{month:02d}-{day:02d}", "day"
+        if "m" in parts:
+            return f"{year:04d}-{month:02d}", "month"
+        return f"{year:04d}", "year"
+    return None, None
 
 
 def word_count(text: str) -> int:
@@ -239,7 +324,7 @@ def check_claim(claim: Claim, pack_ids: set[str], fetched_ok: Mapping[str, str])
     page = fetched_ok.get(claim.url)
     if page is None:
         reasons.append("url_not_fetched_ok")
-    if page is not None and normalise(claim.extract) not in normalise(page):  # no page: no text
+    if page is not None and match_extract(claim.extract, page) is None:  # no page: no text
         reasons.append("extract_not_verbatim")
     if not RESEARCH_EXTRACT_MIN_WORDS <= word_count(claim.extract) <= RESEARCH_EXTRACT_MAX_WORDS:
         reasons.append("extract_length")
@@ -252,8 +337,9 @@ def check_claim(claim: Claim, pack_ids: set[str], fetched_ok: Mapping[str, str])
     return reasons
 
 
-def resolve(claim: Claim, accepted_ids: set[str]) -> AcceptedClaim:
-    """Pass 2: the claim with every reference to a rejected claim taken out, and each recorded."""
+def resolve(claim: Claim, accepted_ids: set[str], page: str) -> AcceptedClaim:
+    """Pass 2: the claim with every reference to a rejected claim taken out, and each recorded;
+    with code's matched_on and parsed date."""
     dropped = [f"{ref}: rejected (corroborated_by)" for ref in claim.corroborated_by
                if ref not in accepted_ids]
     corroborated = [ref for ref in claim.corroborated_by if ref in accepted_ids]
@@ -263,8 +349,11 @@ def resolve(claim: Claim, accepted_ids: set[str]) -> AcceptedClaim:
     if named_rejected:
         dropped += [f"{ref}: rejected (contestation)" for ref in named_rejected]
         contestation = None
+    date_iso, date_precision = parse_date(claim.date)
     return AcceptedClaim(**{**claim.model_dump(), "corroborated_by": corroborated,
-                            "contestation": contestation, "references_dropped": dropped})
+                            "contestation": contestation, "references_dropped": dropped,
+                            "matched_on": match_extract(claim.extract, page),
+                            "date_iso": date_iso, "date_precision": date_precision})
 
 
 def verify(output: ResearcherOutput, research_input: ResearchInput,
@@ -287,7 +376,7 @@ def verify(output: ResearcherOutput, research_input: ResearchInput,
             for claim in gap.claims:
                 if claim.id not in accepted_ids:
                     continue
-                kept = resolve(claim, accepted_ids)
+                kept = resolve(claim, accepted_ids, fetched_ok[claim.url])
                 if kept.contestation and any(n not in extracts
                                              for n in numbers(kept.contestation)):
                     failed[claim.id].append("contestation_number")
@@ -322,7 +411,7 @@ def choir_view(pack: FactPack) -> str:
     lines = []
     for gap in pack.gaps:
         for c in gap.accepted:
-            lines.append(f"{c.id} [tier {c.source_type}, {c.date or 'undated'}] {c.claim}")
+            lines.append(f"{c.id} [tier {c.source_type}, {c.date_iso or c.date or 'undated'}] {c.claim}")
             if c.contestation:
                 lines.append(f"  Disputed: {c.contestation}")
         if not gap.accepted:

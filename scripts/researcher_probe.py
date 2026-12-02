@@ -176,6 +176,10 @@ class Servers:
                                      length=False)
                 if path == "/huge-declared":
                     return self.send(200, "text/plain", b"a" * (RESEARCH_FETCH_MAX_BYTES + 1))
+                if path == "/long-captcha.html":  # a real article that mentions captchas
+                    para = ("<p>The Wrenmouth Archive studied how a captcha affects older readers "
+                            "who use the library's online catalogue from home each week.</p>\n")
+                    return self.send(200, "text/html", (para * 120).encode())
                 if path == "/long.txt":
                     line = b"Synthetic filler line for the truncation test, written for the probe.\n"
                     return self.send(200, "text/plain", line * 2000)
@@ -755,6 +759,159 @@ async def section8():
     await traced("8 isolation", body)
 
 
+# ---- 7a.5: section 9, bot challenges ---------------------------------------------------------
+
+CHALLENGES = [("/wrenmouth-archive.test/challenge-browser.html", "checking your browser"),
+              ("/wrenmouth-library.test/challenge-cookies.html", "cookies must be enabled"),
+              ("/wrenmouth-forum.test/challenge-captcha.html", "captcha")]
+
+
+async def section9(servers: Servers):
+    async def body(trace):
+        live, b = LiveFetch(), servers.base
+        for path, marker in CHALLENGES:
+            r = await live.fetch(b + path)
+            check(f"{path.rsplit('/', 1)[1]} → fetch_challenged, marker",
+                  ("fetch_challenged", marker), (r["status"], r["challenge_marker"]))
+        r = await live.fetch(b + "/long-captcha.html")
+        check("long article mentioning 'captcha' stays ok (text ≥ 10,000 chars)",
+              ("ok", None, True), (r["status"], r["challenge_marker"], len(r["text"]) >= 10_000))
+        r = await live.fetch(b + POPULATION)
+        check("short page with no marker stays fetch_empty", "fetch_empty", r["status"])
+        urls = [b + p for p, _ in CHALLENGES]
+        search = StubSearch({"q": {"results": [{"url": u} for u in urls[:2]]}})
+        _, h, state = researcher.bind_research(INPUT, trace, search, live)
+        await h["search"](gap_id="G1", query="q")
+        result = await h["fetch"](url=urls[0])
+        check("tool result: challenged, a note, no text",
+              ("fetch_challenged", True, None),
+              (result["status"], "challenge" in result.get("note", ""), result["text"]))
+        event = [json.loads(x) for x in (trace.dir / "events.jsonl").read_text().splitlines()
+                 if '"research_fetch"' in x][-1]["payload"]
+        check("research_fetch event records the marker", ("fetch_challenged", "checking your browser"),
+              (event["status"], event["challenge_marker"]))
+        check("a challenged page is not fetched ok (verify cannot use it)", {},
+              state()["fetched_ok"])
+        return trace.run_id
+
+    await traced("9 bot challenges (7a.5)", body)
+
+
+# ---- 7a.5: section 10, the verbatim check: control characters and hyphenation --------------
+
+def one_claim(page: str, extract: str, claim: str = "A statement from the page."):
+    """verify() on one claim over one page: (accepted?, reasons or matched_on)."""
+    url = "https://wrenmouth-archive.test/p"
+    single = ResearchInput(canonical_question="Q?", gaps=[{"gap_id": "G1", "text": "t"}])
+    pack = verify(out(g("G1", "found", {**F1, "url": url, "extract": extract, "claim": claim,
+                                        "contestation": None})), single, {url: page})
+    gap = pack.gaps[0]
+    return ("accepted", gap.accepted[0].matched_on) if gap.accepted else \
+        ("rejected", gap.rejected[0].reasons)
+
+
+async def section10():
+    async def body(trace):
+        cases = [
+            ("control character \\x02 where a space belongs", "accepted", "exact",
+             "Despite this, there is not yet enough evidence that it is safe for them-especially\x02 "
+             "during adolescence, a particularly\x02 vulnerable period of brain development.",
+             "them-especially during adolescence, a particularly vulnerable period of brain "
+             "development."),
+            ("a word split by a soft hyphen, quoted whole → exact", "accepted", "exact",
+             "Every partici\u00adpant in the Wrenmouth trial read for twenty minutes each night.",
+             "Every participant in the Wrenmouth trial read for twenty minutes each night."),
+            ("compound split at a line break ('socio-\\neconomic'), quoted as written → "
+             "rejoined_hyphen", "accepted", "rejoined_hyphen",
+             "Effects differ with individual strengths and with cultural, historical, and socio-\n"
+             "economic factors in each town.",
+             "individual strengths and with cultural, historical, and socio-economic factors"),
+            ("line-break hyphen ('ver-\\nsus') → dehyphenated", "accepted", "dehyphenated",
+             "Since 1990 the deviation of bond returns was 13.2% ver-\nsus 23.0% for equities "
+             "and 7.5% for bills in the sample.",
+             "the deviation of bond returns was 13.2% versus 23.0% for equities and 7.5% for bills"),
+            ("hyphen and one space ('ver- sus') → dehyphenated", "accepted", "dehyphenated",
+             "Since 1990 the deviation of bond returns was 13.2% ver- sus 23.0% for equities "
+             "and 7.5% for bills in the sample.",
+             "the deviation of bond returns was 13.2% versus 23.0% for equities and 7.5% for bills"),
+            ("genuine compound 'socio-economic' quoted as written → exact", "accepted", "exact",
+             "Effects differ with individual strengths and with cultural, historical, and "
+             "socio-economic factors in each town.",
+             "individual strengths and with cultural, historical, and socio-economic factors"),
+            ("genuine 'pre- and post-' quoted as written → exact", "accepted", "exact",
+             "Both pre- and post-treatment scores were recorded for every participant in the trial.",
+             "Both pre- and post-treatment scores were recorded for every participant"),
+            ("the extract is never de-hyphenated: 'ver- sus' over a page saying 'versus'",
+             "rejected", ["extract_not_verbatim"],
+             "Since 1990 the deviation of bond returns was 13.2% versus 23.0% for equities.",
+             "the deviation of bond returns was 13.2% ver- sus 23.0% for equities"),
+        ]
+        for label, verdict, detail, page, extract in cases:
+            claim = "Bond returns deviated 13.2% versus 23.0% for equities." if "13.2" in extract \
+                else "A statement from the page."
+            check(label, (verdict, detail), one_claim(page, extract, claim))
+        return trace.run_id
+
+    await traced("10 verbatim: control characters and hyphenation (7a.5)", body)
+
+
+# ---- 7a.5: section 11, fetch charging --------------------------------------------------------
+
+async def section11():
+    async def body(trace):
+        a, b_, c, d = (f"https://wrenmouth-{x}.test/p" for x in "abcd")
+        search = StubSearch({"first": {"results": [{"url": a}, {"url": b_}, {"url": c}]},
+                             "second": {"results": [{"url": b_}, {"url": c}, {"url": d}]}})
+        fetch = StubFetch({u: ("text/html", page_bytes(HARBOUR)) for u in (a, b_, c, d)})
+        _, h, state = researcher.bind_research(INPUT, trace, search, fetch)
+        await h["search"](gap_id="G1", query="first")
+        await h["search"](gap_id="G1", query="second")
+        for u in (a, b_):
+            await h["fetch"](url=u)
+        await h["fetch"](url=c)  # Q1 full: C was returned by Q1 and Q2 → Q2
+        events = [json.loads(x)["payload"] for x in (trace.dir / "events.jsonl").read_text()
+                  .splitlines() if '"research_fetch"' in x]
+        check("1d69's shape: a URL both queries returned, Q1 full → charged to Q2",
+              ("Q2", ["Q1", "Q2"]), (events[-1]["charged_to"], events[-1]["returned_by"]))
+        await h["fetch"](url=d)
+        check("Q2's own URL then fills Q2", "Q2", state()["fetches"][-1]["query_id"])
+        r = await h["fetch"](url=b_)
+        check("every returning query full → refused", "query_fetch_budget_exhausted",
+              r.get("refused"))
+        check("fetch counts per query", {"Q1": 2, "Q2": 2},
+              {q: sum(f["query_id"] == q for f in state()["fetches"]) for q in ("Q1", "Q2")})
+        return trace.run_id
+
+    await traced("11 fetch charging (7a.5)", body)
+
+
+# ---- 7a.5: section 12, dates -----------------------------------------------------------------
+
+DATE_CASES = [("2021-12-04", ("2021-12-04", "day")), ("2025", ("2025", "year")),
+              ("July 31, 2024", ("2024-07-31", "day")), ("31 July 2024", ("2024-07-31", "day")),
+              ("July 2024", ("2024-07", "month")), ("2024-07", ("2024-07", "month")),
+              ("Sept. 3, 2023", ("2023-09-03", "day")),
+              ("2026-03-14T00:00:00.000Z", ("2026-03-14", "day")),
+              ("Spring 2024", (None, None)), ("2024-02-30", (None, None)), (None, (None, None))]
+
+
+async def section12():
+    async def body(trace):
+        from research.factpack import parse_date
+        for raw, want in DATE_CASES:
+            check(f"parse_date({raw!r})", want, parse_date(raw))
+        for raw, shown in [("July 31, 2024", "2024-07-31"), ("Spring 2024", "Spring 2024"),
+                           (None, "undated")]:
+            pack = verify(out(g("G1", "found", {**F1, "date": raw, "contestation": None}),
+                              BASE[1]), V_INPUT, V_PAGES)
+            c = pack.gaps[0].accepted[0]
+            check(f"date {raw!r}: kept raw, view shows {shown!r}",
+                  (raw, True), (c.date, choir_view(pack).startswith(f"F1 [tier 1, {shown}]")))
+        return trace.run_id
+
+    await traced("12 dates (7a.5)", body)
+
+
 async def main() -> int:
     os.environ["EXA_API_KEY"] = MARKER  # before any search; offline only
     servers = Servers()
@@ -766,10 +923,135 @@ async def main() -> int:
     await section6()
     await section7(pack, view["text"])
     await section8()
+    servers = Servers()
+    await section9(servers)
+    servers.stop()
+    await section10()
+    await section11()
+    await section12()
     print(f"\n{'ALL SECTIONS PASS' if not FAILURES else f'FAILED: {len(FAILURES)}'}")
     for f in FAILURES:
         print(f"  - {f}")
     print("model calls: 0 (call_model scripted) · outside hosts contacted: 0 (127.0.0.1 only)")
+    return 0 if not FAILURES else 1
+
+
+# ==== 7a.5: proofs on the stage-2 run folders (local; offline; nothing regenerated) ==========
+
+STAGE2_RUNS = ("20261202T162759Z-751d", "20261202T162831Z-7001", "20261202T162901Z-9957",
+               "20261202T162920Z-1d69", "20261202T162946Z-bae8")
+
+
+def _stored_pages(run_dir: Path):
+    """(research_fetch payload, stored bytes, stored text) for every fetch with a raw file."""
+    import base64
+    for line in (run_dir / "events.jsonl").read_text(encoding="utf-8").splitlines():
+        e = json.loads(line)
+        if e["type"] == "research_fetch" and e["payload"]["raw_file"]:
+            raw = json.loads((run_dir / "raw" / e["payload"]["raw_file"]).read_text(encoding="utf-8"))
+            yield e["payload"], base64.b64decode(raw["bytes_b64"]), raw["text"]
+
+
+def _model_output(run_dir: Path) -> ResearcherOutput:
+    """The model's output exactly as recorded: the last researcher round trip's message items."""
+    trips = [json.loads(x) for x in (run_dir / "events.jsonl").read_text().splitlines()
+             if '"round_trip"' in x]
+    last = [e for e in trips if e["type"] == "round_trip" and e["role"] == "researcher"][-1]
+    body = json.loads((run_dir / "raw" / last["payload"]["raw_file"]).read_text())["response"]
+    texts = ["".join(c["text"] for c in item.get("content", []) if c.get("type") == "output_text")
+             for item in body["output"] if item.get("type") == "message"]
+    return researcher.parse_output(texts)
+
+
+def stage2_proofs() -> int:
+    from research.fetch import page_result
+    missing = [r for r in STAGE2_RUNS if not (TRACES_DIR / r / "events.jsonl").is_file()]
+    if missing:
+        print(f"stage-2 run folders not present locally: {missing}")
+        return 1
+
+    print("\n######## §1 every stored page, reclassified from its raw bytes")
+    print(f"  {'run':<5} {'page':<58} {'before':<12} {'after':<17} marker")
+    changed = []
+    for run in STAGE2_RUNS:
+        for p, data, _ in _stored_pages(TRACES_DIR / run):
+            after = page_result(p["url"], p["final_url"], p["http_status"], p["content_type"], data)
+            if after["status"] != p["status"] or p["status"] == "fetch_empty":
+                changed.append((p["status"], after["status"]))
+            print(f"  {run[-4:]:<5} {_domain(p['url'], 56):<58} {p['status']:<12} "
+                  f"{after['status']:<17} {after['challenge_marker'] or ''}")
+    check("all five fetch_empty pages now fetch_challenged; nothing else changed",
+          [("fetch_empty", "fetch_challenged")] * 5, changed)
+
+    print("\n######## §2 verify() re-run on the recorded model outputs and stored page texts")
+    print(f"  {'run':<5} {'claim':<5} {'before':<46} {'after':<46} matched_on")
+    flips = []
+    for run in STAGE2_RUNS:
+        run_dir = TRACES_DIR / run
+        events = events_of(run)
+        first = next(e["payload"] for e in events if e["type"] == "research_input")
+        recorded = next(e["payload"]["pack"] for e in events if e["type"] == "fact_pack")
+        before = {}
+        for gap in recorded["gaps"]:
+            before |= {c["id"]: "accepted" for c in gap["accepted"]}
+            before |= {r["claim"]["id"]: f"rejected {r['reasons']}" for r in gap["rejected"]}
+        fetched_ok = {p["url"]: text for p, _, text in _stored_pages(run_dir) if p["status"] == "ok"}
+        pack = verify(_model_output(run_dir), ResearchInput.model_validate(first["input"]),
+                      fetched_ok)
+        for gap in pack.gaps:
+            after = {c.id: ("accepted", c.matched_on) for c in gap.accepted}
+            after |= {r.claim.id: (f"rejected {r.reasons}", "") for r in gap.rejected}
+            for cid in sorted(after, key=lambda x: int(x[1:])):
+                verdict, matched = after[cid]
+                if verdict != before[cid]:
+                    flips.append((run[-4:], cid, verdict, matched))
+                print(f"  {run[-4:]:<5} {cid:<5} {before[cid]:<46} {verdict:<46} {matched}")
+    # The brief expected two flips (7001 F2, 1d69 F3). Two more are ours too, verified on the
+    # stored text: 7001 F3 (the page has "in-\nflation") and 1d69 F2 (\x02 in "a day\x02 on").
+    # Stage 2's report had called those two model misquotes; that diagnosis was wrong.
+    check("verdicts that changed: the four rejections that were ours, all now accepted",
+          [("7001", "F2", "accepted", "dehyphenated"), ("7001", "F3", "accepted", "dehyphenated"),
+           ("1d69", "F2", "accepted", "exact"), ("1d69", "F3", "accepted", "exact")], flips)
+
+    print("\n######## §3 1d69's recorded tool calls, replayed through the handlers (replay backends)")
+    run = "20261202T162920Z-1d69"
+    events = events_of(run)
+    first = next(e["payload"] for e in events if e["type"] == "research_input")
+    calls = [(c["name"], json.loads(c["arguments"])) for e in events
+             if e["type"] == "round_trip" and e["role"] == "researcher"
+             for c in e["payload"]["tool_calls_requested"]]
+    before = []
+    for e in events:
+        p = e["payload"]
+        if e["type"] == "research_fetch":
+            before.append((p["url"], f"charged to {p['query_id']}"))
+        elif e["type"] == "research_refused" and p["tool"] == "fetch":
+            before.append((p["arguments"]["url"], f"refused {p['reason']}"))
+
+    async def body(trace):
+        _, h, _ = researcher.bind_research(ResearchInput.model_validate(first["input"]), trace,
+                                           ReplaySearch(TRACES_DIR / run),
+                                           ReplayFetch(TRACES_DIR / run))
+        after = []
+        for name, args in calls:
+            r = await h[name](**args)
+            if name == "fetch":
+                p = [json.loads(x) for x in (trace.dir / "events.jsonl").read_text().splitlines()
+                     if '"research_fetch"' in x or '"research_refused"' in x][-1]["payload"]
+                after.append((args["url"], f"refused {r['refused']}" if "refused" in r else
+                              f"charged to {p['charged_to']} (returned by {', '.join(p['returned_by'])})"))
+        return after
+
+    _, after = asyncio.run(traced("1d69 replay (no network)", body))
+    print(f"  {'#':<2} {'url':<62} {'before':<40} after")
+    for i, ((url, was), (_, now)) in enumerate(zip(before, after), 1):
+        print(f"  {i:<2} {_domain(url, 60):<62} {was:<40} {now}")
+    check("same fetch calls, same order", [u for u, _ in before], [u for u, _ in after])
+    now_q2 = [u for (u, was), (_, now) in zip(before, after)
+              if was.startswith("refused") and now.startswith("charged to Q2")]
+    check("the two refused fetches: charged to Q2 now", 2, len(now_q2))
+    print(f"\n{'ALL PROOFS PASS' if not FAILURES else f'FAILED: {len(FAILURES)}'}")
+    print("model calls: 0 · Exa calls: 0 · page fetches: 0 (stored bytes and replay backends only)")
     return 0 if not FAILURES else 1
 
 
@@ -1023,11 +1305,15 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--offline", action="store_true", help="stage 1: every guard, no network")
     mode.add_argument("--list-gaps", action="store_true", help="stage 2: the selection, counts only")
+    mode.add_argument("--stage2-proofs", action="store_true",
+                      help="7a.5: the fixes on the stage-2 run folders, offline")
     mode.add_argument("--live", choices=("as-written", "live-only"),
                       help="stage 2: live Researcher runs on the selected sources")
     args = parser.parse_args()
     if args.list_gaps:
         sys.exit(list_gaps())
+    if args.stage2_proofs:
+        sys.exit(stage2_proofs())
     if args.live:
         sys.exit(asyncio.run(live_batch(live_only=args.live == "live-only")))
     sys.exit(asyncio.run(main()))

@@ -145,6 +145,7 @@ EXA_SEARCH_URL = "https://api.exa.ai/search"
 EXA_SEARCH_TYPE = "auto"
 EXA_NUM_RESULTS = 10
 EXA_PRICE_PER_REQUEST_USD = 0.007
+# Exa rate limit: 10 requests per second (owner, Exa dashboard, 2026-12-02). Exa sent no rate-limit headers in 7a stage 2.
 
 RESEARCH_MAX_QUERIES = 3          # per run, across all gaps
 RESEARCH_MAX_FETCHES_PER_QUERY = 2
@@ -156,6 +157,12 @@ RESEARCH_PAGE_TEXT_MAX_CHARS = 120_000   # ~30k tokens; cut with a visible marke
 RESEARCH_FETCH_MAX_BYTES = 5_000_000
 RESEARCH_FETCH_TIMEOUT_S = 20
 RESEARCH_MAX_ROUND_TRIPS = 12
+# Bot challenges (7a.5): lower-cased phrases, matched case-insensitively, only on page text shorter
+# than RESEARCH_CHALLENGE_MAX_CHARS (a real article that mentions a captcha is not a challenge).
+RESEARCH_CHALLENGE_MARKERS = ("checking your browser", "cookies must be enabled", "enable cookies",
+                              "verify you are human", "are you a robot", "captcha",
+                              "just a moment", "access denied")
+RESEARCH_CHALLENGE_MAX_CHARS = 10_000
 
 
 class CallsConfig(BaseModel):

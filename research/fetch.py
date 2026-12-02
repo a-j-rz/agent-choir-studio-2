@@ -7,9 +7,11 @@
 Every backend returns the same shape, built by page_result():
 
     {"status", "url", "final_url", "http_status", "content_type", "data": bytes | None,
-     "text": str | None, "truncated": bool, "error": str | None, "error_class": str | None}
+     "text": str | None, "truncated": bool, "error": str | None, "error_class": str | None,
+     "challenge_marker": str | None}
 
-status is one of: ok · fetch_empty (fewer than 200 characters of text) · fetch_blocked (HTTP 401,
+status is one of: ok · fetch_challenged (a bot challenge, not the page: see below) ·
+fetch_empty (fewer than 200 characters of text) · fetch_blocked (HTTP 401,
 403 or 451, or a proxy refusal) · fetch_failed (timeout, DNS, other 4xx/5xx, too many redirects) ·
 fetch_unsupported (not HTML, plain text or PDF) · fetch_too_large (over the byte cap).
 A fetch_failed also carries error_class: connect_timeout · connection_refused · dns · read_timeout ·
@@ -18,6 +20,13 @@ http_status (the code is in http_status) · other. Every other status has error_
 Text is a pure function of (content type, bytes): HTML keeps visible text only (script, style,
 noscript and template dropped; whitespace collapsed); PDF is pypdf's text, pages joined with a
 blank line. It is then cut at RESEARCH_PAGE_TEXT_MAX_CHARS with a marker line.
+
+Bot challenges (7a.5): a page whose text is shorter than RESEARCH_CHALLENGE_MAX_CHARS and contains
+one of RESEARCH_CHALLENGE_MARKERS (case-insensitive) is fetch_challenged, checked before
+fetch_empty; the first marker found, in list order, is recorded. Getting past a challenge is out
+of scope: no headless browser, no cookie handling, no site-specific API. Known cost: NCBI, PMC and
+PubMed pages, a main tier-1 source for health evidence, are often challenged (all five
+challenges in 7a stage 2 came from them).
 """
 
 import base64
@@ -31,7 +40,8 @@ from typing import Any, Mapping
 import httpx2
 from pypdf import PdfReader
 
-from core.config import (RESEARCH_FETCH_MAX_BYTES, RESEARCH_FETCH_TIMEOUT_S,
+from core.config import (RESEARCH_CHALLENGE_MARKERS, RESEARCH_CHALLENGE_MAX_CHARS,
+                         RESEARCH_FETCH_MAX_BYTES, RESEARCH_FETCH_TIMEOUT_S,
                          RESEARCH_PAGE_TEXT_MAX_CHARS)
 from research.search import USER_AGENT
 
@@ -131,13 +141,21 @@ def error_class(error: BaseException) -> str:
     return "other"
 
 
+def challenge_marker(text: str) -> str | None:
+    """The first challenge marker in a short page's text, or None."""
+    if len(text) >= RESEARCH_CHALLENGE_MAX_CHARS:
+        return None
+    lowered = text.lower()
+    return next((m for m in RESEARCH_CHALLENGE_MARKERS if m in lowered), None)
+
+
 def page_result(url: str, final_url: str | None, http_status: int | None,
                 content_type: str | None, data: bytes | None, status: str | None = None,
                 error: str | None = None, error_class: str | None = None) -> dict[str, Any]:
     """The one place a fetch's status and text are decided, for every backend."""
     out = {"status": status, "url": url, "final_url": final_url, "http_status": http_status,
            "content_type": content_type, "data": data, "text": None, "truncated": False,
-           "error": error, "error_class": error_class}
+           "error": error, "error_class": error_class, "challenge_marker": None}
     if status is not None:
         return out
     if http_status in BLOCKED_HTTP:
@@ -156,6 +174,10 @@ def page_result(url: str, final_url: str | None, http_status: int | None,
     if text is None:
         return {**out, "status": "fetch_unsupported"}
     text, truncated = cut(text)
+    marker = challenge_marker(text)
+    if marker is not None:  # before fetch_empty: a challenge is usually short
+        return {**out, "status": "fetch_challenged", "text": text, "truncated": truncated,
+                "challenge_marker": marker}
     status = "fetch_empty" if len(text.strip()) < EMPTY_BELOW_CHARS else "ok"
     return {**out, "status": status, "text": text, "truncated": truncated}
 
