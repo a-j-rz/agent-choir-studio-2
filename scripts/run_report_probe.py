@@ -24,6 +24,15 @@ temporary folder. --list writes test 13's per-run statuses (every run with run_c
     17  a run with no topology: the deliberation centre reads "not assessed", never "None"
     18  the deliberation centre counts disagreement: 5f55 → "0 challenges · 1 disagrees"; 7893
         → "No contest"; the Challenges measure itself is unchanged
+
+6f.5c: the deliberation record
+    19  every turn appears: 7893 and 5f55 hold one block per contributed turn (16 each), each
+        block's position exactly the turn's recorded position
+    20  the view stays out: a run whose view answer is non-empty never shows its text
+    21  private is labelled: every Oracle exchange sits in its own figure's turn, labelled
+    22  escaped: a position holding <script> and & renders as text, with no new element
+    23  hub-and-spoke (0fe6): four contributions with their insufficiency blocks, no rounds
+    24  a run that ended at the Host (2298): the Host block only, no empty Choir or Editor
     13  every local trace with run_complete renders, in both topologies
 """
 
@@ -166,7 +175,7 @@ def offline(list_file: Path | None) -> int:
     allowed = {"key", "label", "ring", "value", "display", "share", "over_scale", "reason",
                "note", "breakdown", "status", "colour", "status_word", "rule"} | MEASURE_OWN
     top = set(card) == {"rules_version", "facts", "inputs", "clusters", "independence",
-                        "statements", "legend"}
+                        "statements", "legend", "record"}
     cluster_keys = {k for c in card["clusters"] for k in c}
     case("9  no composite key at any level; top and cluster keys from an allow-list",
          not found and top and measure_keys <= allowed
@@ -296,6 +305,131 @@ def offline(list_file: Path | None) -> int:
          rows18["5f55"][0] == "0 challenges · 1 disagrees" and rows18["7893"][0] == "No contest"
          and all(r[1:] == ("No contest", "signal", sc.RULES["challenges"])
                  for r in rows18.values()), str(rows18))
+
+    # 19–24: the deliberation record (6f.5c)
+    import html as html_lib
+    from html.parser import HTMLParser
+
+    class Tags(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.tags = Counter()
+
+        def handle_starttag(self, tag, attrs):
+            self.tags[tag] += 1
+
+    def tags_of(page):
+        parser = Tags()
+        parser.feed(page)
+        return parser.tags
+
+    def blocks(page):
+        """Each turn block: (attributes text, inner html)."""
+        return re.findall(r'<article class="turn"([^>]*)>(.*?)</article>', page, re.S)
+
+    def attr(attrs, name):
+        m = re.search(rf'{name}="([^"]*)"', attrs)
+        return m.group(1) if m else None
+
+    def copy_run(src, root, name):
+        dest = root / name
+        shutil.copytree(src, dest, ignore=shutil.ignore_patterns(
+            "report.html", "detective.json", "convergence.json", "detective_input.json"))
+        return dest
+
+    def edit_events(run_dir, change):
+        lines = (run_dir / "events.jsonl").read_text(encoding="utf-8").splitlines()
+        out = []
+        for line in lines:
+            ev = json.loads(line)
+            change(ev)
+            out.append(json.dumps(ev, ensure_ascii=False))
+        (run_dir / "events.jsonl").write_text("\n".join(out) + "\n", encoding="utf-8")
+
+    found19 = {}
+    for run in (RUN, DISAGREES):
+        page = rr.render(sc.build_scorecard(run))
+        said = {}
+        for ev in sc.load_events(run):
+            if ev["type"] == "contribution":
+                said[(ev["figure"], "1")] = ev["payload"]["contribution"]["position"]
+            elif ev["type"] == "ring_turn":
+                said[(ev["figure"], str(ev["payload"]["round"]))] = ev["payload"]["turn"]["position"]
+        shown = {}
+        for attrs, inner in blocks(page):
+            if attr(attrs, "data-contributed") != "yes":
+                continue
+            m = re.search(r'<dd class="f-position">(.*?)</dd>', inner, re.S)
+            shown[(attr(attrs, "data-figure"), attr(attrs, "data-round"))] = (
+                html_lib.unescape(m.group(1)) if m else None)
+        found19[run.name] = (len(shown), len(said), shown == said)
+    case("19 every contributed turn appears, its position exact (7893, 5f55)",
+         all(v == (16, 16, True) for v in found19.values()), str(found19))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        secret = "VIEW-TEXT-91c2 my own private opinion"
+        viewed = copy_run(DISAGREES, root, DISAGREES.name)
+
+        def plant_view(ev):
+            if ev["type"] == "user_response" and ev["payload"].get("kind") == "view":
+                ev["payload"]["answer"] = secret
+        edit_events(viewed, plant_view)
+        page = rr.render(sc.build_scorecard(viewed))
+        case("20 the view stays out: its text appears nowhere; the record says answered",
+             secret not in page and "VIEW-TEXT-91c2" not in page
+             and "<dt>View</dt><dd>answered</dd>" in page, "view text found" if secret in page
+             else "no answered row")
+
+        base = copy_run(DISAGREES, root, "base-" + DISAGREES.name)
+        hostile = copy_run(DISAGREES, root, "hostile-" + DISAGREES.name)
+        injected = "<script>alert('x')</script> & <b>bold</b>"
+
+        def plant_markup(ev):
+            if ev["type"] == "ring_turn" and ev["payload"]["round"] == 2 and \
+                    ev["payload"]["seat"] == 1:
+                ev["payload"]["turn"]["position"] = injected + " " + ev["payload"]["turn"]["position"]
+        edit_events(hostile, plant_markup)
+        base_page = rr.render(sc.build_scorecard(base))
+        hostile_page = rr.render(sc.build_scorecard(hostile))
+        case("22 escaped: <script> and & render as text, no new element",
+             tags_of(hostile_page) == tags_of(base_page)
+             and html_lib.escape(injected, quote=True) in hostile_page
+             and "<b>bold</b>" not in hostile_page and hostile_page.count("<script") == 1,
+             f"tags differ by {tags_of(hostile_page) - tags_of(base_page)}")
+
+    seen21 = {}
+    for run in (RUN, HUB):
+        page = rr.render(sc.build_scorecard(run))
+        expected = Counter()
+        for ev in sc.load_events(run):
+            if ev["type"] in ("oracle_request", "oracle_request_refused"):
+                expected[ev["figure"]] += 1
+        got, labelled = Counter(), True
+        for attrs, inner in blocks(page):
+            n = len(re.findall(r'<div class="oracle"', inner))
+            got[attr(attrs, "data-figure")] += n
+            labelled &= inner.count('<p class="private">private to this figure</p>') == n
+        outside = len(re.findall(r'<div class="oracle"', page)) - sum(got.values())
+        seen21[run.name] = (dict(expected) == dict(got), labelled, outside, sum(got.values()))
+    case("21 every Oracle exchange in its own figure's turn, labelled private",
+         all(v[:3] == (True, True, 0) and v[3] > 0 for v in seen21.values()), str(seen21))
+
+    page = rr.render(sc.build_scorecard(HUB))
+    insufficient = sum(1 for ev in sc.load_events(HUB) if ev["type"] == "contribution"
+                       and ev["payload"]["contribution"]["insufficiency"] is not None)
+    hub_blocks = blocks(page)
+    case("23 hub-and-spoke: four contributions, insufficiency blocks, no rounds",
+         len(hub_blocks) == 4 and all(attr(a, "data-round") is None for a, _ in hub_blocks)
+         and 'class="round"' not in page and insufficient > 0
+         and page.count("<dt>Insufficiency: looked for</dt>") == insufficient,
+         f"{len(hub_blocks)} blocks, insufficient {insufficient}")
+
+    page = rr.render(sc.build_scorecard(DIRECT))
+    case("24 a run that ended at the Host: the Host block only",
+         '<details class="record">' in page and 'class="rec-host"' in page
+         and 'class="rec-choir"' not in page and 'class="rec-editor"' not in page
+         and '<article class="turn"' not in page)
 
     # 13
     tally: Counter = Counter()

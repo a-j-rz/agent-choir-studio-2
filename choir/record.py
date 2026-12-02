@@ -1,0 +1,214 @@
+"""The deliberation record (6f.5c; Decisions L14, K8): what the run said, read from its folder.
+
+    build_record(run_dir, events) -> dict
+
+The record is plain data. Every string in it is a field value from the trace: from events.jsonl,
+ring.json, editor_input.json or editor_output.json. Labels are the renderer's, fixed in code.
+Nothing is paraphrased, summarised or joined, and a field that is missing stays missing (None).
+
+    host      the question as asked; each pause (a clarification, the correction, and the view,
+              as "answered" or "skipped" only: K8 keeps its text in events.jsonl); triage; the
+              canonical question; each dimension's points and rationale; the total and the rule;
+              every candidate's assessment, the selection and would_reject
+    choir     per round (hub-and-spoke: one group, no rounds), one turn per seat: what the
+              figure said, field by field; each declared object with its registry outcome (the
+              notice that names it, or "registered"); its citations, each with the passage text
+              from editor_input.json; passages opened but not cited, by locator; its Oracle
+              exchanges, private to it; then the round's stop check
+    editor    the Editor's audit as it was written, every field
+
+Never read: corpora/, the view's answer text, raw/ files.
+"""
+
+import json
+from pathlib import Path
+from typing import Any
+
+from choir.detective import segment_turns, topology_of, load_ring, cast_of
+
+RING_OBJECTS = ("stances", "withdrawals", "challenges", "challenge_moves")
+
+
+def _first(events, kind):
+    return next((e for e in events if e["type"] == kind), None)
+
+
+def _json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def host_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
+    rec = (_first(events, "host_decision_record") or {}).get("payload")
+    if rec is None:
+        return None
+    pauses = []
+    for i, e in enumerate(events):
+        if e["type"] != "awaiting_user":
+            continue
+        kind = e["payload"].get("kind")
+        reply = next((x["payload"] for x in events[i + 1:] if x["type"] == "user_response"
+                      and x["payload"].get("kind") == kind), None)
+        if kind == "view":  # K8: the text stays in events.jsonl
+            answer = None if reply is None else ("answered" if str(reply.get("answer", "")).strip()
+                                                 else "skipped")
+            pauses.append({"kind": "view", "asked": e["payload"]["asked"].get("question"),
+                           "answer": answer, "via": (reply or {}).get("via")})
+        elif kind == "correction":
+            answer = (reply or {}).get("answer") or {}
+            pauses.append({"kind": "correction",
+                           "asked": e["payload"]["asked"].get("canonical_question"),
+                           "answer": "accepted" if answer.get("accept") else None,
+                           "correction": answer.get("correction"),
+                           "via": (reply or {}).get("via")})
+        else:
+            pauses.append({"kind": kind, "asked": e["payload"]["asked"].get("question"),
+                           "answer": (reply or {}).get("answer"),
+                           "via": (reply or {}).get("via")})
+    triage = rec.get("triage") or {}
+    scoring = rec.get("scoring") or {}
+    units = (rec.get("classification") or {}).get("units") or []
+    unit = units[scoring.get("governing_unit", 0)] if units else {}
+    dims = [{"dimension": k, "points": v.get("score"), "rationale": v.get("rationale")}
+            for k, v in unit.items() if isinstance(v, dict) and "score" in v]
+    cast = rec.get("cast") or {}
+    out = cast.get("output") or {}
+    return {
+        "asked": rec.get("original_question"), "pauses": pauses,
+        "triage": {"outcome": triage.get("outcome"), "reason": triage.get("reason")},
+        "canonical_question": triage.get("canonical_question"),
+        "answer_criterion": triage.get("answer_criterion"),
+        "dimensions": dims, "governing_total": scoring.get("governing_total"),
+        "topology": scoring.get("topology"), "rule": scoring.get("rule"),
+        "candidates": out.get("candidate_assessments"), "selected": out.get("selected"),
+        "panel": {k: out.get(k) for k in ("panel_diversity", "panel_redundancy", "panel_tension")
+                  if k in out},
+        "would_reject": cast.get("would_reject"),
+    }
+
+
+def _passages(run_dir: Path) -> dict[tuple[str, str], dict[str, Any]]:
+    data = _json(run_dir / "editor_input.json") or {}
+    return {(f["figure_id"], p["passage_id"]): {"locator": p.get("locator"), "text": p.get("text")}
+            for f in data.get("figures", []) for p in f.get("cited_passages", [])}
+
+
+def _outcome(notices: list[dict[str, Any]], ref: str) -> str | dict[str, Any]:
+    found = [n for n in notices if n.get("ref") == ref]
+    return found[0] if found else "registered"
+
+
+def turn_record(turn: dict[str, Any], names, passages, notices) -> dict[str, Any]:
+    fid, events = turn["figure"], turn["events"]
+    said = next((e["payload"] for e in events if e["type"] in ("contribution", "ring_turn")), None)
+    failed = next((e["payload"] for e in events if e["type"] in ("figure_failed",
+                                                                  "figure_cancelled")), None)
+    body = None if said is None else (said.get("contribution") or said.get("turn"))
+    out: dict[str, Any] = {"figure_id": fid, "name": names.get(fid, fid), "round": turn["round"],
+                           "seat": turn["seat"], "contributed": body is not None,
+                           "failure": failed}
+    if body is None:
+        return out
+    rnd, seat = turn["round"] or 1, turn["seat"]
+    answer = body.get("answer")
+    out.update({
+        "status": body.get("status"),
+        "answer": None if answer is None else {
+            "question_id": answer.get("question_id"), "text": answer.get("text"),
+            "outcome": _outcome(notices, answer.get("question_id"))},
+        "position": body.get("position"), "reasoning": body.get("reasoning"),
+        "extrapolation": body.get("extrapolation"), "insufficiency": body.get("insufficiency"),
+        "declarations": body.get("declarations"),
+        "declaration_notices": [n for n in notices if n.get("ref") == "declarations"],
+        "change_reasons": body.get("change_reasons"),
+    })
+    for key in RING_OBJECTS:
+        if key not in body:
+            continue
+        items = []
+        for i, obj in enumerate(body[key], 1):
+            ref = (f"c{rnd}.{seat}.{i}" if key == "challenges"
+                   else obj.get("challenge_id") if key == "challenge_moves" else f"{key}[{i}]")
+            items.append({**obj, "outcome": _outcome(notices, ref)})
+        out[key] = items
+    if "question" in body:
+        q = body["question"]
+        out["question"] = None if q is None else {**q, "outcome": _outcome(notices, f"q{rnd}.{seat}")}
+    cited = list(dict.fromkeys(c["passage_id"] for c in body.get("citations", [])))
+    out["citations"] = [{"passage_id": c["passage_id"], "supports": c.get("supports"),
+                         **passages.get((fid, c["passage_id"]), {"locator": None, "text": None})}
+                        for c in body.get("citations", [])]
+    opened = []
+    for e in events:
+        if e["type"] == "passage_opened" and e["payload"]["passage_id"] not in cited:
+            pid = e["payload"]["passage_id"]
+            if pid not in [o["passage_id"] for o in opened]:
+                opened.append({"passage_id": pid, "locator": e["payload"].get("locator")})
+    out["opened_not_cited"] = opened
+    oracle = {}
+    for e in events:
+        p = e["payload"]
+        if e["type"] == "oracle_request":
+            oracle[p["number"]] = {"number": p["number"], "concept": p.get("concept"),
+                                   "where_encountered": p.get("where_encountered"),
+                                   "repeat_of": p.get("repeat_of")}
+        elif e["type"] == "oracle_bridge":
+            answer = p.get("answer") or {}
+            oracle.setdefault(p["number"], {"number": p["number"]}).update(
+                status=answer.get("status"), explanation=answer.get("explanation"),
+                anchors=answer.get("anchors"), left_out=answer.get("left_out"))
+        elif e["type"] == "oracle_request_refused":
+            oracle[p["number"]] = {"number": p["number"], "concept": p.get("concept"),
+                                   "refused": p.get("reason")}
+        elif e["type"] == "oracle_failed":
+            oracle.setdefault(p["number"], {"number": p["number"]}).update(failed=p.get("error"))
+    out["oracle"] = [oracle[k] for k in sorted(oracle)]
+    out["other_notices"] = [n for n in notices if n.get("ref") is None]
+    return out
+
+
+def choir_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] | None:
+    if not _first(events, "choir_input"):
+        return None
+    ring = load_ring(run_dir)
+    topology = topology_of(events, ring)
+    cast = cast_of(events, ring)
+    names = (ring or {}).get("names") or {}
+    if not names:
+        data = _json(run_dir / "editor_input.json") or {}
+        names = {f["figure_id"]: f.get("name") for f in data.get("figures", [])}
+    passages = _passages(run_dir)
+    notices: dict[tuple[str, int], list[dict[str, Any]]] = {}
+    for e in events:
+        if e["type"] == "ring_notice":
+            notices.setdefault((e["figure"], e.get("round") or 1), []).append(e["payload"])
+    stops = {e["payload"]["round"]: e["payload"].get("stop") for e in events
+             if e["type"] == "round_complete"}
+    turns = segment_turns(events, topology)
+    if topology == "token_ring":
+        rounds = []
+        for rnd in sorted({t["round"] for t in turns}):
+            here = sorted((t for t in turns if t["round"] == rnd), key=lambda t: t["seat"] or 0)
+            rounds.append({"round": rnd,
+                           "turns": [turn_record(t, names, passages, notices.get((t["figure"], rnd),
+                                                                                 []))
+                                     for t in here],
+                           "stop": stops.get(rnd)})
+        return {"topology": topology, "rounds": rounds}
+    order = {fid: i for i, fid in enumerate(cast)}
+    here = sorted(turns, key=lambda t: order.get(t["figure"], len(order)))
+    return {"topology": topology,
+            "contributions": [turn_record(t, names, passages, []) for t in here]}
+
+
+def editor_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] | None:
+    out = _first(events, "editor_output")
+    data = _json(run_dir / "editor_output.json")
+    if out is None or data is None or data.get("parsed") is None:
+        return None
+    return {"valid": out["payload"].get("valid"), "audit": data["parsed"].get("audit")}
+
+
+def build_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any]:
+    run_dir = Path(run_dir)
+    return {"host": host_record(events), "choir": choir_record(run_dir, events),
+            "editor": editor_record(run_dir, events)}

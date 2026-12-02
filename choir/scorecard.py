@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from choir.detective import STATEMENTS
+from choir.record import build_record
 from host.records import DIMENSIONS
 from host.score import TOKEN_RING_FROM
 
@@ -815,6 +816,7 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
         "rules_version": RULES_VERSION,
         "facts": {**facts, "answer": editor_answer(run_dir, events),
                   "host_answer": host_answer(events)},
+        "record": build_record(run_dir, events),  # what was said, for the reader (6f.5c)
         "inputs": {"run": {"file": "events.jsonl", "run_id": facts["run_id"],
                            "sha256": facts["events_sha256"]},
                    "detective": det_ref, "convergence": conv_ref, "model_pass": mp_ref},

@@ -107,6 +107,19 @@ padding:2px 10px;color:var(--muted)}
 .a{font-size:16px;white-space:pre-wrap;margin:0}
 footer{margin-top:26px;color:var(--muted);font-size:12px}
 footer p{margin:6px 0}footer code{font-size:11px}
+.record{margin-top:22px}.record>summary{cursor:pointer;font-weight:600;font-size:16px}
+.record h3{font-size:15px;margin:18px 0 6px}.record h4{font-size:14px;margin:12px 0 4px}
+.record .turn{border-top:1px solid var(--line);padding:8px 0}
+.record .who{font-weight:600}.record .meta2{color:var(--muted);font-size:12px}
+.record dl{display:grid;grid-template-columns:150px 1fr;gap:2px 12px;margin:6px 0;font-size:13px}
+.record dt{color:var(--muted)}.record dd{margin:0;white-space:pre-wrap}
+.record .oracle{border-left:3px solid var(--line);padding-left:10px;margin:6px 0}
+.record .private{color:var(--muted);font-size:12px;font-style:italic;margin:0}
+.record details.passage{font-size:13px;margin:2px 0}.record details.passage summary{cursor:pointer}
+.record details.passage p{white-space:pre-wrap;color:var(--muted);margin:4px 0 6px 16px}
+.record table{border-collapse:collapse;font-size:13px;margin:4px 0;width:100%}
+.record td,.record th{border-top:1px solid var(--line);padding:4px 6px;text-align:left;
+vertical-align:top}.record th{color:var(--muted);font-weight:600;width:170px}
 @media (max-width:860px){.clusters,.tiles{grid-template-columns:1fr}}
 """
 
@@ -224,6 +237,174 @@ def panel(m) -> str:
             f'{e(m["rule"])}</p>{table}</section>')
 
 
+# ---------------------------------------------------------------- the deliberation record (6f.5c)
+# Labels are fixed here; every value is a field from the trace, escaped. Nothing is joined or
+# paraphrased, and a missing value is shown as missing.
+
+MISSING = "missing"
+
+
+def val(x, none: str = MISSING) -> str:
+    """One field value, escaped; lists one per line. A value the record lacks is shown as
+    missing; inside a table of the trace's own keys, a null is shown as null."""
+    if x is None:
+        return f'<span class="meta2">{none}</span>'
+    if isinstance(x, list):
+        return "<br>".join(val(v, none) for v in x) if x else '<span class="meta2">none</span>'
+    if isinstance(x, dict):
+        return kv(x)
+    return e(x)
+
+
+def dl(rows) -> str:
+    """rows: [(label, value)], skipping none."""
+    return "<dl>" + "".join(f"<dt>{e(k)}</dt><dd>{val(v)}</dd>" for k, v in rows) + "</dl>"
+
+
+def kv(obj) -> str:
+    """Every field of an object as a table, nested objects as nested tables."""
+    if not isinstance(obj, dict):
+        return val(obj)
+    return ("<table>" + "".join(f"<tr><th>{e(k)}</th><td>{val(v, 'null')}</td></tr>"
+                                for k, v in obj.items()) + "</table>")
+
+
+def outcome_text(outcome) -> str:
+    if outcome == "registered":
+        return "registered"
+    return f"notice: {outcome.get('kind')} — {outcome.get('reason')}"
+
+
+def host_html(h) -> str:
+    rows = [("Asked", h["asked"])]
+    for p in h["pauses"]:
+        if p["kind"] == "view":
+            rows += [("View: asked", p["asked"]), ("View", p["answer"])]
+        elif p["kind"] == "correction":
+            rows.append(("Correction boundary", p["answer"] if p["answer"] else
+                         f"corrected: {p['correction']}" if p["correction"] else None))
+        else:
+            rows += [(f"{p['kind'].capitalize()}: asked", p["asked"]),
+                     (f"{p['kind'].capitalize()}: answer", p["answer"])]
+    rows += [("Triage", h["triage"]["outcome"]), ("Triage reason", h["triage"]["reason"]),
+             ("Canonical question", h["canonical_question"]),
+             ("Answer criterion", h["answer_criterion"])]
+    dims = "".join(f"<tr><th>{e(d['dimension'])}</th><td>{val(d['points'])}</td>"
+                   f"<td>{val(d['rationale'])}</td></tr>" for d in h["dimensions"])
+    score = (f"<h4>Score</h4><table>{dims}<tr><th>total</th><td>{val(h['governing_total'])}"
+             f"</td><td>{val(h['rule'])}</td></tr></table>" if h["dimensions"] else "")
+    cands = "".join(f"<h4>Candidate: {e(c.get('figure_id'))}</h4>{kv(c)}"
+                    for c in (h["candidates"] or []))
+    cast = (dl([("Selected", h["selected"]), ("would_reject", h["would_reject"])]
+               + [(k, v) for k, v in h["panel"].items()]) + cands) if h["candidates"] else ""
+    return (f'<section class="rec-host"><h3>The Host</h3>{dl(rows)}{score}'
+            + (f"<h4>The cast</h4>{cast}" if cast else "") + "</section>")
+
+
+def oracle_html(o) -> str:
+    rows = [("Concept", o.get("concept"))]
+    if o.get("refused"):
+        rows.append(("Refused", o["refused"]))
+    else:
+        rows += [("Where it met it", o.get("where_encountered")), ("Status", o.get("status")),
+                 ("Explanation", o.get("explanation")), ("Anchors", o.get("anchors")),
+                 ("Left out", o.get("left_out"))]
+        if o.get("repeat_of") is not None:
+            rows.append(("Repeat of", o["repeat_of"]))
+        if o.get("failed"):
+            rows.append(("Failed", o["failed"]))
+    return (f'<div class="oracle" data-oracle="{e(o["number"])}"><p class="private">'
+            f'private to this figure</p><h4>The Oracle, request {e(o["number"])}</h4>'
+            f"{dl(rows)}</div>")
+
+
+def turn_html(t) -> str:
+    rnd = "" if t["round"] is None else f' data-round="{e(t["round"])}"'
+    seat = "" if t["seat"] is None else f" · seat {e(t['seat'])}"
+    head = (f'<article class="turn" data-figure="{e(t["figure_id"])}"{rnd} '
+            f'data-contributed="{"yes" if t["contributed"] else "no"}">'
+            f'<p><span class="who">{e(t["name"])}</span>'
+            f'<span class="meta2">{seat}</span></p>')
+    if not t["contributed"]:
+        return head + dl([("Status", "failed"), ("Failure", t["failure"])]) + "</article>"
+    rows = [("Status", t["status"])]
+    if t.get("answer") is not None:
+        rows += [("Answer to", t["answer"]["question_id"]), ("Answer", t["answer"]["text"]),
+                 ("Answer outcome", outcome_text(t["answer"]["outcome"]))]
+    body = dl(rows)
+    body += f'<dl><dt>Position</dt><dd class="f-position">{e(t["position"])}</dd></dl>'
+    rows = [("Reasoning", t["reasoning"]), ("Extrapolation", t["extrapolation"])]
+    if t.get("insufficiency") is not None:
+        rows += [("Insufficiency: looked for", t["insufficiency"].get("looked_for")),
+                 ("Insufficiency: not found", t["insufficiency"].get("not_found"))]
+    if t.get("declarations") is not None:
+        rows.append(("Declarations", t["declarations"]))
+        rows += [("Declaration notice", outcome_text(n)) for n in t["declaration_notices"]]
+        rows.append(("Change reasons", [f"{c.get('kind')} · {c.get('ref')} · {c.get('detail')}"
+                                        for c in t["change_reasons"] or []]))
+    for key, label, fields in (("withdrawals", "Withdrawal", ("quote",)),
+                               ("stances", "Stance", ("relation", "to", "quote")),
+                               ("challenges", "Challenge", ("to", "claim", "quote")),
+                               ("challenge_moves", "Move", ("challenge_id", "move"))):
+        for obj in t.get(key) or []:
+            rows.append((label, " · ".join(str(obj.get(f)) for f in fields)
+                         + " — " + outcome_text(obj["outcome"])))
+    if t.get("question") is not None:
+        q = t["question"]
+        rows.append(("Question", f"{q.get('to')} · {q.get('text')} · {q.get('quote')}"
+                     + (f" · from {q.get('from_challenge')}" if q.get("from_challenge") else "")
+                     + " — " + outcome_text(q["outcome"])))
+    rows += [("Notice", outcome_text(n)) for n in t["other_notices"]]
+    body += dl(rows)
+    cites = "".join(
+        f'<details class="passage" name="passages"><summary>{val(c["locator"])} · '
+        f'{e(c["passage_id"])} — {e(c["supports"])}</summary><p>{val(c["text"])}</p></details>'
+        for c in t["citations"])
+    body += f"<h4>Citations</h4>{cites}" if cites else ""
+    if t["opened_not_cited"]:
+        body += dl([("Opened, not cited", [f"{o['locator']} · {o['passage_id']}"
+                                          for o in t["opened_not_cited"]])])
+    body += "".join(oracle_html(o) for o in t["oracle"])
+    return head + body + "</article>"
+
+
+def stop_html(stop) -> str:
+    if not stop:
+        return dl([("Stop check", None)])
+    return dl([("Stop check: decision", stop.get("decision")), ("Stop check: reason",
+                                                                stop.get("reason")),
+               ("Votes", [f"{k}: {v}" for k, v in (stop.get("votes") or {}).items()]),
+               ("Signals", stop.get("signals")), ("Blockers", stop.get("blockers")),
+               ("Failed", [f"{k}: {v}" for k, v in (stop.get("failed") or {}).items()])])
+
+
+def record_html(rec) -> str:
+    parts = []
+    if rec["host"] is not None:
+        parts.append(host_html(rec["host"]))
+    choir = rec["choir"]
+    if choir is not None:
+        if "rounds" in choir:
+            body = "".join(f'<h3 class="round">Round {e(r["round"])}</h3>'
+                           + "".join(turn_html(t) for t in r["turns"]) + stop_html(r["stop"])
+                           for r in choir["rounds"])
+        else:
+            body = "".join(turn_html(t) for t in choir["contributions"])
+        parts.append(f'<section class="rec-choir"><h3>The Choir</h3>{body}</section>')
+    editor = rec["editor"]
+    if editor is not None and editor.get("audit"):
+        audit = editor["audit"]
+        figs = "".join(f"<h4>Audit: {e(f.get('figure_id'))}</h4>{kv(f)}"
+                       for f in audit.get("figures", []))
+        run = {k: v for k, v in audit.items() if k != "figures"}
+        parts.append(f'<section class="rec-editor"><h3>The Editor\'s audit</h3>{figs}'
+                     f"<h4>Audit: the run</h4>{kv(run)}</section>")
+    if not parts:
+        return ""
+    return ('<details class="record"><summary>Read the deliberation</summary>'
+            + "".join(parts) + "</details>")
+
+
 def render(card) -> str:
     f = card["facts"]
     measures = [m for c in card["clusters"] for m in c["measures"]] + [card["independence"]]
@@ -285,7 +466,7 @@ def render(card) -> str:
         f"{''.join(panel(m) for m in measures)}"
         "<div id=\"live\" class=\"sr\" aria-live=\"polite\" style=\"position:absolute;left:-9999px\">"
         "</div>"
-        f"<section class=\"answer\">{answer}</section>"
+        f"<section class=\"answer\">{answer}</section>{record_html(card['record'])}"
         f"<footer>{statements}{inputs}<p>Rendered from the trace by code, with no model call. "
         f"Rules v{RULES_VERSION}.</p></footer></div><script>{SCRIPT}</script></body></html>\n")
 
