@@ -12,6 +12,9 @@ correction boundary (always, before any figure turn; unattended it is recorded a
 and, when call 1's posture is normative or mixed and the Choir is about to run, "Before we go on,
 what do you think?". The view is recorded in the trace only: no seat reads it in Phase 5 (K8).
 
+The fact pack (7b.1): when the Host's ChoirInput carries one, fact_pack_shown (its view hash) is
+emitted immediately before the first figure turn, after any pause; from then the pack is frozen.
+
 The Detective (6f.5; C4, L13) is the last step of every run that reaches a valid Editor output,
 in both topologies: choir.detective_step. A run with nothing to audit (it ended at the Host, the
 Choir hard-failed, the Editor's output was invalid, or anything else failed first) gets one
@@ -102,6 +105,9 @@ async def _deliberate(trace: RunTrace, question: str, condition: str,
     if ask is not None and decision.triaged.output.factual_posture in ("normative", "mixed"):
         await ask("view", {"question": VIEW_QUESTION})  # recorded in the trace; no seat reads it
     names = {f.figure_id: f.name for f in load_roster()}
+    pack = decision.choir_input.fact_pack
+    if pack is not None:  # the last event before the first figure turn: the pack is frozen
+        trace.emit("fact_pack_shown", "host", {"view_sha256": pack.view_sha256})
     if scoring.topology == "token_ring":
         ring = await token_ring(trace, decision.choir_input, cast, condition)
         editor = await run_ring_editor(trace, decision.choir_input, decision.record, ring, names)

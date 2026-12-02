@@ -2,8 +2,10 @@
 contribution. In token-ring rounds 2–4, `ring_figure_turn` is the same turn with a different input
 (what the seat is shown: Decisions L1, L4(3)) and RingTurn as the format (L2).
 
-The turn receives a lane (`trace.for_figure(id)`) and a ChoirInput: the canonical question, and
-nothing else from the Host (Decisions J4, K9). Every event it emits carries role "figure" and
+The turn receives a lane (`trace.for_figure(id)`) and a ChoirInput: the canonical question and,
+from 7b.1, the frozen fact pack — nothing else from the Host (Decisions J4, K9). Both reach the
+model as one message, composed by host.records.question_message: round 1 and every ring round
+alike. figure_bound records the pack's view hash (null without one). The Oracle never sees it. Every event it emits carries role "figure" and
 the lane's figure id. Whoever starts the turn records run-level facts such as the condition.
 
 The citation check and the Horizon reconciliation after the turn are set arithmetic over what was
@@ -27,7 +29,7 @@ from choir.ring_turn import TEXT_FORMAT as RING_TEXT_FORMAT, RingTurnInvalid, pa
 from core.config import ORACLE, RETRIEVAL
 from core.llm import call_model
 from core.trace import LaneTrace
-from host.records import ChoirInput
+from host.records import ChoirInput, question_message
 from epistemic.horizon import find_breaches
 from retrieval import hybrid, vectors
 from retrieval.tools import bind_corpus_tools
@@ -168,9 +170,9 @@ class SeatView(NamedTuple):
 
 
 def compose_ring_input(question: str, view: SeatView) -> list[dict[str, Any]]:
-    """A ring turn's input items, in order: the question (as round 1), then three JSON documents
-    (neutral structure; 6c owns the wording): the transcript, its own Oracle answers, its
-    obligations."""
+    """A ring turn's input items, in order: the question message (as round 1, pack included:
+    question_message), then three JSON documents (neutral structure; 6c owns the wording): the
+    transcript, its own Oracle answers, its obligations."""
     def doc(obj):
         return {"role": "user", "content": json.dumps(obj, ensure_ascii=False)}
     return [{"role": "user", "content": question},
@@ -195,7 +197,7 @@ async def _load(lane: LaneTrace, model):
     return figure, ctx, round((time.perf_counter() - started) * 1000, 1)
 
 
-def _bind(lane, figure, model, ctx, condition, load_ms, round=None, **oracle_kwargs):
+def _bind(lane, figure, model, ctx, condition, load_ms, pack, round=None, **oracle_kwargs):
     corpus_schemas, corpus_handlers, turn_state = bind_corpus_tools(figure, model, lane)
     oracle_schema, ask_oracle, oracle_state = oracle.bind_oracle(lane.figure_id, lane, ctx=ctx,
                                                                  **oracle_kwargs)
@@ -208,12 +210,17 @@ def _bind(lane, figure, model, ctx, condition, load_ms, round=None, **oracle_kwa
         "horizon_sha256": ctx["compiled"]["sources_sha256"],
         "tools": [s["name"] for s in schemas],
         "budgets": {"searches": RETRIEVAL.searches_per_turn, "opens": RETRIEVAL.opens_per_turn,
-                    "oracle_requests": ORACLE.requests_per_turn}}, round=round)
+                    "oracle_requests": ORACLE.requests_per_turn},
+        # The hash of the view this lane composes into its message, recomputed here: a lane that
+        # composed anything else would show a different hash.
+        "fact_pack_view_sha256": (hashlib.sha256(pack.view_text.encode("utf-8")).hexdigest()
+                                  if pack else None)}, round=round)
     return schemas, handlers, turn_state, oracle_state
 
 
 def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, turn_state,
-            oracle_state, key, round=None, transcript=(), prior_bridges=()) -> dict[str, Any]:
+            oracle_state, key, round=None, transcript=(), prior_bridges=(),
+            pack_view=None) -> dict[str, Any]:
     """After a valid turn: the citation check, the reconciliation, and the result."""
     check = citation_check(turn, turn_state(), figure, extra_items)
     lane.emit("citation_check", ROLE, check, round=round)
@@ -222,7 +229,8 @@ def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, t
     chunks = {c["chunk_id"]: c["text"] for c in figure["chunks"]}
     opened = [(pid, chunks[pid]) for pid in dict.fromkeys(o["passage_id"] for o in state["opens"])]
     reconciliation = reconcile(turn, question, requests, opened, ctx["compiled"],
-                               transcript=transcript, prior_bridges=prior_bridges)
+                               transcript=transcript, prior_bridges=prior_bridges,
+                               fact_pack_view=pack_view)  # the pack counts as the question
     lane.emit("horizon_reconciliation", ROLE, {"condition": condition, **reconciliation},
               round=round)
 
@@ -268,16 +276,17 @@ async def figure_turn(
 ) -> dict[str, Any]:
     """Round 1 in both topologies (blind). oracle_cast: token-ring's cast, for redaction."""
     figure_id = lane.figure_id
-    question = choir_input.canonical_question  # the only thing from the Host that reaches here
+    question = choir_input.canonical_question  # with the pack, all that reaches here from the Host
+    pack = choir_input.fact_pack  # frozen: the same object in every lane and every round
     figure, ctx, load_ms = await _load(lane, model)
     instructions = fill_prompt(figure["manifest"], ctx, condition)  # guard runs here
     schemas, handlers, turn_state, oracle_state = _bind(lane, figure, model, ctx, condition,
-                                                        load_ms, cast=oracle_cast)
+                                                        load_ms, pack, cast=oracle_cast)
 
     result = await call_model(
         role="figure",
         instructions=instructions,
-        input_items=[{"role": "user", "content": question}],
+        input_items=[{"role": "user", "content": question_message(question, pack)}],
         tools=schemas,
         handlers=handlers,
         trace=lane,
@@ -297,7 +306,8 @@ async def figure_turn(
     lane.emit("contribution", ROLE, {
         "contribution": contribution.model_dump(), "stop_reason": result.stop_reason})
     return _settle(lane, contribution, result, figure, ctx, question, condition, extra_items,
-                   turn_state, oracle_state, "contribution")
+                   turn_state, oracle_state, "contribution",
+                   pack_view=pack.view_text if pack else None)
 
 
 async def ring_figure_turn(
@@ -312,14 +322,15 @@ async def ring_figure_turn(
     as the format. turn_view names the composed input, written to raw first (L5(1))."""
     figure_id, r = lane.figure_id, view.round
     question = choir_input.canonical_question
+    pack = choir_input.fact_pack  # frozen: the same object in every lane and every round
     figure, ctx, load_ms = await _load(lane, model)
     instructions = fill_prompt(figure["manifest"], ctx, condition,
                                appendix=fill_ring_prompt())  # the guard runs on both
     schemas, handlers, turn_state, oracle_state = _bind(
-        lane, figure, model, ctx, condition, load_ms, round=r, cast=view.cast,
+        lane, figure, model, ctx, condition, load_ms, pack, round=r, cast=view.cast,
         carried=view.carried, first_number=view.first_number)
 
-    items = compose_ring_input(question, view)
+    items = compose_ring_input(question_message(question, pack), view)
     composed = {"instructions": instructions, "input": items}
     # Evidence first, then the event that names it. No `await` between these two.
     input_file = lane.write_raw(f"turn-view-r{r}", composed)
@@ -355,4 +366,4 @@ async def ring_figure_turn(
                                   "stop_reason": result.stop_reason}, round=r)
     return _settle(lane, turn, result, figure, ctx, question, condition, extra_items, turn_state,
                    oracle_state, "turn", round=r, transcript=view.transcript_channels,
-                   prior_bridges=view.carried)
+                   prior_bridges=view.carried, pack_view=pack.view_text if pack else None)

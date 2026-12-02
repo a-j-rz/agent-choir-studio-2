@@ -33,6 +33,7 @@ import choir.detective_input as detective_input
 import choir.editor as editor
 import choir.oracle as oracle
 import core.llm as llm
+import host.run as host_run_mod
 from choir.deliberation import deliberation_run
 from core.config import CALLS, EMBEDDING
 from core.runner import relay
@@ -204,12 +205,70 @@ TRIAGE = {"outcome": "proceed", "reason": "probe", "direct_answer": None,
           "factual_posture": "normative", "factual_gaps": []}
 
 
-def score(scores):
+def score(scores, tag=None, units=1):
+    """One classification. tag: a word put in every rationale (7b.1: provisional and final
+    rationales differ); units=2 gives a compound question with the same scores twice."""
     dims = ["value_conflict", "interpretive_ambiguity", "cross_domain_interaction",
             "challenge_value", "consequence_stakes"]
-    return {"decomposition": "single", "primary_archetype": "Personal / Existential",
-            "secondary_archetypes": [], "units": [{"text": CANONICAL, "depends_on": None, **{
-                d: {"rationale": "probe", "score": s} for d, s in zip(dims, scores)}}]}
+    unit = {"text": CANONICAL, "depends_on": None, **{
+        d: {"rationale": "probe" if tag is None else f"{tag} rationale for {d}", "score": s}
+        for d, s in zip(dims, scores)}}
+    return {"decomposition": "single" if units == 1 else "compound",
+            "primary_archetype": "Personal / Existential",
+            "secondary_archetypes": [], "units": [unit] * units}
+
+
+# 7b.1: a triage with one needs_research gap (and one the asker could supply, never passed on).
+RESEARCH_GAP = "Evidence about whether reading fiction or nonfiction before bed affects sleep."
+TRIAGE_RESEARCH = {**TRIAGE, "factual_gaps": [
+    {"gap": RESEARCH_GAP, "kind": "needs_research"},
+    {"gap": "How long the asker usually reads", "kind": "user_can_supply"}]}
+# The Researcher, scripted from a recorded stage-2 run: its tool calls trip by trip and its final
+# output, served through the fake client; its pages and results through the replay backends.
+RESEARCH_RUN = TRACES_DIR / "20261202T162759Z-751d"
+IDENTITY_TERM = "zqxprobeidentityterm"
+# R10: a sentence 751d really fetched (verbatim), carrying a modern term Marcus's Horizon maps.
+PACK_TERM = "social media"
+PACK_TERM_SENTENCE = ("Members of the public were invited to take part through social media "
+                      "campaigns.")
+PACK_TERM_URL = "https://pmc.ncbi.nlm.nih.gov/articles/PMC8740874/"  # in a temporary terms file; no real term is used
+
+
+def recorded_researcher():
+    """[(calls of trip 1), …, final message text] from RESEARCH_RUN's researcher round trips."""
+    events = [json.loads(x) for x in (RESEARCH_RUN / "events.jsonl").read_text().splitlines()]
+    trips = [e["payload"] for e in events if e["type"] == "round_trip" and e["role"] == "researcher"]
+    body = json.loads((RESEARCH_RUN / "raw" / trips[-1]["raw_file"]).read_text())["response"]
+    final = next(item for item in body["output"] if item["type"] == "message")
+    return [t["tool_calls_requested"] for t in trips[:-1]], final
+
+
+def researcher_script(mode, outputs_seen):
+    """The researcher's response for the round trip after `outputs_seen` tool outputs."""
+    if mode == "invalid":
+        return [message("this is not a researcher output")]
+    if mode == "identity":
+        if outputs_seen == 0:
+            return [call("search", 1, gap_id="G1",
+                         query=f"sleep and reading {IDENTITY_TERM} study")]
+        return [message({"gaps": [{"gap_id": "G1", "status": "searched_not_found",
+                                   "claims": []}]})]
+    trips, final = recorded_researcher()
+    if mode == "pack_term":  # 751d's pack plus one verbatim claim carrying a modern term (R10)
+        out = json.loads(final["content"][0]["text"])
+        out["gaps"][0]["claims"].append({
+            "id": "F3", "claim": PACK_TERM_SENTENCE, "url": PACK_TERM_URL,
+            "extract": PACK_TERM_SENTENCE, "source_type": 1,
+            "tier_reason": "The trial's own published report.", "date": None,
+            "corroborated_by": [], "contestation": None})
+        final = message(out)
+    done = 0
+    for calls in trips:
+        if done == outputs_seen:
+            return [{"type": "function_call", "name": c["name"], "call_id": c["call_id"],
+                     "arguments": c["arguments"]} for c in calls]
+        done += len(calls)
+    return [final]
 
 
 # J6: a roster-consistent rating is "adequate" where the corpus is built, "unassessable" where not.
@@ -248,7 +307,13 @@ class Scenario:
     of exceptions, one per attempt; delay: per-figure seconds before each response."""
 
     def __init__(self, figure=None, errors=None, delay=None, scores=(1, 0, 1, 0, 1),
-                 editor=(), marcus_weak=False):
+                 editor=(), marcus_weak=False, research=False, scores_final=None,
+                 units_final=1, researcher="replay"):
+        self.research = research  # 7b.1: triage lists a needs_research gap
+        self.scores_final = scores_final  # the second (final) classification's scores
+        self.units_final = units_final
+        self.researcher = researcher  # "replay", "invalid" or "identity"
+        self.score_calls = 0
         self.editor = list(editor)  # named violations applied to the valid canned Editor output
         self.marcus_weak = marcus_weak
         self.figure = figure or {}
@@ -285,6 +350,9 @@ def figure_script(name, fid, trip):
     """The canned turn for one figure: trip 1 searches, trip 2 opens and asks the Oracle,
     trip 3 answers. Variants change the answer or skip steps."""
     first = f"{PREFIX[fid]}-001"
+    if name == "pack_term" and trip >= 3:  # R10: the modern term from the pack, not the question
+        return [message({**contribution("grounded", cited=[first]),
+                         "position": f"Keep {PACK_TERM} away from the mind before sleep."})]
     if name == "insufficient_no_search":
         return [message(contribution("insufficient_corpus_basis", insufficiency={
             "looked_for": "governing the mind", "not_found": "any passage on it"}))]
@@ -472,7 +540,10 @@ class FakeResponses:
             fid = "editor"
             if EDITOR_LIVE is not None and fmt == "editor_output":
                 return await EDITOR_LIVE(**request)
-        trip = 1 + sum(1 for i in request["input"] if i.get("type") == "function_call_output")
+        elif fmt == "researcher_output":
+            fid = "researcher"
+        outputs_seen = sum(1 for i in request["input"] if i.get("type") == "function_call_output")
+        trip = 1 + outputs_seen
         key = (fid, trip)
         attempt = SCENARIO.attempts[key] = SCENARIO.attempts.get(key, 0) + 1
         await asyncio.sleep(SCENARIO.delay.get(fid, 0.01))
@@ -480,9 +551,17 @@ class FakeResponses:
         if attempt <= len(planned) and planned[attempt - 1] is not None:
             raise planned[attempt - 1]
         if fmt == "host_triage":
-            output = [message(TRIAGE)]
+            output = [message(TRIAGE_RESEARCH if SCENARIO.research else TRIAGE)]
         elif fmt == "host_classification":
-            output = [message(score(SCENARIO.scores))]
+            SCENARIO.score_calls += 1
+            if SCENARIO.score_calls == 1 or SCENARIO.scores_final is None:
+                output = [message(score(SCENARIO.scores,
+                                        tag="provisional" if SCENARIO.research else None))]
+            else:
+                output = [message(score(SCENARIO.scores_final, tag="final",
+                                        units=SCENARIO.units_final))]
+        elif fmt == "researcher_output":
+            output = researcher_script(SCENARIO.researcher, outputs_seen)
         elif fmt == "host_cast":
             output = [message(cast_out(SCENARIO.marcus_weak))]
         elif fmt == "oracle_answer":
@@ -1233,11 +1312,294 @@ async def case_1_repeated(n=20):
     return f"{passed} of {n} passed", ([] if passed == n else failures)
 
 
+# ---------------------------------------------------------------- 7b.1: the fact pack in the run
+
+PACK_RUNS = {}  # label → (events, run_dir), shared between the R cases
+
+
+def payloads(events, kind):
+    return [e.payload for e in events if e.type == kind]
+
+
+def pack_view(events):
+    ci = payloads(events, "choir_input")
+    return ci[0]["fact_pack"]["view_text"] if ci and ci[0]["fact_pack"] else None
+
+
+async def pack_run(label, scenario):
+    if label not in PACK_RUNS:
+        events, error, run_dir, summary = await run_case(scenario)
+        PACK_RUNS[label] = (events, error, run_dir, summary)
+    return PACK_RUNS[label]
+
+
+async def case_r1():
+    """Event order: provisional score → research → final score → cast → choir_input (with pack)
+    → fact_pack_shown → the first figure turn."""
+    events, error, run_dir, summary = await pack_run("hub", Scenario(
+        research=True, scores=(1, 0, 1, 0, 1), scores_final=(1, 1, 1, 0, 1)))
+    misses = []
+    check(summary["status"] == "complete", f"status {summary['status']} {error}", misses)
+    seq = {}
+    for e in events:
+        key = (e.type, e.payload.get("score_status")) if e.type == "host_scoring" else e.type
+        seq.setdefault(key, e.seq)
+    research = [e.seq for e in events if e.role == "researcher"]
+    first_figure = next(e.seq for e in events if e.role == "figure")
+    order = [seq.get(("host_scoring", "provisional")), min(research), max(research),
+             seq.get(("host_scoring", "final")), seq.get("host_cast"), seq.get("choir_input"),
+             seq.get("fact_pack_shown"), first_figure]
+    check(None not in order and order == sorted(order),
+          f"order provisional, research, final, cast, choir_input, shown, figure: {order}", misses)
+    check(first_figure == seq.get("fact_pack_shown", 0) + 1,
+          "fact_pack_shown is not immediately before the first figure event", misses)
+    check(pack_view(events) is not None, "choir_input carries no pack", misses)
+    check(payloads(events, "choir_input")[0].get("pack_block_sha256") is not None,
+          "choir_input has no pack_block_sha256", misses)
+    research_in = payloads(events, "research_input")[0]["input"]
+    check([g["text"] for g in research_in["gaps"]] == [RESEARCH_GAP],
+          f"the Researcher got gaps {research_in['gaps']} (only needs_research may pass)", misses)
+    return run_dir, misses
+
+
+async def case_r2():
+    """Topology from the final score: provisional hub → final ring, and the reverse."""
+    misses, where = [], None
+    for label, before, after, want in (("ring", (1, 0, 1, 0, 1), (2, 1, 1, 1, 1), "token_ring"),
+                                       ("hub_from_ring", (2, 1, 1, 1, 1), (1, 0, 1, 0, 1),
+                                        "hub_and_spoke")):
+        events, error, run_dir, summary = await pack_run(label, Scenario(
+            research=True, scores=before, scores_final=after))
+        where = where or run_dir
+        rec = payloads(events, "host_decision_record")[0]
+        got = (rec["scoring_provisional"]["topology"], rec["scoring"]["topology"],
+               summary["annotations"].get("topology"),
+               "ring" if payloads(events, "round_complete") else "hub")
+        expect = ("hub_and_spoke" if want == "token_ring" else "token_ring", want, want,
+                  "ring" if want == "token_ring" else "hub")
+        check(got == expect, f"{label}: (provisional, final, decided, ran) {got} != {expect}",
+              misses)
+        check(summary["status"] == "complete", f"{label}: status {summary['status']} {error}",
+              misses)
+    return where, misses
+
+
+async def case_r3():
+    """score_change: exactly the changed dimensions, both rationales; [] with "units changed"."""
+    events, _, run_dir, _ = PACK_RUNS["hub"]
+    misses = []
+    change = payloads(events, "host_decision_record")[0]["score_change"]
+    want = {"governing_total": [3, 4], "topology": ["hub_and_spoke", "hub_and_spoke"],
+            "units": [1, 1], "note": None,
+            "dimensions": [{"unit": 0, "dimension": "interpretive_ambiguity", "score": [0, 1],
+                            "rationale": ["provisional rationale for interpretive_ambiguity",
+                                          "final rationale for interpretive_ambiguity"]}]}
+    check(change == want, f"score_change {change}", misses)
+    events2, error2, run_dir2, _ = await run_case(Scenario(
+        research=True, scores=(1, 0, 1, 0, 1), scores_final=(1, 0, 1, 0, 1), units_final=2))
+    change2 = payloads(events2, "host_decision_record")[0]["score_change"]
+    check((change2["units"], change2["dimensions"], change2["note"]) == ([1, 2], [], "units changed"),
+          f"units changed: {change2} {error2}", misses)
+    return run_dir2, misses
+
+
+async def case_r4():
+    """No research: one score (final), no Researcher, no pack, the message is the question alone."""
+    events, error, run_dir, summary = await run_case(Scenario())
+    misses = []
+    check(summary["status"] == "complete", f"status {summary['status']} {error}", misses)
+    if not payloads(events, "host_decision_record") or not payloads(events, "choir_input"):
+        return run_dir, misses + ["no decision record or choir_input: the run did not get there"]
+    scorings = payloads(events, "host_scoring")
+    check([s["score_status"] for s in scorings] == ["final"], f"scorings {scorings}", misses)
+    check(not [e for e in events if e.role == "researcher" or e.type == "fact_pack_shown"],
+          "Researcher or fact_pack_shown events without research", misses)
+    rec = payloads(events, "host_decision_record")[0]
+    check((rec["researcher_status"], rec["research"], rec["scoring_provisional"],
+           rec["score_change"]) == (None, None, None, None), "record research fields set", misses)
+    check(payloads(events, "choir_input")[0]["fact_pack"] is None, "choir_input has a pack", misses)
+    sent = [json.loads((run_dir / "raw" / e.payload["raw_file"]).read_text())["request"]["input"][0]
+            for e in events if e.type == "round_trip" and e.role == "figure" and e.payload["trip"] == 1]
+    check(len(sent) == 4 and all(m == {"role": "user", "content": CANONICAL} for m in sent),
+          "a figure's first message is not the canonical question alone, byte for byte", misses)
+    check(all(e.payload["fact_pack_view_sha256"] is None for e in events
+              if e.type == "figure_bound"), "figure_bound has a pack hash without a pack", misses)
+    return run_dir, misses
+
+
+async def case_r5():
+    """Every lane, hub-and-spoke and every ring round: the same view hash; the message has the view."""
+    misses, where = [], None
+    for label in ("hub", "ring"):
+        events, error, run_dir, summary = PACK_RUNS[label]
+        where = where or run_dir
+        view = pack_view(events)
+        rec = payloads(events, "host_decision_record")[0]
+        bound = [(e.figure, e.round, e.payload["fact_pack_view_sha256"]) for e in events
+                 if e.type == "figure_bound"]
+        hashes = {h for _, _, h in bound}
+        check(hashes == {rec["research"]["choir_view_sha256"]},
+              f"{label}: figure_bound hashes {hashes} vs record", misses)
+        check(hashlib.sha256(view.encode()).hexdigest() == rec["research"]["choir_view_sha256"],
+              f"{label}: the view text does not hash to the record's", misses)
+        firsts = [(e.figure, e.round, json.loads((run_dir / "raw" / e.payload["raw_file"])
+                                                .read_text())["request"]["input"][0]["content"])
+                  for e in events if e.type == "round_trip" and e.role == "figure"
+                  and e.payload["trip"] == 1]
+        rounds = sorted({r or 1 for _, r, _ in bound})  # round_trip events carry no round
+        check(len(firsts) == len(bound) and all(m.startswith(CANONICAL) and view in m
+                                                for _, _, m in firsts),
+              f"{label}: a figure message lacks the view ({len(firsts)} turns)", misses)
+        if label == "ring":
+            check(rounds == [1, 2], f"ring rounds covered {rounds}", misses)
+            views = [json.loads((run_dir / "raw" / e.payload["input_file"]).read_text())
+                     ["input"][0]["content"] for e in events if e.type == "turn_view"]
+            check(views and all(view in v for v in views),
+                  "a ring turn_view input lacks the view", misses)
+    return where, misses
+
+
+async def case_r6():
+    """The Oracle's composed input never contains a line of the view text."""
+    misses, n, where = [], 0, None
+    for label in ("hub", "ring"):
+        events, error, run_dir, summary = PACK_RUNS[label]
+        where = where or run_dir
+        lines = [x.strip() for x in pack_view(events).splitlines() if x.strip()]
+        for e in events:
+            if e.type == "oracle_request":
+                n += 1
+                composed = (run_dir / "raw" / e.payload["input_file"]).read_text()
+                leaked = [x for x in lines if x in composed or json.dumps(x)[1:-1] in composed]
+                check(not leaked, f"{label}: Oracle request {e.payload['number']} "
+                                  f"({e.figure}) contains {leaked}", misses)
+    check(n >= 4, f"only {n} Oracle requests inspected", misses)
+    return where, misses
+
+
+async def case_r7():
+    """ResearchFailed → outcome researcher_failed; the Choir never starts."""
+    events, error, run_dir, summary = await run_case(Scenario(research=True, researcher="invalid"))
+    misses = []
+    check(summary["status"] == "failed", f"status {summary['status']}", misses)
+    check(summary["annotations"].get("host_outcome") == "researcher_failed",
+          f"host_outcome {summary['annotations'].get('host_outcome')}", misses)
+    failed = payloads(events, "researcher_failed")
+    check(failed and failed[0]["reasons"] == ["unparseable"], f"researcher_failed {failed}", misses)
+    rec = payloads(events, "host_decision_record")
+    check(rec and rec[0]["researcher_status"] == "failed" and rec[0]["scoring"] is None
+          and rec[0]["scoring_provisional"]["score_status"] == "provisional",
+          f"record on failure {rec and {k: rec[0][k] for k in ('researcher_status', 'scoring')}}",
+          misses)
+    check(not [e for e in events if e.role == "figure" or e.type in ("choir_input",
+                                                                     "fact_pack_shown")],
+          "the Choir started after a Researcher failure", misses)
+    return run_dir, misses
+
+
+async def case_r8():
+    """An identity term in a query: refused, never sent, its text in no Researcher event; and a
+    live Researcher with no terms file refuses to start."""
+    events, error, run_dir, summary = await run_case(Scenario(research=True, researcher="identity"))
+    misses = []
+    refused = payloads(events, "research_refused")
+    check([r["reason"] for r in refused] == ["identity_term"], f"refusals {refused}", misses)
+    check(refused and "query_sha256" in refused[0]["arguments"]
+          and "query" not in refused[0]["arguments"], "the refusal records the query", misses)
+    check(not payloads(events, "research_query"), "the query reached the search backend", misses)
+    # The Researcher's own events and the Host's; call_model's round_trip and tool_result record
+    # the model's tool call as it wrote it, and are counted separately below.
+    own = [e for e in events if (e.role == "researcher" and e.type not in ("round_trip",
+                                                                           "tool_result"))
+           or e.type in ("choir_input", "host_decision_record")]
+    check(not [e.type for e in own if IDENTITY_TERM in json.dumps(e.payload)],
+          "the term appears in a Researcher or Host event", misses)
+    check(summary["status"] == "complete", f"status {summary['status']} {error}", misses)
+    elsewhere = sorted(str(f.relative_to(run_dir)) for f in run_dir.rglob("*")
+                       if f.is_file() and IDENTITY_TERM.encode() in f.read_bytes())
+    CAPTURED["identity_elsewhere"] = elsewhere
+    holders = sorted({e.type for e in events if IDENTITY_TERM in json.dumps(e.payload)})
+    CAPTURED["identity_event_types"] = holders
+    check(set(holders) <= {"round_trip", "tool_result"},
+          f"the term is in events other than call_model's own: {holders}", misses)
+
+    import os
+    from research.search import ExaSearch
+    from research.fetch import ReplayFetch
+    saved_env, saved_backends = os.environ.get("AGENT_CHOIR_IDENTITY_TERMS"), host_run_mod.research_backends
+    os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = str(run_dir / "no-such-terms-file.txt")
+    host_run_mod.research_backends = lambda: (ExaSearch(url="http://127.0.0.1:9/never"),
+                                              ReplayFetch(RESEARCH_RUN))
+    try:
+        events2, error2, run_dir2, summary2 = await run_case(Scenario(research=True))
+    finally:
+        os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = saved_env
+        host_run_mod.research_backends = saved_backends
+    invalid = payloads(events2, "research_invalid")
+    check(invalid and invalid[0]["reasons"] == ["identity_terms_missing"]
+          and summary2["annotations"].get("host_outcome") == "researcher_failed",
+          f"missing terms: {invalid} {summary2['annotations'].get('host_outcome')}", misses)
+    check(not [e for e in events2 if e.role == "researcher" and e.type == "round_trip"],
+          "a Researcher model call was made with no terms file", misses)
+    return run_dir, misses
+
+
+async def case_r10():
+    """Reconciliation treats the pack's view as the question: a modern term only the pack
+    carries is no breach with the pack, and is a breach in the same contribution without it."""
+    misses, where, got = [], None, {}
+    for label, scenario in (
+            ("with pack", Scenario(research=True, researcher="pack_term",
+                                   figure={"plato": "pack_term"})),
+            ("without pack", Scenario(figure={"plato": "pack_term"}))):
+        events, error, run_dir, summary = await run_case(scenario)
+        where = where or run_dir
+        check(summary["status"] == "complete", f"{label}: status {summary['status']} {error}",
+              misses)
+        view = pack_view(events)
+        if label == "with pack":
+            check(view is not None and PACK_TERM in view, f"the pack lacks {PACK_TERM!r}", misses)
+        check(PACK_TERM not in CANONICAL, "the term is in the question", misses)
+        rec = next((e.payload for e in events if e.type == "horizon_reconciliation"
+                    and e.figure == "plato"), None)
+        hits = [h for h in (rec or {}).get("hits", []) if " ".join(h["stems"]) == "social media"
+                or h["matched_surface"].lower() == PACK_TERM]
+        got[label] = ([h["channels"] for h in hits],
+                      [h["matched_surface"].lower() for h in (rec or {}).get("unbridged", [])])
+    check(got.get("with pack") == ([["question"]], []),
+          f"with pack: (channels, unbridged) {got.get('with pack')}", misses)
+    check(got.get("without pack") == ([[]], [PACK_TERM]),
+          f"without pack: (channels, unbridged) {got.get('without pack')}", misses)
+    CAPTURED["r10"] = got
+    return where, misses
+
+
+async def case_r9():
+    """No prompt file changed: every prompts/*.md hashes as at HEAD."""
+    import subprocess
+    misses, root = [], Path(__file__).resolve().parent.parent
+    files = sorted((root / "prompts").glob("*.md"))
+    for f in files:
+        head = subprocess.run(["git", "show", f"HEAD:prompts/{f.name}"], capture_output=True,
+                              cwd=root).stdout
+        check(hashlib.sha256(head).hexdigest() == hashlib.sha256(f.read_bytes()).hexdigest(),
+              f"prompts/{f.name} differs from HEAD", misses)
+    return f"{len(files)} prompt files", misses
+
+
+def replay_backends():
+    """7b.1: search results and pages from RESEARCH_RUN, never the network."""
+    from research.fetch import ReplayFetch
+    from research.search import ReplaySearch
+    return ReplaySearch(RESEARCH_RUN), ReplayFetch(RESEARCH_RUN)
+
+
 def install_fakes():
     """Patch in the fake client, figures, Oracle context and model. Returns a restore function."""
     patches = [(llm, "_client", FAKE_CLIENT), (hybrid, "load_figure", fake_load_figure),
                (oracle, "load_context", fake_load_context),
                (deliberation, "horizon_preflight", lambda: None),
+               (host_run_mod, "research_backends", replay_backends),
                (detective_input, "_chunks", fake_chunks),
                (vectors, "get_model", lambda: MODEL)]
     saved = [(obj, name, getattr(obj, name)) for obj, name, _ in patches]
@@ -1251,6 +1613,12 @@ def install_fakes():
 
 
 async def offline() -> int:
+    import os
+    import tempfile
+    terms = Path(tempfile.mkdtemp()) / "identity-terms.txt"  # 7b.1: never the real terms
+    terms.write_text(f"# probe only\n{IDENTITY_TERM}\n", encoding="utf-8")
+    saved_terms = os.environ.get("AGENT_CHOIR_IDENTITY_TERMS")
+    os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = str(terms)
     restore = install_fakes()
     rows = []
 
@@ -1303,8 +1671,22 @@ async def offline() -> int:
         await run("E16 one transient error, recovered", case_e16())
         await run("E17 degraded: Editor runs, perspective", case_e17())
         await run("E18 hard fail: no Editor; token-ring: ring Editor", case_e18())
+        await run("R1 7b.1 order: score, research, rescore, shown", case_r1())
+        await run("R2 topology from the final score (both ways)", case_r2())
+        await run("R3 score_change: dimensions; units changed", case_r3())
+        await run("R4 no research: one score, no pack, same msg", case_r4())
+        await run("R5 one pack hash in every lane and round", case_r5())
+        await run("R6 the Oracle never sees the pack", case_r6())
+        await run("R7 ResearchFailed → researcher_failed", case_r7())
+        await run("R8 identity term refused; terms missing", case_r8())
+        await run("R9 prompts/*.md identical to HEAD", case_r9())
+        await run("R10 reconciliation: the pack counts as the question", case_r10())
     finally:
         restore()
+        if saved_terms is None:
+            os.environ.pop("AGENT_CHOIR_IDENTITY_TERMS", None)
+        else:
+            os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = saved_terms
 
     print("\n######## CHOIR PROBE (offline: 0 live calls, no embedding model)")
     for label, where, misses in rows:

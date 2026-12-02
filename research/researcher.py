@@ -14,7 +14,14 @@ Budgets live in the handlers, as in bind_oracle, and are counted per run:
                             (7a.5); only if every such query is at the cap is it refused.
 
 A refusal is returned to the model as something it can read, and emitted as research_refused; it
-never raises. Fetched bytes and text go to raw/; search responses never do, only the kept fields.
+never raises.
+
+Identity terms (7b.1; Decisions G1): before a query is sent, it is checked against the terms the
+identity scan uses (scripts/identity_scan.py's loader; the terms live outside the repository). A
+match refuses the search (reason identity_term); the event records the query's sha256, never its
+text, and nothing is sent. With no terms file a live Researcher (ExaSearch) refuses to start:
+ResearchFailed identity_terms_missing. The model's own tool call still carries the query, so
+core.llm's round-trip raw file and tool_result event hold it (the guard stops the send only). Fetched bytes and text go to raw/; search responses never do, only the kept fields.
 
 research() composes the prompt and one input message, runs call_model, parses the output (H4:
 exactly one message item must validate), runs verify(), and emits the pack and its Choir view.
@@ -30,7 +37,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 from pydantic import ValidationError
 
@@ -39,6 +46,7 @@ from core.config import (RESEARCH_MAX_FETCHES, RESEARCH_MAX_FETCHES_PER_QUERY,
 from core.llm import call_model
 from research.factpack import (TEXT_FORMAT, FactPack, ResearchFailed, ResearcherOutput,
                                ResearchInput, choir_view, verify)
+from scripts.identity_scan import load_terms, terms_path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "prompts" / "researcher.md"
@@ -85,7 +93,14 @@ def keep(results: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]
     return kept, sorted(dropped)
 
 
-def bind_research(research_input: ResearchInput, trace, search_backend, fetch_backend):
+def identity_hit(query: str, terms: Sequence[str]) -> bool:
+    """Case-insensitive substring, as the identity scan matches."""
+    low = query.lower()
+    return any(t.lower() in low for t in terms)
+
+
+def bind_research(research_input: ResearchInput, trace, search_backend, fetch_backend,
+                  identity_terms: Sequence[str] = ()):
     """(tools, handlers, state) for one Researcher run. state() is a copy of what happened."""
     gap_ids = [g.gap_id for g in research_input.gaps]
     queries: list[dict[str, Any]] = []  # {query_id, gap_id, query, urls}
@@ -103,6 +118,11 @@ def bind_research(research_input: ResearchInput, trace, search_backend, fetch_ba
         if gap_id not in gap_ids:
             return refuse("search", args, "unknown_gap",
                           f"{gap_id!r} is not a gap in this task; the gaps are {', '.join(gap_ids)}")
+        if identity_hit(query, identity_terms):  # before the budget: nothing is sent or spent
+            return refuse("search", {"gap_id": gap_id,
+                                     "query_sha256": hashlib.sha256(query.encode()).hexdigest()},
+                          "identity_term", "the query contains an identifying term and was not "
+                          "sent; search without it")
         if len(queries) >= RESEARCH_MAX_QUERIES:
             return refuse("search", args, "query_budget_exhausted",
                           f"all {RESEARCH_MAX_QUERIES} searches have been used")
@@ -215,7 +235,15 @@ async def research(research_input: ResearchInput, trace, search_backend,
     trace.emit("research_input", ROLE, {"input": research_input.model_dump(),
                                         "machine_label": os.environ.get("MACHINE_LABEL") or None,
                                         "source_run_id": source_run_id})
-    tools, handlers, state = bind_research(research_input, trace, search_backend, fetch_backend)
+    terms = load_terms(terms_path())
+    if not terms and getattr(search_backend, "name", None) == "exa":
+        failure = ResearchFailed(["identity_terms_missing"],
+                                 "no identity terms file: a live Researcher does not start")
+        trace.emit("research_invalid", ROLE, {"reasons": failure.reasons,
+                                              "detail": failure.detail})
+        raise failure
+    tools, handlers, state = bind_research(research_input, trace, search_backend, fetch_backend,
+                                           identity_terms=terms)
     instructions, items = compose(research_input)
     result = await call_model(role=ROLE, instructions=instructions, input_items=items,
                               tools=tools, handlers=handlers, trace=trace,

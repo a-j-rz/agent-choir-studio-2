@@ -20,6 +20,7 @@ import sys
 import tempfile
 
 import host.cast as host_cast
+import host.run as host_run_module
 import host.score as host_score
 import host.triage as host_triage
 from core.config import role_config
@@ -150,6 +151,16 @@ def fake_call_model(texts: list[str], calls: list):
     return call_model
 
 
+async def canned_research(research_input, trace, search_backend, fetch_backend, **_):
+    """The Researcher, canned for this probe (7b.1): every gap searched, nothing found. No model
+    call, no search, no fetch. choir_probe runs the real Researcher over replayed pages."""
+    from research.factpack import ResearcherOutput, verify
+    out = ResearcherOutput.model_validate({"gaps": [
+        {"gap_id": g.gap_id, "status": "searched_not_found", "claims": []}
+        for g in research_input.gaps]})
+    return verify(out, research_input, {})
+
+
 def case(name, question, triage_texts, status, outcome, score_texts=DEFAULT_SCORE,
          cast_texts=DEFAULT_CAST, roster=None, **expect):
     """expect: research_needed, researcher_status, invalid, guard (call 1);
@@ -186,7 +197,7 @@ CASES_4A = [
          "complete", "framed", research_needed=False, researcher_status=None,
          scoring={"topology": "hub_and_spoke", "score_status": "final"}),
     case("proceed + needs_research", CITY, [canned(**PROCEED, factual_gaps=RESEARCH_GAP)],
-         "complete", "framed", research_needed=True, researcher_status="not_built"),
+         "complete", "framed", research_needed=True, researcher_status="ran"),
     case("answer_directly, null direct_answer", "What is 17 times 23?",
          [canned(outcome="answer_directly")], "failed", None,
          invalid="answer_directly: direct_answer must be non-empty"),
@@ -227,9 +238,10 @@ CASES_4B = [
          [scored("nested", [unit([1, 1, 0, 0, 1], "prior"),
                             unit([1, 0, 1, 1, 1], "dependent", depends_on=0)])],
          scoring={"unit_totals": [3, 4], "governing_unit": 1, "topology": "hub_and_spoke"}),
-    case("proceed + needs_research → provisional", CITY,
+    case("proceed + needs_research → provisional, final", CITY,
          [canned(**PROCEED, factual_gaps=RESEARCH_GAP)], "complete", "framed",
-         research_needed=True, scoring={"score_status": "provisional_is_final_research_not_run"}),
+         research_needed=True, scoring={"score_status": "final"},
+         scoring_provisional={"score_status": "provisional"}),
     case("single with 2 units", CITY, P, "failed", None,
          [scored("single", [ok_unit, ok_unit])], score_invalid="single: exactly 1 unit required, got 2"),
     case("compound with 1 unit", CITY, P, "failed", None,
@@ -372,6 +384,8 @@ def check_case(c, events, summary, calls, run_dir) -> list[str]:
     # Call 2 runs if and only if call 1 proceeded cleanly; call 3 if and only if call 2 did too.
     want_cast_calls = 1 if (outcome == "framed" or "cast_invalid" in expect) else 0
     want_score_calls = 1 if (want_cast_calls or "score_invalid" in expect) else 0
+    if want_cast_calls and expect.get("research_needed"):  # 7b.1: provisional, then final
+        want_score_calls = 2
     if calls["triage"] != ["host_triage"]:
         misses.append(f"call 1 patch called {calls['triage']}")
     if len(calls["score"]) != want_score_calls:
@@ -400,7 +414,7 @@ def check_case(c, events, summary, calls, run_dir) -> list[str]:
     if len(records) != (1 if status == "complete" else 0):
         misses.append(f"{len(records)} host_decision_record events")
     record = records[0] if records else {}
-    if record and record["schema_version"] != "4":
+    if record and record["schema_version"] != "5":
         misses.append(f"record schema_version {record['schema_version']}")
     for key in ("research_needed", "researcher_status"):
         if key in expect and record.get(key) != expect[key]:
@@ -416,7 +430,7 @@ def check_case(c, events, summary, calls, run_dir) -> list[str]:
                 misses.append(f"record prompt_sha256 keys {sorted(record['prompt_sha256'])}")
             if ann.get("topology") != record["scoring"]["topology"]:
                 misses.append(f"topology annotation {ann.get('topology')!r}")
-            if by_type.get("host_scoring", [None])[0] != record["scoring"]:
+            if by_type.get("host_scoring", [None])[-1] != record["scoring"]:
                 misses.append("host_scoring event differs from the record's scoring")
     if expect.get("classification_null") and record and any(
             record[k] is not None for k in ("classification", "scoring", "cast")):
@@ -425,10 +439,11 @@ def check_case(c, events, summary, calls, run_dir) -> list[str]:
         got = (record.get("cast") or {}).get(key)
         if got != want:
             misses.append(f"cast {key} {got!r} != {want!r}")
-    for key, want in expect.get("scoring", {}).items():
-        got = (record.get("scoring") or {}).get(key)
-        if got != want:
-            misses.append(f"scoring {key} {got!r} != {want!r}")
+    for field in ("scoring", "scoring_provisional"):
+        for key, want in expect.get(field, {}).items():
+            got = (record.get(field) or {}).get(key)
+            if got != want:
+                misses.append(f"{field} {key} {got!r} != {want!r}")
 
     for event_type, key in (("host_triage_invalid", "invalid"), ("host_score_invalid", "score_invalid"),
                             ("host_cast_invalid", "cast_invalid")):
@@ -472,6 +487,9 @@ async def offline() -> int:
             print(f"\n######## [{group}] {c['name']}  question={c['question']!r}")
             calls = {"triage": [], "score": [], "cast": []}
             real = host_triage.call_model, host_score.call_model, host_cast.call_model
+            real_research = host_run_module.research, host_run_module.research_backends
+            host_run_module.research = canned_research  # 7b.1: never the live Researcher here
+            host_run_module.research_backends = lambda: (None, None)
             real_roster = host_cast.load_roster
             host_cast.load_roster = c["roster"] or real_roster  # through the checks: they rebuild call 3's input
             try:
@@ -482,6 +500,7 @@ async def offline() -> int:
                     events, error = await run_one(c["question"])
                 finally:
                     host_triage.call_model, host_score.call_model, host_cast.call_model = real
+                    host_run_module.research, host_run_module.research_backends = real_research
                 run_id = events[-1].run_id
                 summary = json.loads((TRACES_DIR / run_id / "summary.json").read_text())
                 misses = check_case(c, events, summary, calls, TRACES_DIR / run_id)

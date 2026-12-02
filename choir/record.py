@@ -16,6 +16,9 @@ Nothing is paraphrased, summarised or joined, and a field that is missing stays 
               from editor_input.json; passages opened but not cited, by locator; its Oracle
               exchanges, private to it; then the round's stop check
     editor    the Editor's audit as it was written, every field
+    research  (7b.1) the Researcher's work from events.jsonl: gaps and statuses, accepted claims
+              (tier, date, URL), rejected claims with reasons, queries, fetches, cost; the
+              provisional and final scores and score_change from the decision record; the view
 
 Never read: corpora/, the view's answer text, raw/ files.
 """
@@ -208,7 +211,56 @@ def editor_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any]
     return {"valid": out["payload"].get("valid"), "audit": data["parsed"].get("audit")}
 
 
+def research_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The Researcher's part of a run (7b.1), or None when it did not run."""
+    rec = (_first(events, "host_decision_record") or {}).get("payload") or {}
+    failed = _first(events, "researcher_failed")
+    if not rec.get("researcher_status") and failed is None:
+        return None
+    from core.config import EXA_PRICE_PER_REQUEST_USD
+    mine = [e for e in events if e["role"] == "researcher"]
+    results = {e["payload"]["query_id"]: e["payload"] for e in mine
+               if e["type"] == "research_results"}
+    queries = [{"query_id": e["payload"]["query_id"], "gap_id": e["payload"]["gap_id"],
+                "query": e["payload"]["query"],
+                "results": len(results.get(e["payload"]["query_id"], {}).get("results", []))}
+               for e in mine if e["type"] == "research_query"]
+    refusals = [{"tool": e["payload"]["tool"], "reason": e["payload"]["reason"],
+                 "arguments": e["payload"]["arguments"]}
+                for e in mine if e["type"] == "research_refused"]
+    fetches = [{k: e["payload"].get(k) for k in ("charged_to", "url", "status", "error_class",
+                                                  "challenge_marker", "byte_count")}
+               for e in mine if e["type"] == "research_fetch"]
+    pack = (_first(mine, "fact_pack") or {}).get("payload", {}).get("pack")
+    view = (_first(mine, "fact_pack_choir_view") or {}).get("payload")
+    trips = [e["payload"] for e in mine if e["type"] == "round_trip"]
+    gaps = None
+    if pack is not None:
+        gaps = [{"gap_id": g["gap_id"], "text": g["text"], "status": g["status"],
+                 "accepted": [{"id": c["id"], "tier": c["source_type"],
+                               "date": c.get("date_iso") or c.get("date"), "url": c["url"],
+                               "claim": c["claim"], "matched_on": c.get("matched_on"),
+                               "references_dropped": c.get("references_dropped")}
+                              for c in g["accepted"]],
+                 "rejected": [{"id": r["claim"]["id"], "reasons": r["reasons"],
+                               "claim": r["claim"]["claim"]} for r in g["rejected"]]}
+                for g in pack["gaps"]]
+    return {
+        "status": rec.get("researcher_status") or "failed",
+        "failure": None if failed is None else failed["payload"],
+        "invalid": [e["payload"] for e in mine if e["type"] == "research_invalid"],
+        "gaps": gaps, "queries": queries, "refusals": refusals, "fetches": fetches,
+        "view": view,
+        "cost": {"round_trips": len(trips),
+                 "openai_usd": round(sum(t["est_cost_usd"] for t in trips), 8),
+                 "searches": len(queries),
+                 "exa_usd_est": round(len(queries) * EXA_PRICE_PER_REQUEST_USD, 6)},
+        "scoring_provisional": rec.get("scoring_provisional"), "scoring": rec.get("scoring"),
+        "score_change": rec.get("score_change"),
+    }
+
+
 def build_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any]:
     run_dir = Path(run_dir)
     return {"host": host_record(events), "choir": choir_record(run_dir, events),
-            "editor": editor_record(run_dir, events)}
+            "editor": editor_record(run_dir, events), "research": research_record(events)}

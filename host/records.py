@@ -8,6 +8,7 @@ ChoirInput is what crosses to the Choir. HostDecisionRecord is what the Host dec
 the trace and the user only.
 """
 
+import hashlib
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -196,7 +197,33 @@ class Scoring(BaseModel):
     governing_total: int
     topology: Literal["hub_and_spoke", "token_ring"]
     rule: str  # e.g. "governing total 6 ≥ 5 → token_ring"
-    score_status: Literal["final", "provisional_is_final_research_not_run"]
+    # 7b.1: "provisional" (before the Researcher) or "final". The third value is written by
+    # pre-7b.1 runs only; it stays so their traces still read.
+    score_status: Literal["provisional", "final", "provisional_is_final_research_not_run"]
+
+
+class DimensionChange(BaseModel):
+    """One score that changed between the provisional and the final scoring."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    unit: int
+    dimension: str
+    score: list[int]  # [before, after]
+    rationale: list[str]  # [before, after]
+
+
+class ScoreChange(BaseModel):
+    """Provisional → final, computed in code (Topology & Steering §6: "the reason for any
+    change"). dimensions is empty when the unit counts differ; note then says so."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    governing_total: list[int]  # [before, after]
+    topology: list[str]  # [before, after]
+    units: list[int]  # [n_before, n_after]
+    dimensions: list[DimensionChange]
+    note: str | None  # "units changed" when the unit counts differ
 
 
 # ---------------------------------------------------------------- call 3: cast assessment and selection
@@ -327,10 +354,33 @@ class CastRecord(BaseModel):
     near_miss_note: str | None  # set when the roster minus the cast is empty
 
 
+class FactPackForChoir(BaseModel):
+    """The frozen fact pack as the Choir receives it (7b.1): choir_view() and its hashes."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    view_text: str
+    view_sha256: str
+    pack_sha256: str  # sha256 of the whole FactPack's JSON (trace only; the figures see view_text)
+
+
+# The one template between question and pack (7b.1). It says nothing about how to use the facts.
+PACK_TEMPLATE = "{question}\n\nFacts supplied with this question, from current sources:\n{view_text}"
+PACK_BLOCK_SHA256 = hashlib.sha256(PACK_TEMPLATE.encode("utf-8")).hexdigest()
+
+
+def question_message(canonical_question: str, fact_pack: "FactPackForChoir | None") -> str:
+    """The question as a model receives it: the canonical question alone, byte for byte, or with
+    the pack block. The one composer for the score call, round 1 and every ring round."""
+    if fact_pack is None:
+        return canonical_question
+    return PACK_TEMPLATE.format(question=canonical_question, view_text=fact_pack.view_text)
+
+
 class ChoirInput(BaseModel):
     """Everything a figure is given about the question. The only type Phase 5 hands a figure.
 
-    It carries the canonical question and, from Phase 7, the frozen fact pack — nothing else.
+    It carries the canonical question and, from Phase 7 (7b.1), the frozen fact pack — nothing else.
     It must never carry (Topology & Steering §3): the original wording, the clarification
     exchange, the user's own view, archetype labels, complexity scores or rationale, cast
     rationale, or near-miss candidates. Those stay in HostDecisionRecord and the trace.
@@ -338,9 +388,9 @@ class ChoirInput(BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    schema_version: Literal["1"] = "1"
+    schema_version: Literal["2"] = "2"  # 2: fact_pack (7b.1)
     canonical_question: str
-    fact_pack: None = None  # stays None until the Researcher exists (Phase 7)
+    fact_pack: FactPackForChoir | None = None  # None when no research ran
 
 
 class Clarification(BaseModel):
@@ -354,21 +404,36 @@ class Clarification(BaseModel):
     correction: str | None  # the asker's correction at the boundary, if any
 
 
+class ResearchSummary(BaseModel):
+    """What the Researcher delivered, by hash and count (7b.1). The pack itself is in the trace."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    pack_sha256: str
+    choir_view_sha256: str
+    gaps_passed: int
+    gaps_by_status: dict[str, int]
+
+
 class HostDecisionRecord(BaseModel):
     """What the Host decided and on what input. Trace and user only; never reaches the Choir.
 
-    2: classification and scoring (4b). 3: cast (4c). 4: clarification (5e).
+    2: classification and scoring (4b). 3: cast (4c). 4: clarification (5e). 5: the Researcher,
+    the provisional scoring and the score change (7b.1).
     """
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    schema_version: Literal["4"] = "4"
+    schema_version: Literal["5"] = "5"
     original_question: str  # verbatim
     prompt_sha256: dict[str, str]  # {"triage": ...}, plus "score" and "cast" when they ran
     triage: TriageOutput
     research_needed: bool | None  # derived in code on proceed; None otherwise
-    researcher_status: Literal["not_built"] | None  # "not_built" when research_needed
-    classification: ClassificationOutput | None  # call 2; None unless call 1 returned proceed
-    scoring: Scoring | None  # computed from classification; None unless call 1 returned proceed
+    researcher_status: Literal["ran", "failed"] | None  # None when research was not needed
+    research: ResearchSummary | None  # when the Researcher ran
+    classification: ClassificationOutput | None  # call 2 (the final one); None unless proceed
+    scoring_provisional: Scoring | None  # before the Researcher; None when it did not run
+    scoring: Scoring | None  # always the final scoring; None unless proceed (or research failed)
+    score_change: ScoreChange | None  # provisional → final, when the Researcher ran
     cast: CastRecord | None  # call 3; None unless scored
     clarification: Clarification | None  # what the asker added in the run (5e); None if nothing

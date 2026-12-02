@@ -20,7 +20,8 @@ from core.config import role_config
 from core.llm import call_model
 from core.trace import RunTrace
 from host.records import (DIMENSIONS, SCORE_TEXT_FORMAT, Archetype, ClassificationOutput,
-                          Scoring)
+                          DimensionChange, FactPackForChoir, ScoreChange, Scoring,
+                          question_message)
 from host.triage import ARCHETYPES, normalise
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -148,7 +149,7 @@ def _cycles(out: ClassificationOutput) -> list[list[int]]:
     return found
 
 
-def compute_scoring(out: ClassificationOutput, research_needed: bool) -> Scoring:
+def compute_scoring(out: ClassificationOutput, status: str = "final") -> Scoring:
     """Plain arithmetic and the locked threshold. Nothing here is a judgement."""
     totals = [sum(getattr(u, d).score for d in DIMENSIONS) for u in out.units]
     governing_total = max(totals)
@@ -160,13 +161,31 @@ def compute_scoring(out: ClassificationOutput, research_needed: bool) -> Scoring
         rule = f"governing total {governing_total} ≤ {TOKEN_RING_FROM - 1} → hub_and_spoke"
     return Scoring(
         unit_totals=totals, governing_unit=governing_unit, governing_total=governing_total,
-        topology=topology, rule=rule,
-        score_status="provisional_is_final_research_not_run" if research_needed else "final")
+        topology=topology, rule=rule, score_status=status)
 
 
-async def score_canonical(trace: RunTrace, canonical_question: str,
-                          research_needed: bool = False) -> Scored:
-    """Call 2 on a canonical question alone. Raises (run failed) on invalid output."""
+def score_change(before: Scored, after: Scored) -> ScoreChange:
+    """Provisional → final, in code. Per unit and dimension, each score that changed, with both
+    rationales; nothing per dimension when the number of units changed."""
+    b, a = before.classification.units, after.classification.units
+    dims = []
+    if len(b) == len(a):
+        for i, (ub, ua) in enumerate(zip(b, a)):
+            for d in DIMENSIONS:
+                sb, sa = getattr(ub, d), getattr(ua, d)
+                if sb.score != sa.score:
+                    dims.append(DimensionChange(unit=i, dimension=d, score=[sb.score, sa.score],
+                                                rationale=[sb.rationale, sa.rationale]))
+    return ScoreChange(
+        governing_total=[before.scoring.governing_total, after.scoring.governing_total],
+        topology=[before.scoring.topology, after.scoring.topology], units=[len(b), len(a)],
+        dimensions=dims, note=None if len(b) == len(a) else "units changed")
+
+
+async def score_canonical(trace: RunTrace, canonical_question: str, status: str = "final",
+                          fact_pack: FactPackForChoir | None = None) -> Scored:
+    """Call 2 on a canonical question (with the pack block when there is one: 7b.1; the prompt
+    is unchanged). Raises (run failed) on invalid output."""
     prompt, sha = load_prompt()
     trace.annotate("host_score_prompt_sha256", sha)
     trace.emit("host_score_bound", "host", {
@@ -176,7 +195,7 @@ async def score_canonical(trace: RunTrace, canonical_question: str,
     result = await call_model(
         role="host",
         instructions=prompt,
-        input_items=[{"role": "user", "content": canonical_question}],
+        input_items=[{"role": "user", "content": question_message(canonical_question, fact_pack)}],
         tools=[],
         handlers={},
         trace=trace,
@@ -201,6 +220,6 @@ async def score_canonical(trace: RunTrace, canonical_question: str,
         "classification": out.model_dump(), "consistency": {"consistent": True, "broken": []},
         "extra_message_items": extra_items, "stop_reason": result.stop_reason})
 
-    scoring = compute_scoring(out, research_needed)
+    scoring = compute_scoring(out, status)
     trace.emit("host_scoring", "host", scoring.model_dump())
     return Scored(out, scoring, sha)

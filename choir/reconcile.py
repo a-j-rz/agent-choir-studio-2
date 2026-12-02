@@ -1,7 +1,9 @@
 """Horizon reconciliation after a figure turn: deterministic, no model (Leakage & Detective §5).
 
 List A: post-horizon terms the figure actually used (find_breaches over its contribution).
-List B: the sanctioned channels that could account for each — the question, an Oracle answer
+List B: the sanctioned channels that could account for each — the question (and, from 7b.1, the
+fact pack's view text, a second source of the same channel: what the figure was given with the
+question is treated exactly as the question), an Oracle answer
 the figure received, or a passage it opened; under token-ring (Decisions L5(2)) also each
 transcript turn the figure was shown (`turn:{round}.{seat}:{figure}`) and its own bridges from
 earlier rounds (`oracle:{round}.{number}`), so a second-hand term chains to the turn it came
@@ -37,15 +39,17 @@ def _occurs(seq, stems):
 
 
 def reconcile(turn, question, oracle_requests, opened_passages, compiled, transcript=(),
-              prior_bridges=()) -> dict:
+              prior_bridges=(), fact_pack_view=None) -> dict:
     """oracle_requests: the Oracle binding's state(); opened_passages: [(passage_id, text)];
     transcript: [(key, said text)] of the turns shown; prior_bridges: the figure's own earlier
-    request records, each with its `round`. Both default empty: hub-and-spoke is unchanged."""
+    request records, each with its `round`. Both default empty: hub-and-spoke is unchanged.
+    fact_pack_view: the frozen pack's view text (7b.1), or None: then exactly as before."""
     text = figure_text(turn)
     text_stems = _stems(text)
     answered = [r for r in oracle_requests if r.get("outcome") in ANSWERED]
 
-    channels = [("question", _stems(question))]
+    channels = [("question", _stems(question))] if fact_pack_view is None else \
+        [("question", _stems(question), _stems(fact_pack_view))]
     for r in answered:
         channels.append((f"oracle:{r['number']}",
                          _stems(r["answer"]["explanation"]), _stems(r["concept"])))

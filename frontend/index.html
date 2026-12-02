@@ -16,6 +16,8 @@
   #record dd { margin: 0.15rem 0 0 0; white-space: pre-wrap; }
   #record table { margin-top: 0.4rem; font-family: system-ui, sans-serif; }
   #record caption { text-align: left; font-weight: 600; padding: 0.5rem 0 0.2rem; }
+  #pack { margin: 0.75rem 0; padding: 0.75rem 1rem; border: 1px solid #ccc; max-width: 48rem; white-space: pre-wrap; }
+  #pack:empty { display: none; }
 </style>
 </head>
 <body>
@@ -26,6 +28,7 @@
 <textarea id="question" rows="3" placeholder="Your question"></textarea><br>
 <button id="hostBtn">Ask the Host (1–3 live calls)</button>
 <div id="record"></div>
+<div id="pack"></div>
 <div id="statusLine">idle</div>
 <table>
   <thead><tr><th>received</th><th>trace ts</th><th>seq</th><th>type</th><th>role</th><th>payload</th></tr></thead>
@@ -36,6 +39,22 @@
   const record = document.getElementById('record');
   const statusLine = document.getElementById('statusLine');
   const eventLog = document.getElementById('eventLog');
+  const packBox = document.getElementById('pack');
+  let research = { searches: 0, pages: 0, facts: 0 };  // counted from the stream (7b.1)
+
+  // The frozen fact pack, shown when choir_input arrives (7b.1). textContent only.
+  function countResearch(d) {
+    if (d.type === 'research_query') research.searches += 1;
+    if (d.type === 'research_fetch' && d.payload.status === 'ok') research.pages += 1;
+    if (d.type === 'fact_pack') {
+      research.facts = d.payload.pack.gaps.reduce((n, g) => n + g.accepted.length, 0);
+    }
+  }
+  function showPack(pack) {
+    packBox.textContent = 'Facts supplied with this question, from current sources:\n'
+      + pack.view_text + `\n\nResearch: ${research.searches} searches, ${research.pages} pages, `
+      + `${research.facts} facts`;
+  }
   const TERMINAL = new Set(['run_complete', 'run_failed', 'run_aborted']);
   let controller = null;  // aborting it closes the stream; fetch never reconnects on its own
 
@@ -182,6 +201,8 @@
     const signal = controller.signal;
     eventLog.textContent = '';
     record.textContent = '';
+    packBox.textContent = '';
+    research = { searches: 0, pages: 0, facts: 0 };
     buttons.forEach((b) => { b.disabled = true; });
     statusLine.textContent = 'streaming ' + url + ' ...';
     try {
@@ -201,6 +222,8 @@
           if (!data) continue;
           const d = JSON.parse(data);
           addRow(d);
+          countResearch(d);
+          if (d.type === 'choir_input' && d.payload.fact_pack) showPack(d.payload.fact_pack);
           if (d.type === 'host_decision_record') showRecord(d.payload);
           if (TERMINAL.has(d.type)) { finish(d.type); return; }
         }

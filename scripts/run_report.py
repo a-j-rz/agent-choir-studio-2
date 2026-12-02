@@ -378,6 +378,67 @@ def stop_html(stop) -> str:
                ("Failed", [f"{k}: {v}" for k, v in (stop.get("failed") or {}).items()])])
 
 
+PACK_CAVEAT = ("7b.1: the deterministic Horizon reconciliation knows the fact pack: a modern term "
+               "the pack supplied counts as given with the question, not as a breach. The "
+               "Detective's model pass and the Editor did not receive the pack; their verdicts "
+               "on statements a figure took from it are not meaningful in this run.")
+
+
+def research_html(r) -> str:
+    """The Researcher's part of the run (7b.1): visible, not collapsed."""
+    if r is None:
+        return ""
+    parts = [f"<p>Researcher: {e(r['status'])}</p>"]
+    if r["failure"]:
+        parts.append(f"<p>Failure: {e(r['failure'].get('error'))} · reasons "
+                     f"{val(r['failure'].get('reasons'))}</p>")
+    sp, sf, ch = r["scoring_provisional"], r["scoring"], r["score_change"]
+    if sp or sf:
+        rows = [("Provisional score", f"{sp['governing_total']} → {sp['topology']}" if sp else None),
+                ("Final score", f"{sf['governing_total']} → {sf['topology']}" if sf else None)]
+        if ch:
+            rows.append(("Score change", "units changed" if ch["note"] else
+                         (f"{len(ch['dimensions'])} dimension(s) changed"
+                          if ch["dimensions"] else "no dimension changed")))
+        parts.append(dl(rows))
+        for d in (ch or {}).get("dimensions", []):
+            parts.append(f"<h4>Unit {e(d['unit'])} · {e(d['dimension'])}: "
+                         f"{e(d['score'][0])} → {e(d['score'][1])}</h4>"
+                         + dl([("Before", d["rationale"][0]), ("After", d["rationale"][1])]))
+    if r["view"]:
+        parts.append(f"<h4>What the figures were given</h4><pre>{e(r['view']['text'])}</pre>"
+                     f"<p class=\"meta2\">sha256 {e(r['view']['sha256'])}</p>")
+    for g in r["gaps"] or []:
+        rows = "".join(f"<tr><td>{e(c['id'])}</td><td>tier {e(c['tier'])}</td>"
+                       f"<td>{val(c['date'], 'undated')}</td><td>{e(c['claim'])}</td>"
+                       f"<td>{e(c['url'])}</td><td>{val(c['matched_on'])}</td></tr>"
+                       for c in g["accepted"])
+        rows += "".join(f"<tr><td>{e(c['id'])}</td><td colspan=\"2\">rejected: "
+                        f"{e(', '.join(c['reasons']))}</td><td colspan=\"3\">{e(c['claim'])}</td></tr>"
+                        for c in g["rejected"])
+        parts.append(f"<h4>{e(g['gap_id'])} · {e(g['status'])}: {e(g['text'])}</h4>"
+                     + (f"<table>{rows}</table>" if rows else ""))
+    if r["queries"] or r["refusals"]:
+        parts.append("<h4>Queries</h4><table>" + "".join(
+            f"<tr><td>{e(q['query_id'])}</td><td>{e(q['gap_id'])}</td><td>{e(q['query'])}</td>"
+            f"<td>{e(q['results'])} results</td></tr>" for q in r["queries"]) + "".join(
+            f"<tr><td colspan=\"2\">refused {e(x['tool'])}</td><td>{e(x['reason'])}</td>"
+            f"<td>{kv(x['arguments'])}</td></tr>" for x in r["refusals"]) + "</table>")
+    if r["fetches"]:
+        parts.append("<h4>Fetches</h4><table>" + "".join(
+            f"<tr><td>{val(f['charged_to'])}</td><td>{e(f['url'])}</td><td>{e(f['status'])}"
+            + (f" ({e(f['error_class'] or f['challenge_marker'])})"
+               if f["error_class"] or f["challenge_marker"] else "")
+            + f"</td><td>{val(f['byte_count'])} bytes</td></tr>" for f in r["fetches"])
+            + "</table>")
+    c = r["cost"]
+    parts.append(f"<p>Cost: {e(c['round_trips'])} Researcher round trips, ${e(f"{c['openai_usd']:.6f}")}; "
+                 f"{e(c['searches'])} searches, est. ${e(_f(c['exa_usd_est']))}</p>")
+    if r["view"]:
+        parts.append(f"<p><strong>{e(PACK_CAVEAT)}</strong></p>")
+    return f'<section class="card research"><h2>Research</h2>{"".join(parts)}</section>'
+
+
 def record_html(rec) -> str:
     parts = []
     if rec["host"] is not None:
@@ -397,7 +458,9 @@ def record_html(rec) -> str:
         figs = "".join(f"<h4>Audit: {e(f.get('figure_id'))}</h4>{kv(f)}"
                        for f in audit.get("figures", []))
         run = {k: v for k, v in audit.items() if k != "figures"}
-        parts.append(f'<section class="rec-editor"><h3>The Editor\'s audit</h3>{figs}'
+        caveat = (f"<p><strong>{e(PACK_CAVEAT)}</strong></p>"
+                  if (rec.get("research") or {}).get("view") else "")
+        parts.append(f'<section class="rec-editor"><h3>The Editor\'s audit</h3>{caveat}{figs}'
                      f"<h4>Audit: the run</h4>{kv(run)}</section>")
     if not parts:
         return ""
@@ -450,6 +513,8 @@ def render(card) -> str:
         if ref else f"<p>Input · {e(name)}: not given</p>"
         for name, ref in card["inputs"].items())
     statements = "".join(f"<p>{e(s)}</p>" for s in card["statements"])
+    if (card["record"].get("research") or {}).get("view"):  # 7b.1: beside the Detective's
+        statements += f"<p><strong>{e(PACK_CAVEAT)}</strong></p>"
     view_hidden = {"rings": "" if DEFAULT_VIEW == "rings" else " hidden",
                    "tiles": "" if DEFAULT_VIEW == "tiles" else " hidden"}
     return (
@@ -466,7 +531,8 @@ def render(card) -> str:
         f"{''.join(panel(m) for m in measures)}"
         "<div id=\"live\" class=\"sr\" aria-live=\"polite\" style=\"position:absolute;left:-9999px\">"
         "</div>"
-        f"<section class=\"answer\">{answer}</section>{record_html(card['record'])}"
+        f"<section class=\"answer\">{answer}</section>{research_html(card['record'].get('research'))}"
+        f"{record_html(card['record'])}"
         f"<footer>{statements}{inputs}<p>Rendered from the trace by code, with no model call. "
         f"Rules v{RULES_VERSION}.</p></footer></div><script>{SCRIPT}</script></body></html>\n")
 
