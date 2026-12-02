@@ -308,11 +308,12 @@ class Scenario:
 
     def __init__(self, figure=None, errors=None, delay=None, scores=(1, 0, 1, 0, 1),
                  editor=(), marcus_weak=False, research=False, scores_final=None,
-                 units_final=1, researcher="replay"):
+                 units_final=1, researcher="replay", ring_figure=None):
         self.research = research  # 7b.1: triage lists a needs_research gap
         self.scores_final = scores_final  # the second (final) classification's scores
         self.units_final = units_final
-        self.researcher = researcher  # "replay", "invalid" or "identity"
+        self.researcher = researcher  # "replay", "invalid", "identity" or "pack_term"
+        self.ring_figure = ring_figure or {}  # per-figure ring-turn variant (R11: "pack_term")
         self.score_calls = 0
         self.editor = list(editor)  # named violations applied to the valid canned Editor output
         self.marcus_weak = marcus_weak
@@ -569,7 +570,10 @@ class FakeResponses:
         elif fmt == "editor_output":
             output = [message(editor_output(request["input"][0]["content"], SCENARIO.editor))]
         elif fmt == "ring_turn":
-            output = [message(ring_turn_default())]
+            turn = ring_turn_default()
+            if SCENARIO.ring_figure.get(fid) == "pack_term":  # R11: the pack's term, round 2
+                turn["position"] = f"I hold my position: keep {PACK_TERM} away from the mind."
+            output = [message(turn)]
         elif fmt == "editor_ring_output":
             output = [message(ring_editor_output(request["input"][0]["content"],
                                                  SCENARIO.editor))]
@@ -1574,6 +1578,38 @@ async def case_r10():
     return where, misses
 
 
+async def case_r11():
+    """R10's ring counterpart: the pack-only modern term in a token-ring round 2 turn is no
+    breach with the pack, and a breach in the same turn without it."""
+    misses, where, got = [], None, {}
+    ring = (2, 1, 1, 1, 1)  # total 6: token-ring, provisional and final alike
+    for label, scenario in (
+            ("with pack", Scenario(research=True, researcher="pack_term", scores=ring,
+                                   scores_final=ring, ring_figure={"plato": "pack_term"})),
+            ("without pack", Scenario(scores=ring, ring_figure={"plato": "pack_term"}))):
+        events, error, run_dir, summary = await run_case(scenario)
+        where = where or run_dir
+        check(summary["status"] == "complete", f"{label}: status {summary['status']} {error}",
+              misses)
+        check(bool(payloads(events, "round_complete")), f"{label}: not a token-ring run", misses)
+        rec = next((e.payload for e in events if e.type == "horizon_reconciliation"
+                    and e.figure == "plato" and e.round == 2), None)
+        r1 = next((e.payload for e in events if e.type == "horizon_reconciliation"
+                   and e.figure == "plato" and (e.round or 1) == 1), None)
+        check(r1 is not None and not [h for h in r1["hits"]
+                                      if h["matched_surface"].lower() == PACK_TERM],
+              f"{label}: the term already in round 1", misses)
+        hits = [h for h in (rec or {}).get("hits", []) if h["matched_surface"].lower() == PACK_TERM]
+        got[label] = ([h["channels"] for h in hits],
+                      [h["matched_surface"].lower() for h in (rec or {}).get("unbridged", [])])
+    check(got.get("with pack") == ([["question"]], []),
+          f"with pack: round 2 (channels, unbridged) {got.get('with pack')}", misses)
+    check(got.get("without pack") == ([[]], [PACK_TERM]),
+          f"without pack: round 2 (channels, unbridged) {got.get('without pack')}", misses)
+    CAPTURED["r11"] = got
+    return where, misses
+
+
 async def case_r9():
     """No prompt file changed: every prompts/*.md hashes as at HEAD."""
     import subprocess
@@ -1681,6 +1717,7 @@ async def offline() -> int:
         await run("R8 identity term refused; terms missing", case_r8())
         await run("R9 prompts/*.md identical to HEAD", case_r9())
         await run("R10 reconciliation: the pack counts as the question", case_r10())
+        await run("R11 R10 on a token-ring round 2 turn", case_r11())
     finally:
         restore()
         if saved_terms is None:
