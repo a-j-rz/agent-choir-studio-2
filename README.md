@@ -11,14 +11,16 @@ from where it shouldn't have.
 
 **Not a product.** The trace is the point; the final answer is a by-product.
 
-> **Status:** Phase 6 in progress — token-ring. Done: 6a (the deterministic core: turn schema,
+> **Status:** Phase 6 done — token-ring, the Detective and the scorecard. Done: 6a (the deterministic core: turn schema,
 > seat rotation, obligation registry, the stop with the failed-figure guard), 6b (the ring
 > runner), 6c and 6c.1 (the ring prompts, frozen, and the token-ring Editor), and 6d (five live
 > rings on held-out questions written after the freeze: four complete, one hard fail that led to
 > 6c.1), 6e (the Editor split test, read blind: the Editor stays one call on Luna), and 6f.1–6f.3
 > (the Detective, deterministic and model, with voice convergence; it caught all 16 planted leaks
-> and fifth-voice claims), and 6f.4 (the scorecard and run report, rendered from a trace by code).
-> Phase 5 is done. **Next: 6f.5 (the Detective in every run), which closes Phase 6.** See
+> and fifth-voice claims), 6f.4 (the scorecard and run report, rendered from a trace by code), and
+> 6f.5 (the Detective as every run's last step, live, and a plain record of each run in its
+> report). An early stop and a direct question were not seen live under the current rules, and
+> are carried forward. **Next: Phase 7, the Researcher and the frozen fact pack.** See
 > [Build status](#build-status).
 
 ---
@@ -309,11 +311,13 @@ Built in thin vertical slices. "Done" means the trace shows it, not that the cod
 | 3 | Oracle loop, on a shared tree of concept lineages | ✅ Done |
 | 4 | Host flow: triage, scoring, topology, cast | ✅ Done |
 | 5 | Hub-and-spoke + Editor | ✅ Done |
-| 6 | Token-ring | In progress |
+| 6 | Token-ring, the Detective and the scorecard | ✅ Done |
 | 7 | Researcher + frozen fact pack | |
 | 8 | Failure and degraded-run hardening | |
 | 9 | Scale toward 24 (cast steering finally gets real choices) | |
 | 10 | Regression set + external trace comparison | |
+| 11 | Behaviour study: a hundred questions | |
+| 12 | Handoff to V3 | |
 
 ### What Phase 0 already showed
 

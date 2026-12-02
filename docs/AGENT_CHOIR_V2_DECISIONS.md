@@ -1535,6 +1535,60 @@ been. Each item is updated with evidence as its slice lands.
   Detective. *Rejected:* a log scale for cost (finer where runs land, but no longer "percent of
   $0.50"); budgets per topology (a rule nothing could test with one topology live); a run list
   inside each report; a heuristic for liveness where the trace holds no fact.
+- **L15 — The Detective in every run (6f.5).** **RESOLVED 2026-12-02 (owner, on Claude's
+  recommendation).** *Built at `df12bba`.* `choir/detective_step.py` runs after a valid Editor
+  output, in both topologies, through the run's own trace: the Detective input compiled from the
+  events written so far (`detective_input.json`), the model pass, the deterministic report, then
+  voice convergence on the embedding model's single owner (K9); `detective.json` and
+  `convergence.json` are written once, each named by its SHA-256 in an event. A Detective failure
+  never fails the run (L13): a failed or invalid pass is recorded in `detective.json`, and a report
+  or convergence failure is a `detective_error` event. A run with nothing to audit (it ended at
+  the Host, the Choir hard-failed, the Editor's output was invalid) records one
+  `detective_skipped` with the reason. An abort stays an abort and leaves no `detective.json`.
+  `run_deliberation` renders `report.html` from the run folder after the trace closes, since
+  `summary.json` exists only then. *Three things a growing trace forced:* (1) a live report hashes
+  the events up to the last one it read (`events_upto_seq`), and the scorecard checks that prefix;
+  replays, whose prefix is the whole file, are still accepted; (2) the report states no run status
+  (`status: null`, `audited_after: editor_output`), and the scorecard takes status from
+  `summary.json` only; (3) the Detective's cost is the run's own round trip, counted once. *Proven
+  offline:* 8 tests in `detective_run_probe`, each guard shown failing by mutation and restored by
+  hash. *Live (2026-12-02), two runs, each once:* `20261202T135947Z-2298` was answered directly by
+  the Host ($0.0002): one `detective_skipped`, no `detective.json`, the skip path live.
+  `20261202T140713Z-5f55` routed token-ring (7 ≥ 5), four rounds to the cap, a valid Editor
+  (`recommended_conclusion`), then the Detective: its events between `editor_output` (299) and
+  `run_complete` (308); model pass `ok`, 41 s, $0.0048; 0 hard, 0 soft; `events_upto_seq` 305,
+  accepted by the scorecard; 60 calls, $0.0309, the Detective counted once; machine time 4 min
+  25 s of 4 min 37 s. Both questions were the owner's, unseen by the design chat; the first was
+  answered directly, so the second was a new run, not a re-run (owner, on Claude's
+  recommendation). *Findings, recorded, nothing changed:* (1) *Groundedness 6 of 14 (43%), the
+  first red.* The 6 unsupported items are figures' qualifying clauses no cited passage carries;
+  the 2 untraced are the Editor's statements about the evidence ("these writings do not
+  establish…"). The ledger cannot tell a statement about the evidence from a claim about the
+  world, so an honest "the sources don't settle this" counts against the ratio: a limit of the
+  measure, recorded for the next Detective prompt revision, not a fifth voice. (2) *A disagreement:*
+  Marcus `disagrees` with Plato in round 2; across the held-out rings and this one, the second
+  (`8429` had the other, L10). (3) *The ring drew a figure in:* Douglass declared insufficient basis in rounds 1–2 and
+  answered in rounds 3–4. (4) *No Oracle call in sixteen turns,* on a metaphysics question. (5)
+  *No early stop again:* four clean stop votes over rounds 2–3, never four in one round. *Display
+  fixes (`5f3d2aa`):* a run the Host ended shows the Host's own text; the deliberation centre
+  reads "not assessed" with no topology, and counts disagreeing stances beside challenges ("0
+  challenges · 1 disagrees"); the Challenges measure's rule is unchanged. *The record (6f.5c,
+  `fc83d2f`, owner):* each report holds a plain record of the run, collapsed after the answer, read
+  from the run folder: the Host's framing and scores, every turn as said, cited passages from the
+  run's own Editor input, each figure's Oracle exchanges labelled private, the Editor's full audit.
+  The view answer never appears (K8). A record for a reader without the app, not the deliberation
+  view: the app gets the streaming view with avatars and the scripted veneer (K23).
+- **L16 — Phase 6 closes with two behaviours untested live.** **RESOLVED 2026-12-02 (owner, on
+  Claude's recommendation).** Phase 6's trace evidence asked for a reasoned early stop and a
+  direct question blocking termination. The early stop happened once, in the first live ring
+  (`20261130T183052Z-61fc`, round 2), before the prompts froze and before L9 changed what counts
+  as a stop vote; under the current rules it has not happened in the six rings since (L10, L15).
+  No figure has asked a direct question in any of the seven. Both are built and proven offline
+  (`ring_probe`, `ring_run_probe`). They are carried forward as untested live under the current
+  rules, to be watched for in Phase 11's behaviour study, where a hundred questions not chosen to
+  provoke them make any occurrence evidence. *Rejected:* a fresh held-out set aimed at them now
+  (questions steered toward a behaviour are a form of tuning, and a prompt change would need a
+  new freeze and new questions).
 
 ---
 

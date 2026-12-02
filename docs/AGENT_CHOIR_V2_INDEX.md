@@ -120,7 +120,7 @@ flowchart TD
 
 ## Status
 
-*As of 2026-12-01, during Phase 6.* V2 started greenfield. **Phase 0 is complete:** the repository
+*As of 2026-12-02, after Phase 6.* V2 started greenfield. **Phase 0 is complete:** the repository
 stands up with identity hygiene verified before commit one, a FastAPI skeleton streams
 events to a vanilla page, and a live spike has proven the model → tool → model loop on
 `gpt-6-luna` through the Responses API. Its findings are recorded in the Build Plan.
@@ -138,11 +138,11 @@ anchors were calibrated against two blind readers. **Phase 5, hub-and-spoke and 
 own corpus and Epistemic Horizon (Marcus Aurelius, Plato, Frederick Douglass, Charles Darwin),
 answer independently and in parallel; the Editor audits their contributions and writes the
 answer; the run can pause for the user (clarify, the correction boundary, the view question).
-**Phase 6, token-ring, is in progress:** the deterministic core, the ring runner and the ring
-prompts are built, and five rings have run on held-out questions written after the prompts
-froze; a blind test kept the Editor as one call; the Detective is built and tested on planted
-leaks, and every live run has a scorecard and report rendered by code. Next: the Detective in
-every run (6f.5).
+**Phase 6, token-ring, is complete (2026-12-02):** figures deliberate in rounds over a shared
+transcript, the Editor stays one call (tested blind), and the Detective runs last in every run that
+reaches a valid Editor output, tested on planted leaks; every live run has a scorecard and a plain record, rendered by code. An
+early stop and a direct question were not seen live under the current rules (Decisions L16).
+Next: Phase 7, the Researcher.
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

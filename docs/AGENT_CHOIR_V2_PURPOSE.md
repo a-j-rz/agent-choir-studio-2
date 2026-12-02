@@ -94,9 +94,9 @@ Memory across sessions and document uploads belong to the next version (Build Pl
 
 ## What happens next
 
-1. The Detective as every run's last step, and one live ring end to end (6f.5), closing Phase 6.
+1. The Researcher and the frozen fact pack (Phase 7), for the modern facts no corpus supplies.
 2. Failure hardening, scaling the roster, and the regression set against a single model (Phases
-   7–10).
+   8–10).
 3. A behaviour study: a hundred questions on the finished instrument, read as distributions
    (Phase 11).
 4. The handoff to V3, a choir to work with over time (Phase 12).

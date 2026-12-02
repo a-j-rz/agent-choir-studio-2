@@ -27,8 +27,8 @@ flowchart TD
     P2 --> P3["3 · Oracle loop"]:::done
     P3 --> P4["4 · Host flow"]:::done
     P4 --> P5["5 · Hub-and-spoke + Editor<br/>+ Editor model test"]:::done
-    P5 --> P6["6 · Token-ring<br/>+ Detective and scorecard — next"]:::next
-    P6 --> P7["7 · Researcher + fact freezing"]
+    P5 --> P6["6 · Token-ring<br/>+ Detective and scorecard"]:::done
+    P6 --> P7["7 · Researcher + fact freezing — next"]:::next
     P7 --> P8["8 · Failure hardening"]
     P8 --> P9["9 · Scale toward 24<br/>cast-steering checkpoint"]:::check
     P9 --> P10["10 · Regression set +<br/>external trace comparison"]
@@ -662,7 +662,8 @@ timeout that token-ring's larger inputs will press.
 items: the texts and the voice. Two sourced fact sets: the profile and the dates. Three
 confirmations: structure, defects and the window. A figure card is a later shape, after C3.
 
-**Phase 6 — Token-ring.**
+**Phase 6 — Token-ring.** ✅ **Done 2026-12-02**, with a reasoned early stop and a blocking direct
+question not seen live under the current rules (Decisions L16).
 R1 blind baseline → later rounds seeing the transcript → direct-question/challenge objects →
 deterministic seat rotation → deterministic stop logic **with the failed-figure guard** (a failed
 figure is not a `no_material_change` vote).
@@ -841,6 +842,27 @@ citations 15 of 15 green; Detective "nothing found; caught 12 of 12 planted (an 
 grey; steering 9 of 10, stop votes 1 of 12, no challenges, all signals. Of the local traces, 129
 runs carry the API's own response envelope on every call and are listed; offline probe runs are
 not. Next: 6f.5, the Detective as every run's last step, and one live ring end to end.
+
+*6f.5 (2026-12-02; Decisions L15):* the Detective is every run's last step, built offline at
+`df12bba` (8 tests in `detective_run_probe`, each guard shown failing by mutation). Live, two runs,
+each once, on the owner's own questions: `20261202T135947Z-2298`, answered directly by the Host,
+skipped the Detective with one `detective_skipped` and no `detective.json` ($0.0002);
+`20261202T140713Z-5f55` routed token-ring (7 ≥ 5), ran four rounds to the cap with a valid Editor,
+then the Detective between the Editor and `run_complete`: model pass `ok`, 0 hard, 0 soft,
+Groundedness 6 of 14 (red), the prefix hash accepted; 60 calls, $0.0309, the Detective counted
+once. Display fixes at `5f3d2aa`: a run the Host ended shows the Host's own text; the deliberation
+centre counts disagreeing stances beside challenges.
+
+*6f.5c (2026-12-02, `fc83d2f`):* a plain record of the run in the report, collapsed after the
+answer: the Host's framing and scores, every turn as said, cited passages from the run's own
+Editor input, each figure's Oracle exchanges labelled private, and the Editor's full audit. A
+record, not the deliberation view (owner): no avatars or narrator lines; the view answer never
+appears. 24 offline tests in `run_report_probe`; the 7893 and 5f55 reports grow to about 150 KB.
+
+*Phase 6 closed (2026-12-02; Decisions L16).* Built and live: the ring, its stop and registry,
+the token-ring Editor, the Detective with its model pass and Groundedness, and a scorecard and
+record for every run. Not seen live under the current rules: an early stop (once, in the first
+ring, before L9) and a direct question (never); both proven offline and carried to Phase 11.
 
 *Carried to 6f (owner, 2026-12-01):* **voice convergence** as a deterministic signal beside the
 Detective. A first probe on question 1's round 1: the four answers shared 10–20 times more
