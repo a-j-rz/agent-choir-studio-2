@@ -101,7 +101,7 @@ vertical-align:top}
 .panel tr.after td{background:#fafbfc}
 .close{float:right;border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;
 font:inherit;cursor:pointer}
-.answer{margin-top:22px}
+.answer{margin:22px 0 32px}
 .answer h2{font-size:16px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
 .chip{font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;
 padding:2px 10px;color:var(--muted)}
