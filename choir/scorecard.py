@@ -1,0 +1,765 @@
+"""The scorecard (6f.4; Decisions K19, L12, L13; Build Plan, the full run report).
+
+    build_scorecard(run_dir, detective=None, convergence=None, model_pass=None) -> dict
+
+It reads one run folder, plus up to three optional inputs: a Detective report (6f.1), a
+convergence report (6f.2), and a model-pass section (6f.3). It returns a plain dict. That dict
+holds the run's facts and, for each of the nine measures and the Independence strip, a value, a
+status, and the rule that set it. It renders nothing.
+
+The rules are versioned constants (RULES_VERSION). There is no overall status, no quality status,
+and nothing summed across measures (A3, L12). A missing input is never an error: the measures that
+need it read "not assessed". Every number, quote and label comes from the inputs or from the
+constants here.
+"""
+
+from datetime import datetime
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+from choir.detective import STATEMENTS
+from host.records import DIMENSIONS
+from host.score import TOKEN_RING_FROM
+
+ROOT = Path(__file__).resolve().parent.parent
+RULES_VERSION = "1"
+
+# --- the rules (v1). Changing one is a new RULES_VERSION.
+COST_GREEN_MAX = 0.05  # USD, inclusive
+COST_AMBER_MAX = 0.15  # USD, inclusive; red above
+COST_SCALE = 0.50  # the ring: linear, $0 to $0.50
+TIME_SCALE_S = 600.0  # the ring: linear, 0 to 600 s; time is never coloured
+CLAIMS_GREEN_MIN = 0.80  # and none untraced
+CLAIMS_AMBER_MIN = 0.50  # red below
+HOST_MAX = 2 * len(DIMENSIONS)  # five dimensions, each 0–2
+# The Detective's catch rate holds only for the prompt it was measured on (6f.3, L13).
+CATCH_RATE = {"prompt_sha256": "bdea4e7db0dff62dbda896481bd883071a5677f7a49f8f22aba421fbc02c7436",
+              "caught": 12, "planted": 12}
+
+STATUS_WORDS = {
+    "green": "Within its rule", "amber": "Look at this", "red": "A problem",
+    "signal": "Signal, not verdict", "not_assessed": "Not assessed",
+    "not_in_topology": "Not in this topology",
+}
+COLOURS = {"green": "green", "amber": "amber", "red": "red", "signal": "grey",
+           "not_assessed": "grey", "not_in_topology": "grey"}
+
+RULES = {
+    "cost": (f"Green ≤ ${COST_GREEN_MAX:.2f} · amber ≤ ${COST_AMBER_MAX:.2f} · red above. "
+             f"Ring: linear, $0 to ${COST_SCALE:.2f}."),
+    "time": (f"Not coloured: always a signal. Ring: linear, 0 to {TIME_SCALE_S:.0f} s. Waits for "
+             "the asker are shown, never judged."),
+    "figures": ("Green: complete, every figure contributed · amber: one or more figures failed · "
+                "red: run failed."),
+    "claims": (f"Green ≥ {CLAIMS_GREEN_MIN:.0%} and none untraced · amber "
+               f"{CLAIMS_AMBER_MIN:.0%}–{CLAIMS_GREEN_MIN:.0%}, or any untraced · red < "
+               f"{CLAIMS_AMBER_MIN:.0%}. No model pass: not assessed."),
+    "citations": ("Green: every citation opened · amber: any citation never opened · red: any "
+                  "citation outside the figure's corpus."),
+    "detective": ("Never green. Red: any hard finding · amber: any soft finding · grey: nothing "
+                  "found. Absence is not evidence (L12)."),
+    "steering": (f"Signal. The locked threshold: {TOKEN_RING_FROM} of {HOST_MAX} and above routes "
+                 "to token-ring."),
+    "stop_votes": "Signal. A clean no_material_change is a vote to stop (L9).",
+    "challenges": "Signal.",
+    "independence": "Signal, never coloured.",
+}
+NOTES = {
+    "cost": ("Estimated cost of every model call in the run, from each call's recorded usage. It "
+             "cannot tell you whether the money bought a better answer."),
+    "time": ("Machine time: the run's duration minus every wait for the asker. A long run may be a "
+             "good one; this cannot tell you which."),
+    "figures": ("How many of the cast contributed. A figure that contributed may still have said "
+                "little; read its turns."),
+    "claims": ("Groundedness: the share of the answer's claims that a figure said and a passage it "
+               "cited and opened carries. The claim split and verdicts are a model's; code checks "
+               "the quotes and passages."),
+    "citations": ("Cited passages the figure opened in the turn that cited them. It cannot tell you "
+                  "whether a passage supports the claim it was cited for."),
+    "detective": ("Hard findings are breach terms no logged channel carries (code). Soft findings "
+                  "are a model's, checked by code. A clean report is not evidence of clean "
+                  "reasoning."),
+    "steering": ("The Host's complexity score and the topology it chose. A signal of how the "
+                 "question was read, not of whether it was read well."),
+    "stop_votes": ("Ring turns whose vote, as the registry read it, was a clean no material change. "
+                   "It cannot tell you whether a figure actually stopped moving."),
+    "challenges": ("Challenges and direct questions raised in the ring. None is not agreement; it "
+                   "may be politeness, or the prompt."),
+    "independence": ("How much more alike the answers sound than their sources, round 1 against "
+                     "the last round. Some convergence is the instrument's own: one shared prompt "
+                     "and one schema."),
+}
+
+
+class InputMismatch(ValueError):
+    """An optional input that names another run, or another version of this run's events."""
+
+
+# ---------------------------------------------------------------- reading
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def load_events(run_dir: Path) -> list[dict[str, Any]]:
+    with (run_dir / "events.jsonl").open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def _ts(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def _first(events, kind):
+    return next((e for e in events if e["type"] == kind), None)
+
+
+def _status(key: str, measure: dict[str, Any], status: str) -> dict[str, Any]:
+    return {**measure, "status": status, "colour": COLOURS[status],
+            "status_word": STATUS_WORDS[status], "rule": RULES[key]}
+
+
+def _measure(key, label, ring, display, value=None, share=None, status="not_assessed",
+             reason=None, breakdown=None, over_scale=False, extra=None) -> dict[str, Any]:
+    m = {"key": key, "label": label, "ring": ring, "value": value, "display": display,
+         "share": None if share is None else round(max(0.0, min(1.0, share)), 6),
+         "over_scale": over_scale, "reason": reason, "note": NOTES[key],
+         "breakdown": breakdown or {"columns": [], "rows": [], "after": []}}
+    if extra:
+        m.update(extra)
+    return _status(key, m, status)
+
+
+def _not(key, label, ring, reason, status="not_assessed"):
+    return _measure(key, label, ring, STATUS_WORDS[status].lower(), status=status, reason=reason)
+
+
+# ---------------------------------------------------------------- the rules, as functions
+
+
+def cost_status(usd: float) -> str:
+    usd = round(usd, 8)
+    return "green" if usd <= COST_GREEN_MAX else "amber" if usd <= COST_AMBER_MAX else "red"
+
+
+def cost_share(usd: float) -> tuple[float, bool]:
+    return min(1.0, usd / COST_SCALE), usd > COST_SCALE
+
+
+def time_status(seconds: float) -> str:
+    return "signal"  # never coloured (owner)
+
+
+def time_share(seconds: float) -> tuple[float, bool]:
+    return min(1.0, seconds / TIME_SCALE_S), seconds > TIME_SCALE_S
+
+
+def figures_status(run_status: str, failed: int) -> str:
+    return "red" if run_status != "complete" else "amber" if failed else "green"
+
+
+def claims_status(traced: int, unsupported: int, untraced: int, inconsistent: int) -> str | None:
+    total = traced + unsupported + untraced + inconsistent
+    if total == 0:
+        return None
+    ratio = traced / total
+    if ratio < CLAIMS_AMBER_MIN:
+        return "red"
+    if ratio >= CLAIMS_GREEN_MIN and untraced == 0:
+        return "green"
+    return "amber"
+
+
+def citations_status(unknown: int, not_opened: int) -> str:
+    return "red" if unknown else "amber" if not_opened else "green"
+
+
+def detective_status(hard: int, soft: int | None) -> str:
+    """Never green (L12)."""
+    if hard:
+        return "red"
+    if soft:
+        return "amber"
+    return "signal"
+
+
+def catch_line(prompt_sha256: str | None) -> str:
+    if prompt_sha256 == CATCH_RATE["prompt_sha256"]:
+        return (f"caught {CATCH_RATE['caught']} of {CATCH_RATE['planted']} planted "
+                "(an upper bound)")
+    return "catch rate not tested for this prompt"
+
+
+# ---------------------------------------------------------------- facts
+
+
+def run_facts(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any]:
+    summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+    done = [e for e in events if e["type"] in ("run_complete", "run_failed", "run_aborted")]
+    end = done[-1] if done else None
+    status = {"run_complete": "complete", "run_failed": "failed",
+              "run_aborted": "aborted"}.get(end["type"] if end else "", summary.get("status"))
+    complete = (end or {}).get("payload", {}) if end and end["type"] == "run_complete" else {}
+    choir = complete.get("choir") or {}
+    record = (_first(events, "host_decision_record") or {}).get("payload", {})
+    choir_input = (_first(events, "choir_input") or {}).get("payload", {})
+    cast_event = _first(events, "host_cast")
+    cast = []
+    if cast_event:
+        cast = list(((cast_event["payload"].get("cast") or {}).get("output") or {})
+                    .get("selected") or [])
+    if not cast and choir.get("figures"):
+        cast = list(choir["figures"])
+    names = {}
+    try:
+        from host.cast import load_roster
+        names = {f.figure_id: f.name for f in load_roster()}
+    except (OSError, ValueError):
+        pass
+    topology = (complete.get("topology") or summary.get("annotations", {}).get("topology")
+                or ("token_ring" if _first(events, "round_complete") else
+                    "hub_and_spoke" if choir_input else None))
+    failure = None
+    if end and end["type"] != "run_complete":
+        failure = end["payload"].get("error") or end["payload"].get("reason") or end["type"]
+    return {
+        "run_id": summary["run_id"], "started_at": summary["started_at"],
+        "ended_at": summary["ended_at"], "duration_s": summary["duration_s"],
+        "status": status, "failure": failure, "host_outcome": complete.get("host_outcome"),
+        "topology": topology, "rounds": choir.get("rounds"),
+        "run_outcome": choir.get("run_outcome"),
+        "cast": [{"figure_id": f, "name": names.get(f, f)} for f in cast],
+        "figures": choir.get("figures") or {},
+        "question": choir_input.get("canonical_question"),
+        "original_question": record.get("original_question"),
+        "events_sha256": sha256_bytes((run_dir / "events.jsonl").read_bytes()),
+    }
+
+
+def editor_answer(run_dir: Path, events) -> dict[str, Any] | None:
+    out = _first(events, "editor_output")
+    path = run_dir / "editor_output.json"
+    if not out or not out["payload"].get("valid") or not path.is_file():
+        return None
+    parsed = json.loads(path.read_text(encoding="utf-8")).get("parsed")
+    if not parsed:
+        return None
+    return {"disposition": parsed["synthesis"]["disposition"],
+            "answer": parsed["synthesis"]["answer"]}
+
+
+# ---------------------------------------------------------------- the run cluster
+
+
+def _calls(trips: list[dict[str, Any]]) -> int:
+    """A call is a round trip numbered 1: the tool loop's later trips belong to it."""
+    return sum(1 for t in trips if t.get("trip", 1) == 1)
+
+
+def measure_cost(events, model_pass) -> dict[str, Any]:
+    by_role: dict[str, list[dict[str, Any]]] = {}
+    for e in events:
+        if e["type"] == "round_trip":
+            by_role.setdefault(e["role"], []).append(e["payload"])
+    seats = [("host", "Host"), ("figure", "Figures"), ("oracle", "Oracle"),
+             ("editor", "Editor")]
+    seats += [(r, r.capitalize()) for r in sorted(by_role) if r not in dict(seats)]
+    rows, run_cost = [], 0.0
+    for role, label in seats:
+        trips = by_role.get(role, [])
+        cost = sum(t["est_cost_usd"] for t in trips)
+        run_cost += cost
+        rows.append([label, f"${cost:.6f}", f"{_calls(trips)} call(s), {len(trips)} round trip(s)"])
+    detective_cost = None
+    usage = (model_pass or {}).get("usage") or {}
+    if model_pass is not None and usage.get("cost_usd") is not None:
+        detective_cost = usage["cost_usd"]
+        rows.append(["Detective (model pass)", f"${detective_cost:.6f}",
+                     f"{usage.get('round_trips', 1)} call(s)"])
+    else:
+        rows.append(["Detective (model pass)", "—", "not given"])
+    total = run_cost + (detective_cost or 0.0)
+    share, over = cost_share(total)
+    display = f"${total:.4f}" + (" over scale" if over else "")
+    return _measure("cost", "Cost", "outer", display, value=round(total, 8), share=share,
+                    status=cost_status(total), over_scale=over,
+                    breakdown={"columns": ["Seat", "Cost", "Calls"], "rows": rows,
+                               "after": [["Total", f"${total:.6f}",
+                                          "run calls" + (" + Detective" if detective_cost
+                                                         is not None else "")]]},
+                    extra={"run_cost_usd": round(run_cost, 8),
+                           "detective_cost_usd": detective_cost})
+
+
+def waits(events) -> list[dict[str, Any]]:
+    """Each wait for the asker: awaiting_user to its user_response (or to the next event)."""
+    out = []
+    for i, e in enumerate(events):
+        if e["type"] != "awaiting_user":
+            continue
+        kind = e["payload"].get("kind")
+        end = next((x for x in events[i + 1:] if x["type"] == "user_response"
+                    and x["payload"].get("kind") == kind), None)
+        if end is None:
+            end = events[i + 1] if i + 1 < len(events) else e
+        out.append({"kind": kind, "from": e["ts"], "to": end["ts"],
+                    "seconds": round((_ts(end["ts"]) - _ts(e["ts"])).total_seconds(), 3)})
+    return out
+
+
+def stages(events, facts) -> list[dict[str, Any]]:
+    """Host, each round (or the Choir), Editor: contiguous, from the run's start to its end."""
+    bounds = [("Host", _first(events, "choir_input"))]
+    rounds = [e for e in events if e["type"] == "round_complete"]
+    if rounds:
+        bounds += [(f"Round {e['payload']['round']}", e) for e in rounds]
+    elif _first(events, "independent_baseline"):
+        bounds.append(("Choir", _first(events, "independent_baseline")))
+    start = _ts(facts["started_at"])
+    out = []
+    for label, event in bounds:
+        if event is None:
+            break
+        end = _ts(event["ts"])
+        out.append({"stage": label, "from": start, "to": end})
+        start = end
+    tail = "Editor" if _first(events, "editor_bound") else "End"
+    out.append({"stage": tail, "from": start, "to": _ts(facts["ended_at"])})
+    return out
+
+
+def measure_time(events, facts) -> dict[str, Any]:
+    ws = waits(events)
+    waiting = round(sum(w["seconds"] for w in ws), 3)
+    machine = round(facts["duration_s"] - waiting, 3)
+    rows = []
+    for n, s in enumerate(stages(events, facts)):
+        elapsed = (s["to"] - s["from"]).total_seconds()
+        # A wait belongs to the stage it starts in; a stage ends at its closing event,
+        # inclusive (the view is asked at the same instant the Host hands over).
+        inside = sum(w["seconds"] for w in ws
+                     if (s["from"] <= _ts(w["from"]) if n == 0 else s["from"] < _ts(w["from"]))
+                     and _ts(w["from"]) <= s["to"])
+        rows.append([s["stage"], f"{elapsed:.3f} s", f"{inside:.3f} s",
+                     f"{elapsed - inside:.3f} s"])
+    after = [["Machine time", f"{machine:.3f} s",
+              f"duration {facts['duration_s']:.3f} s − waits {waiting:.3f} s", ""]]
+    after += [[f"Wait for the asker ({w['kind']})", f"{w['seconds']:.3f} s",
+               f"{w['from']} → {w['to']}", ""] for w in ws]
+    share, over = time_share(machine)
+    minutes, secs = divmod(round(machine), 60)
+    display = f"{minutes} min {secs} s" + (" over scale" if over else "")
+    return _measure("time", "Time", "middle", display, value=machine, share=share,
+                    status=time_status(machine), over_scale=over,
+                    breakdown={"columns": ["Stage", "Elapsed", "Waiting", "Machine"],
+                               "rows": rows, "after": after},
+                    extra={"duration_s": facts["duration_s"], "waiting_s": waiting,
+                           "waits": ws})
+
+
+def measure_figures(events, facts) -> dict[str, Any]:
+    cast = [c["figure_id"] for c in facts["cast"]]
+    if not facts["figures"] and not _first(events, "choir_input"):
+        return _not("figures", "Figures", "inner",
+                    f"no Choir in this run (Host outcome {facts['host_outcome']})")
+    turns: dict[str, int] = {}
+    failed_turns: dict[str, int] = {}
+    for e in events:
+        if e["type"] in ("contribution", "ring_turn") and e.get("figure"):
+            turns[e["figure"]] = turns.get(e["figure"], 0) + 1
+        if e["type"] == "figure_failed" and e.get("figure"):
+            failed_turns[e["figure"]] = failed_turns.get(e["figure"], 0) + 1
+    outcome = {f: facts["figures"].get(f) or ("failed" if f in failed_turns else
+                                              "contributed" if turns.get(f) else "no turn")
+               for f in cast}
+    contributed = sum(1 for f in cast if outcome[f] == "contributed")
+    failed = sum(1 for f in cast if outcome[f] != "contributed")
+    names = {c["figure_id"]: c["name"] for c in facts["cast"]}
+    return _measure("figures", "Figures", "inner", f"{contributed} of {len(cast)}",
+                    value=contributed, share=contributed / len(cast) if cast else None,
+                    status=figures_status(facts["status"], failed),
+                    breakdown={"columns": ["Figure", "Turns", "Contributed"],
+                               "rows": [[names[f], str(turns.get(f, 0)),
+                                         "yes" if outcome[f] == "contributed" else outcome[f]]
+                                        for f in cast], "after": []},
+                    extra={"cast_size": len(cast)})
+
+
+# ---------------------------------------------------------------- the evidence cluster
+
+
+def measure_claims(model_pass) -> dict[str, Any]:
+    if model_pass is None:
+        return _not("claims", "Claims", "outer", "no model pass given")
+    if model_pass.get("status") != "ok":
+        return _not("claims", "Claims", "outer", f"model pass {model_pass.get('status')}")
+    g = model_pass["groundedness"]
+    counts = {k: g.get(k, 0) for k in ("traced", "unsupported", "untraced", "inconsistent")}
+    total = sum(counts.values())
+    status = claims_status(**counts)
+    if status is None:
+        return _not("claims", "Claims", "outer", "no anchored ledger item")
+    ratio = counts["traced"] / total
+    rows = [[item["quote"], item.get("class", item["status"]), item["figure_id"] or "—",
+             ", ".join(item["passages"]) or "—"] for item in model_pass["ledger"]]
+    unanchored = g.get("unanchored", g.get("invalid", 0))
+    after = [[f"{c}", str(n), "", ""] for c, n in counts.items()]
+    after += [["anchored (the denominator)", str(total), "", ""],
+              ["unanchored (not claims)", str(unanchored), "", ""],
+              ["method", g["method"], "", ""]]
+    return _measure("claims", "Claims", "outer", f"{counts['traced']} of {total}",
+                    value=round(ratio, 6), share=ratio, status=status,
+                    breakdown={"columns": ["Claim (quote)", "Class", "Figure", "Passages"],
+                               "rows": rows, "after": after},
+                    extra={"counts": counts, "unanchored": unanchored, "method": g["method"]})
+
+
+def _locators(run_dir: Path) -> dict[tuple[str, str], str]:
+    path = run_dir / "editor_input.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {(f["figure_id"], p["passage_id"]): p.get("locator") or "—"
+            for f in data.get("figures", []) for p in f.get("cited_passages", [])}
+
+
+def measure_citations(run_dir, events, facts) -> dict[str, Any]:
+    checks = [e for e in events if e["type"] == "citation_check" and e.get("figure")]
+    if not checks:
+        return _not("citations", "Citations", "middle", "no figure turn was checked")
+    loc = _locators(run_dir)
+    topo_ring = facts["topology"] == "token_ring"
+    rows, seen, never, unknown = [], {}, set(), set()
+    for e in checks:
+        p = e["payload"]
+        rnd = e.get("round") or (1 if topo_ring else None)
+        for pid in p.get("cited", []):
+            key = (e["figure"], pid)
+            opened = pid not in p.get("cited_not_opened", [])
+            outside = pid in p.get("cited_unknown_ids", [])
+            seen.setdefault(key, True)
+            if not opened:
+                never.add(key)
+            if outside:
+                unknown.add(key)
+            rows.append([e["figure"], "—" if rnd is None else str(rnd), pid,
+                         loc.get(key, "—"), "outside the corpus" if outside else
+                         "yes" if opened else "no"])
+    cited = len(seen)
+    opened_n = cited - len(never)
+    return _measure("citations", "Citations", "middle", f"{opened_n} of {cited}",
+                    value=opened_n, share=opened_n / cited if cited else None,
+                    status=citations_status(len(unknown), len(never)) if cited else "signal",
+                    breakdown={"columns": ["Figure", "Round", "Passage", "Locator", "Opened"],
+                               "rows": rows,
+                               "after": [["distinct passages cited", str(cited), "", "", ""],
+                                         ["opened every time cited", str(opened_n), "", "", ""]]},
+                    extra={"cited": cited, "never_opened": len(never), "outside": len(unknown)})
+
+
+def measure_detective(detective, model_pass) -> dict[str, Any]:
+    if detective is None and model_pass is None:
+        return _not("detective", "Detective", "inner", "no Detective report and no model pass")
+    turns = [t for ts in (detective or {}).get("figures", {}).values() for t in ts]
+    audited = sum(1 for t in turns if t.get("reconciled"))
+    hard = (detective or {}).get("run_level", {}).get("hard_findings", 0)
+    ran = model_pass is not None and model_pass.get("status") == "ok"
+    soft = model_pass["soft_count"] if ran else None
+    soft_by = (model_pass or {}).get("soft_findings_by_turn", {}) if ran else {}
+    status = detective_status(hard, soft)
+    if status == "signal":
+        display = ("nothing found; " + catch_line(model_pass.get("prompt_sha256")) if ran
+                   else "no hard findings; soft not assessed")
+    else:
+        display = f"{hard} hard · {soft if soft is not None else 'not assessed'} soft"
+    rows = []
+    for t in turns:
+        fid = next(k for k, ts in detective["figures"].items() if t in ts)
+        key = f"{fid}:{t['round'] if t['round'] is not None else 1}"
+        signals = {k: (len(v) if isinstance(v, list) else int(v))
+                   for k, v in t.get("signals", {}).items() if v}
+        rows.append(["—" if t["round"] is None else str(t["round"]),
+                     "—" if t["seat"] is None else str(t["seat"]), fid,
+                     str(len(t.get("hard", []))),
+                     str(len(soft_by.get(key, []))) if ran else "not assessed",
+                     ", ".join(f"{k} {v}" for k, v in signals.items()) or "—"])
+    after = []
+    for fid, ts in (detective or {}).get("figures", {}).items():
+        for t in ts:
+            for q in t.get("questions_sent_to_oracle", {}).get("items", []):
+                after.append([f"the question sent to the Oracle (K22): {fid} round "
+                              f"{t['round'] or 1}", q["concept"], "", "", "", ""])
+    if ran:
+        for fs in soft_by.values():
+            for f in fs:
+                after.append([f"soft finding ({f['kind']}, {f['confidence']}): "
+                              f"{f['turn']['figure_id']} round {f['turn']['round']}",
+                              f["quote"], "", "", "", ""])
+        for b in model_pass.get("bridges", []):
+            after.append([f"bridge {b['figure_id']} round {b['round']} #{b['number']}: "
+                          f"{b['used_as']}", b["quote"] or "—", "", "", "", ""])
+    elif model_pass is not None:
+        after.append(["model pass", model_pass.get("status", "?"), "", "", "", ""])
+    return _measure("detective", "Detective", "inner", display, value=hard,
+                    share=(audited / len(turns)) if turns else (1.0 if ran else None),
+                    status=status,
+                    breakdown={"columns": ["Round", "Seat", "Figure", "Hard", "Soft", "Signals"],
+                               "rows": rows, "after": after},
+                    extra={"turns_audited": audited, "hard": hard, "soft": soft,
+                           "catch_line": catch_line(model_pass.get("prompt_sha256"))
+                           if ran else None})
+
+
+# ---------------------------------------------------------------- the deliberation cluster
+
+
+def measure_steering(events) -> dict[str, Any]:
+    scoring = _first(events, "host_scoring")
+    if scoring is None:
+        return _not("steering", "Steering", "outer", "the Host did not score this question")
+    p = scoring["payload"]
+    total = p["governing_total"]
+    rows = []
+    cls = _first(events, "host_classification")
+    if cls:
+        units = cls["payload"]["classification"]["units"]
+        unit = units[p.get("governing_unit", 0)]
+        rows = [[d.replace("_", " "), f"{unit[d]['score']} of 2", unit[d]["rationale"]]
+                for d in DIMENSIONS if d in unit]
+    return _measure("steering", "Steering", "outer",
+                    f"{total} of {HOST_MAX} · {p['topology'].replace('_', '-')}",
+                    value=total, share=total / HOST_MAX, status="signal",
+                    breakdown={"columns": ["Dimension", "Score", "Rationale"], "rows": rows,
+                               "after": [["threshold", f"{TOKEN_RING_FROM} of {HOST_MAX}",
+                                          p.get("rule", "")]]},
+                    extra={"threshold": TOKEN_RING_FROM, "threshold_share":
+                           TOKEN_RING_FROM / HOST_MAX, "topology": p["topology"]})
+
+
+def _ring_turns(events):
+    return [e for e in events if e["type"] == "ring_turn"]
+
+
+def measure_stop_votes(events, facts) -> dict[str, Any]:
+    if facts["topology"] is None:
+        return _not("stop_votes", "Stop votes", "middle", "no Choir in this run")
+    if facts["topology"] != "token_ring":
+        return _not("stop_votes", "Stop votes", "middle", "hub-and-spoke has no rounds",
+                    status="not_in_topology")
+    turns = _ring_turns(events)
+    if not turns:
+        return _not("stop_votes", "Stop votes", "middle", "no ring turn after round 1")
+    votes = {}
+    for e in events:
+        if e["type"] == "round_complete" and e["payload"].get("stop"):
+            for fid, v in e["payload"]["stop"].get("votes", {}).items():
+                votes[(e["payload"]["round"], fid)] = v
+    rows, yes = [], 0
+    for e in turns:
+        p = e["payload"]
+        v = votes.get((p["round"], e["figure"]), "—")
+        yes += v == "no_material_change"
+        rows.append([str(p["round"]), str(p["seat"]), e["figure"],
+                     ", ".join(p["turn"]["declarations"]) or "—", v])
+    return _measure("stop_votes", "Stop votes", "middle", f"{yes} of {len(turns)}", value=yes,
+                    share=yes / len(turns), status="signal",
+                    breakdown={"columns": ["Round", "Seat", "Figure", "Declarations", "Vote"],
+                               "rows": rows, "after": []},
+                    extra={"ring_turns": len(turns)})
+
+
+def measure_challenges(events, facts) -> dict[str, Any]:
+    if facts["topology"] is None:
+        return _not("challenges", "Challenges", "inner", "no Choir in this run")
+    if facts["topology"] != "token_ring":
+        return _not("challenges", "Challenges", "inner", "hub-and-spoke has no exchange",
+                    status="not_in_topology")
+    turns = _ring_turns(events)
+    if not turns:
+        return _not("challenges", "Challenges", "inner", "no ring turn after round 1")
+    rows, challenges, questions = [], 0, 0
+    for e in turns:
+        t, rnd = e["payload"]["turn"], str(e["payload"]["round"])
+        for s in t["stances"]:
+            rows.append([rnd, e["figure"], f"stance: {s['relation']} → {s['to']}", s["quote"]])
+        for c in t["challenges"]:
+            challenges += 1
+            rows.append([rnd, e["figure"], f"challenge → {c['to']}: {c['claim']}", c["quote"]])
+        if t.get("question"):
+            questions += 1
+            q = t["question"]
+            rows.append([rnd, e["figure"], f"question → {q['to']}: {q['text']}", q["quote"]])
+    raised = challenges + questions
+    return _measure("challenges", "Challenges", "inner",
+                    "No contest" if raised == 0 else
+                    f"{challenges} challenge(s) · {questions} question(s)",
+                    value=raised, share=raised / len(turns), status="signal",
+                    breakdown={"columns": ["Round", "Figure", "Object", "Quote"], "rows": rows,
+                               "after": []},
+                    extra={"challenges": challenges, "questions": questions})
+
+
+def measure_independence(convergence) -> dict[str, Any]:
+    if convergence is None:
+        return _not("independence", "Independence", "strip", "no convergence report given")
+    snaps = convergence["snapshots"]
+    first, last = snaps.get("round_1"), snaps.get("last_round")
+
+    def ex(s):
+        return None if s is None else s["phrasing"]["excess"]
+
+    def top(s):
+        return (s["phrasing"]["top_shared"] or [None])[0] if s else None
+
+    best = top(last) or top(first)
+    if last is not None:
+        display = f"phrasing beyond sources {ex(first)} → {ex(last)}"
+    else:
+        display = f"phrasing beyond sources {ex(first)} (round 1 only)"
+    if best:
+        display += f" · most shared: \"{best['trigram']}\" ({best['figures']} figures)"
+
+    def stats(s, part, field):
+        if s is None or s.get(part) is None:
+            return "—"
+        vals = [p[field] for p in s[part]["pairs"] if p[field] is not None]
+        return "—" if not vals else f"mean {sum(vals) / len(vals):.6f} · max {max(vals):.6f}"
+
+    rows = []
+    for name, part, field in (("phrasing: answers", "phrasing", "answer"),
+                              ("phrasing: sources", "phrasing", "source"),
+                              ("meaning: positions", "meaning", "position"),
+                              ("meaning: sources", "meaning", "source")):
+        rows.append([name, stats(first, part, field), stats(last, part, field)])
+    rows.append(["phrasing excess", str(ex(first)), str(ex(last))])
+    def mex(s):
+        return None if s is None or s.get("meaning") is None else s["meaning"]["excess"]
+
+    rows.append(["meaning excess", str(mex(first)), str(mex(last))])
+    after = []
+    for name, s in (("round 1", first), ("last round", last)):
+        for t in (s or {}).get("phrasing", {}).get("top_shared", []):
+            after.append([f"shared, {name}", f"\"{t['trigram']}\"", f"{t['figures']} figures"])
+    return _measure("independence", "Independence", "strip", display, value=ex(last or first),
+                    share=None, status="signal",
+                    breakdown={"columns": ["Measure", "Round 1", "Last round"], "rows": rows,
+                               "after": after})
+
+
+# ---------------------------------------------------------------- inputs and assembly
+
+
+def read_input(path: Path | None) -> tuple[Any, dict[str, Any] | None]:
+    if path is None or not Path(path).is_file():
+        return None, None
+    data = Path(path).read_bytes()
+    # File name and SHA-256 only: a report never carries a directory, absolute or relative.
+    return json.loads(data), {"file": Path(path).name, "sha256": sha256_bytes(data)}
+
+
+def pick_model_pass(data: Any, run_id: str) -> tuple[dict[str, Any] | None, str | None]:
+    """A model-pass section, a Detective report holding one, or a 6f.3 rescore.json (this run's
+    unplanted control). Returns (section, which)."""
+    if data is None:
+        return None, None
+    if "items" in data:
+        hits = [i for i in data["items"] if i.get("kind") == "control" and i["name"] == run_id]
+        if len(hits) != 1:
+            raise InputMismatch(f"rescore.json has {len(hits)} control item(s) for {run_id}")
+        return {**hits[0]["section"], "usage": hits[0].get("usage") or
+                hits[0]["section"].get("usage")}, f"rescore.json control {run_id}"
+    if "model_pass" in data:
+        return data["model_pass"], "the Detective report's model_pass section"
+    if "status" in data:
+        return data, "a model-pass section"
+    raise InputMismatch("--model-pass is neither a section, a Detective report nor a rescore.json")
+
+
+def _check_run(data: dict[str, Any] | None, facts: dict[str, Any], label: str) -> None:
+    if data is None:
+        return
+    run = data.get("run", {})
+    if run.get("run_id") not in (None, facts["run_id"]):
+        raise InputMismatch(f"{label} is for {run.get('run_id')}, not {facts['run_id']}")
+    if run.get("events_sha256") not in (None, facts["events_sha256"]):
+        raise InputMismatch(f"{label} was built from another version of {facts['run_id']}'s "
+                            "events.jsonl")
+
+
+def build_scorecard(run_dir: Path, detective: Path | None = None,
+                    convergence: Path | None = None,
+                    model_pass: Path | None = None) -> dict[str, Any]:
+    run_dir = Path(run_dir)
+    events = load_events(run_dir)
+    facts = run_facts(run_dir, events)
+    det, det_ref = read_input(detective if detective is not None
+                              else run_dir / "detective.json")
+    conv, conv_ref = read_input(convergence if convergence is not None
+                                else run_dir / "convergence.json")
+    _check_run(det, facts, "the Detective report")
+    _check_run(conv, facts, "the convergence report")
+    mp_data, mp_ref = read_input(model_pass)
+    section, which = pick_model_pass(mp_data, facts["run_id"])
+    if section is None and det is not None and (det.get("model_pass") or {}).get("status") == "ok":
+        section, which, mp_ref = det["model_pass"], "the Detective report's model_pass section", \
+            det_ref
+    if mp_ref is not None:
+        mp_ref = {**mp_ref, "used": which}
+    if section is not None and section.get("input_sha256"):
+        # The pass must have read this run's own compiled input (6f.3), not a planted copy.
+        from choir.detective_input import compile_detective_input
+        compiled = sha256_bytes(compile_detective_input(run_dir))
+        if compiled != section["input_sha256"]:
+            raise InputMismatch(f"the model pass read input {section['input_sha256'][:12]}…, "
+                                f"not this run's compiled input {compiled[:12]}…")
+        mp_ref = {**mp_ref, "input_sha256": compiled, "input_matches_run": True}
+
+    run = [measure_cost(events, section), measure_time(events, facts),
+           measure_figures(events, facts)]
+    evidence = [measure_claims(section), measure_citations(run_dir, events, facts),
+                measure_detective(det, section)]
+    deliberation = [measure_steering(events), measure_stop_votes(events, facts),
+                    measure_challenges(events, facts)]
+    figures = run[2]
+    claims, challenges = evidence[0], deliberation[2]
+    ran = section is not None and section.get("status") == "ok"
+    statements = [STATEMENTS["coverage"], STATEMENTS["self_limitation"]]
+    if not ran:
+        statements.append(STATEMENTS["not_yet"])
+    return {
+        "rules_version": RULES_VERSION,
+        "facts": {**facts, "answer": editor_answer(run_dir, events)},
+        "inputs": {"run": {"file": "events.jsonl", "run_id": facts["run_id"],
+                           "sha256": facts["events_sha256"]},
+                   "detective": det_ref, "convergence": conv_ref, "model_pass": mp_ref},
+        "clusters": [
+            {"key": "run", "title": "The run", "subtitle": "What it cost", "measures": run,
+             "centre": [facts["status"].capitalize() if facts["status"] == "complete"
+                        else f"{facts['status'].capitalize()}: {facts['failure']}"
+                        if facts["failure"] else str(facts["status"]).capitalize(),
+                        f"{figures['value']} of {figures['cast_size']} figures"
+                        if figures.get("cast_size") else "no figures"],
+             "fills": ("Cost fills half a cent per 1% up to $0.50; time 6 s per 1% up to 600 s; "
+                       "figures by the share that contributed.")},
+            {"key": "evidence", "title": "The evidence",
+             "subtitle": "What the answer stands on", "measures": evidence,
+             "centre": [claims["display"] if claims["status"] != "not_assessed"
+                        else "not assessed", "claims traced"],
+             "fills": ("Claims fill by the share traced; citations by the share opened; the "
+                       "Detective by the share of turns audited.")},
+            {"key": "deliberation", "title": "The deliberation",
+             "subtitle": "How they argued", "measures": deliberation,
+             "centre": (["not in this topology", ""] if challenges["status"] == "not_in_topology"
+                        else ["No contest", ""] if challenges.get("value") == 0
+                        else [str(challenges.get("value", "—")), "challenges and questions"]),
+             "fills": ("Steering fills by the Host's score out of 10, the tick at the threshold; "
+                       "stop votes and challenges by their share of ring turns.")},
+        ],
+        "independence": measure_independence(conv),
+        "statements": statements,
+        "legend": [{"status": s, "word": STATUS_WORDS[s], "colour": COLOURS[s]}
+                   for s in ("green", "amber", "red", "signal")],
+    }
