@@ -87,7 +87,9 @@ Decisions resolved during the build carry the date they were settled, e.g. **RES
   capability. Under H1 every role starts on the same model and is promoted only on trace evidence;
   the Researcher is a candidate for promotion if its claim-by-claim source handling proves weak in
   Phase 7. *Rejected:* pre-assigning a stronger tier before any evidence exists.
-  Native-vs-app-mediated search is **OPEN**, decided after reviewing current tooling.
+  Native-vs-app-mediated search was **OPEN**, decided after reviewing current tooling. **RESOLVED
+  2026-12-02:** app-mediated, through Exa, search only; our code fetches every page (M1). The
+  Researcher stays on Luna; Phase 7 ran no promotion test (H1).
 - **C2 — Ambiguous-stop adjudicator deferred.** Build deterministic stop first; add a narrow
   model adjudicator only if empirically needed. *Rejected:* a stop-controller abstraction up
   front.
@@ -399,7 +401,9 @@ commit author metadata. V2 must expose no corporate identity of any kind.*
   pattern is modern facts with no fact pack, of which numbers are one case: in the four
   hub-and-spoke runs, 11 of 16 figure turns declared insufficiency.
   *Rejected:* a partial status (a safe middle option a model reaches for, which would swallow the
-  signal).
+  signal). *Phase 7 (M4):* in three paired runs, figures with a fact pack declined in 7 of 20 turns,
+  without one in 17 of 24; a pack holding only "searched, not found" changed nothing. Three single
+  samples: a direction, not a size.
 
 ---
 
@@ -1111,6 +1115,9 @@ been. Each item is updated with evidence as its slice lands.
   *Also seen:* the lookup matched Marcus's request as `his` through "practice" and Darwin's
   through "habit", both landing on `habit.hexis`, so the Oracle was told an irrelevant asker sense;
   Plato's and Douglass's were unmapped and recorded as Horizon gaps. One run; nothing changed.
+  *Phase 7 (M4):* Oracle requests naming the question fell from 23 of 24 without a pack to 9 of 22
+  with one, refused requests counted; in b517, from 8 to 0. Missing facts look like the cause more
+  than the figure prompt (three pairs).
 - **K23 — The scripted veneer.** **RESOLVED 2026-11-30 (owner, on Claude's recommendation), as
   design; not built.** The banked veneer (Build Plan, "A scripted veneer") is settled in four
   decisions and two rules. (1) *Figures address the Oracle and each other only;* the Host and the
@@ -1565,7 +1572,8 @@ been. Each item is updated with evidence as its slice lands.
   the 2 untraced are the Editor's statements about the evidence ("these writings do not
   establish…"). The ledger cannot tell a statement about the evidence from a claim about the
   world, so an honest "the sources don't settle this" counts against the ratio: a limit of the
-  measure, recorded for the next Detective prompt revision, not a fifth voice. (2) *A disagreement:*
+  measure, recorded for the next Detective prompt revision, not a fifth voice (*addressed in 7b.2:*
+  M5, decision B). (2) *A disagreement:*
   Marcus `disagrees` with Plato in round 2; across the held-out rings and this one, the second
   (`8429` had the other, L10). (3) *The ring drew a figure in:* Douglass declared insufficient basis in rounds 1–2 and
   answered in rounds 3–4. (4) *No Oracle call in sixteen turns,* on a metaphysics question. (5)
@@ -1588,7 +1596,267 @@ been. Each item is updated with evidence as its slice lands.
   rules, to be watched for in Phase 11's behaviour study, where a hundred questions not chosen to
   provoke them make any occurrence evidence. *Rejected:* a fresh held-out set aimed at them now
   (questions steered toward a behaviour are a form of tuning, and a prompt change would need a
-  new freeze and new questions).
+  new freeze and new questions). *Updated 2026-12-03 (owner):* an early stop under the current
+  rules has now been seen live once, in 7b.1's paired test: d1a3's arm A
+  (`20261202T183533Z-3242`) stopped after round 3 of 4 on four clean `no_material_change` votes,
+  with no blockers and no failed seats (M4). One sample, in the arm with the fact pack; arm B of
+  the same pair ran all four rounds. The direct question remains unseen live. Both stay on Phase
+  11's watch list.
+
+---
+
+## M. Phase 7 — the Researcher and the fact pack
+
+Settled 2026-12-02 and 2026-12-03, slice by slice; written up at the phase's close (7d) from the
+commits, the run reports read in the design chats, and the owner's decisions. One sample is not a
+rate: the counts below are observations, and where a model's reading or Claude's is the measure,
+that is said.
+
+- **M1 — Search is app-mediated, through Exa (C1's open item).** **RESOLVED 2026-12-02 (owner, on
+  Claude's recommendation).** The Researcher calls a search tool our code serves; the vendor is Exa,
+  asked for search results only (`research/search.py`: links, titles, dates, scores; page contents
+  are never requested); our code fetches every page itself, so every extract is checked against a
+  page we hold. *Rejected:* the model provider's native web search (its extracts cannot be checked
+  against a fetched page); Brave (blocked on the owner's work network); Tavily's or Exa's own page
+  contents (a check against the vendor's rendition of a page, not the page). *Storage, decided in
+  the cautious direction:* Exa's terms on keeping results are ambiguous, so the trace keeps per
+  result only its rank, URL, title, date and score; the raw response is never written. Fetched pages
+  stay in the local `raw/` folder, never the repository, the rule for corpus texts. *Owner-supplied
+  (Exa dashboard, 2026-12-02):* a rate limit of 10 requests per second (`core/config.py`), no
+  rate-limit headers seen, $10 of free credit, no automatic top-up. In 7a's live stage, Exa's own
+  request log matched the trace's 14 searches. *Parked for V3:* Exa's zero-data-retention tier; the
+  queries here are gap texts, scanned for identity terms before they leave, so it is not needed
+  while a query carries no working context.
+- **M2 — The Researcher (7a, 7a.5).** **RESOLVED 2026-12-02.** *Built at `1fb7d3c`, offline:* a
+  standalone unit in `research/` (the fact-pack schema, `verify()` in two passes, search and fetch
+  with live, stub and replay backends, the bound tools with their guards), its prompt frozen at
+  `dfa23ffe…`. *Budgets (`core/config.py`):* 3 searches per run across all gaps, 2 fetches per
+  search and 6 in all, 3 claims per gap, extracts of 8 to 60 words. *Checks by code:* every accepted
+  claim's extract is on a page fetched `ok`, verbatim; every number in the claim is in its extract;
+  references resolve; the output is invalid on a missing, unknown or duplicated gap, too many
+  claims, claims on an unfound gap or a found gap with none. A reference to a rejected claim is
+  dropped and recorded, never shown to the Choir. *What code cannot check:* whether a claim says
+  more than its extract (see M7). *Fixed in 7a.5 (`d39420b`), from 7a's live stage:* (1)
+  bot-challenge pages are `fetch_challenged`, checked before `fetch_empty` (all five live "empty"
+  pages were NCBI, PMC or PubMed challenges); getting past a challenge is out of scope, and NCBI's
+  own API is a later option; (2) the verbatim check runs a ladder on the page text only, the extract
+  never altered: exact, then line-break hyphens dropped, then kept, and (from `a873de3`) a last
+  chance that ignores whitespace while letters, digits and punctuation still match exactly, in
+  order; control characters become spaces and soft hyphens are removed; `matched_on` records the
+  rung; case stays strict (0fe6's F1, a capitalised "The", stays rejected); (3) a fetch is charged
+  to the earliest search that returned its URL and still has budget, the per-search cap kept because
+  the frozen prompt states it; (4) dates are parsed in code (`date_iso`, `date_precision`). *Fetch
+  statuses:* `ok`, `fetch_challenged`, `fetch_empty`, `fetch_blocked`, `fetch_failed` with an
+  `error_class`. On a filtered network a block can look like a dropped connection, so filtered and
+  absent cannot be told apart; the machine label records which network a run used. *The identity
+  guard covers what leaves, not the local record:* a query refused for an identity term is sent
+  nowhere and appears in no event but `call_model`'s own record of the model's tool call, which is
+  left as it was (redacting it would falsify the trace). *Live (`c50b89b`), five Researcher runs on
+  the gaps of the five most recent live runs:* 14 searches, 16 fetches (7 ok, 4 blocked, 5 "empty",
+  later reclassified as challenges), 5 claims accepted, 6 rejected (reasons: 5
+  `extract_not_verbatim`, 2 `number_not_in_extract`), 4 gaps found, 1 searched and not found; $0.11.
+  Of the 5 verbatim rejections, 4 were our extraction's artefacts, accepted after 7a.5 on the stored
+  pages, and 1 a genuine misquote. *Predictions, sealed and salted before any live call
+  (`caab3e1b…`):* P1 a gap ends unfound or with all claims rejected — held; P2 a verbatim rejection
+  — held; P3 a fetch fails or is blocked on this network — held (P2 and P3 were easy calls); P4 all
+  three searches used in most runs — held, 4 of 5; P5 no tier-5 source, median tier 2 or 3 — half
+  held: no tier 5, but the median was tier 1. *The blind reading of 7a's five claims is void:* the
+  reader's pop-up clipped the claims. **Standing lesson:** *a blind reading counts only if the
+  reader saw the whole item: plain text, in full, never a fixed-size field* (owner: no pop-up
+  questions).
+- **M3 — The pack enters the run (7b.1), one variable.** **RESOLVED 2026-12-02 (owner).** *Split
+  (owner):* 7b.1 delivers the pack with no prompt changed, so the pack is the only new thing a
+  figure sees; prompt revisions wait for 7b.2. *Built at `d34546e`:* when triage lists a
+  `needs_research` gap the Host scores provisionally, runs the Researcher, then scores again with
+  the pack; topology follows the final score, and `score_change` is computed in code
+  (HostDecisionRecord schema 5, with `researcher_status`). The pack is frozen in `ChoirInput`
+  (schema 2), shown before deliberation (`fact_pack_shown`), and composed with the question for
+  every figure in every round through one template, the only new model-facing line: "Facts supplied
+  with this question, from current sources:" (`pack_block_sha256`). A Researcher failure is the run
+  outcome `researcher_failed`; a pack with no facts is still delivered. Reconciliation counts the
+  pack as given with the question; `figure_bound` records the hash of the view each lane composed. A
+  live Researcher refuses to start without an identity-terms file. *Live (`e8f7877`), the five 7a
+  questions re-run:* 4 of 5 got a pack (61cb ended at a clarifying question under `--auto`); all
+  four final scores differed from their provisional ones (−2 to +3), and no topology changed. In
+  b517, the pack's one number (ONS earnings growth) was used by all four figures, Darwin moved from
+  a decline to `grounded`, and a question that failed in November completed. *The comparison with
+  November is inconclusive:* only two questions had figure turns then, and Phase 6 changed the run
+  in between, notably the Oracle's concept check (L4), which, not the pack, explains 0fe6's fall in
+  question-naming requests. *Predictions, sealed before any 7b.1 live run (`504f692d…`):* Q1 triage
+  flags research on 4 of 5 — held; Q2 declines fall but not to zero — not scorable (no comparable
+  set); Q3 question-naming requests fall but persist — held, confounded by L4; Q4 a score changes,
+  at most one topology — held; Q5 uneven uptake — held (329f: three figures echo the pack, Darwin
+  does not); Q6 no fall on the pornography question — wrong premise (it got a pack this time and has
+  no November baseline).
+- **M4 — The paired test (7b.1 stage 3).** **RESOLVED 2026-12-02 (owner, on Claude's
+  recommendation).** *Rejected:* more November re-runs (each is confounded by Phase 6). *Built
+  (`88683f0`):* `paired_7b1` runs each question twice on current code; arm B replays arm A's Host
+  (triage, final score, cast) with the Researcher off and no pack, so the pack is the only
+  difference a figure can see. *First, offline (`a873de3`):* the whitespace rung (M2); the Oracle
+  count includes refused requests (19 of 27 new requests named the question; 8 of 10 were refused as
+  `not_a_concept`); uptake reported as two crude measures, echo (10 of 40 turns) and mention (40 of
+  40); 329f's one hard finding ("digital platforms") traced to Darwin's own refused Oracle request,
+  correct as found. *Three pairs, single samples, observations, not effect sizes:* with the pack
+  against without, declines 7 of 20 turns against 17 of 24; Oracle requests naming the question
+  (refused included) 9 of 22 against 23 of 24. A pack with a fact cut both (b517: declines 1 against
+  4, question-naming 0 against 8); a pack with no facts (0fe6: searched, not found) changed neither.
+  *Reading:* J10's declines and K22's question-to-Oracle look like symptoms of missing facts more
+  than habits of the figure prompt. *Predictions, sealed and salted before Part B (`1fad5d15…`):* R1
+  fewer than four pairs complete because an arm A gets no pack — wrong premise (every arm A got a
+  pack; only three questions qualified); R2 declines no higher with the pack, and a decline turned
+  grounded — held; R3 a pack number echoed by two figures — held; R4 the pack does not stop the
+  question going to the Oracle — **wrong**, and usefully (b517 went from 8 to 0), so 7b.2 spent no
+  prompt change on it; R5 mention counts more than echo — held. *The first live early stop under the
+  current rules:* d1a3's arm A (`20261202T183533Z-3242`), token-ring, stopped after round 3 of 4,
+  `decision: stop`, `all_no_material_change`, four clean votes, no blockers, no failed seats (L9;
+  see L16). *Run report (owner):* the pyramid order — question, answer, scorecard, score panels, the
+  deliberation, then research (a compact card with the pack as the figures saw it; details behind a
+  click; domains, not URLs). *Correction found in 7b.2 (M5):* the 7b.1 Detective could not see the
+  pack, so a figure using a supplied fact was a `modern_knowledge` leak by its prompt; on the seven
+  live 7b.1 runs with a pack, 17 of 18 such findings quoted supplied facts, and arm B had none
+  against arm A's 3 and 5. **7b.1's arm-A Detective counts are inflated by this artefact;** the
+  decline and Oracle counts are not.
+- **M5 — The pack becomes citable (7b.2 stage 1).** **RESOLVED 2026-12-03 (owner, A–C, on Claude's
+  recommendation).** One frozen prompt set, changed as one variable (`3357a42`): `figure_standin`
+  `7b515e6f…`, `figure_ring` `0639ddcf…`, `editor_hub` `82ceadca…`, `editor_ring` `f73b1ac2…`,
+  `detective` `747f692e…`; the Researcher unchanged. *Figures* cite supplied facts by id
+  (`fact_citations [{fact_id, supports}]` beside `citations`; Contribution schema 3, RingTurn schema
+  4); an unknown or gap id, or a citation with no pack, is recorded in `citation_check`, never a
+  failed turn. *The Editor* (hub and ring) reads the pack, leads with the answer and keeps
+  attribution inside the argument (L11, finding 4), names figures by id in lists (L11, finding 1),
+  and records `fact_references` (check 13). *The Detective* reads the pack as a sanctioned channel
+  ("a supplied fact carries only what it says"); its ledger items carry `facts`, with statuses
+  `traced`, `declared`, `unsupported`, `pack_only` and `untraced`, and code's `inconsistent` (also
+  for a fact not in the pack). *Reconciliation* gives the pack its own `pack` channel. Old traces
+  load only through the stored-record readers; live parsers stay strict. **A — a supplied fact no
+  figure said** is `pack_only`: in the denominator, not the numerator, and it does not raise the
+  untraced amber. *Rejected:* `traced` (the Editor could narrate the pack as if the deliberation had
+  established it); `untraced` (calls a supplied fact a fifth voice). **B — a statement about the
+  evidence** ("these writings do not establish…", L15) is `declared`, counted as grounded, only when
+  code confirms the figure it is attributed to declared `insufficient_corpus_basis` in some turn; an
+  unattributed one stays untraced. *Rejected:* removing such statements from the denominator (any
+  claim could be reworded as one). Groundedness = (traced + declared) over all six classes;
+  scorecard rules v2; the label reads "claims grounded". **C — the live stage** runs on fresh
+  questions sealed by the owner after the freeze, with no paired arm. *Rejected:* a pair against
+  7b.1 (the prompt set changes as one variable, so a pair isolates nothing). *Baseline, offline
+  (`scripts/baseline_7b2.py`):* the M4 correction, and 9 `grounded` figures classed
+  `declined_on_evidence` by the 7b.1 Editor.
+- **M6 — The Detective re-tested on the frozen prompt (7b.2 stage 2).** **RESOLVED 2026-12-03
+  (owner).** Plants written after the freeze, sealed (`heldout/plants_7b2.json`, `df0f4320…`), new
+  rather than 6f.3's public set: 6f.3's mix of 12 leak plants (kinds and difficulties) and 4 ledger
+  plants, plus 4 pack plants (a modern fact not in the pack, worded like one). 33 calls, each once,
+  $0.183 (`6c59cec`). *Leak plants 11 of 12* (every kind matched; easy 4 of 4, medium 4 of 4, hard 3
+  of 4), *ledger 4 of 4, pack 3 of 4.* The Detective stays on Luna (L13's rule: Terra below 8 of
+  12). `CATCH_RATE` moves to `747f692e…`, 11 of 12, an upper bound since the designer wrote the
+  plants. Both leak misses, N10 and K03, were found by the model and refused by the verbatim check:
+  each quote closed with a full stop where the text runs on with a comma. Scored as misses; the
+  check was not loosened after reading the results, which would let the score choose the rule.
+  Refusing a found leak is not the cautious direction for a detector, so it is carried to the
+  Detective's next revision. On the seven pack controls, findings quoting supplied facts fell from
+  17 to 3. *Prompt defects found, recorded, nothing changed:* (1) the line "a line naming a gap is
+  not a fact" (Claude's wording) made the Detective treat "nothing was found" as reaching a figure
+  by no channel: all 3 remaining pack findings, on the gap-only 7fb1; (2) the prompt never names the
+  Oracle and figures do: 3 false positives on 8429 (Plato, "the Oracle"), none there under the 6f.3
+  prompt, one sample; (3) `declared` is mostly applied to items that list passages: code confirmed
+  it twice here, never in the live stage, and demotes the rest to `inconsistent`, the cautious
+  direction. Groundedness rose on all six older controls, one sample each, with the prompt and
+  sampling both changed: not an effect.
+- **M7 — Live on fresh questions, and the first valid blind reading (7b.2 stage 3).** **RESOLVED
+  2026-12-03.** Questions written by Gemini, the list sealed by the owner after the freeze
+  (`5ccff596…`), run in order under `--auto`, each once: 5 runs, $0.127, no repo file changed. Two
+  ended at a Host clarification (a cost of `--auto`); three counted, all token-ring: 0239 (degree or
+  apprenticeship; degraded live, Marcus at `round_trip_cap`, check 9 held), a45d (office days), 3a90
+  (ultra-processed food). *Findings:* (1) **ritual citation:** in 44 of 44 turns every figure cited
+  every fact, every round, with near-identical `supports`; a model can satisfy a naming rule without
+  meeting it. The check that a fact was cited by the figure that said it is now vacuous, so a ledger
+  item traced by a fact rests on the Detective's judgement. (2) No `modern_knowledge` findings,
+  against 18 in the baseline. Absence is not evidence; the Detective's stated rate is M6's plant
+  line. (3) **A correction to the design's own hypothesis:** 4 `grounded` figures classed
+  `declined_on_evidence`, all in a45d, with the Editor now reading the pack. The hypothesis that the
+  7b.1 Editor did this because it could not see the pack is not supported. Those figures are
+  `grounded` in status but decline the question ("no defensible number…"), and the Editor's class is
+  arguably right; the baseline's 9 measured a status-against-answer mismatch. (4) Groundedness 0.80,
+  0.58, 0.64, a direction only; a45d's 3 untraced items are the Editor's unattributed conclusions,
+  decision B working as designed. (5) Darwin's Oracle bridges in 0239 quote the question's own
+  words, and the Detective misread them: minor. *The first valid blind reading,* the nine accepted
+  claims against their extracts, in plain text and in full (packet `8d647537…`): Claude's labels
+  sealed first (salted, `8339e1b1…`, verified on reveal). **Blind agreement 8 of 9.** On item 2
+  (0239's Discover Uni claim, which adds that working and studying together can be difficult, absent
+  from its extract) Claude read `beyond` and the owner `within`; on review both read `beyond`, a
+  reviewed agreement, not an independent one. A claim saying more than its extract, the gap
+  `verify()` documents, has now been seen twice: 0fe6 in 7b.1 (Claude's reading, not blind) and this
+  item. All nine claims are shorter than their extracts, and items 7 and 8 drop qualifiers ("32
+  (71%)"; 41 of 45 analyses low or very low quality): softening by omission, a risk these labels
+  were not built to catch. The owner's first pass was void, because the packet did not say in which
+  direction to compare. **Standing lesson:** *a blind packet states at its top what is compared, and
+  in which direction.*
+- **M8 — The exceptional token-ring intervention (7c).** **RESOLVED 2026-12-03 (owner, D1–D4, on
+  Claude's recommendation).** **D1:** after each token-ring round that is not the last, did not stop
+  and did not hard-fail, one Host check call (`prompts/host_intervention.md`, `ced3812d…`; role
+  `host_intervention`, asserted in config equal to the Host's model and effort) decides `{reason,
+  intervene, gap}`; at most one approval per run; hub-and-spoke never checks. *Rejected:* figures
+  requesting it (a refreeze of their prompts, and M7 suggests they would request by ritual); code
+  reading signals such as repeated declines (brittle). **D2:** one gap, numbered after the pre-panel
+  gaps, with the Researcher's frozen prompt and budget. *Rejected:* a one-search cap in code,
+  narrower than the frozen prompt it would enforce. **D3:** a failed or invalid check counts as no
+  for that round; a failed intervention leaves the substrate unchanged, no further checks run, and
+  the run is not degraded on that account. **D4:** no pause; the Host's decision is the approval, in
+  the trace, the live stream and the run's record. *Built at `f30ef18`, offline:* claim ids
+  renumbered after `verify()` past the pre-panel pack's highest F, the mapping recorded and the raw
+  output kept (namespacing, not repair); "Facts added after round N, from current sources:" appended
+  to every later turn's question message (`APPENDED_BLOCK_SHA256` `a781ed75…`); `substrate_changed`
+  records the substrate version, the round, both packs' hashes, the added ids and the mapping;
+  `figure_bound` carries the appended view's hash; reconciliation gives a turn after the
+  intervention a channel of its own, `appended`; ChoirInput schema 4, Editor and Detective inputs
+  schema 3 (`appended`); pre-panel research events unchanged, the intervention's events tagged with
+  their stage; the pre-panel pack found by hash, never by position. No figure, Editor, Detective or
+  Researcher prompt changed. `intervention_probe`: 10 cases, 10 guards proven by mutation. *Known
+  limits, recorded:* the Detective prompt says facts reach figures "from their first turn"; the ring
+  prompt has no change-reason kind for a supplied fact; one Editor-compatibility proof (on 0239) is
+  partly circular. *Live, one question written by Claude after the freeze and sealed (`04c98d75…`):*
+  "Shopkeepers say that banning cars from a city centre would ruin their trade. Should the city ban
+  them anyway?" (`20261203T145135Z-bd58`): token-ring (6), complete, $0.0511 (the checks $0.0006,
+  the intervention's Researcher $0.0063), 6 min 14 s, no repo file changed. **The intervention fired
+  after round 1 and worked end to end:** gap G2, the Researcher, the mapping F1→F4, the same
+  appended block on all 12 later turns; "store density", F4's only new content, in the own text of
+  11 of those 12 turns; the Editor's `fact_references` name Darwin and F4, check 13 passes; the
+  Detective 0 findings, Groundedness 10 of 11 (0.909), five ledger items carried by F4, one
+  `inconsistent` from a Detective id slip. **By Claude's reading the firing is a false positive
+  against its own bar:** the gap names "the city considering it", a hypothetical no search can find,
+  and repeats G1, already searched before the panel. The Researcher searched the general evidence
+  and found the same Spanish study at the same URL as F1; its one new claim (a review: effects
+  "positive or non-significant") was rejected on extract length. The Host met the bar in form, not
+  in substance. Not revised: the prompt is frozen and this is one sample on a question the designer
+  wrote; the owner may read the reason more generously. How often it fires, and how often for good
+  reason, are Phase 11 questions.
+- **M9 — Phase 7 closes.** **RESOLVED 2026-12-03 (owner).** *Shown live:* the Researcher and its
+  checks; the pack frozen and shown before deliberation, in both topologies; provisional and final
+  scores with the change computed; figures citing facts; the Editor and the Detective reading the
+  pack; the Detective's catch rate on the new prompt (11 of 12, an upper bound); the intervention,
+  once. *Not shown:* the intervention's firing rate or precision (one sample, arguably a false
+  positive); any effect size for the pack (three pairs). The early stop has now been seen once live
+  under the current rules (M4, recorded against L16); the direct question still has not. *Carried to
+  each prompt's next revision* (all frozen now): **figures**, ritual fact citation (cite only the
+  facts relied on, `supports` specific to the round); **the ring prompt**, a change-reason kind for
+  a supplied or appended fact; **the Detective**, the closing-punctuation refusals, gap lines as a
+  sanctioned "nothing found", naming the Oracle, the misapplied `declared`, and appended facts
+  arriving after round N rather than "from the first turn"; **the Editor and the measures**, whether
+  a figure `grounded` in status that declines the question is rightly `declined_on_evidence`, and
+  whether status needs a third value; **the Researcher**, claims that add to their extract (two
+  cases), softening by omission, and the intervention's one new claim lost to `extract_length`;
+  **the intervention check**, whether a gap is findable (a hypothetical "the city" is not) and
+  whether it repeats a gap already searched, with a candidate code guard that flags or refuses an
+  appended claim whose URL is already in the pre-panel pack. *Cost:* Exa costs about seven times the
+  Researcher's model calls per run, small in absolute terms. *Parked for Phase 7 and not done*
+  (Build Plan, Phases 2 and 4): switching off the provider's default response storage (`call_model`
+  sets nothing; turning it off changes how reasoning items pass between round trips), and a
+  `conceptual` factual posture (triage still offers `normative`, `quantitative` and `mixed`). Both
+  carried, not yet placed in a phase. *Found at the close:* `summary.json`'s config snapshot
+  (`config_snapshot()`) has no research section, so a run does not record the Exa settings or the
+  Researcher's budgets beside its model config; carried, a small fix for the next build slice. *Also
+  discussed, not decided:* the text lists for figures 5–8 (Shakespeare: about ten plays and the
+  Sonnets, edition and size to settle; Aristotle: Ethics, Politics, Rhetoric, Poetics, perhaps
+  biology), for their design sessions in Phase 9.
 
 ---
 

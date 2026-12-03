@@ -120,7 +120,7 @@ flowchart TD
 
 ## Status
 
-*As of 2026-12-02, after Phase 6.* V2 started greenfield. **Phase 0 is complete:** the repository
+*As of 2026-12-03, after Phase 7.* V2 started greenfield. **Phase 0 is complete:** the repository
 stands up with identity hygiene verified before commit one, a FastAPI skeleton streams
 events to a vanilla page, and a live spike has proven the model → tool → model loop on
 `gpt-6-luna` through the Responses API. Its findings are recorded in the Build Plan.
@@ -142,7 +142,12 @@ answer; the run can pause for the user (clarify, the correction boundary, the vi
 transcript, the Editor stays one call (tested blind), and the Detective runs last in every run that
 reaches a valid Editor output, tested on planted leaks; every live run has a scorecard and a plain record, rendered by code. An
 early stop and a direct question were not seen live under the current rules (Decisions L16).
-Next: Phase 7, the Researcher.
+**Phase 7, the Researcher and the fact pack, is complete (2026-12-03):** the Researcher searches
+through Exa and every extract is checked against a page our code fetched; the pack is frozen and
+shown before deliberation; figures cite its facts and the Editor and the Detective read it; a
+token-ring may have one Host-approved intervention, seen once live (Decisions M1–M9). An early
+stop has since been seen once live; the direct question has not.
+Next: Phase 8, failure and degraded-run hardening.
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

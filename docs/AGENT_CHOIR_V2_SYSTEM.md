@@ -181,6 +181,16 @@ missing quantitative premise.** The Host controls when it runs. Only *distilled 
 uncertainty* reach the Choir; full research material stays trace-visible. Full steering,
 budget and source-hierarchy rules are in Topology & Steering.
 
+*As built (Phase 7; Decisions M1–M8):* one tool-using call on the gaps triage marked
+`needs_research`, searching through Exa and reading pages our code fetches. For each claim it
+copies an extract from the page; code accepts the claim only if the extract is on a page fetched
+`ok` and every number in the claim is in the extract. A figure sees the claim, its tier and date,
+any dispute, and a line for each gap with no accepted claim: never the URL, the extract or the
+reason for the tier. What code cannot check is whether a claim says more than its extract; two
+readers found it in one of nine claims, agreeing only on review (M7). Figures cite supplied facts by id; the Editor and the Detective
+read the pack. In token-ring, the Host may approve one further Researcher run mid-deliberation
+(M8).
+
 ---
 
 ## 7. Oracle (utility)
@@ -286,9 +296,9 @@ per-role dial. A seat is promoted to a stronger model only when its trace shows 
 | Role | Hypothesis: where capability converts to quality | Now | Promotion trigger |
 |---|---|---|---|
 | Editor | Highest — audit + synthesis over the whole run | `gpt-6-luna` | Tested twice, kept on Luna: 5d (Terra preferred blind on one sample, at six times the cost) and 6e (one call kept on all four rings; Decisions L11) |
-| Detective | High — adversarial audit | `gpt-6-luna` | Tested on sealed plants, kept on Luna: 12 of 12 leaks against a Terra trigger below 8, an upper bound (Decisions L13) |
+| Detective | High — adversarial audit | `gpt-6-luna` | Tested on sealed plants, kept on Luna: 12 of 12 leaks against a Terra trigger below 8 (Decisions L13), then 11 of 12 on the prompt that reads the fact pack (M6); upper bounds |
 | Host | Medium — framing, scoring, cast rationale | `gpt-6-luna` | Phase 4 traces: poor triage, unstable scores or weak cast rationale |
-| Researcher | Medium — claim-by-claim source judgement | `gpt-6-luna` | Phase 7 traces: weak source hierarchy or flattened disagreement |
+| Researcher | Medium — claim-by-claim source judgement | `gpt-6-luna` | Not tested in Phase 7; its known faults (claims adding to their extract, softening by omission) are recorded for its next prompt revision (Decisions M9) |
 | Historical figures | Low — narrow, bounded role | `gpt-6-luna` | Unlikely; effort is the first lever |
 | Oracle | Low — neutral concept explanation | `gpt-6-luna` | Unlikely |
 
@@ -353,4 +363,5 @@ and binding are the lesson, and a protocol layer would hide them.
 *Noted, not acted on:* the Responses API stores response objects on the provider's side by
 default, and `call_model` does not switch that off. Nothing here relies on the stored copy, but
 turning storage off changes how reasoning items must be passed between round trips. Irrelevant
-for public-domain corpora; revisit before the Researcher (Phase 7).
+for public-domain corpora; revisit before the Researcher (Phase 7). *Not revisited in Phase 7;
+carried (Decisions M9).*

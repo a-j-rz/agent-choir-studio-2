@@ -78,6 +78,14 @@ Memory across sessions and document uploads belong to the next version (Build Pl
   found only by reading the code: a cancelled lane recorded as the failed figure (fixed in
   `1d9dc32`), and a transcript that named speakers in a form the registry would have rejected
   (fixed in 6c; Decisions L7).
+- **Missing facts looked like bounded reasoning.** Figures declined, or asked the Oracle the
+  question itself, when the answer needed a present-day fact no one had supplied. Given a
+  checked fact pack, three paired runs declined in 7 of 20 turns against 17 of 24, and sent the
+  question to the Oracle in 9 of 22 requests against 23 of 24; a pack that said only "searched,
+  not found" changed neither. Three samples: a direction, not a size (Decisions M4).
+- **A rule can be met in form only.** Asked to cite a supplied fact when their answer relied on
+  it, figures cited every fact in every turn (Decisions M7); asked whether a mid-run search was
+  needed, the Host said yes, by Claude's reading for a gap no search could answer (M8).
 - **Not yet shown:** that the engine gives better answers than a single model. That is the
   experiment, not a result.
 
@@ -94,9 +102,9 @@ Memory across sessions and document uploads belong to the next version (Build Pl
 
 ## What happens next
 
-1. The Researcher and the frozen fact pack (Phase 7), for the modern facts no corpus supplies.
-2. Failure hardening, scaling the roster, and the regression set against a single model (Phases
-   8–10).
-3. A behaviour study: a hundred questions on the finished instrument, read as distributions
+1. Failure hardening, scaling the roster, and the regression set against a single model (Phases
+   8–10). The Researcher and the frozen fact pack, for the modern facts no corpus supplies, are
+   built (Phase 7).
+2. A behaviour study: a hundred questions on the finished instrument, read as distributions
    (Phase 11).
-4. The handoff to V3, a choir to work with over time (Phase 12).
+3. The handoff to V3, a choir to work with over time (Phase 12).

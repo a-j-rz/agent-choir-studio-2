@@ -132,19 +132,28 @@ sequenceDiagram
 | `host_classification` · `host_score_invalid` | Host call 2 | decomposition, archetypes, every unit's five scores with rationales; or the rule broken |
 | `host_scoring` | code | unit totals, governing unit and total, topology, the rule string, score status |
 | `host_cast` · `host_cast_invalid` | Host call 3 | every assessment, the selection, the panel fields, `would_reject`, `gate_unassessable`, `gate_not_applied`, the near-miss note; or the rule broken |
+| `research_input` · `research_invalid` | Researcher | the gaps it was given, the machine label, any source run; or why it did not start or its output failed (a live Researcher with no identity-terms file does not start) |
+| `research_query` · `research_results` · `research_refused` | Researcher tool | the gap and query sent; per result only rank, URL, title, date and score, never the vendor's raw response (Decisions M1); or the refusal and its reason (budget, unknown gap, an identity term: such a query is sent nowhere and recorded only by its hash) |
+| `research_fetch` | Researcher tool | URL, status (`ok`, `fetch_challenged`, `fetch_empty`, `fetch_blocked`, `fetch_failed` with an `error_class`), size, the search it was charged to; the page text stays in `raw/`, never the repository |
+| `fact_pack` · `fact_pack_choir_view` | Researcher | the checked pack (every claim with its extract, checks, `matched_on`, tier, and the rejected ones with reasons); then the view a figure is given, and its hash |
 | `choir_input` | Host | the exact object that will cross to the Choir: canonical question and fact pack, nothing else |
-| `host_decision_record` | Host | everything the Host decided and why (schema 3), emitted once at the end |
+| `fact_pack_shown` | Host | the hash of the pack's view, marking it shown before deliberation |
+| `intervention_bound` · `intervention_check` | Host, after a ring round | the check prompt's hash, its input's hash and role config; then the round, the decision, the reason and any gap (token-ring only; Decisions M8) |
+| `intervention_started` · `intervention_failed` · `substrate_changed` | Host | the gap researched mid-run; or why the intervention failed, the substrate unchanged; or the substrate version, the round, both packs' hashes, the added ids and the id mapping |
+| `host_decision_record` | Host | everything the Host decided and why (schema 5: with the Researcher's status, the provisional scoring and the score change), emitted once at the end |
 
 Two layers are kept deliberately apart: `tool_result` records **what the model saw**;
 `corpus_search` and its raw file record **how retrieval chose it**. Raw files are named
 `raw/<seq>-<stem>.json`, where `<seq>` is the sequence number of the event that names the file;
 nothing that awaits may run between writing the file and emitting its event.
 
-`summary.json` is at schema **4**: its config snapshot nests `roles`, `embedding`, `retrieval` and
-`oracle`, so every run records the model, effort, embedding model and revision, and every
+`summary.json` is at schema **7**: its config snapshot nests `roles`, `embedding`, `retrieval`,
+`oracle`, `calls` and `pause`, so every run records the model, effort, embedding model and revision, and every
 retrieval and Oracle setting it ran with; `annotations` records run inputs such as the 3c prompt
 condition, and the Host's outcome, topology and each prompt's hash. The Oracle's own model calls appear as `round_trip` events labelled `oracle`, nested
 inside the figure's turn.
+*A gap found at Phase 7's close:* the snapshot has no research section, so the Exa settings and the
+Researcher's budgets are not recorded beside the model config (Decisions M9).
 
 ---
 

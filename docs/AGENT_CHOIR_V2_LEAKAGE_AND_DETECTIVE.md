@@ -145,6 +145,10 @@ candidate hard breach. Each result also lists each bridge's **uptake**, bridges 
 used, and **Horizon gaps** — Oracle requests for concepts the Horizon doesn't map, found by the
 figure itself. Every result states its method: *term matching by stem, on mapped lineages only;
 markers are not checked; absence of unbridged hits is not evidence of clean reasoning.*
+*From Phase 7* the supplied facts are channels too: the fact pack's view as `pack`, right after
+the question (7b.2; in 7b.1 it shared the question's channel), and, for a turn after the
+token-ring intervention, the appended facts as `appended` (7c). The Detective reads the pack as a
+sanctioned channel: a supplied fact carries only what it says (Decisions M5, M8).
 
 *What the first runs showed about its limits.* In Q2 Marcus asked the Oracle about "anxiety as a
 medical illness"; the lookup matched "anxiety" as his own word (Cicero's *anxietas*), so the Oracle got no sense

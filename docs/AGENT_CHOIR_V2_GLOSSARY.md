@@ -254,6 +254,26 @@ nothing carries over between turns.
 
 ---
 
+## Research terms, as built
+
+**Fact pack.** What the Researcher returns, checked by code: per gap, accepted claims (each with
+its source, tier, date and verbatim extract) or a line saying why there is none ("searched, not
+found"; "claims did not pass checks"). Figures see a view of it without URLs or extracts; it is
+frozen before deliberation (Decisions M3).
+
+**Extract.** A passage the Researcher copies word for word from a page our code fetched, to back
+a claim. Code checks it is on the page (`matched_on` says how exactly) and that every number in
+the claim is in it; whether the claim says more than its extract is left to readers (M2, M7).
+
+**Ritual citation.** Citing every supplied fact in every turn, whether relied on or not: a naming
+rule satisfied without being met. Seen in all 44 turns of 7b.2's live stage (M7).
+
+**Exceptional intervention.** The one mid-run Researcher run a token-ring may have, approved by
+the Host's check after a round; its facts are appended for every figure from the next round, and
+`substrate_changed` marks the change (M8).
+
+---
+
 ## Discipline
 
 **Stateless run boundary.** Each run is a closed island; nothing from a prior run enters a later

@@ -28,8 +28,8 @@ flowchart TD
     P3 --> P4["4 · Host flow"]:::done
     P4 --> P5["5 · Hub-and-spoke + Editor<br/>+ Editor model test"]:::done
     P5 --> P6["6 · Token-ring<br/>+ Detective and scorecard"]:::done
-    P6 --> P7["7 · Researcher + fact freezing — next"]:::next
-    P7 --> P8["8 · Failure hardening"]
+    P6 --> P7["7 · Researcher + fact freezing<br/>+ the one intervention"]:::done
+    P7 --> P8["8 · Failure hardening — next"]:::next
     P8 --> P9["9 · Scale toward 24<br/>cast-steering checkpoint"]:::check
     P9 --> P10["10 · Regression set +<br/>external trace comparison"]
     P10 --> P11["11 · Behaviour study<br/>a hundred questions"]
@@ -873,11 +873,41 @@ against their cited sources, the question's own words excluded) and excess seman
 converging positions (counterfeit consensus by style). Per run, a signal, not a verdict; across
 runs, Phase 10. Some convergence is ours: one shared prompt and one schema shape every answer.
 
-**Phase 7 — Researcher + factual freezing.**
+**Phase 7 — Researcher + factual freezing.** ✅ **Done 2026-12-03** (Decisions M1–M9). The
+intervention fired once live, by Claude's reading for the wrong reason; its rate is a Phase 11
+question.
 Pre-panel research (≤3 gap-tied queries, source hierarchy, distilled fact pack), the frozen
 substrate, and the one exceptional Host-approved token-ring intervention.
 *Trace evidence:* a question that triggers research; the distilled fact pack shown before
 deliberation; provisional-vs-final complexity score with the reason for any change.
+*Settled before any code (2026-12-02):* search is app-mediated through Exa, search only, and our
+code fetches every page (M1, resolving C1's open item). 7b is split so the pack arrives with no
+prompt changed (7b.1), and the prompt revisions follow as one frozen set (7b.2).
+*Slices, as built:*
+- **7a, the Researcher, standalone** (`1fb7d3c` offline; `c50b89b` live; `d39420b`, 7a.5, four
+  fixes from the live stage). The prompt frozen at `dfa23ffe…`; budgets of 3 searches, 6 fetches,
+  3 claims per gap; every extract verbatim on a page our code fetched, every number in a claim
+  found in its extract. Five live runs, $0.11. The blind reading of its claims was void (M2).
+- **7b.1, the pack enters the run** (`d34546e` offline; `e8f7877` five live runs; `a873de3` and
+  `88683f0`, the paired test). Provisional and final scores, the pack frozen and shown before
+  deliberation, composed for every figure in every round. Three pairs: declines 7 of 20 turns
+  with the pack, 17 of 24 without; question-naming Oracle requests 9 of 22 against 23 of 24
+  (M3, M4). The first live early stop under the current rules (L16).
+- **7b.2, the pack becomes citable** (`3357a42` prompts frozen; `6c59cec` the plant test; a live
+  stage that changed no file). Figures cite facts by id; the Editor and the Detective read the
+  pack; Groundedness over six classes (M5). The Detective caught 11 of 12 planted leaks, an upper
+  bound (M6). Live: ritual citation in 44 of 44 turns; blind agreement 8 of 9 on the Researcher's
+  claims (M7).
+- **7c, the exceptional token-ring intervention** (`f30ef18` offline, the check prompt frozen at
+  `ced3812d…`; one live question that changed no file). A Host check after each eligible round,
+  one approval per run, one gap, the facts appended for every figure from the next round (M8).
+*Trace evidence, as seen:* research triggered by triage's `needs_research` gaps; the pack in
+`choir_input` and `fact_pack_shown` before the first figure turn; `score_change` computed from
+the provisional and final scores, with the Host's reasons; `substrate_changed` and the appended
+view's hash on every later turn (one run).
+*Carried:* each frozen prompt's next revision (M9); the intervention's firing rate and precision,
+and the direct question, to Phase 11. Two items parked for this phase were not done and are
+carried, not yet placed: the provider's response storage, and a `conceptual` factual posture (M9).
 
 **Phase 8 — Failure/degraded hardening.**
 The full taxonomy: one-retry, 1-figure-degrades / 2+-hard-fails, structural-role hard-fails,

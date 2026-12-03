@@ -19,9 +19,13 @@ from where it shouldn't have.
 > (the Detective, deterministic and model, with voice convergence; it caught all 16 planted leaks
 > and fifth-voice claims), 6f.4 (the scorecard and run report, rendered from a trace by code), and
 > 6f.5 (the Detective as every run's last step, live, and a plain record of each run in its
-> report). An early stop and a direct question were not seen live under the current rules, and
-> are carried forward. **Next: Phase 7, the Researcher and the frozen fact pack.** See
-> [Build status](#build-status).
+> report). **Phase 7 complete:** the Researcher (search through Exa, every extract checked
+> against a page our code fetched), the fact pack frozen and shown before deliberation, figures
+> citing its facts, the Editor and the Detective reading it, and the one exceptional token-ring
+> intervention, seen once live. In three paired runs, figures with the pack declined less and sent
+> the question itself to the Oracle less often: a direction from three samples, not a size. An
+> early stop has now been seen once live under the current rules; a direct question still has
+> not. **Next: Phase 8, failure and degraded-run hardening.** See [Build status](#build-status).
 
 ---
 
@@ -312,7 +316,7 @@ Built in thin vertical slices. "Done" means the trace shows it, not that the cod
 | 4 | Host flow: triage, scoring, topology, cast | ✅ Done |
 | 5 | Hub-and-spoke + Editor | ✅ Done |
 | 6 | Token-ring, the Detective and the scorecard | ✅ Done |
-| 7 | Researcher + frozen fact pack | |
+| 7 | Researcher + frozen fact pack | ✅ Done |
 | 8 | Failure and degraded-run hardening | |
 | 9 | Scale toward 24 (cast steering finally gets real choices) | |
 | 10 | Regression set + external trace comparison | |

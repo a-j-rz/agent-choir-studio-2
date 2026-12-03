@@ -210,6 +210,20 @@ approves it; new facts are appended transparently; all four figures see the same
 from then on; the trace marks that the factual substrate changed mid-run. Researcher and Oracle
 never invoke each other.
 
+*As built (Phase 7; Decisions M1–M8):* research runs when triage lists a `needs_research` gap.
+The budget is per run, across all gaps: 3 searches, 2 fetches per search and 6 in all, 3 claims
+per gap, extracts of 8 to 60 words, each tier recorded per claim with its reason. The Host scores
+before and after research, and code records the change. The pack reaches every figure in every
+round under one fixed line, "Facts supplied with this question, from current sources:". *The
+intervention:* after each token-ring round that is not the last, did not stop and did not
+hard-fail, one Host check call decides whether the deliberation turns on a present-day fact
+nobody supplied; its yes is the approval, with no pause for the user. At most one per run, on one
+gap, with the Researcher's frozen prompt and budget; the new facts, renumbered past the pack's
+ids, reach every figure from the next round under "Facts added after round N, from current
+sources:". A failed check counts as no; a failed intervention leaves the substrate unchanged and
+does not degrade the run. It fired once live, by Claude's reading on a gap no search could answer
+(M8).
+
 ---
 
 ## 9. Hub-and-spoke topology
