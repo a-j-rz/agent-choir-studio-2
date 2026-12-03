@@ -295,6 +295,9 @@ def _figure_turn_report(turn, checked, notices) -> dict[str, Any]:
         reason = r["reason"].split(" (")[0]
         refusals.setdefault(reason, []).append({"number": r["number"], "concept": r["concept"]})
     entry["oracle_refusals"] = refusals
+    # 8b (D3): concepts this turn's Oracle could not resolve, beside its reconciliation findings.
+    # Nothing new is inferred: a modern term from one already shows as unbridged.
+    entry["oracle_unresolved"] = [p["concept"] for p in _payloads(turn, "oracle_failed")]
     entry["questions_sent_to_oracle"] = {
         "label": LABEL_QUESTION, "items": refusals.get("not_a_concept", [])}
     grouped: dict[str, dict[str, Any]] = {}

@@ -35,7 +35,7 @@ from choir.detective_input import flatten_said
 from choir.editor import _drift, _enum, _obj
 from choir.ring import QUOTE_MIN_WORDS, anchor_valid, normalise
 from core.config import role_config
-from core.llm import call_model
+from core.llm import BudgetExhausted, call_model
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "prompts" / "detective.md"
@@ -428,6 +428,11 @@ async def run_model_pass(trace, input_bytes: bytes, call=call_model) -> dict[str
                             input_items=[{"role": "user", "content": input_bytes.decode("utf-8")}],
                             tools=[], handlers={}, trace=trace, max_round_trips=MAX_ROUND_TRIPS,
                             text_format=DETECTIVE_FORMAT)
+    except BudgetExhausted as error:
+        # L13 (locked) and D1 (8b): the one place a budget stop does not stop the run. A Detective
+        # failure never fails the run, so the pass is recorded failed, class budget_exhausted; the
+        # deterministic report and convergence (no calls) still run, and the run completes.
+        call_error = error
     except Exception as error:  # recorded; the run is not failed by its Detective (C4)
         call_error = error
 
@@ -440,9 +445,10 @@ async def run_model_pass(trace, input_bytes: bytes, call=call_model) -> dict[str
         "call_error": repr(call_error) if call_error else None})
 
     if call_error is not None:
+        budget = {"class": "budget_exhausted"} if isinstance(call_error, BudgetExhausted) else {}
         trace.emit("detective_output", ROLE, {"status": "failed", "raw_file": raw,
-                                              "error": repr(call_error)})
-        return {"status": "failed", **base, "error": repr(call_error), "usage": usage}
+                                              "error": repr(call_error), **budget})
+        return {"status": "failed", **budget, **base, "error": repr(call_error), "usage": usage}
     section = section_from_output(texts, doc, base, usage)
     if section["status"] == "invalid":
         trace.emit("detective_output", ROLE, {"status": "invalid", "raw_file": raw,

@@ -130,11 +130,16 @@ class Scripted:
     def __init__(self):
         self.reset()
 
-    def reset(self, ring=None, round1=None, delay=None):
+    def reset(self, ring=None, round1=None, delay=None, errors=None):
         self.ring = ring or {}  # (round, fid) → [trip outputs] (each a list of output items)
         self.round1 = round1 or {}  # fid → [trip outputs], format "contribution"
         self.delay = delay or {}  # (round, fid, trip) → seconds
+        # 8b: (round, fid, trip) → one exception (or None) per attempt, for a ring turn or a
+        # scripted round 1 contribution; an attempt past the list is served as scripted
+        self.errors = errors or {}
+        self.attempts: dict[tuple, int] = {}
         self.turns_begun: dict[str, int] = {}
+        self.first_sent: dict[str, str] = {}  # fid → its last turn's first request (8b)
         self.log: list[dict] = []  # every request: fmt, fid, round, trip, timeout
         self.finished: list[tuple] = []  # (round, fid, trip) of ring responses that returned
 
@@ -148,8 +153,11 @@ class Scripted:
         trip = trips_so_far(request["input"]) + 1
         rnd = None
         if fmt == "ring_turn":
-            if trip == 1:
+            # A retried request is byte-identical to its first attempt (8b): not a new turn.
+            sig = json.dumps(request["input"], sort_keys=True)
+            if trip == 1 and self.first_sent.get(fid) != sig:
                 self.turns_begun[fid] = self.turns_begun.get(fid, 0) + 1
+                self.first_sent[fid] = sig
             rnd = self.turns_begun[fid] + 1
         elif fmt == "contribution":
             rnd = 1
@@ -158,6 +166,11 @@ class Scripted:
                   else self.round1.get(fid) if fmt == "contribution" else None)
         if fmt == "ring_turn" or script is not None:
             await asyncio.sleep(self.delay.get((rnd, fid, trip), 0.005))
+            key = (rnd, fid, trip)
+            attempt = self.attempts[key] = self.attempts.get(key, 0) + 1
+            planned = self.errors.get(key, [])
+            if attempt <= len(planned) and planned[attempt - 1] is not None:
+                raise planned[attempt - 1]
             output = (script[trip - 1] if script else
                       [probe.message(turn(fid, rnd))])
             self.finished.append((rnd, fid, trip))

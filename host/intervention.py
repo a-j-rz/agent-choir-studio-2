@@ -38,7 +38,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from choir.editor import serialise
 from choir.ring import FAILED, LAST_ROUND, TurnRecord, said_fields
 from core.config import INTERVENTION_MAX_ROUND_TRIPS, INTERVENTION_SUBSTRATE_VERSION, role_config
-from core.llm import call_model
+from core.llm import BudgetExhausted, call_model
 from host.records import APPENDED_BLOCK_SHA256, AppendedFacts, ChoirInput
 from research.factpack import FactPack, Gap, ResearchInput, choir_view, fact_ids
 
@@ -149,7 +149,9 @@ async def run_check(trace, choir_input: ChoirInput, round: int,
                                   input_items=[{"role": "user", "content": text}], tools=[],
                                   handlers={}, trace=trace, max_round_trips=MAX_ROUND_TRIPS,
                                   text_format=CHECK_FORMAT)
-    except Exception as error:  # transport exhausted, quota, …: a "no" for this round
+    except BudgetExhausted:
+        raise  # 8b (D1): "a failure is a no" (M8 D3) does not cover the run's budget
+    except Exception as error:  # transport exhausted, …: a "no" for this round
         return done("failed", error=repr(error))
     if result.stop_reason != "answered":
         return done("invalid", rule=f"stop_reason {result.stop_reason}",
@@ -301,6 +303,8 @@ async def intervene(trace, choir_input: ChoirInput, round: int, gap: str) -> Cho
         pack = await research(research_input, trace, search, fetch, stage="intervention")
         renumbered, mapping, unmapped = renumber(pack, highest_fact_number(pre_pack))
         check_namespace(renumbered, mapping, pack_ids(pre_pack))
+    except BudgetExhausted:
+        raise  # 8b (D1): an intervention failure leaves the substrate; the budget stops the run
     except Exception as error:  # D3: the substrate is left unchanged; the run goes on
         trace.emit("intervention_failed", "host", {
             "round": round, "gap_id": gap_id, "gap": gap,

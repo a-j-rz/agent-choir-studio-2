@@ -176,6 +176,9 @@ def turn_record(turn: dict[str, Any], names, passages, notices) -> dict[str, Any
         elif e["type"] == "oracle_failed":
             oracle.setdefault(p["number"], {"number": p["number"]}).update(failed=p.get("error"))
     out["oracle"] = [oracle[k] for k in sorted(oracle)]
+    # 8b (D3): concepts this turn's Oracle could not resolve, recorded by code, in order.
+    out["oracle_unresolved"] = [e["payload"].get("concept") for e in events
+                                if e["type"] == "oracle_failed"]
     out["other_notices"] = [n for n in notices if n.get("ref") is None]
     return out
 

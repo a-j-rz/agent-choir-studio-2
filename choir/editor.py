@@ -47,7 +47,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 
 from choir.ring_turn import load_stored_turn
 from core.config import RoleConfig, role_config
-from core.llm import call_model
+from core.llm import BudgetExhausted, call_model
 from core.trace import RunTrace
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -836,6 +836,8 @@ async def _call(trace: RunTrace, sent: str, input_sha: str, spec: EditorSpec,
                                   input_items=[{"role": "user", "content": sent}], tools=[],
                                   handlers={}, trace=trace, max_round_trips=MAX_ROUND_TRIPS,
                                   text_format=spec.text_format, config=config)
+    except BudgetExhausted:
+        raise  # 8b (D1): the run's budget, never EditorInvalid
     except Exception as error:  # transient exhausted, or final: recorded below, then the run fails
         call_error = error
 
@@ -919,6 +921,8 @@ async def _split_call(trace: RunTrace, spec: EditorSpec, bound: str, cfg: RoleCo
                                   input_items=[{"role": "user", "content": content}], tools=[],
                                   handlers={}, trace=trace, max_round_trips=MAX_ROUND_TRIPS,
                                   text_format=spec.text_format, config=cfg)
+    except BudgetExhausted:
+        raise  # 8b (D1): the run's budget, never EditorInvalid
     except Exception as error:  # transient exhausted, or final: recorded by the caller
         return [], None, error
     return result.message_texts, result.stop_reason, None

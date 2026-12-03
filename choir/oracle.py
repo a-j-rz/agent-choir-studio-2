@@ -30,7 +30,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from core.config import ORACLE
-from core.llm import call_model
+from core.llm import BudgetExhausted, call_model
 from epistemic import horizon
 from retrieval.bm25 import analyse
 
@@ -328,6 +328,8 @@ def bind_oracle(figure_id, lane, ctx=None, cast=None, carried=(), first_number=1
                                       trace=lane, max_round_trips=MAX_ROUND_TRIPS,
                                       text_format=TEXT_FORMAT)
             answer, extra = parse_answer(result.message_texts)
+        except BudgetExhausted:
+            raise  # 8b (D1): "never fails the figure" covers technical failures, not the budget
         except Exception as error:  # the figure continues; it must record the unresolved concept
             lane.emit("oracle_failed", ROLE, {
                 "number": number, "concept": concept, "error": repr(error),

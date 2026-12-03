@@ -178,6 +178,9 @@ class CallsConfig(BaseModel):
     role_timeout_s: dict[str, float]  # per-role overrides of timeout_s (Decisions L5(4))
     retry_wait_s: float  # before the one retry, when the error gives no Retry-After
     max_retry_wait_s: float  # a Retry-After longer than this is capped
+    # 8b (D1): a run stops (budget_exhausted) once its estimated spend reaches this, model calls
+    # and searches counted alike. A run may set its own (run_deliberation --run-cap) on its trace.
+    run_cap_usd: float
 
 
 # One logged retry per failed request, for every role (Topology & Steering §14; Decisions K9).
@@ -185,7 +188,8 @@ class CallsConfig(BaseModel):
 # several times that (L5(4)). The Detective reads a whole run in one call: 600 s too (6f.3).
 CALLS = CallsConfig(timeout_s=180, role_timeout_s={"editor": 600, "detective": 600},
                     retry_wait_s=2,
-                    max_retry_wait_s=30)
+                    max_retry_wait_s=30,
+                    run_cap_usd=0.20)
 
 
 class PauseConfig(BaseModel):
@@ -206,8 +210,12 @@ def role_config(role: str) -> RoleConfig:
         raise KeyError(f"unknown role {role!r}; known roles: {', '.join(ROLES)}") from None
 
 
-def timeout_for(role: str) -> float:
-    """The request timeout for one role: its override, else the default."""
+def timeout_for(role: str, run_overrides: Mapping[str, float] | None = None) -> float:
+    """The request timeout for one role: the run's own override (8b: run_deliberation
+    --role-timeout, held on the trace; CALLS is never changed), else the config's, else the
+    default."""
+    if run_overrides and role in run_overrides:
+        return run_overrides[role]
     return CALLS.role_timeout_s.get(role, CALLS.timeout_s)
 
 

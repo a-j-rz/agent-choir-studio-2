@@ -631,13 +631,14 @@ FAKE_CLIENT = SimpleNamespace(responses=FakeResponses())
 
 # ---------------------------------------------------------------- running a case
 
-async def run_case(scenario, on_event=None):
-    """One traced deliberation run. Returns (events, error, run_dir, summary)."""
+async def run_case(scenario, on_event=None, configure=None):
+    """One traced deliberation run. Returns (events, error, run_dir, summary). configure (8b):
+    relay's hook on the new trace (a run cap, a role timeout), as run_deliberation's flags use."""
     global SCENARIO
     SCENARIO = scenario
     events, error = [], None
     agen = relay(partial(deliberation_run, question=QUESTION), "choir probe (5a)",
-                 render=lambda e: e)
+                 render=lambda e: e, configure=configure)
     try:
         async for event in agen:
             events.append(event)
@@ -810,7 +811,11 @@ async def case_5():
     check(len(failed) == 1 and failed[0].payload["transient"] is False
           and failed[0].payload["code"] == "insufficient_quota"
           and failed[0].payload["status"] == 429, f"failed {failed}", misses)
-    check(summary["annotations"].get("degraded") == ["plato"], "not degraded", misses)
+    # 8b (D1): the account's quota stops the run (budget_exhausted), never a degraded figure
+    f = summary["annotations"].get("failure") or {}
+    check(summary["status"] == "failed" and "degraded" not in summary["annotations"]
+          and f.get("class") == "budget_exhausted" and f.get("source") == "account_quota",
+          f"status {summary['status']} failure {f}", misses)
     return run_dir, misses
 
 

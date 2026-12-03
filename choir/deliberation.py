@@ -30,6 +30,7 @@ from choir.hub_and_spoke import ChoirHardFail
 from choir.hub_and_spoke import hub_and_spoke
 from choir.token_ring import token_ring
 from core import pause
+from core.llm import BudgetExhausted
 from core.pause import ask_user
 from core.trace import RunTrace
 from epistemic import horizon
@@ -67,6 +68,9 @@ async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
     try:
         returned, audit = await _deliberate(trace, question, condition, interactive)
     except pause.RunAborted:  # an abort stays an abort: no Detective step and no skip
+        raise
+    except BudgetExhausted:  # 8b (D1): the run stopped on its budget; nothing to audit
+        skip(trace, "budget_exhausted")
         raise
     except Exception as error:  # nothing to audit; the run fails as it always did
         skip(trace, _skip_reason(error))

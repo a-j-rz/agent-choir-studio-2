@@ -65,10 +65,14 @@ async def run_work(trace: RunTrace, body: RunBody, note: str) -> None:
         trace.finish(status)  # also puts None on trace.live: the relay's signal to stop
 
 
-async def relay(body: RunBody, note: str, render: Callable[[Event], T]) -> AsyncIterator[T]:
+async def relay(body: RunBody, note: str, render: Callable[[Event], T],
+                configure: Callable[[RunTrace], None] | None = None) -> AsyncIterator[T]:
     """Start `body` as a run and yield render(event) for each of its events, live and in seq
-    order, until the run finishes."""
+    order, until the run finishes. configure (8b): applied to the new trace before the run
+    starts, e.g. run_deliberation's --run-cap and --role-timeout, scoped to this run."""
     trace = RunTrace()
+    if configure is not None:
+        configure(trace)
     task = asyncio.create_task(run_work(trace, body, note))
     try:
         while (event := await trace.live.get()) is not None:

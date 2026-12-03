@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal, get_args
 
-from core.config import config_snapshot
+from core.config import CALLS, config_snapshot
 from core.events import Event, utc_iso
 
 TRACES_DIR = Path(__file__).resolve().parent.parent / "traces"
@@ -29,6 +29,8 @@ CONVERGENCE_FILE = "convergence.json"  # voice convergence (6f.5; L10)
 RING_FILE = "ring.json"
 
 # summary.json's own shape version, separate from the event schema (core.events).
+# 9: annotations gain run_cap_usd and run_cap_source (every run) and fault_injection (a run given
+#    --run-cap or --role-timeout); config gains calls.run_cap_usd (8b).
 # 8: a failed run's annotations gain `failure` (core.failure.describe_failure); a degraded run's
 #    gain `degraded_classes` beside `degraded`; config gains `research` and `intervention` (8a).
 # 7: config gains calls.role_timeout_s and oracle.concept_max_words (6b).
@@ -36,7 +38,7 @@ RING_FILE = "ring.json"
 # 5: config gains calls (5a: timeout and retry waits).
 # 4: annotations (3c). 3: config gains oracle (3b). 2: config nested as {roles, embedding, retrieval} (2e).
 # 1: config was {role: ...} flat.
-SUMMARY_SCHEMA_VERSION = "8"
+SUMMARY_SCHEMA_VERSION = "9"
 
 
 def new_run_id(now: datetime) -> str:
@@ -59,6 +61,14 @@ class RunTrace:
         self._last_type: str | None = None
         self._finished = False
         self._annotations: dict[str, Any] = {}  # run-level facts a body records for summary.json
+        # 8b (D1): spend so far, counted in one place for the whole run (LaneTrace shares it):
+        # every round trip's est_cost_usd (core.llm) and every sent search (the Researcher).
+        self.spent_usd = 0.0
+        # The run's own cap and per-role timeouts: set by run_deliberation's flags through
+        # set_run_cap / set_role_timeout; global config is never changed.
+        self.run_cap_usd = CALLS.run_cap_usd
+        self.role_timeouts: dict[str, float] = {}
+        self._annotations.update(run_cap_usd=self.run_cap_usd, run_cap_source="config")
         self._written_once: set[str] = set()  # files a run writes exactly once (baseline, Editor)
         # Unbounded, so put_nowait can never raise QueueFull: emit() must never block or await,
         # because it runs inside `finally` blocks. Nobody reading it (a CLI run) is harmless.
@@ -109,6 +119,19 @@ class RunTrace:
         name = f"{self._seq + 1:04d}-{figure + '-' if figure else ''}{stem}.json"
         (self.dir / "raw" / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         return name
+
+    def add_spend(self, usd: float) -> None:
+        """8b (D1): add one round trip's or one search's estimated cost to the run's spend."""
+        self.spent_usd += usd
+
+    def set_run_cap(self, usd: float, source: str) -> None:
+        """8b (D1): this run's cap, from `source` ("config" or "cli"); recorded in summary.json."""
+        self.run_cap_usd = usd
+        self._annotations.update(run_cap_usd=usd, run_cap_source=source)
+
+    def set_role_timeout(self, role: str, seconds: float) -> None:
+        """8b (§4): this run's request timeout for one role; CALLS is never changed."""
+        self.role_timeouts[role] = seconds
 
     def for_figure(self, figure_id: str) -> "LaneTrace":
         """The only trace a figure turn receives: stamps `figure` on every event and raw file."""
@@ -222,3 +245,19 @@ class LaneTrace:
 
     def write_raw(self, stem: str, data: Any) -> str:
         return self._trace.write_raw(stem, data, figure=self._figure_id)
+
+    # 8b (D1, §4): the run's one spend, cap and timeouts, shared, never the lane's own.
+    @property
+    def spent_usd(self) -> float:
+        return self._trace.spent_usd
+
+    @property
+    def run_cap_usd(self) -> float:
+        return self._trace.run_cap_usd
+
+    @property
+    def role_timeouts(self) -> dict[str, float]:
+        return self._trace.role_timeouts
+
+    def add_spend(self, usd: float) -> None:
+        self._trace.add_spend(usd)

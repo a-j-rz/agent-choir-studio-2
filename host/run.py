@@ -24,6 +24,7 @@ from collections import Counter
 import hashlib
 from typing import Any, Awaitable, Callable, NamedTuple
 
+from core.llm import BudgetExhausted
 from core.trace import RunTrace
 from host.cast import Cast, select_cast
 from host.records import (ChoirInput, Clarification, FactPackForChoir, HostDecisionRecord,
@@ -139,6 +140,8 @@ async def _score_and_cast(trace: RunTrace, t: Triaged) -> HostPath:
         search, fetch = research_backends()
         try:
             pack = await research(research_input(t), trace, search, fetch)
+        except BudgetExhausted:
+            raise  # 8b (D1): the run's budget, never researcher_failed
         except Exception as error:  # any Researcher failure fails the run; never retried
             raise ResearcherFailed(error, provisional) from error
         view = choir_view(pack)

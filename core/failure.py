@@ -25,6 +25,15 @@ What it cannot classify is stage "unknown". It changes no outcome: the run has a
 
 Exceptions are recognised by class name and module, so core imports nothing from host/ or
 choir/. A Host call's error is recognised by the last round_trip_failed event: role host.
+
+8b, first of all: BudgetExhausted (D1: the run's cap, source run_cap; the account's quota, source
+account_quota) is class budget_exhausted, its stage the one that was running when it fired (from
+the last budget_exhausted event: a figure or the Oracle → choir; the Host → its last *_bound;
+host_intervention → intervention; the Researcher → researcher, or intervention when staged so;
+the Editor → editor), with source, spent_usd (the run's final spend), cap_usd and overshoot_usd
+(spend beyond the cap: up to four lanes can be in flight when it is crossed). Then
+FigureInternalError (D2: a bug in our own code inside a lane): stage choir, internal_error, the
+figure named.
 """
 
 import json
@@ -78,9 +87,43 @@ def _from_preflight(exc: BaseException) -> bool:
     return "horizon_preflight" in frames or str(exc).startswith("horizon preflight:")
 
 
+BUDGET_STAGES = {"figure": "choir", "oracle": "choir", "host_intervention": "intervention",
+                 "researcher": "researcher", "editor": "editor", "detective": "detective"}
+
+
+def _budget(exc: BaseException, trace, out: dict[str, Any]) -> dict[str, Any]:
+    events = _events(trace)
+    stopped = [e for e in events if e.get("type") == "budget_exhausted"]
+    last = stopped[-1] if stopped else {}
+    role = getattr(exc, "role", None) or last.get("role") or "system"
+    if role == "host":
+        bound = [e["type"] for e in events if e.get("type") in HOST_STAGES]
+        stage = HOST_STAGES[bound[-1]] if bound else "unknown"
+    elif role == "researcher" and (last.get("payload") or {}).get("stage") == "intervention":
+        stage = "intervention"
+    else:
+        stage = BUDGET_STAGES.get(role, "unknown")
+    cap = getattr(exc, "cap_usd", None)
+    spent = getattr(trace, "spent_usd", None)
+    if spent is None:
+        spent = getattr(exc, "spent_usd", None)
+    overshoot = (round(max(0.0, spent - cap), 8) if spent is not None and cap is not None
+                 else None)
+    return {**out, "stage": stage, "role": role,
+            "figure": getattr(exc, "figure", None) or last.get("figure"),
+            "class": "budget_exhausted", "source": getattr(exc, "source", None),
+            "spent_usd": None if spent is None else round(spent, 8), "cap_usd": cap,
+            "overshoot_usd": overshoot}
+
+
 def _describe(exc: BaseException, trace) -> dict[str, Any]:
     out = {"stage": "unknown", "role": "system", "figure": None, "class": "other",
            "error": repr(exc), "figures": None}
+    if _is(exc, "core.llm", "BudgetExhausted"):  # 8b (D1): first, before every other mapping
+        return _budget(exc, trace, out)
+    if _is(exc, "choir.hub_and_spoke", "FigureInternalError"):  # 8b (D2)
+        return {**out, "stage": "choir", "role": "figure",
+                "figure": getattr(exc, "figure_id", None), "class": "internal_error"}
     if _from_preflight(exc):
         return {**out, "stage": "preflight", "class": "horizon_preflight"}
     for (module, name), (stage, role, cls) in _BY_CLASS.items():

@@ -4,6 +4,11 @@
     python -m scripts.run_deliberation --check            # no model calls: would a run load every figure?
     python -m scripts.run_deliberation "<question>"       # live: --check, then one deliberation run
     python -m scripts.run_deliberation --auto "<question>"   # live, unattended: no pause
+    … [--run-cap USD] [--role-timeout ROLE=SECONDS …]       # 8b: run-scoped fault flags
+
+8b (§4): --run-cap sets this run's spend cap (D1) and --role-timeout one role's request timeout,
+both on the run's own trace (global config is never changed). Every flag used is recorded in the
+run's `fault_injection` annotation; a run with no flags has none.
 
 It adds no run logic: a live run is choir.deliberation.deliberation_run (condition A) through
 core.runner.relay, as host_probe runs host_run. A run that reaches a valid Editor output ends
@@ -26,6 +31,7 @@ from functools import partial
 import json
 import sys
 import time
+from typing import Any
 
 from choir.deliberation import deliberation_run, horizon_preflight
 from core import pause
@@ -164,7 +170,43 @@ async def answer_pause(event: Event) -> None:
     pause.respond(event.run_id, event.payload["kind"], answer, via="terminal")
 
 
-async def live(question: str, interactive: bool = True) -> int:
+def fault_configure(run_cap: float | None = None,
+                    role_timeouts: dict[str, float] | None = None):
+    """8b (§4): the run-scoped settings the flags ask for, as relay's `configure`, or None when
+    no flag was given (and then no fault_injection annotation)."""
+    flags: dict[str, Any] = {}
+    if run_cap is not None:
+        flags["--run-cap"] = run_cap
+    if role_timeouts:
+        flags["--role-timeout"] = dict(role_timeouts)
+    if not flags:
+        return None
+
+    def configure(trace) -> None:
+        if run_cap is not None:
+            trace.set_run_cap(run_cap, "cli")
+        for role, seconds in (role_timeouts or {}).items():
+            trace.set_role_timeout(role, seconds)
+        trace.annotate("fault_injection", flags)
+    return configure
+
+
+def parse_role_timeouts(values: list[str] | None) -> dict[str, float]:
+    """ROLE=SECONDS, repeatable; an unknown role or a non-positive time is refused."""
+    from core.config import ROLES
+    out = {}
+    for value in values or []:
+        role, sep, seconds = value.partition("=")
+        if not sep or role not in ROLES:
+            raise ValueError(f"--role-timeout {value!r}: want ROLE=SECONDS, ROLE one of "
+                             f"{', '.join(ROLES)}")
+        out[role] = float(seconds)
+        if out[role] <= 0:
+            raise ValueError(f"--role-timeout {value!r}: seconds must be positive")
+    return out
+
+
+async def live(question: str, interactive: bool = True, configure=None) -> int:
     """--check, then exactly one deliberation run. Never a retry."""
     if check() != 0:
         print("no run started: --check failed (0 model calls)")
@@ -174,7 +216,7 @@ async def live(question: str, interactive: bool = True) -> int:
         async for event in relay(partial(deliberation_run, question=question, condition="A",
                                          interactive=interactive),
                                  "deliberation run" + ("" if interactive else " (--auto)"),
-                                 render=lambda e: e):
+                                 render=lambda e: e, configure=configure):
             print(line(event), flush=True)
             events.append(event)
             if event.type == "awaiting_user":
@@ -248,7 +290,17 @@ def main():
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--auto", action="store_true", help="unattended: no pause (Decisions K8)")
+    parser.add_argument("--run-cap", type=float, metavar="USD",
+                        help="8b: this run's spend cap (default: core.config CALLS.run_cap_usd)")
+    parser.add_argument("--role-timeout", action="append", metavar="ROLE=SECONDS",
+                        help="8b: one role's request timeout for this run (repeatable)")
     args = parser.parse_args()
+    try:
+        role_timeouts = parse_role_timeouts(args.role_timeout)
+    except ValueError as error:
+        parser.error(str(error))
+    if args.run_cap is not None and args.run_cap <= 0:
+        parser.error("--run-cap must be positive")
     if sum((args.prepare, args.check, args.question is not None)) != 1:
         parser.error("give exactly one of --prepare, --check or a question")
     if args.prepare:
@@ -257,7 +309,8 @@ def main():
         sys.exit(check())
     if args.auto and args.question is None:
         parser.error("--auto goes with a question")
-    sys.exit(asyncio.run(live(args.question, interactive=not args.auto)))
+    configure = fault_configure(args.run_cap, role_timeouts)
+    sys.exit(asyncio.run(live(args.question, interactive=not args.auto, configure=configure)))
 
 
 if __name__ == "__main__":

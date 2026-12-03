@@ -9,6 +9,16 @@ Retry (Topology & Steering §14; Decisions K9): a request that fails with a tran
 retried once, logged as `round_trip_retry`; a second failure, or any final error, is logged as
 `round_trip_failed` and raised. The retry wraps only the request: once a response has arrived,
 nothing is retried.
+
+Budget (8b, D1): the run's spend (est_cost_usd of every round trip, and the Researcher's searches)
+is counted on the trace, and checked before every request, its retry included: at or over the run's
+cap it emits budget_exhausted and raises RunBudgetExhausted. A 429 insufficient_quota emits the same
+event (source account_quota) and raises AccountQuotaExhausted, never retried. Both are
+BudgetExhausted, which every role-level catch-all lets through: a budget stop fails the run.
+
+Tools (8b, D2): an unknown tool, or arguments that are not JSON or do not bind to the handler,
+raise ToolCallInvalid; a handler's own exception is raised as ToolError, except BudgetExhausted
+and FileNotFoundError, which pass through unwrapped. Each emits tool_failed first.
 """
 
 import asyncio
@@ -57,6 +67,64 @@ class TransientExhausted(Exception):
     """A transient error on the request and again on its one retry."""
 
 
+class BudgetExhausted(Exception):
+    """8b (D1): the run's budget is spent; it stops the run. Never a figure failure, never
+    retried, and let through by every role-level catch-all (the Detective's alone records it)."""
+
+    def __init__(self, message: str, *, source: str, role: str, figure: str | None,
+                 spent_usd: float, cap_usd: float):
+        super().__init__(message)
+        self.source, self.role, self.figure = source, role, figure
+        self.spent_usd, self.cap_usd = spent_usd, cap_usd
+
+
+class RunBudgetExhausted(BudgetExhausted):
+    """The run's spend reached its cap (source run_cap)."""
+
+
+class AccountQuotaExhausted(BudgetExhausted):
+    """The provider's 429 insufficient_quota (source account_quota)."""
+
+
+class ToolCallInvalid(Exception):
+    """8b (D2): the model called a tool that does not exist, or with arguments that are not JSON
+    or do not bind to the handler."""
+
+
+class ToolError(Exception):
+    """8b (D2): a tool handler raised. Its cause is the handler's own exception."""
+
+    def __init__(self, tool: str):
+        super().__init__(f"tool {tool!r} raised")
+        self.tool = tool
+
+
+def _budget_event(trace, role: str, source: str) -> dict[str, Any]:
+    return {"role": role, "figure": getattr(trace, "figure_id", None),
+            "spent_usd": round(getattr(trace, "spent_usd", 0.0), 8),
+            "cap_usd": getattr(trace, "run_cap_usd", None), "source": source}
+
+
+def check_budget(trace, role: str) -> None:
+    """8b (D1): before spending: at or over the run's cap, emit budget_exhausted and raise
+    RunBudgetExhausted. A trace with no cap (a probe's stand-in) is never stopped."""
+    cap, spent = getattr(trace, "run_cap_usd", None), getattr(trace, "spent_usd", None)
+    if cap is None or spent is None or spent < cap:
+        return
+    detail = _budget_event(trace, role, "run_cap")
+    trace.emit("budget_exhausted", role, detail)
+    raise RunBudgetExhausted(f"run cap ${cap} reached (spent ${detail['spent_usd']}) at {role}",
+                             source="run_cap", role=role, figure=detail["figure"],
+                             spent_usd=detail["spent_usd"], cap_usd=cap)
+
+
+def add_spend(trace, usd: float) -> None:
+    """8b (D1): count spend on the run's trace (a stand-in trace with no counter is skipped)."""
+    adder = getattr(trace, "add_spend", None)
+    if adder is not None:
+        adder(usd)
+
+
 def _is_transient(error: Exception) -> bool:
     """Connection errors (timeouts included), 5xx, and 429s other than the spend cap."""
     if isinstance(error, (openai.APIConnectionError, openai.InternalServerError)):
@@ -90,6 +158,7 @@ async def _create(client, request: dict[str, Any], trace: RunTrace, role: str, t
     `timeout` is the client's per-request option (the role's, Decisions L5(4)): not part of the
     request body, so raw/ records it on the round_trip event instead."""
     for attempt in (1, 2):
+        check_budget(trace, role)  # 8b (D1): before every request, the retry included
         try:
             return await client.responses.with_raw_response.create(**request, timeout=timeout)
         except Exception as error:
@@ -105,6 +174,13 @@ async def _create(client, request: dict[str, Any], trace: RunTrace, role: str, t
                 "attempts": attempt, "error": repr(error)})
             if transient:
                 raise TransientExhausted(f"{role} trip {trip}: {error!r}") from error
+            if isinstance(error, openai.RateLimitError) and error.code == "insufficient_quota":
+                detail = _budget_event(trace, role, "account_quota")  # 8b (D1): stops the run
+                trace.emit("budget_exhausted", role, detail)
+                raise AccountQuotaExhausted(
+                    f"account quota exhausted at {role}: {error!r}", source="account_quota",
+                    role=role, figure=detail["figure"], spent_usd=detail["spent_usd"],
+                    cap_usd=detail["cap_usd"]) from error
             raise
     raise AssertionError("unreachable: the second attempt always returns or raises")
 
@@ -160,7 +236,7 @@ async def call_model(
         raise ValueError(f"max_round_trips must be at least 1, got {max_round_trips}")
     cfg = config if config is not None else role_config(role)  # an override: model, effort, price
     price = price_for(cfg.model)
-    timeout = timeout_for(role)
+    timeout = timeout_for(role, getattr(trace, "role_timeouts", None))  # 8b: the run's own first
     client = get_client()
     items = list(input_items)  # our own copy: the caller's list is never mutated
     totals = dict(input=0, cached=0, cache_write=0, output=0, reasoning=0)
@@ -194,6 +270,7 @@ async def call_model(
         totals["output"] += usage.output_tokens
         totals["reasoning"] += reasoning
         cost += trip_cost
+        add_spend(trace, trip_cost)  # 8b (D1): the run's spend, counted in one place
 
         # Function calls taken from the raw body, so they go back to the model exactly as sent.
         calls = [item for item in body["output"] if item.get("type") == "function_call"]
@@ -235,14 +312,18 @@ async def call_model(
 
         items += body["output"]  # the model's own turn, including its reasoning and its calls
         for call in calls:
-            handler = handlers.get(call["name"])
-            if handler is None:
-                raise KeyError(f"model called tool {call['name']!r}, which has no handler")
-            args = json.loads(call["arguments"])
+            args = _bound_call(trace, role, call, handlers)
             t1 = time.monotonic()
-            result = handler(**args)
-            if inspect.isawaitable(result):
-                result = await result
+            try:
+                result = handlers[call["name"]](**args)
+                if inspect.isawaitable(result):
+                    result = await result
+            except (BudgetExhausted, FileNotFoundError):
+                raise  # 8b: the run's budget and an unreadable corpus pass through unwrapped
+            except Exception as error:
+                trace.emit("tool_failed", role, {"tool": call["name"], "class": "tool_error",
+                                                 "error": repr(error)})
+                raise ToolError(call["name"]) from error
             duration_s = round(time.monotonic() - t1, 3)
             trace.emit(
                 "tool_result",
@@ -259,6 +340,32 @@ async def call_model(
             items.append({"type": "function_call_output", "call_id": call["call_id"], "output": output})
 
     raise AssertionError("unreachable: the last trip always returns")
+
+
+def _bound_call(trace, role: str, call: dict[str, Any],
+                handlers: Mapping[str, ToolHandler]) -> dict[str, Any]:
+    """8b (D2): the call's arguments, checked before the handler runs: a known tool, JSON
+    arguments, and arguments that bind to its signature. Binding is checked here, so a TypeError
+    raised inside a handler is never mistaken for bad arguments. Else ToolCallInvalid."""
+    def invalid(reason: str):
+        trace.emit("tool_failed", role, {"tool": call["name"], "class": "tool_call_invalid",
+                                         "error": reason})
+        return ToolCallInvalid(f"{call['name']}: {reason}")
+
+    handler = handlers.get(call["name"])
+    if handler is None:
+        raise invalid(f"model called tool {call['name']!r}, which has no handler")
+    try:
+        args = json.loads(call["arguments"])
+    except (TypeError, ValueError) as error:
+        raise invalid(f"arguments are not JSON: {error}") from error
+    if not isinstance(args, dict):
+        raise invalid(f"arguments are not an object: {type(args).__name__}")
+    try:
+        inspect.signature(handler).bind(**args)
+    except TypeError as error:
+        raise invalid(f"arguments do not bind: {error}") from error
+    return args
 
 
 def _message_texts(body: dict[str, Any]) -> list[str]:

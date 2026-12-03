@@ -280,11 +280,19 @@ def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, t
                             "returned": r["returned"]} for r in requests],
         # In memory: the Oracle binding's full records, for consulted_oracle and carried bridges.
         "oracle_requests": requests,
+        # 8b (D3): the concepts this turn could not resolve (the Oracle failed), by code, in
+        # order; for the baseline and ring.json. Never the Editor's input (K7).
+        "oracle_unresolved": unresolved(requests),
         # For the Editor input only, never the baseline (K10): cited passages in full.
         "editor_passages": editor_passages(turn, figure),
         # In memory only: the Detective's (K7). Never in the baseline, ring.json or Editor input.
         "reconciliation": reconciliation,
     }
+
+
+def unresolved(requests: list[dict[str, Any]]) -> list[str]:
+    """8b (D3): the concepts of this turn's Oracle requests whose outcome is failed, in order."""
+    return [r["concept"] for r in requests if r.get("outcome") == "failed"]
 
 
 def round_8(value: float) -> float:
@@ -329,7 +337,8 @@ async def figure_turn(
             "message_texts": result.message_texts, "errors": error.errors})
         raise
     lane.emit("contribution", ROLE, {
-        "contribution": contribution.model_dump(), "stop_reason": result.stop_reason})
+        "contribution": contribution.model_dump(), "stop_reason": result.stop_reason,
+        "oracle_unresolved": unresolved(oracle_state())})  # 8b (D3)
     return _settle(lane, contribution, result, figure, ctx, question, condition, extra_items,
                    turn_state, oracle_state, "contribution", pack=pack)
 
@@ -388,7 +397,9 @@ async def ring_figure_turn(
             "errors": error.errors}, round=r)
         raise
     lane.emit("ring_turn", ROLE, {"round": r, "seat": view.seat, "turn": turn.model_dump(),
-                                  "stop_reason": result.stop_reason}, round=r)
+                                  "stop_reason": result.stop_reason,
+                                  "oracle_unresolved": unresolved(oracle_state())},  # 8b (D3)
+              round=r)
     return _settle(lane, turn, result, figure, ctx, question, condition, extra_items, turn_state,
                    oracle_state, "turn", round=r, transcript=view.transcript_channels,
                    prior_bridges=view.carried, pack=pack, appended=appended)

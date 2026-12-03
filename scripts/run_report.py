@@ -379,6 +379,9 @@ def turn_html(t) -> str:
     if t["opened_not_cited"]:
         body += dl([("Opened, not cited", [f"{o['locator']} · {o['passage_id']}"
                                           for o in t["opened_not_cited"]])])
+    if t.get("oracle_unresolved"):  # 8b (D3): recorded by code, in the plain record
+        body += "".join(f'<p class="unavailable">Oracle unavailable: {e(c)}</p>'
+                        for c in t["oracle_unresolved"])
     body += "".join(oracle_html(o) for o in t["oracle"])
     return head + body + "</article>"
 

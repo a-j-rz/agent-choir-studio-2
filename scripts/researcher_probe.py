@@ -421,6 +421,32 @@ def invalid_reasons(*gaps) -> list[str]:
     return []
 
 
+PLACEHOLDER_TERM = "zqxresearcherprobeterm"
+
+
+class placeholder_terms:
+    """8b (§5): research() reads the identity-terms file, and a live-named backend (exa) refuses
+    to start without one. The probe never reads the owner's real file: around each research()
+    call it points AGENT_CHOIR_IDENTITY_TERMS at a temporary file with one placeholder term, and
+    restores whatever was there after (set or unset)."""
+
+    def __enter__(self):
+        import tempfile
+        self.dir = tempfile.TemporaryDirectory()
+        path = Path(self.dir.name) / "identity-terms.txt"
+        path.write_text(f"# probe only\n{PLACEHOLDER_TERM}\n", encoding="utf-8")
+        self.saved = os.environ.get("AGENT_CHOIR_IDENTITY_TERMS")
+        os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = str(path)
+        return path
+
+    def __exit__(self, *exc):
+        if self.saved is None:
+            os.environ.pop("AGENT_CHOIR_IDENTITY_TERMS", None)
+        else:
+            os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = self.saved
+        self.dir.cleanup()
+
+
 async def invalid_via_research(trace, output: ResearcherOutput):
     """Run research() with a model that returns `output` and no tool call. Returns (what was
     raised, its reasons, the research_invalid event's reasons): anything else is visible as such."""
@@ -428,7 +454,8 @@ async def invalid_via_research(trace, output: ResearcherOutput):
     researcher.call_model = scripted_model([], output.model_dump(exclude={"schema_version"}))
     seen = sum(1 for _ in (trace.dir / "events.jsonl").read_text().splitlines())
     try:
-        await researcher.research(V_INPUT, trace, StubSearch({}), StubFetch({}))
+        with placeholder_terms():  # 8b (§5): never the owner's real terms file
+            await researcher.research(V_INPUT, trace, StubSearch({}), StubFetch({}))
         raised, reasons = "nothing", None
     except ResearchFailed as failure:
         raised, reasons = "ResearchFailed", failure.reasons
@@ -600,7 +627,8 @@ async def scripted_run(label, base, search_backend, fetch_backend):
         return pack
 
     try:
-        run_id, pack = await traced(label, body)
+        with placeholder_terms():  # 8b (§5): never the owner's real terms file
+            run_id, pack = await traced(label, body)
     finally:
         researcher.call_model = real
     return run_id, pack

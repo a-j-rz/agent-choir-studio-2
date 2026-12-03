@@ -136,7 +136,8 @@ class _Ring:
                          oracle=[{k: r.get(k) for k in ("number", "concept", "outcome",
                                                         "repeat_of", "reason")}
                                  for r in result["oracle_requests"]],
-                         search_queries=result["search_queries"], cited=result["cited"])
+                         search_queries=result["search_queries"], cited=result["cited"],
+                         oracle_unresolved=result["oracle_unresolved"])  # 8b (D3)
             notices = self.registry.apply(TurnRecord(round, seat, figure, turn))
         entry["notices"] = notices
         self.emit_notices(notices, round)

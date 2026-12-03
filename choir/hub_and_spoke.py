@@ -11,6 +11,11 @@ Decisions K9).
 Not a TaskGroup: it cancels every sibling on the first failure, and one failure must only
 degrade the run. And because asyncio.wait does not cancel what it waits on when the waiter is
 cancelled, a `finally` cancels any lane still pending — or an aborted run keeps paying for four.
+
+8b (D1, D2): two things a lane does not turn into a figure failure. BudgetExhausted (the run's
+cap or the account's quota) and an internal_error (an exception no class names: a bug in our own
+code) leave the lane; run_lanes cancels the other lanes, naming the cause, and re-raises: the run
+fails, with no baseline.
 """
 
 import asyncio
@@ -21,7 +26,9 @@ from typing import Any, Awaitable, Callable, NamedTuple
 from choir.contribution import ContributionInvalid
 from choir.figure_turn import RoundTripCapReached, figure_turn
 from choir.ring_turn import RingTurnInvalid
-from core.llm import TransientExhausted
+import openai
+
+from core.llm import BudgetExhausted, ToolCallInvalid, ToolError, TransientExhausted
 from core.trace import LaneTrace, RunTrace
 from host.records import ChoirInput
 from retrieval import vectors
@@ -45,9 +52,22 @@ class ChoirHardFail(Exception):
         self.figures = dict(figures or {})
 
 
+class FigureInternalError(Exception):
+    """8b (D2): an exception no failure class names, inside a figure's lane: our own bug. It is
+    not a figure failure: the lane re-raises it and the run fails (stage choir, internal_error)."""
+
+    def __init__(self, figure_id: str, error: BaseException):
+        super().__init__(f"internal error in {figure_id}'s lane: {error!r}")
+        self.figure_id, self.error = figure_id, error
+
+
 def classify(error: BaseException) -> str:
+    """A lane's failure class, in the 8b order. internal_error is not a figure failure: _lane
+    re-raises it. BudgetExhausted never reaches here (_lane re-raises it first)."""
     if isinstance(error, TransientExhausted):
         return "transient_exhausted"
+    if isinstance(error, openai.OpenAIError):  # a 400 on this figure's input, say
+        return "non_transient"
     if isinstance(error, ContributionInvalid):
         return "contribution_invalid"
     if isinstance(error, RingTurnInvalid):
@@ -56,7 +76,11 @@ def classify(error: BaseException) -> str:
         return "round_trip_cap"
     if isinstance(error, FileNotFoundError):  # includes vectors.CorpusUnavailable
         return "cannot_access_corpus"
-    return "other"
+    if isinstance(error, ToolCallInvalid):
+        return "tool_call_invalid"
+    if isinstance(error, ToolError):
+        return "tool_error"
+    return "internal_error"  # 8b (D2): before 8b this was "other", and degraded the run
 
 
 async def _lane(trace: RunTrace, figure_id: str,
@@ -76,8 +100,13 @@ async def _lane(trace: RunTrace, figure_id: str,
         except RuntimeError:
             pass  # the run already finished (aborted): run_aborted records it; nothing to add
         raise
+    except BudgetExhausted:
+        raise  # 8b (D1): the run's budget, never a figure failure
     except Exception as error:
         failure = classify(error)
+        if failure == "internal_error":  # 8b (D2): our bug, not the figure's: the run fails
+            lane.emit("internal_error", "figure", {"error": repr(error)})
+            raise FigureInternalError(figure_id, error) from error
         lane.emit("figure_failed", "figure", {"failure_class": failure, "error": repr(error)})
         return {"figure_id": figure_id, "outcome": "failed", "failure_class": failure,
                 "error": repr(error), "latency_s": round(time.monotonic() - started, 3)}
@@ -119,7 +148,8 @@ def _baseline(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
         if lane["outcome"] == "contributed":
             r = lane["result"]
             entry.update({k: r[k] for k in ("contribution", "check_flags", "search_queries",
-                                            "opened", "cited", "oracle_bridges")})
+                                            "opened", "cited", "oracle_bridges",
+                                            "oracle_unresolved")})  # 8b (D3)
         else:
             entry.update({"failure_class": lane.get("failure_class"), "error": lane.get("error")})
         figures.append(entry)
@@ -145,8 +175,19 @@ async def run_lanes(trace: RunTrace, choir_input: ChoirInput, cast: list[str], c
                 fid = tasks[task]
                 if task.cancelled():
                     lanes[fid] = {"figure_id": fid, "outcome": "cancelled_by_hard_fail"}
-                else:
+                    continue
+                try:
                     lanes[fid] = task.result()
+                except (BudgetExhausted, FigureInternalError) as stop:
+                    # 8b (D1, D2): the run stops. The other lanes are cancelled, naming why,
+                    # and each records figure_cancelled before the error leaves (no finally).
+                    why = ("budget_exhausted" if isinstance(stop, BudgetExhausted)
+                           else f"internal_error in {fid}")
+                    for other in pending:
+                        other.cancel(f"run stopped: {why}")
+                    if pending:
+                        await asyncio.wait(pending)
+                    raise
             failed = [f for f, r in lanes.items() if r["outcome"] == "failed"]
             if len(failed) >= 2 and pending:
                 for task in pending:

@@ -47,7 +47,7 @@ from pydantic import ValidationError
 
 from core.config import (RESEARCH_MAX_FETCHES, RESEARCH_MAX_FETCHES_PER_QUERY,
                          RESEARCH_MAX_QUERIES, RESEARCH_MAX_ROUND_TRIPS)
-from core.llm import call_model
+from core.llm import add_spend, call_model, check_budget
 from research.factpack import (TEXT_FORMAT, FactPack, ResearchFailed, ResearcherOutput,
                                ResearchInput, choir_view, verify)
 from scripts.identity_scan import load_terms, terms_path
@@ -130,10 +130,14 @@ def bind_research(research_input: ResearchInput, trace, search_backend, fetch_ba
         if len(queries) >= RESEARCH_MAX_QUERIES:
             return refuse("search", args, "query_budget_exhausted",
                           f"all {RESEARCH_MAX_QUERIES} searches have been used")
+        check_budget(trace, ROLE)  # 8b (D1): the run's cap, before a search spends anything
         query_id = f"Q{len(queries) + 1}"
         record = {"query_id": query_id, "gap_id": gap_id, "query": query, "urls": []}
         queries.append(record)  # a sent search spends budget, whatever comes back
         response = await search_backend.search(query)
+        # 8b (D1): counted on the run's spend once sent, whatever came back (Decisions M9: Exa
+        # is most of a research run's cost, so a cap that ignored it would cap the cheap part).
+        add_spend(trace, search_backend.price_per_request_usd)
         # After the request, because it records what the backend actually sent (never headers);
         # still before research_results, so the order the trace shows is query, then results.
         trace.emit("research_query", ROLE, {"query_id": query_id, "gap_id": gap_id,
