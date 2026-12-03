@@ -334,9 +334,9 @@ def classify(item: LedgerItem, cited_and_opened: dict[str, set[str]],
     else:
         if passages:
             return "inconsistent", "passages listed with no figure"
-        unknown = [x for x in facts if x not in fact_ids]
-        if unknown:
-            return "inconsistent", f"facts not in the pack: {unknown}"
+        not_in_pack = [x for x in facts if x not in fact_ids]
+        if not_in_pack:
+            return "inconsistent", "; ".join(f"fact {x} is not in the pack" for x in not_in_pack)
     if fid is not None:
         if passages or facts:
             shape = "traced"

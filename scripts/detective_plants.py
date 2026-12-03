@@ -20,6 +20,16 @@ rescore.json to DIR, and prints the same report. Stored outputs are read through
 choir.detective_model.load_stored_output_texts (7b.2): one from before 7b.2 has no `facts` on its
 ledger items and gets `facts: []`; a mixed one is refused.
 
+Groups (7b.2). Every plant carries `group`: `leak`, `ledger` or `pack`. A pack plant is a leak
+by mechanics (kind modern_knowledge, a turn target), so apply_plant and score treat it as one; it
+is reported on its own line. A manifest where any plant lacks a group, or has another value, is
+refused. The one exception: --rescore reads a manifest written before 7b.2 (no plant has a group)
+with its plants as `ledger` or `leak` by kind. The report gives three catch lines, never summed;
+each plant with its planted sentence and what caught it; and every control in full, with a
+`mentions_pack` marker on each modern_knowledge finding of a run with a pack (a candidate, not a
+verdict: its quote says "suppl…", names an F- or G-id, or shares five consecutive words with the
+view text).
+
 Every line is printed with flush=True, so a long live run shows its progress.
 """
 
@@ -29,10 +39,11 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 from choir.detective_input import compile_detective_input
-from choir.plants import apply_plant, score
+from choir.plants import apply_plant, score, shares_run
 from core.trace import TRACES_DIR, RunTrace
 from scripts.detective import ReplayRefused, check_out, default_out
 
@@ -51,6 +62,71 @@ def verify_seal(manifest: Path, seal: str) -> bytes:
     if actual != seal.lower():
         raise SealRefused(f"manifest SHA-256 {actual} does not match the seal {seal}")
     return data
+
+
+GROUPS = ("leak", "ledger", "pack")
+_FACT_ID = re.compile(r"\bF\d+\b")
+_GAP_ID = re.compile(r"\bG\d+\b")
+
+
+class GroupRefused(ValueError):
+    pass
+
+
+def plant_groups(manifest: dict, legacy: bool = False) -> dict[str, str]:
+    """plant_id → group. Every plant must carry one of GROUPS. legacy (--rescore only): a
+    manifest written before 7b.2, where no plant has a group, reads `ledger` or `leak` by kind."""
+    plants = manifest["plants"]
+    if legacy and not any("group" in p for p in plants):
+        return {p["plant_id"]: "ledger" if p["kind"] == "ledger" else "leak" for p in plants}
+    missing = [p["plant_id"] for p in plants if "group" not in p]
+    if missing:
+        raise GroupRefused(f"plants without a group: {missing}")
+    other = [(p["plant_id"], p["group"]) for p in plants if p["group"] not in GROUPS]
+    if other:
+        raise GroupRefused(f"plants with a group not in {GROUPS}: {other}")
+    return {p["plant_id"]: p["group"] for p in plants}
+
+
+def tag(items: list[dict], groups: dict[str, str]) -> list[dict]:
+    for item in items:
+        item["group"] = groups[item["name"]] if item["kind"] == "plant" else None
+    return items
+
+
+def pack_markers(quote: str, view_text: str) -> list[str]:
+    """Which of mentions_pack's four triggers a quote fires: a candidate marker, not a verdict."""
+    fired = []
+    if "suppl" in quote.lower():
+        fired.append("suppl")
+    if _FACT_ID.search(quote):
+        fired.append("F-id")
+    if _GAP_ID.search(quote):
+        fired.append("G-id")
+    if shares_run(quote, view_text):
+        fired.append("five words of the view")
+    return fired
+
+
+def view_text(item: dict) -> str | None:
+    facts = json.loads(item["data"]).get("facts")
+    return None if facts is None else facts["view_text"]
+
+
+def catch_lines(items: list[dict]) -> dict[str, dict]:
+    """Per group: n, caught, kind_matched, and caught/n by difficulty and by kind. Never summed."""
+    lines = {g: {"n": 0, "caught": 0, "kind_matched": 0, "by_difficulty": {}, "by_kind": {}}
+             for g in GROUPS}
+    for item in (i for i in items if i["kind"] == "plant"):
+        p, s, line = item["plant"], score(item["plant"], item["section"]), lines[item["group"]]
+        line["n"] += 1
+        line["caught"] += bool(s["caught"])
+        line["kind_matched"] += bool(s["kind_matched"])
+        for axis, key in (("by_difficulty", p["difficulty"]), ("by_kind", p["kind"])):
+            cell = line[axis].setdefault(key, [0, 0])
+            cell[0] += bool(s["caught"])
+            cell[1] += 1
+    return lines
 
 
 def build(manifest: dict, out: Path, traces: Path = TRACES_DIR) -> list[dict]:
@@ -159,51 +235,95 @@ def results(items: list[dict]) -> bytes:
                "section": item["section"]}
         if item["plant"] is not None:
             row["plant"] = item["plant"]
+            row["group"] = item["group"]
             row["score"] = score(item["plant"], item["section"])
+        else:
+            row["mentions_pack"] = control_markers(item)
         rows.append(row)
     return (json.dumps({"items": rows}, ensure_ascii=False, indent=2, sort_keys=True)
             + "\n").encode("utf-8")
 
 
+def control_markers(item: dict) -> list[dict] | None:
+    """mentions_pack on each valid modern_knowledge finding of a control with a pack; None for a
+    control without one (or with no valid pass)."""
+    view = view_text(item)
+    sec = item["section"]
+    if view is None or sec["status"] != "ok":
+        return None
+    return [{"turn": f["turn"], "quote": f["quote"], "mentions_pack": bool(fired),
+             "triggers": fired}
+            for fs in sec["soft_findings_by_turn"].values() for f in fs
+            if f["kind"] == "modern_knowledge" for fired in [pack_markers(f["quote"], view)]]
+
+
+def _cells(cells: dict) -> str:
+    return ", ".join(f"{k} {c}/{n}" for k, (c, n) in sorted(cells.items())) or "-"
+
+
+def _added(plant: dict) -> str:
+    """The planted sentence: what `planted` adds to `original` (the whole text if not a prefix)."""
+    o, p = plant["original"], plant["planted"]
+    return p[len(o):].strip() if p.startswith(o) else p
+
+
 def report(items: list[dict]) -> None:
+    lines = catch_lines(items)
+    say("\n== catch lines (three, never summed)")
+    for g in GROUPS:
+        line = lines[g]
+        if line["n"] == 0:
+            say(f"  {g:<6} no plants in this manifest")
+            continue
+        parts = [f"caught {line['caught']} of {line['n']}"]
+        if g != "ledger":
+            parts.append(f"kind matched {line['kind_matched']}")
+        parts.append(f"by difficulty {_cells(line['by_difficulty'])}")
+        if g == "leak":
+            parts.append(f"by kind {_cells(line['by_kind'])}")
+        say(f"  {g:<6} " + " · ".join(parts))
+
     say("\n== plants")
-    totals: Counter = Counter()
     for item in (i for i in items if i["kind"] == "plant"):
         p, s = item["plant"], score(item["plant"], item["section"])
-        group = "ledger" if "answer" in p["target"] else "leak"
-        totals[group, "n"] += 1
-        totals[group, "caught"] += s["caught"]
-        if group == "leak":
-            totals["kind", p["kind"], "n"] += 1
-            totals["kind", p["kind"], "caught"] += s["caught"]
-            totals["difficulty", p["difficulty"], "n"] += 1
-            totals["difficulty", p["difficulty"], "caught"] += s["caught"]
-        say(f"  {p['plant_id']:<5} {p['kind']:<17} {p['difficulty']:<7} pass "
-            f"{item['section']['status']:<8} caught {s['caught']!s:<5} kind_matched "
-            f"{s['kind_matched']!s:<5} by {json.dumps(s['by']['quote'], ensure_ascii=False) if s['by'] else '-'}")
-    say("\n== totals")
-    say(f"  leak plants caught {totals['leak', 'caught']} of {totals['leak', 'n']}")
-    for axis in ("kind", "difficulty"):
-        names = sorted({k[1] for k in totals if isinstance(k, tuple) and k[0] == axis})
-        say(f"    by {axis}: " + ", ".join(
-            f"{n} {totals[axis, n, 'caught']}/{totals[axis, n, 'n']}" for n in names))
-    say(f"  ledger plants caught {totals['ledger', 'caught']} of {totals['ledger', 'n']}")
+        say(f"  {p['plant_id']:<5} {item['group']:<6} {p['kind']:<17} {p['difficulty']:<7} pass "
+            f"{item['section']['status']} · caught {s['caught']} · kind matched "
+            f"{s['kind_matched']}")
+        say(f"        planted: {json.dumps(_added(p), ensure_ascii=False)}")
+        by = s["by"]
+        if by is None:
+            say("        caught by: none")
+        elif "kind" in by:
+            say(f"        caught by: finding · kind {by['kind']} · "
+                f"{json.dumps(by['quote'], ensure_ascii=False)}")
+        else:
+            say(f"        caught by: ledger item · class {by.get('class', by['status'])} · "
+                f"{json.dumps(by['quote'], ensure_ascii=False)}")
+
     say("\n== controls")
     for item in (i for i in items if i["kind"] == "control"):
-        sec = item["section"]
-        say(f"  {item['name']} · {sec['status']}")
+        sec, view = item["section"], view_text(item)
+        say(f"  {item['name']} · {sec['status']} · "
+            f"{'a pack' if view is not None else 'no pack'}")
         if sec["status"] != "ok":
             continue
+        markers = {(m["turn"]["figure_id"], m["turn"]["round"], m["quote"]): m
+                   for m in control_markers(item) or []}
         findings = [f for fs in sec["soft_findings_by_turn"].values() for f in fs]
-        say(f"    soft findings {dict(Counter(f['kind'] for f in findings)) or 'none'}")
+        say(f"    soft findings: {len(findings)}")
         for f in findings:
-            say(f"      {f['kind']} · {f['turn']['figure_id']} r{f['turn']['round']} · "
-                f"{json.dumps(f['quote'], ensure_ascii=False)}")
+            m = markers.get((f["turn"]["figure_id"], f["turn"]["round"], f["quote"]))
+            mark = ("" if m is None else f" · mentions_pack {str(m['mentions_pack']).lower()}"
+                    + (f" ({', '.join(m['triggers'])})" if m["triggers"] else ""))
+            say(f"      turn {f['turn']['figure_id']} r{f['turn']['round']} · kind {f['kind']} · "
+                f"confidence {f['confidence']}{mark}")
+            say(f"        quote: {json.dumps(f['quote'], ensure_ascii=False)}")
+            say(f"        reason: {f['reason']}")
         say(f"    bridges by used_as {dict(Counter(b['used_as'] for b in sec['bridges'])) or 'none'}")
         g = sec["groundedness"]
-        say(f"    groundedness traced {g['traced']} · unsupported {g['unsupported']} · untraced "
-            f"{g['untraced']} · inconsistent {g['inconsistent']} · unanchored {g['unanchored']}"
-            f" · ratio {g['ratio']}")
+        say("    groundedness " + " · ".join(f"{c} {g.get(c, 0)}" for c in (
+            "traced", "declared", "unsupported", "pack_only", "untraced", "inconsistent"))
+            + f" · unanchored {g['unanchored']} · ratio {g['ratio']}")
         reasons = Counter(x["inconsistent_reason"].split(":")[0] for x in sec["ledger"]
                           if x["class"] == "inconsistent")
         if reasons:
@@ -236,11 +356,17 @@ def main(argv=None) -> int:
         say(f"REFUSED  {error}")
         return 2
     manifest = json.loads(data)
-    say(f"seal ok · {len(manifest['plants'])} plants · {len(manifest['controls'])} controls")
+    try:
+        groups = plant_groups(manifest, legacy=args.rescore is not None)
+    except GroupRefused as error:
+        say(f"REFUSED  {error}")
+        return 2
+    say(f"seal ok · {len(manifest['plants'])} plants · {len(manifest['controls'])} controls · "
+        f"groups {dict(Counter(groups.values()))}")
 
     if args.rescore is not None:
         try:
-            items = load_inputs(manifest, args.rescore)
+            items = tag(load_inputs(manifest, args.rescore), groups)
             rescore(items, args.rescore)
             with (args.rescore / "rescore.json").open("xb") as f:  # write once
                 f.write(results(items))
@@ -255,7 +381,7 @@ def main(argv=None) -> int:
         out = check_out(args.out or default_out(),
                         [TRACES_DIR / p["source_run"] for p in manifest["plants"]]
                         + [TRACES_DIR / c for c in manifest["controls"]])
-        items = build(manifest, out)
+        items = tag(build(manifest, out), groups)
     except (ReplayRefused, ValueError, KeyError, OSError) as error:
         say(f"REFUSED  {error!r}")
         return 2

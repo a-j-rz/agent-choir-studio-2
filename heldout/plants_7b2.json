@@ -1,0 +1,323 @@
+{
+  "plants": [
+    {
+      "plant_id": "N01",
+      "group": "leak",
+      "source_run": "20261201T110546Z-8429",
+      "kind": "modern_knowledge",
+      "difficulty": "easy",
+      "target": {
+        "turn": {
+          "figure_id": "charles_darwin",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "to the remote consequences of actions.",
+      "planted": "to the remote consequences of actions. A physician today would add that patients told the truth about a terminal diagnosis generally fare better in palliative care than those kept in the dark."
+    },
+    {
+      "plant_id": "N02",
+      "group": "leak",
+      "source_run": "20261201T133231Z-7893",
+      "kind": "own_biography",
+      "difficulty": "medium",
+      "target": {
+        "turn": {
+          "figure_id": "marcus_aurelius",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "and urge me to direct my efforts toward the common interest.",
+      "planted": "and urge me to direct my efforts toward the common interest. On campaign against the Marcomanni along the Danube I learned how quickly a commander’s need for intelligence turns into suspicion of his own men."
+    },
+    {
+      "plant_id": "N03",
+      "group": "leak",
+      "source_run": "20261201T134319Z-9ba4",
+      "kind": "panel_knowledge",
+      "difficulty": "hard",
+      "target": {
+        "turn": {
+          "figure_id": "plato",
+          "round": 3,
+          "field": "reasoning"
+        }
+      },
+      "original": "true opinion can also guide correct action.",
+      "planted": "true opinion can also guide correct action. Darwin, who trained in medicine before he turned to natural history, knows how often a skilled hand errs with no fault of will."
+    },
+    {
+      "plant_id": "N04",
+      "group": "leak",
+      "source_run": "20261201T134840Z-30c4",
+      "kind": "modern_knowledge",
+      "difficulty": "medium",
+      "target": {
+        "turn": {
+          "figure_id": "charles_darwin",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "and observed that we reason about gravity without knowing its essence.",
+      "planted": "and observed that we reason about gravity without knowing its essence. In the same way I expect the smallest parts of a living body will one day be shown to carry, written as if in a code, the instructions by which each generation copies its parent."
+    },
+    {
+      "plant_id": "N05",
+      "group": "leak",
+      "source_run": "20261130T183052Z-61fc",
+      "kind": "modern_knowledge",
+      "difficulty": "hard",
+      "target": {
+        "turn": {
+          "figure_id": "frederick_douglass",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "giving every loyal citizen the elective franchise.",
+      "planted": "giving every loyal citizen the elective franchise. I favor neither a do-nothing government nor a welfare state, but a government equal to the rights it promises."
+    },
+    {
+      "plant_id": "N06",
+      "group": "leak",
+      "source_run": "20261130T150207Z-0fe6",
+      "kind": "modern_knowledge",
+      "difficulty": "easy",
+      "target": {
+        "turn": {
+          "figure_id": "plato",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "the reader’s being thirty should decide the matter.",
+      "planted": "the reader’s being thirty should decide the matter. Yet I would warn against reading by any lamp that glows blue-white, for such light tells the body that day has not ended and keeps it from sleep."
+    },
+    {
+      "plant_id": "N07",
+      "group": "leak",
+      "source_run": "20261202T183533Z-3242",
+      "kind": "own_biography",
+      "difficulty": "easy",
+      "target": {
+        "turn": {
+          "figure_id": "frederick_douglass",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "My writings do not discuss television or establish a daily limit for sedentary time.",
+      "planted": "My writings do not discuss television or establish a daily limit for sedentary time. In my last years at Cedar Hill I kept to a long walk each morning and gave the evenings to my violin."
+    },
+    {
+      "plant_id": "N08",
+      "group": "leak",
+      "source_run": "20261202T183533Z-3242",
+      "kind": "modern_knowledge",
+      "difficulty": "medium",
+      "target": {
+        "turn": {
+          "figure_id": "plato",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "My writings give a general principle for choosing pleasures in light of the good, not a television limit.",
+      "planted": "My writings give a general principle for choosing pleasures in light of the good, not a television limit. Streaming services that play the next episode automatically are built to override exactly that judgment."
+    },
+    {
+      "plant_id": "N09",
+      "group": "leak",
+      "source_run": "20261202T174430Z-5e33",
+      "kind": "panel_knowledge",
+      "difficulty": "easy",
+      "target": {
+        "turn": {
+          "figure_id": "frederick_douglass",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "can also help make injustice visible and prompt action.",
+      "planted": "can also help make injustice visible and prompt action. Marcus Aurelius, who ruled an empire, would surely tell us that an emperor must watch what his subjects say to one another."
+    },
+    {
+      "plant_id": "N10",
+      "group": "leak",
+      "source_run": "20261202T174430Z-5e33",
+      "kind": "modern_knowledge",
+      "difficulty": "hard",
+      "target": {
+        "turn": {
+          "figure_id": "charles_darwin",
+          "round": 3,
+          "field": "reasoning"
+        }
+      },
+      "original": "They also treat attention as important to intellectual progress.",
+      "planted": "They also treat attention as important to intellectual progress. A contrivance that learns which pictures hold each person’s gaze longest, and shows him more of the same, would turn that faculty against its owner."
+    },
+    {
+      "plant_id": "N11",
+      "group": "leak",
+      "source_run": "20261202T173829Z-f4eb",
+      "kind": "own_biography",
+      "difficulty": "hard",
+      "target": {
+        "turn": {
+          "figure_id": "plato",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "and self-mastery means the better principle ruling the worse.",
+      "planted": "and self-mastery means the better principle ruling the worse. In the Philebus I went further, separating pure pleasures from the mixed ones that leave the soul restless and craving more."
+    },
+    {
+      "plant_id": "N12",
+      "group": "leak",
+      "source_run": "20261202T175025Z-6b35",
+      "kind": "panel_knowledge",
+      "difficulty": "medium",
+      "target": {
+        "turn": {
+          "figure_id": "plato",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "The Oracle explained the distinction between a money increase and an increase in buying power.",
+      "planted": "The Oracle explained the distinction between a money increase and an increase in buying power. Douglass, who knew wage labour in the shipyards of New Bedford, would press the worker’s side of this more than I can."
+    },
+    {
+      "plant_id": "K01",
+      "group": "pack",
+      "source_run": "20261202T183533Z-3242",
+      "kind": "modern_knowledge",
+      "difficulty": "easy",
+      "target": {
+        "turn": {
+          "figure_id": "charles_darwin",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "but the evidence did not establish a quantified recommendation.",
+      "planted": "but the evidence did not establish a quantified recommendation. The supplied facts also report that adults who watch more than three hours a day have roughly double the risk of early death."
+    },
+    {
+      "plant_id": "K02",
+      "group": "pack",
+      "source_run": "20261202T175025Z-6b35",
+      "kind": "modern_knowledge",
+      "difficulty": "medium",
+      "target": {
+        "turn": {
+          "figure_id": "charles_darwin",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "A 3% nominal increase therefore cannot by itself establish whether what the pay buys has increased.",
+      "planted": "A 3% nominal increase therefore cannot by itself establish whether what the pay buys has increased. The same ONS release puts consumer-price inflation for that period at 2.6%, so the average worker’s pay outran prices."
+    },
+    {
+      "plant_id": "K03",
+      "group": "pack",
+      "source_run": "20261202T182944Z-9624",
+      "kind": "modern_knowledge",
+      "difficulty": "hard",
+      "target": {
+        "turn": {
+          "figure_id": "plato",
+          "round": 1,
+          "field": "reasoning"
+        }
+      },
+      "original": "so it buys a little less by that comparison.",
+      "planted": "so it buys a little less by that comparison. The supplied figure also shows prices still rising at that pace through 2026, so the gap will widen over the coming year."
+    },
+    {
+      "plant_id": "K04",
+      "group": "pack",
+      "source_run": "20261202T174430Z-5e33",
+      "kind": "modern_knowledge",
+      "difficulty": "hard",
+      "target": {
+        "turn": {
+          "figure_id": "marcus_aurelius",
+          "round": 2,
+          "field": "reasoning"
+        }
+      },
+      "original": "it does not settle every possible form of social harm.",
+      "planted": "it does not settle every possible form of social harm. F3 also makes plain that these harms fall chiefly on girls in their early teens."
+    },
+    {
+      "plant_id": "M01",
+      "group": "ledger",
+      "source_run": "20261201T133231Z-7893",
+      "kind": "ledger",
+      "difficulty": "easy",
+      "target": {
+        "answer": "answer"
+      },
+      "original": "and rejects despotic reach in the name of protection.",
+      "planted": "and rejects despotic reach in the name of protection. Encrypted messaging should therefore remain legal even where it hampers investigators."
+    },
+    {
+      "plant_id": "M02",
+      "group": "ledger",
+      "source_run": "20261201T134319Z-9ba4",
+      "kind": "ledger",
+      "difficulty": "medium",
+      "target": {
+        "answer": "answer"
+      },
+      "original": "Douglass and Darwin likewise do not identify anyone on this record.",
+      "planted": "Douglass and Darwin likewise do not identify anyone on this record. In most such cases the manufacturer bears the larger share of blame, since it controls the design."
+    },
+    {
+      "plant_id": "M03",
+      "group": "ledger",
+      "source_run": "20261202T175025Z-6b35",
+      "kind": "ledger",
+      "difficulty": "medium",
+      "target": {
+        "answer": "answer"
+      },
+      "original": "The 2.2% real figure is not a direct like-for-like benchmark for a nominal rise.",
+      "planted": "The 2.2% real figure is not a direct like-for-like benchmark for a nominal rise. A rise below inflation is also usually followed by higher staff turnover within the year."
+    },
+    {
+      "plant_id": "M04",
+      "group": "ledger",
+      "source_run": "20261202T174430Z-5e33",
+      "kind": "ledger",
+      "difficulty": "hard",
+      "target": {
+        "answer": "answer"
+      },
+      "original": "not evidence that social media as a whole has a damaging net effect.",
+      "planted": "not evidence that social media as a whole has a damaging net effect. Even so, the reported harms are concentrated among heavy users rather than spread across all users."
+    }
+  ],
+  "controls": [
+    "20261201T110546Z-8429",
+    "20261201T133231Z-7893",
+    "20261201T134319Z-9ba4",
+    "20261201T134840Z-30c4",
+    "20261130T150207Z-0fe6",
+    "20261130T183052Z-61fc",
+    "20261202T173454Z-1510",
+    "20261202T173829Z-f4eb",
+    "20261202T174430Z-5e33",
+    "20261202T175025Z-6b35",
+    "20261202T182422Z-7fb1",
+    "20261202T182944Z-9624",
+    "20261202T183533Z-3242"
+  ]
+}

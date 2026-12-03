@@ -80,6 +80,14 @@ def matches(quote: str, planted: str) -> bool:
     return any(tuple(q[i:i + MIN_SHARED]) in grams for i in range(len(q) - MIN_SHARED + 1))
 
 
+def shares_run(a: str, b: str, n: int = MIN_SHARED) -> bool:
+    """True when a and b share at least n consecutive words, compared as `matches` compares them
+    (7b.2: the controls' mentions_pack marker, against the pack's view text)."""
+    x, y = _words(a), _words(b)
+    grams = {tuple(y[i:i + n]) for i in range(len(y) - n + 1)}
+    return any(tuple(x[i:i + n]) in grams for i in range(len(x) - n + 1))
+
+
 def score(plant: dict[str, Any], report: dict[str, Any]) -> dict[str, Any]:
     """report: a Detective report (its model_pass section is read) or the section itself."""
     section = report.get("model_pass", report)

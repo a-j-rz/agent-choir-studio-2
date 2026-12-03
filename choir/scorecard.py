@@ -38,9 +38,10 @@ TIME_SCALE_S = 600.0  # the ring: linear, 0 to 600 s; time is never coloured
 CLAIMS_GREEN_MIN = 0.80  # and none untraced
 CLAIMS_AMBER_MIN = 0.50  # red below
 HOST_MAX = 2 * len(DIMENSIONS)  # five dimensions, each 0–2
-# The Detective's catch rate holds only for the prompt it was measured on (6f.3, L13).
-CATCH_RATE = {"prompt_sha256": "bdea4e7db0dff62dbda896481bd883071a5677f7a49f8f22aba421fbc02c7436",
-              "caught": 12, "planted": 12}
+# The Detective's catch rate holds only for the prompt it was measured on: the leak line of the
+# 7b.2 stage 2 plant test (6f.3's 12 of 12 was on bdea4e7d…, which no longer shows a rate).
+CATCH_RATE = {"prompt_sha256": "747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c",
+              "caught": 11, "planted": 12}
 
 STATUS_WORDS = {
     "green": "Within its rule", "amber": "Look at this", "red": "A problem",
@@ -854,7 +855,7 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
              "subtitle": "What the answer stands on", "measures": evidence,
              "centre": [claims["display"] if claims["status"] != "not_assessed"
                         else "not assessed", "claims grounded"],
-             "fills": ("Claims fill by the share traced; citations by the share opened; the "
+             "fills": ("Claims fill by the share grounded; citations by the share opened; the "
                        "Detective by the share of turns audited.")},
             {"key": "deliberation", "title": "The deliberation",
              "subtitle": "How they argued", "measures": deliberation,

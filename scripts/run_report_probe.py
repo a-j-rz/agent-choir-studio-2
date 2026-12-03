@@ -11,7 +11,8 @@ temporary folder. --list writes test 13's per-run statuses (every run with run_c
      4  time is never coloured: Signal at 1 s and 10,000 s; 10,000 s fills the ring, over scale
      5  machine time excludes waiting, on 20261201T133231Z-7893 (figures printed)
      6  cost sums: the run's total equals its calls' cost; the Detective added only with a pass
-     7  the Detective is never green; 0 and 0 reads "nothing found" and the catch-rate line
+     7  the Detective is never green; 0 and 0 reads "nothing found" and the catch-rate line;
+        the line is "caught 11 of 12" for 747f692e (7b.2 stage 2) and gone for bdea4e7d
      8  Groundedness at its edges; no model pass → not assessed, grey
      9  no composite: no key at any level names or acts as an overall score, total or grade
     10  missing inputs: a report renders, and each dependent measure reads not assessed, grey
@@ -22,7 +23,8 @@ temporary folder. --list writes test 13's per-run statuses (every run with run_c
     16  a run the Host ended itself shows the Host's words, led "A:", labelled by its outcome
         (answered directly, reframed, rejected), with no disposition chip
     17  a run with no topology: the deliberation centre reads "not assessed", never "None"; the
-        evidence centre's label is "claims grounded" (7b.2), never "claims traced"
+        evidence centre's label is "claims grounded" (7b.2), never "claims traced", and its fill
+        text says claims fill "by the share grounded", never "traced"
     18  the deliberation centre counts disagreement: 5f55 → "0 challenges · 1 disagrees"; 7893
         → "No contest"; the Challenges measure itself is unchanged
 
@@ -152,13 +154,18 @@ def offline(list_file: Path | None) -> int:
     combos = {(h, s): sc.detective_status(h, s) for h in (0, 1, 3) for s in (None, 0, 1, 4)}
     det = next(m for m in card["clusters"][1]["measures"] if m["key"] == "detective")
     other = sc.catch_line("0" * 64)
-    case("7  the Detective is never green; 0 and 0 → nothing found + catch-rate line",
+    new = sc.catch_line("747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c")
+    old = sc.catch_line("bdea4e7db0dff62dbda896481bd883071a5677f7a49f8f22aba421fbc02c7436")
+    case("7  the Detective is never green; 0 and 0 → nothing found + catch-rate line (7b.2: "
+         "747f692e caught 11 of 12; bdea4e7d no longer shows a rate)",
          "green" not in combos.values() and combos[(0, 0)] == "signal"
          and combos[(1, 0)] == "red" and combos[(0, 1)] == "amber"
          and det["status"] == "signal"
-         and det["display"] == "nothing found; caught 12 of 12 planted (an upper bound)"
+         and det["display"] == "nothing found; catch rate not tested for this prompt"
+         and new == "caught 11 of 12 planted (an upper bound)"
+         and old == "catch rate not tested for this prompt"
          and other == "catch rate not tested for this prompt",
-         f"{combos} {det['display']}")
+         f"{combos} {det['display']} · new {new!r} · old {old!r}")
 
     # 8
     g = sc.claims_status
@@ -299,7 +306,10 @@ def offline(list_file: Path | None) -> int:
          c["facts"]["topology"] is None and centres[2] == ["not assessed", ""]
          and ">None<" not in page and "None" not in " ".join(sum(centres, []))
          and centres[1][1] == "claims grounded" and "claims grounded" in page
-         and "claims traced" not in page, str(centres))
+         and "claims traced" not in page
+         and c["clusters"][1]["fills"].startswith("Claims fill by the share grounded;")
+         and "Claims fill by the share grounded;" in page and "share traced" not in page,
+         str(centres))
 
     # 18: disagreement in the centre; the Challenges measure unchanged
     rows18 = {}

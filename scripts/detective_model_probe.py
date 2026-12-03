@@ -467,7 +467,9 @@ def offline() -> int:
                                                                  call=scripted(scripted_out)))
             finally:
                 trace.finish("complete")
-        again = detective_plants.load_inputs(man, out20)
+        # 7b.2: items carry a group, as main tags them; this pre-7b.2 manifest reads by kind
+        again = detective_plants.tag(detective_plants.load_inputs(man, out20),
+                                     detective_plants.plant_groups(man, legacy=True))
         detective_plants.rescore(again, out20)
         strip = lambda s: {k: v for k, v in s.items() if k != "usage"}
         case("20 --rescore rebuilds each live section from the run folder, no calls",

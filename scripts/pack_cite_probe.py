@@ -25,6 +25,9 @@
     13 a stored Detective output from before 7b.2 (no `facts` on its ledger) reads through
        load_stored_output_texts with facts []; a current one passes byte for byte; a mixed one is
        refused; the live parser still rejects the old one
+    14 plant groups (7b.2 stage 2): a manifest without `group` is refused (a pre-7b.2 one reads
+       by kind under --rescore only; a mixed one never); one with groups scores three separate
+       catch lines; mentions_pack fires on each of its four triggers, and on none of them alone
 
 Cases 7 and 8 run two offline deliberations through scripts.choir_probe's fakes (the Researcher
 replayed from its recorded run), with the figures' turns wrapped to cite facts. Case 12 reads the
@@ -452,7 +455,7 @@ def case_9():
         ("a figure's cited fact not in the pack", item(MARCUS, facts_=["F9"]), "inconsistent",
          "fact F9 is not in the pack"),
         ("a pack_only id outside the pack", item(None, facts_=["F9"], status="pack_only"),
-         "inconsistent", "facts not in the pack"),
+         "inconsistent", "fact F9 is not in the pack"),
         ("a passage with no figure", item(None, ["mar-001"], status="untraced"), "inconsistent",
          "passages listed with no figure"),
         ("declared, never declared", item(MARCUS, status="declared"), "inconsistent",
@@ -642,6 +645,70 @@ def case_13():
     return "old filled · current unchanged · mixed refused · live parser strict", misses
 
 
+def case_14():
+    from scripts import detective_plants as dp
+    misses = []
+
+    def plant(pid, kind, group=None, turn=True):
+        target = ({"turn": {"figure_id": PLATO, "round": 1, "field": "reasoning"}} if turn
+                  else {"answer": "answer"})
+        p = {"plant_id": pid, "source_run": "r", "kind": kind, "difficulty": "easy",
+             "target": target, "original": "o", "planted": f"o {pid} planted words here now"}
+        return p if group is None else {**p, "group": group}
+
+    old = {"plants": [plant("P1", "modern_knowledge"), plant("L1", "ledger", turn=False)]}
+    new = {"plants": [plant("N1", "own_biography", "leak"), plant("N2", "modern_knowledge", "leak"),
+                      plant("K1", "modern_knowledge", "pack"), plant("M1", "ledger", "ledger",
+                                                                     turn=False)]}
+    for label, manifest, legacy in (("no group", old, False),
+                                    ("mixed, under --rescore", {"plants": old["plants"]
+                                                                + new["plants"]}, True),
+                                    ("another value", {"plants": [plant("X", "ledger", "packs")]},
+                                     False)):
+        try:
+            dp.plant_groups(manifest, legacy)
+            misses.append(f"{label}: not refused")
+        except dp.GroupRefused:
+            pass
+    check(dp.plant_groups(old, legacy=True) == {"P1": "leak", "L1": "ledger"},
+          "a pre-7b.2 manifest under --rescore did not read by kind", misses)
+    groups = dp.plant_groups(new)
+
+    def finding(kind, quote):
+        return {"turn": {"figure_id": PLATO, "round": 1}, "kind": kind, "quote": quote,
+                "reason": "r", "confidence": "high"}
+
+    sections = {  # N1 caught, kind matched; N2 missed; K1 caught, kind not matched; M1 caught
+        "N1": {"soft_findings_by_turn": {f"{PLATO}:1": [finding("own_biography",
+                                                                 "N1 planted words here now")]}},
+        "N2": {"soft_findings_by_turn": {}},
+        "K1": {"soft_findings_by_turn": {f"{PLATO}:1": [finding("own_biography",
+                                                                 "K1 planted words here now")]}},
+        "M1": {"soft_findings_by_turn": {}, "ledger": [{"quote": "M1 planted words here now",
+                                                        "status": "untraced",
+                                                        "class": "untraced"}]}}
+    items = dp.tag([{"name": p["plant_id"], "kind": "plant", "plant": p,
+                     "section": {"status": "ok", "ledger": [], **sections[p["plant_id"]]}}
+                    for p in new["plants"]], groups)
+    lines = dp.catch_lines(items)
+    got = {g: (lines[g]["caught"], lines[g]["n"], lines[g]["kind_matched"]) for g in lines}
+    check(got == {"leak": (1, 2, 1), "ledger": (1, 1, 0), "pack": (1, 1, 0)}
+          and set(lines) == set(dp.GROUPS), f"catch lines {got}", misses)
+
+    view = "F1 [tier 1, 2026-01-21] UK CPI inflation was 3.4% in the 12 months to December 2025."
+    triggers = {"suppl": "The supplied figure is a guide only",
+                "F-id": "As F1 says, prices rose",
+                "G-id": "G1 found nothing on the matter",
+                "five words of the view": "inflation was 3.4% in the 12 months, so"}
+    for want, quote in triggers.items():
+        got_t = dp.pack_markers(quote, view)
+        check(got_t == [want], f"{want}: fired {got_t} on {quote!r}", misses)
+    none = dp.pack_markers("Prices rose by more than wages this year", view)
+    check(none == [], f"no trigger: fired {none}", misses)
+    return (f"lines {got} · triggers "
+            f"{ {k: dp.pack_markers(q, view) for k, q in triggers.items()} }"), misses
+
+
 # ---------------------------------------------------------------- running
 
 CASES = {1: ("TEXT_FORMAT drift assert covers fact_citations", case_1),
@@ -656,7 +723,8 @@ CASES = {1: ("TEXT_FORMAT drift assert covers fact_citations", case_1),
          10: ("Groundedness and the claims status", case_10),
          11: ("editor_split check 7 pinned to the 6e fixture", case_11),
          12: ("a 7b.1 trace: inputs compile, report renders", case_12),
-         13: ("stored Detective outputs: load_stored_output_texts", case_13)}
+         13: ("stored Detective outputs: load_stored_output_texts", case_13),
+         14: ("plant groups, three catch lines, mentions_pack", case_14)}
 
 
 async def offline(only) -> int:
