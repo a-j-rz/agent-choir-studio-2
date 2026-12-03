@@ -223,15 +223,18 @@ RESEARCH_GAP = "Evidence about whether reading fiction or nonfiction before bed 
 TRIAGE_RESEARCH = {**TRIAGE, "factual_gaps": [
     {"gap": RESEARCH_GAP, "kind": "needs_research"},
     {"gap": "How long the asker usually reads", "kind": "user_can_supply"}]}
-# The Researcher, scripted from a recorded stage-2 run: its tool calls trip by trip and its final
-# output, served through the fake client; its pages and results through the replay backends.
-RESEARCH_RUN = TRACES_DIR / "20261202T162759Z-751d"
-IDENTITY_TERM = "zqxprobeidentityterm"
-# R10: a sentence 751d really fetched (verbatim), carrying a modern term Marcus's Horizon maps.
+# The Researcher, scripted from a recorded run: its tool calls trip by trip and its final output,
+# served through the fake client; its pages and results through the replay backends. From 8a the
+# run is a committed synthetic fixture (scripts/fixtures/build_research_run.py builds it through
+# research.researcher.research()), so these proofs pass on a fresh clone; it was a local trace.
+RESEARCH_RUN = Path(__file__).resolve().parent / "fixtures" / "research_run"
+IDENTITY_TERM = "zqxprobeidentityterm"  # in a temporary terms file; no real term is used
+# R10: a sentence the fixture's second page carries verbatim, with a modern term Marcus's Horizon
+# maps (the fixture builder checks it is on the fetched page).
 PACK_TERM = "social media"
-PACK_TERM_SENTENCE = ("Members of the public were invited to take part through social media "
-                      "campaigns.")
-PACK_TERM_URL = "https://pmc.ncbi.nlm.nih.gov/articles/PMC8740874/"  # in a temporary terms file; no real term is used
+PACK_TERM_SENTENCE = ("Readers for the survey were recruited through social media groups run by "
+                      "local libraries.")
+PACK_TERM_URL = "https://library-readers-survey.test/2025/evening-habits"
 
 
 def recorded_researcher():
@@ -260,7 +263,7 @@ def researcher_script(mode, outputs_seen, gap_id="G1"):
         return [message({"gaps": [{"gap_id": "G1", "status": "searched_not_found",
                                    "claims": []}]})]
     trips, final = recorded_researcher()
-    if mode == "pack_term":  # 751d's pack plus one verbatim claim carrying a modern term (R10)
+    if mode == "pack_term":  # the fixture's pack plus one verbatim claim with a modern term (R10)
         out = json.loads(final["content"][0]["text"])
         out["gaps"][0]["claims"].append({
             "id": "F3", "claim": PACK_TERM_SENTENCE, "url": PACK_TERM_URL,
@@ -551,7 +554,9 @@ class FakeResponses:
     async def _create(self, **request):
         fmt = request["text"]["format"]["name"]
         fid = None
-        if fmt in ("contribution", "ring_turn"):
+        if fmt in ("host_triage", "host_classification", "host_cast"):
+            fid = fmt  # 8a: each Host call keyed by its format, so errors can target one call
+        elif fmt in ("contribution", "ring_turn"):
             author = re.search(r"You are (.+?)\. You answer", request["instructions"]).group(1)
             fid = next(f for f, n in NAMES.items() if n == author)
         elif fmt == "oracle_answer":

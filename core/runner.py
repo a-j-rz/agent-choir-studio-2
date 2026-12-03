@@ -22,6 +22,7 @@ from typing import Any, AsyncIterator, Awaitable, Callable, TypeVar
 
 from core import pause
 from core.events import Event
+from core.failure import describe_failure
 from core.trace import RunStatus, RunTrace
 
 T = TypeVar("T")
@@ -52,6 +53,8 @@ async def run_work(trace: RunTrace, body: RunBody, note: str) -> None:
         raise
     except Exception as exc:
         status = "failed"
+        # 8a: the failure named in summary.json; describe_failure never raises. Not on abort.
+        trace.annotate("failure", describe_failure(exc, trace))
         trace.emit("run_failed", "system", {"error": repr(exc)})
         raise
     finally:

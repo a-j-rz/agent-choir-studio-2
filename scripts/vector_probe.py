@@ -18,6 +18,7 @@ import numpy as np
 from core.config import EMBEDDING
 from retrieval import bm25, vectors
 from retrieval.bm25 import load_chunks
+from scripts.preconditions import require_chunks  # 8a: real corpora, or exit 2
 
 
 DEFAULT_CHUNKS = Path("corpora/marcus_aurelius/data/chunks.jsonl")
@@ -173,6 +174,7 @@ def main():
     parser.add_argument("--download", action="store_true",
                         help="allow fetching the pinned model from the Hub (first run only)")
     args = parser.parse_args()
+    require_chunks([args.chunks])  # every mode reads them: before the model or any chunk loads
 
     model, report = vectors.load_model(local_files_only=not args.download)
     if args.lengths:

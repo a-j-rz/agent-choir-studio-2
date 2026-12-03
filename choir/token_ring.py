@@ -170,6 +170,16 @@ class _Ring:
         recorded but never applied) would vote "failed". A hard-failed run has no stop to judge."""
         return None if hard_fail else stop_check(self.registry, round)
 
+    def failed_classes(self) -> dict[str, str]:
+        """8a: every failed figure in the recorded rounds → its failure_class (its first failure).
+        A lane cancelled by the hard fail is not a failure."""
+        out: dict[str, str] = {}
+        for rnd in self.rounds:
+            for e in rnd["turns"]:
+                if e["outcome"] == "failed":
+                    out.setdefault(e["figure_id"], e.get("failure_class"))
+        return out
+
     def round_complete(self, round: int, order: list[str], entries: list[dict[str, Any]],
                        stop: dict[str, Any] | None, wall_s: float, hard_fail: bool = False) -> None:
         """wall_s: the round's elapsed time, measured by the runner from the round's start to its
@@ -272,7 +282,8 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
     ring.round_complete(1, order, entries, stop_1, wall_s, hard_fail=hard)
     if hard:
         ring.finish("hard_fail")
-        raise ChoirHardFail(_hard_message(lanes, failed_1))
+        raise ChoirHardFail(_hard_message(lanes, failed_1),
+                            figures={fid: lanes[fid]["failure_class"] for fid in failed_1})
     choir_input, approved = await _after_round(trace, ring, choir_input, 1, stop_1, False)
 
     # Rounds 2–4: sequential, one turn at a time, each shown what came before it.
@@ -293,7 +304,8 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
                                     hard_fail=True)
                 ring.finish("hard_fail")
                 raise ChoirHardFail(f"a second figure failed: {fid} ({lane['failure_class']}) "
-                                    f"after {', '.join(ring.registry.failed)}")
+                                    f"after {', '.join(ring.registry.failed)}",
+                                    figures=ring.failed_classes())
         stop = ring.stop_record(r, False)
         ring.round_complete(r, order, entries, stop, wall_s)
         if stop["decision"] == "stop":
@@ -304,6 +316,8 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
     outcome = "degraded" if failed else "complete"
     if failed:
         trace.annotate("degraded", failed)
+        classes = ring.failed_classes()
+        trace.annotate("degraded_classes", {fid: classes.get(fid) for fid in failed})
     record = ring.finish(outcome)
     summary = {"topology": "token_ring", "run_outcome": outcome, "rounds": len(ring.rounds),
                "stop_reason": record["stop_reason"],

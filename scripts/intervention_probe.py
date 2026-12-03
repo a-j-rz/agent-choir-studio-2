@@ -51,6 +51,7 @@ from host.records import (APPENDED_TEMPLATE, AppendedFacts, ChoirInput, FactPack
 from research.factpack import FactPack
 import scripts.choir_probe as probe
 import scripts.ring_run_probe as rrp
+from scripts.skip import Skip, check_tally, closing, tally, verdict  # 8a: case 10 SKIPs
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "scripts" / "fixtures" / "question_message_3357a42.json"
@@ -63,6 +64,8 @@ YES = {"reason": "probe: the figures disagree on a present-day figure nobody sup
        "intervene": True, "gap": "The current rate of the thing the question turns on."}
 check = probe.check
 RUNS: dict[str, tuple] = {}
+
+
 
 
 def moving(extra=None):
@@ -296,7 +299,8 @@ async def case_4():
             misses.append(f"a mapping {label} was not caught")
         except ValueError:
             pass
-    events, _, run_dir, _ = await yes12()  # the run: 751d's pack is F1, F2; the intervention's too
+    # the run: the fixture's pack is F1, F2; the intervention's too
+    events, _, run_dir, _ = await yes12()
     sc = of(events, "substrate_changed")[0]["payload"]
     staged = [e["payload"]["pack"] for e in of(events, "fact_pack") if "stage" in e["payload"]]
     raw_ids = [c["id"] for g in staged[0]["gaps"] for c in g["accepted"]]
@@ -478,9 +482,9 @@ def results_from(editor_input, ring):
 
 async def case_10():
     misses = []
-    run_dir = OLD_RUN
-    if not (run_dir / "events.jsonl").exists():
-        return "-", [f"{run_dir.name} is not in traces/"]
+    run_dir = OLD_RUN  # read at call time: failure_probe case 16 points it at an empty folder
+    if not (run_dir / "events.jsonl").exists():  # 8a: a historical run, absent: SKIP, never PASS
+        return Skip(f"{run_dir.name} not in traces/"), []
     stored = (run_dir / "detective_input.json").read_bytes()
     upto = json.loads(stored)["provenance"].get("upto_seq")
     faked, detective_input._chunks = detective_input._chunks, REAL_CHUNKS
@@ -550,13 +554,16 @@ async def offline(only) -> int:
         else:
             os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = saved_terms
     for n, label, where, misses in rows:
-        print(f"{'PASS' if not misses else 'FAIL'}  {n:<3}{label:<36}{where or '-'}")
+        shown = where.reason if isinstance(where, Skip) else where or "-"
+        print(f"{verdict(where, misses)}  {n:<3}{label:<36}{shown}")
         for m in misses:
             print(f"      {m}")
-    ok = all(not m for *_, m in rows)
-    print(f"\n{len(rows)} cases · {'all checks passed' if ok else 'checks FAILED'} · "
-          "0 model calls")
-    return 0 if ok else 1
+    counts = tally(rows)
+    problems = check_tally(rows, counts)
+    for problem in problems:
+        print(f"FAIL  tally: {problem}")
+    print("\n" + closing(len(rows), counts, problems, "0 model calls"))
+    return 1 if counts["failed"] or problems else 0
 
 
 if __name__ == "__main__":

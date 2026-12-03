@@ -37,7 +37,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 
 from choir.editor import serialise
 from choir.ring import FAILED, LAST_ROUND, TurnRecord, said_fields
-from core.config import role_config
+from core.config import INTERVENTION_MAX_ROUND_TRIPS, INTERVENTION_SUBSTRATE_VERSION, role_config
 from core.llm import call_model
 from host.records import APPENDED_BLOCK_SHA256, AppendedFacts, ChoirInput
 from research.factpack import FactPack, Gap, ResearchInput, choir_view, fact_ids
@@ -45,8 +45,9 @@ from research.factpack import FactPack, Gap, ResearchInput, choir_view, fact_ids
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "prompts" / "host_intervention.md"
 ROLE = "host_intervention"
-MAX_ROUND_TRIPS = 1  # no tools: one round trip is the whole call (call_model's transport retry)
-SUBSTRATE_VERSION = 2  # the pre-panel substrate is 1; the appended one is 2
+# 8a: both live in core.config (recorded in config_snapshot); the names stay for readers here.
+MAX_ROUND_TRIPS = INTERVENTION_MAX_ROUND_TRIPS  # no tools: one round trip (call_model's retry)
+SUBSTRATE_VERSION = INTERVENTION_SUBSTRATE_VERSION  # pre-panel substrate 1; appended 2
 _ID = re.compile(r"\bF(\d+)\b")
 
 

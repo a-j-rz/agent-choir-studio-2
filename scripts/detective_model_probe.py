@@ -51,6 +51,7 @@ from choir.detective_input import (ROOT, ForbiddenKey, build_detective_input, ch
 from choir.plants import PlantRefused, apply_plant, score
 from core.trace import RunTrace
 from scripts import detective_plants
+from scripts.preconditions import chunks_path, require_chunks  # 8a: real corpora, or exit 2
 
 CAST = ["marcus_aurelius", "plato", "frederick_douglass", "charles_darwin"]
 PROBE_FORBIDDEN = {"audit", "modern_knowledge", "answer_criterion", "scoring", "reconciliation",
@@ -501,4 +502,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
     parser.parse_args()
+    require_chunks([chunks_path(fid) for fid in CAST])  # before anything reads a chunk
     sys.exit(offline())

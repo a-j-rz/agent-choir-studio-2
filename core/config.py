@@ -166,6 +166,10 @@ RESEARCH_CHALLENGE_MARKERS = ("checking your browser", "cookies must be enabled"
                               "just a moment", "access denied")
 RESEARCH_CHALLENGE_MAX_CHARS = 10_000
 
+# The token-ring intervention (7c; host.intervention), moved here in 8a so the snapshot records it.
+INTERVENTION_MAX_ROUND_TRIPS = 1  # the Host's check: no tools, one round trip
+INTERVENTION_SUBSTRATE_VERSION = 2  # the pre-panel substrate is 1; the appended one is 2
+
 
 class CallsConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -239,4 +243,11 @@ def config_snapshot() -> dict[str, dict[str, Any]]:
         "oracle": ORACLE.model_dump(),
         "calls": CALLS.model_dump(),
         "pause": PAUSE.model_dump(),
+        # 8a (Decisions M9): every EXA_* and RESEARCH_* constant, by name, read now (so a patched
+        # value is what is recorded); tuples as lists. A public endpoint and limits only: no key.
+        "research": {name: list(value) if isinstance(value, tuple) else value
+                     for name, value in sorted(globals().items())
+                     if name.startswith(("EXA_", "RESEARCH_"))},
+        "intervention": {"INTERVENTION_MAX_ROUND_TRIPS": INTERVENTION_MAX_ROUND_TRIPS,
+                         "INTERVENTION_SUBSTRATE_VERSION": INTERVENTION_SUBSTRATE_VERSION},
     }

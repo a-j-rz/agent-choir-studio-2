@@ -58,6 +58,7 @@ from choir.scorecard import RULES_VERSION, build_scorecard, claims_status, measu
 from core.trace import TRACES_DIR
 from host.records import ChoirInput, HostDecisionRecord
 import scripts.choir_probe as probe
+from scripts.skip import Skip, check_tally, closing, tally, verdict  # 8a: case 12's history
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTRIBUTION_SRC = ROOT / "choir" / "contribution.py"
@@ -551,8 +552,8 @@ async def case_11():
 def case_12():
     misses = []
     run_dir = OLD_RUN
-    if not (run_dir / "events.jsonl").exists():
-        return "-", [f"{run_dir.name} is not in traces/"]
+    if not (run_dir / "events.jsonl").exists():  # 8a: a historical run, absent: SKIP, never PASS
+        return Skip(f"{run_dir.name} not in traces/"), []
     events = trace_events(run_dir)
     choir = next(e["payload"] for e in events if e["type"] == "choir_input")
     check(choir["schema_version"] == "2" and "fact_ids" not in choir["fact_pack"],
@@ -756,13 +757,16 @@ async def offline(only) -> int:
             os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = saved_terms
     print()
     for n, label, where, misses in rows:
-        print(f"{'PASS' if not misses else 'FAIL'}  {n:<3}{label:<58}{where or '-'}")
+        shown = where.reason if isinstance(where, Skip) else where or "-"
+        print(f"{verdict(where, misses)}  {n:<3}{label:<58}{shown}")
         for m in misses:
             print(f"      {m}")
-    ok = all(not m for *_, m in rows)
-    print(f"\n{len(rows)} cases · {'all checks passed' if ok else 'checks FAILED'} · "
-          "0 model calls")
-    return 0 if ok else 1
+    counts = tally(rows)
+    problems = check_tally(rows, counts)  # 8a: a SKIP counted as anything else fails the run
+    for problem in problems:
+        print(f"FAIL  tally: {problem}")
+    print("\n" + closing(len(rows), counts, problems, "0 model calls"))
+    return 1 if counts["failed"] or problems else 0
 
 
 if __name__ == "__main__":

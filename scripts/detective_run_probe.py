@@ -48,6 +48,7 @@ from choir import scorecard as sc
 from core.trace import TRACES_DIR
 from scripts import run_deliberation
 from scripts import run_report as rr
+from scripts.skip import Skip, check_tally, closing, tally, verdict  # 8a: case 4's history
 
 RING_SCORES, HUB_SCORES = (2, 2, 1, 0, 0), (1, 0, 1, 0, 1)
 MARKER = "DETECTIVE-MARKER-7f3a"
@@ -262,6 +263,10 @@ async def case_4(ring):
                 refused = True
             check(refused == expect_refused,
                   f"a byte changed {where} seq {upto}: refused {refused}", misses)
+    if not REPLAYS.is_dir():  # 8a: the replayed-report part is about one historical local folder
+        if misses:  # the mechanism part above failed: the case fails, whatever is absent
+            return run_dir, misses
+        return Skip(f"{REPLAYS.name} not in traces/ (the prefix-hash mechanism part passed)"), []
     replayed = sorted(REPLAYS.glob("*.detective.json"))
     for path in replayed:
         source = TRACES_DIR / path.name.split(".")[0]
@@ -367,13 +372,17 @@ async def offline() -> int:
         llm._client = saved_client
         restore()
     for label, where, misses in rows:
-        shown = f"traces/{where.name}" if hasattr(where, "name") else "-"
-        print(f"{'PASS' if not misses else 'FAIL'}  {label:<64} {shown}")
+        shown = (where.reason if isinstance(where, Skip)
+                 else f"traces/{where.name}" if hasattr(where, "name") else "-")
+        print(f"{verdict(where, misses)}  {label:<64} {shown}")
         for miss in misses:
             print(f"      {miss}")
-    ok = all(not m for _, _, m in rows)
-    print(f"\n{len(rows)} cases · all checks {'passed' if ok else 'FAILED'} · 0 live model calls")
-    return 0 if ok else 1
+    counts = tally(rows)
+    problems = check_tally(rows, counts)
+    for problem in problems:
+        print(f"FAIL  tally: {problem}")
+    print("\n" + closing(len(rows), counts, problems, "0 live model calls"))
+    return 1 if counts["failed"] or problems else 0
 
 
 if __name__ == "__main__":

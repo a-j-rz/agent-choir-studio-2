@@ -36,7 +36,13 @@ class ChoirResult(NamedTuple):
 
 
 class ChoirHardFail(Exception):
-    """Two or more figures failed: the run hard-fails, with no synthesis (Topology §14)."""
+    """Two or more figures failed: the run hard-fails, with no synthesis (Topology §14).
+    figures (8a): every failed figure → its failure_class, for summary.json's `failure`; a lane
+    cancelled by the hard fail is not a failed figure."""
+
+    def __init__(self, message: str, figures: dict[str, str] | None = None):
+        super().__init__(message)
+        self.figures = dict(figures or {})
 
 
 def classify(error: BaseException) -> str:
@@ -175,9 +181,11 @@ async def hub_and_spoke(trace: RunTrace, choir_input: ChoirInput, cast: list[str
 
     if len(failed) >= 2:
         raise ChoirHardFail(f"{len(failed)} figures failed: " + ", ".join(
-            f"{fid} ({lanes[fid]['failure_class']})" for fid in failed))
+            f"{fid} ({lanes[fid]['failure_class']})" for fid in failed),
+            figures={fid: lanes[fid]["failure_class"] for fid in failed})
     if failed:
         trace.annotate("degraded", failed)
+        trace.annotate("degraded_classes", {fid: lanes[fid]["failure_class"] for fid in failed})
     summary = {"topology": "hub_and_spoke", "run_outcome": run_outcome,
                "figures": {fid: lanes[fid]["outcome"] for fid in cast}, "baseline_sha256": sha}
     passages = {fid: lanes[fid]["result"]["editor_passages"] for fid in cast

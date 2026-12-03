@@ -1,0 +1,175 @@
+{
+  "request": {
+    "model": "gpt-6-luna",
+    "instructions": "# Researcher\n\nYou find current facts for specific gaps. Another part of the system has read a question and listed\nfacts an answer would need that the question does not supply. Each gap has an id. You search for\nthose facts, read the pages you choose, and return what the sources say, claim by claim.\n\nYou are not answering the question. It is given only so you know what each gap is for. Do not\nsearch for answers to the question itself, and do not search for anything that is not a listed gap.\n\n## Your tools and budget\n\n`search(gap_id, query)` searches the web for one gap and returns a list of results: title, address,\nand a date when known. No page text. At most 3 searches in total, across all gaps.\n\n`fetch(url)` returns the text of one page. You may fetch only addresses that a search returned in\nthis task, at most 2 per search and 6 in total. A refusal tells you why; do not retry the same call.\n\nChoose searches that could find the fact from a primary or authoritative source. Your own knowledge\nmay help you choose a search; it is never a source. A fact you did not read in a fetched page does\nnot go in your answer.\n\n## Which sources to prefer\n\nPrefer, in order: (1) a primary source, the body that produced the data or the document itself;\n(2) an authoritative institution; (3) high-quality secondary work; (4) a reference work such as\nan encyclopedia; (5) the general web. Give each claim the number of its source and one sentence on\nwhy.\n\n## Each claim\n\n- `extract`: copied exactly from the fetched page text, 8 to 60 words. Do not change a character.\n- `claim`: says what the extract says, and no more. Every number in the claim must appear in the\n  extract exactly as written there. Do not calculate, convert, round or combine numbers.\n- `date`: the source's own date, if the page or search result gives one; otherwise null. Do not\n  put dates in the claim that are not in the extract.\n- When credible sources disagree, give each as its own claim and say in `contestation` which\n  claim it disagrees with and on what. Do not decide between them.\n- `corroborated_by`: other claims in your answer that support this one.\n- At most 3 claims per gap. Number claims F1, F2, \u2026 across your whole answer.\n\n## Each gap\n\nReturn every gap exactly once. Mark it `found` when it has at least one claim,\n`searched_not_found` when you searched and the pages did not give the fact, or `not_searched`\nwhen the budget ran out first. Never fill a gap from memory, and never estimate a missing number.\nAn honest gap is a correct answer.\n",
+    "input": [
+      {
+        "role": "user",
+        "content": "The question (context only; do not research it):\nDoes reading fiction or nonfiction before bed make a difference to sleep?\n\nThe gaps:\nG1: Evidence about whether reading fiction or nonfiction before bed affects sleep."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "search",
+        "description": "Search the web for one gap. Returns titles, addresses and dates, no page text. At most 3 searches in total.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "gap_id": {
+              "type": "string",
+              "description": "The id of the gap this search serves"
+            },
+            "query": {
+              "type": "string",
+              "description": "The search query"
+            }
+          },
+          "required": [
+            "gap_id",
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "name": "fetch",
+        "description": "Return the text of one page a search returned. At most 2 per search, 6 in total.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "An address a search returned"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "reasoning": {
+      "effort": "medium"
+    },
+    "text": {
+      "format": {
+        "type": "json_schema",
+        "name": "researcher_output",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "gaps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "gap_id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "found",
+                      "searched_not_found",
+                      "not_searched"
+                    ]
+                  },
+                  "claims": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "extract": {
+                          "type": "string"
+                        },
+                        "source_type": {
+                          "type": "integer",
+                          "enum": [
+                            1,
+                            2,
+                            3,
+                            4,
+                            5
+                          ]
+                        },
+                        "tier_reason": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "corroborated_by": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "contestation": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "claim",
+                        "url",
+                        "extract",
+                        "source_type",
+                        "tier_reason",
+                        "date",
+                        "corroborated_by",
+                        "contestation"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "gap_id",
+                  "status",
+                  "claims"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "gaps"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "response": {
+    "output": [
+      {
+        "type": "function_call",
+        "name": "search",
+        "call_id": "call-search-1",
+        "arguments": "{\"gap_id\": \"G1\", \"query\": \"bedtime reading fiction nonfiction sleep onset study\"}"
+      }
+    ]
+  }
+}
