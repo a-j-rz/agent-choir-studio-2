@@ -31,10 +31,9 @@ from typing import Any, Callable
 
 import numpy as np
 
-from choir.contribution import Contribution
 from choir.detective import events_prefix, sha256_file, topology_of, cast_of, load_ring
 from choir.ring import said_fields
-from choir.ring_turn import RingTurn
+from choir.ring_turn import load_stored_turn
 from retrieval.bm25 import tokenise
 
 SCHEMA_VERSION = 1
@@ -100,11 +99,11 @@ def turns_by_round(events: list[dict[str, Any]], topology: str) -> dict[str, dic
     out: dict[str, dict[int, Any]] = {}
     for e in events:
         if e["type"] == "contribution":
-            out.setdefault(e["figure"], {})[1] = Contribution.model_validate(
-                e["payload"]["contribution"])
+            out.setdefault(e["figure"], {})[1] = load_stored_turn(
+                "contribution", e["payload"]["contribution"])
         elif e["type"] == "ring_turn":
-            out.setdefault(e["figure"], {})[e["payload"]["round"]] = RingTurn.model_validate(
-                e["payload"]["turn"])
+            out.setdefault(e["figure"], {})[e["payload"]["round"]] = load_stored_turn(
+                "ring_turn", e["payload"]["turn"])
     return out
 
 

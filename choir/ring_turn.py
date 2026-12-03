@@ -1,14 +1,21 @@
 """A figure's token-ring turn, rounds 2–4 (Decisions L2; Topology & Steering §10, §11).
 
-Round 1 stays `Contribution` schema 2, unchanged, so the blind baseline compares field for field
-with hub-and-spoke. Rounds 2–4 use `RingTurn`, schema 3: schema 2's fields plus what the figure
+Round 1 is a `Contribution`, as in hub-and-spoke, so the blind baseline compares field for field
+with hub-and-spoke. Rounds 2–4 use `RingTurn`: the Contribution's fields plus what the figure
 *declares*: its answer, its change of mind and why, withdrawals, stances, at most one question,
-challenges and moves on challenges. Nothing here needs run context: these are the declarations
-alone, checked for internal consistency. What code makes of them (ids, limits, anchors, states)
-is registered in choir.ring; what code already knows (seat, round, Oracle use) is never asked.
+challenges and moves on challenges. Schema 3 (6c) took Contribution schema 2's fields; schema 4
+(7b.2) takes schema 3's, so it gains `fact_citations` after `citations`. Nothing here needs run
+context: these are the declarations alone, checked for internal consistency. What code makes of
+them (ids, limits, anchors, states) is registered in choir.ring; what code already knows (seat,
+round, Oracle use) is never asked.
 
 Parsing never repairs and never guesses (H4): exactly one message item must validate, or the
 turn fails. `answer` comes first in TEXT_FORMAT, so "answer first" is structural.
+
+Stored records (7b.2): load_stored_turn is the one way a recorded turn is read back. A Contribution
+schema 2 or RingTurn schema 3 record predates fact citations, so it had none: it is read with
+`fact_citations` empty. That is what the record means, not a repair. Any other record is
+validated as it stands. The live parsers never call it.
 
 Parsing checks structure only (6c.1; Decisions L9): the schema, and schema 2's own status and
 insufficiency rule. The declaration rules (declaration_breaches, question_breach) are applied by
@@ -21,7 +28,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
 
-from choir.contribution import TEXT_FORMAT as CONTRIBUTION_FORMAT, Citation, Insufficiency
+from choir.contribution import (TEXT_FORMAT as CONTRIBUTION_FORMAT, Citation, Contribution,
+                                FactCitation, Insufficiency)
 
 DECLARATIONS = ("changed_position", "refined_position", "new_argument", "new_evidence",
                 "direct_challenge_remains", "no_material_change", "insufficient_corpus_basis")
@@ -80,12 +88,13 @@ class ChallengeMove(_Frozen):
 
 
 class RingTurn(_Frozen):
-    schema_version: Literal[3] = 3
+    schema_version: Literal[4] = 4
     answer: Answer | None
     status: Literal["grounded", "insufficient_corpus_basis"]
     position: str
     reasoning: str
     citations: list[Citation]
+    fact_citations: list[FactCitation]  # 7b.2
     extrapolation: list[str]
     insufficiency: Insufficiency | None
     declarations: list[Declaration]
@@ -164,6 +173,7 @@ TEXT_FORMAT = {
         "position": _contribution["position"],
         "reasoning": _contribution["reasoning"],
         "citations": _contribution["citations"],
+        "fact_citations": _contribution["fact_citations"],
         "extrapolation": _contribution["extrapolation"],
         "insufficiency": _contribution["insufficiency"],
         "declarations": {"type": "array", "items": {"type": "string", "enum": list(DECLARATIONS)}},
@@ -198,7 +208,8 @@ for _name, _cls, _part in (("answer", Answer, _props["answer"]["anyOf"][0]),
                            ("withdrawals", Withdrawal, _props["withdrawals"]["items"]),
                            ("stances", Stance, _props["stances"]["items"]),
                            ("challenges", Challenge, _props["challenges"]["items"]),
-                           ("challenge_moves", ChallengeMove, _props["challenge_moves"]["items"])):
+                           ("challenge_moves", ChallengeMove, _props["challenge_moves"]["items"]),
+                           ("fact_citations", FactCitation, _props["fact_citations"]["items"])):
     assert list(_part["properties"]) == list(_part["required"]) == list(_cls.model_fields), _name
 assert tuple(_props["declarations"]["items"]["enum"]) == Declaration.__args__
 assert tuple(_props["change_reasons"]["items"]["properties"]["kind"]["enum"]) == (
@@ -226,3 +237,24 @@ def parse_ring_turn(message_texts: list[str]) -> tuple[RingTurn, int]:
             f"{len(valid)} of {len(message_texts)} message item(s) validated; exactly 1 required",
             errors)
     return valid[0], len(message_texts) - 1
+
+
+# The schema version each kind of stored record had before fact citations (7b.2).
+_BEFORE_FACT_CITATIONS = {"contribution": 2, "ring_turn": 3}
+
+
+def load_stored_turn(kind: Literal["contribution", "ring_turn"],
+                     record: dict) -> Contribution | RingTurn:
+    """A recorded turn, read back from a trace (events, baseline.json, ring.json): the only
+    reader of stored turns. A record from before 7b.2 (Contribution schema 2, RingTurn schema 3)
+    had no fact citations, so it is read with fact_citations empty; one that carries the field
+    anyway is refused. Every other record is validated as it stands. Never on a model's output:
+    parse_contribution and parse_ring_turn stay strict."""
+    model = Contribution if kind == "contribution" else RingTurn
+    if record.get("schema_version") == _BEFORE_FACT_CITATIONS[kind]:
+        if "fact_citations" in record:
+            raise ValueError(f"a stored {kind} at schema {record['schema_version']} cannot carry "
+                             "fact_citations")
+        record = {**record, "schema_version": model.model_fields["schema_version"].default,
+                  "fact_citations": []}
+    return model.model_validate(record)

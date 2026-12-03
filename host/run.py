@@ -30,7 +30,7 @@ from host.records import (ChoirInput, Clarification, FactPackForChoir, HostDecis
                           PACK_BLOCK_SHA256, ResearchSummary, ScoreChange)
 from host.score import Scored, score_canonical, score_change
 from host.triage import Triaged, host_outcome, run_triage
-from research.factpack import Gap, ResearchInput, choir_view
+from research.factpack import Gap, ResearchInput, choir_view, fact_ids
 from research.fetch import LiveFetch
 from research.researcher import research
 from research.search import ExaSearch
@@ -143,7 +143,8 @@ async def _score_and_cast(trace: RunTrace, t: Triaged) -> HostPath:
             raise ResearcherFailed(error, provisional) from error
         view = choir_view(pack)
         fact_pack = FactPackForChoir(view_text=view, view_sha256=_sha(view),
-                                     pack_sha256=_sha(pack.model_dump_json()))
+                                     pack_sha256=_sha(pack.model_dump_json()),
+                                     fact_ids=fact_ids(pack))
         summary = ResearchSummary(
             pack_sha256=fact_pack.pack_sha256, choir_view_sha256=fact_pack.view_sha256,
             gaps_passed=len(pack.gaps), gaps_by_status=dict(Counter(g.status for g in pack.gaps)))

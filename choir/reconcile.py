@@ -1,14 +1,14 @@
 """Horizon reconciliation after a figure turn: deterministic, no model (Leakage & Detective §5).
 
 List A: post-horizon terms the figure actually used (find_breaches over its contribution).
-List B: the sanctioned channels that could account for each — the question (and, from 7b.1, the
-fact pack's view text, a second source of the same channel: what the figure was given with the
-question is treated exactly as the question), an Oracle answer
-the figure received, or a passage it opened; under token-ring (Decisions L5(2)) also each
-transcript turn the figure was shown (`turn:{round}.{seat}:{figure}`) and its own bridges from
-earlier rounds (`oracle:{round}.{number}`), so a second-hand term chains to the turn it came
-from, whose own reconciliation chains to a bridge. A term in A with no channel in B is a
-candidate hard breach: `unbridged`. These are signals, not verdicts.
+List B: the sanctioned channels that could account for each — the question; from 7b.2 the fact
+pack's view text as its own channel, `pack`, right after the question (in 7b.1 it shared the
+question's channel); an Oracle answer the figure received, or a passage it opened; under
+token-ring (Decisions L5(2)) also each transcript turn the figure was shown
+(`turn:{round}.{seat}:{figure}`) and its own bridges from earlier rounds
+(`oracle:{round}.{number}`), so a second-hand term chains to the turn it came from, whose own
+reconciliation chains to a bridge. A term in A with no channel in B is a candidate hard breach:
+`unbridged`. These are signals, not verdicts.
 
 The text reconciled is ring.said_text, for every turn in both topologies: exactly what the
 transcript shows, so anything a seat is shown was reconciled where it was written (6b, owner).
@@ -43,13 +43,15 @@ def reconcile(turn, question, oracle_requests, opened_passages, compiled, transc
     """oracle_requests: the Oracle binding's state(); opened_passages: [(passage_id, text)];
     transcript: [(key, said text)] of the turns shown; prior_bridges: the figure's own earlier
     request records, each with its `round`. Both default empty: hub-and-spoke is unchanged.
-    fact_pack_view: the frozen pack's view text (7b.1), or None: then exactly as before."""
+    fact_pack_view: the frozen pack's view text, or None: then exactly as before 7b.1. With a
+    pack, its own channel `pack`, after `question` (7b.2)."""
     text = figure_text(turn)
     text_stems = _stems(text)
     answered = [r for r in oracle_requests if r.get("outcome") in ANSWERED]
 
-    channels = [("question", _stems(question))] if fact_pack_view is None else \
-        [("question", _stems(question), _stems(fact_pack_view))]
+    channels = [("question", _stems(question))]
+    if fact_pack_view is not None:
+        channels.append(("pack", _stems(fact_pack_view)))
     for r in answered:
         channels.append((f"oracle:{r['number']}",
                          _stems(r["answer"]["explanation"]), _stems(r["concept"])))

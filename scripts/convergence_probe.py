@@ -45,7 +45,7 @@ def stub_embedder(texts):
 def said(position, citations=(), reasoning=None):
     return {"status": "grounded", "position": position, "reasoning": reasoning or position,
             "citations": [{"passage_id": p, "supports": position} for p in citations],
-            "extrapolation": [], "insufficiency": None}
+            "fact_citations": [], "extrapolation": [], "insufficiency": None}
 
 
 def ring_said(position, citations=()):

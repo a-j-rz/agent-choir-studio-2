@@ -13,12 +13,15 @@ Nothing is paraphrased, summarised or joined, and a field that is missing stays 
     choir     per round (hub-and-spoke: one group, no rounds), one turn per seat: what the
               figure said, field by field; each declared object with its registry outcome (the
               notice that names it, or "registered"); its citations, each with the passage text
-              from editor_input.json; passages opened but not cited, by locator; its Oracle
-              exchanges, private to it; then the round's stop check
+              from editor_input.json; (7b.2) the supplied facts it cited, by id; passages opened
+              but not cited, by locator; its Oracle exchanges, private to it; then the round's
+              stop check
     editor    the Editor's audit as it was written, every field
     research  (7b.1) the Researcher's work from events.jsonl: gaps and statuses, accepted claims
               (tier, date, URL), rejected claims with reasons, queries, fetches, cost; the
-              provisional and final scores and score_change from the decision record; the view
+              provisional and final scores and score_change from the decision record; the view;
+              the ChoirInput's schema_version (7b.2: "2" is a 7b.1 run, whose Editor and
+              Detective did not receive the pack)
 
 Never read: corpora/, the view's answer text, raw/ files.
 """
@@ -140,6 +143,9 @@ def turn_record(turn: dict[str, Any], names, passages, notices) -> dict[str, Any
     out["citations"] = [{"passage_id": c["passage_id"], "supports": c.get("supports"),
                          **passages.get((fid, c["passage_id"]), {"locator": None, "text": None})}
                         for c in body.get("citations", [])]
+    # 7b.2: the facts it cited, by id; a turn recorded before fact citations has none to show.
+    out["fact_citations"] = (None if "fact_citations" not in body
+                             else [c["fact_id"] for c in body["fact_citations"]])
     opened = []
     for e in events:
         if e["type"] == "passage_opened" and e["payload"]["passage_id"] not in cited:
@@ -253,6 +259,8 @@ def research_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
         "invalid": [e["payload"] for e in mine if e["type"] == "research_invalid"],
         "gaps": gaps, "queries": queries, "refusals": refusals, "fetches": fetches,
         "view": view,
+        "choir_input_schema_version": ((_first(events, "choir_input") or {}).get("payload")
+                                       or {}).get("schema_version"),
         "cost": {"round_trips": len(trips),
                  "openai_usd": round(sum(t["est_cost_usd"] for t in trips), 8),
                  "searches": len(queries),

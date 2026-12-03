@@ -16,7 +16,9 @@ for plants, the score), and prints the report. Without --run or --rescore, no mo
 --rescore DIR (6f.3b; no calls) reads each call's raw output from the run folders in DIR. It
 matches each call to its input file there by the input SHA-256 its bound event recorded, checks
 the output again with the current code (choir.detective_model.section_from_output), writes
-rescore.json to DIR, and prints the same report.
+rescore.json to DIR, and prints the same report. Stored outputs are read through
+choir.detective_model.load_stored_output_texts (7b.2): one from before 7b.2 has no `facts` on its
+ledger items and gets `facts: []`; a mixed one is refused.
 
 Every line is printed with flush=True, so a long live run shows its progress.
 """
@@ -108,7 +110,7 @@ async def run_all(items: list[dict], out: Path) -> None:  # stage 2: live
 
 def rescore(items: list[dict], run_root: Path) -> None:
     """No calls: each item's section rebuilt from its call's raw output with the current code."""
-    from choir.detective_model import section_from_output
+    from choir.detective_model import load_stored_output_texts, section_from_output
     by_sha: dict[str, list[Path]] = {}
     for d in sorted(p for p in run_root.iterdir() if p.is_dir()):
         bound = [e["payload"] for e in _events(d) if e["type"] == "detective_bound"]
@@ -130,8 +132,8 @@ def rescore(items: list[dict], run_root: Path) -> None:
             item["section"] = {"status": "failed", **base, "error": output.get("error"),
                                "usage": usage}
         else:
-            item["section"] = section_from_output(raw["message_texts"], json.loads(item["data"]),
-                                                  base, usage)
+            item["section"] = section_from_output(load_stored_output_texts(raw["message_texts"]),
+                                                  json.loads(item["data"]), base, usage)
         item["call_dir"], item["usage"] = d, usage
 
 

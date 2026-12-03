@@ -21,7 +21,8 @@ temporary folder. --list writes test 13's per-run statuses (every run with run_c
     15  inputs given by absolute path: no absolute path or home-directory segment in the HTML
     16  a run the Host ended itself shows the Host's words, led "A:", labelled by its outcome
         (answered directly, reframed, rejected), with no disposition chip
-    17  a run with no topology: the deliberation centre reads "not assessed", never "None"
+    17  a run with no topology: the deliberation centre reads "not assessed", never "None"; the
+        evidence centre's label is "claims grounded" (7b.2), never "claims traced"
     18  the deliberation centre counts disagreement: 5f55 → "0 challenges · 1 disagrees"; 7893
         → "No contest"; the Challenges measure itself is unchanged
 
@@ -162,11 +163,13 @@ def offline(list_file: Path | None) -> int:
     # 8
     g = sc.claims_status
     case("8  Groundedness at its edges; no model pass → not assessed",
-         g(8, 2, 0, 0) == "green" and g(8, 1, 1, 0) == "amber" and g(5, 5, 0, 0) == "amber"
-         and g(499, 501, 0, 0) == "red" and g(0, 0, 0, 0) is None
+         g(8, 0, 2, 0, 0, 0) == "green" and g(8, 0, 1, 0, 1, 0) == "amber"
+         and g(5, 0, 5, 0, 0, 0) == "amber"
+         and g(499, 0, 501, 0, 0, 0) == "red" and g(0, 0, 0, 0, 0, 0) is None
          and sc.measure_claims(None)["status"] == "not_assessed"
          and sc.measure_claims(None)["colour"] == "grey",
-         f"{g(8, 2, 0, 0)} {g(8, 1, 1, 0)} {g(5, 5, 0, 0)} {g(499, 501, 0, 0)}")
+         f"{g(8, 0, 2, 0, 0, 0)} {g(8, 0, 1, 0, 1, 0)} {g(5, 0, 5, 0, 0, 0)} "
+         f"{g(499, 0, 501, 0, 0, 0)}")
 
     # 9
     found = [p for d, p, k in keys_at(card) if COMPOSITE.search(k)]
@@ -291,9 +294,12 @@ def offline(list_file: Path | None) -> int:
     c = sc.build_scorecard(DIRECT)
     page = rr.render(c)
     centres = [cl["centre"] for cl in c["clusters"]]
-    case("17 no topology: the deliberation centre reads not assessed, never None",
+    case("17 no topology: the deliberation centre reads not assessed, never None; the evidence "
+         "centre says claims grounded (7b.2)",
          c["facts"]["topology"] is None and centres[2] == ["not assessed", ""]
-         and ">None<" not in page and "None" not in " ".join(sum(centres, [])), str(centres))
+         and ">None<" not in page and "None" not in " ".join(sum(centres, []))
+         and centres[1][1] == "claims grounded" and "claims grounded" in page
+         and "claims traced" not in page, str(centres))
 
     # 18: disagreement in the centre; the Challenges measure unchanged
     rows18 = {}

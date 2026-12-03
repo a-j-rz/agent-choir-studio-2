@@ -6,6 +6,11 @@ and never guesses: exactly one message item must validate, or the turn fails.
 
 Schema 2 (Decisions J10, K9): `insufficiency` says what was looked for and not found. It is
 present exactly when the status is insufficient_corpus_basis; a contradiction fails parsing.
+
+Schema 3 (7b.2): `fact_citations`, after `citations`: each supplied fact the answer relies on, by
+its id (F1, …), and what it supports. Required, may be empty. Which ids are real is recorded by
+the citation check, never enforced here. A stored schema 2 record is read through
+choir.ring_turn.load_stored_turn, never through the live parser, which stays strict.
 """
 
 from typing import Literal
@@ -18,6 +23,13 @@ class Citation(BaseModel):
 
     passage_id: str
     supports: str  # what this passage supports in the contribution
+
+
+class FactCitation(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    fact_id: str  # a supplied fact's id, as the pack shows it (F1, …)
+    supports: str  # what this fact supports in the contribution
 
 
 class Insufficiency(BaseModel):
@@ -37,11 +49,12 @@ class Insufficiency(BaseModel):
 class Contribution(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    schema_version: Literal[2] = 2
+    schema_version: Literal[3] = 3
     status: Literal["grounded", "insufficient_corpus_basis"]
     position: str
     reasoning: str
     citations: list[Citation]
+    fact_citations: list[FactCitation]  # 7b.2: supplied facts relied on; may be empty
     extrapolation: list[str]  # reasoning beyond what the opened passages say; may be empty
     insufficiency: Insufficiency | None  # present exactly when status is insufficient_corpus_basis
 
@@ -78,6 +91,18 @@ TEXT_FORMAT = {
                     "additionalProperties": False,
                 },
             },
+            "fact_citations": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "fact_id": {"type": "string"},
+                        "supports": {"type": "string"},
+                    },
+                    "required": ["fact_id", "supports"],
+                    "additionalProperties": False,
+                },
+            },
             "extrapolation": {"type": "array", "items": {"type": "string"}},
             "insufficiency": {
                 "anyOf": [
@@ -94,8 +119,8 @@ TEXT_FORMAT = {
                 ],
             },
         },
-        "required": ["status", "position", "reasoning", "citations", "extrapolation",
-                     "insufficiency"],
+        "required": ["status", "position", "reasoning", "citations", "fact_citations",
+                     "extrapolation", "insufficiency"],
         "additionalProperties": False,
     },
 }
@@ -103,9 +128,14 @@ TEXT_FORMAT = {
 # The schema and the classes must not drift apart: checked at import.
 _schema = TEXT_FORMAT["schema"]
 assert set(_schema["properties"]) == set(Contribution.model_fields) - {"schema_version"}
+assert list(_schema["properties"]) == [f for f in Contribution.model_fields
+                                       if f != "schema_version"]
 assert set(_schema["required"]) == set(_schema["properties"])
 _citation = _schema["properties"]["citations"]["items"]
 assert set(_citation["properties"]) == set(_citation["required"]) == set(Citation.model_fields)
+_fact_citation = _schema["properties"]["fact_citations"]["items"]
+assert list(_fact_citation["properties"]) == _fact_citation["required"] == list(
+    FactCitation.model_fields)
 _insufficiency = _schema["properties"]["insufficiency"]["anyOf"][0]
 assert set(_insufficiency["properties"]) == set(_insufficiency["required"]) == set(
     Insufficiency.model_fields)

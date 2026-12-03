@@ -45,11 +45,13 @@ def seat_order(cast: list[str], round: int) -> list[str]:
 
 def said_fields(turn: Contribution | RingTurn) -> list[str]:
     """Each piece of text the figure said, one per field item. Never passage text, never a
-    citation's passage id (6b adds locators to the transcript separately)."""
+    citation's passage id or fact id (6b adds locators, 7b.2 fact ids, to the transcript
+    separately)."""
     fields = [turn.position, turn.reasoning, *turn.extrapolation]
     if turn.insufficiency is not None:
         fields += [turn.insufficiency.looked_for, turn.insufficiency.not_found]
     fields += [c.supports for c in turn.citations]
+    fields += [c.supports for c in turn.fact_citations]  # 7b.2: after the passages' supports
     if isinstance(turn, RingTurn):
         if turn.answer is not None:
             fields.append(turn.answer.text)

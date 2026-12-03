@@ -373,6 +373,8 @@ def turn_html(t) -> str:
         f'{e(c["passage_id"])} — {e(c["supports"])}</summary><p>{val(c["text"])}</p></details>'
         for c in t["citations"])
     body += f"<h4>Citations</h4>{cites}" if cites else ""
+    if t.get("fact_citations"):  # 7b.2: the supplied facts it cited, by id
+        body += dl([("Facts cited", t["fact_citations"])])
     if t["opened_not_cited"]:
         body += dl([("Opened, not cited", [f"{o['locator']} · {o['passage_id']}"
                                           for o in t["opened_not_cited"]])])
@@ -407,6 +409,14 @@ def _source(url: str) -> str:
 
 
 CAVEAT_CHIP = '<a class="chip" href="#caveat-7b1">7b.1</a>'
+
+
+def pack_caveat(research) -> bool:
+    """The 7b.1 caveat holds for a 7b.1 run with a pack only: ChoirInput schema "2". From 7b.2
+    (schema "3") the Editor and the Detective receive the pack, and the reconciliation gives it
+    its own channel, so the caveat would be false."""
+    return bool((research or {}).get("view")) and \
+        (research or {}).get("choir_input_schema_version") == "2"
 
 
 def research_html(r) -> str:
@@ -457,7 +467,7 @@ def research_html(r) -> str:
                          f'{e(word)}: {e(g["text"])}</li>')
     if given:
         lines.append(f'<h3>What the figures were given</h3><ul class="given">{"".join(given)}</ul>')
-    if r["view"]:
+    if pack_caveat(r):
         lines.append(f'<p class="line meta2">The Editor and Detective did not see this pack '
                      f'(7b.1). {CAVEAT_CHIP}</p>')
 
@@ -523,7 +533,7 @@ def record_html(rec) -> str:
         figs = "".join(f"<h4>Audit: {e(f.get('figure_id'))}</h4>{kv(f)}"
                        for f in audit.get("figures", []))
         run = {k: v for k, v in audit.items() if k != "figures"}
-        caveat = (f"<p>{CAVEAT_CHIP}</p>" if (rec.get("research") or {}).get("view") else "")
+        caveat = f"<p>{CAVEAT_CHIP}</p>" if pack_caveat(rec.get("research")) else ""
         parts.append(f'<section class="rec-editor"><h3>The Editor\'s audit</h3>{caveat}{figs}'
                      f"<h4>Audit: the run</h4>{kv(run)}</section>")
     if not parts:
@@ -577,7 +587,7 @@ def render(card) -> str:
         if ref else f"<p>Input · {e(name)}: not given</p>"
         for name, ref in card["inputs"].items())
     statements = "".join(f"<p>{e(s)}</p>" for s in card["statements"])
-    if (card["record"].get("research") or {}).get("view"):  # 7b.1: beside the Detective's
+    if pack_caveat(card["record"].get("research")):  # 7b.1: beside the Detective's
         statements += f'<p id="caveat-7b1"><strong>{e(PACK_CAVEAT)}</strong></p>'
     view_hidden = {"rings": "" if DEFAULT_VIEW == "rings" else " hidden",
                    "tiles": "" if DEFAULT_VIEW == "tiles" else " hidden"}

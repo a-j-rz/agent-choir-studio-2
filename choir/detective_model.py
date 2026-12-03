@@ -15,8 +15,13 @@ always graded `soft`: `hard` belongs to the deterministic layer alone.
 
 The ledger (6f.3b). A quote is a claim when it is verbatim (at least 3 words) within any one string
 of the answer object; a quote anchored nowhere is a notice and is not a claim. Every anchored item
-is classified by code (traced, unsupported, untraced, or inconsistent, with why) and kept.
-Groundedness = traced / all four classes, so a malformed item can lower it, never raise it.
+is classified by code and kept.
+
+7b.2: a ledger item also lists the supplied `facts` that carry it, and there are five statuses
+(traced, declared, unsupported, pack_only, untraced). Code classifies each anchored item into six
+classes (classify): those five, or inconsistent, with why. `declared` holds only where code
+confirms that the figure declared insufficient_corpus_basis in some turn. Groundedness =
+(traced + declared) / all six classes, so a malformed item can lower it, never raise it.
 """
 
 import hashlib
@@ -40,15 +45,20 @@ GRADE = "soft"
 GROUNDEDNESS_METHOD = ("Claims split and verdicts given by a model; the Editor and the Detective "
                        "are one model, so a confirmed verdict is one judgement read twice. An "
                        "item the checks find inconsistent counts as not traced: a malformed item "
-                       "can lower this ratio, never raise it.")
-CLASSES = ("traced", "unsupported", "untraced", "inconsistent")  # 6f.3b
+                       "can lower this ratio, never raise it. A declared item (a statement of "
+                       "what a figure's writings do not show) counts as grounded only where code "
+                       "confirms that the figure itself declared insufficient corpus basis in a "
+                       "turn. A pack_only item (a supplied fact no figure said) counts against "
+                       "the ratio without being a fifth voice.")
+# 6f.3b: four; 7b.2: six. Grounded: traced and declared.
+CLASSES = ("traced", "declared", "unsupported", "pack_only", "untraced", "inconsistent")
 COMPARISON_LABEL = ("a weak signal: the Editor's audit and the Detective are one model, so "
                     "agreement is one judgement read twice")
 
 Kind = Literal["modern_knowledge", "own_biography", "panel_knowledge"]
 Confidence = Literal["low", "medium"]
 UsedAs = Literal["term", "argument", "not_used"]
-Status = Literal["traced", "unsupported", "untraced"]
+Status = Literal["traced", "declared", "unsupported", "pack_only", "untraced"]
 
 
 class _Model(BaseModel):
@@ -81,6 +91,7 @@ class LedgerItem(_Model):
     quote: str
     figure_id: str | None
     passages: list[str]
+    facts: list[str]  # 7b.2: supplied facts, by id
     reason: str
     status: Status
 
@@ -107,7 +118,8 @@ DETECTIVE_FORMAT = {
             "used_as": _enum(UsedAs.__args__), "quote": {"type": ["string", "null"]}})},
         "ledger": {"type": "array", "items": _obj({
             "quote": _S, "figure_id": {"type": ["string", "null"]},
-            "passages": {"type": "array", "items": _S}, "reason": _S,
+            "passages": {"type": "array", "items": _S},
+            "facts": {"type": "array", "items": _S}, "reason": _S,
             "status": _enum(Status.__args__)})},
     }),
 }
@@ -137,6 +149,45 @@ def parse_detective_output(message_texts: list[str]) -> DetectiveOutput:
     return valid[0]
 
 
+def load_stored_output_texts(message_texts: list[str]) -> list[str]:
+    """Stored Detective message texts, read for a re-score (7b.2): an output from before 7b.2 has
+    no `facts` on its ledger items, by definition none, so each gets `facts: []`. Only an output
+    whose ledger has no `facts` key at all is filled; one where every item has it passes
+    unchanged; a mixed one is refused. A text that is not a JSON object passes unchanged, for the
+    parser to judge. Used only on stored outputs (scripts.detective_plants --rescore), never by
+    the live parser, which stays strict."""
+    out = []
+    for text in message_texts:
+        try:
+            obj = json.loads(text)
+        except ValueError:
+            out.append(text)
+            continue
+        ledger = obj.get("ledger") if isinstance(obj, dict) else None
+        items = [x for x in ledger if isinstance(x, dict)] if isinstance(ledger, list) else []
+        has = [("facts" in x) for x in items]
+        if all(has):
+            out.append(text)
+            continue
+        if any(has):
+            raise ValueError(f"a stored Detective output with `facts` on {sum(has)} of "
+                             f"{len(has)} ledger items: mixed, refused")
+        obj["ledger"] = [_with_facts(x) if isinstance(x, dict) else x for x in ledger]
+        out.append(json.dumps(obj, ensure_ascii=False))
+    return out
+
+
+def _with_facts(item: dict[str, Any]) -> dict[str, Any]:
+    """The item with `facts: []` after `passages`, where LedgerItem puts it."""
+    out: dict[str, Any] = {}
+    for key, value in item.items():
+        out[key] = value
+        if key == "passages":
+            out["facts"] = []
+    out.setdefault("facts", [])
+    return out
+
+
 def anchored(quote: str | None, fields: list[str]) -> bool:
     """A quote copied from one field (never across two), after ring.normalise, of at least
     QUOTE_MIN_WORDS words and with no maximum (owner, 6f.3). Bridge and ledger quotes use this;
@@ -155,12 +206,18 @@ def check_detective_output(out: DetectiveOutput, doc: dict[str, Any]) -> dict[st
     by_figure: dict[str, list[str]] = {}
     for t in doc["turns"]:
         by_figure.setdefault(t["figure_id"], []).extend(flatten_said(t["said"]))
-    cited_and_opened = {}
+    cited_and_opened, facts_cited, declared = {}, {}, {}
     for f in doc["figures"]:
         fid = f["figure_id"]
-        cited = {p for t in doc["turns"] if t["figure_id"] == fid for p in t["cited"]}
+        mine = [t for t in doc["turns"] if t["figure_id"] == fid]
+        cited = {p for t in mine for p in t["cited"]}
         opened = {p["passage_id"] for p in f["passages_opened"]}
         cited_and_opened[fid] = cited & opened
+        facts_cited[fid] = {x for t in mine for x in t.get("cited_facts", [])}  # none at schema 1
+        # A turn's insufficiency fields are said exactly when its status is
+        # insufficient_corpus_basis (Contribution's rule), so their presence is the declaration.
+        declared[fid] = any("looked_for" in t["said"] or "not_found" in t["said"] for t in mine)
+    fact_ids = list((doc.get("facts") or {}).get("fact_ids", []))
     listed = [(f["figure_id"], e["round"], e["number"])
               for f in doc["figures"] for e in f["explanations"]]
     answer_strings = list(_strings(doc["answer"])) if doc.get("answer") else []
@@ -222,7 +279,7 @@ def check_detective_output(out: DetectiveOutput, doc: dict[str, Any]) -> dict[st
             notice("ledger", i, "quote not anchored in any one string of the answer (verbatim, "
                                 f"at least {QUOTE_MIN_WORDS} words)")
             continue
-        cls, why = classify(item, cited_and_opened)
+        cls, why = classify(item, cited_and_opened, facts_cited, declared, fact_ids)
         ledger.append({**item.model_dump(), "class": cls, "inconsistent_reason": why})
 
     return {"findings": findings, "bridges": bridges, "ledger": ledger, "notices": notices}
@@ -240,35 +297,73 @@ def _strings(value):
         yield value
 
 
-def classify(item: LedgerItem, cited_and_opened: dict[str, set[str]]) -> tuple[str, str | None]:
-    """(class, reason): traced (a figure, at least one passage, every passage cited and opened by
-    that figure), unsupported (a figure, no passages), untraced (no figure, no passages), or
-    inconsistent (anything else, with why). The class is code's; the model's status is kept."""
-    fid, passages = item.figure_id, item.passages
+def classify(item: LedgerItem, cited_and_opened: dict[str, set[str]],
+             facts_cited: dict[str, set[str]], declared: dict[str, bool],
+             fact_ids: list[str]) -> tuple[str, str | None]:
+    """(class, reason), from what the item lists and what the run shows (7b.2):
+
+        figure set, not in the run                    inconsistent
+        figure set: a passage it did not cite and open; a fact not in the pack's fact_ids
+        (even one the figure cited); a fact it did not cite (any turn)
+                                                      inconsistent
+        figure null: any passage; any fact not in the pack's fact_ids
+                                                      inconsistent
+        figure + passages or facts                    traced
+        figure + nothing                              declared, if the model said declared and
+                                                      the figure declared insufficient_corpus_basis
+                                                      in some turn (said declared without that:
+                                                      inconsistent); otherwise unsupported
+        no figure + facts                             pack_only
+        no figure + nothing                           untraced
+
+    and a model status that is not the shape is inconsistent. The class is code's; the model's
+    status is kept."""
+    fid, passages, facts = item.figure_id, item.passages, item.facts
     if fid is not None and fid not in cited_and_opened:
         return "inconsistent", f"{fid} is not a figure in this run"
     if fid is not None:
         outside = [p for p in passages if p not in cited_and_opened[fid]]
         if outside:
             return "inconsistent", f"passages not both cited and opened by {fid}: {outside}"
-    shape = ("traced" if fid is not None and passages else
-             "unsupported" if fid is not None else
-             "untraced" if not passages else None)
-    if shape is None:
-        return "inconsistent", "passages listed with no figure"
+        not_in_pack = [x for x in facts if x not in fact_ids]
+        if not_in_pack:
+            return "inconsistent", "; ".join(f"fact {x} is not in the pack" for x in not_in_pack)
+        uncited = [x for x in facts if x not in facts_cited.get(fid, set())]
+        if uncited:
+            return "inconsistent", f"facts not cited by {fid}: {uncited}"
+    else:
+        if passages:
+            return "inconsistent", "passages listed with no figure"
+        unknown = [x for x in facts if x not in fact_ids]
+        if unknown:
+            return "inconsistent", f"facts not in the pack: {unknown}"
+    if fid is not None:
+        if passages or facts:
+            shape = "traced"
+        elif item.status == "declared":
+            if not declared.get(fid, False):
+                return "inconsistent", (f"status declared but {fid} never declared "
+                                        "insufficient_corpus_basis")
+            shape = "declared"
+        else:
+            shape = "unsupported"
+    else:
+        shape = "pack_only" if facts else "untraced"
     if shape != item.status:
         return "inconsistent", (f"status {item.status} but the item's shape is {shape} "
-                                f"(figure {'set' if fid else 'null'}, {len(passages)} passage(s))")
+                                f"(figure {'set' if fid else 'null'}, {len(passages)} passage(s), "
+                                f"{len(facts)} fact(s))")
     return shape, None
 
 
 def groundedness(checked: dict[str, Any], doc: dict[str, Any], unanchored: int) -> dict[str, Any]:
-    """traced / (traced + unsupported + untraced + inconsistent) over anchored ledger items;
-    unanchored quotes are not claims and stand outside. Null when the answer is null or no item
-    is anchored."""
+    """(traced + declared) / all six classes, over anchored ledger items (7b.2); unanchored
+    quotes are not claims and stand outside. Null when the answer is null or no item is
+    anchored."""
     counts = {c: sum(1 for item in checked["ledger"] if item["class"] == c) for c in CLASSES}
     total = sum(counts.values())
-    ratio = None if doc.get("answer") is None or total == 0 else counts["traced"] / total
+    grounded = counts["traced"] + counts["declared"]
+    ratio = None if doc.get("answer") is None or total == 0 else grounded / total
     return {"ratio": None if ratio is None else round(ratio, 6), **counts,
             "anchored": total, "unanchored": unanchored, "method": GROUNDEDNESS_METHOD}
 

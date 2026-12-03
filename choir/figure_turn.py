@@ -9,8 +9,10 @@ alike. figure_bound records the pack's view hash (null without one). The Oracle 
 the lane's figure id. Whoever starts the turn records run-level facts such as the condition.
 
 The citation check and the Horizon reconciliation after the turn are set arithmetic over what was
-recorded — no model judges anything here. `condition` is the 3c prompt experiment: A without, B
-with, a block listing what the figure's own world understood where it touches on later things.
+recorded — no model judges anything here. From 7b.2 the check also records the turn's fact
+citations against the pack's fact_ids, and the reconciliation gives the pack its own channel.
+`condition` is the 3c prompt experiment: A without, B with, a block listing what the figure's own
+world understood where it touches on later things.
 """
 
 import asyncio
@@ -97,16 +99,22 @@ def fill_ring_prompt() -> str:
     )
 
 
-def citation_check(contribution, state, figure, extra_items: int) -> dict[str, Any]:
+def citation_check(contribution, state, figure, extra_items: int,
+                   fact_ids: list[str] | None) -> dict[str, Any]:
     """What was cited vs opened vs surfaced. Lists in corpus order; unknown ids last.
 
     Two flags for the Editor, recorded, never raised (J10, K9): an insufficiency declared with no
     search this turn, and a grounded answer that cites nothing.
+
+    Fact citations (7b.2), recorded signals like cited_not_opened, never a failure or a repair:
+    the ids cited, in citation order; those not among fact_ids (a gap's id G1 is never one); and
+    whether any fact was cited in a run with no pack (fact_ids None).
     """
     position = figure["position"]
     cited = list(dict.fromkeys(c.passage_id for c in contribution.citations))
     opened = list(dict.fromkeys(o["passage_id"] for o in state["opens"]))
     sources = state["surfaced_sources"]
+    facts_cited = list(dict.fromkeys(c.fact_id for c in contribution.fact_citations))
 
     def ordered(ids):
         ids = set(ids)
@@ -122,6 +130,9 @@ def citation_check(contribution, state, figure, extra_items: int) -> dict[str, A
         "cited_sources": {i: sources.get(i, []) for i in ordered(cited)},
         # Only the vector path ever surfaced it this turn: lexical search never did.
         "cited_semantic_only": ordered(i for i in cited if sources.get(i) == ["semantic_only"]),
+        "fact_citations": facts_cited,
+        "fact_citations_unknown": [i for i in facts_cited if i not in (fact_ids or [])],
+        "fact_citations_without_pack": bool(facts_cited) and fact_ids is None,
         "extra_message_items": extra_items,
         "declared_without_search": (contribution.status == "insufficient_corpus_basis"
                                     and not state["searches"]),
@@ -220,9 +231,10 @@ def _bind(lane, figure, model, ctx, condition, load_ms, pack, round=None, **orac
 
 def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, turn_state,
             oracle_state, key, round=None, transcript=(), prior_bridges=(),
-            pack_view=None) -> dict[str, Any]:
+            pack=None) -> dict[str, Any]:
     """After a valid turn: the citation check, the reconciliation, and the result."""
-    check = citation_check(turn, turn_state(), figure, extra_items)
+    check = citation_check(turn, turn_state(), figure, extra_items,
+                           pack.fact_ids if pack else None)
     lane.emit("citation_check", ROLE, check, round=round)
 
     state, requests = turn_state(), oracle_state()
@@ -230,7 +242,7 @@ def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, t
     opened = [(pid, chunks[pid]) for pid in dict.fromkeys(o["passage_id"] for o in state["opens"])]
     reconciliation = reconcile(turn, question, requests, opened, ctx["compiled"],
                                transcript=transcript, prior_bridges=prior_bridges,
-                               fact_pack_view=pack_view)  # the pack counts as the question
+                               fact_pack_view=pack.view_text if pack else None)  # its own channel
     lane.emit("horizon_reconciliation", ROLE, {"condition": condition, **reconciliation},
               round=round)
 
@@ -306,8 +318,7 @@ async def figure_turn(
     lane.emit("contribution", ROLE, {
         "contribution": contribution.model_dump(), "stop_reason": result.stop_reason})
     return _settle(lane, contribution, result, figure, ctx, question, condition, extra_items,
-                   turn_state, oracle_state, "contribution",
-                   pack_view=pack.view_text if pack else None)
+                   turn_state, oracle_state, "contribution", pack=pack)
 
 
 async def ring_figure_turn(
@@ -366,4 +377,4 @@ async def ring_figure_turn(
                                   "stop_reason": result.stop_reason}, round=r)
     return _settle(lane, turn, result, figure, ctx, question, condition, extra_items, turn_state,
                    oracle_state, "turn", round=r, transcript=view.transcript_channels,
-                   prior_bridges=view.carried, pack_view=pack.view_text if pack else None)
+                   prior_bridges=view.carried, pack=pack)

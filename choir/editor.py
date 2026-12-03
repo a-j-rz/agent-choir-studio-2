@@ -19,6 +19,14 @@ into one RingEditorOutput and runs every check on it, so a split arm's trace rea
 trace downstream. The audit may instead be reused, byte for byte, from another trace on the same
 input (audit_from): one variable at a time.
 
+Schema 2, input and output, both Editors (7b.2): the input gains a `facts` block after
+`question` (the pack's view text, exactly as the figures saw it, and its fact ids; null without a
+pack), and each figure's record carries its fact citations (per turn in the ring); the synthesis
+gains `fact_references` after `modern_references`, held by check 13 to facts in the pack that the
+named figure cited. The split Editor stays on output schema 1 (SynthesisV1, RingEditorOutputV1):
+its prompts are 6e's, frozen, and ask for no fact references. Stored schema 1 outputs are read
+with the V1 models (stored_output_model).
+
 The input is the point where probabilistic contributions become a fixed document: 5d re-runs the
 same bytes offline. Code checks the structured lists (cast, cited passages, received bridges,
 would_reject, degraded state), never the prose. Any failure is an Editor failure and fails the
@@ -33,6 +41,7 @@ from typing import Any, Callable, Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from choir.ring_turn import load_stored_turn
 from core.config import RoleConfig, role_config
 from core.llm import call_model
 from core.trace import RunTrace
@@ -44,8 +53,8 @@ RING_AUDIT_PROMPT = ROOT / "prompts" / "editor_ring_audit.md"
 RING_SYNTHESIS_PROMPT = ROOT / "prompts" / "editor_ring_synthesis.md"
 MAX_ROUND_TRIPS = 1
 ROLE = "editor"
-INPUT_SCHEMA_VERSION = 1
-RING_INPUT_SCHEMA_VERSION = 1
+INPUT_SCHEMA_VERSION = 2  # 2: the facts block (7b.2)
+RING_INPUT_SCHEMA_VERSION = 2  # 2: the facts block (7b.2)
 ANSWERED = ("bridged", "cannot_bridge")
 
 AnswerClass = Literal["answered", "answered_neighbour", "declined_on_evidence", "over_declared",
@@ -131,7 +140,14 @@ class ModernReference(_Model):
     used_for: str
 
 
-class Synthesis(_Model):
+class FactReference(_Model):
+    figure_id: str
+    fact_id: str
+    used_for: str
+
+
+class SynthesisV1(_Model):
+    """Output schema 1: every output before 7b.2, and the split Editor's (6e) still."""
     rationale: str
     disposition: Disposition
     answer: str
@@ -143,8 +159,28 @@ class Synthesis(_Model):
     missing_perspective: str | None
 
 
+class Synthesis(_Model):
+    """Output schema 2 (7b.2): schema 1 with fact_references after modern_references."""
+    rationale: str
+    disposition: Disposition
+    answer: str
+    convergence: list[Point]
+    unresolved: list[UnresolvedPoint]
+    historical_citations: list[HistoricalCitation]
+    modern_references: list[ModernReference]
+    fact_references: list[FactReference]
+    what_would_change: list[str]
+    missing_perspective: str | None
+
+
+class EditorOutputV1(_Model):
+    schema_version: Literal[1] = 1
+    audit: Audit
+    synthesis: SynthesisV1
+
+
 class EditorOutput(_Model):
-    schema_version: Literal[1] = 1  # added by our code; the model never writes it
+    schema_version: Literal[2] = 2  # added by our code; the model never writes it
     audit: Audit
     synthesis: Synthesis
 
@@ -172,10 +208,23 @@ class RingAudit(_Model):
     topology: Topology
 
 
+class RingEditorOutputV1(_Model):
+    schema_version: Literal[1] = 1  # the split Editor's assembled output (6e), and stored ones
+    audit: RingAudit
+    synthesis: SynthesisV1
+
+
 class RingEditorOutput(_Model):
-    schema_version: Literal[1] = 1  # added by our code; the model never writes it
+    schema_version: Literal[2] = 2  # added by our code; the model never writes it
     audit: RingAudit
     synthesis: Synthesis
+
+
+def stored_output_model(topology: str, schema_version: int) -> type[BaseModel]:
+    """The model a stored editor_output.json's `parsed` reads with, by its own schema_version."""
+    return {("hub_and_spoke", 1): EditorOutputV1, ("hub_and_spoke", 2): EditorOutput,
+            ("token_ring", 1): RingEditorOutputV1,
+            ("token_ring", 2): RingEditorOutput}[(topology, schema_version)]
 
 
 def _obj(properties: dict[str, Any]) -> dict[str, Any]:
@@ -222,6 +271,8 @@ EDITOR_FORMAT = {
                 "figure_id": _S, "passage_id": _S, "supports": _S})},
             "modern_references": {"type": "array", "items": _obj({
                 "figure_id": _S, "bridge_number": {"type": "integer"}, "used_for": _S})},
+            "fact_references": {"type": "array", "items": _obj({
+                "figure_id": _S, "fact_id": _S, "used_for": _S})},
             "what_would_change": {"type": "array", "items": _S},
             "missing_perspective": {"type": ["string", "null"]},
         }),
@@ -267,6 +318,19 @@ EDITOR_RING_FORMAT = _ring_format()
 _drift(EDITOR_RING_FORMAT["schema"], RingEditorOutput)
 
 
+def _schema_1(fmt: dict[str, Any]) -> dict[str, Any]:
+    """A format as it was at output schema 1: the synthesis without fact_references."""
+    fmt = copy.deepcopy(fmt)
+    synthesis = fmt["schema"]["properties"]["synthesis"]
+    del synthesis["properties"]["fact_references"]
+    synthesis["required"] = list(synthesis["properties"])
+    return fmt
+
+
+EDITOR_RING_FORMAT_V1 = _schema_1(EDITOR_RING_FORMAT)  # the split's parts are read from it
+_drift(EDITOR_RING_FORMAT_V1["schema"], RingEditorOutputV1)
+
+
 class EditorSpec(NamedTuple):
     """What differs between the two Editors' calls."""
     prompt: Path
@@ -279,18 +343,19 @@ RING_SPEC = EditorSpec(RING_PROMPT, EDITOR_RING_FORMAT, RingEditorOutput)
 
 
 def _part_format(name: str, part: str) -> dict[str, Any]:
-    """One part of EDITOR_RING_FORMAT as a format of its own. The schema is the one call's own
-    object, by reference, never a copy: the split cannot ask for a different shape (6e)."""
+    """One part of EDITOR_RING_FORMAT_V1 as a format of its own. The schema is the 6e one call's
+    own object, by reference, never a copy: the split cannot ask for a different shape (6e). It
+    stays on output schema 1 (7b.2): its prompts are 6e's and ask for no fact references."""
     return {"type": "json_schema", "name": name, "strict": True,
-            "schema": EDITOR_RING_FORMAT["schema"]["properties"][part]}
+            "schema": EDITOR_RING_FORMAT_V1["schema"]["properties"][part]}
 
 
 EDITOR_RING_AUDIT_FORMAT = _part_format("editor_ring_audit", "audit")
 EDITOR_RING_SYNTHESIS_FORMAT = _part_format("editor_ring_synthesis", "synthesis")
 _drift(EDITOR_RING_AUDIT_FORMAT["schema"], RingAudit, skip=())
-_drift(EDITOR_RING_SYNTHESIS_FORMAT["schema"], Synthesis, skip=())
+_drift(EDITOR_RING_SYNTHESIS_FORMAT["schema"], SynthesisV1, skip=())
 RING_AUDIT_SPEC = EditorSpec(RING_AUDIT_PROMPT, EDITOR_RING_AUDIT_FORMAT, RingAudit)
-RING_SYNTHESIS_SPEC = EditorSpec(RING_SYNTHESIS_PROMPT, EDITOR_RING_SYNTHESIS_FORMAT, Synthesis)
+RING_SYNTHESIS_SPEC = EditorSpec(RING_SYNTHESIS_PROMPT, EDITOR_RING_SYNTHESIS_FORMAT, SynthesisV1)
 
 
 def load_prompt(path: Path = PROMPT) -> tuple[str, str]:
@@ -306,7 +371,8 @@ def compile_editor_input(choir_input, record, baseline: dict[str, Any],
     """The Editor's whole input, built deterministically. Keys are written in a fixed order.
 
     Never included: passages opened but not cited, reconciliation or leakage flags, candidate
-    lists, prompts, anything from another run.
+    lists, prompts, anything from another run; from the pack, anything but its view text and
+    fact ids (no URL, extract, tier_reason, rejected claim or gap search record).
     """
     figures = []
     for entry in baseline["figures"]:
@@ -331,7 +397,8 @@ def compile_editor_input(choir_input, record, baseline: dict[str, Any],
             else:
                 explanations.append({"number": b["number"], "concept": b["concept"],
                                      "unanswered": True})
-        block.update({"contribution": entry["contribution"], "check_flags": entry["check_flags"],
+        contribution = load_stored_turn("contribution", entry["contribution"]).model_dump()
+        block.update({"contribution": contribution, "check_flags": entry["check_flags"],
                       "search_queries": entry["search_queries"], "cited_passages": cited,
                       "modern_explanations": explanations})
         figures.append(block)
@@ -339,6 +406,7 @@ def compile_editor_input(choir_input, record, baseline: dict[str, Any],
     return {
         "schema_version": INPUT_SCHEMA_VERSION,
         "question": _question_block(choir_input, record),
+        "facts": facts_block(choir_input),
         "host": _host_block(record, baseline["cast"]),
         "figures": figures,
     }
@@ -353,6 +421,15 @@ def _question_block(choir_input, record) -> dict[str, Any]:
                       "clarification": (record.clarification.model_dump()
                                         if record.clarification else None)},
     }
+
+
+def facts_block(choir_input) -> dict[str, Any] | None:
+    """The pack as both Editors and the Detective receive it (7b.2): the view text exactly as
+    every figure saw it, and its fact ids; None without a pack. Nothing else of the pack."""
+    pack = choir_input.fact_pack
+    if pack is None:
+        return None
+    return {"view_text": pack.view_text, "fact_ids": list(pack.fact_ids)}
 
 
 def _host_block(record, cast: list[str]) -> dict[str, Any]:
@@ -441,7 +518,9 @@ def compile_ring_editor_input(choir_input, record, ring: dict[str, Any],
             item: dict[str, Any] = {"seat": t["seat"], "figure_id": t["figure_id"],
                                     "outcome": t["outcome"]}
             if t["outcome"] == "contributed":
-                body = {k: v for k, v in t["turn"].items() if k != "schema_version"}
+                turn = load_stored_turn("contribution" if rnd["round"] == 1 else "ring_turn",
+                                        t["turn"])
+                body = {k: v for k, v in turn.model_dump().items() if k != "schema_version"}
                 item["turn"] = body
                 if rnd["round"] > 1:
                     item["registry"] = _turn_outcomes(body, t["notices"], rnd["round"], t["seat"],
@@ -458,6 +537,7 @@ def compile_ring_editor_input(choir_input, record, ring: dict[str, Any],
     return {
         "schema_version": RING_INPUT_SCHEMA_VERSION,
         "question": _question_block(choir_input, record),
+        "facts": facts_block(choir_input),
         "host": _host_block(record, cast),
         "figures": figures,
         "ring": {
@@ -532,27 +612,45 @@ def parse_editor_output(message_texts: list[str], model: type[BaseModel] = Edito
     return valid[0]
 
 
-def check_editor_output(out: EditorOutput, baseline: dict[str, Any], would_reject: list[str],
-                        degraded: bool) -> list[str]:
-    """Every check runs; every violation is returned, each named by its check number."""
-    cast = list(baseline["cast"])
+def hub_check_facts(baseline: dict[str, Any], fact_ids: list[str]) -> dict[str, Any]:
+    """What the hub Editor's checks compare against, from baseline.json: per figure, any
+    contribution, the passages it cited, the bridged answers it received and (7b.2) the facts it
+    cited; plus the pack's fact_ids, as the Editor's input showed them."""
     entries = {f["figure_id"]: f for f in baseline["figures"]}
     contributed = {fid for fid, f in entries.items() if f["outcome"] == "contributed"}
-    cited = {fid: set(f.get("cited", [])) for fid, f in entries.items()}
-    bridged = {fid: {b["number"] for b in f.get("oracle_bridges", [])
-                     if b["returned"].get("status") == "bridged"} for fid, f in entries.items()}
-    return _common_checks(out, cast, contributed, cited, bridged, would_reject, degraded)
+    return {
+        "cast": list(baseline["cast"]), "contributed": contributed,
+        "cited": {fid: set(f.get("cited", [])) for fid, f in entries.items()},
+        "bridged": {fid: {b["number"] for b in f.get("oracle_bridges", [])
+                          if b["returned"].get("status") == "bridged"}
+                    for fid, f in entries.items()},
+        "facts_cited": {fid: {c.fact_id for c in load_stored_turn(
+                            "contribution", entries[fid]["contribution"]).fact_citations}
+                        for fid in contributed},
+        "fact_ids": list(fact_ids)}
 
 
-def ring_check_facts(ring: dict[str, Any]) -> dict[str, Any]:
+def check_editor_output(out: EditorOutput, baseline: dict[str, Any], would_reject: list[str],
+                        degraded: bool, fact_ids: list[str]) -> list[str]:
+    """Every check runs; every violation is returned, each named by its check number: 1–10,
+    then 13 (7b.2)."""
+    f = hub_check_facts(baseline, fact_ids)
+    return (_common_checks(out, f["cast"], f["contributed"], f["cited"], f["bridged"],
+                           would_reject, degraded)
+            + _fact_reference_checks(out, f["facts_cited"], f["fact_ids"]))
+
+
+def ring_check_facts(ring: dict[str, Any], fact_ids: list[str]) -> dict[str, Any]:
     """What the ring Editor's checks compare against, from ring.json (the run's own record), as
     hub-and-spoke's come from baseline.json: per figure, any contribution, the passages cited in
-    any round, the bridged answers received in any round, and whether it took a ring turn."""
+    any round, the bridged answers received in any round, whether it took a ring turn, and (7b.2)
+    the facts it cited in any round; plus the pack's fact_ids, as the Editor's input showed them."""
     cast = list(ring["cast"])
     contributed: set[str] = set()
     ring_turns: set[str] = set()
     cited: dict[str, set[str]] = {fid: set() for fid in cast}
     bridged: dict[str, set[int]] = {fid: set() for fid in cast}
+    facts_cited: dict[str, set[str]] = {fid: set() for fid in cast}
     for rnd in ring["rounds"]:
         for t in rnd["turns"]:
             if t["outcome"] != "contributed":
@@ -561,15 +659,19 @@ def ring_check_facts(ring: dict[str, Any]) -> dict[str, Any]:
             contributed.add(fid)
             cited[fid] |= set(t["cited"])
             bridged[fid] |= {o["number"] for o in t["oracle"] if o["outcome"] == "bridged"}
+            turn = load_stored_turn("contribution" if rnd["round"] == 1 else "ring_turn",
+                                    t["turn"])
+            facts_cited[fid] |= {c.fact_id for c in turn.fact_citations}
             if rnd["round"] > 1:
                 ring_turns.add(fid)
     return {"cast": cast, "contributed": contributed, "cited": cited, "bridged": bridged,
-            "ring_turns": ring_turns, "degraded": ring["outcome"] == "degraded"}
+            "ring_turns": ring_turns, "degraded": ring["outcome"] == "degraded",
+            "facts_cited": facts_cited, "fact_ids": list(fact_ids)}
 
 
-def check_ring_editor_output(out: RingEditorOutput, facts: dict[str, Any],
+def check_ring_editor_output(out: RingEditorOutput | RingEditorOutputV1, facts: dict[str, Any],
                              would_reject: list[str]) -> list[str]:
-    """Checks 1–10 as hub-and-spoke's, over every round; then 11 and 12 (L8)."""
+    """Checks 1–10 as hub-and-spoke's, over every round; then 11 and 12 (L8); then 13 (7b.2)."""
     v = _common_checks(out, facts["cast"], facts["contributed"], facts["cited"],
                        facts["bridged"], would_reject, facts["degraded"])
     for f in out.audit.figures:  # 11
@@ -580,6 +682,21 @@ def check_ring_editor_output(out: RingEditorOutput, facts: dict[str, Any],
                      f"{'took' if took else 'took no'} turn after round 1")
     if out.audit.topology.value not in TopologyValue.__args__:  # 12 (also enforced by the schema)
         v.append(f"check 12: topology value {out.audit.topology.value!r} is not a locked label")
+    return v + _fact_reference_checks(out, facts["facts_cited"], facts["fact_ids"])
+
+
+def _fact_reference_checks(out, facts_cited: dict[str, set[str]],
+                           fact_ids: list[str]) -> list[str]:
+    """Check 13 (7b.2): each fact_references item names a fact id in the pack, and one its
+    figure cited (in any turn). A schema 1 synthesis (the split Editor's) has none."""
+    v = []
+    for r in getattr(out.synthesis, "fact_references", ()):
+        if r.fact_id not in fact_ids:
+            v.append(f"check 13: fact reference {r.figure_id}/{r.fact_id} is not a fact in the "
+                     "pack")
+        if r.fact_id not in facts_cited.get(r.figure_id, set()):
+            v.append(f"check 13: fact reference {r.figure_id}/{r.fact_id} is not a fact that "
+                     "figure cited")
     return v
 
 
@@ -648,7 +765,7 @@ async def run_editor(trace: RunTrace, choir_input, record, choir_result, names: 
     # Exactly what was written is what is sent: read back, never rebuilt.
     sent = (trace.dir / input_file).read_text(encoding="utf-8")
     return await call_editor(trace, sent, input_sha, baseline, list(record.cast.would_reject),
-                             degraded)
+                             degraded, _fact_ids(choir_input))
 
 
 async def run_ring_editor(trace: RunTrace, choir_input, record, ring_result,
@@ -659,18 +776,24 @@ async def run_ring_editor(trace: RunTrace, choir_input, record, ring_result,
     input_file, input_sha = trace.write_editor_input(serialise(editor_input))
     trace.emit("editor_input", ROLE, {"file": input_file, "sha256": input_sha})
     sent = (trace.dir / input_file).read_text(encoding="utf-8")  # read back, never rebuilt
-    return await call_ring_editor(trace, sent, input_sha, ring_check_facts(ring),
+    return await call_ring_editor(trace, sent, input_sha,
+                                  ring_check_facts(ring, _fact_ids(choir_input)),
                                   list(record.cast.would_reject))
 
 
+def _fact_ids(choir_input) -> list[str]:
+    return list(choir_input.fact_pack.fact_ids) if choir_input.fact_pack else []
+
+
 async def call_editor(trace: RunTrace, sent: str, input_sha: str, baseline: dict[str, Any],
-                      would_reject: list[str], degraded: bool,
+                      would_reject: list[str], degraded: bool, fact_ids: list[str],
                       config: RoleConfig | None = None) -> dict[str, Any]:
     """Send one frozen hub-and-spoke input (`sent`, already written to the trace) to the Editor;
     record and check. Returns the disposition; raises EditorInvalid. run_editor and the replay
     use it. `config` overrides the Editor's model and effort (the replay's model test)."""
     return await _call(trace, sent, input_sha, HUB_SPEC,
-                       lambda out: check_editor_output(out, baseline, would_reject, degraded),
+                       lambda out: check_editor_output(out, baseline, would_reject, degraded,
+                                                       fact_ids),
                        config)
 
 
@@ -813,9 +936,10 @@ async def call_ring_editor_split(trace: RunTrace, sent: str, input_sha: str,
        its SHA-256; if it fails, recorded and raised, with no synthesis call. Or, with
        audit_from, no call: the source's audit bytes, verified (load_audit_from), copied as is.
     2. Synthesis: one user message, two input-text parts: `sent` unchanged, then the audit as
-       serialise writes it; both parts' SHA-256 in editor_synthesis_bound. Parsed as Synthesis.
-    3. Assembled into a RingEditorOutput, every check run, written as editor_output.json with
-       the editor_output event, exactly as the one call does. Raises EditorInvalid.
+       serialise writes it; both parts' SHA-256 in editor_synthesis_bound. Parsed as SynthesisV1.
+    3. Assembled into a RingEditorOutputV1 (output schema 1: the split is 6e's), every check
+       run, written as editor_output.json with the editor_output event, exactly as the one call
+       does. Raises EditorInvalid.
     """
     if audit_from is not None and audit_config is not None:
         raise ValueError("audit_from reuses an audit; an audit config would never be used")
@@ -854,8 +978,8 @@ async def call_ring_editor_split(trace: RunTrace, sent: str, input_sha: str,
         [{"type": "input_text", "text": part} for part in parts],
         {"input_sha256": input_sha, "audit_output_sha256": audit_sha,
          "parts_sha256": [_sha(part) for part in parts]})
-    synthesis, errors = _parse_part(texts, call_error, Synthesis)
-    out = RingEditorOutput(audit=audit, synthesis=synthesis) if synthesis is not None else None
+    synthesis, errors = _parse_part(texts, call_error, SynthesisV1)
+    out = RingEditorOutputV1(audit=audit, synthesis=synthesis) if synthesis is not None else None
     violations = check_ring_editor_output(out, facts, would_reject) if out is not None else []
     valid = out is not None and not violations
 

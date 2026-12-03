@@ -13,7 +13,8 @@ id, trace path or prompt hash). key.json beside it maps label → source run id,
 script prints the packet path and the key file's SHA-256 (the seal), never the key.
 
 6e (Decisions L11): an arm may be a token-ring output (RingEditorOutput, chosen by the input's
-topology) and one-call or split (an editor_split event). The key records per arm its shape
+topology; from 7b.2 the V1 or V2 model by the output's own schema_version) and one-call or split
+(an editor_split event). The key records per arm its shape
 (one_call or split), each call's model and effort, and audit_from. --synthesis-only, required
 for ring packets, shows the question, the answer criterion and each label's synthesis fields in
 schema order, and nothing else: no audit (two split arms may share one, which would name them).
@@ -30,7 +31,7 @@ import sys
 
 from pydantic import BaseModel
 
-from choir.editor import EditorOutput, RingEditorOutput
+from choir.editor import stored_output_model
 from core.trace import TRACES_DIR
 
 
@@ -66,7 +67,7 @@ def load_arm(trace_dir: Path) -> dict:
         raise ValueError(f"{trace_dir.name}: editor_output.json has no parsed output")
     editor_input = json.loads((trace_dir / input_event["file"]).read_text(encoding="utf-8"))
     topology = editor_input["host"]["scoring"]["topology"]
-    model = RingEditorOutput if topology == "token_ring" else EditorOutput
+    model = stored_output_model(topology, parsed["schema_version"])  # 7b.2: schema 1 or 2
     return {"run_id": trace_dir.name, "input_sha256": input_event["sha256"],
             "question": editor_input["question"], "topology": topology,
             "output": model.model_validate(parsed),

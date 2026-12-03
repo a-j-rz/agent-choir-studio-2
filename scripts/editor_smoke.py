@@ -74,9 +74,11 @@ async def one_run(label, scenario_kwargs):
         baseline = json.loads((run_dir / "baseline.json").read_text())
         record = next(e.payload for e in events if e.type == "host_decision_record")
         out = editor.EditorOutput.model_validate(parsed)
+        sent = json.loads((run_dir / "editor_input.json").read_text(encoding="utf-8"))
         violations = editor.check_editor_output(
             out, baseline, record["cast"]["would_reject"],
-            degraded=baseline["run_outcome"] == "degraded")
+            degraded=baseline["run_outcome"] == "degraded",
+            fact_ids=(sent.get("facts") or {}).get("fact_ids", []))
         print("checks:\n" + check_table(violations))
         print(f"disposition: {out.synthesis.disposition}")
     print("full output (verbatim message texts):")
@@ -104,9 +106,11 @@ async def override_case() -> bool:
     async def body(trace):
         input_file, input_sha = trace.write_editor_input(text)
         sent = (trace.dir / input_file).read_text(encoding="utf-8")
+        fact_ids = (json.loads(sent).get("facts") or {}).get("fact_ids", [])
         return await editor.call_editor(trace, sent, input_sha, baseline,
                                         record["cast"]["would_reject"],
-                                        baseline["run_outcome"] == "degraded", config=config)
+                                        baseline["run_outcome"] == "degraded", fact_ids,
+                                        config=config)
     replayed, error = [], None
     try:
         async for event in relay(body, "editor_smoke: config override (5d)", render=lambda e: e):

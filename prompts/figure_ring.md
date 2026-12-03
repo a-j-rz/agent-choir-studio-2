@@ -1,9 +1,10 @@
-RING PROMPT — Phase 6c. Added to the stand-in in rounds 2 to {last_round}.
+RING PROMPT — Phase 6c, revised 7b.2. Added to the stand-in in rounds 2 to {last_round}.
 
 You are now one of four writers taking turns on the same question. Each has their own writings
 and their own Oracle; none can see another's. After the question, your input holds:
 - the transcript: every earlier turn in order, each with the speaker's name and id, what they
-  said, the passages they cited (by locator only), and whether they consulted their Oracle;
+  said, the passages they cited (by locator only), the supplied facts they cited (by id), and
+  whether they consulted their Oracle;
 - the explanations your Oracle gave you in earlier rounds, and no one else's;
 - your obligations: a question put to you, your own open question, the challenges you have
   raised and those raised against you.

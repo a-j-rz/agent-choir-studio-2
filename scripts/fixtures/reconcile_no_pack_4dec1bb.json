@@ -1,0 +1,388 @@
+{
+  "recorded_at": "4dec1bb",
+  "horizon": "marcus_aurelius",
+  "horizon_sources_sha256": "46b0b3d4787e86ef69280cd3f60401f6005c8cde1adacf1f3d43f571911f4019",
+  "turn": {
+    "status": "grounded",
+    "position": "Caffeine and coffee are small things; burnout is the mind's own affair.",
+    "reasoning": "An anxiety disorder, as it was explained to me, is a passing fear grown fixed. Even an artificial intelligence could not rule a mind that will not rule itself. A central bank is no master of the soul.",
+    "citations": [
+      {
+        "passage_id": "ma-02-001",
+        "supports": "the ruling faculty; the app of habit"
+      }
+    ],
+    "extrapolation": [
+      "The cell phone of the question is a distraction like any other."
+    ],
+    "insufficiency": null
+  },
+  "cases": {
+    "hub": {
+      "input": {
+        "question": "Should someone with burnout give up caffeine?",
+        "oracle_requests": [
+          {
+            "number": 1,
+            "outcome": "bridged",
+            "concept": "anxiety disorder",
+            "answer": {
+              "explanation": "An anxiety disorder is a lasting state of fear."
+            },
+            "lookup": {
+              "kind": "mapped"
+            }
+          },
+          {
+            "number": 2,
+            "outcome": "refused",
+            "concept": "the question",
+            "lookup": null
+          }
+        ],
+        "opened": [
+          [
+            "ma-02-001",
+            "Remember that coffee is but a bean; the ruling faculty is yours."
+          ]
+        ],
+        "transcript": [],
+        "prior_bridges": []
+      },
+      "output": {
+        "hits": [
+          {
+            "stems": [
+              "caffein"
+            ],
+            "matched_surface": "caffeine",
+            "lineages": [
+              "stimulant_drinks"
+            ],
+            "start_token": 0,
+            "channels": [
+              "question"
+            ]
+          },
+          {
+            "stems": [
+              "coffe"
+            ],
+            "matched_surface": "coffee",
+            "lineages": [
+              "stimulant_drinks"
+            ],
+            "start_token": 2,
+            "channels": [
+              "passage:ma-02-001"
+            ]
+          },
+          {
+            "stems": [
+              "burnout"
+            ],
+            "matched_surface": "burnout",
+            "lineages": [
+              "stress"
+            ],
+            "start_token": 6,
+            "channels": [
+              "question"
+            ]
+          },
+          {
+            "stems": [
+              "anxieti",
+              "disord"
+            ],
+            "matched_surface": "anxiety disorder",
+            "lineages": [
+              "mental_disorder"
+            ],
+            "start_token": 13,
+            "channels": [
+              "oracle:1"
+            ]
+          },
+          {
+            "stems": [
+              "artifici",
+              "intellig"
+            ],
+            "matched_surface": "artificial intelligence",
+            "lineages": [
+              "machine_intelligence"
+            ],
+            "start_token": 29,
+            "channels": []
+          },
+          {
+            "stems": [
+              "central",
+              "bank"
+            ],
+            "matched_surface": "central bank",
+            "lineages": [
+              "interest_on_loans"
+            ],
+            "start_token": 42,
+            "channels": []
+          },
+          {
+            "stems": [
+              "cell",
+              "phone"
+            ],
+            "matched_surface": "cell phone",
+            "lineages": [
+              "messages_at_distance"
+            ],
+            "start_token": 51,
+            "channels": []
+          },
+          {
+            "stems": [
+              "app"
+            ],
+            "matched_surface": "app",
+            "lineages": [
+              "messages_at_distance"
+            ],
+            "start_token": 66,
+            "channels": []
+          }
+        ],
+        "unbridged": [
+          {
+            "stems": [
+              "artifici",
+              "intellig"
+            ],
+            "matched_surface": "artificial intelligence",
+            "lineages": [
+              "machine_intelligence"
+            ],
+            "start_token": 29,
+            "channels": []
+          },
+          {
+            "stems": [
+              "central",
+              "bank"
+            ],
+            "matched_surface": "central bank",
+            "lineages": [
+              "interest_on_loans"
+            ],
+            "start_token": 42,
+            "channels": []
+          },
+          {
+            "stems": [
+              "cell",
+              "phone"
+            ],
+            "matched_surface": "cell phone",
+            "lineages": [
+              "messages_at_distance"
+            ],
+            "start_token": 51,
+            "channels": []
+          },
+          {
+            "stems": [
+              "app"
+            ],
+            "matched_surface": "app",
+            "lineages": [
+              "messages_at_distance"
+            ],
+            "start_token": 66,
+            "channels": []
+          }
+        ],
+        "bridges_unused": [],
+        "uptake": {
+          "1": [
+            "anxiety disorder"
+          ]
+        },
+        "horizon_gaps": [],
+        "method": "Term matching by stem, on mapped lineages only. Markers (old words in new senses) are not checked. Absence of unbridged hits is not evidence of clean reasoning."
+      }
+    },
+    "ring": {
+      "input": {
+        "question": "Should someone with burnout give up caffeine?",
+        "oracle_requests": [],
+        "opened": [],
+        "transcript": [
+          [
+            "turn:1.2:plato",
+            "The cell phone and the central bank are new things."
+          ]
+        ],
+        "prior_bridges": [
+          {
+            "round": 1,
+            "number": 1,
+            "outcome": "bridged",
+            "concept": "anxiety disorder",
+            "answer": {
+              "explanation": "An anxiety disorder is a lasting state of fear."
+            },
+            "lookup": {
+              "kind": "mapped"
+            }
+          }
+        ]
+      },
+      "output": {
+        "hits": [
+          {
+            "stems": [
+              "caffein"
+            ],
+            "matched_surface": "caffeine",
+            "lineages": [
+              "stimulant_drinks"
+            ],
+            "start_token": 0,
+            "channels": [
+              "question"
+            ]
+          },
+          {
+            "stems": [
+              "coffe"
+            ],
+            "matched_surface": "coffee",
+            "lineages": [
+              "stimulant_drinks"
+            ],
+            "start_token": 2,
+            "channels": []
+          },
+          {
+            "stems": [
+              "burnout"
+            ],
+            "matched_surface": "burnout",
+            "lineages": [
+              "stress"
+            ],
+            "start_token": 6,
+            "channels": [
+              "question"
+            ]
+          },
+          {
+            "stems": [
+              "anxieti",
+              "disord"
+            ],
+            "matched_surface": "anxiety disorder",
+            "lineages": [
+              "mental_disorder"
+            ],
+            "start_token": 13,
+            "channels": [
+              "oracle:1.1"
+            ]
+          },
+          {
+            "stems": [
+              "artifici",
+              "intellig"
+            ],
+            "matched_surface": "artificial intelligence",
+            "lineages": [
+              "machine_intelligence"
+            ],
+            "start_token": 29,
+            "channels": []
+          },
+          {
+            "stems": [
+              "central",
+              "bank"
+            ],
+            "matched_surface": "central bank",
+            "lineages": [
+              "interest_on_loans"
+            ],
+            "start_token": 42,
+            "channels": [
+              "turn:1.2:plato"
+            ]
+          },
+          {
+            "stems": [
+              "cell",
+              "phone"
+            ],
+            "matched_surface": "cell phone",
+            "lineages": [
+              "messages_at_distance"
+            ],
+            "start_token": 51,
+            "channels": [
+              "turn:1.2:plato"
+            ]
+          },
+          {
+            "stems": [
+              "app"
+            ],
+            "matched_surface": "app",
+            "lineages": [
+              "messages_at_distance"
+            ],
+            "start_token": 66,
+            "channels": []
+          }
+        ],
+        "unbridged": [
+          {
+            "stems": [
+              "coffe"
+            ],
+            "matched_surface": "coffee",
+            "lineages": [
+              "stimulant_drinks"
+            ],
+            "start_token": 2,
+            "channels": []
+          },
+          {
+            "stems": [
+              "artifici",
+              "intellig"
+            ],
+            "matched_surface": "artificial intelligence",
+            "lineages": [
+              "machine_intelligence"
+            ],
+            "start_token": 29,
+            "channels": []
+          },
+          {
+            "stems": [
+              "app"
+            ],
+            "matched_surface": "app",
+            "lineages": [
+              "messages_at_distance"
+            ],
+            "start_token": 66,
+            "channels": []
+          }
+        ],
+        "bridges_unused": [],
+        "uptake": {},
+        "horizon_gaps": [],
+        "method": "Term matching by stem, on mapped lineages only. Markers (old words in new senses) are not checked. Absence of unbridged hits is not evidence of clean reasoning."
+      }
+    }
+  }
+}

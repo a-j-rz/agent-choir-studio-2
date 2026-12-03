@@ -196,7 +196,7 @@ def contribution(status="grounded", cited=None, insufficiency=None):
     return {"status": status, "position": "Govern the mind by judging what is in your power.",
             "reasoning": "The opened passage speaks of mind, duty and conduct.",
             "citations": [{"passage_id": p, "supports": "mind and conduct"} for p in (cited or [])],
-            "extrapolation": [], "insufficiency": insufficiency}
+            "fact_citations": [], "extrapolation": [], "insufficiency": insufficiency}
 
 
 TRIAGE = {"outcome": "proceed", "reason": "probe", "direct_answer": None,
@@ -293,7 +293,8 @@ def ring_turn_default():
     """A ring turn (rounds 2–4, 6b) that declares no material change: the ring stops at round 2."""
     return {"answer": None, "status": "grounded", "position": "I hold my position.",
             "reasoning": "Nothing said this round moves me.", "citations": [],
-            "extrapolation": [], "insufficiency": None, "declarations": ["no_material_change"],
+            "fact_citations": [], "extrapolation": [], "insufficiency": None,
+            "declarations": ["no_material_change"],
             "change_reasons": [], "withdrawals": [], "stances": [], "question": None,
             "challenges": [], "challenge_moves": []}
 
@@ -417,6 +418,7 @@ def editor_output(editor_input_text, violations=()):
                                    "used_for": "probe"}
                                   for f in contributed for e in f["modern_explanations"]
                                   if not e.get("unanswered")],
+            "fact_references": [],
             "what_would_change": ["a probe fact"],
             "missing_perspective": "probe: one figure did not contribute" if degraded else None}}
     a, syn = out["audit"], out["synthesis"]
@@ -486,6 +488,7 @@ def ring_editor_output(editor_input_text, violations=()):
                                    "used_for": "probe"}
                                   for f in figs for e in f["modern_explanations"]
                                   if e["returned"].get("status") == "bridged"],
+            "fact_references": [],
             "what_would_change": ["a probe fact"],
             "missing_perspective": "probe: one figure failed" if degraded else None}}
     a, syn = out["audit"], out["synthesis"]
@@ -1549,8 +1552,9 @@ async def case_r8():
 
 
 async def case_r10():
-    """Reconciliation treats the pack's view as the question: a modern term only the pack
-    carries is no breach with the pack, and is a breach in the same contribution without it."""
+    """Reconciliation gives the pack's view its own channel, `pack` (7b.2): a modern term only
+    the pack carries is no breach with the pack, and is a breach in the same contribution
+    without it."""
     misses, where, got = [], None, {}
     for label, scenario in (
             ("with pack", Scenario(research=True, researcher="pack_term",
@@ -1570,7 +1574,7 @@ async def case_r10():
                 or h["matched_surface"].lower() == PACK_TERM]
         got[label] = ([h["channels"] for h in hits],
                       [h["matched_surface"].lower() for h in (rec or {}).get("unbridged", [])])
-    check(got.get("with pack") == ([["question"]], []),
+    check(got.get("with pack") == ([["pack"]], []),
           f"with pack: (channels, unbridged) {got.get('with pack')}", misses)
     check(got.get("without pack") == ([[]], [PACK_TERM]),
           f"without pack: (channels, unbridged) {got.get('without pack')}", misses)
@@ -1602,7 +1606,7 @@ async def case_r11():
         hits = [h for h in (rec or {}).get("hits", []) if h["matched_surface"].lower() == PACK_TERM]
         got[label] = ([h["channels"] for h in hits],
                       [h["matched_surface"].lower() for h in (rec or {}).get("unbridged", [])])
-    check(got.get("with pack") == ([["question"]], []),
+    check(got.get("with pack") == ([["pack"]], []),
           f"with pack: round 2 (channels, unbridged) {got.get('with pack')}", misses)
     check(got.get("without pack") == ([[]], [PACK_TERM]),
           f"without pack: round 2 (channels, unbridged) {got.get('without pack')}", misses)
@@ -1610,15 +1614,30 @@ async def case_r11():
     return where, misses
 
 
+# 7b.2 stage 1 Part C: the five prompts that change, pinned byte for byte.
+PROMPTS_7B2 = {
+    "figure_standin.md": "7b515e6f0a44c89e3c23b337aa7d004bf580efbab873cf90724f5ebecf629fab",
+    "figure_ring.md": "0639ddcfacd31ca5646f75b690f15d7d4143ee8bfadde005aeade89d7d035288",
+    "editor_hub.md": "82ceadcadb29a21a20d3ca591352bbddd1c19c77eb03935e51bd4f3b1d796cda",
+    "editor_ring.md": "f73b1ac20f3c9350c22b0eb6011c4566b5fc3771a15def7ba8a36c62328b3a5a",
+    "detective.md": "747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c",
+}
+
+
 async def case_r9():
-    """No prompt file changed: every prompts/*.md hashes as at HEAD."""
+    """No prompt file changed but 7b.2's five: every other prompts/*.md hashes as at HEAD, and
+    those five hash as PROMPTS_7B2 pins them."""
     import subprocess
     misses, root = [], Path(__file__).resolve().parent.parent
     files = sorted((root / "prompts").glob("*.md"))
     for f in files:
+        got = hashlib.sha256(f.read_bytes()).hexdigest()
+        if f.name in PROMPTS_7B2:
+            check(got == PROMPTS_7B2[f.name], f"prompts/{f.name} is not the 7b.2 text", misses)
+            continue
         head = subprocess.run(["git", "show", f"HEAD:prompts/{f.name}"], capture_output=True,
                               cwd=root).stdout
-        check(hashlib.sha256(head).hexdigest() == hashlib.sha256(f.read_bytes()).hexdigest(),
+        check(hashlib.sha256(head).hexdigest() == got,
               f"prompts/{f.name} differs from HEAD", misses)
     return f"{len(files)} prompt files", misses
 
@@ -1715,8 +1734,8 @@ async def offline() -> int:
         await run("R6 the Oracle never sees the pack", case_r6())
         await run("R7 ResearchFailed → researcher_failed", case_r7())
         await run("R8 identity term refused; terms missing", case_r8())
-        await run("R9 prompts/*.md identical to HEAD", case_r9())
-        await run("R10 reconciliation: the pack counts as the question", case_r10())
+        await run("R9 prompts: HEAD, or the 7b.2 pins", case_r9())
+        await run("R10 reconciliation: the pack is its own channel", case_r10())
         await run("R11 R10 on a token-ring round 2 turn", case_r11())
     finally:
         restore()

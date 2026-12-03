@@ -25,9 +25,12 @@ from host.records import DIMENSIONS
 from host.score import TOKEN_RING_FROM
 
 ROOT = Path(__file__).resolve().parent.parent
-RULES_VERSION = "1"
+RULES_VERSION = "2"  # 2 (7b.2): Groundedness over six classes; declared is grounded
 
-# --- the rules (v1). Changing one is a new RULES_VERSION.
+# --- the rules (v2). Changing one is a new RULES_VERSION.
+# The ledger's classes (choir.detective_model.CLASSES), read from a section by name so that a
+# v1 section (four classes) reads with the other two at zero.
+CLAIM_CLASSES = ("traced", "declared", "unsupported", "pack_only", "untraced", "inconsistent")
 COST_GREEN_MAX = 0.05  # USD, inclusive
 COST_AMBER_MAX = 0.15  # USD, inclusive; red above
 COST_SCALE = 0.50  # the ring: linear, $0 to $0.50
@@ -54,9 +57,11 @@ RULES = {
              "the asker are shown, never judged."),
     "figures": ("Green: complete, every figure contributed · amber: one or more figures failed · "
                 "red: run failed."),
-    "claims": (f"Green ≥ {CLAIMS_GREEN_MIN:.0%} and none untraced · amber "
+    "claims": (f"Grounded = traced + declared, over all six classes. Green ≥ "
+               f"{CLAIMS_GREEN_MIN:.0%} and none untraced · amber "
                f"{CLAIMS_AMBER_MIN:.0%}–{CLAIMS_GREEN_MIN:.0%}, or any untraced · red < "
-               f"{CLAIMS_AMBER_MIN:.0%}. No model pass: not assessed."),
+               f"{CLAIMS_AMBER_MIN:.0%}. pack_only is not untraced. No model pass: not "
+               "assessed."),
     "citations": ("Green: every citation opened · amber: any citation never opened · red: any "
                   "citation outside the figure's corpus."),
     "detective": ("Never green. Red: any hard finding · amber: any soft finding · grey: nothing "
@@ -75,8 +80,9 @@ NOTES = {
     "figures": ("How many of the cast contributed. A figure that contributed may still have said "
                 "little; read its turns."),
     "claims": ("Groundedness: the share of the answer's claims that a figure said and a passage it "
-               "cited and opened carries. The claim split and verdicts are a model's; code checks "
-               "the quotes and passages."),
+               "cited and opened, or a supplied fact it cited, carries; or that state what a "
+               "figure's writings do not show, as that figure declared. The claim split and "
+               "verdicts are a model's; code checks the quotes, passages and facts."),
     "citations": ("Cited passages the figure opened in the turn that cited them. It cannot tell you "
                   "whether a passage supports the claim it was cited for."),
     "detective": ("Hard findings are breach terms no logged channel carries (code). Soft findings "
@@ -162,11 +168,14 @@ def figures_status(run_status: str, failed: int) -> str:
     return "red" if run_status != "complete" else "amber" if failed else "green"
 
 
-def claims_status(traced: int, unsupported: int, untraced: int, inconsistent: int) -> str | None:
-    total = traced + unsupported + untraced + inconsistent
+def claims_status(traced: int, declared: int, unsupported: int, pack_only: int, untraced: int,
+                  inconsistent: int) -> str | None:
+    """Rules v2 (7b.2): grounded is traced + declared; pack_only counts in the denominator only
+    and, unlike untraced, does not make the measure amber on its own."""
+    total = traced + declared + unsupported + pack_only + untraced + inconsistent
     if total == 0:
         return None
-    ratio = traced / total
+    ratio = (traced + declared) / total
     if ratio < CLAIMS_AMBER_MIN:
         return "red"
     if ratio >= CLAIMS_GREEN_MIN and untraced == 0:
@@ -436,22 +445,24 @@ def measure_claims(model_pass) -> dict[str, Any]:
     if model_pass.get("status") != "ok":
         return _not("claims", "Claims", "outer", f"model pass {model_pass.get('status')}")
     g = model_pass["groundedness"]
-    counts = {k: g.get(k, 0) for k in ("traced", "unsupported", "untraced", "inconsistent")}
+    counts = {k: g.get(k, 0) for k in CLAIM_CLASSES}  # a v1 section: declared, pack_only 0
     total = sum(counts.values())
     status = claims_status(**counts)
     if status is None:
         return _not("claims", "Claims", "outer", "no anchored ledger item")
-    ratio = counts["traced"] / total
+    grounded = counts["traced"] + counts["declared"]
+    ratio = grounded / total
     rows = [[item["quote"], item.get("class", item["status"]), item["figure_id"] or "—",
-             ", ".join(item["passages"]) or "—"] for item in model_pass["ledger"]]
+             ", ".join(item["passages"]) or "—", ", ".join(item.get("facts", [])) or "—"]
+            for item in model_pass["ledger"]]
     unanchored = g.get("unanchored", g.get("invalid", 0))
-    after = [[f"{c}", str(n), "", ""] for c, n in counts.items()]
-    after += [["anchored (the denominator)", str(total), "", ""],
-              ["unanchored (not claims)", str(unanchored), "", ""],
-              ["method", g["method"], "", ""]]
-    return _measure("claims", "Claims", "outer", f"{counts['traced']} of {total}",
+    after = [[f"{c}", str(n), "", "", ""] for c, n in counts.items()]
+    after += [["anchored (the denominator)", str(total), "", "", ""],
+              ["unanchored (not claims)", str(unanchored), "", "", ""],
+              ["method", g["method"], "", "", ""]]
+    return _measure("claims", "Claims", "outer", f"{grounded} of {total}",
                     value=round(ratio, 6), share=ratio, status=status,
-                    breakdown={"columns": ["Claim (quote)", "Class", "Figure", "Passages"],
+                    breakdown={"columns": ["Claim (quote)", "Class", "Figure", "Passages", "Facts"],
                                "rows": rows, "after": after},
                     extra={"counts": counts, "unanchored": unanchored, "method": g["method"]})
 
@@ -783,22 +794,32 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
     if mp_ref is not None:
         mp_ref = {**mp_ref, "used": which}
     if section is not None and section.get("input_sha256"):
-        # The pass must have read this run's own compiled input (6f.3), not a planted copy.
-        from choir.detective_input import compile_detective_input
-        try:
-            compiled = sha256_bytes(compile_detective_input(
-                run_dir, section.get("input_events_upto_seq")))  # a live pass names its prefix
-        except (OSError, KeyError, ValueError) as error:
+        # The pass must have read this run's own compiled input (6f.3), not a planted copy. A
+        # pass from before 7b.2 read input schema 1, which is still compiled, byte for byte.
+        from choir.detective_input import SCHEMA_VERSION as INPUT_SCHEMA, compile_detective_input
+        compiled, error = {}, None
+        for schema in (INPUT_SCHEMA, 1):
+            try:
+                compiled[schema] = sha256_bytes(compile_detective_input(
+                    run_dir, section.get("input_events_upto_seq"), schema))  # a live pass's prefix
+            except (OSError, KeyError, ValueError) as caught:
+                error = error or caught
+            if compiled.get(schema) == section["input_sha256"]:
+                break
+        matched = next((n for n, sha in compiled.items() if sha == section["input_sha256"]), None)
+        if matched is None and not compiled:
             # Its input cannot be compiled again here (a corpus missing, say), so the pass cannot
             # be verified: it is not used, and the report says why.
             mp_ref = {**mp_ref, "input_matches_run": None,
                       "used": f"not used: its input could not be compiled again ({error!r})"}
             section = None
+        elif matched is None:
+            shown = compiled.get(INPUT_SCHEMA) or next(iter(compiled.values()))
+            raise InputMismatch(f"the model pass read input {section['input_sha256'][:12]}…, "
+                                f"not this run's compiled input {shown[:12]}…")
         else:
-            if compiled != section["input_sha256"]:
-                raise InputMismatch(f"the model pass read input {section['input_sha256'][:12]}…, "
-                                    f"not this run's compiled input {compiled[:12]}…")
-            mp_ref = {**mp_ref, "input_sha256": compiled, "input_matches_run": True}
+            mp_ref = {**mp_ref, "input_sha256": compiled[matched], "input_matches_run": True,
+                      "input_schema": matched}
 
     run = [measure_cost(events, section), measure_time(events, facts),
            measure_figures(events, facts)]
@@ -832,7 +853,7 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
             {"key": "evidence", "title": "The evidence",
              "subtitle": "What the answer stands on", "measures": evidence,
              "centre": [claims["display"] if claims["status"] != "not_assessed"
-                        else "not assessed", "claims traced"],
+                        else "not assessed", "claims grounded"],
              "fills": ("Claims fill by the share traced; citations by the share opened; the "
                        "Detective by the share of turns audited.")},
             {"key": "deliberation", "title": "The deliberation",

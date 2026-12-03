@@ -420,6 +420,12 @@ NO_CLAIM = {"searched_not_found": "Searched, not found",
             "claims_rejected": "Claims did not pass checks"}
 
 
+def fact_ids(pack: FactPack) -> list[str]:
+    """The accepted claims' ids, in pack order: the order choir_view() lists them (7b.2). Read
+    from the pack, never parsed from the view text. A gap's id (G1…) is never a fact id."""
+    return [c.id for gap in pack.gaps for c in gap.accepted]
+
+
 def choir_view(pack: FactPack) -> str:
     """What a figure would see: one line per accepted claim, one per gap with none. Nothing else."""
     lines = []

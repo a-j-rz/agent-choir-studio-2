@@ -18,8 +18,10 @@ fake client that answers the audit and the synthesis formats from the input it w
        bytes → refused; a source on a different input SHA-256 → refused; a refusal makes no call
     6  a check-violating synthesis (a historical citation the figure never cited) fails the
        assembled output
-    7  prompt provenance: every line of each split prompt is a line of editor_ring.md, in order,
-       or one of an allow-list of exactly the changed lines
+    7  prompt provenance: every line of each split prompt is a line of the 6e editor_ring.md, in
+       order, or one of an allow-list of exactly the changed lines. From 7b.2 the live
+       editor_ring.md has changed, so the 6e text is read from scripts/fixtures/editor_ring_6e.md,
+       verified by its SHA-256 (EDITOR_RING_6E)
     8  a --synthesis-only packet holds no audit field names, model names, run ids or hashes; a
        ring packet without it is refused; the key records shape, each call and audit_from
     9  editor_compare on A, B and C: no synthesis text; C's own cost and its full cost
@@ -52,6 +54,9 @@ A_FIG = probe.CAST[0]
 
 # Exactly the lines the split prompts change (L11): the two titles, the intro lines, the three
 # section headers. Every other line must be a line of editor_ring.md, in the same order.
+# The 6e editor_ring.md the split was cut from (7b.2 changed the live one), pinned by hash.
+EDITOR_RING_6E = Path(__file__).resolve().parent / "fixtures" / "editor_ring_6e.md"
+EDITOR_RING_6E_SHA256 = "470589fac4da7074d9202fc6dc7502574b7a4184a895af64cbed5e39a46456f1"
 ALLOWED = {
     "editor_ring_audit.md": [
         "# Editor: token-ring audit",
@@ -91,6 +96,7 @@ class SplitFake:
         elif fmt == "editor_ring_synthesis":
             full = probe.ring_editor_output(content[0]["text"])
             synth = dict(full["synthesis"], rationale=MARKER, answer=f"{MARKER} answer")
+            synth.pop("fact_references")  # the split's synthesis is schema 1 (7b.2)
             if self.synthesis == "bad_citation":
                 synth["historical_citations"] = synth["historical_citations"] + [
                     {"figure_id": A_FIG, "passage_id": "mar-999", "supports": "never cited"}]
@@ -170,8 +176,10 @@ async def case_1():
     check([o["valid"] for o in outputs] == [True], f"editor_output {outputs}", misses)
     if run_dir:
         parsed = json.loads((run_dir / "editor_output.json").read_text())["parsed"]
-        out = editor_mod.RingEditorOutput.model_validate(parsed)
-        facts = editor_mod.ring_check_facts(json.loads((STATE["source"] / "ring.json").read_text()))
+        out = editor_mod.RingEditorOutputV1.model_validate(parsed)  # the split stays schema 1
+        sent = json.loads((STATE["source"] / "editor_input.json").read_text())
+        facts = editor_mod.ring_check_facts(json.loads((STATE["source"] / "ring.json").read_text()),
+                                            (sent.get("facts") or {}).get("fact_ids", []))
         check(editor_mod.check_ring_editor_output(out, facts, STATE["would_reject"]) == [],
               "the assembled output fails a check", misses)
     check(of(events, "editor_audit") and of(events, "editor_synthesis"), "no audit/synthesis event",
@@ -320,7 +328,11 @@ async def case_6():
 
 async def case_7():
     misses = []
-    frozen = editor_mod.RING_PROMPT.read_text(encoding="utf-8").splitlines()
+    raw = EDITOR_RING_6E.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != EDITOR_RING_6E_SHA256:
+        return "-", [f"{EDITOR_RING_6E.name} SHA-256 {hashlib.sha256(raw).hexdigest()} is not "
+                     f"{EDITOR_RING_6E_SHA256}"]
+    frozen = raw.decode("utf-8").splitlines()
     for name, allowed in ALLOWED.items():
         lines = (editor_mod.ROOT / "prompts" / name).read_text(encoding="utf-8").splitlines()
         for a in allowed:

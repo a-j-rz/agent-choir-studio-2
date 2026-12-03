@@ -82,15 +82,19 @@ def load_source(source: Path) -> dict | None:
     baseline = json.loads(paths["baseline.json"].read_text(encoding="utf-8"))
     topology = editor_input["host"]["scoring"]["topology"]
     facts, degraded = None, baseline["run_outcome"] == "degraded"
+    # Check 13 (7b.2) holds fact references to the fact ids this input showed: none in an input
+    # before 7b.2 (no facts block) or without a pack (null).
+    fact_ids = list((editor_input.get("facts") or {}).get("fact_ids", []))
     if topology == "token_ring":  # the checks' facts come from the run's own ring.json
         if not (source / RING_FILE).is_file():
             print(f"FAIL  {source}: a token-ring input needs {RING_FILE}; missing")
             return None
-        facts = ring_check_facts(json.loads((source / RING_FILE).read_text(encoding="utf-8")))
+        facts = ring_check_facts(json.loads((source / RING_FILE).read_text(encoding="utf-8")),
+                                 fact_ids)
         degraded = facts["degraded"]
     return {"run_id": source.name, "text": text, "sha256": actual, "baseline": baseline,
             "topology": topology, "spec": RING_SPEC if topology == "token_ring" else HUB_SPEC,
-            "facts": facts,
+            "facts": facts, "fact_ids": fact_ids,
             "would_reject": [f["figure_id"] for f in editor_input["host"]["figures"]
                              if f["would_reject"]],
             "degraded": degraded,
@@ -232,7 +236,8 @@ async def replay(trace, loaded: dict) -> dict:
         return await call_ring_editor(trace, sent, input_sha, loaded["facts"],
                                       loaded["would_reject"], config=loaded["config"])
     return await call_editor(trace, sent, input_sha, loaded["baseline"],
-                             loaded["would_reject"], loaded["degraded"], config=loaded["config"])
+                             loaded["would_reject"], loaded["degraded"], loaded["fact_ids"],
+                             config=loaded["config"])
 
 
 async def live(loaded: dict | None) -> int:

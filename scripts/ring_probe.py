@@ -67,14 +67,15 @@ def insufficiency():
 def contribution(fig, status="grounded", **over):
     data = {"status": status, "position": position(fig, 1), "reasoning": reasoning(fig, 1),
             "citations": [{"passage_id": f"{fig}-0001", "supports": f"figure {fig}'s first claim"}],
-            "extrapolation": [],
+            "fact_citations": [], "extrapolation": [],
             "insufficiency": insufficiency() if status == "insufficient_corpus_basis" else None}
     return Contribution.model_validate({**data, **over})
 
 
 def turn_data(fig, round, declarations=("no_material_change",), status="grounded", **over):
     data = {"answer": None, "status": status, "position": position(fig, round),
-            "reasoning": reasoning(fig, round), "citations": [], "extrapolation": [],
+            "reasoning": reasoning(fig, round), "citations": [], "fact_citations": [],
+            "extrapolation": [],
             "insufficiency": insufficiency() if status == "insufficient_corpus_basis" else None,
             "declarations": list(declarations), "change_reasons": [], "withdrawals": [],
             "stances": [], "question": None, "challenges": [], "challenge_moves": []}
@@ -154,7 +155,8 @@ def case_2():
     misses = []
     clean = turn_data("A", 2)
     parsed, extra = parse_ring_turn([json.dumps(clean)])
-    expect(misses, parsed.schema_version == 3 and extra == 0, "a clean turn did not parse as v3")
+    expect(misses, parsed.schema_version == 4 and extra == 0,
+           "a clean turn did not parse as v4")
     missing = {k: v for k, v in clean.items() if k != "stances"}
     structural = {
         "a declaration outside the vocabulary": turn_data("A", 2, ("moved_on",)),

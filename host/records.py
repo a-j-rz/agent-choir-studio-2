@@ -355,13 +355,15 @@ class CastRecord(BaseModel):
 
 
 class FactPackForChoir(BaseModel):
-    """The frozen fact pack as the Choir receives it (7b.1): choir_view() and its hashes."""
+    """The frozen fact pack as the Choir receives it (7b.1): choir_view() and its hashes; from
+    7b.2, the accepted claims' ids (research.factpack.fact_ids), which the view already shows."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     view_text: str
     view_sha256: str
     pack_sha256: str  # sha256 of the whole FactPack's JSON (trace only; the figures see view_text)
+    fact_ids: list[str]  # 7b.2: derived by code from the FactPack, in pack order; never parsed
 
 
 # The one template between question and pack (7b.1). It says nothing about how to use the facts.
@@ -388,7 +390,7 @@ class ChoirInput(BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    schema_version: Literal["2"] = "2"  # 2: fact_pack (7b.1)
+    schema_version: Literal["3"] = "3"  # 2: fact_pack (7b.1). 3: fact_pack.fact_ids (7b.2)
     canonical_question: str
     fact_pack: FactPackForChoir | None = None  # None when no research ran
 

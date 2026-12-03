@@ -71,6 +71,8 @@ class _Ring:
                 "speaker_id": record.figure_id, "said": said_fields(record.turn),
                 "citations": [{"passage_id": p["passage_id"], "locator": p["locator"]}
                               for p in result["editor_passages"]],
+                "fact_citations": list(dict.fromkeys(c.fact_id
+                                                     for c in record.turn.fact_citations)),
                 "consulted_oracle": consulted_oracle(result)}
 
     def seat_view(self, figure: str, round: int, seat: int) -> SeatView:

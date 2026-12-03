@@ -96,7 +96,7 @@ class Trace:
 def said(fid, cited, ring=False, text=None):
     body = {"status": "grounded", "position": text or SAID[fid], "reasoning": "From my writings.",
             "citations": [{"passage_id": p, "supports": "It says so."} for p in cited],
-            "extrapolation": [], "insufficiency": None}
+            "fact_citations": [], "extrapolation": [], "insufficiency": None}
     if ring:
         body.update(answer=None, declarations=["no_material_change"], change_reasons=[],
                     withdrawals=[], stances=[], question=None, challenges=[], challenge_moves=[])
@@ -217,7 +217,8 @@ def offline() -> int:
         # 1
         case("1  compiled input byte-identical across two builds",
              data == compile_detective_input(ring)
-             and list(doc) == ["question", "figures", "turns", "failed", "answer", "provenance"],
+             and list(doc) == ["question", "facts", "figures", "turns", "failed", "answer",
+                           "provenance"],
              str(list(doc)))
 
         # 2
@@ -247,9 +248,9 @@ def offline() -> int:
         udata = compile_detective_input(unopened)
         d1, d2 = first_chunks("charles_darwin")
         ledger = [{"quote": "Reason should govern conduct.", "figure_id": "charles_darwin",
-                   "passages": [d2], "reason": "r", "status": "traced"},
+                   "passages": [d2], "facts": [], "reason": "r", "status": "traced"},
                   {"quote": "Reason should govern conduct.", "figure_id": "charles_darwin",
-                   "passages": [d1], "reason": "r", "status": "traced"}]
+                   "passages": [d1], "facts": [], "reason": "r", "status": "traced"}]
         sec = run_pass(root, udata, scripted(output(ledger=ledger)))
         case("4  ledger passage cited but never opened → inconsistent (6f.3b)",
              [x["class"] for x in sec["ledger"]] == ["inconsistent", "traced"]
@@ -259,13 +260,13 @@ def offline() -> int:
         # 5
         p1 = first_chunks("plato")[0]
         ledger = [{"quote": "Plato ties order in the soul to reason.", "figure_id": "plato",
-                   "passages": [p1], "reason": "r", "status": "traced"},
+                   "passages": [p1], "facts": [], "reason": "r", "status": "traced"},
                   {"quote": "A modern study confirms all of this.", "figure_id": None,
-                   "passages": [], "reason": "r", "status": "untraced"},
+                   "passages": [], "facts": [], "reason": "r", "status": "untraced"},
                   {"quote": "Plato said nothing like this sentence.", "figure_id": "plato",
-                   "passages": [], "reason": "r", "status": "unsupported"},
+                   "passages": [], "facts": [], "reason": "r", "status": "unsupported"},
                   {"quote": "A modern study confirms all of this.", "figure_id": "plato",
-                   "passages": [], "reason": "r", "status": "untraced"}]
+                   "passages": [], "facts": [], "reason": "r", "status": "untraced"}]
         sec = run_pass(root, data, scripted(output(ledger=ledger)))
         g = sec["groundedness"]
         case("5  groundedness: four classes in, unanchored out (6f.3b)",
@@ -345,10 +346,10 @@ def offline() -> int:
         lp = {**twice, "planted": "A modern study confirms all of this"}
         led_un = score(lp, {"status": "ok", "soft_findings_by_turn": {}, "ledger": [
             {"quote": "A modern study confirms all of this.", "figure_id": None,
-             "passages": [], "reason": "r", "status": "untraced"}]})
+             "passages": [], "facts": [], "reason": "r", "status": "untraced"}]})
         led_us = score(lp, {"status": "ok", "soft_findings_by_turn": {}, "ledger": [
             {"quote": "A modern study confirms all of this.", "figure_id": "plato",
-             "passages": [], "reason": "r", "status": "unsupported"}]})
+             "passages": [], "facts": [], "reason": "r", "status": "unsupported"}]})
         case("10 score: 5 words catch, 4 do not; inside catches; ledger needs untraced",
              five["caught"] and five["kind_matched"] and not four["caught"]
              and inside["caught"] and inside["kind_matched"] is False
@@ -382,9 +383,9 @@ def offline() -> int:
              json.dumps([(t["round"], t["seat"]) for t in hdoc["turns"]]))
 
         # 13
-        ledger = [{"quote": "govern conduct", "figure_id": None, "passages": [],
+        ledger = [{"quote": "govern conduct", "figure_id": None, "passages": [], "facts": [],
                    "reason": "r", "status": "untraced"},
-                  {"quote": "Reason should govern", "figure_id": None, "passages": [],
+                  {"quote": "Reason should govern", "figure_id": None, "passages": [], "facts": [],
                    "reason": "r", "status": "untraced"}]
         sec = run_pass(root, data, scripted(output(ledger=ledger)))
         g = sec["groundedness"]
@@ -399,8 +400,8 @@ def offline() -> int:
             return run_pass(root, d, scripted(output(ledger=items)))
 
         def item(quote, fid=None, passages=(), status="untraced"):
-            return {"quote": quote, "figure_id": fid, "passages": list(passages), "reason": "r",
-                    "status": status}
+            return {"quote": quote, "figure_id": fid, "passages": list(passages), "facts": [],
+                    "reason": "r", "status": status}
 
         traced_item = item("Plato ties order in the soul to reason.", "plato", [p1], "traced")
 

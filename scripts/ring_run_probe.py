@@ -714,7 +714,8 @@ async def case_19():
     events, error, run_dir, summary = await run({(2, D): [[probe.message("not a ring turn")]]})
     misses = []
     text, inp, ring_json = frozen(run_dir)
-    facts = editor_mod.ring_check_facts(ring_json)
+    facts = editor_mod.ring_check_facts(ring_json,
+                                        (inp.get("facts") or {}).get("fact_ids", []))
     wr = [f["figure_id"] for f in inp["host"]["figures"] if f["would_reject"]]
     check(checked(text, facts, wr) == [], f"valid output: {checked(text, facts, wr)}", misses)
     check([e.payload["valid"] for e in of(events, "editor_output")] == [True],
@@ -761,7 +762,8 @@ async def case_20():
           == ("failed", 3, "ring_turn_invalid"), f"C's block {fig_c['outcome']}", misses)
     check([p["passage_id"] for p in fig_c["cited_passages"]] == ["fre-001", "fre-003"],
           f"C's cited {[p['passage_id'] for p in fig_c['cited_passages']]}", misses)
-    facts = editor_mod.ring_check_facts(ring_json)
+    facts = editor_mod.ring_check_facts(ring_json,
+                                        (inp.get("facts") or {}).get("fact_ids", []))
     check(facts["degraded"] and facts["cited"][C] == {"fre-001", "fre-003"} and C in
           facts["ring_turns"], f"facts for C {facts['cited'][C]}, degraded {facts['degraded']}",
           misses)
