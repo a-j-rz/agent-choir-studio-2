@@ -8,6 +8,13 @@
                 lands; after each round, stop_check (never on a hard fail) and round_complete
     end         ring.json written once, named by SHA-256 in ring_complete
 
+The exceptional intervention (7c; host.intervention): after a round that is eligible (not the
+last, not a hard fail, not a stop, and no intervention approved yet), the Host checks once whether
+the deliberation now depends on a present-day fact nobody supplied. On a yes the Researcher runs
+once and its facts are appended to the ChoirInput every later turn receives; on a failure the
+ChoirInput is unchanged. Either way no further check runs. The run's final ChoirInput is returned
+in RingResult, for the Editor.
+
 The rules are choir.ring's (6a); this module only runs them. A failure is permanent (L3): the
 first failed figure is marked and its seat is empty thereafter; a second is the run's hard fail
 (Topology §14), decided here *before* a second mark_failed, so 6a's assertion stays an invariant.
@@ -29,6 +36,7 @@ from choir.ring import (FAILED, LAST_ROUND, RingRegistry, TurnRecord, said_field
 from choir.ring_turn import RingTurn
 from core.trace import RunTrace
 from host.cast import load_roster
+from host.intervention import eligible, intervene, run_check
 from host.records import ChoirInput
 from retrieval import vectors
 
@@ -43,6 +51,8 @@ class RingResult(NamedTuple):
     # In memory only: every turn's full result, (round, figure) → result; the ring Editor's input
     # is built from these (cited passages in full, bridges received).
     results: dict[tuple[int, str], dict[str, Any]]
+    # 7c: the ChoirInput the run ended with: the one it began with, or with appended_facts.
+    choir_input: ChoirInput | None = None
 
 
 def consulted_oracle(result: dict[str, Any]) -> bool:
@@ -212,6 +222,18 @@ class _Ring:
         return {**ring, "sha256": sha}
 
 
+async def _after_round(trace: RunTrace, ring: _Ring, choir_input: ChoirInput, round: int,
+                       stop: dict[str, Any] | None, approved: bool) -> tuple[ChoirInput, bool]:
+    """After round_complete: the Host's check if the round is eligible, and on a yes the
+    intervention. Returns (the ChoirInput the next round receives, whether one was approved)."""
+    if not eligible("token_ring", round, False, stop, approved):
+        return choir_input, approved
+    check = await run_check(trace, choir_input, round, list(ring.registry.records))
+    if not check.approved:
+        return choir_input, False
+    return await intervene(trace, choir_input, round, check.output.gap), True
+
+
 def round_8(value: float) -> float:
     return round(value, 8)
 
@@ -246,10 +268,12 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
     trace.emit("independent_baseline", "system", {
         "file": base_name, "sha256": base_sha,
         "figures": {fid: lanes[fid]["outcome"] for fid in cast}, "run_outcome": run_outcome})
-    ring.round_complete(1, order, entries, ring.stop_record(1, hard), wall_s, hard_fail=hard)
+    stop_1 = ring.stop_record(1, hard)
+    ring.round_complete(1, order, entries, stop_1, wall_s, hard_fail=hard)
     if hard:
         ring.finish("hard_fail")
         raise ChoirHardFail(_hard_message(lanes, failed_1))
+    choir_input, approved = await _after_round(trace, ring, choir_input, 1, stop_1, False)
 
     # Rounds 2–4: sequential, one turn at a time, each shown what came before it.
     for r in range(2, LAST_ROUND + 1):
@@ -274,6 +298,7 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
         ring.round_complete(r, order, entries, stop, wall_s)
         if stop["decision"] == "stop":
             break
+        choir_input, approved = await _after_round(trace, ring, choir_input, r, stop, approved)
 
     failed = list(ring.registry.failed)
     outcome = "degraded" if failed else "complete"
@@ -286,7 +311,7 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
                            for fid in cast},
                "baseline_sha256": base_sha, "ring_sha256": record["sha256"]}
     return RingResult(summary, baseline, {k: v for k, v in record.items() if k != "sha256"},
-                      dict(ring.results))
+                      dict(ring.results), choir_input)
 
 
 def _hard_message(lanes: dict[str, dict[str, Any]], failed: list[str]) -> str:

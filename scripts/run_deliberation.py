@@ -46,6 +46,15 @@ def line(event: Event) -> str:
         d = f"{p['prompt_file']} sha256 {p['prompt_sha256'][:12]}… · {p['role_config']}"
     elif event.type == "host_scoring":
         d = f"totals {p['unit_totals']} · governing unit {p['governing_unit']} · {p['rule']} · {p['score_status']}"
+    elif event.type == "intervention_check":  # 7c: the Host's check after a ring round
+        out = p.get("output") or {}
+        d = (f"round {p['round']} · {'yes' if out.get('intervene') else 'no'}"
+             if p["status"] == "ok" else f"round {p['round']} · {p['status']} (counts as no)")
+    elif event.type == "substrate_changed":
+        added = ", ".join(p["fact_ids_added"]) or "none"
+        d = f"after round {p['after_round']} · facts added {added} · ids {p['id_mapping']}"
+    elif event.type == "intervention_failed":
+        d = f"round {p['round']} · {', '.join(p['reasons'])} · the facts did not change"
     else:
         d = json.dumps(p, ensure_ascii=False)[:200]
     return f"#{event.seq:<3} {event.type:<22} {event.role:<7} {d}"

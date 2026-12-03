@@ -366,23 +366,49 @@ class FactPackForChoir(BaseModel):
     fact_ids: list[str]  # 7b.2: derived by code from the FactPack, in pack order; never parsed
 
 
+class AppendedFacts(BaseModel):
+    """Facts added mid-run by the one token-ring intervention (7c; Topology & Steering §8): the
+    renumbered pack's choir_view() and its hashes, its fact ids, and the gap it answered."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    after_round: int  # the round after which the substrate changed; figures see it from the next
+    view_text: str
+    view_sha256: str
+    fact_ids: list[str]  # renumbered: never an id the pre-panel pack used
+    pack_sha256: str  # sha256 of the renumbered FactPack's JSON
+    gap_id: str  # G{n+1}: after the pre-panel gaps
+
+
 # The one template between question and pack (7b.1). It says nothing about how to use the facts.
 PACK_TEMPLATE = "{question}\n\nFacts supplied with this question, from current sources:\n{view_text}"
 PACK_BLOCK_SHA256 = hashlib.sha256(PACK_TEMPLATE.encode("utf-8")).hexdigest()
+# 7c: the appended block, after the question message (with any pack) and a blank line.
+APPENDED_TEMPLATE = "Facts added after round {after_round}, from current sources:\n{view_text}"
+APPENDED_BLOCK_SHA256 = hashlib.sha256(APPENDED_TEMPLATE.encode("utf-8")).hexdigest()
 
 
-def question_message(canonical_question: str, fact_pack: "FactPackForChoir | None") -> str:
+def question_message(canonical_question: str, fact_pack: "FactPackForChoir | None",
+                     appended: "AppendedFacts | None" = None) -> str:
     """The question as a model receives it: the canonical question alone, byte for byte, or with
-    the pack block. The one composer for the score call, round 1 and every ring round."""
+    the pack block. The one composer for the score call, round 1 and every ring round. With
+    `appended` (7c: ring rounds after the intervention only; never round 1 or the score call),
+    that same text, a blank line, then the appended block."""
     if fact_pack is None:
-        return canonical_question
-    return PACK_TEMPLATE.format(question=canonical_question, view_text=fact_pack.view_text)
+        message = canonical_question
+    else:
+        message = PACK_TEMPLATE.format(question=canonical_question, view_text=fact_pack.view_text)
+    if appended is None:
+        return message
+    return message + "\n\n" + APPENDED_TEMPLATE.format(after_round=appended.after_round,
+                                                         view_text=appended.view_text)
 
 
 class ChoirInput(BaseModel):
     """Everything a figure is given about the question. The only type Phase 5 hands a figure.
 
-    It carries the canonical question and, from Phase 7 (7b.1), the frozen fact pack — nothing else.
+    It carries the canonical question and, from Phase 7 (7b.1), the frozen fact pack; from 7c, in
+    token-ring, any facts appended by the one intervention — nothing else.
     It must never carry (Topology & Steering §3): the original wording, the clarification
     exchange, the user's own view, archetype labels, complexity scores or rationale, cast
     rationale, or near-miss candidates. Those stay in HostDecisionRecord and the trace.
@@ -390,9 +416,11 @@ class ChoirInput(BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    schema_version: Literal["3"] = "3"  # 2: fact_pack (7b.1). 3: fact_pack.fact_ids (7b.2)
+    # 2: fact_pack (7b.1). 3: fact_pack.fact_ids (7b.2). 4: appended_facts (7c)
+    schema_version: Literal["4"] = "4"
     canonical_question: str
     fact_pack: FactPackForChoir | None = None  # None when no research ran
+    appended_facts: AppendedFacts | None = None  # 7c: set from the round after an intervention
 
 
 class Clarification(BaseModel):

@@ -110,7 +110,8 @@ async def _deliberate(trace: RunTrace, question: str, condition: str,
         trace.emit("fact_pack_shown", "host", {"view_sha256": pack.view_sha256})
     if scoring.topology == "token_ring":
         ring = await token_ring(trace, decision.choir_input, cast, condition)
-        editor = await run_ring_editor(trace, decision.choir_input, decision.record, ring, names)
+        # 7c: the ChoirInput the ring ended with, appended facts included if it intervened.
+        editor = await run_ring_editor(trace, ring.choir_input, decision.record, ring, names)
         return {**decision.returned, "choir": ring.summary, "editor": editor}, True
     choir = await hub_and_spoke(trace, decision.choir_input, cast, condition)
     editor = await run_editor(trace, decision.choir_input, decision.record, choir, names,

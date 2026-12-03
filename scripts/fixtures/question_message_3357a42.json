@@ -1,0 +1,47 @@
+{
+  "recorded_from": "3357a42:host/records.py",
+  "recorded_at_head": "6c59cec",
+  "pack_block_sha256": "a388c5ae7c2cc83a18b7c9d3d95a7e1a7d7d1170f296336b6352e76c78a1ca1d",
+  "cases": [
+    {
+      "question": "How should a person govern their own mind?",
+      "fact_pack": null,
+      "output": "How should a person govern their own mind?"
+    },
+    {
+      "question": "Is a 3% pay rise good when it comes 12 months after the previous one?",
+      "fact_pack": {
+        "view_text": "F1 [tier 1, 2026-01-21] UK CPI inflation was 3.4% in the 12 months to December 2025.",
+        "view_sha256": "b1153fd39788934d7d79b6dac06da5eea70cb7e754a1fc1b77e7aa6a4261cfad",
+        "pack_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      "output": "Is a 3% pay rise good when it comes 12 months after the previous one?\n\nFacts supplied with this question, from current sources:\nF1 [tier 1, 2026-01-21] UK CPI inflation was 3.4% in the 12 months to December 2025."
+    },
+    {
+      "question": "Should reading before bed be fiction or nonfiction?",
+      "fact_pack": {
+        "view_text": "G1 Searched, not found: Evidence comparing fiction and nonfiction before bed.",
+        "view_sha256": "9b06c738302a90dff7b95e00c92ef0105d31018ca4d5b8ac1b1c5dafc1bcdf3f",
+        "pack_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "fact_ids": []
+      },
+      "output": "Should reading before bed be fiction or nonfiction?\n\nFacts supplied with this question, from current sources:\nG1 Searched, not found: Evidence comparing fiction and nonfiction before bed."
+    },
+    {
+      "question": "Ünïcödé — “quotes” and\nnewlines?",
+      "fact_pack": {
+        "view_text": "F1 [tier 2, undated] Line one.\nF2 [tier 3, 2020] Line two with {braces} and %s.",
+        "view_sha256": "2708f697db8212d0d64cb80d21b7260ceb07292ff4d00b2a1aa903a7150ec992",
+        "pack_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "fact_ids": [
+          "F1",
+          "F2"
+        ]
+      },
+      "output": "Ünïcödé — “quotes” and\nnewlines?\n\nFacts supplied with this question, from current sources:\nF1 [tier 2, undated] Line one.\nF2 [tier 3, 2020] Line two with {braces} and %s."
+    }
+  ]
+}

@@ -21,7 +21,12 @@ Nothing is paraphrased, summarised or joined, and a field that is missing stays 
               (tier, date, URL), rejected claims with reasons, queries, fetches, cost; the
               provisional and final scores and score_change from the decision record; the view;
               the ChoirInput's schema_version (7b.2: "2" is a 7b.1 run, whose Editor and
-              Detective did not receive the pack)
+              Detective did not receive the pack). Pre-panel events only: from 7c the
+              intervention's Researcher events carry `stage` and are read under `intervention`
+    intervention (7c) every Host check after a ring round (round, status, decision, reason, gap);
+              and, if the substrate changed, after which round, the gap, the Host's reason, the
+              appended view and fact ids, the id mapping and the intervention's Researcher cost;
+              if it failed, the reasons. None when no check ran
 
 Never read: corpora/, the view's answer text, raw/ files.
 """
@@ -225,7 +230,7 @@ def research_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
     if rec.get("researcher_status") not in ("ran", "failed") and failed is None:
         return None
     from core.config import EXA_PRICE_PER_REQUEST_USD
-    mine = [e for e in events if e["role"] == "researcher"]
+    mine = [e for e in events if e["role"] == "researcher" and "stage" not in e["payload"]]
     results = {e["payload"]["query_id"]: e["payload"] for e in mine
                if e["type"] == "research_results"}
     queries = [{"query_id": e["payload"]["query_id"], "gap_id": e["payload"]["gap_id"],
@@ -270,7 +275,45 @@ def research_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
     }
 
 
+def intervention_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The Host's checks and the one intervention (7c), or None when no check ran."""
+    checks = [e["payload"] for e in events if e["type"] == "intervention_check"]
+    if not checks:
+        return None
+    rows = [{"round": c["round"], "status": c["status"],
+             "intervene": (c.get("output") or {}).get("intervene"),
+             "reason": (c.get("output") or {}).get("reason"),
+             "gap": (c.get("output") or {}).get("gap"),
+             "error": c.get("error") or c.get("rule")} for c in checks]
+    started = _first(events, "intervention_started")
+    changed = _first(events, "substrate_changed")
+    failed = _first(events, "intervention_failed")
+    approving = next((c for c in rows if c["status"] == "ok" and c["intervene"]), None)
+    staged = [e for e in events if e["role"] == "researcher"
+              and e["payload"].get("stage") == "intervention"]
+    trips = [e["payload"] for e in staged if e["type"] == "round_trip"]
+    searches = sum(e["type"] == "research_query" for e in staged)
+    from core.config import EXA_PRICE_PER_REQUEST_USD
+    out: dict[str, Any] = {"checks": rows, "started": None if started is None
+                           else started["payload"], "failed": None if failed is None
+                           else failed["payload"], "changed": None}
+    if changed is not None:
+        c = changed["payload"]
+        a = c["appended_facts"]
+        out["changed"] = {"after_round": c["after_round"], "gap_id": a["gap_id"],
+                          "gap": (started or {}).get("payload", {}).get("gap"),
+                          "reason": (approving or {}).get("reason"),
+                          "view_text": a["view_text"], "fact_ids": a["fact_ids"],
+                          "id_mapping": c["id_mapping"]}
+    out["cost"] = {"round_trips": len(trips),
+                   "openai_usd": round(sum(t["est_cost_usd"] for t in trips), 8),
+                   "searches": searches,
+                   "exa_usd_est": round(searches * EXA_PRICE_PER_REQUEST_USD, 6)}
+    return out
+
+
 def build_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any]:
     run_dir = Path(run_dir)
     return {"host": host_record(events), "choir": choir_record(run_dir, events),
-            "editor": editor_record(run_dir, events), "research": research_record(events)}
+            "editor": editor_record(run_dir, events), "research": research_record(events),
+            "intervention": intervention_record(events)}

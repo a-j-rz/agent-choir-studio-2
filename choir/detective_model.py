@@ -217,7 +217,8 @@ def check_detective_output(out: DetectiveOutput, doc: dict[str, Any]) -> dict[st
         # A turn's insufficiency fields are said exactly when its status is
         # insufficient_corpus_basis (Contribution's rule), so their presence is the declaration.
         declared[fid] = any("looked_for" in t["said"] or "not_found" in t["said"] for t in mine)
-    fact_ids = list((doc.get("facts") or {}).get("fact_ids", []))
+    facts = doc.get("facts") or {}  # 7c: the pack's ids and any appended ones, one union
+    fact_ids = [*facts.get("fact_ids", []), *((facts.get("appended") or {}).get("fact_ids", []))]
     listed = [(f["figure_id"], e["round"], e["number"])
               for f in doc["figures"] for e in f["explanations"]]
     answer_strings = list(_strings(doc["answer"])) if doc.get("answer") else []

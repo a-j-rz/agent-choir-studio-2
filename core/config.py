@@ -62,6 +62,8 @@ ROLES: Mapping[str, RoleConfig] = MappingProxyType(
         "figure": RoleConfig(model=LUNA, reasoning_effort="low"),
         "oracle": RoleConfig(model=LUNA, reasoning_effort="low"),
         "host": RoleConfig(model=LUNA, reasoning_effort="medium"),
+        # 7c: the Host's intervention check after a ring round; the triage role's model and effort.
+        "host_intervention": RoleConfig(model=LUNA, reasoning_effort="medium"),
         "researcher": RoleConfig(model=LUNA, reasoning_effort="medium"),
         "editor": RoleConfig(model=LUNA, reasoning_effort="high"),
         "detective": RoleConfig(model=LUNA, reasoning_effort="high"),
@@ -216,6 +218,8 @@ def price_for(model: str) -> ModelPrice:
 # Every role must have a price, checked at import: a promoted seat without one fails here.
 for _role, _cfg in ROLES.items():
     price_for(_cfg.model)
+# 7c: the intervention check runs on exactly what the Host's triage call runs on.
+assert ROLES["host_intervention"] == ROLES["host"], "host_intervention must match host"
 # An override for a role that does not exist is a typo: fail at import.
 assert set(CALLS.role_timeout_s) <= set(ROLES), set(CALLS.role_timeout_s) - set(ROLES)
 

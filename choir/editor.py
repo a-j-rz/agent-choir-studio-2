@@ -27,6 +27,10 @@ named figure cited. The split Editor stays on output schema 1 (SynthesisV1, Ring
 its prompts are 6e's, frozen, and ask for no fact references. Stored schema 1 outputs are read
 with the V1 models (stored_output_model).
 
+Input schema 3, both Editors (7c): the facts block gains `appended`, the facts the token-ring
+intervention added after a round ({after_round, view_text, fact_ids}), or null. Check 13 and
+ring_check_facts accept an appended id as a fact the figures were given. The prompts are unchanged.
+
 The input is the point where probabilistic contributions become a fixed document: 5d re-runs the
 same bytes offline. Code checks the structured lists (cast, cited passages, received bridges,
 would_reject, degraded state), never the prose. Any failure is an Editor failure and fails the
@@ -53,8 +57,8 @@ RING_AUDIT_PROMPT = ROOT / "prompts" / "editor_ring_audit.md"
 RING_SYNTHESIS_PROMPT = ROOT / "prompts" / "editor_ring_synthesis.md"
 MAX_ROUND_TRIPS = 1
 ROLE = "editor"
-INPUT_SCHEMA_VERSION = 2  # 2: the facts block (7b.2)
-RING_INPUT_SCHEMA_VERSION = 2  # 2: the facts block (7b.2)
+INPUT_SCHEMA_VERSION = 3  # 2: the facts block (7b.2). 3: facts.appended (7c)
+RING_INPUT_SCHEMA_VERSION = 3  # 2: the facts block (7b.2). 3: facts.appended (7c)
 ANSWERED = ("bridged", "cannot_bridge")
 
 AnswerClass = Literal["answered", "answered_neighbour", "declined_on_evidence", "over_declared",
@@ -425,11 +429,18 @@ def _question_block(choir_input, record) -> dict[str, Any]:
 
 def facts_block(choir_input) -> dict[str, Any] | None:
     """The pack as both Editors and the Detective receive it (7b.2): the view text exactly as
-    every figure saw it, and its fact ids; None without a pack. Nothing else of the pack."""
-    pack = choir_input.fact_pack
-    if pack is None:
+    every figure saw it, and its fact ids; None without a pack. Nothing else of the pack.
+    7c: `appended`, the facts the token-ring intervention added ({after_round, view_text,
+    fact_ids}), or null; only a ring can carry one. A run with appended facts but no pre-panel
+    pack has view_text null and no fact ids."""
+    pack, appended = choir_input.fact_pack, getattr(choir_input, "appended_facts", None)
+    if pack is None and appended is None:
         return None
-    return {"view_text": pack.view_text, "fact_ids": list(pack.fact_ids)}
+    return {"view_text": pack.view_text if pack else None,
+            "fact_ids": list(pack.fact_ids) if pack else [],
+            "appended": None if appended is None else {
+                "after_round": appended.after_round, "view_text": appended.view_text,
+                "fact_ids": list(appended.fact_ids)}}
 
 
 def _host_block(record, cast: list[str]) -> dict[str, Any]:
@@ -687,8 +698,8 @@ def check_ring_editor_output(out: RingEditorOutput | RingEditorOutputV1, facts: 
 
 def _fact_reference_checks(out, facts_cited: dict[str, set[str]],
                            fact_ids: list[str]) -> list[str]:
-    """Check 13 (7b.2): each fact_references item names a fact id in the pack, and one its
-    figure cited (in any turn). A schema 1 synthesis (the split Editor's) has none."""
+    """Check 13 (7b.2): each fact_references item names a fact id in the pack (7c: or appended),
+    and one its figure cited (in any turn). A schema 1 synthesis (the split Editor's) has none."""
     v = []
     for r in getattr(out.synthesis, "fact_references", ()):
         if r.fact_id not in fact_ids:
@@ -782,7 +793,10 @@ async def run_ring_editor(trace: RunTrace, choir_input, record, ring_result,
 
 
 def _fact_ids(choir_input) -> list[str]:
-    return list(choir_input.fact_pack.fact_ids) if choir_input.fact_pack else []
+    """Every fact id a figure could cite: the pack's, then (7c) the appended ones."""
+    appended = getattr(choir_input, "appended_facts", None)
+    return ([*(choir_input.fact_pack.fact_ids if choir_input.fact_pack else []),
+             *(appended.fact_ids if appended else [])])
 
 
 async def call_editor(trace: RunTrace, sent: str, input_sha: str, baseline: dict[str, Any],

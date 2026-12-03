@@ -94,7 +94,9 @@ def measure(run_id) -> dict:
     triage = rec.get("triage") or {}
     question = triage.get("canonical_question") or ""
     q_stems = content_stems(question)
-    pack = (_first(events, "fact_pack") or {}).get("pack")
+    # The pre-panel pack: the fact_pack without `stage` (7c), never the intervention's.
+    pack = next((e["payload"]["pack"] for e in events
+                 if e["type"] == "fact_pack" and "stage" not in e["payload"]), None)
     claims = [c for g in (pack or {}).get("gaps", []) for c in g["accepted"]]
     figures: dict[str, dict] = {}
     for e in events:

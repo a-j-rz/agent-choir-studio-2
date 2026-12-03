@@ -796,10 +796,11 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
         mp_ref = {**mp_ref, "used": which}
     if section is not None and section.get("input_sha256"):
         # The pass must have read this run's own compiled input (6f.3), not a planted copy. A
-        # pass from before 7b.2 read input schema 1, which is still compiled, byte for byte.
+        # pass from before 7b.2 read input schema 1, one from 7b.2 schema 2: both are still
+        # compiled, byte for byte.
         from choir.detective_input import SCHEMA_VERSION as INPUT_SCHEMA, compile_detective_input
         compiled, error = {}, None
-        for schema in (INPUT_SCHEMA, 1):
+        for schema in (INPUT_SCHEMA, 2, 1):
             try:
                 compiled[schema] = sha256_bytes(compile_detective_input(
                     run_dir, section.get("input_events_upto_seq"), schema))  # a live pass's prefix

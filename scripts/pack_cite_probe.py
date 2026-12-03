@@ -375,10 +375,11 @@ async def case_8():
         events, _, sent, _ = run_parts(run_dir)
         choir = next(e["payload"] for e in events if e["type"] == "choir_input")
         block = {"view_text": choir["fact_pack"]["view_text"],
-                 "fact_ids": choir["fact_pack"]["fact_ids"]}
+                 "fact_ids": choir["fact_pack"]["fact_ids"],
+                 "appended": None}  # 7c: input schema 3; no intervention in these runs
         text = (run_dir / "editor_input.json").read_text(encoding="utf-8")
         check(list(sent)[:3] == ["schema_version", "question", "facts"] and sent["facts"] == block
-              and sent["schema_version"] == 2, f"{topology}: Editor input head {list(sent)}",
+              and sent["schema_version"] == 3, f"{topology}: Editor input head {list(sent)}",
               misses)
         if topology == "hub":
             per = {f["figure_id"]: [c["fact_id"] for c in f["contribution"]["fact_citations"]]
@@ -398,7 +399,7 @@ async def case_8():
         data = detective_input.compile_detective_input(run_dir)
         doc = json.loads(data)
         check(list(doc)[:2] == ["question", "facts"] and doc["facts"] == block
-              and doc["provenance"]["schema_version"] == 2, f"{topology}: Detective head", misses)
+              and doc["provenance"]["schema_version"] == 3, f"{topology}: Detective head", misses)
         cited = {}
         for t in doc["turns"]:
             cited.setdefault(t["figure_id"], []).extend(t["cited_facts"])
@@ -574,7 +575,7 @@ def case_12():
     # back from the stored input's cited_passages.
     block = detective_input.trace_facts(events)
     choir_input = ChoirInput.model_validate({
-        "schema_version": "3", "canonical_question": choir["canonical_question"],
+        "schema_version": "4", "canonical_question": choir["canonical_question"],
         "fact_pack": {**choir["fact_pack"], "fact_ids": block["fact_ids"]}})
     record = HostDecisionRecord.model_validate(
         next(e["payload"] for e in events if e["type"] == "host_decision_record"))
@@ -586,10 +587,11 @@ def case_12():
     names = {f["figure_id"]: f["name"] for f in old["figures"]}
     new = editor_mod.compile_editor_input(choir_input, record, baseline, passages, names)
     contribs = {f["figure_id"]: f["contribution"] for f in new["figures"] if "contribution" in f}
-    check(new["facts"] == block and all(c["fact_citations"] == [] and c["schema_version"] == 3
-                                        for c in contribs.values()),
+    check(new["facts"] == {**block, "appended": None}  # 7c: input schema 3
+          and all(c["fact_citations"] == [] and c["schema_version"] == 3
+                  for c in contribs.values()),
           f"Editor facts {new['facts']} contributions {contribs}", misses)
-    back = copy.deepcopy(new)  # strip what 7b.2 added: the rest is the 7b.1 input
+    back = copy.deepcopy(new)  # strip what 7b.2 and 7c added: the rest is the 7b.1 input
     back.pop("facts")
     back["schema_version"] = old["schema_version"]
     for f in back["figures"]:

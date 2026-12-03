@@ -84,7 +84,9 @@ def load_source(source: Path) -> dict | None:
     facts, degraded = None, baseline["run_outcome"] == "degraded"
     # Check 13 (7b.2) holds fact references to the fact ids this input showed: none in an input
     # before 7b.2 (no facts block) or without a pack (null).
-    fact_ids = list((editor_input.get("facts") or {}).get("fact_ids", []))
+    facts_in = editor_input.get("facts") or {}
+    fact_ids = [*facts_in.get("fact_ids", []),  # 7c: and any appended ids
+                *((facts_in.get("appended") or {}).get("fact_ids", []))]
     if topology == "token_ring":  # the checks' facts come from the run's own ring.json
         if not (source / RING_FILE).is_file():
             print(f"FAIL  {source}: a token-ring input needs {RING_FILE}; missing")

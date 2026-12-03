@@ -119,6 +119,7 @@ footer p{margin:6px 0}footer code{font-size:11px}
 .research .research-detail th,.research .research-detail td{border-top:1px solid var(--line);
 padding:4px 6px;text-align:left;vertical-align:top;width:auto}
 .research details.rejected{font-size:13px;margin:4px 0}
+.boundary{margin:10px 0;padding:6px 10px;border-left:3px solid var(--line);font-size:14px}
 .record{margin-top:22px}.record>summary{cursor:pointer;font-weight:600;font-size:16px}
 .record h3{font-size:15px;margin:18px 0 6px}.record h4{font-size:14px;margin:12px 0 4px}
 .record .turn{border-top:1px solid var(--line);padding:8px 0}
@@ -419,12 +420,37 @@ def pack_caveat(research) -> bool:
         (research or {}).get("choir_input_schema_version") == "2"
 
 
-def research_html(r) -> str:
+def added_html(iv) -> str:
+    """7c: the facts the token-ring intervention appended, under "Added after round r", with the
+    Host's reason; or the intervention's failure. The view's own lines, exactly as figures saw."""
+    if not iv:
+        return ""
+    ch, failed = iv.get("changed"), iv.get("failed")
+    if ch:
+        lines = "".join(f"<li>{e(line)}</li>" for line in ch["view_text"].split("\n"))
+        c = iv["cost"]
+        return (f'<h3>Added after round {e(ch["after_round"])}</h3>'
+                f'<p class="line">The Host: {e(ch["reason"])}</p>'
+                f'<p class="line meta2">Gap {e(ch["gap_id"])}: {e(ch["gap"])} · ids renumbered '
+                f'{e(", ".join(f"{k}→{v}" for k, v in ch["id_mapping"].items()) or "none")} · '
+                f'{e(c["searches"])} searches · ${e(f"{c['openai_usd'] + c['exa_usd_est']:.4f}")}'
+                f'</p><ul class="given">{lines}</ul>')
+    if failed:
+        return (f'<h3>An intervention after round {e(failed["round"])} failed</h3>'
+                f'<p class="line">{e(", ".join(failed.get("reasons") or []))}: the figures '
+                f"kept the facts they had.</p>")
+    return ""
+
+
+def research_html(r, iv=None) -> str:
     """The Researcher's part of the run (7b.1): a compact card, always visible, between the
     scorecard and the answer (what the figures were given, then what they concluded), and the
-    detail behind one click, "Read the research"."""
+    detail behind one click, "Read the research". From 7c, the facts added mid-run (added_html),
+    in the same card; a run whose only research was the intervention gets a card with that."""
+    added = added_html(iv)
     if r is None:
-        return ""
+        return (f'<section class="card research" aria-label="Research"><h2>Research</h2>'
+                f"{added}</section>") if added else ""
     c, sp, sf, ch = r["cost"], r["scoring_provisional"], r["scoring"], r["score_change"]
     gaps = r["gaps"] or []
     statuses = Counter(f["status"] for f in r["fetches"])
@@ -470,6 +496,8 @@ def research_html(r) -> str:
     if pack_caveat(r):
         lines.append(f'<p class="line meta2">The Editor and Detective did not see this pack '
                      f'(7b.1). {CAVEAT_CHIP}</p>')
+    if added:
+        lines.append(added)
 
     detail = []
     for g in gaps:
@@ -514,6 +542,29 @@ def research_html(r) -> str:
             f'{"".join(lines)}{fold}</section>')
 
 
+def check_html(iv, round) -> str:
+    """7c: the Host's check after this round (decision and reason), and, if the facts changed
+    here, the boundary: from the next round every figure was also given the appended facts."""
+    out = ""
+    for c in (iv or {}).get("checks", []):
+        if c["round"] != round:
+            continue
+        decision = ("intervene" if c["intervene"] else "no") if c["status"] == "ok" \
+            else f"{c['status']} (counts as no)"
+        out += dl([("Host check: decision", decision), ("Host check: reason", c["reason"]),
+                   ("Host check: gap", c["gap"]), ("Host check: error", c["error"])])
+    ch = (iv or {}).get("changed")
+    if ch and ch["after_round"] == round:
+        out += (f'<p class="boundary">The facts changed here: from round {e(round + 1)} every '
+                f'figure was also given the facts added after round {e(round)} '
+                f'({e(", ".join(ch["fact_ids"]) or "gap lines only")}).</p>')
+    failed = (iv or {}).get("failed")
+    if failed and failed.get("round") == round:
+        out += (f'<p class="boundary">An intervention was approved here and failed '
+                f'({e(", ".join(failed.get("reasons") or []))}): the facts did not change.</p>')
+    return out
+
+
 def record_html(rec) -> str:
     parts = []
     if rec["host"] is not None:
@@ -521,8 +572,10 @@ def record_html(rec) -> str:
     choir = rec["choir"]
     if choir is not None:
         if "rounds" in choir:
+            iv = rec.get("intervention") or {}
             body = "".join(f'<h3 class="round">Round {e(r["round"])}</h3>'
                            + "".join(turn_html(t) for t in r["turns"]) + stop_html(r["stop"])
+                           + check_html(iv, r["round"])
                            for r in choir["rounds"])
         else:
             body = "".join(turn_html(t) for t in choir["contributions"])
@@ -609,7 +662,7 @@ def render(card) -> str:
         "<div id=\"live\" class=\"sr\" aria-live=\"polite\" style=\"position:absolute;left:-9999px\">"
         "</div>"
         f"{record_html(card['record'])}"
-        f"{research_html(card['record'].get('research'))}"
+        f"{research_html(card['record'].get('research'), card['record'].get('intervention'))}"
         f"<footer>{statements}{inputs}<p>Rendered from the trace by code, with no model call. "
         f"Rules v{RULES_VERSION}.</p></footer></div><script>{SCRIPT}</script></body></html>\n")
 

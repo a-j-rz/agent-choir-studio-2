@@ -7,13 +7,16 @@ The document holds exactly what prompts/detective.md describes, in that order:
 
     question   the canonical question only
     facts      (schema 2, 7b.2) the pack's view text exactly as the figures saw it, and its fact
-               ids; null without a pack (trace_facts)
+               ids; null without a pack (trace_facts). Schema 3 (7c) adds `appended`: the facts
+               the token-ring intervention added ({after_round, view_text, fact_ids}, from
+               substrate_changed), or null
     figures    cast order: figure_id, name, lived, horizon_year (Horizon profile); works, period
                (Manifest); passages_opened (every passage opened in any turn, once, first-opened
                order, full text from corpora/<figure>/data/chunks.jsonl); explanations (every
                bridge received: round, number, concept, explanation, left_out)
     turns      round, then seat (hub-and-spoke: round 1, no seats): figure_id, round, seat, said
-               (said fields by name), opened, cited, cited_facts (schema 2), explanations_held
+               (said fields by name), opened, cited, cited_facts (schema 2), facts_version
+               (schema 3: 2 for a turn that received appended facts, else 1), explanations_held
                ([round, number]), shown ([round, seat] of earlier turns shown); failed turns are
                absent, named in `failed`
     answer     the Editor's synthesis: answer, convergence, unresolved, historical_citations,
@@ -26,8 +29,14 @@ reconciliation or deterministic Detective finding, search queries or candidates,
 asker's view; nothing of the pack but its view text and fact ids (no URL, extract, tier_reason,
 rejected claim or corroboration). FORBIDDEN_KEYS is checked on every compile.
 
-Schema 1 (6f.3) is still compiled on request (schema=1), byte for byte as before 7b.2, so that a
-model pass that read a schema 1 input can still be verified against its run (choir.scorecard).
+Schema 1 (6f.3) and schema 2 (7b.2) are still compiled on request, byte for byte as before, so
+that a model pass that read an older input can still be verified against its run
+(choir.scorecard). The pre-panel pack is the fact_pack without `stage` (7c): the intervention's
+carries stage "intervention" and is reached only through substrate_changed.
+
+Known limit (7c): prompts/detective.md, frozen, says the supplied facts reach the figures "from
+their first turn". Appended facts reach them only from the round after the intervention; a turn's
+facts_version says which it had, but the prompt does not explain it.
 Stored turns are read through choir.ring_turn.load_stored_turn.
 
 Serialised as the Editor's input is (choir.editor.serialise): two-space indent, UTF-8, keys in
@@ -50,7 +59,8 @@ from research.factpack import FactPack, fact_ids as pack_fact_ids
 ROOT = Path(__file__).resolve().parent.parent
 CORPORA = ROOT / "corpora"
 HORIZON_PROFILES = ROOT / "horizons" / "profiles"
-SCHEMA_VERSION = 2  # 2: facts, cited_facts, fact_references, fact_supports (7b.2)
+SCHEMA_VERSION = 3  # 2: facts, cited_facts, fact_references, fact_supports (7b.2). 3: appended,
+#                    facts_version (7c)
 ANSWER_FIELDS = ("answer", "convergence", "unresolved", "historical_citations",
                  "modern_references", "fact_references")
 ANSWER_FIELDS_V1 = ANSWER_FIELDS[:-1]
@@ -156,20 +166,50 @@ def trace_facts(events: list[dict[str, Any]]) -> dict[str, Any] | None:
     """The facts block, from the trace (7b.2): the view text as choir_input recorded it, and the
     fact ids recorded beside it. A 7b.1 choir_input has no fact ids: they are derived by code
     (research.factpack.fact_ids) from the FactPack the Researcher recorded, once its SHA-256 is
-    the pack_sha256 the choir_input names. Never parsed from the view text. None: no pack."""
+    the pack_sha256 the choir_input names. Never parsed from the view text. None: no pack.
+    The recorded pack is a pre-panel one (no `stage`; 7c), chosen by its hash, never by
+    position: a correction can leave two."""
     pack = next(e["payload"] for e in events if e["type"] == "choir_input").get("fact_pack")
     if pack is None:
         return None
     ids = pack.get("fact_ids")
     if ids is None:
-        recorded = FactPack.model_validate(next(e["payload"]["pack"] for e in events
-                                                if e["type"] == "fact_pack"))
-        sha = hashlib.sha256(recorded.model_dump_json().encode("utf-8")).hexdigest()
-        if sha != pack["pack_sha256"]:
-            raise ValueError(f"the recorded FactPack hashes to {sha}, not the choir_input's "
-                             f"pack_sha256 {pack['pack_sha256']}")
-        ids = pack_fact_ids(recorded)
+        shas = []
+        for e in events:
+            if e["type"] != "fact_pack" or "stage" in e["payload"]:
+                continue
+            recorded = FactPack.model_validate(e["payload"]["pack"])
+            shas.append(hashlib.sha256(recorded.model_dump_json().encode("utf-8")).hexdigest())
+            if shas[-1] == pack["pack_sha256"]:
+                ids = pack_fact_ids(recorded)
+                break
+        if ids is None:
+            raise ValueError(f"no pre-panel FactPack hashes to the choir_input's pack_sha256 "
+                             f"{pack['pack_sha256']} (recorded: {shas})")
     return {"view_text": pack["view_text"], "fact_ids": list(ids)}
+
+
+def trace_appended(events: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The facts the token-ring intervention appended (7c), from substrate_changed: after_round,
+    view_text, fact_ids; None when the substrate never changed."""
+    changed = [e["payload"] for e in events if e["type"] == "substrate_changed"]
+    if not changed:
+        return None
+    a = changed[0]["appended_facts"]
+    return {"after_round": a["after_round"], "view_text": a["view_text"],
+            "fact_ids": list(a["fact_ids"])}
+
+
+def facts_doc(events: list[dict[str, Any]], schema: int) -> dict[str, Any] | None:
+    """The facts block at a schema: 2 as trace_facts gives it; 3 with `appended` (as the Editor's
+    facts_block builds it: view_text null and no ids when only appended facts exist)."""
+    pre = trace_facts(events)
+    if schema == 2:
+        return pre
+    appended = trace_appended(events)
+    if pre is None and appended is None:
+        return None
+    return {**(pre or {"view_text": None, "fact_ids": []}), "appended": appended}
 
 
 def build_detective_input(run_dir: Path, upto_seq: int | None = None,
@@ -179,8 +219,9 @@ def build_detective_input(run_dir: Path, upto_seq: int | None = None,
     the whole file is read and the bytes are exactly as before 6f.5.
 
     schema: 2 (7b.2), or 1, exactly as before 7b.2 (no facts block, no cited_facts, no
-    fact_supports, no fact_references), to verify a pass that read a schema 1 input."""
-    if schema not in (1, 2):
+    fact_supports, no fact_references), to verify a pass that read a schema 1 input; 2, exactly as
+    before 7c (no appended, no facts_version)."""
+    if schema not in (1, 2, 3):
         raise ValueError(f"no Detective input schema {schema}")
     run_dir = Path(run_dir)
     events, _, events_sha = events_prefix(run_dir, upto_seq)
@@ -261,13 +302,16 @@ def build_detective_input(run_dir: Path, upto_seq: int | None = None,
             "opened": list(dict.fromkeys(e["payload"]["passage_id"] for e in t["events"]
                                          if e["type"] == "passage_opened")),
             "cited": list(dict.fromkeys(c.passage_id for c in said.citations))}
-        if schema == 2:
+        if schema >= 2:
             turn_doc["cited_facts"] = list(dict.fromkeys(c.fact_id for c in said.fact_citations))
+        if schema >= 3:  # which substrate the turn ran on, from its own figure_bound
+            bound = next((e["payload"] for e in t["events"] if e["type"] == "figure_bound"), {})
+            turn_doc["facts_version"] = 2 if bound.get("appended_view_sha256") else 1
         out_turns.append({**turn_doc, "explanations_held": sorted(held), "shown": shown})
 
     doc = {"question": question}
-    if schema == 2:
-        doc["facts"] = trace_facts(events)
+    if schema >= 2:
+        doc["facts"] = facts_doc(events, schema)
     doc |= {
         "figures": figures,
         "turns": out_turns,

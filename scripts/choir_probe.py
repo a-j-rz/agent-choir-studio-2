@@ -243,10 +243,16 @@ def recorded_researcher():
     return [t["tool_calls_requested"] for t in trips[:-1]], final
 
 
-def researcher_script(mode, outputs_seen):
-    """The researcher's response for the round trip after `outputs_seen` tool outputs."""
+def researcher_script(mode, outputs_seen, gap_id="G1"):
+    """The researcher's response for the round trip after `outputs_seen` tool outputs. gap_id
+    (7c): the gap the request names; the recorded run's G1 is re-aimed at it, so an
+    intervention's G2 replays the same searches, pages and claims. "gap_only": searched, not
+    found."""
     if mode == "invalid":
         return [message("this is not a researcher output")]
+    if mode == "gap_only":
+        return [message({"gaps": [{"gap_id": gap_id, "status": "searched_not_found",
+                                   "claims": []}]})]
     if mode == "identity":
         if outputs_seen == 0:
             return [call("search", 1, gap_id="G1",
@@ -261,6 +267,13 @@ def researcher_script(mode, outputs_seen):
             "extract": PACK_TERM_SENTENCE, "source_type": 1,
             "tier_reason": "The trial's own published report.", "date": None,
             "corroborated_by": [], "contestation": None})
+        final = message(out)
+    if gap_id != "G1":  # 7c: the same recorded work, aimed at this request's gap
+        trips = [[{**c, "arguments": json.dumps({**json.loads(c["arguments"]), "gap_id": gap_id})
+                   if "gap_id" in json.loads(c["arguments"]) else c["arguments"]} for c in calls]
+                 for calls in trips]
+        out = json.loads(final["content"][0]["text"])
+        out["gaps"] = [{**g, "gap_id": gap_id} for g in out["gaps"]]
         final = message(out)
     done = 0
     for calls in trips:
@@ -309,12 +322,17 @@ class Scenario:
 
     def __init__(self, figure=None, errors=None, delay=None, scores=(1, 0, 1, 0, 1),
                  editor=(), marcus_weak=False, research=False, scores_final=None,
-                 units_final=1, researcher="replay", ring_figure=None):
+                 units_final=1, researcher="replay", ring_figure=None, intervention=None,
+                 intervention_researcher="replay"):
         self.research = research  # 7b.1: triage lists a needs_research gap
         self.scores_final = scores_final  # the second (final) classification's scores
         self.units_final = units_final
         self.researcher = researcher  # "replay", "invalid", "identity" or "pack_term"
         self.ring_figure = ring_figure or {}  # per-figure ring-turn variant (R11: "pack_term")
+        # 7c: the Host check's answer per round (a dict, or a string sent as is); default "no"
+        self.intervention = intervention or {}
+        self.intervention_researcher = intervention_researcher  # "replay", "invalid", "gap_only"
+        self.research_tasks = 0  # researcher calls begun: the 2nd (or 1st without research) is 7c's
         self.score_calls = 0
         self.editor = list(editor)  # named violations applied to the valid canned Editor output
         self.marcus_weak = marcus_weak
@@ -546,6 +564,8 @@ class FakeResponses:
                 return await EDITOR_LIVE(**request)
         elif fmt == "researcher_output":
             fid = "researcher"
+        elif fmt == "host_intervention":
+            fid = "host_intervention"  # 7c: so a case can script its errors
         outputs_seen = sum(1 for i in request["input"] if i.get("type") == "function_call_output")
         trip = 1 + outputs_seen
         key = (fid, trip)
@@ -565,7 +585,17 @@ class FakeResponses:
                 output = [message(score(SCENARIO.scores_final, tag="final",
                                         units=SCENARIO.units_final))]
         elif fmt == "researcher_output":
-            output = researcher_script(SCENARIO.researcher, outputs_seen)
+            if outputs_seen == 0:
+                SCENARIO.research_tasks += 1
+            pre_panel = SCENARIO.research and SCENARIO.research_tasks == 1
+            gap_id = re.search(r"The gaps:\n(G\d+):", request["input"][0]["content"]).group(1)
+            output = researcher_script(SCENARIO.researcher if pre_panel
+                                       else SCENARIO.intervention_researcher, outputs_seen, gap_id)
+        elif fmt == "host_intervention":  # 7c: the Host's check after a ring round
+            rnd = json.loads(request["input"][0]["content"])["round"]
+            answer = SCENARIO.intervention.get(rnd, {"reason": "probe: no present-day gap",
+                                                     "intervene": False, "gap": None})
+            output = [message(answer)]
         elif fmt == "host_cast":
             output = [message(cast_out(SCENARIO.marcus_weak))]
         elif fmt == "oracle_answer":
@@ -1614,26 +1644,28 @@ async def case_r11():
     return where, misses
 
 
-# 7b.2 stage 1 Part C: the five prompts that change, pinned byte for byte.
+# 7b.2 stage 1 Part C: the five prompts that change, pinned byte for byte; and 7c stage 1's new
+# Host intervention prompt, frozen at that stage's commit.
 PROMPTS_7B2 = {
     "figure_standin.md": "7b515e6f0a44c89e3c23b337aa7d004bf580efbab873cf90724f5ebecf629fab",
     "figure_ring.md": "0639ddcfacd31ca5646f75b690f15d7d4143ee8bfadde005aeade89d7d035288",
     "editor_hub.md": "82ceadcadb29a21a20d3ca591352bbddd1c19c77eb03935e51bd4f3b1d796cda",
     "editor_ring.md": "f73b1ac20f3c9350c22b0eb6011c4566b5fc3771a15def7ba8a36c62328b3a5a",
     "detective.md": "747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c",
+    "host_intervention.md": "ced3812d8d0dbbb6b9b091616057d9af7b19a6d8cfe27e14a01185e0920198ae",
 }
 
 
 async def case_r9():
-    """No prompt file changed but 7b.2's five: every other prompts/*.md hashes as at HEAD, and
-    those five hash as PROMPTS_7B2 pins them."""
+    """No prompt file changed but 7b.2's five and 7c's new one: every other prompts/*.md hashes
+    as at HEAD, and those six hash as PROMPTS_7B2 pins them."""
     import subprocess
     misses, root = [], Path(__file__).resolve().parent.parent
     files = sorted((root / "prompts").glob("*.md"))
     for f in files:
         got = hashlib.sha256(f.read_bytes()).hexdigest()
         if f.name in PROMPTS_7B2:
-            check(got == PROMPTS_7B2[f.name], f"prompts/{f.name} is not the 7b.2 text", misses)
+            check(got == PROMPTS_7B2[f.name], f"prompts/{f.name} is not the pinned text", misses)
             continue
         head = subprocess.run(["git", "show", f"HEAD:prompts/{f.name}"], capture_output=True,
                               cwd=root).stdout
@@ -1734,7 +1766,7 @@ async def offline() -> int:
         await run("R6 the Oracle never sees the pack", case_r6())
         await run("R7 ResearchFailed → researcher_failed", case_r7())
         await run("R8 identity term refused; terms missing", case_r8())
-        await run("R9 prompts: HEAD, or the 7b.2 pins", case_r9())
+        await run("R9 prompts: HEAD, or the 7b.2 and 7c pins", case_r9())
         await run("R10 reconciliation: the pack is its own channel", case_r10())
         await run("R11 R10 on a token-ring round 2 turn", case_r11())
     finally:

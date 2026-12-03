@@ -27,8 +27,12 @@ research() composes the prompt and one input message, runs call_model, parses th
 exactly one message item must validate), runs verify(), and emits the pack and its Choir view.
 An invalid output emits research_invalid and raises ResearchFailed: no repair, no guess.
 
-Not wired into a run in 7a. Never imports choir.oracle: the Oracle and the Researcher never
-invoke each other.
+Stages (7c): research() runs before the panel (`pre_panel`, the default) and at most once more,
+as the token-ring intervention (`intervention`). In a stage other than pre_panel every event it
+emits, call_model's round trips included, carries `"stage"`; pre-panel events carry no stage key,
+so their bytes are exactly as before. Readers find the pre-panel pack as the one without `stage`.
+
+Never imports choir.oracle: the Oracle and the Researcher never invoke each other.
 """
 
 import base64
@@ -206,6 +210,24 @@ def bind_research(research_input: ResearchInput, trace, search_backend, fetch_ba
     return [SEARCH_TOOL, FETCH_TOOL], {"search": search, "fetch": fetch}, state
 
 
+STAGES = ("pre_panel", "intervention")
+
+
+class _Staged:
+    """The trace as a non-pre-panel research() sees it (7c): every event emitted through it, its
+    own and call_model's, gains `"stage"`. Everything else (raw files, the run id) passes
+    through."""
+
+    def __init__(self, trace, stage: str):
+        self._trace, self._stage = trace, stage
+
+    def emit(self, type: str, role: str, payload: dict[str, Any] | None = None, **kwargs):
+        return self._trace.emit(type, role, {**(payload or {}), "stage": self._stage}, **kwargs)
+
+    def __getattr__(self, name: str):
+        return getattr(self._trace, name)
+
+
 def compose(research_input: ResearchInput) -> tuple[str, list[dict[str, Any]]]:
     """(instructions, input items): the prompt, then one message: the question as context, the gaps."""
     gaps = "\n".join(f"{g.gap_id}: {g.text}" for g in research_input.gaps)
@@ -230,8 +252,14 @@ def parse_output(message_texts: list[str]) -> ResearcherOutput:
 
 
 async def research(research_input: ResearchInput, trace, search_backend,
-                   fetch_backend, source_run_id: str | None = None) -> FactPack:
-    """source_run_id: the run whose triage supplied the gaps, when there is one (7a stage 2)."""
+                   fetch_backend, source_run_id: str | None = None,
+                   stage: str = "pre_panel") -> FactPack:
+    """source_run_id: the run whose triage supplied the gaps, when there is one (7a stage 2).
+    stage (7c): "pre_panel", or "intervention", whose every event carries the stage."""
+    if stage not in STAGES:
+        raise ValueError(f"unknown research stage {stage!r}; stages: {', '.join(STAGES)}")
+    if stage != "pre_panel":
+        trace = _Staged(trace, stage)
     trace.emit("research_input", ROLE, {"input": research_input.model_dump(),
                                         "machine_label": os.environ.get("MACHINE_LABEL") or None,
                                         "source_run_id": source_run_id})
