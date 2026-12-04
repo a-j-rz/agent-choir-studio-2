@@ -11,24 +11,7 @@ from where it shouldn't have.
 
 **Not a product.** The trace is the point; the final answer is a by-product.
 
-> **Status:** Phase 6 done — token-ring, the Detective and the scorecard. Done: 6a (the deterministic core: turn schema,
-> seat rotation, obligation registry, the stop with the failed-figure guard), 6b (the ring
-> runner), 6c and 6c.1 (the ring prompts, frozen, and the token-ring Editor), and 6d (five live
-> rings on held-out questions written after the freeze: four complete, one hard fail that led to
-> 6c.1), 6e (the Editor split test, read blind: the Editor stays one call on Luna), and 6f.1–6f.3
-> (the Detective, deterministic and model, with voice convergence; it caught all 16 planted leaks
-> and fifth-voice claims), 6f.4 (the scorecard and run report, rendered from a trace by code), and
-> 6f.5 (the Detective as every run's last step, live, and a plain record of each run in its
-> report). **Phase 7 complete:** the Researcher (search through Exa, every extract checked
-> against a page our code fetched), the fact pack frozen and shown before deliberation, figures
-> citing its facts, the Editor and the Detective reading it, and the one exceptional token-ring
-> intervention, seen once live. In three paired runs, figures with the pack declined less and sent
-> the question itself to the Oracle less often: a direction from three samples, not a size. An
-> early stop has now been seen once live under the current rules; a direct question still has
-> not. **Phase 8 complete:** every failure the rules name is induced offline and checked by a
-> probe, a failed run names where it failed and why, and a spend cap stops a run without counting
-> as a figure's failure; four failures were induced live (a bad key, figure and Oracle timeouts, a
-> spend cap), each ending as the rules require. **Next: Phase 9, scale toward twenty-four.** See
+> **Status:** Phases 0–8 done; next, Phase 9: scaling toward twenty-four figures. See
 > [Build status](#build-status).
 
 ---
