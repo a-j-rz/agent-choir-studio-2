@@ -130,6 +130,7 @@
     if (c.gate_unassessable.length) pairs.push(['Gate could not assess', c.gate_unassessable.join(', ')]);
     if (c.gate_not_applied) pairs.push(['Gate not applied', c.gate_not_applied]);
     if (c.near_miss_note) pairs.push(['Near-miss note', c.near_miss_note]);
+    if (c.no_viable_panel) pairs.push(['No viable panel', 'yes']);
     addPairs(pairs);
   }
 

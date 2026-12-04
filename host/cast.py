@@ -6,10 +6,17 @@ the original wording or call 1's reasoning. It assesses every candidate before i
 
     load prompt (forbidden terms) → load roster (built ⇔ manifest) → build input → call
     → parse (H4) → consistency → CastRecord: would_reject, gate_unassessable, gate_not_applied,
-    near_miss_note
+    near_miss_note, no_viable_panel
 
 On the machine-proving four the choice is degenerate (four from four); the assessments are the
 information. A would_reject entry is a recorded prediction, tested against retrieval in Phase 5.
+
+9S, a roster larger than four: when a weak or unassessable figure is selected, gate_not_applied
+says whether a better-rated figure sat out ("host overrode the gate": recorded, not failed) or
+none did ("roster exhausted"); near misses are required whenever anyone is unselected; and
+no_viable_panel is true when fewer than CAST_SIZE - 1 roster figures are rated strong or adequate
+on corpus suitability (any panel of four would carry two or more weak or unassessable figures).
+It is a prediction, recorded (J6): the run proceeds.
 """
 
 from collections import Counter
@@ -37,6 +44,8 @@ CAST_SIZE = 4  # locked (Choir & Corpus §1)
 FORBIDDEN = ["topology", "token-ring", "hub-and-spoke", "threshold", "score", *DIMENSIONS]
 
 GATE_NOT_APPLIED = "roster exhausted"
+GATE_OVERRIDDEN = "host overrode the gate"  # 9S (R2): a better-rated figure was available
+VIABLE = ("strong", "adequate")  # corpus_suitability ratings that count toward a viable panel
 NEAR_MISS_NOTE = "roster of four; none to miss"
 MANIFEST_FIELDS = ["included_works", "period", "genre", "audience_context"]
 
@@ -157,6 +166,10 @@ def check_cast(out: CastOutput, roster: list[RosterEntry]) -> list[str]:
                if fid not in corpus]
 
     near = [m.figure_id for m in out.near_misses]
+    unselected = [fid for fid in corpus if fid not in out.selected]
+    if unselected and not near:  # 9S (R3)
+        broken.append(f"near_misses is empty, but {len(unselected)} roster figure(s) were not "
+                      "selected")
     broken += [f"near_misses must be distinct: {fid} repeated" for fid, n in Counter(near).items()
                if n > 1]
     for fid in dict.fromkeys(near):
@@ -183,10 +196,17 @@ def cast_record(out: CastOutput, roster: list[RosterEntry]) -> CastRecord:
     would_reject = [fid for fid in out.selected if corpus[fid] == "weak"]
     unassessable = [fid for fid in out.selected if corpus[fid] == "unassessable"]
     unselected = [f.figure_id for f in roster if f.figure_id not in out.selected]
+    # 9S (R2): a better-rated figure sat out, or none was available.
+    available = [fid for fid in unselected if corpus[fid] in VIABLE]
+    gate = None
+    if would_reject or unassessable:
+        gate = GATE_OVERRIDDEN if available else GATE_NOT_APPLIED
+    # 9S (R4): from the roster's assessments, not the selection.
+    viable = [f.figure_id for f in roster if corpus[f.figure_id] in VIABLE]
     return CastRecord(
         output=out, would_reject=would_reject, gate_unassessable=unassessable,
-        gate_not_applied=GATE_NOT_APPLIED if (would_reject or unassessable) else None,
-        near_miss_note=NEAR_MISS_NOTE if not unselected else None)
+        gate_not_applied=gate, near_miss_note=NEAR_MISS_NOTE if not unselected else None,
+        no_viable_panel=len(viable) < CAST_SIZE - 1)
 
 
 async def select_cast(trace: RunTrace, canonical_question: str, primary_archetype: str,

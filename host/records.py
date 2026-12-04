@@ -350,8 +350,15 @@ class CastRecord(BaseModel):
     output: CastOutput
     would_reject: list[str]  # selected figures whose corpus suitability is weak
     gate_unassessable: list[str]  # selected figures whose corpus suitability is unassessable
-    gate_not_applied: str | None  # "roster exhausted" if either list is non-empty
+    # If either list is non-empty: "host overrode the gate" when an unselected roster figure is
+    # rated strong or adequate on corpus suitability, else "roster exhausted" (9S, R2). Else None.
+    gate_not_applied: str | None
     near_miss_note: str | None  # set when the roster minus the cast is empty
+    # a prediction, recorded (J6): fewer than CAST_SIZE - 1 roster figures rated
+    # strong/adequate on corpus suitability; the run proceeds
+    # (The default is for records stored before 9S, which pack_cite_probe case 12 and
+    # intervention_probe case 10 re-validate from traces.)
+    no_viable_panel: bool = False
 
 
 class FactPackForChoir(BaseModel):

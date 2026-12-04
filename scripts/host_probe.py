@@ -162,13 +162,16 @@ async def canned_research(research_input, trace, search_backend, fetch_backend, 
 
 
 def case(name, question, triage_texts, status, outcome, score_texts=DEFAULT_SCORE,
-         cast_texts=DEFAULT_CAST, roster=None, **expect):
+         cast_texts=DEFAULT_CAST, roster=None, roster_input=None, **expect):
     """expect: research_needed, researcher_status, invalid, guard (call 1);
     scoring (a subset of Scoring), score_invalid, classification_null (call 2);
     cast (a subset of CastRecord), cast_invalid (call 3).
-    roster: a stand-in for host_cast.load_roster during this case's run and checks."""
+    roster: a stand-in for host_cast.load_roster during this case's run and checks.
+    roster_input: a stand-in for host_cast.roster_input with it (9S: a fabricated built figure
+    has no manifest on disk)."""
     return dict(name=name, question=question, triage=triage_texts, score=score_texts,
-                cast=cast_texts, status=status, outcome=outcome, roster=roster, expect=expect)
+                cast=cast_texts, status=status, outcome=outcome, roster=roster,
+                roster_input=roster_input, expect=expect)
 
 
 PROCEED = dict(outcome="proceed", canonical_question="Should a city ban private cars from its centre?",
@@ -335,6 +338,68 @@ CASES_4C = [
          "complete", "awaiting_clarification", classification_null=True),
 ]
 
+# 9S: a roster larger than four. The fifth figure is fabricated (built, plain metadata), so no
+# case depends on which real figure is built next (the K12/J6 lesson).
+FIVE = "figure_five"
+FIVE_ENTRY = host_cast.RosterEntry(figure_id=FIVE, name="Figure Five", handle="the fifth figure",
+                                   primary_contribution="a plain stand-in", corpus="built")
+FIVE_MANIFEST = {"included_works": ["A Plain Work"], "period": "a plain period", "genre": "prose",
+                 "audience_context": "a plain audience",
+                 "translation_edition": {"translator": "a plain translator"}}
+
+
+def roster_with_five(real=host_cast.load_roster):
+    """The real roster, then figure_five (built). `real` is bound here, as roster_with_unbuilt's."""
+    return [*real(), FIVE_ENTRY]
+
+
+def roster_input_with_five(roster, real=host_cast.roster_input):
+    """The real roster_input for the real figures; figure_five's manifest summary, which has no
+    file on disk, from FIVE_MANIFEST."""
+    real_part = real([f for f in roster if f.figure_id != FIVE])
+    five = [{**f.model_dump(), "manifest": FIVE_MANIFEST} for f in roster if f.figure_id == FIVE]
+    return real_part + five
+
+
+def five(corpus=None, near=(FIVE,)):
+    """Call 3 on the five-figure roster: the four real figures selected, figure_five not.
+    corpus: {figure_id: rating} overrides; every other figure adequate."""
+    corpus = corpus or {}
+    rated = [assess(f, corpus=corpus.get(f, "adequate")) for f in [*ROSTER_IDS, FIVE]]
+    return [cast_out(rated, near_misses=[{"figure_id": f, "reason": "canned reason"}
+                                         for f in near])]
+
+
+def cast_fields(would_reject=(), unassessable=(), gate=None, note=None, no_panel=False):
+    """Every field of CastRecord that code derives (the output aside)."""
+    return {"would_reject": list(would_reject), "gate_unassessable": list(unassessable),
+            "gate_not_applied": gate, "near_miss_note": note, "no_viable_panel": no_panel}
+
+
+WITH_FIVE = dict(roster=roster_with_five, roster_input=roster_input_with_five)
+NOTE = "roster of four; none to miss"
+CASES_9S = [
+    case("9S-1 five, all adequate, figure_five a near miss", CITY, P, "complete", "framed", C,
+         five(), **WITH_FIVE, cast=cast_fields()),
+    case("9S-2 five, one unselected, near_misses empty", CITY, P, "failed", None, C,
+         five(near=()), **WITH_FIVE,
+         cast_invalid="near_misses is empty, but 1 roster figure(s) were not selected"),
+    case("9S-3 five, selected weak, figure_five adequate", CITY, P, "complete", "framed", C,
+         five({"marcus_aurelius": "weak"}), **WITH_FIVE,
+         cast=cast_fields(["marcus_aurelius"], gate="host overrode the gate")),
+    case("9S-4 five, selected weak, figure_five weak", CITY, P, "complete", "framed", C,
+         five({"marcus_aurelius": "weak", FIVE: "weak"}), **WITH_FIVE,
+         cast=cast_fields(["marcus_aurelius"], gate="roster exhausted")),
+    case("9S-5 five, three weak: no viable panel", CITY, P, "complete", "framed", C,
+         five({"marcus_aurelius": "weak", "plato": "weak", FIVE: "weak"}), **WITH_FIVE,
+         cast=cast_fields(["marcus_aurelius", "plato"], gate="roster exhausted", no_panel=True)),
+    case("9S-6 four, two weak: no viable panel", CITY, P, "complete", "framed", C,
+         [cast_out([assess("marcus_aurelius", corpus="weak"), assess("plato", corpus="weak"),
+                    *[assess(f, corpus="adequate") for f in ROSTER_IDS[2:]]])],
+         cast=cast_fields(["marcus_aurelius", "plato"], gate="roster exhausted", note=NOTE,
+                          no_panel=True)),
+]
+
 # Words that would show call 3 saw scoring or routing. Snake and spaced forms of the dimensions.
 CAST_INPUT_FORBIDDEN = ["score", "topology", "token ring", "hub and spoke", "token_ring",
                         "hub_and_spoke", "threshold",
@@ -382,7 +447,8 @@ def check_case(c, events, summary, calls, run_dir) -> list[str]:
     misses = []
 
     # Call 2 runs if and only if call 1 proceeded cleanly; call 3 if and only if call 2 did too.
-    want_cast_calls = 1 if (outcome == "framed" or "cast_invalid" in expect) else 0
+    scored_outcomes = ("framed", "no_viable_panel")  # 9S: the cast is chosen, then the stop
+    want_cast_calls = 1 if (outcome in scored_outcomes or "cast_invalid" in expect) else 0
     want_score_calls = 1 if (want_cast_calls or "score_invalid" in expect) else 0
     if want_cast_calls and expect.get("research_needed"):  # 7b.1: provisional, then final
         want_score_calls = 2
@@ -420,7 +486,7 @@ def check_case(c, events, summary, calls, run_dir) -> list[str]:
         if key in expect and record.get(key) != expect[key]:
             misses.append(f"record {key} {record.get(key)!r} != {expect[key]!r}")
     if record:
-        scored_run = outcome == "framed"
+        scored_run = outcome in scored_outcomes
         if any((record[k] is not None) != scored_run for k in ("classification", "scoring", "cast")):
             misses.append("record classification/scoring/cast presence wrong for the outcome")
         if scored_run:
@@ -482,7 +548,8 @@ async def offline() -> int:
     ok = check_prompt(host_score, "forbidden-term", host_score.HostScoreInvalid) and ok
     ok = check_prompt(host_cast, "forbidden-term", host_cast.HostCastInvalid, term="score") and ok
     rows = []
-    for group, cases in (("4a", CASES_4A), ("4b", CASES_4B), ("4c", CASES_4C), ("5b", CASES_5B)):
+    for group, cases in (("4a", CASES_4A), ("4b", CASES_4B), ("4c", CASES_4C), ("5b", CASES_5B),
+                         ("9s", CASES_9S)):
         for c in cases:
             print(f"\n######## [{group}] {c['name']}  question={c['question']!r}")
             calls = {"triage": [], "score": [], "cast": []}
@@ -490,8 +557,9 @@ async def offline() -> int:
             real_research = host_run_module.research, host_run_module.research_backends
             host_run_module.research = canned_research  # 7b.1: never the live Researcher here
             host_run_module.research_backends = lambda: (None, None)
-            real_roster = host_cast.load_roster
+            real_roster, real_roster_input = host_cast.load_roster, host_cast.roster_input
             host_cast.load_roster = c["roster"] or real_roster  # through the checks: they rebuild call 3's input
+            host_cast.roster_input = c["roster_input"] or real_roster_input
             try:
                 host_triage.call_model = fake_call_model(c["triage"], calls["triage"])
                 host_score.call_model = fake_call_model(c["score"], calls["score"])
@@ -505,7 +573,7 @@ async def offline() -> int:
                 summary = json.loads((TRACES_DIR / run_id / "summary.json").read_text())
                 misses = check_case(c, events, summary, calls, TRACES_DIR / run_id)
             finally:
-                host_cast.load_roster = real_roster
+                host_cast.load_roster, host_cast.roster_input = real_roster, real_roster_input
             if error:
                 print(f"run failed: {error}")
             ann = summary["annotations"]
