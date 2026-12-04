@@ -115,6 +115,7 @@ sequenceDiagram
 | `run_started` · `run_complete` · `run_failed` · `run_aborted` | the runner | lifecycle; exactly one ending per run, written in a `finally` |
 | `round_trip` | `call_model` | per model call: tokens (input, cached, cache-write, output, reasoning), latency, estimated cost, the tool calls requested, and the name of its raw file |
 | `round_trip_cap_reached` | `call_model` | the cap, and the tool calls left unexecuted |
+| `budget_exhausted` · `tool_failed` | `call_model`, the Researcher | the spend cap or the account's quota reached (role, figure, spend, cap, source), the run then stopping; or a tool call that failed (tool, class, error), the figure then failing (Phase 8) |
 | `tool_result` | `call_model` | **what the model was given**: tool name, arguments, the exact result, duration |
 | `figure_bound` | figure turn | which figure's index the turn's tools were bound to |
 | `corpus_search` | search tool | **how retrieval worked**: the query and the exact embedded text, depth, how many chunks BM25 matched in all, the merged 8 with each one's lexical rank, semantic rank, source (`both` / `lexical_only` / `semantic_only`) and RRF score, and the raw file holding both full candidate lists |
@@ -147,13 +148,19 @@ Two layers are kept deliberately apart: `tool_result` records **what the model s
 `raw/<seq>-<stem>.json`, where `<seq>` is the sequence number of the event that names the file;
 nothing that awaits may run between writing the file and emitting its event.
 
-`summary.json` is at schema **7**: its config snapshot nests `roles`, `embedding`, `retrieval`,
-`oracle`, `calls` and `pause`, so every run records the model, effort, embedding model and revision, and every
-retrieval and Oracle setting it ran with; `annotations` records run inputs such as the 3c prompt
-condition, and the Host's outcome, topology and each prompt's hash. The Oracle's own model calls appear as `round_trip` events labelled `oracle`, nested
-inside the figure's turn.
-*A gap found at Phase 7's close:* the snapshot has no research section, so the Exa settings and the
-Researcher's budgets are not recorded beside the model config (Decisions M9).
+`summary.json` is at schema **9**: its config snapshot nests `roles`, `embedding`, `retrieval`,
+`oracle`, `research`, `intervention`, `calls` and `pause`, so every run records the model, effort,
+embedding model and revision, every retrieval, Oracle and research setting it ran with (Exa's
+settings and the Researcher's budgets since schema 8, closing M9's gap), and its spend cap.
+`annotations` records run inputs such as the 3c prompt condition, and the Host's outcome, topology
+and each prompt's hash. Since Phase 8 it also records `failure` on every failed run (stage, role,
+figure, class, the error, a hard fail's failed figures, and for a budget stop the source, spend,
+cap and overshoot), `degraded_classes` beside `degraded`, `run_cap_usd` and its source, and
+`fault_injection` for any fault flag used (Decisions N2, N5). The Oracle's own model calls appear
+as `round_trip` events labelled `oracle`, nested inside the figure's turn.
+*A gap found in Phase 8's live stage:* in a token-ring, `round_trip`, `oracle_failed` and
+`budget_exhausted` events carry no round, so it must be read from neighbouring events (Decisions
+N8).
 
 ---
 

@@ -1853,10 +1853,141 @@ that is said.
   `conceptual` factual posture (triage still offers `normative`, `quantitative` and `mixed`). Both
   carried, not yet placed in a phase. *Found at the close:* `summary.json`'s config snapshot
   (`config_snapshot()`) has no research section, so a run does not record the Exa settings or the
-  Researcher's budgets beside its model config; carried, a small fix for the next build slice. *Also
+  Researcher's budgets beside its model config; carried, a small fix for the next build slice; closed in 8a (N5). *Also
   discussed, not decided:* the text lists for figures 5–8 (Shakespeare: about ten plays and the
   Sonnets, edition and size to settle; Aristotle: Ethics, Politics, Rhetoric, Poetics, perhaps
   biology), for their design sessions in Phase 9.
+
+---
+
+## N. Phase 8 — failure and degraded-run hardening
+
+Settled 2026-12-03 and 2026-12-04; written up at the phase's close from the commits, the reports
+read in the design chat, the design chat's own checks on clean clones, and the owner's decisions.
+Offline means a probe with fakes; live means the four 8c runs. A row of the failure matrix
+proven offline is not a row seen live, and the text keeps the two apart.
+
+- **N1 — The failure matrix, and how Phase 8 was cut.** **RESOLVED 2026-12-03 (owner, on Claude's
+  recommendation).** Before any code, the rules (Topology & Steering §14; K9, L3, L13, L15, M3, M8)
+  were laid out as a matrix of 28 rows, fault × role × topology → the outcome the rules require,
+  and checked against the code and the probes at `18117f4` on a fresh clone. *Found:* anything
+  unexpected inside a figure's turn (a tool crashing, an unknown tool, a bug in our code, impossible
+  usage figures) was classed `other` and degraded the run; an exhausted account quota counted as a
+  figure failure; the Oracle half of §14 ("the figure records the unresolved concept") was not
+  built; there was no spend cap in the runner (Phase 3's finding); the research-path proofs
+  replayed two gitignored traces, so on a fresh clone choir_probe failed 9 of 50 cases,
+  intervention_probe 9 of 10 and detective_run_probe 1 of 8; and 5a's "9 mutations" were never
+  named and ran before the stale-bytecode lesson, so they count as unproven. *The cut:* 8a, records
+  and reproducibility with no behaviour change, so that every existing probe is a baseline; 8b, the
+  rules and the matrix as a probe; 8c, a few live runs that induce faults through real config
+  only. *Rejected:* one slice per fault family (they share one injection harness: more stops for
+  the same checks); faking model outputs in the live stage (then it is not live); a live degraded
+  run (one was already seen, `0239`, M7).
+- **N2 — A spend cap and the account's quota stop the run (D1).** **RESOLVED 2026-12-03 (owner, on
+  Claude's recommendation).** When the run's estimated spend reaches its cap, or the provider
+  returns 429 `insufficient_quota`, the run stops: status `failed`, class `budget_exhausted`, with
+  its `source` (`run_cap` or `account_quota`), spend, cap and overshoot in the failure annotation.
+  It is never a figure failure, never degrades a run, never counts toward a hard fail and is never
+  retried. *Mechanics (8b, `ec94143`):* `CALLS.run_cap_usd` is $0.20, overridable per run with
+  `--run-cap`; spend counts model round trips and the Researcher's searches (Exa costs about seven times
+  the Researcher's model calls, M9); the check runs before each request, so with up to four lanes in flight
+  the overshoot is a recorded bound, not an exact stop. Every role catch-all that turns an error
+  into a role outcome re-raises the budget stop first (the lanes, the Oracle, the intervention's
+  check and its Researcher, the Researcher wrapper, both Editor calls, the deliberation). *The
+  Detective's exception, applied in the cautious direction under L13 (locked):* a budget stop
+  inside the Detective step is recorded in `detective.json` and the run completes, since by then
+  the Editor's answer is valid. A budget stop writes no `ring.json` and no Editor output; the
+  events are the record. *Rejected:* degrading on the cap (a budget would read as a missing
+  perspective: V1's masking, in money); a reserve for the Editor (machinery for a case a cap set
+  from real costs makes rare). *Live (8c, `9879`, cap $0.01):* the ring stopped in round 3 at
+  Darwin's budget check, before any request was sent; spent $0.01010657, overshoot $0.00010657,
+  exactly one in-flight request; no figure counted failed; `detective_skipped` with reason
+  `budget_exhausted`. *Offline only:* the account-quota path, and a stop inside each role.
+- **N3 — Our own bugs fail the run; tool faults are named (D2).** **RESOLVED 2026-12-03 (owner, on
+  Claude's recommendation).** A figure failure is classed, in order: `transient_exhausted`;
+  `non_transient` (any other provider error, such as a 400 on this figure's input);
+  `contribution_invalid` or `ring_turn_invalid`; `round_trip_cap`; `cannot_access_corpus` (a
+  missing index at load, or the corpus becoming unreadable mid-turn); `tool_call_invalid` (an
+  unknown tool, or arguments that do not parse or bind, checked before the handler runs);
+  `tool_error` (a handler that raised). Anything else is `internal_error`: the lane re-raises it,
+  the other lanes are cancelled and the run fails, naming the figure. Impossible usage figures are
+  our model of the bill being wrong, so they are `internal_error` too. *Rejected:* keeping `other`
+  as a figure failure (our bug would read as their missing perspective). *Offline only* (8b,
+  failure_probe #2, #3, #11, #12); none of these was induced live.
+- **N4 — An unresolved Oracle concept is recorded by code (D3).** **RESOLVED 2026-12-03 (owner, on
+  Claude's recommendation).** §14 lets a figure continue after an Oracle failure "only if it
+  explicitly records the unresolved concept and stays within what it can legitimately understand".
+  As built, code records it: the turn's result carries `oracle_unresolved`, the concepts whose
+  requests failed, on its event, in `baseline.json` and `ring.json`, in the Detective's report and
+  in the run report. Nothing a model sees changed: the figure is still told only that the Oracle is
+  unavailable. "Stays within" is measured, not enforced: a modern term from the failed concept shows
+  as unbridged in reconciliation, as before. *Rejected:* a schema field and a prompt line now
+  (refreezing the figure prompts mid-study for half a sentence). *Carried:* the figure's own
+  declaration of the concept, to the next revision of the figure prompts (with M9's list). *Live
+  (8c, `f5da`, Oracle timeout 0.01 s):* each figure's one Oracle request, all four in round 1 and
+  all on "social media influencer", timed out twice and failed; the run completed, not degraded,
+  with a valid Editor output and the Detective's pass; `oracle_unresolved` was
+  `["social media influencer"]` for every figure, in all four places.
+- **N5 — The run names its failure, and the proofs run anywhere (8a).** **RESOLVED 2026-12-03.**
+  *Built at `54c8158`, no run's outcome changed:* `summary.json` schema 8 (9 after 8b) gains a
+  `failure` annotation on every failed run (stage, role, figure, class, the error, and for a hard
+  fail the failed figures with their classes) and `degraded_classes` beside `degraded`; the config
+  snapshot gains `research` and `intervention` sections (closing M9's gap). A synthetic research
+  run, built through the real `research()` path on invented `.test` pages and committed, replaces
+  the local trace for every mechanism case. A case about one historical run reports SKIP when its
+  trace is absent, never PASS; one shared sentinel, and a recount (`check_tally`) that fails the
+  run if a SKIP is miscounted. Probes that need the corpora stop with one `REQUIRES` line and exit
+  2. An AST check (`scripts/finally_guard.py`) keeps `await` and `yield` out of every `finally`,
+  Phase 1's rule, until then a convention. *The design chat's check on a clean clone* (no traces,
+  no corpora, no identity-terms file) found what the owner's machine could not: five mappings in
+  the new failure classifier that survived mutation (Host cast invalid, `guard_tripped`, the
+  Researcher's reasons, `non_transient`, the unknown path's role and figure), and
+  `researcher_probe` reading the owner's real terms file. Both were fixed in 8b and re-checked
+  there: each mutation is now caught by its own row. *Lesson:* every proof so far had run on one
+  machine; a clean clone is a second machine for nothing, and it found what the first could not.
+- **N6 — The matrix as a probe (8b).** **RESOLVED 2026-12-03.** *Built at `ec94143`:*
+  `scripts/failure_probe.py`, 69 cases: 8a's 16 and a table of rows keyed to the matrix, each
+  injecting one fault and asserting the whole outcome (status, the failure annotation, degraded
+  classes, retries, whether the Editor ran, why the Detective was skipped, which files exist).
+  Twenty named mutations, each shown failing its rows and restored by SHA-256. One survived its
+  first pass, because its row checked a word the exception's own text already contained; the row
+  was tightened and the mutation caught (a check narrower than the rule it enforces). The split
+  Editor is not part of a deliberation (K20), so its budget row runs in an `editor_replay`.
+  `--run-cap` and `--role-timeout` set run-scoped values on the trace, never global config, and are
+  recorded in a `fault_injection` annotation; summary schema 9. One `host_probe` failure before 8b
+  (an IndexError, no events) did not reproduce in 20 runs and cannot be diagnosed, because the
+  probe's `run_one` discards the exception underneath (N8).
+- **N7 — The live stage (8c).** **RESOLVED 2026-12-04.** Four runs, each once, on `ec94143`,
+  questions written after 8b was frozen and Claude's predictions sealed by SHA-256 (`39b3660d…`,
+  salted) before the first run. 40 of 41 predicted items held; the miss was Claude's cost model (a
+  stop "most likely in round 2"; it came in round 3, a ring round costing about $0.004, not $0.007).
+  Estimated spend $0.0418; a request that timed out or was refused is counted at $0, and whether it
+  was billed is not visible (Trace & Instrumentation §5).
+
+  | Run | Fault | Outcome |
+  |---|---|---|
+  | `20261204T102849Z-930a` | an invalid API key | failed at `host_triage`, `non_transient` (401), no retry, $0 |
+  | `20261204T102908Z-8355` | `--role-timeout figure=0.01` | token-ring; three lanes retried once, two failed on retry, two cancelled; round-1 hard fail naming Marcus and Plato, both `transient_exhausted`; `baseline.json` reads `hard_fail`; $0.0017 |
+  | `20261204T103011Z-f5da` | `--role-timeout oracle=0.01` | complete; four Oracle failures recorded as `oracle_unresolved` (N4); $0.0300 |
+  | `20261204T103442Z-9879` | `--run-cap 0.01` | failed, `budget_exhausted` in round 3, overshoot one request (N2); $0.0101 |
+
+  *What only live could show:* a real 401 and a real timeout landed in the classes the probes'
+  hand-built exceptions predicted. A lane cancelled after its retry is not a failure: run 2 names
+  two figures, not three.
+- **N8 — Phase 8 closes.** **RESOLVED 2026-12-04 (owner).** *Shown:* every row of the matrix
+  induced offline and asserted by a probe; twenty guards seen failing under named mutations (N6),
+  the older rows resting on their own phases' mutations; four rows seen live (N7). *Not shown live:* a recovered retry, a degraded run under the current
+  classes, the account-quota path, `internal_error`, and the named tool faults. *Carried to Phase
+  10, before the regression set is frozen:* (1) in a token-ring, `round_trip`, `oracle_failed` and
+  `budget_exhausted` events carry no round, so it must be read from neighbouring events (seen in
+  8c); (2) the failure annotation copies the provider's error text verbatim, including the masked
+  fragment of whatever key was sent (here, the test key): redact key patterns in
+  `describe_failure`; (3) `run_report_probe`: 20 of its 24 cases rest on historical traces and
+  SKIP on a fresh clone, and its case 13 depends on what ran before it; (4) `host_probe`'s
+  `run_one` to print the exception it swallows. *Recommended for Phase 10, not yet decided:* the
+  two items carried since Phase 7 (M9), the provider's response storage and a `conceptual` factual
+  posture, since both change behaviour the regression set would measure. *Banked (owner,
+  2026-12-03):* V2.1, a document upload, after Phase 11 (Build Plan).
 
 ---
 

@@ -168,6 +168,21 @@ obligation; doesn't block termination).
 outcome* — retrieval worked but the corpus gives no defensible basis; the figure stays in the panel.
 The second is a *figure failure* — retrieval broke technically; no pretrained fallback allowed.
 
+**Degraded** vs **hard fail.** One failed figure degrades a run: it is marked, and the Editor names
+the missing perspective. Two or more hard-fail it: no synthesis. A structural role's failure
+(Host, required Researcher, Editor) also fails the run. Every failed run's `summary.json` names the
+stage, role, figure and class in its `failure` annotation.
+
+**`budget_exhausted`.** The run's spend cap (`--run-cap`, $0.20 by default) or the account's quota
+was reached. The run stops; it is never counted as a figure's failure. Inside the Detective, the
+stop is recorded and the run completes.
+
+**`internal_error`.** An unexpected exception from our own code in a figure's turn. It fails the
+run rather than degrading it, so a bug never reads as a figure's missing perspective.
+
+**`oracle_unresolved`.** The concepts a figure asked the Oracle about whose requests failed
+technically, recorded by code on the turn. The figure continues and is not failed.
+
 **Disposition label.** The Editor's verdict shape, exactly one of `recommended_conclusion`,
 `balanced_split`, `insufficient_basis`. No numerical confidence score.
 

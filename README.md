@@ -25,7 +25,11 @@ from where it shouldn't have.
 > intervention, seen once live. In three paired runs, figures with the pack declined less and sent
 > the question itself to the Oracle less often: a direction from three samples, not a size. An
 > early stop has now been seen once live under the current rules; a direct question still has
-> not. **Next: Phase 8, failure and degraded-run hardening.** See [Build status](#build-status).
+> not. **Phase 8 complete:** every failure the rules name is induced offline and checked by a
+> probe, a failed run names where it failed and why, and a spend cap stops a run without counting
+> as a figure's failure; four failures were induced live (a bad key, figure and Oracle timeouts, a
+> spend cap), each ending as the rules require. **Next: Phase 9, scale toward twenty-four.** See
+> [Build status](#build-status).
 
 ---
 
@@ -317,7 +321,7 @@ Built in thin vertical slices. "Done" means the trace shows it, not that the cod
 | 5 | Hub-and-spoke + Editor | ✅ Done |
 | 6 | Token-ring, the Detective and the scorecard | ✅ Done |
 | 7 | Researcher + frozen fact pack | ✅ Done |
-| 8 | Failure and degraded-run hardening | |
+| 8 | Failure and degraded-run hardening | ✅ Done |
 | 9 | Scale toward 24 (cast steering finally gets real choices) | |
 | 10 | Regression set + external trace comparison | |
 | 11 | Behaviour study: a hundred questions | |

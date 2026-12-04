@@ -454,3 +454,29 @@ flowchart TD
 fallback). `insufficient_corpus_basis` → valid epistemic outcome, not a failure. Oracle
 technical failure → **not** automatically a figure failure; the figure may continue only if it
 explicitly records the unresolved concept and stays within what it can legitimately understand.
+
+*As built (Phase 8; Decisions N1–N8):* every row below is induced offline and asserted by
+`scripts/failure_probe.py`. Phase 8's twenty named mutations cover the new rules and the failure
+record (N6); the intervention, the Editor's checks and the Detective rest on their own phases'
+mutations (M8, K10, L15); not every figure-failure class was mutated one by one. "Seen live" names
+the run that showed the row with real errors. Two rules were added (N2, N3), and the Oracle clause
+is met by code, not by the figure (N4).
+
+| Fault | Outcome, as built | Seen live |
+|---|---|---|
+| A transient error, recovered (any role) | continue; one `round_trip_retry` | — |
+| One figure fails: retry exhausted, a non-transient provider error, invalid output, the round-trip cap, the corpus unreadable (at load or mid-turn), an unknown tool or bad arguments, a tool that raised | degraded; `degraded_classes` names the class; the Editor names the missing perspective | `round_trip_cap`, `0239` (M7) |
+| Two or more figures fail | hard fail; the other lanes cancelled, and a cancelled lane is not a failure; `failure.figures` names the failed only; `baseline.json` (and `ring.json` in a ring) written; no Editor | `8355` |
+| A bug in our own code in a figure's turn; impossible usage figures | `internal_error`: the run fails, not degraded (N3) | — |
+| The Oracle fails | the figure continues and is not failed; code records `oracle_unresolved` on the turn, in `baseline.json` / `ring.json`, the Detective's report and the run report (N4) | `f5da` |
+| A Host call fails (invalid, guard tripped, retry exhausted, non-transient) | the run fails at that call's stage | `930a` (401) |
+| The required Researcher fails | `researcher_failed`; the run fails | — |
+| The intervention's check or its Researcher fails | "no" for that round; the substrate unchanged; not degraded (M8) | — |
+| The Editor fails | the run fails; its input and raw output kept | — |
+| The Detective fails, a budget stop included | recorded in `detective.json`; the run completes (L13) | — |
+| The spend cap or the account's quota is reached | `budget_exhausted`: the run stops, never a figure failure; no Editor; no `ring.json`; the overshoot recorded (N2) | `9879` (cap) |
+| The client leaves, or a pause times out | aborted, not failed; no `failure` annotation | — |
+
+Every failed run's `summary.json` carries a `failure` annotation naming the stage, role, figure
+and class (N5).
+

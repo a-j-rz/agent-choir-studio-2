@@ -29,8 +29,8 @@ flowchart TD
     P4 --> P5["5 · Hub-and-spoke + Editor<br/>+ Editor model test"]:::done
     P5 --> P6["6 · Token-ring<br/>+ Detective and scorecard"]:::done
     P6 --> P7["7 · Researcher + fact freezing<br/>+ the one intervention"]:::done
-    P7 --> P8["8 · Failure hardening — next"]:::next
-    P8 --> P9["9 · Scale toward 24<br/>cast-steering checkpoint"]:::check
+    P7 --> P8["8 · Failure hardening"]:::done
+    P8 --> P9["9 · Scale toward 24 — next<br/>cast-steering checkpoint"]:::nextcheck
     P9 --> P10["10 · Regression set +<br/>external trace comparison"]
     P10 --> P11["11 · Behaviour study<br/>a hundred questions"]
     P11 --> P12["12 · Handoff to V3"]
@@ -51,10 +51,11 @@ flowchart TD
     classDef key fill:#cfe2ff,stroke:#0b5ed7,color:#052c65,stroke-width:3px
     classDef keydone fill:#d4edda,stroke:#2e7d32,color:#1b5e20,stroke-width:3px
     classDef check fill:#f8d7da,stroke:#b02a37,color:#58151c
+    classDef nextcheck fill:#fff3cd,stroke:#b02a37,color:#5d4200,stroke-width:3px
 ```
 
 Green is done (the thick green box is the keystone), amber is the next slice, and red marks the checkpoint
-where cast steering first produces real data. Phases 1–8 run on the machine-proving four;
+where cast steering first produces real data; Phase 9 is both, amber with a red border. Phases 1–8 run on the machine-proving four;
 content scaling waits until the machine can no longer move under it.
 
 ---
@@ -112,13 +113,13 @@ round trip *within* a turn, not just per turn — the spike showed that's where 
 
 | Finding | What it means | Where it lands |
 |---|---|---|
-| A browser hang-up raises `CancelledError`/`GeneratorExit`, which bypass `except Exception` | Aborted and failed stay distinct for free — but nothing that awaits may run in a `finally` | Every run generator; Phase 8 |
+| A browser hang-up raises `CancelledError`/`GeneratorExit`, which bypass `except Exception` | Aborted and failed stay distinct for free — but nothing that awaits may run in a `finally` | Every run generator; checked in code since Phase 8 (`scripts/finally_guard.py`, Decisions N5) |
 | Cancelling a stream doesn't cancel the work behind it | Without an explicit cancel, a closed tab keeps making paid calls | `core/runner.py`; Phase 6 especially |
 | A cancelled call may still be billed | An aborted run's recorded cost is a **lower bound** | Trace & Instrumentation §5 |
 | Code between two `await`s can't be interrupted | Keeps each raw file and its event on the same seq under concurrency — an `await` between them would silently break it | Phase 5 onwards (four figures writing at once) |
 | Editor at `high` reasoned for 0 tokens on an easy task | **Effort is a ceiling, not a floor** (Decisions H1) | Phase 5: confirm reasoning-token pricing on a real Editor call |
 | Client setup did ~270 ms of blocking work inside the first run | The blocking trap, in miniature; found by the trace | Fixed (lifespan); a pattern to watch for any one-off setup |
-| Usage could report impossible token slices | Cost estimation raises rather than misprices | Phase 8 |
+| Usage could report impossible token slices | Cost estimation raises rather than misprices | Phase 8: classed `internal_error`, the run failing (Decisions N3) |
 
 **Phase 2 — KEYSTONE: one corpus, end to end.**
 Take one machine-proving figure. Acquire → structure-aware chunk → build BM25 + vector + RRF
@@ -216,11 +217,11 @@ Phase 3 live calls in all: 65, about $0.018.
 | Q2's request about anxiety as a medical illness looked up as `his` (anxiety is Cicero's word): the Oracle got no sense block, and term matching found nothing in his answer | Old word, new sense, at the lookup layer. A request for a modern sense of one of his words is itself the signal | Parked: `his` lookups send his sense **and** the lineage's later senses |
 | Two of condition B's three Oracle requests quote the B block back (Q2 "bodily melancholia"; Q3 debasement); B also searched more (8 searches against A's 4). One run per cell | The seed's wording visibly primes the figure; one run per cell cannot separate the rest from noise | **OPEN** — Decisions E1 |
 | "Bridge unused" requires the whole concept phrase to recur: Q3 B's concept, "prices rising and profit from price changes", would need all seven stems in order | Measure uptake by reuse of the explanation's distinctive terms | Parked for the Detective |
-| The $0.05 stop for the 3c runs failed silently: it lived in a shell loop | Spend caps belong in the runner, in code | Phase 8 |
+| The $0.05 stop for the 3c runs failed silently: it lived in a shell loop | Spend caps belong in the runner, in code | Built in Phase 8: `--run-cap` (Decisions N2) |
 | Marcus asked the Oracle before searching (Q1); every turn reasoned for 0 tokens at `low` | The prompt's ordering shapes the turn; effort is a ceiling, again | Watch from Phase 5 |
 
 *Parked for later phases:* `his` lookups to carry the lineage's later senses; uptake measured by
-explanation terms; spend caps in the runner (Phase 8); a **human-readable Detective report**
+explanation terms; spend caps in the runner (built in Phase 8); a **human-readable Detective report**
 rendered from `detective.json` (Leakage & Detective §8); marker-level checking — a candidate is
 cosine similarity between a figure's sentences and marker claims using the local embedding model,
 to be tested when a trace shows a marker-level leak; the Q2 answers read line by line against
@@ -909,11 +910,32 @@ view's hash on every later turn (one run).
 and the direct question, to Phase 11. Two items parked for this phase were not done and are
 carried, not yet placed: the provider's response storage, and a `conceptual` factual posture (M9).
 
-**Phase 8 — Failure/degraded hardening.**
+**Phase 8 — Failure/degraded hardening.** ✅ **Done 2026-12-04** (Decisions N1–N8).
 The full taxonomy: one-retry, 1-figure-degrades / 2+-hard-fails, structural-role hard-fails,
 `cannot_access_corpus` vs `insufficient_corpus_basis`, Oracle-failure continuation.
 *Trace evidence:* deliberately induced failures each producing the correct run outcome and a
 legible trace.
+*Settled before any code (2026-12-03):* the failure matrix, 28 rows of fault × role × topology
+(N1), and three owner decisions: a spend cap or the account's quota stops the run as
+`budget_exhausted`, never as a figure's failure (N2); an unexpected error in our own code fails
+the run as `internal_error` (N3); an unresolved Oracle concept is recorded by code (N4).
+*Slices, as built:*
+- **8a, reproducible and legible, no behaviour change** (`54c8158`). A synthetic research run,
+  built through the real Researcher, replaces a local trace for every mechanism case; a case about
+  one historical run reports SKIP when its trace is absent; probes that need the corpora say
+  `REQUIRES` and exit 2. `summary.json` names every failure (stage, role, figure, class) and
+  records the research settings; an AST check keeps `await` out of `finally` (N5).
+- **8b, the rules, and the matrix as a probe** (`ec94143`). The three decisions, named classes for
+  tool faults, `--run-cap` and `--role-timeout`, summary schema 9; `failure_probe`, 69 cases keyed
+  to the matrix, 20 named mutations, each restored by hash (N2–N4, N6).
+- **8c, live** (four runs, each once; no file changed). A bad key, a figure timeout, an Oracle
+  timeout and a spend cap, with Claude's predictions sealed before the runs: 40 of 41 held (N7).
+*Trace evidence, as seen:* live, a real 401 at the Host's first call (`930a`); real timeouts
+exhausting the figures' retries and a round-1 hard fail naming two figures, two lanes cancelled
+(`8355`); four Oracle failures recorded as `oracle_unresolved`, the run complete and not degraded
+(`f5da`); a spend cap stopping a ring in round 3 with one request's overshoot and no figure
+counted failed (`9879`). Offline, every row of the matrix (Topology & Steering §14).
+*Carried:* to Phase 10, below (N8).
 
 **Phase 9 — Scale toward twenty-four.**
 Corpora, Manifests, Persona Dossiers, Epistemic Horizons for the remaining figures. Content work,
@@ -931,6 +953,13 @@ clarification-required, quantitative dependency, likely anchoring, likely counte
 insufficient-basis, modern-concept-requiring-Oracle). Then — and only then — a **trace-comparison
 utility that lives entirely outside runtime** (Host drift, cast/topology stability, retrieval
 variation, leakage distributions across completed traces). It never feeds back into runtime.
+*Carried from Phase 8 (Decisions N8), to do before the set is frozen:* the round on `round_trip`,
+`oracle_failed` and `budget_exhausted` events in a token-ring; key fragments redacted from the
+failure annotation's error text; `run_report_probe`'s twenty historical cases given reproducible
+runs, and its case 13 freed from run order; `host_probe`'s `run_one` printing the exception it
+swallows. *Recommended here, not yet decided:* switching off the provider's response storage, and
+a `conceptual` factual posture (both carried since Phase 7, M9), since both change behaviour the
+set would measure.
 
 **Phase 11 — Behaviour study: a hundred questions** (owner, 2026-12-02). *A plan, not a result.*
 Phase 10's regression set shows whether the machine breaks; this phase measures how it behaves.
@@ -968,6 +997,18 @@ independent sample and order cannot matter.
 killed mid-run and resumed without repeating a question, shown offline and once live; the
 distribution report, from code; the blind sample's sealed scores. *Out:* changing anything on the
 results during the study; a prompt change mid-batch voids the batch.
+
+**V2.1 — a document upload, banked** (owner, 2026-12-03). *A plan, not a result.* After Phase
+11, on V2 as tagged: a user's document given to the Choir as the subject of a question, following
+the fact pack's pattern. Text intake, split at the document's own headings, frozen and hashed,
+given whole to every figure, cited by section id, with its own `proposal` reconciliation channel,
+and read by the Editor and the Detective. It needs revised prompts, so it is its own frozen set
+and its traces are not compared with V2's. What it would measure: whether a figure knew more
+about the document's subject than the document told it, a question each figure's horizon year
+makes answerable. *Rejected:* building it in Phases 8–10 (it would change the apparatus the
+regression set and the study measure); leaving it to V3 only (that loses the one setting where a
+document's influence can be told apart from the model's own knowledge). Not drawn in the phase
+diagram.
 
 **Phase 12 — Handoff to V3** (owner, 2026-11-30; Phase 11 until 2026-12-02). V2 is an instrument, stateless so that it can be
 measured; V3, a choir to work with over time, is a tool, stateful so that it can be useful: a
