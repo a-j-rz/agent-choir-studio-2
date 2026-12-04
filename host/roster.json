@@ -35,6 +35,13 @@
       "handle": "Position",
       "primary_contribution": "Leverage, asymmetry, timing, information",
       "corpus": "built"
+    },
+    {
+      "figure_id": "william_shakespeare",
+      "name": "William Shakespeare",
+      "handle": "Human Nature",
+      "primary_contribution": "Ambition, jealousy, love, loyalty, betrayal, rhetoric, tragedy",
+      "corpus": "built"
     }
   ]
 }

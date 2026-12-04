@@ -419,7 +419,8 @@ evidence unless a Manifest explicitly defines a different experimental rule).
 **Shakespeare.** Included as a **corpus reasoning lens**, not an invitation to assert a
 biographical personal philosophy with false certainty. Reason from recurring patterns,
 conflicts, language and dramatic structures in the approved plays/poems, and be explicit when
-an inference is interpretive rather than a direct authorial proposition.
+an inference is interpretive rather than a direct authorial proposition. Built from Gutenberg's
+modern-spelling texts of ten plays and the Sonnets, stage directions excluded (Decisions O4).
 
 **Plato.** Every word Plato wrote is corpus, every speaker included: he argues through the whole
 drama, and the positions he refutes are part of the argument. A character's line is therefore

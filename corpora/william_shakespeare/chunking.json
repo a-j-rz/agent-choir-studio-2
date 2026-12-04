@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "unit": "scene_section_or_sonnet",
+  "max_words": 280,
+  "max_words_rationale": "Lowered from 300 to 280 for Shakespeare. At 300, two chunks measured over 512 bge-small tokens (King Henry V, IV.4: 526; Othello, IV.1: 515): archaic forms, speaker labels and the French scenes run up to 2.38 tokens per word. A sweep from 290 to 240 found 280 the largest value with no chunk over 512; its maximum, 484 tokens, is King Henry V, III.4 (the French lesson, 203 words), a chunk no ceiling above 203 words changes. Below 270 the end check refuses a split after the pronoun 'I.', which the initials rule reads as an initial. Every chunk is checked against 512 model tokens before embedding.",
+  "word_count": "Whitespace-delimited tokens, including punctuation-only tokens.",
+  "split_strategy": "Recursively choose the paragraph boundary closest to half the words; if none, the nearest sentence boundary; if none, the nearest point just after a semicolon followed by whitespace. Preserve order and paragraph breaks. Fail if a span with no paragraph, sentence or semicolon boundary exceeds max_words. No overlap. A sentence boundary following a listed abbreviation ending in a full stop is excluded (case-sensitive). A sentence boundary after a token consisting of one or more uppercase initials, each followed by a full stop, is excluded.",
+  "abbreviations": [
+    "Mr",
+    "Mrs",
+    "Dr",
+    "Prof",
+    "Rev",
+    "St",
+    "Capt",
+    "Hon",
+    "etc",
+    "vol",
+    "p",
+    "pp",
+    "viz",
+    "cf",
+    "i.e",
+    "e.g"
+  ],
+  "initials": true
+}

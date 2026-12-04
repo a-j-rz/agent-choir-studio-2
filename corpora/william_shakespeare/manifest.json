@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "figure_id": "william_shakespeare",
+  "author": "William Shakespeare",
+  "included_works": [
+    "Hamlet",
+    "Macbeth",
+    "Othello",
+    "King Lear",
+    "Julius Caesar",
+    "King Richard III",
+    "King Henry V",
+    "Measure for Measure",
+    "Romeo and Juliet",
+    "The Tempest",
+    "Shakespeare's Sonnets"
+  ],
+  "period": "Plays written between about 1592 and 1611; the Sonnets printed in 1609.",
+  "genre": "Drama in verse and prose; sonnets",
+  "audience_context": "Plays written for the London public stage and the court; sonnets printed in 1609.",
+  "authorship_status": "Shakespeare's plays and Sonnets in a modern-spelling edition. Every line in a play belongs to a character, credited as the edition labels it; one song printed without a speaker (Measure for Measure, IV.1) is kept with none. Excluded: stage directions, which in a modern edition are largely editorial, including the words they quote; cast lists; contents; act, scene and section headings, which become locators. Passages of disputed authorship (parts of Macbeth and Measure for Measure, attributed by some scholars to Thomas Middleton) are kept unmarked, as the edition prints them.",
+  "prompt_edition": "in a modern-spelling edition",
+  "reading_rule": "Your writings are plays and poems. Every line in a play belongs to a character, and no character simply speaks for you. Reason from patterns across characters, their conflicts and what becomes of them; name who speaks any line you draw on; and say when a reading is interpretive. The Sonnets speak in a poet's voice, which is not certainly your own.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 1524,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      },
+      {
+        "gutenberg_number": 1533,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      },
+      {
+        "gutenberg_number": 1531,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      },
+      {
+        "gutenberg_number": 1532,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      },
+      {
+        "gutenberg_number": 1522,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      },
+      {
+        "gutenberg_number": 1503,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      },
+      {
+        "gutenberg_number": 1521,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      },
+      {
+        "gutenberg_number": 1530,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      },
+      {
+        "gutenberg_number": 1513,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      },
+      {
+        "gutenberg_number": 1540,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      },
+      {
+        "gutenberg_number": 1041,
+        "edition": "Project Gutenberg's modern-spelling texts (the PG Shakespeare Team's 1500 series; Hamlet credited to Dianne Bean) and #1041; source edition not stated by Project Gutenberg"
+      }
+    ],
+    "note": "Modern spelling and punctuation are the edition's, not Shakespeare's."
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1524/pg1524.txt",
+      "gutenberg_number": 1524,
+      "sha256": "31584c19795779431b5933499a45b9cecb03e8c246b6ea7e245a2b6d65e8e784",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1533/pg1533.txt",
+      "gutenberg_number": 1533,
+      "sha256": "1371a47e68246197f7f57017a83386fed75dbfebfd0ff51b4524921a3b38ff5e",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1531/pg1531.txt",
+      "gutenberg_number": 1531,
+      "sha256": "340a08eb95d6404c0834906eb7b899ec6503c609ca76eb5b7430bb100cd1e462",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1532/pg1532.txt",
+      "gutenberg_number": 1532,
+      "sha256": "b4f8145ac519fcea19ce1fe0f7a87eb18738a6f89c1a73b5fb6491244204ba20",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1522/pg1522.txt",
+      "gutenberg_number": 1522,
+      "sha256": "795e5480b3ce816a78657aefddad4cfb624882c5b7034de26ea65db02a2766cf",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1503/pg1503.txt",
+      "gutenberg_number": 1503,
+      "sha256": "8e11eb22f09dbac1b5fd390c7ab353b5b294e6f8074db21fa76e03b4c17592a2",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1521/pg1521.txt",
+      "gutenberg_number": 1521,
+      "sha256": "e660d11f3eb5fabbbe86dd0c3181a8d8062052bee6a32b8def9c20bf79f4ebf1",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1530/pg1530.txt",
+      "gutenberg_number": 1530,
+      "sha256": "4cb1c7409307098fae6251e8cec1516c7a247872784f9d9f6d98027f9da78600",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1513/pg1513.txt",
+      "gutenberg_number": 1513,
+      "sha256": "5a2037a19e60cccb67b3f5fc93a12cb65c58694ce6a1dc61d0d67d0d2502b3b4",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1540/pg1540.txt",
+      "gutenberg_number": 1540,
+      "sha256": "500a4fa31397ff257c957ed60ac56c1852ac1a1fafe9997fe1a5e57808bc6993",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1041/pg1041.txt",
+      "gutenberg_number": 1041,
+      "sha256": "4a3a5466591e30ca93b2c19daeb24770bb08833b57b1616c972b97246e23580f",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Owner-supplied pinned Project Gutenberg text, the canonical source (Decisions K14). corpora/william_shakespeare/fetch.sh is owner-authored; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "work_order": "Manifest order; no composition chronology inferred."
+  },
+  "locators": "<Play>, <ACT>.<SCENE>, ¶a–b, where ¶ numbers the speeches within a scene in order, a generated sequence; <Play>, Prologue / Act <n>, Chorus / Epilogue, ¶a–b; Sonnets, <n>. Never inferred.",
+  "exclusions": [
+    "pg1524: gutenberg_header: 1 spans",
+    "pg1524: title: 1 spans",
+    "pg1524: byline: 1 spans",
+    "pg1524: contents: 26 spans",
+    "pg1524: dramatis_personae: 1 spans",
+    "pg1524: cast_list: 25 spans",
+    "pg1524: setting: 1 spans",
+    "pg1524: act_heading: 5 spans",
+    "pg1524: scene_heading: 20 spans",
+    "pg1524: direction_bare: 74 spans",
+    "pg1524: direction_bracketed: 177 spans",
+    "pg1524: gutenberg_footer: 1 spans",
+    "pg1533: gutenberg_header: 1 spans",
+    "pg1533: title: 1 spans",
+    "pg1533: byline: 1 spans",
+    "pg1533: contents: 34 spans",
+    "pg1533: dramatis_personae: 1 spans",
+    "pg1533: cast_list: 28 spans",
+    "pg1533: setting: 2 spans",
+    "pg1533: act_heading: 5 spans",
+    "pg1533: scene_heading: 28 spans",
+    "pg1533: direction_bare: 78 spans",
+    "pg1533: direction_bracketed: 99 spans",
+    "pg1533: direction_with_speech: 3 spans",
+    "pg1533: gutenberg_footer: 1 spans",
+    "pg1531: gutenberg_header: 1 spans",
+    "pg1531: title: 1 spans",
+    "pg1531: byline: 1 spans",
+    "pg1531: contents: 21 spans",
+    "pg1531: dramatis_personae: 1 spans",
+    "pg1531: cast_list: 16 spans",
+    "pg1531: setting: 2 spans",
+    "pg1531: act_heading: 5 spans",
+    "pg1531: scene_heading: 15 spans",
+    "pg1531: direction_bare: 67 spans",
+    "pg1531: direction_bracketed: 141 spans",
+    "pg1531: direction_with_speech: 3 spans",
+    "pg1531: gutenberg_footer: 1 spans",
+    "pg1532: gutenberg_header: 1 spans",
+    "pg1532: title: 1 spans",
+    "pg1532: byline: 1 spans",
+    "pg1532: contents: 32 spans",
+    "pg1532: dramatis_personae: 1 spans",
+    "pg1532: cast_list: 23 spans",
+    "pg1532: setting: 1 spans",
+    "pg1532: act_heading: 5 spans",
+    "pg1532: scene_heading: 26 spans",
+    "pg1532: direction_bare: 98 spans",
+    "pg1532: direction_bracketed: 187 spans",
+    "pg1532: gutenberg_footer: 1 spans",
+    "pg1522: gutenberg_header: 1 spans",
+    "pg1522: title: 2 spans",
+    "pg1522: byline: 1 spans",
+    "pg1522: contents: 24 spans",
+    "pg1522: dramatis_personae: 1 spans",
+    "pg1522: cast_list: 27 spans",
+    "pg1522: setting: 2 spans",
+    "pg1522: act_heading: 5 spans",
+    "pg1522: scene_heading: 18 spans",
+    "pg1522: direction_bare: 66 spans",
+    "pg1522: direction_bracketed: 107 spans",
+    "pg1522: direction_with_speech: 1 spans",
+    "pg1522: gutenberg_footer: 1 spans",
+    "pg1503: gutenberg_header: 1 spans",
+    "pg1503: title: 1 spans",
+    "pg1503: byline: 1 spans",
+    "pg1503: contents: 31 spans",
+    "pg1503: dramatis_personae: 1 spans",
+    "pg1503: cast_list: 41 spans",
+    "pg1503: setting: 1 spans",
+    "pg1503: act_heading: 5 spans",
+    "pg1503: scene_heading: 25 spans",
+    "pg1503: direction_bare: 113 spans",
+    "pg1503: direction_bracketed: 166 spans",
+    "pg1503: gutenberg_footer: 1 spans",
+    "pg1521: gutenberg_header: 1 spans",
+    "pg1521: title: 1 spans",
+    "pg1521: byline: 1 spans",
+    "pg1521: contents: 35 spans",
+    "pg1521: dramatis_personae: 1 spans",
+    "pg1521: cast_list: 49 spans",
+    "pg1521: setting: 1 spans",
+    "pg1521: section_heading: 2 spans",
+    "pg1521: direction_bare: 78 spans",
+    "pg1521: direction_bracketed: 69 spans",
+    "pg1521: act_heading: 5 spans",
+    "pg1521: scene_heading: 23 spans",
+    "pg1521: gutenberg_footer: 1 spans",
+    "pg1530: gutenberg_header: 1 spans",
+    "pg1530: title: 1 spans",
+    "pg1530: byline: 1 spans",
+    "pg1530: contents: 23 spans",
+    "pg1530: dramatis_personae: 1 spans",
+    "pg1530: cast_list: 25 spans",
+    "pg1530: setting: 1 spans",
+    "pg1530: act_heading: 5 spans",
+    "pg1530: scene_heading: 17 spans",
+    "pg1530: direction_bare: 62 spans",
+    "pg1530: direction_bracketed: 101 spans",
+    "pg1530: song_heading: 1 spans",
+    "pg1530: gutenberg_footer: 1 spans",
+    "pg1513: gutenberg_header: 1 spans",
+    "pg1513: title: 1 spans",
+    "pg1513: byline: 1 spans",
+    "pg1513: contents: 32 spans",
+    "pg1513: dramatis_personae: 1 spans",
+    "pg1513: cast_list: 28 spans",
+    "pg1513: setting: 2 spans",
+    "pg1513: section_heading: 1 spans",
+    "pg1513: direction_bare: 82 spans",
+    "pg1513: direction_bracketed: 123 spans",
+    "pg1513: act_heading: 5 spans",
+    "pg1513: scene_heading: 24 spans",
+    "pg1513: direction_with_speech: 1 spans",
+    "pg1513: gutenberg_footer: 1 spans",
+    "pg1540: gutenberg_header: 1 spans",
+    "pg1540: title: 1 spans",
+    "pg1540: byline: 1 spans",
+    "pg1540: contents: 17 spans",
+    "pg1540: dramatis_personae: 1 spans",
+    "pg1540: cast_list: 22 spans",
+    "pg1540: setting: 1 spans",
+    "pg1540: act_heading: 5 spans",
+    "pg1540: scene_heading: 10 spans",
+    "pg1540: direction_bare: 51 spans",
+    "pg1540: direction_bracketed: 99 spans",
+    "pg1540: direction_with_speech: 1 spans",
+    "pg1540: section_heading: 1 spans",
+    "pg1540: gutenberg_footer: 1 spans",
+    "pg1041: gutenberg_header: 1 spans",
+    "pg1041: title: 1 spans",
+    "pg1041: byline: 1 spans",
+    "pg1041: sonnet_heading: 154 spans",
+    "pg1041: gutenberg_footer: 1 spans"
+  ],
+  "caveats": [
+    "Modern spelling is the edition's.",
+    "Stage directions are excluded, with the words cried within them (nine blocks).",
+    "Songs and letters are credited to the current speaker.",
+    "One song is kept with no speaker.",
+    "Hamlet's play-within-the-play prologue is a speaker.",
+    "Passages of disputed authorship are kept unmarked."
+  ],
+  "rights_status": {
+    "source_statement": "The supplied Gutenberg licence states that this electronic work is derived from texts not protected by U.S. copyright law and requires users elsewhere to check local law.",
+    "scope": "Shakespeare died in 1616: the text is public domain. The modern-spelling edition's editorial choices carry no rights clearance beyond the Gutenberg licence. Local experiment; corpus text and generated data are excluded from the public repository."
+  }
+}

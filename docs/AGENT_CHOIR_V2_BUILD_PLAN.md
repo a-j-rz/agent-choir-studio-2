@@ -947,7 +947,8 @@ milestone, not blurred into "scaling the corpora."
 *Trace evidence:* runs where the selected four differ by question, with near-miss rationale that
 holds up.
 *Progress:* slice S, cast steering for a roster larger than four (`ef2b5d0`; Decisions O2); Sun
-Tzu's corpus, the fifth figure (C5; Decisions O3). The order of the opening slices is Decisions
+Tzu's corpus, the fifth figure (C5; Decisions O3); Shakespeare's, the sixth (C6; Decisions O4);
+the rulebook record for figures 5 and 6 (O5). The order of the opening slices is Decisions
 O1. Next: the coverage slice's design, and Sun Tzu's Horizon.
 
 **Phase 10 — Regression set + external analysis.**

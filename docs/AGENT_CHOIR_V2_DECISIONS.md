@@ -2055,6 +2055,54 @@ clones.
   token gate max 416 of 512. *Recorded gap, for his profile (step 7):* K15 sets a Horizon at
   the year of death and covers an uncertain year, but not a missing one; Sun Tzu has none, and his
   text may be later than the man (it likens energy to drawing a crossbow, ch. V).
+- **O4 — Shakespeare's corpus (C6).** **RESOLVED 2026-12-04 (owner).** *Texts:* ten plays and the
+  Sonnets in Gutenberg's modern-spelling 1500 series (Hamlet, Macbeth, Othello, King Lear, Julius
+  Caesar, Richard III, Henry V, Measure for Measure, Romeo and Juliet, The Tempest; #1041), the
+  source edition unstated. *Rejected:* the First Folio series (its print spelling stacks a
+  transcription problem on the archaic forms K13 chose him for, so a retrieval miss could not be
+  traced to either). *Strip rule (owner):* stage directions out, as largely the editors' and not
+  speech, including words quoted inside them (nine blocks, among them "We split, we split!"),
+  since keeping those would need a speaker the edition does not give; passages of disputed
+  authorship (Macbeth's Hecate scenes; parts of Measure for Measure) kept unmarked; the Sonnets
+  kept, read as a poet's voice. *Built in two stages,* a register first and then the build (the
+  Plato precedent), because the texts are irregular. Speaker labels come in six forms, five lack
+  a full stop, and stage directions appear both bracketed and bare. *Finding:* speeches resume
+  after a stage direction without a repeated label (323 cases), so a rule that stripped every
+  unlabelled paragraph would have stripped dialogue. Stage directions are therefore found by a
+  closed list of opening words plus 45 one-off entries, each read; everything else continues the
+  speech it resumes. *Attribution:* only printed labels credit a speaker. The five `CHORUS.`
+  lines and "ARIEL'S SONG." are kept as labels; the song in Measure for Measure IV.1, printed
+  with no label (its singer named only in a stripped direction), is kept with no speaker.
+  *Counts:* 11 works, 368 units (scenes, choruses, sonnets), 9,185 paragraphs, 258,357 words;
+  conservation difference 0 per work; 1,455 chunks at `max_words` 280 (11–280 words); 35
+  sentence splits, all at sentence ends. *The token gate set the ceiling:* at 300, two chunks ran
+  over 512 tokens (Henry V IV.4, 526; Othello IV.1, 515), because archaic forms, speaker labels
+  and the French scenes run up to 2.38 tokens per word. A sweep from 290 to 240 found 280 the
+  largest value with nothing over 512. Its maximum, 484, is Henry V III.4 (the French lesson, 203
+  words), which no ceiling above 203 changes. Claude's 480-token threshold met a case it hadn't
+  foreseen and was dropped: the gate checks 512 on every build against a pinned tokenizer, so a
+  fixed chunk's count cannot drift. *Known conflict, for later figures:* below 270 words the end
+  check refused a cut after the pronoun "I.", which the initials rule reads as an initial; any
+  first-person verse corpus will meet it. *Verified:* identical outputs on two machines
+  (`chunks.jsonl` `9c59380d…`); token gate max 484 of 512; no second text to compare
+  against (Gutenberg's other editions differ too much in spelling and wording), so the checks
+  were the register, read in full by the design chat, and the rebuilt text's equality with the
+  settled register's.
+- **O5 — The rulebook record for figures 5 and 6 (K13).** **RECORDED 2026-12-04.** *Needed the
+  owner:* Sun Tzu, the translation (Giles over Calthrop) and stripping the Chinese text;
+  Shakespeare, the edition, the play list, stripping stage directions, keeping disputed passages,
+  and keeping the Sonnets. The five Shakespeare decisions took two short exchanges, each
+  recommendation accepted. *Settled by a rule:* edition apparatus out (notes, sidenotes,
+  commentators, cast lists, contents), by provenance; layout defects as exact-marker exceptions,
+  kept or stripped by provenance (Sun Tzu E1–E5); words without a printed speaker stripped
+  ("when in doubt, strip", owner) unless printed as text, which is kept with no speaker; only
+  printed labels attribute; rights on Jung's basis (Choir & Corpus §8). *Settled by the design
+  chat as mechanics:* units, locators, `max_words` (set by the token gate: Shakespeare's by a
+  sweep), cross-checks. *What
+  made each figure slow:* layout, not judgement. Sun Tzu's notes were marked only by an
+  indentation the transcriber added; Shakespeare's speech and stage directions had no reliable
+  marker. Both needed a read-only scan before the recipe, and a second text (where one exists)
+  after the build.
 
 ---
 
