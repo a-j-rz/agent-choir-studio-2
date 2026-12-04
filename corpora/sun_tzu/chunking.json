@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "unit": "chapter",
+  "max_words": 340,
+  "max_words_rationale": "Approved 340-word ceiling for plain prose, matching Darwin. Every chunk must pass the 512-model-token gate on the owner’s machine before embedding.",
+  "word_count": "Whitespace-delimited tokens, including punctuation-only tokens.",
+  "split_strategy": "Recursively choose the paragraph boundary closest to half the words; if none, the nearest sentence boundary; if none, the nearest point just after a semicolon followed by whitespace. Preserve order and paragraph breaks. Fail if a span with no paragraph, sentence or semicolon boundary exceeds max_words. No overlap. A sentence boundary following a listed abbreviation ending in a full stop is excluded (case-sensitive). A sentence boundary after a token consisting of one or more uppercase initials, each followed by a full stop, is excluded.",
+  "abbreviations": [
+    "Mr",
+    "Mrs",
+    "Dr",
+    "Prof",
+    "Rev",
+    "St",
+    "Capt",
+    "Hon",
+    "etc",
+    "vol",
+    "p",
+    "pp",
+    "viz",
+    "cf",
+    "i.e",
+    "e.g"
+  ],
+  "initials": true
+}

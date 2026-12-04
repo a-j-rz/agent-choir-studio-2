@@ -30,7 +30,7 @@ flowchart TD
     P5 --> P6["6 · Token-ring<br/>+ Detective and scorecard"]:::done
     P6 --> P7["7 · Researcher + fact freezing<br/>+ the one intervention"]:::done
     P7 --> P8["8 · Failure hardening"]:::done
-    P8 --> P9["9 · Scale toward 24 — next<br/>cast-steering checkpoint"]:::nextcheck
+    P8 --> P9["9 · Scale toward 24 — in progress<br/>cast-steering checkpoint"]:::nextcheck
     P9 --> P10["10 · Regression set +<br/>external trace comparison"]
     P10 --> P11["11 · Behaviour study<br/>a hundred questions"]
     P11 --> P12["12 · Handoff to V3"]
@@ -946,6 +946,9 @@ the first runs where the Host rejects relevant figures and must justify it — t
 milestone, not blurred into "scaling the corpora."
 *Trace evidence:* runs where the selected four differ by question, with near-miss rationale that
 holds up.
+*Progress:* slice S, cast steering for a roster larger than four (`ef2b5d0`; Decisions O2); Sun
+Tzu's corpus, the fifth figure (C5; Decisions O3). The order of the opening slices is Decisions
+O1. Next: the coverage slice's design, and Sun Tzu's Horizon.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

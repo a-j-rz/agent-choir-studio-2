@@ -89,9 +89,22 @@ def scored(decomposition, units, primary="Moral / Ethical", secondaries=()) -> s
 
 DEFAULT_SCORE = [scored("single", [unit([1, 0, 1, 0, 1])])]  # total 3 → hub_and_spoke
 
-ROSTER_IDS = ["marcus_aurelius", "plato", "frederick_douglass", "charles_darwin"]
+# C5: the legacy cases test four-figure behaviour, whatever the real roster's size. Their roster is
+# the first four built figures of the real roster, in roster order: derived, never named.
+MACHINE_FOUR = [f for f in host_cast.load_roster() if f.corpus == "built"][:4]
+ROSTER_IDS = [f.figure_id for f in MACHINE_FOUR]
 # J6: a roster-consistent rating is "adequate" where the corpus is built, "unassessable" where not.
-ROSTER_CORPUS = {f.figure_id: f.corpus for f in host_cast.load_roster()}
+ROSTER_CORPUS = {f.figure_id: f.corpus for f in MACHINE_FOUR}
+
+
+def machine_four_roster(*_, **__):
+    """Stands in for host_cast.load_roster in every case with roster=None."""
+    return list(MACHINE_FOUR)
+
+
+def machine_four_input(roster, real=host_cast.roster_input):
+    """Stands in for host_cast.roster_input with it: the real output, for MACHINE_FOUR only."""
+    return real([f for f in roster if f.figure_id in ROSTER_IDS])
 
 
 def roster_rating(figure_id):
@@ -119,15 +132,14 @@ OTHERS = [assess(f, corpus=roster_rating(f)) for f in ROSTER_IDS[1:]]  # the oth
 MARCUS = assess("marcus_aurelius", corpus="adequate")
 
 # J6's not-built rule needs a not-built figure, and every roster figure may be built. That case
-# gets its own roster: the real one with its first built figure marked not_built (derived, not named).
+# gets its own roster: MACHINE_FOUR with its first built figure marked not_built (derived, not named).
 UNBUILT = next(fid for fid, corpus in ROSTER_CORPUS.items() if corpus == "built")
 
 
-def roster_with_unbuilt(real=host_cast.load_roster):
-    """The real roster with UNBUILT marked not_built. `real` is bound here, so it stays the real
-    loader while host_cast.load_roster is patched to this function."""
+def roster_with_unbuilt(*_, **__):
+    """MACHINE_FOUR with UNBUILT marked not_built."""
     return [f.model_copy(update={"corpus": "not_built"}) if f.figure_id == UNBUILT else f
-            for f in real()]
+            for f in MACHINE_FOUR]
 
 
 def fake_call_model(texts: list[str], calls: list):
@@ -348,9 +360,9 @@ FIVE_MANIFEST = {"included_works": ["A Plain Work"], "period": "a plain period",
                  "translation_edition": {"translator": "a plain translator"}}
 
 
-def roster_with_five(real=host_cast.load_roster):
-    """The real roster, then figure_five (built). `real` is bound here, as roster_with_unbuilt's."""
-    return [*real(), FIVE_ENTRY]
+def roster_with_five(*_, **__):
+    """MACHINE_FOUR, then figure_five (built): five figures, whatever the real roster's size."""
+    return [*MACHINE_FOUR, FIVE_ENTRY]
 
 
 def roster_input_with_five(roster, real=host_cast.roster_input):
@@ -558,8 +570,10 @@ async def offline() -> int:
             host_run_module.research = canned_research  # 7b.1: never the live Researcher here
             host_run_module.research_backends = lambda: (None, None)
             real_roster, real_roster_input = host_cast.load_roster, host_cast.roster_input
-            host_cast.load_roster = c["roster"] or real_roster  # through the checks: they rebuild call 3's input
-            host_cast.roster_input = c["roster_input"] or real_roster_input
+            # through the checks: they rebuild call 3's input. roster=None: the derived four (C5).
+            host_cast.load_roster = c["roster"] or machine_four_roster
+            host_cast.roster_input = c["roster_input"] or (
+                real_roster_input if c["roster"] else machine_four_input)
             try:
                 host_triage.call_model = fake_call_model(c["triage"], calls["triage"])
                 host_score.call_model = fake_call_model(c["score"], calls["score"])

@@ -151,7 +151,8 @@ stop has since been seen once live; the direct question has not.
 name is induced offline and checked by a probe; a failed run names where it failed and why; a
 spend cap stops a run without counting as a figure's failure; and four failures were induced live,
 each ending as the rules require (Decisions N1–N8).
-Next: Phase 9, scale toward twenty-four.
+**Phase 9 is in progress:** cast steering handles a roster larger than four, and Sun Tzu is the
+fifth figure built (Decisions O1–O3). Next: the coverage slice, and Sun Tzu's Horizon.
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

@@ -1991,6 +1991,73 @@ proven offline is not a row seen live, and the text keeps the two apart.
 
 ---
 
+## O. Phase 9 — scale toward twenty-four
+
+Settled from 2026-12-04, in the design chat with the owner; checked against the commits on clean
+clones.
+
+- **O1 — The order of Phase 9's opening slices.** **RESOLVED 2026-12-04 (owner, on Claude's
+  recommendation).** Slice S (cast steering for a roster larger than four) comes first, because
+  the Host must first leave a figure out at Sun Tzu's corpus commit (the roster becomes five), not
+  at 8–10. The first five-figure live run waits for Sun Tzu's Horizon: the pre-flight refuses
+  every run until a built figure's Horizon compiles (K12). The rejection milestone the Build Plan
+  names is written up at figure 8, when half the roster sits out of every run. The coverage slice
+  (Build Plan, "Banked for later") is designed alongside Sun Tzu's corpus steps and built before
+  his step 7, because he is the first figure whose tradition has no senses, and question-driven
+  lineage growth would grow them from his probe alone. *Rejected:* before Sun Tzu (holds up corpus
+  steps that do not depend on it); later (his Horizon built under a method about to change). The
+  K16/K17 slice stays before Jung, as K16 placed it: profiles list their traditions explicitly, so
+  nothing earlier needs inheritance, and Sun Tzu, the earliest Chinese figure, inherits nothing.
+  Persona Dossiers wait until figures 5–8 have corpora and Horizons: the generation prompt is
+  designed once, against eight figures, and Phase 9's cast-steering measurements run on the
+  stand-in prompt throughout (K2's reason). *Rejected:* dossiers from figure 5.
+- **O2 — Slice S: cast steering for a roster larger than four.** **RESOLVED 2026-12-04;
+  committed `ef2b5d0`.** *R1:* the roster holds built figures only; a figure enters it in its
+  corpus commit (K18). *R2:* `gate_not_applied` depends on availability: "host overrode the gate"
+  when a weak or unassessable figure is selected while an unselected figure is rated strong or
+  adequate on corpus suitability (recorded, never failed), and "roster exhausted" only when none
+  is. *R3:* near misses are required whenever a roster figure is unselected. *R4:*
+  `no_viable_panel` is true when fewer than `CAST_SIZE − 1` roster figures are rated strong or
+  adequate, and it is a recorded prediction (J6): the run proceeds. *R4 was designed as a stop*
+  (one weak figure with no alternative proceeds, two stop the run, copying the locked failure
+  rule). It was revised before commit on trace evidence read offline: 29 of 39 live runs since
+  2026-11-29 would have stopped. In round 1, weak-rated figures grounded 23 of their 53 turns that
+  reached a status (declining in 30), against 32 of 43 adequate and 17 of 17 strong. *Lesson:*
+  the stop let the Host's metadata rating pre-empt the figure's own retrieval, which J6 had
+  already rejected. *Finding, for figure 8:* Darwin was rated weak in 35 of 39 runs, yet grounded in
+  10 of them; the rating may track the figure's Manifest summary more than the question.
+  *Evidence:* `host_probe` 46 → 52 runs (six five- and four-figure cases); mutations M1–M3 and M5
+  each failed their cases, restored by hash; the cast prompt unchanged (`14bdb2b7`).
+  *Correction:* `ef2b5d0`'s message says "23 of 54"; the count is 23 of 53.
+- **O3 — Sun Tzu's corpus (C5).** **RESOLVED 2026-12-04 (owner).** *Text:* Lionel Giles's
+  translation, from the complete 1910 transcription (#66706, Luzac & Co.), pinned; the text-only
+  #17405 (a 2005 extraction from #132) is a cross-check, not pinned. *Rejected:* #17405 as the
+  source (someone else's strip, unauditable); Calthrop's *Book of War* (#44024; UK-clean, but
+  Giles's edition documents its errors and omissions, and the volume adds Wu Tzu). *Rights:*
+  Giles (1875–1958) is in UK copyright until the end of 2028; local experiment only, on Jung's
+  basis (Choir & Corpus §8); K13 named rights for Jung and Aristotle, not Sun Tzu. *Strip rule:*
+  the thirteen chapters' English only. Out: the front and back matter, the Chinese text (owner:
+  one English translation per work), Giles's notes, and the Chinese commentators he quotes. Kept:
+  his `_italics_` and Wade–Giles spellings; any bracketed words inside the translation (none were
+  found). *Transcription layout,* found by a read-only scan before the build: centred headings;
+  7 Chinese lines wrapped onto a second line; 281 English paragraphs that continue a section's
+  translation after notes; three of Giles's notes left unindented (E1–E3, stripped). Two passages
+  of the translation are indented as if notes, and both are kept: XI §62 (E4), found by the scan,
+  and XIII §25 (E5), found only by the #17405 cross-check after the first build had passed every
+  assertion. All five are exact-marker exceptions. *Lesson:* the cross-check, not the
+  assertions, caught a stripped sentence of the author's text; a layout rule plus counts
+  derived from that same layout cannot see what the layout hides. *Counts, asserted by the
+  recipe:* 13 chapters, 385 sections, 662 kept paragraphs, 10,457 words; conservation
+  difference 0. *Chunking:* by chapter, `max_words` 340, 43 chunks (165–331 words); locators
+  `Art of War, <ROMAN>. <title>, §a–b`. *Verified:* identical `chunks.jsonl` on two machines
+  (`bc6c67f2…`); the #17405 cross-check's remaining differences are that copy's own slips,
+  US spellings, and Giles's glosses it folds into the text (none adds or changes a word of ours);
+  token gate max 416 of 512. *Recorded gap, for his profile (step 7):* K15 sets a Horizon at
+  the year of death and covers an uncertain year, but not a missing one; Sun Tzu has none, and his
+  text may be later than the man (it likens energy to drawing a crossbow, ch. V).
+
+---
+
 ## Locked product behaviour (do not reopen during implementation)
 
 Carried from the source design as settled: exactly four figures per run; roster of twenty-four;

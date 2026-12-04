@@ -132,7 +132,7 @@ sequenceDiagram
 | `host_guard_tripped` | Host call 1 | the Host phrases the canonical question introduced; the run then fails |
 | `host_classification` · `host_score_invalid` | Host call 2 | decomposition, archetypes, every unit's five scores with rationales; or the rule broken |
 | `host_scoring` | code | unit totals, governing unit and total, topology, the rule string, score status |
-| `host_cast` · `host_cast_invalid` | Host call 3 | every assessment, the selection, the panel fields, `would_reject`, `gate_unassessable`, `gate_not_applied`, the near-miss note; or the rule broken |
+| `host_cast` · `host_cast_invalid` | Host call 3 | every assessment, the selection, the panel fields, `would_reject`, `gate_unassessable`, `gate_not_applied` (with or without an available alternative, O2), the near-miss note, `no_viable_panel`; or the rule broken |
 | `research_input` · `research_invalid` | Researcher | the gaps it was given, the machine label, any source run; or why it did not start or its output failed (a live Researcher with no identity-terms file does not start) |
 | `research_query` · `research_results` · `research_refused` | Researcher tool | the gap and query sent; per result only rank, URL, title, date and score, never the vendor's raw response (Decisions M1); or the refusal and its reason (budget, unknown gap, an identity term: such a query is sent nowhere and recorded only by its hash) |
 | `research_fetch` | Researcher tool | URL, status (`ok`, `fetch_challenged`, `fetch_empty`, `fetch_blocked`, `fetch_failed` with an `error_class`), size, the search it was charged to; the page text stays in `raw/`, never the repository |

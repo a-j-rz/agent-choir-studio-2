@@ -441,6 +441,11 @@ UK organisational deployment rights (Jung died in 1961; UK rights may run throug
 depending on work and translation). Re-check per source and translation before any wider
 deployment.
 
+**Sun Tzu.** Lionel Giles's 1910 translation (Gutenberg #66706). Giles died in 1958, so the
+translation is public domain in the United States and in UK copyright until the end of 2028:
+local experiment only, on the same basis as Jung (Decisions O3). The text is attributed, and its
+date uncertain; the figure reasons from the thirteen chapters and claims no biography beyond them.
+
 ---
 
 ## 9. How the pieces combine into a figure

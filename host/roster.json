@@ -28,6 +28,13 @@
       "handle": "Adaptation",
       "primary_contribution": "Variation, selection, adaptation, emergence",
       "corpus": "built"
+    },
+    {
+      "figure_id": "sun_tzu",
+      "name": "Sun Tzu",
+      "handle": "Position",
+      "primary_contribution": "Leverage, asymmetry, timing, information",
+      "corpus": "built"
     }
   ]
 }

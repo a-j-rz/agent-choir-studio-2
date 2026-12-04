@@ -180,6 +180,11 @@ selects; corpus suitability is judged only from the supplied manifest summary. O
 four, code records where the gate would have rejected (`would_reject`), where it could not assess
 (`gate_unassessable`), and that it could not act (`gate_not_applied: roster exhausted`).
 
+*From slice S (Decisions O2):* with a roster larger than four, `gate_not_applied` reads "host
+overrode the gate" when a better-rated figure sat out, near misses are required whenever anyone is
+unselected, and `no_viable_panel` records, without stopping the run, when fewer than three roster
+figures are rated strong or adequate on corpus suitability.
+
 ---
 
 ## 8. Researcher steering

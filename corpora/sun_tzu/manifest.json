@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "figure_id": "sun_tzu",
+  "author": "Sun Tzu (Sunzi), to whom the text is attributed",
+  "included_works": [
+    "The Art of War (Sunzi bingfa), thirteen chapters"
+  ],
+  "period": "Attributed to Sun Wu, traditionally of the 6th century BCE; the date and authorship of the received text are uncertain.",
+  "genre": "Military treatise",
+  "audience_context": "Maxims on the conduct of war addressed to rulers and generals.",
+  "authorship_status": "The thirteen chapters in Lionel Giles's English translation. Authorship and date are uncertain, and the text may be later than the man. The Chinese text, Giles's introduction, notes and commentary (including the Chinese commentators he quotes), footnotes, concordance and index are excluded.",
+  "prompt_edition": "in Lionel Giles's English translation",
+  "reading_rule": "Your writings are thirteen short chapters attributed to you. Little is securely known of your life, and the text may be later than the man. Reason from the text, and claim no biography beyond it.",
+  "translation_edition": {
+    "translator": "Lionel Giles",
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 66706,
+        "edition": "Luzac & Co., London, 1910"
+      }
+    ],
+    "note": "The Gutenberg text-only etext #17405 (extracted from the older #132) was used as a verification witness and is not pinned."
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/66706/pg66706.txt",
+      "gutenberg_number": 66706,
+      "sha256": "934b3b4b8736a0d5d73542085cff419dd3c907250005969216f481c8267af3e8",
+      "retrieval_date": "2026-12-04",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/sun_tzu/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "work_order": "Chapters I–XIII in Giles's order; no composition chronology inferred."
+  },
+  "locators": "Art of War, <ROMAN>. <title>, §n or §a–b, section numbers as printed by Giles. A range means one English paragraph translating several sections, or a chunk spanning several paragraphs. Never inferred.",
+  "exclusions": [
+    "pg66706: gutenberg_header: 1 spans",
+    "pg66706: front_matter: 1 spans",
+    "pg66706: chinese_heading: 13 spans",
+    "pg66706: english_title: 13 spans",
+    "pg66706: giles_note: 4341 spans",
+    "pg66706: section_block: 385 spans",
+    "pg66706: giles_note_unindented: 3 spans",
+    "pg66706: back_matter: 1 spans",
+    "pg66706: gutenberg_footer: 1 spans",
+    "pg66706: footnote_marker: 0 spans"
+  ],
+  "caveats": [
+    "Giles sometimes renders several sections as one English paragraph; their locator is a range.",
+    "Italic markers (_…_) are transcription markup, kept as printed.",
+    "E1–E5: exact-marker exceptions for transcription layout (three unindented notes stripped; two indented passages of translation kept)",
+    "All numeric footnote markers in the pinned source occur in already excluded spans; the strip report counts them by their containing ledger category, without double-counting characters."
+  ],
+  "rights_status": {
+    "source_statement": "The supplied Gutenberg licence states that this electronic work is derived from texts not protected by U.S. copyright law and requires users elsewhere to check local law.",
+    "scope": "Lionel Giles (1875–1958): public domain in the United States; in UK copyright until the end of 2028. Local experiment only, on the same basis as Jung (Choir & Corpus §8); no worldwide rights clearance asserted. Corpus text and generated data are excluded from the public repository."
+  }
+}

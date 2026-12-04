@@ -11,8 +11,7 @@ from where it shouldn't have.
 
 **Not a product.** The trace is the point; the final answer is a by-product.
 
-> **Status:** Phases 0–8 done; next, Phase 9: scaling toward twenty-four figures. See
-> [Build status](#build-status).
+> **Status:** Phases 0–8 done; Phase 9 in progress: five figures built. See [Build status](#build-status).
 
 ---
 
@@ -305,7 +304,7 @@ Built in thin vertical slices. "Done" means the trace shows it, not that the cod
 | 6 | Token-ring, the Detective and the scorecard | ✅ Done |
 | 7 | Researcher + frozen fact pack | ✅ Done |
 | 8 | Failure and degraded-run hardening | ✅ Done |
-| 9 | Scale toward 24 (cast steering finally gets real choices) | |
+| 9 | Scale toward 24 (cast steering finally gets real choices) | In progress |
 | 10 | Regression set + external trace comparison | |
 | 11 | Behaviour study: a hundred questions | |
 | 12 | Handoff to V3 | |

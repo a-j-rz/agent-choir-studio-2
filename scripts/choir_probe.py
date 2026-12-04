@@ -33,6 +33,7 @@ import choir.detective_input as detective_input
 import choir.editor as editor
 import choir.oracle as oracle
 import core.llm as llm
+import host.cast as host_cast
 import host.run as host_run_mod
 from choir.deliberation import deliberation_run
 from core.config import CALLS, EMBEDDING
@@ -42,7 +43,10 @@ from epistemic import horizon
 from host.cast import load_roster
 from retrieval import bm25, hybrid, vectors
 
-CAST = ["marcus_aurelius", "plato", "frederick_douglass", "charles_darwin"]
+# C5: the cases test a four-figure run, whatever the real roster's size. The cast is the first four
+# built figures of the real roster, in roster order (derived); install_fakes makes it the roster.
+MACHINE_FOUR = [f for f in load_roster() if f.corpus == "built"][:4]
+CAST = [f.figure_id for f in MACHINE_FOUR]
 NAMES = {"marcus_aurelius": "Marcus Aurelius", "plato": "Plato",
          "frederick_douglass": "Frederick Douglass", "charles_darwin": "Charles Darwin"}
 PREFIX = {"marcus_aurelius": "mar", "plato": "pla", "frederick_douglass": "fre",
@@ -1698,7 +1702,10 @@ def install_fakes():
                (deliberation, "horizon_preflight", lambda: None),
                (host_run_mod, "research_backends", replay_backends),
                (detective_input, "_chunks", fake_chunks),
-               (vectors, "get_model", lambda: MODEL)]
+               (vectors, "get_model", lambda: MODEL),
+               # C5: call 3's checks and the Horizon pre-flight read the derived four
+               (host_cast, "load_roster", lambda *_, **__: list(MACHINE_FOUR)),
+               (deliberation, "load_roster", lambda *_, **__: list(MACHINE_FOUR))]
     saved = [(obj, name, getattr(obj, name)) for obj, name, _ in patches]
     for obj, name, value in patches:
         setattr(obj, name, value)
