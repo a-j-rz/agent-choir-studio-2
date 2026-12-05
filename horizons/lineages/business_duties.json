@@ -46,8 +46,8 @@
     },
     {
       "sense_id": "business_duties.commenda",
-      "label": "The commenda: an investor's limited stake",
-      "summary": "A sleeping investor funds a travelling merchant's venture and risks only the capital he put in.",
+      "label": "The commenda: a sleeping partner's limited stake",
+      "summary": "A sleeping partner puts up money for a travelling merchant's venture and can lose no more than he put in.",
       "available_in": [
         {
           "tradition": "latin-medieval",

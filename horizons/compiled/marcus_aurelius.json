@@ -1337,6 +1337,10 @@
       "lineages": [
         "machine_intelligence"
       ],
+      "spellings": [
+        "AI",
+        "AIs"
+      ],
       "stems": [
         "ai"
       ],
@@ -1413,6 +1417,19 @@
       ],
       "terms": [
         "ambulance"
+      ]
+    },
+    {
+      "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "an",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "an invisible hand"
       ]
     },
     {
@@ -4245,18 +4262,6 @@
     },
     {
       "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "invis",
-        "hand"
-      ],
-      "terms": [
-        "invisible hand"
-      ]
-    },
-    {
-      "lineages": [
         "rights"
       ],
       "stems": [
@@ -6949,6 +6954,19 @@
     },
     {
       "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "smith",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "smith's invisible hand"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -7221,11 +7239,19 @@
       "lineages": [
         "statistical_evidence"
       ],
+      "spellings": [
+        "statistic",
+        "statistical",
+        "statistically",
+        "statistics"
+      ],
       "stems": [
         "statist"
       ],
       "terms": [
+        "statistic",
         "statistical",
+        "statistically",
         "statistics"
       ]
     },
@@ -7639,6 +7665,19 @@
       ],
       "terms": [
         "text message"
+      ]
+    },
+    {
+      "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "the",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "the invisible hand"
       ]
     },
     {
@@ -8141,6 +8180,7 @@
     "algorithmic bias",
     "alkali act",
     "ambulance",
+    "an invisible hand",
     "analytical engine",
     "anthropogenic climate change",
     "anti-discrimination",
@@ -8385,7 +8425,6 @@
     "international order",
     "internet",
     "investor",
-    "invisible hand",
     "ius naturale",
     "job market",
     "joint-stock company",
@@ -8619,6 +8658,7 @@
     "signals intelligence",
     "sin of usury",
     "smartphone",
+    "smith's invisible hand",
     "snri",
     "snris",
     "social feed",
@@ -8642,8 +8682,10 @@
     "stakeholders",
     "state sovereignty",
     "stateless refugees",
+    "statistic",
     "statistical",
     "statistical significance",
+    "statistically",
     "statistics",
     "stepped reckoner",
     "stock exchange",
@@ -8681,6 +8723,7 @@
     "telescope",
     "terra nullius",
     "text message",
+    "the invisible hand",
     "the unconscious",
     "therapist",
     "thinking machine",
@@ -8726,7 +8769,7 @@
     "world wide web",
     "written constitution"
   ],
-  "compiler_version": "2",
+  "compiler_version": "3",
   "figure_id": "marcus_aurelius",
   "horizon_year": 180,
   "lineages": [
@@ -9069,7 +9112,7 @@
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "The commenda: an investor's limited stake",
+          "label": "The commenda: a sleeping partner's limited stake",
           "markers": [
             "an investor risks only what he puts into the venture",
             "the travelling partner manages; profits are split by agreed shares"
@@ -10890,7 +10933,9 @@
           "sense_id": "price_and_value.smithian",
           "terms": [
             "supply and demand",
-            "invisible hand"
+            "the invisible hand",
+            "an invisible hand",
+            "Smith's invisible hand"
           ]
         },
         {
@@ -11791,7 +11836,9 @@
           "sense_id": "statistical_evidence.statistics",
           "terms": [
             "statistics",
-            "statistical"
+            "statistical",
+            "statistic",
+            "statistically"
           ]
         },
         {
@@ -12519,6 +12566,6 @@
     }
   ],
   "oracle_epoch": "An educated person of the Roman world in the late second century CE.",
-  "schema_version": "2",
-  "sources_sha256": "332b13741448f3ed098f76af605a48c508ede537f534f64a5cdae3341fdca16e"
+  "schema_version": "3",
+  "sources_sha256": "6868e75ba537fda0c272594bf3029d1d8593530f24233f0d0f19331d0ed68948"
 }

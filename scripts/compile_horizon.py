@@ -423,6 +423,47 @@ def lived_selftest():
     return failures
 
 
+# Spelled terms (Decisions O18). Hand-written, not derived from horizon.py: s4 (beyond) gains
+# spelled "AB" and "counts", and spelled "Mixed"; s2 (unreached) gains unspelled "mixed", so the
+# stem mix has one unspelled term behind it and matches by stems alone. Surfaces are as
+# find_breaches reports them, lowercased; what is tested is whether a hit is there.
+EXPECTED_SPELLINGS = {("ab",): ["AB"], ("count",): ["counts"], ("mix",): None}
+EXPECTED_SPELLED_HITS = [
+    ("the AB rose", ["ab"]),
+    ("je vous ab dit", []),          # the French-"ai" case: lowercase is not the acronym
+    ("AB's rule", ["ab's"]),
+    ("Counts rose", ["counts"]),     # an all-lowercase spelling ignores case
+    ("a count", []),                 # same stem, not the spelling (the "statists" case)
+    ("mixing bowls", ["mixing"]),    # stemmed: one unspelled term behind the entry
+    ("\u0130 ab", ["ab"]),           # İ lowercases to two characters: unaligned, so by stems
+]
+
+
+def spelled_selftest():
+    failures = 0
+    files = toy_files()
+    s2, s4 = files["lineages/L1.json"]["senses"][1], files["lineages/L1.json"]["senses"][3]
+    s4["terms"] += ["AB", "counts", "Mixed"]
+    s4["spelled_terms"] = ["AB", "counts", "Mixed"]
+    s2["terms"].append("mixed")
+    print("\nSPELLED TERMS (O18): s4 + spelled AB, counts, Mixed; s2 + unspelled mixed")
+    with tempfile.TemporaryDirectory() as tmp:
+        write_tree(Path(tmp), files)
+        compiled = json.loads(horizon.build(Path(tmp), "toy"))
+    entries = {tuple(e["stems"]): e for e in compiled["breach_stems"]}
+    for stems, want in EXPECTED_SPELLINGS.items():
+        got = entries[stems].get("spellings") if stems in entries else "missing"
+        ok = got == want
+        failures += not ok
+        print(f"  {'+'.join(stems)}: spellings {got} (want {want})   {'PASS' if ok else 'FAIL'}")
+    for text, want in EXPECTED_SPELLED_HITS:
+        got = [h["matched_surface"] for h in horizon.find_breaches(text, compiled)]
+        ok = got == want
+        failures += not ok
+        print(f"  find_breaches({text!r}): {got} (want {want})   {'PASS' if ok else 'FAIL'}")
+    return failures
+
+
 def selftest():
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -485,6 +526,8 @@ def selftest():
         print(f"     expected {EXPECTED_EXT_HITS}")
         print(f"     actual   {got}   {'PASS' if ok else 'FAIL'}")
 
+    failures += spelled_selftest()
+
     print("\nREJECTIONS")
     cases = []
     f = toy_files(); f["lineages/L1.json"]["lcc_class"] = "I"
@@ -503,6 +546,11 @@ def selftest():
     cases.append(("term with no stems ('—')", f))
     f = toy_files(); f["lineages/L1.json"]["senses"][0]["terms"].append("DSM-5")
     cases.append(("term with a digit ('DSM-5')", f))
+    f = toy_files(); f["lineages/L1.json"]["senses"][3]["spelled_terms"] = ["AB"]
+    cases.append(("spelled term not in terms ('AB')", f))
+    f = toy_files(); s4 = f["lineages/L1.json"]["senses"][3]
+    s4["terms"].append("A B"); s4["spelled_terms"] = ["A B"]
+    cases.append(("spelled term of two words ('A B')", f))
     for label, files in cases:
         failures += _rejects(label, files)
 

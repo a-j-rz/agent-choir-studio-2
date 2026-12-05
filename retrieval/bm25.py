@@ -47,6 +47,12 @@ def tokenise(text):
     return _TOKEN.findall(text.lower().translate(_CURLY))
 
 
+def cased_tokens(text):
+    """The same letter runs as tokenise, as written: no lowercasing. Used only to check a
+    spelled Horizon term's case (epistemic.horizon.find_breaches); retrieval never uses it."""
+    return _TOKEN.findall(text.translate(_CURLY))
+
+
 def analyse(text):
     """[(surface, stem), ...] — the same path for chunks and queries."""
     surfaces = tokenise(text)

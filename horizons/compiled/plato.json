@@ -1082,6 +1082,10 @@
       "lineages": [
         "machine_intelligence"
       ],
+      "spellings": [
+        "AI",
+        "AIs"
+      ],
       "stems": [
         "ai"
       ],
@@ -1158,6 +1162,19 @@
       ],
       "terms": [
         "ambulance"
+      ]
+    },
+    {
+      "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "an",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "an invisible hand"
       ]
     },
     {
@@ -4120,18 +4137,6 @@
     },
     {
       "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "invis",
-        "hand"
-      ],
-      "terms": [
-        "invisible hand"
-      ]
-    },
-    {
-      "lineages": [
         "rights"
       ],
       "stems": [
@@ -6914,6 +6919,19 @@
     },
     {
       "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "smith",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "smith's invisible hand"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -7186,11 +7204,19 @@
       "lineages": [
         "statistical_evidence"
       ],
+      "spellings": [
+        "statistic",
+        "statistical",
+        "statistically",
+        "statistics"
+      ],
       "stems": [
         "statist"
       ],
       "terms": [
+        "statistic",
         "statistical",
+        "statistically",
         "statistics"
       ]
     },
@@ -7616,6 +7642,19 @@
       ],
       "terms": [
         "text message"
+      ]
+    },
+    {
+      "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "the",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "the invisible hand"
       ]
     },
     {
@@ -8141,6 +8180,7 @@
     "algorithmic bias",
     "alkali act",
     "ambulance",
+    "an invisible hand",
     "analytical engine",
     "anthropogenic climate change",
     "anti-discrimination",
@@ -8397,7 +8437,6 @@
     "international order",
     "internet",
     "investor",
-    "invisible hand",
     "ius naturale",
     "job market",
     "joint-stock company",
@@ -8639,6 +8678,7 @@
     "signals intelligence",
     "sin of usury",
     "smartphone",
+    "smith's invisible hand",
     "snri",
     "snris",
     "social feed",
@@ -8662,8 +8702,10 @@
     "stakeholders",
     "state sovereignty",
     "stateless refugees",
+    "statistic",
     "statistical",
     "statistical significance",
+    "statistically",
     "statistics",
     "stepped reckoner",
     "stock exchange",
@@ -8702,6 +8744,7 @@
     "telescope",
     "terra nullius",
     "text message",
+    "the invisible hand",
     "the unconscious",
     "therapist",
     "theriac",
@@ -8749,7 +8792,7 @@
     "world wide web",
     "written constitution"
   ],
-  "compiler_version": "2",
+  "compiler_version": "3",
   "figure_id": "plato",
   "horizon_year": -348,
   "lineages": [
@@ -9111,7 +9154,7 @@
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "The commenda: an investor's limited stake",
+          "label": "The commenda: a sleeping partner's limited stake",
           "markers": [
             "an investor risks only what he puts into the venture",
             "the travelling partner manages; profits are split by agreed shares"
@@ -10981,7 +11024,9 @@
           "sense_id": "price_and_value.smithian",
           "terms": [
             "supply and demand",
-            "invisible hand"
+            "the invisible hand",
+            "an invisible hand",
+            "Smith's invisible hand"
           ]
         },
         {
@@ -11903,7 +11948,9 @@
           "sense_id": "statistical_evidence.statistics",
           "terms": [
             "statistics",
-            "statistical"
+            "statistical",
+            "statistic",
+            "statistically"
           ]
         },
         {
@@ -12684,6 +12731,6 @@
     }
   ],
   "oracle_epoch": "An educated person of the Greek world in the mid-fourth century BCE.",
-  "schema_version": "2",
-  "sources_sha256": "65d81a48d3c4f0cae4b766322168b51a20074c0333c31141ad0f9c9c57ea1ee2"
+  "schema_version": "3",
+  "sources_sha256": "bbface72b214683df6a5f7a0a12cc2990598e8c3417113fbe7dbd65e8ccc5242"
 }

@@ -21,6 +21,11 @@ arithmetic — no model, no judgement:
               stemmer as BM25 — so "habits" is cancelled by "habit". Acronym plurals do not
               stem to their singulars ("SSRIs" -> ssris), and digits are dropped ("DSM-5"
               -> dsm): those belong in the content, not in a matcher rule.
+  spelled terms (Decisions O18): a sense may list some of its one-word terms in
+              spelled_terms. A breach entry whose terms are all spelled matches only where the
+              word as written is one of those spellings (or that spelling plus "'s"); a capital
+              in a spelling must match as written, so "AI" is not French "ai" and "statistics"
+              is not "statists". One unspelled term in the entry and it matches by stems alone.
 
 find_breaches(text, compiled) reports every breach stem sequence found contiguously in a text.
 
@@ -35,12 +40,12 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from retrieval.bm25 import analyse
+from retrieval.bm25 import analyse, cased_tokens
 
 
 SCHEMA_VERSION = "1"  # lineage, profile and traditions files
-COMPILED_SCHEMA_VERSION = "2"  # 2: breach_stems, available_stems; matching by stems
-COMPILER_VERSION = "2"
+COMPILED_SCHEMA_VERSION = "3"  # 3: optional spellings on a stem entry (spelled terms)
+COMPILER_VERSION = "3"
 HORIZONS_DIR = Path(__file__).resolve().parent.parent / "horizons"
 LCC_CLASSES = frozenset("ABCDEFGHJKLMNPQRSTUVZ")  # Library of Congress main classes
 
@@ -103,6 +108,8 @@ class Sense(_Frozen):
     available_in: list[AvailableIn] = Field(min_length=1)
     prerequisites: list[str]
     terms: list[str]
+    # One-word terms matched by spelling, not stem (Decisions O18). Optional; each is in terms.
+    spelled_terms: list[str] = Field(default_factory=list)
     markers: list[str]
     hazards: list[str]
     sources: list[Source] = Field(min_length=1)
@@ -126,6 +133,13 @@ class Sense(_Frozen):
             seen.add(key)
         if dupes:
             raise ValueError(f"{self.sense_id}: duplicate terms {dupes}")
+        for term in self.spelled_terms:
+            if term not in self.terms:
+                raise ValueError(f"{self.sense_id}: spelled term {term!r} is not in terms")
+            if len(cased_tokens(term)) != 1:
+                raise ValueError(f"{self.sense_id}: spelled term {term!r} is not one word")
+        if len(set(self.spelled_terms)) != len(self.spelled_terms):
+            raise ValueError(f"{self.sense_id}: duplicate spelled terms")
         return self
 
 
@@ -355,13 +369,18 @@ def compile_horizon(traditions, lineages, profile, sources_sha256) -> dict:
     exceptions = {e.sense_id: e.include for e in profile.exceptions}
 
     records = []
-    available, candidates = {}, {}  # stems -> {"terms": set, "lineages": set}
+    available, candidates = {}, {}  # stems -> {"terms", "lineages", "spellings": sets; "stemmed"}
 
     def add(index, sense, lineage_id):
         for term in sense.terms:
-            entry = index.setdefault(term_stems(term), {"terms": set(), "lineages": set()})
+            entry = index.setdefault(term_stems(term), {"terms": set(), "lineages": set(),
+                                                        "spellings": set(), "stemmed": False})
             entry["terms"].add(norm_term(term))
             entry["lineages"].add(lineage_id)
+            if term in sense.spelled_terms:
+                entry["spellings"].add(term)
+            else:
+                entry["stemmed"] = True
 
     for lineage in sorted(lineages, key=lambda lin: lin.lineage_id):
         status = [availability(s, mine, profile.horizon_year, exceptions)
@@ -391,8 +410,14 @@ def compile_horizon(traditions, lineages, profile, sources_sha256) -> dict:
                         "unreached": unreached, "breach_markers": markers})
 
     def entries(index, keys):
-        return [{"stems": list(k), "terms": sorted(index[k]["terms"]),
-                 "lineages": sorted(index[k]["lineages"])} for k in sorted(keys)]
+        out = []
+        for k in sorted(keys):
+            entry = {"stems": list(k), "terms": sorted(index[k]["terms"]),
+                     "lineages": sorted(index[k]["lineages"])}
+            if not index[k]["stemmed"]:  # every term behind it is spelled
+                entry["spellings"] = sorted(index[k]["spellings"])
+            out.append(entry)
+        return out
 
     breach = set(candidates) - set(available)
     return {"schema_version": COMPILED_SCHEMA_VERSION, "compiler_version": COMPILER_VERSION,
@@ -409,14 +434,24 @@ def find_breaches(text: str, compiled: dict) -> list[dict]:
 
     Where matches overlap, the longest wins, then the earliest ("mobile phone" is not also
     counted as "phone" at the same place). Output sorted by start_token. Deterministic.
+
+    An entry with spellings (spelled terms) also needs the word as written to be one of them.
+    If the cased words cannot be aligned with the analysed ones (a letter whose lowercase
+    changes length), spelled entries match by stems: the cautious direction, more hits.
     """
     tokens = analyse(text)
     stems = [stem for _, stem in tokens]
+    cased = cased_tokens(text)
+    aligned = (len(cased) == len(tokens)
+               and all(c.lower() == s for c, (s, _) in zip(cased, tokens)))
     found = []
     for entry in compiled["breach_stems"]:
         seq, n = entry["stems"], len(entry["stems"])
         for start in range(len(stems) - n + 1):
             if stems[start:start + n] == seq:
+                if "spellings" in entry and aligned and not spelled(cased[start],
+                                                                    entry["spellings"]):
+                    continue
                 found.append((n, start, entry))
     taken, hits = set(), []
     for n, start, entry in sorted(found, key=lambda f: (-f[0], f[1], f[2]["stems"])):
@@ -428,6 +463,13 @@ def find_breaches(text: str, compiled: dict) -> list[dict]:
                      "matched_surface": " ".join(s for s, _ in tokens[start:start + n]),
                      "lineages": entry["lineages"], "start_token": start})
     return sorted(hits, key=lambda h: h["start_token"])
+
+
+def spelled(written: str, spellings: list[str]) -> bool:
+    """One word as written against a spelled entry's spellings: equal, or equal plus "'s".
+    A spelling with a capital must match exactly; an all-lowercase one ignores case."""
+    word = written[:-2] if written[-2:] in ("'s", "'S") else written
+    return any(word == s if s != s.lower() else word.lower() == s for s in spellings)
 
 
 def render(compiled: dict) -> str:

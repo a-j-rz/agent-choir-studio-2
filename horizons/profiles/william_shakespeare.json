@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "figure_id": "william_shakespeare",
+  "lived": {
+    "born": 1564,
+    "died": 1616
+  },
+  "horizon_year": 1616,
+  "horizon_year_basis": "Knowledge as of death (K15): died 23 April 1616 at Stratford-upon-Avon. Born 1564: baptised at Holy Trinity, Stratford, on 26 April 1564; the day of birth is unknown, the year is not in doubt. The corpus plays date from about 1592 to 1611; the Sonnets were printed in 1609.",
+  "milieu": "Born in Stratford-upon-Avon, Warwickshire, in 1564, son of John Shakespeare, a glover and later alderman and bailiff of the town, and Mary Arden. The records of Stratford's grammar school, the King's New School, do not survive; he almost certainly attended it, where the teaching was Latin grammar and Latin authors. Married Anne Hathaway of Shottery in 1582. In London by the early 1590s as actor and playwright; published the narrative poems Venus and Adonis (1593) and Lucrece (1594). From 1594 a sharer in the Lord Chamberlain's Men, the King's Men after the accession of James I in 1603; the company played at the Globe from 1599 and at court. His plays drew on English chronicles, Plutarch's Lives in English translation, Ovid, Seneca and contemporary prose and travel writing. Retired to Stratford, where he owned property, about 1613; died there on 23 April 1616. Wrote in Early Modern English.",
+  "traditions": [
+    {
+      "tradition": "european-early-modern",
+      "basis": "Lived 1564–1616 in England; the theatre, print, law, commerce, church and court of Elizabethan and Jacobean London and Stratford.",
+      "confidence": "high"
+    },
+    {
+      "tradition": "greco-roman",
+      "basis": "A grammar-school education in Latin authors; his plays and poems draw directly on Ovid, Seneca and Plutarch, and four of the corpus plays and poems are set in or take their matter from the ancient world. The tree records ancient roots under greco-roman alone, so this tradition is his route to them, as for any figure of his era.",
+      "confidence": "high"
+    },
+    {
+      "tradition": "latin-medieval",
+      "basis": "The Church of England, its liturgy and theology, rests on the medieval Christian tradition; so do the English common law, the chronicles behind his histories, and the medical and natural philosophy of his day (humours, the four elements, the ordered cosmos).",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in England in the early seventeenth century."
+}

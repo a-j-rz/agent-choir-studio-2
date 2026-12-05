@@ -35,6 +35,11 @@ ROOT = horizon.HORIZONS_DIR.parent
 # programm with "programmer", a term of the later computing.stored_program.
 OLD_ENGINE_LABEL = "A programmable calculating engine"
 
+# The read-only dry run before his step 8 (Phase 9): French "ai" (Henry V), Macbeth's
+# "invisible hand", Hamlet's "statists". Spelled terms and a re-term cleared them (O18).
+SHAKESPEARE_BEFORE = [("ws-hamlet-020-002", "statists"), ("ws-king_henry_v-013-002", "ai"),
+                      ("ws-macbeth-013-002", "invisible hand")]
+
 
 class GateError(Exception):
     pass
@@ -202,6 +207,20 @@ def selftest() -> int:
     check(f"Darwin with the old label {OLD_ENGINE_LABEL!r}: one block hit, in that label",
           [(h["matched_surface"].lower(), h["carried_by"]) for h in got] == want,
           ", ".join(f"{h['matched_surface']!r} terms {h['terms']} in {h['carried_by']}" for h in got))
+
+    print("\n6 · Shakespeare's three collisions (Decisions O18), on his own chunks")
+    shakespeare = load_compiled("william_shakespeare")
+    before = copy.deepcopy(shakespeare)  # the tree as it was: AI and statistics by stems
+    for entry in before["breach_stems"]:
+        if entry["stems"] in (["ai"], ["statist"]):
+            entry.pop("spellings")
+    before["breach_stems"].append({"stems": ["invis", "hand"], "terms": ["invisible hand"],
+                                   "lineages": ["price_and_value"]})
+    got = [(h["chunk_id"], h["matched_surface"])
+           for h in gate("william_shakespeare", compiled=before)["hits"]]
+    check("as before: three hits, the dry run's", got == SHAKESPEARE_BEFORE, f"{got}")
+    got = gate("william_shakespeare")["hits"]
+    check("as committed: 0 hits", got == [], f"{len(got)} hits")
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({len(failures)})")
     return 0 if not failures else 1

@@ -132,6 +132,19 @@
     },
     {
       "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "an",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "an invisible hand"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -1704,18 +1717,6 @@
       ],
       "terms": [
         "interest"
-      ]
-    },
-    {
-      "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "invis",
-        "hand"
-      ],
-      "terms": [
-        "invisible hand"
       ]
     },
     {
@@ -3485,6 +3486,19 @@
     },
     {
       "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "smith",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "smith's invisible hand"
+      ]
+    },
+    {
+      "lineages": [
         "welfare_state"
       ],
       "stems": [
@@ -3591,11 +3605,19 @@
       "lineages": [
         "statistical_evidence"
       ],
+      "spellings": [
+        "statistic",
+        "statistical",
+        "statistically",
+        "statistics"
+      ],
       "stems": [
         "statist"
       ],
       "terms": [
+        "statistic",
         "statistical",
+        "statistically",
         "statistics"
       ]
     },
@@ -3889,6 +3911,19 @@
       ],
       "terms": [
         "terra nullius"
+      ]
+    },
+    {
+      "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "the",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "the invisible hand"
       ]
     },
     {
@@ -4198,6 +4233,10 @@
     {
       "lineages": [
         "machine_intelligence"
+      ],
+      "spellings": [
+        "AI",
+        "AIs"
       ],
       "stems": [
         "ai"
@@ -8469,7 +8508,7 @@
     "wiretapping",
     "world wide web"
   ],
-  "compiler_version": "2",
+  "compiler_version": "3",
   "figure_id": "frederick_douglass",
   "horizon_year": 1895,
   "lineages": [
@@ -10730,6 +10769,6 @@
     }
   ],
   "oracle_epoch": "An educated person in the United States in the later nineteenth century.",
-  "schema_version": "2",
-  "sources_sha256": "1caa2e1f2e4f729910ef12c0e9a32b4dda72e771e8317e252ac76db3ac4c3280"
+  "schema_version": "3",
+  "sources_sha256": "821a9cc080ef707dd839b5491bfc4435f47b9a65c5e2fd5d8ad8faf0cee48c40"
 }

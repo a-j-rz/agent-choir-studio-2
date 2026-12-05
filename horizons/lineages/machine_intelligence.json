@@ -164,6 +164,10 @@
         "Turing test",
         "imitation game"
       ],
+      "spelled_terms": [
+        "AI",
+        "AIs"
+      ],
       "markers": [
         "a machine may be said to think if its answers cannot be told from a person's",
         "every feature of intelligence can in principle be simulated by a machine"

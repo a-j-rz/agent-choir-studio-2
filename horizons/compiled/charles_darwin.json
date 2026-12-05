@@ -132,6 +132,19 @@
     },
     {
       "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "an",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "an invisible hand"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -1606,18 +1619,6 @@
       ],
       "terms": [
         "interest"
-      ]
-    },
-    {
-      "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "invis",
-        "hand"
-      ],
-      "terms": [
-        "invisible hand"
       ]
     },
     {
@@ -3273,6 +3274,19 @@
     },
     {
       "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "smith",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "smith's invisible hand"
+      ]
+    },
+    {
+      "lineages": [
         "psychology"
       ],
       "stems": [
@@ -3367,11 +3381,19 @@
       "lineages": [
         "statistical_evidence"
       ],
+      "spellings": [
+        "statistic",
+        "statistical",
+        "statistically",
+        "statistics"
+      ],
       "stems": [
         "statist"
       ],
       "terms": [
+        "statistic",
         "statistical",
+        "statistically",
         "statistics"
       ]
     },
@@ -3629,6 +3651,19 @@
       ],
       "terms": [
         "telescope"
+      ]
+    },
+    {
+      "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "the",
+        "invis",
+        "hand"
+      ],
+      "terms": [
+        "the invisible hand"
       ]
     },
     {
@@ -3926,6 +3961,10 @@
     {
       "lineages": [
         "machine_intelligence"
+      ],
+      "spellings": [
+        "AI",
+        "AIs"
       ],
       "stems": [
         "ai"
@@ -8492,7 +8531,7 @@
     "wiretapping",
     "world wide web"
   ],
-  "compiler_version": "2",
+  "compiler_version": "3",
   "figure_id": "charles_darwin",
   "horizon_year": 1882,
   "lineages": [
@@ -10890,6 +10929,6 @@
     }
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
-  "schema_version": "2",
-  "sources_sha256": "9202cd6b12198505bf13cb16ec4bee4f1387bfd441090570a41dd2fc08852b2b"
+  "schema_version": "3",
+  "sources_sha256": "f121fb502a7fab822a18db4f35d293712bc640ca175025e86fe30318fe8e31d7"
 }
