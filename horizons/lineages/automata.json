@@ -45,6 +45,42 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "automata.cybernetics",
+      "label": "Self-regulating machines",
+      "summary": "Machines steer themselves toward a goal by feedback, as living things do, studied as one science of control and communication.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1943,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "automata.automata"
+      ],
+      "terms": [
+        "cybernetics",
+        "cybernetic",
+        "feedback control",
+        "servomechanism"
+      ],
+      "markers": [
+        "a machine corrects its own course by feeding back its errors"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "A. Rosenblueth, N. Wiener and J. Bigelow, 'Behavior, Purpose and Teleology', Philosophy of Science 10 (1943), 18–24",
+          "note": "Purposeful behaviour by negative feedback, in machines and organisms alike."
+        },
+        {
+          "citation": "N. Wiener, Cybernetics: or Control and Communication in the Animal and the Machine (1948)",
+          "note": "Named the field."
+        }
+      ],
+      "confidence": "high"
     }
   ]
 }

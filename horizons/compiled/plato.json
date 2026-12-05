@@ -2511,6 +2511,18 @@
     },
     {
       "lineages": [
+        "automata"
+      ],
+      "stems": [
+        "cybernet"
+      ],
+      "terms": [
+        "cybernetic",
+        "cybernetics"
+      ]
+    },
+    {
+      "lineages": [
         "cyber_security"
       ],
       "stems": [
@@ -3278,6 +3290,18 @@
       ],
       "terms": [
         "factory system"
+      ]
+    },
+    {
+      "lineages": [
+        "automata"
+      ],
+      "stems": [
+        "feedback",
+        "control"
+      ],
+      "terms": [
+        "feedback control"
       ]
     },
     {
@@ -4210,6 +4234,19 @@
     },
     {
       "lineages": [
+        "just_war"
+      ],
+      "stems": [
+        "kellogg",
+        "briand",
+        "pact"
+      ],
+      "terms": [
+        "kellogg-briand pact"
+      ]
+    },
+    {
+      "lineages": [
         "public_education"
       ],
       "stems": [
@@ -4528,6 +4565,31 @@
       ],
       "terms": [
         "market power"
+      ]
+    },
+    {
+      "lineages": [
+        "energy"
+      ],
+      "stems": [
+        "mass",
+        "energi"
+      ],
+      "terms": [
+        "mass-energy"
+      ]
+    },
+    {
+      "lineages": [
+        "energy"
+      ],
+      "stems": [
+        "mass",
+        "energi",
+        "equival"
+      ],
+      "terms": [
+        "mass-energy equivalence"
       ]
     },
     {
@@ -6836,6 +6898,17 @@
     },
     {
       "lineages": [
+        "automata"
+      ],
+      "stems": [
+        "servomechan"
+      ],
+      "terms": [
+        "servomechanism"
+      ]
+    },
+    {
+      "lineages": [
         "colonialism"
       ],
       "stems": [
@@ -7790,6 +7863,18 @@
     },
     {
       "lineages": [
+        "just_war"
+      ],
+      "stems": [
+        "un",
+        "charter"
+      ],
+      "terms": [
+        "un charter"
+      ]
+    },
+    {
+      "lineages": [
         "constitutional_government"
       ],
       "stems": [
@@ -7868,6 +7953,19 @@
       ],
       "terms": [
         "unhcr"
+      ]
+    },
+    {
+      "lineages": [
+        "just_war"
+      ],
+      "stems": [
+        "unit",
+        "nation",
+        "charter"
+      ],
+      "terms": [
+        "united nations charter"
       ]
     },
     {
@@ -8295,6 +8393,8 @@
     "cyber operations",
     "cyber security",
     "cyberattack",
+    "cybernetic",
+    "cybernetics",
     "cybersecurity",
     "cyberwar",
     "cycle lane",
@@ -8363,6 +8463,7 @@
     "experimental psychology",
     "factory act",
     "factory system",
+    "feedback control",
     "file format",
     "fire brigade",
     "focus mode",
@@ -8443,6 +8544,7 @@
     "judicial review",
     "just price",
     "just war",
+    "kellogg-briand pact",
     "kindergarten",
     "kinetic energy",
     "labour productivity",
@@ -8473,6 +8575,8 @@
     "mass media",
     "mass surveillance",
     "mass transit",
+    "mass-energy",
+    "mass-energy equivalence",
     "maximum prices",
     "means-tested",
     "media framing",
@@ -8671,6 +8775,7 @@
     "sensor network",
     "separation of powers",
     "serotonin",
+    "servomechanism",
     "settler colonialism",
     "shareholder",
     "sickness insurance",
@@ -8757,6 +8862,7 @@
     "turing test",
     "turnpike",
     "uchaux",
+    "un charter",
     "unconstitutional",
     "uncrewed",
     "uncrewed underwater vehicle",
@@ -8764,6 +8870,7 @@
     "unemployment insurance",
     "unfair dismissal",
     "unhcr",
+    "united nations charter",
     "universal declaration of human rights",
     "universal design",
     "universal health coverage",
@@ -9086,8 +9193,25 @@
         "sense_id": "automata.automata",
         "via": "tradition"
       },
-      "beyond": [],
-      "breach_markers": [],
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Self-regulating machines",
+          "markers": [
+            "a machine corrects its own course by feeding back its errors"
+          ],
+          "sense_id": "automata.cybernetics",
+          "terms": [
+            "cybernetics",
+            "cybernetic",
+            "feedback control",
+            "servomechanism"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a machine corrects its own course by feeding back its errors"
+      ],
       "label": "Self-moving artefacts",
       "lcc_class": "Q",
       "lineage_id": "automata",
@@ -10128,12 +10252,25 @@
             "kinetic energy",
             "conservation of energy"
           ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Mass and energy as one",
+          "markers": [
+            "a little mass is equivalent to an immense energy"
+          ],
+          "sense_id": "energy.mass_energy",
+          "terms": [
+            "mass-energy equivalence",
+            "mass-energy"
+          ]
         }
       ],
       "breach_markers": [
         "force comes from position, not from numbers",
         "the force of motion grows with the square of the speed",
-        "energy is a measurable quantity that is never created or destroyed"
+        "energy is a measurable quantity that is never created or destroyed",
+        "a little mass is equivalent to an immense energy"
       ],
       "label": "Energy",
       "lcc_class": "Q",
@@ -10866,10 +11003,24 @@
           "terms": [
             "just war"
           ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "War outlawed save in self-defence",
+          "markers": [
+            "the use of force between states is unlawful except in self-defence"
+          ],
+          "sense_id": "just_war.charter",
+          "terms": [
+            "UN Charter",
+            "United Nations Charter",
+            "Kellogg-Briand Pact"
+          ]
         }
       ],
       "breach_markers": [
-        "war needs a just cause"
+        "war needs a just cause",
+        "the use of force between states is unlawful except in self-defence"
       ],
       "label": "Just war",
       "lcc_class": "U",
@@ -13237,5 +13388,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the mid-fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "2e7c5d3734e6d31990819b8047249fb1e00654a8e1df001dac137715880c1f7d"
+  "sources_sha256": "6684eb4b74f16ad12b5bbb2d3c0e4e5d37a3a49e4046fd646b26ea10fb992010"
 }

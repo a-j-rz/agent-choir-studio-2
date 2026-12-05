@@ -139,6 +139,38 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "energy.mass_energy",
+      "label": "Mass and energy as one",
+      "summary": "Mass is a form of energy, so a small amount of matter holds an immense store of it.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1905,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "energy.physical"
+      ],
+      "terms": [
+        "mass-energy equivalence",
+        "mass-energy"
+      ],
+      "markers": [
+        "a little mass is equivalent to an immense energy"
+      ],
+      "hazards": [
+        "'Rest energy' is deliberately not a term: 'at rest' followed by 'energy' occurs in older prose."
+      ],
+      "sources": [
+        {
+          "citation": "A. Einstein, 'Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?', Annalen der Physik 18 (1905), 639–641",
+          "note": "A body's mass changes with the energy it gives off: mass and energy are equivalent."
+        }
+      ],
+      "confidence": "high"
     }
   ]
 }

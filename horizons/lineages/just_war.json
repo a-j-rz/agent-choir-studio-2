@@ -38,6 +38,43 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "just_war.charter",
+      "label": "War outlawed save in self-defence",
+      "summary": "States may not use force against one another except in self-defence or with the authority of the United Nations.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1945,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "just_war.just_war"
+      ],
+      "terms": [
+        "UN Charter",
+        "United Nations Charter",
+        "Kellogg-Briand Pact"
+      ],
+      "markers": [
+        "the use of force between states is unlawful except in self-defence"
+      ],
+      "hazards": [
+        "'War of aggression' and 'use of force' are deliberately not terms: both occur in nineteenth-century prose (a war of aggression on Mexico)."
+      ],
+      "sources": [
+        {
+          "citation": "Charter of the United Nations (San Francisco, 26 June 1945), Articles 2(4) and 51",
+          "note": "Prohibits the threat or use of force, save self-defence and Security Council action."
+        },
+        {
+          "citation": "General Treaty for Renunciation of War (Kellogg–Briand Pact, Paris, 27 August 1928)",
+          "note": "Earlier renunciation of war as an instrument of national policy; the later, narrower Charter date is taken (O12)."
+        }
+      ],
+      "confidence": "high"
     }
   ]
 }
