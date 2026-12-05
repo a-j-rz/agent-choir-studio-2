@@ -156,6 +156,9 @@ Decisions resolved during the build carry the date they were settled, e.g. **RES
   the figure's own chunk text by stem sequence; made permanent in T2 (`scripts/horizon_gate.py`,
   K11). Known bias, recorded and not deepened by us: the tree's first 15 lineages were shaped
   by three owner-chosen questions.
+  *Refined 2026-12-05 (coverage slice, O6–O12):* breadth now comes from a class-stratified probe,
+  not from each figure's probe; each lineage records the traditions researched; compile refuses
+  a figure with unresearched cells.
 - **E3 — No figure prompt may contain a breach term.** **RESOLVED 2026-11-25.** The filled prompt
   is checked with `find_breaches` before every turn and the turn raises on any hit. *Rejected:*
   listing the figure's breach terms in its prompt (hands it the modern vocabulary); trusting
@@ -2103,6 +2106,107 @@ clones.
   indentation the transcriber added; Shakespeare's speech and stage directions had no reliable
   marker. Both needed a read-only scan before the recipe, and a second text (where one exists)
   after the build.
+- **O6 — Who grows the tree.** **RESOLVED 2026-12-05 (owner, on Claude's recommendation).**
+  Only a class-stratified probe (O7) adds new lineages. It runs once in the coverage slice, and
+  again only when the check (O11) shows the tree is thin. A figure's step 8 adds senses for its
+  traditions to existing lineages and nothing more (New Figure). Its step-12 probe stays as a
+  measurement; its gaps go to the lineages README as "recorded, not seeded" and feed the next
+  class round. *Rejected:* the per-figure probe as a second way to grow the tree (the tree would
+  depend on build order: Sun Tzu's three random questions would decide his tradition's
+  lineages); dropping the per-figure probe (the only per-figure trend line). *Cost accepted:* a
+  gap a figure meets waits for the next class round.
+- **O7 — The class probe's prompt.** **RESOLVED 2026-12-05 (owner, on Claude's recommendation).**
+  The frozen probe prompt word for word, plus one clause, `, concerning "{label}"`. The label is
+  copied verbatim from the Library of Congress's own outline page and quoted. The quotes were
+  added at stage A, because labels such as "PHILOSOPHY. PSYCHOLOGY. RELIGION" break the sentence.
+  Three questions per class; 19 classes (A dropped; E and F share one title, used once).
+  Write-once files in `horizons/probe_questions/classes/`. *Rejected:* a specialist prompt
+  ("questions an expert in X would ask"), which grows the tree toward field jargon. *Cost
+  accepted:* some classes drift, and labels echo in the questions (V's "naval science"); both are
+  recorded, never tuned. *Live (`adb3b69`):* 19 + 114 calls, about $0.079; AI appeared in the
+  questions of 9 of 19 classes, unprompted.
+- **O8 — Extraction with no figure.** **RESOLVED 2026-12-05 (owner, on Claude's recommendation).**
+  One extraction pass per answer at a fixed 500 BCE, earlier than every horizon among the 24, so
+  the class round never depends on which figures are built. Terms are classified against the
+  whole tree, in any tradition. *Rejected:* one extraction per figure's horizon (about 8x the
+  calls; ties the round to the roster); a late cut such as 1900 (misses the senses early figures
+  need). *Cost accepted:* a long, noisy list. Round 1 gave 750 terms (21 mapped, 74 near, 655
+  unmapped); 10 carried BCE dates despite the cutoff.
+- **O9 — Triage: which terms earn a lineage.** **RESOLVED 2026-12-05 (owner, on Claude's
+  recommendation).** Three sorts, each recorded:
+  - near terms become senses or terms on the matched lineage when the match is real;
+  - non-concepts are dropped (named events, places, peoples, products, ordinary words,
+    concepts before 500 BCE);
+  - the rest are grouped into lineage-sized concepts. A concept wins a lineage if it is its
+    class's most frequent or appears under two or more questions.
+
+  Grouping is judgement, done by Claude and checked blind. *Rejected:* Claude's judgement of
+  importance; a flat cap per class. *Round 1 (`dee7282`):* Claude 37 winners, the blind verifier
+  101. The verifier's grain was finer: 594 of 655 rows land in the same category, and 86 of its
+  101 winners fall inside Claude's groups. The cautious rule (O12) took the coarser grain.
+  `genetics` (DNA ancestry and gene editing, which the verifier kept apart) was not seeded.
+  36 new lineages; an independent fact-check of their 150 senses led to 39 corrections. *Lesson:*
+  a counting rule is only as mechanical as the grouping beneath it; grain is an instrument
+  setting.
+- **O10 — Empty cells, and the compile guard.** **RESOLVED 2026-12-05 (owner, on Claude's
+  recommendation).** Each lineage has a `researched` list: the traditions whose senses in that
+  lineage were looked for. A cell is a sense, researched and empty (a true "unreached"), or not
+  researched. `compile_horizon` refuses a figure with any unresearched cell, naming each, so
+  step 8 is finished when compile passes. *Why:* the compiler read "not researched" as
+  "unreached", so the Oracle could draw a false boundary (Sun Tzu's tradition had senses in one
+  lineage) that the Detective never sees. *Rejected:* inferring "researched" from any listed
+  sense; recording absence on each sense. *Built (`4968f3c`, `dee7282`):* the guard sits on
+  compile's write path only; `horizon.build`, `--check` and the pre-flight are unchanged (K12).
+  M9 shown failing, restored by hash. *Backfill:* 36 cells of the 19 older lineages researched
+  for the four profiled figures' traditions; 13 new senses. A blind verifier agreed on 22 of 36
+  cells; its disputes all leaned "new", and the cautious rule kept "empty". The disputes are in
+  the lineages README. *For K16:* whether "researched" in a parent tradition counts for an
+  inheriting one.
+- **O11 — The retrospective check.** **RESOLVED 2026-12-05 (owner, on Claude's recommendation).**
+  - Past live Oracle lookups recorded `unmapped` are replayed through the grown tree, with no
+    calls, by `choir/oracle.py`'s own lookup (`scripts/oracle_replay.py --replay`).
+  - They are held out from growth.
+  - Claude seals a prediction first.
+  - Only live runs count: the census found 153 live runs among 22,374 trace directories (Claude
+    Code's count; the `run_report.liveness()` rule).
+  - No threshold for "thin" yet; it is set at eight figures, against the first live runs.
+
+  *Rejected:* seeding from past lookups (empties the test). *Result (`dee7282`):* of 62 past
+  unmapped (figure, concept) lookups, **1 now maps** (television, as beyond). Three matches on
+  "digital surveillance" came through the stem "digit" alone and went with the gate fix.
+  Claude's sealed prediction was 0.35 (SHA-256 `d467798c…`). *Finding:*
+  - the misses are everyday life (CPI inflation, real wages, tuition fees, hybrid working, sleep,
+    television, pensions);
+  - the class round, asked for a panel's questions, came back civic, so stratifying by LC class
+    evened out subjects, not registers;
+  - figures phrase concepts freely, often as whole sentences, and the stem index matches only
+    exact stems.
+
+  An unmapped lookup gets no verdict, so the Detective is blind where the general model leaks
+  most easily. Banked (Build Plan): concept normalisation as a model step, and a class round by
+  register.
+- **O12 — The review model.** **RESOLVED 2026-12-05 (owner).**
+  - *Owner's input:* his time goes on the construct and the concepts, not on judging entries;
+    Claude's judgement is good enough for entries; token cost is no object.
+  - *So:* Claude decides entries (groupings, lineages, senses, cells). One blind verifier checks
+    every batch, shown neither Claude's reasoning nor its labels: not for capability, but because
+    an author can't see his own blind spots.
+  - *Disagreement:* settled by rule, in the cautious direction (K15, O3), the option that gives
+    the figure less (don't seed; the narrower reach; the later date where evidence is weak), and
+    recorded as disputed.
+  - *Guards firing and unforeseen cases:* fixed by rule and recorded.
+  - *To the owner:* only a fork that would amend a Decision, and one debrief per slice, about
+    concepts.
+
+  *Rejected:* the owner as tiebreaker or reader of each new pattern's write-up (his time on
+  entries); Claude alone with no verifier. *Cost accepted:* the tree is trusted through its
+  checks (verifier agreement, the gate, the replay), not through the owner having seen it built.
+  *Recorded:* the cautious rule favours the more conservative reader; in this slice that was
+  Claude every time, a property of the rule, not a vindication. *Gate, first run:* 153 stem
+  collisions and 2 dating errors (Plato's husbandry and counters were dated after his death).
+  All were fixed by rule; 0 hits after. *Lesson:* unsetting `OPENAI_API_KEY` never guarded the
+  offline briefs, because `load_dotenv()` refills it. No call leaked (the census shows none), but
+  future offline briefs need a guard that `.env` cannot undo.
 
 ---
 

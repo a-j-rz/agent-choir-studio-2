@@ -617,6 +617,24 @@ timeout that token-ring's larger inputs will press.
   its own design session. The runs' `unmapped` Oracle lookups are the check. With it, a review
   model that protects the owner's learning: one step at a time while a pattern is new; batched and
   independently verified once it is learned; every surprise surfaced singly.
+  *Done 2026-12-05* (`4968f3c`, `adb3b69`, `dee7282`; Decisions O6–O12). The review model
+  became O12, rewritten on the owner's input: Claude decides entries, a blind verifier checks
+  them, and the owner gets forks and one debrief per slice.
+- **Concept normalisation as a model step** (owner, 2026-12-05; coverage slice finding, O11). A
+  closed-list classification maps the canonical question's and the figures' Oracle concepts onto
+  lineage senses. It is recorded as annotation only: figures see what they saw before, and the
+  stem guards stay as the floor. Each unmapped concept becomes evidence for the next class round.
+  It needs its own blind checks. *To test:* a local-embedding shortlist, then a model choosing
+  one sense or none (an LLM, or a local cross-encoder). A design session after the K16/K17 slice,
+  before the first eight-figure live runs. *Rejected in conversation:* the Host neutralising the
+  question (cleans the probe, not the figure; against K6).
+- **A second class round, by register** (O11): personal and practical questions as well as
+  civic ones, since round 1 by LC class came back civic. Placement: with the normalisation
+  session.
+- **Portability, the build's closing phase(s)** (owner, 2026-12-05). First a Mac-to-Mac rebuild
+  from the repo and the original texts, proven by identical chunk and Horizon hashes. Then the
+  move to GCP, cloud native with no VMs (Axiontide org, Google sign-in). Placement in the phase
+  map at the next planning pass.
 
 *Toolkit slice T (done, 2026-11-28), before C2: commits `30e009c`, `3a17071` and `193b894`
 (Decisions K11).*
@@ -949,7 +967,9 @@ holds up.
 *Progress:* slice S, cast steering for a roster larger than four (`ef2b5d0`; Decisions O2); Sun
 Tzu's corpus, the fifth figure (C5; Decisions O3); Shakespeare's, the sixth (C6; Decisions O4);
 the rulebook record for figures 5 and 6 (O5). The order of the opening slices is Decisions
-O1. Next: the coverage slice's design, and Sun Tzu's Horizon.
+O1. The coverage slice (`4968f3c`, `adb3b69`, `dee7282`; O6–O12): 19 → 55 lineages, a
+compile guard against unresearched cells, and a replay that found the tree still blind to
+everyday-life concepts (O11). Next: Sun Tzu's Horizon under the new method.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

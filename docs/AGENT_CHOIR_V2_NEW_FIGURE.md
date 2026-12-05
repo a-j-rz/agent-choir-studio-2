@@ -28,11 +28,11 @@ The true-delta principle was applied in C2 (Plato) and C3 (Douglass).
 | 5 | Chunk | ChatGPT's recipe; verified as step 4 | mechanical |
 | 6 | Token gate, then the corpus commit: recipe, `fetch.sh`, `chunking.json`, Manifest, and the roster flip to `built` | owner runs the gate; Claude Code flips the roster; owner commits | mechanical |
 | 7 | Profile | design chat drafts from sources; owner agrees | sourced fact |
-| 8 | Lineage changes | design chat designs; Claude Code applies | sourced fact (dates) |
+| 8 | Columns: research the figure's traditions in every lineage (a sense, or researched and empty) | design chat designs; Claude Code applies | sourced fact (dates) |
 | 9 | Compile: `python -m scripts.compile_horizon <figure_id>` | Claude Code | mechanical |
 | 10 | Gate: `python -m scripts.horizon_gate --all` | Claude Code | mechanical |
 | 11 | Window confirmation: `python -m scripts.compile_horizon <figure_id> --window` | design chat with the owner | confirmation: window |
-| 12 | Probe: blind probe-question generation, then the coverage probe | Claude Code; live calls only on the owner's go | mechanical |
+| 12 | Probe (a measurement): blind probe-question generation, then the coverage probe | Claude Code; live calls only on the owner's go | mechanical |
 
 ```mermaid
 flowchart TD
@@ -43,11 +43,11 @@ flowchart TD
     S5["5 · Chunk<br/>ChatGPT's recipe; verified as 4<br/><i>mechanical</i>"]
     S6["6 · Token gate, then the corpus commit<br/>with the roster flip<br/>owner; Claude Code flips; owner commits<br/><i>mechanical</i>"]
     S7["7 · Profile<br/>design chat drafts; owner agrees<br/><i>sourced fact</i>"]
-    S8["8 · Lineage changes<br/>design chat designs; Claude Code applies<br/><i>sourced fact: dates</i>"]
+    S8["8 · Columns<br/>design chat designs; Claude Code applies<br/><i>sourced fact: dates</i>"]
     S9["9 · Compile<br/>Claude Code<br/><i>mechanical</i>"]
     S10["10 · Gate --all<br/>Claude Code<br/><i>mechanical</i>"]
     S11["11 · Window confirmation<br/>design chat with the owner<br/><i>confirmation: window</i>"]
-    S12(["12 · Probe<br/>Claude Code; live calls on the owner's go<br/><i>mechanical</i>"])
+    S12(["12 · Probe, a measurement<br/>Claude Code; live calls on the owner's go<br/><i>mechanical</i>"])
     S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7
     S7 --> S8 --> S9 --> S10 --> S11 --> S12
 ```
@@ -65,6 +65,11 @@ flowchart TD
 - **The window report reads the sources,** not the compiled file, and shows the figure's boundary
   for a human to confirm. It shows; it does not judge.
 - **Probe questions are generated blind,** written once and never curated (Decisions E1).
+- **A figure fills columns, never rows** (Decisions O6, O10). New lineages come only from a class
+  round. Step 8 researches each of the figure's traditions in every lineage: either a sense
+  (new, or an existing sense's `available_in` extended) or the tradition added to `researched`
+  as empty. Compile refuses while any cell is unresearched, naming each. The step-12 probe
+  measures; its gaps are recorded in the lineages README, not seeded.
 - **Nothing compiled is committed until the gate passes** (Decisions K12): the pre-flight guard
   checks that a Horizon is current, not that it is free of collisions with the figure's own text.
 - **The roster flip goes with the corpus commit** (Decisions K18). `load_roster` requires a
