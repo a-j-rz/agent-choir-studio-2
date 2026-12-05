@@ -207,8 +207,9 @@ def window_data(root: Path, figure_id: str) -> dict:
 
 def render_window(data: dict) -> str:
     born, died = data["lived"]
+    lived = "unrecorded" if born is None else f"{fmt_year(born)}–{fmt_year(died)}"
     out = [f"Epistemic window: {data['figure_id']}",
-           f"horizon year {fmt_year(data['horizon_year'])} · lived {fmt_year(born)}–{fmt_year(died)}",
+           f"horizon year {fmt_year(data['horizon_year'])} · lived {lived}",
            "traditions: " + ", ".join(f"{t} ({c})" for t, c in data["traditions"]),
            "exceptions: " + (", ".join(f"{s} ({'include' if inc else 'exclude'}, {c})"
                                        for s, inc, c in data["exceptions"]) or "none")]
@@ -387,6 +388,41 @@ def guard_selftest():
     return failures
 
 
+def lived_selftest():
+    """Decisions O13: `lived` both null (dates unrecorded) parses; one null alone is refused,
+    naming the null field."""
+    failures = 0
+    print("\nLIVED: unrecorded dates")
+    undated = toy_files()
+    undated["profiles/toy.json"]["lived"] = {"born": None, "died": None}
+    with tempfile.TemporaryDirectory() as tmp:
+        write_tree(Path(tmp), undated)
+        try:
+            horizon.build(Path(tmp), "toy")
+            line = render_window(window_data(Path(tmp), "toy")).splitlines()[1]
+            ok = line.endswith("· lived unrecorded")
+            print(f"  both null: parses and compiles; window {line!r}   {'PASS' if ok else 'FAIL'}")
+        except HorizonError as error:
+            ok = False
+            print(f"  both null: REJECTED {str(error)[:150]}   FAIL")
+        failures += not ok
+    for null, other in (("born", "died"), ("died", "born")):
+        files = toy_files()
+        files["profiles/toy.json"]["lived"][null] = None
+        with tempfile.TemporaryDirectory() as tmp:
+            write_tree(Path(tmp), files)
+            try:
+                horizon.build(Path(tmp), "toy")
+                ok, detail = False, "NOT REJECTED"
+            except HorizonError as error:
+                ok = f"lived.{null} is null" in str(error)
+                detail = next((l.strip() for l in str(error).splitlines() if "lived." in l),
+                              str(error))[:110]
+        failures += not ok
+        print(f"  {null} null alone ({other} set): {detail}   {'PASS' if ok else 'FAIL'}")
+    return failures
+
+
 def selftest():
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -494,6 +530,7 @@ def selftest():
 
     failures += window_selftest()
     failures += guard_selftest()
+    failures += lived_selftest()
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1

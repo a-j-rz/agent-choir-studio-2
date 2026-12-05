@@ -8,7 +8,8 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
     {
@@ -48,6 +49,44 @@
         {
           "citation": "Publilius Syrus, Sententiae (1st c. BCE)",
           "note": "Attributed maxim: a thing is worth what its buyer will pay."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "price_and_value.cowries_and_metal",
+      "label": "Prices in cowries and metal",
+      "summary": "Goods and land have prices reckoned in strings of cowries or weights of metal, and prices rise when goods are scarce.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "price",
+        "money"
+      ],
+      "markers": [
+        "scarcity raises the price"
+      ],
+      "hazards": [
+        "Dated −400 by the cautious rule; the verifier dated it −900 on the Qiu Wei he. A recorded dispute (lineages README)."
+      ],
+      "sources": [
+        {
+          "citation": "Qiu Wei he inscription (King Gong)",
+          "note": "A jade tablet priced at eighty strings of cowries, exchanged for land."
+        },
+        {
+          "citation": "Sunzi bingfa, ch. II, §12–13",
+          "note": "The presence of an army causes prices to go up."
+        },
+        {
+          "citation": "Sunzi bingfa, ch. XI",
+          "note": "Soldiers not overburdened with money."
         }
       ],
       "confidence": "medium"

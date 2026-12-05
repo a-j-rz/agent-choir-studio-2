@@ -8,7 +8,8 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
     {
@@ -25,9 +26,7 @@
       "prerequisites": [],
       "terms": [
         "habit",
-        "practice",
-        "character",
-        "disposition"
+        "character"
       ],
       "markers": [
         "repeated action shapes the soul",

@@ -230,7 +230,7 @@ def toy_lineages():
                 _sense("toy_habit", "new", "global-modern", 1990, ["habit stacking"])]},
            {"schema_version": "1", "lineage_id": "toy_qi", "label": "toy", "lcc_class": "R",
             "wikidata": None, "senses": [
-                _sense("toy_qi", "han", "han-chinese", -100, ["meridian flow"])]}]
+                _sense("toy_qi", "han", "chinese", -100, ["meridian flow"])]}]
     return [horizon.Lineage.model_validate(r) for r in raw]
 
 
@@ -264,7 +264,7 @@ def selftest():
     lineages = toy_lineages()
     index = hcp.tree_index(lineages)
     han = hcp.classify_tree("meridian flows", index)
-    failures += _case("(a) a term found only in a han-chinese sense maps, with its sense",
+    failures += _case("(a) a term found only in a chinese sense maps, with its sense",
                       han["status"] == "mapped"
                       and [m["sense_id"] for m in han["matched"]] == ["toy_qi.han"],
                       f"{han['status']} {han.get('matched', han.get('candidates'))}")

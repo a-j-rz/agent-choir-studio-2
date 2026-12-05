@@ -8,9 +8,45 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
+    {
+      "sense_id": "recorded_media.inscribed_records",
+      "label": "Records cut and cast to last",
+      "summary": "Divinations, grants and commands are inscribed on bone and bronze and kept so that descendants and successors can consult them.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -1000,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "what is inscribed is kept for descendants"
+      ],
+      "hazards": [
+        "Dated −1000 by the cautious rule; the oracle bones are earlier (c. 1250 BCE). A recorded dispute."
+      ],
+      "sources": [
+        {
+          "citation": "Anyang oracle-bone inscriptions (late Shang, c. 1250–1050 BCE)",
+          "note": "Divination records kept in archives."
+        },
+        {
+          "citation": "Western Zhou bronze inscriptions",
+          "note": "The formula 'may sons and grandsons forever treasure and use it'."
+        },
+        {
+          "citation": "Shangshu, 'Duo shi' (Western Zhou)",
+          "note": "The Yin had records and statutes."
+        }
+      ],
+      "confidence": "high"
+    },
     {
       "sense_id": "recorded_media.writing",
       "label": "Writing as a record",

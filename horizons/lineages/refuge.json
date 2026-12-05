@@ -8,9 +8,37 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
+    {
+      "sense_id": "refuge.exile",
+      "label": "Exile to another state",
+      "summary": "A noble who flees his own state is received and kept by the ruler of another.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -700,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "a fugitive noble is kept by a foreign ruler"
+      ],
+      "hazards": [
+        "Received by a ruler, not protected at a god's altar: not the Greek suppliant's sanctuary."
+      ],
+      "sources": [
+        {
+          "citation": "Chunqiu, Huan 11 (701 BCE) and Huan 15 (697 BCE)",
+          "note": "Entries recording nobles who fled (chu ben) to another state."
+        }
+      ],
+      "confidence": "medium"
+    },
     {
       "sense_id": "refuge.sanctuary",
       "label": "Sanctuary for suppliants",

@@ -8,9 +8,39 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
+    {
+      "sense_id": "energy.shi",
+      "label": "The force of position (shi)",
+      "summary": "Power comes from configuration: troops placed so that their force is released all at once, like a crossbow drawn or a stone rolled down a mountain.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "energy"
+      ],
+      "markers": [
+        "force comes from position, not from numbers"
+      ],
+      "hazards": [
+        "Giles translates shi as 'energy'; not Aristotle's energeia."
+      ],
+      "sources": [
+        {
+          "citation": "Sunzi bingfa, ch. V (Shi; Giles, 'Energy'), §13–15, 22",
+          "note": "Energy likened to the bending of a crossbow and to a round stone rolled down a mountain."
+        }
+      ],
+      "confidence": "high"
+    },
     {
       "sense_id": "energy.energeia",
       "label": "Energy as activity",
@@ -25,7 +55,6 @@
       "prerequisites": [],
       "terms": [
         "energy",
-        "activity",
         "vigour"
       ],
       "markers": [

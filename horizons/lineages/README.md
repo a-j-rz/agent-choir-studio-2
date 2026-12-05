@@ -121,3 +121,43 @@ sustainability (sustain), imperialism (imperious), nationalism (nations), hospit
 not term errors: Plato practises husbandry and reckons with counters, so those senses were
 redated (Hesiod; Herodotus II.36) and are now his. "Labor market" and "mutual aid" occur in
 Douglass and Darwin in their own senses, so they are no longer terms of the modern senses.
+
+## Sun Tzu's column: `chinese`, through 400 BCE (Phase 9, step 8)
+
+**Scope.** The `chinese` column is researched through 400 BCE only, enough for both Chinese
+figures on the roster (Sun Tzu, horizon −400; Confucius, died 479 BCE). A cell marked
+researched with no Chinese sense means "none found by 400 BCE". A Chinese figure with a later
+horizon reopens the column.
+
+**Source rule.** A sense dated by 400 BCE rests on a source securely dated by then: oracle bones,
+Western Zhou and Spring and Autumn bronzes, the Shijing (by c. 600 BCE), the Western Zhou chapters
+of the Shangshu, the Chunqiu, and the Sunzi (−400, Decisions O13). The Zuo zhuan, Guoyu,
+Analects, Mozi and later texts count as after 400 BCE.
+
+**Method (Decisions O12).** Claude decided every cell, sealed (salted SHA-256 `c3ddce72…`); a
+blind verifier decided the same 55. Agreement on sense against empty: 42 of 54 cells, habit then
+open. The verifier found 20 Chinese senses, Claude 12. Where both found one, the cautious rule
+kept the narrower content and the later date: every "extend a Greek sense" became a new Chinese
+sense. The gate dry run on Sun Tzu's own text then reopened two cells where his text shows the
+concept (shi as "energy"; truce, the verifier's covenants sense) and closed habit as empty.
+
+**Disputed, kept empty** (verifier: a sense): agricultural_science (a farming calendar, −600);
+algorithmic_decisions (divination as a decision procedure, −1200); attention (reverent vigilance,
+jing, −1000); constitutional_government (the Mandate of Heaven, −1000); historical_method
+(records as a mirror, −1000); nation (all under Heaven, −1000); public_education (royal schools,
+−950); public_opinion_and_media (heeding the people's talk, −1000); scientific_disciplines
+(eclipse records, −720); welfare_state (gleanings for widows, −600). Claude: computing (counting
+rods, Sunzi I, −400).
+
+**Disputed dates, the later kept:** colonialism.enfeoffment −1000 (Claude −1040);
+identity.hua_yi −650 (verifier −1000); price_and_value.cowries_and_metal −400 (verifier −900);
+recorded_media.inscribed_records −1000 (Claude −1200); stimulant_drinks.jiu −1000 (Claude −1040);
+messages_at_distance.envoys_and_signals −400 (Claude −700). war_and_security carries both
+readings: the verifier's covenants (reopened by the gate) and Claude's calculated war.
+
+**Re-terms from the gate dry run** (70 hits on Sun Tzu's text): terms that did not name their
+sense were removed: `allotment` (lot), `vigiles`, `activity` (energeia), `practice` and
+`disposition` (hexis), `inquiry`, `distress` (humoral), `informer`, `craft` (techne), `company`
+(tax farming). Terms that did name a concept he had were given to his senses: `energy`, `price`,
+`money`, `spies`, `truce`. The verifier's bronze and Chunqiu citations are from its own
+knowledge; their wording is unconfirmed.

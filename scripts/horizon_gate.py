@@ -10,6 +10,12 @@ against the committed compiled Horizon — the same matcher figure turns use, no
 compiled file must be current (horizon.check) first: a gate on a stale compile proves nothing. A
 missing compiled file or chunks file fails, so a skipped gate never looks like a pass. Exit 1 on
 any hit or failure.
+
+The own-era block (Phase 9): condition B hands the figure a block built from its compiled Horizon
+(figure_turn.horizon_block). The gate builds it exactly as fill_prompt does (oracle.load_context,
+then horizon_block) and runs the same matcher on it; a hit there is a `block` hit, reported apart
+from the chunk hits, with the sense whose label or summary carries it. Without this, a bad label
+is found only when a condition-B turn refuses to start.
 """
 
 import argparse
@@ -18,10 +24,16 @@ import json
 from pathlib import Path
 import sys
 
+from choir import figure_turn, oracle
 from epistemic import horizon
 from host.cast import load_roster
 
 ROOT = horizon.HORIZONS_DIR.parent
+
+
+# The label that slipped past every build-time check (Phase 9): "programmable" shares the stem
+# programm with "programmer", a term of the later computing.stored_program.
+OLD_ENGINE_LABEL = "A programmable calculating engine"
 
 
 class GateError(Exception):
@@ -60,13 +72,35 @@ def find_hits(chunks, compiled) -> list[dict]:
     return sorted(hits, key=lambda h: (h["chunk_id"], h["start_token"]))
 
 
+def find_block_hits(figure_id, compiled) -> list[dict]:
+    """Every breach in the figure's condition-B block, built as fill_prompt builds it. Each hit
+    names the available senses whose label or summary carries its stems on its own
+    (`carried_by`: [(sense_id, "label" | "summary")]; empty if it spans two lines)."""
+    ctx = {**oracle.load_context(figure_id), "compiled": compiled}
+    block = figure_turn.horizon_block(ctx)
+    terms = {tuple(e["stems"]): e["terms"] for e in compiled["breach_stems"]}
+    available = [r["available_sense"] for r in compiled["lineages"] if r["available_sense"]]
+    hits = []
+    for hit in horizon.find_breaches(block, compiled):
+        carried = [(a["sense_id"], field)
+                   for a in available
+                   for field, text in (("label", a["label"]),
+                                       ("summary", ctx["senses"][a["sense_id"]].summary))
+                   if any(h["stems"] == hit["stems"] for h in horizon.find_breaches(text, compiled))]
+        hits.append({"terms": terms[tuple(hit["stems"])], "stems": hit["stems"],
+                     "lineages": hit["lineages"], "matched_surface": hit["matched_surface"],
+                     "carried_by": sorted(carried)})
+    return hits
+
+
 def gate(figure_id, compiled=None, path=None) -> dict:
     """One figure's result. compiled and path override the committed files (selftest only)."""
     compiled = load_compiled(figure_id) if compiled is None else compiled
     chunks = load_chunks(chunks_path(figure_id) if path is None else path)
     return {"figure_id": figure_id, "chunks": len(chunks),
             "breach_sequences": len(compiled["breach_stems"]),
-            "hits": find_hits(chunks, compiled)}
+            "hits": find_hits(chunks, compiled),
+            "block_hits": find_block_hits(figure_id, compiled)}
 
 
 def run(figure_ids, paths=None) -> int:
@@ -80,11 +114,15 @@ def run(figure_ids, paths=None) -> int:
             failed = True
             continue
         print(f"{figure_id}: {result['chunks']} chunks, {result['breach_sequences']} breach stem "
-              f"sequences, {len(result['hits'])} hits")
+              f"sequences, {len(result['hits'])} hits, {len(result['block_hits'])} block hits")
         for h in result["hits"]:
             print(f"  {h['chunk_id']}  {h['matched_surface']!r}  stems {'+'.join(h['stems'])}  "
                   f"terms {h['terms']}  lineages {h['lineages']}")
-        failed = failed or bool(result["hits"])
+        for h in result["block_hits"]:
+            carried = ", ".join(f"{s} ({f})" for s, f in h["carried_by"]) or "spans two lines"
+            print(f"  block  {h['matched_surface']!r}  stems {'+'.join(h['stems'])}  "
+                  f"terms {h['terms']}  lineages {h['lineages']}  in {carried}")
+        failed = failed or bool(result["hits"]) or bool(result["block_hits"])
     return 1 if failed else 0
 
 
@@ -150,6 +188,20 @@ def selftest() -> int:
     missing = ROOT / "corpora" / "charles_darwin" / "data" / "no_such_chunks.jsonl"
     code = run(["charles_darwin"], paths={"charles_darwin": missing})
     check("the gate fails with exit 1, not a pass", code == 1, f"exit {code}")
+
+    print("\n5 · the own-era block (condition B), built as fill_prompt builds it")
+    for figure_id in ("frederick_douglass", "charles_darwin"):
+        got = gate(figure_id)["block_hits"]
+        check(f"{figure_id}: 0 block hits", got == [],
+              ", ".join(f"{h['matched_surface']!r} in {h['carried_by']}" for h in got))
+    injected = copy.deepcopy(darwin)
+    record = next(r for r in injected["lineages"] if r["lineage_id"] == "machine_intelligence")
+    record["available_sense"]["label"] = OLD_ENGINE_LABEL
+    got = gate("charles_darwin", compiled=injected)["block_hits"]
+    want = [("programmable", [("machine_intelligence.analytical_engine", "label")])]
+    check(f"Darwin with the old label {OLD_ENGINE_LABEL!r}: one block hit, in that label",
+          [(h["matched_surface"].lower(), h["carried_by"]) for h in got] == want,
+          ", ".join(f"{h['matched_surface']!r} terms {h['terms']} in {h['carried_by']}" for h in got))
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({len(failures)})")
     return 0 if not failures else 1

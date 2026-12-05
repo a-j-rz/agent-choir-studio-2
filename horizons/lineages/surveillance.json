@@ -8,7 +8,8 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
     {
@@ -24,7 +25,6 @@
       ],
       "prerequisites": [],
       "terms": [
-        "informer",
         "spies"
       ],
       "markers": [
@@ -35,6 +35,35 @@
         {
           "citation": "Herodotus I.114 ('the King's eye'); Tacitus, Annals I.74 on delatores",
           "note": "royal spies; Roman informers."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "surveillance.spies",
+      "label": "Spies against the enemy",
+      "summary": "A commander gains foreknowledge of the enemy through spies of several kinds, rewarded above all others.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "spies"
+      ],
+      "markers": [
+        "knowledge of the enemy comes from men, not from spirits"
+      ],
+      "hazards": [
+        "Spies sent against an enemy, not informers watching a ruler's own subjects."
+      ],
+      "sources": [
+        {
+          "citation": "Sunzi bingfa, ch. XIII (Yong jian)",
+          "note": "The use of spies."
         }
       ],
       "confidence": "high"

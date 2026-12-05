@@ -8,7 +8,8 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
     {
@@ -49,6 +50,35 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "messages_at_distance.envoys_and_signals",
+      "label": "Envoys, drums and banners",
+      "summary": "Messages pass between states by envoys; in the field, gongs, drums, banners and flags carry prearranged commands where voices and eyes cannot reach.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "commands travel by drum and banner"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Sunzi bingfa, ch. VII (Jun zheng), §23–24",
+          "note": "Gongs and drums, banners and flags, because the voice and the eye do not carry far enough."
+        },
+        {
+          "citation": "Chunqiu, from 722 BCE",
+          "note": "Embassies between states."
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "messages_at_distance.optical_telegraph",

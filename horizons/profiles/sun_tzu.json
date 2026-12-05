@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "sun_tzu",
+  "lived": {
+    "born": null,
+    "died": null
+  },
+  "horizon_year": -400,
+  "horizon_year_basis": "No death year is recorded, so the horizon is the date of the received text: the earliest date mainstream modern scholarship gives it, and senses sourced on the text take the same date (amends K15). Modern scholarship places the thirteen chapters in the Warring States period (Britannica: likely early in it; Griffith, from internal style: c. 400–320 BCE; Wikipedia: the earliest sections at least a century after the traditional Sun Wu). Tradition puts Sun Wu under King Helü of Wu (r. 514–496 BCE), and Giles (1910) dated the book to the end of that reign; the text is generally held to be later than the man. A version close to the received text was buried at Yinqueshan c. 140–118 BCE. The earlier date of the modern range is taken, and no earlier: a horizon before the text's own date would put his own chapters beyond him, and dating the text to c. 500 BCE would hand its ideas to Confucius (died 479 BCE).",
+  "milieu": "Known only through later sources. Sima Qian's Shiji (c. 94 BCE) makes Sun Wu a man of Qi who presented thirteen chapters on war to King Helü of Wu (r. 514–496 BCE) and served as his general; the Zuo zhuan, the fullest chronicle of the period, does not mention him (Giles, 1910). The received thirteen chapters are dated by modern scholarship to the Warring States period, most often the fourth century BCE; a version close to the received text was buried at Yinqueshan, Shandong, c. 140–118 BCE. The text's world is the Zhou states at war: large armies of chariots and infantry, the crossbow, spies, sieges and the supply of armies in the field. Written in classical Chinese.",
+  "traditions": [
+    {
+      "tradition": "chinese",
+      "basis": "The received text's world: the Zhou states at war in the Warring States period, written in classical Chinese; no contact with any other tradition is recorded.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person of the Chinese world around 400 BCE."
+}

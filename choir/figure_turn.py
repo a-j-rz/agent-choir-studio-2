@@ -69,7 +69,13 @@ def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: s
     """
     if condition not in ("A", "B"):
         raise ValueError(f"condition must be 'A' or 'B', got {condition!r}")
-    lived = ctx["profile"].lived
+    profile = ctx["profile"]
+    born, died = profile.lived.born, profile.lived.died
+    if born is None:  # dates unrecorded (Decisions O13): the horizon is the text's date
+        lived = (f"The years of your life are not recorded; your writings are taken to date "
+                 f"from about {year_label(profile.horizon_year)}.")
+    else:
+        lived = f"You lived from {year_label(born)} to {year_label(died)}."
     text = PROMPT.read_text(encoding="utf-8").format(
         author=manifest["author"],
         works=", ".join(manifest["included_works"]),
@@ -77,8 +83,7 @@ def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: s
         reading_rule=f"{manifest['reading_rule']}\n" if manifest["reading_rule"] else "",
         searches=RETRIEVAL.searches_per_turn,
         opens=RETRIEVAL.opens_per_turn,
-        born=year_label(lived.born),
-        died=year_label(lived.died),
+        lived=lived,
         oracle_requests=ORACLE.requests_per_turn,
         horizon_block=horizon_block(ctx) if condition == "B" else "",
     )

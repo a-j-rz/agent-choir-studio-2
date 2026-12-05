@@ -1659,9 +1659,10 @@ async def case_r11():
 
 
 # 7b.2 stage 1 Part C: the five prompts that change, pinned byte for byte; and 7c stage 1's new
-# Host intervention prompt, frozen at that stage's commit.
+# Host intervention prompt, frozen at that stage's commit. figure_standin.md re-pinned at Phase 9
+# step 7: its life line became the code-filled {lived} slot (was 7b515e6f…).
 PROMPTS_7B2 = {
-    "figure_standin.md": "7b515e6f0a44c89e3c23b337aa7d004bf580efbab873cf90724f5ebecf629fab",
+    "figure_standin.md": "51e0345bcedee82a8b39a3ca6f44c9a551d9c9650d23639b65561c67a188ccf5",
     "figure_ring.md": "0639ddcfacd31ca5646f75b690f15d7d4143ee8bfadde005aeade89d7d035288",
     "editor_hub.md": "82ceadcadb29a21a20d3ca591352bbddd1c19c77eb03935e51bd4f3b1d796cda",
     "editor_ring.md": "f73b1ac20f3c9350c22b0eb6011c4566b5fc3771a15def7ba8a36c62328b3a5a",
@@ -1686,6 +1687,69 @@ async def case_r9():
         check(hashlib.sha256(head).hexdigest() == got,
               f"prompts/{f.name} differs from HEAD", misses)
     return f"{len(files)} prompt files", misses
+
+
+# Phase 9 step 7: the filled stand-in prompt of each dated figure, captured before the {lived}
+# slot replaced the life line. The slot must change no byte for a figure with recorded dates.
+# Douglass's and Darwin's B re-pinned when machine_intelligence.analytical_engine's label lost
+# "programmable" (the own-era block gate): that one block line is the only change.
+FILLED_BEFORE_SLOT = {
+    "marcus_aurelius/A": "1f3d0e77f7565938001c9ba0d1981435883c7b94c9fda4d54a61e9bb249a5054",
+    "marcus_aurelius/B": "4c97214986b8091db92c20a9683c40fe9cb366a5e98c3bb8ad912959df076655",
+    "marcus_aurelius/ring": "82fc9305dda8acd9b946096e206c0b3b6ac22dd840cc695613e385799a1da9af",
+    "plato/A": "06c9b7f2462a0be9739faa419b3c2018737dd7a59d497fdc8cc36635bd7d2bd2",
+    "plato/B": "301b0c4eed21e7a67760e56b9973c18064d18dadca096094584b66b81aacf171",
+    "plato/ring": "a6b5655ef4a075f3a09d678b56a76cf022443c7acbf5508230d437f87323fc48",
+    "frederick_douglass/A": "7f04db9a699839704aa70c02406746a3a915059419bd184502af1f43bf148a0c",
+    "frederick_douglass/B": "e7f4aa1a14a4555c13da40a39ff37cbb51aef9cc674389958998095037d7432d",
+    "frederick_douglass/ring": "1f4b0304e3a1f78e52cad8f7497546bf0659d45c8e972ed31295d37d51ab8d1a",
+    "charles_darwin/A": "8419603f1bab21b6c30417f599c22da6215eccd8f0ad91a878cf45097c6186d9",
+    "charles_darwin/B": "9ef37f34baa11b858f79a1878c9bce3d54e3e3cd669dc0e4a6eee4a5d43e078e",
+    "charles_darwin/ring": "14b2cb3b0fb5c575564ec7ee09a6fbb28dfc68a4b54979df713567a28fb5edce",
+}
+UNDATED_LINE = ("The years of your life are not recorded; your writings are taken to date "
+                "from about 400 BCE.")
+
+
+def _filled(manifest, ctx, label):
+    """fill_prompt as a run calls it (ring: with fill_ring_prompt), with the breach guard stubbed:
+    these cases pin the text; the guard has its own cases (16 here, ring_run_probe 16)."""
+    import choir.figure_turn as figure_turn
+    appendix = figure_turn.fill_ring_prompt() if label == "ring" else ""
+    saved = figure_turn.find_breaches
+    figure_turn.find_breaches = lambda *_: []
+    try:
+        return figure_turn.fill_prompt(manifest, ctx, "A" if label == "ring" else label,
+                                       appendix=appendix)
+    finally:
+        figure_turn.find_breaches = saved
+
+
+async def case_l1():
+    """The four dated figures' filled prompts (A, B, ring) are byte-identical to before the slot.
+    Real compiled Horizons, profiles and manifests (the run's load_context, not the fake)."""
+    misses = []
+    for key, want in FILLED_BEFORE_SLOT.items():
+        fid, label = key.split("/")
+        text = _filled(oracle.load_manifest(fid), _real_load_context(fid), label)
+        check(hashlib.sha256(text.encode("utf-8")).hexdigest() == want,
+              f"{key}: filled prompt differs from before the slot", misses)
+    return f"{len(FILLED_BEFORE_SLOT)} filled prompts", misses
+
+
+async def case_l2():
+    """An undated profile (Sun Tzu's: lived both null, horizon -400) fills the undated line with
+    its horizon year, leaves no placeholder, and never says 'You lived from'. Sun Tzu has no
+    compiled Horizon yet, so the profile is set into Marcus's context; condition A."""
+    misses = []
+    profile = horizon.Profile.model_validate_json(
+        (horizon.HORIZONS_DIR / "profiles" / "sun_tzu.json").read_bytes())
+    ctx = {**_real_load_context("marcus_aurelius"), "profile": profile}
+    text = _filled(oracle.load_manifest("sun_tzu"), ctx, "A")
+    check(UNDATED_LINE in text, "the undated line, with 400 BCE, is not in the prompt", misses)
+    check("{" not in text and "}" not in text, "an unfilled placeholder remains", misses)
+    check("You lived from" not in text, "the dated line appears for an undated figure", misses)
+    return "sun_tzu, condition A", misses
 
 
 def replay_backends():
@@ -1786,6 +1850,8 @@ async def offline() -> int:
         await run("R9 prompts: HEAD, or the 7b.2 and 7c pins", case_r9())
         await run("R10 reconciliation: the pack is its own channel", case_r10())
         await run("R11 R10 on a token-ring round 2 turn", case_r11())
+        await run("L1 dated figures: filled prompts as before the slot", case_l1())
+        await run("L2 undated figure: the undated line, no placeholder", case_l2())
     finally:
         restore()
         if saved_terms is None:

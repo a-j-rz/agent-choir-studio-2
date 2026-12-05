@@ -8,9 +8,39 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
+    {
+      "sense_id": "infrastructure.royal_roads",
+      "label": "Royal roads and walls",
+      "summary": "Rulers build roads and city walls with conscripted labour, for armies, tribute and travel.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -700,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "the ruler's road and wall serve the state"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Shijing, Xiao ya, 'Da dong' (Mao 203)",
+          "note": "The Zhou road, smooth as a whetstone, straight as an arrow."
+        },
+        {
+          "citation": "Chunqiu, Yin 7 (716 BCE) and later entries",
+          "note": "Walls built for cities."
+        }
+      ],
+      "confidence": "medium"
+    },
     {
       "sense_id": "infrastructure.public_works",
       "label": "Roads and aqueducts",

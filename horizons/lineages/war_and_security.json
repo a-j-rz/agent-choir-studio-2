@@ -8,9 +8,45 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
+    {
+      "sense_id": "war_and_security.covenants",
+      "label": "Covenants, envoys and truces",
+      "summary": "States bind one another by covenants sworn before the spirits, exchange envoys and agree truces.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -720,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "truce"
+      ],
+      "markers": [
+        "states bind themselves by oaths before the spirits"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Chunqiu, Yin 1 (722 BCE) and later covenant (meng) entries",
+          "note": "A covenant at Mie."
+        },
+        {
+          "citation": "Houma covenant texts (Jin, late Spring and Autumn)",
+          "note": "Excavated oath texts."
+        },
+        {
+          "citation": "Sunzi bingfa, ch. IX, §26",
+          "note": "An enemy who asks for a truce."
+        }
+      ],
+      "confidence": "medium"
+    },
     {
       "sense_id": "war_and_security.customs",
       "label": "Customs of war",
@@ -38,6 +74,35 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "war_and_security.calculated_war",
+      "label": "War as a grave matter of state",
+      "summary": "War is a matter of life and death for the state, to be undertaken only on calculation; the best victory is won without fighting.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "the best victory needs no battle"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Sunzi bingfa, ch. I, §1–2",
+          "note": "War is of vital importance to the state."
+        },
+        {
+          "citation": "Sunzi bingfa, ch. III, §2",
+          "note": "Breaking the enemy's resistance without fighting."
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "war_and_security.just_war",

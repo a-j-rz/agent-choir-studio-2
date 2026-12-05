@@ -8,9 +8,43 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
+    {
+      "sense_id": "colonialism.enfeoffment",
+      "label": "Enfeoffment of kin in new states",
+      "summary": "The king plants members of his own house and his allies, with settlers and subject peoples, in new walled states on conquered land, to hold it for the royal house.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -1000,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "a ruler's kin are planted to hold new land"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Kang Hou gui inscription (early Western Zhou)",
+          "note": "The Marquis of Kang is established in Wey after the Shang rebellion."
+        },
+        {
+          "citation": "Yi Hou Ze gui inscription (early Western Zhou)",
+          "note": "A grant of land and people at Yi."
+        },
+        {
+          "citation": "Shijing, Da ya, 'Song gao'",
+          "note": "The founding of the state of Shen."
+        }
+      ],
+      "confidence": "medium"
+    },
     {
       "sense_id": "colonialism.colony",
       "label": "Founding colonies",

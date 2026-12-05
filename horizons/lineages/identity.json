@@ -8,9 +8,39 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
+    {
+      "sense_id": "identity.hua_yi",
+      "label": "Xia and the Rong and Di",
+      "summary": "The Zhou states set themselves apart as Xia from the outer peoples, the Rong, Di and Yi, marked off by custom, allegiance and rule.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -650,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "the central states stand apart from the outer peoples"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Shijing, Lu song, 'Bi gong' (Mao 300)",
+          "note": "The Rong and Di are to be repelled."
+        },
+        {
+          "citation": "Xi Jia pan inscription (823 BCE)",
+          "note": "The Huai Yi as tributaries."
+        }
+      ],
+      "confidence": "medium"
+    },
     {
       "sense_id": "identity.hellene_barbarian",
       "label": "Greek and barbarian",

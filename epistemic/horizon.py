@@ -158,12 +158,17 @@ class Lineage(_Frozen):
 
 
 class Lived(_Frozen):
-    born: Year
-    died: Year
+    """Both null (dates unrecorded, Decisions O13) or both set; never one alone."""
+    born: Year | None
+    died: Year | None
 
     @model_validator(mode="after")
     def _order(self):
-        if self.born > self.died:
+        if (self.born is None) != (self.died is None):
+            null, other = ("born", "died") if self.born is None else ("died", "born")
+            raise ValueError(f"lived.{null} is null but lived.{other} is "
+                             f"{getattr(self, other)}: both null, or both set")
+        if self.born is not None and self.born > self.died:
             raise ValueError(f"born {self.born} is after died {self.died}")
         return self
 

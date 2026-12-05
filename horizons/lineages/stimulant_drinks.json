@@ -8,7 +8,8 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
     {
@@ -40,12 +41,43 @@
       "confidence": "high"
     },
     {
+      "sense_id": "stimulant_drinks.jiu",
+      "label": "Grain liquor (jiu)",
+      "summary": "Liquor brewed from grain is drunk at sacrifices and feasts, and its excess is condemned as ruinous to rulers.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -1000,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "drink brewed from grain belongs to rite and feast"
+      ],
+      "hazards": [
+        "A kind that coexists with grape wine, tea and coffee: for the K17 split."
+      ],
+      "sources": [
+        {
+          "citation": "Shangshu, 'Jiu gao' (Western Zhou)",
+          "note": "A warning against drink."
+        },
+        {
+          "citation": "Da Yu ding inscription (King Kang)",
+          "note": "The Shang lost the mandate through drink."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "stimulant_drinks.tea",
       "label": "Tea",
       "summary": "A drink brewed from leaves, taken for alertness.",
       "available_in": [
         {
-          "tradition": "han-chinese",
+          "tradition": "chinese",
           "from": -59,
           "precision": "circa"
         },

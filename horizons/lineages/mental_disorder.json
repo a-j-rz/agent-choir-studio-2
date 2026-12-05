@@ -8,7 +8,8 @@
     "greco-roman",
     "latin-medieval",
     "european-early-modern",
-    "european-modern"
+    "european-modern",
+    "chinese"
   ],
   "senses": [
     {
@@ -28,8 +29,7 @@
         "melancholia",
         "black bile",
         "humours",
-        "anxiety",
-        "distress"
+        "anxiety"
       ],
       "markers": [
         "fear without cause comes from the body's humours"

@@ -13,28 +13,6 @@
     },
     {
       "lineages": [
-        "energy"
-      ],
-      "stems": [
-        "activ"
-      ],
-      "terms": [
-        "activity"
-      ]
-    },
-    {
-      "lineages": [
-        "algorithmic_decisions"
-      ],
-      "stems": [
-        "allot"
-      ],
-      "terms": [
-        "allotment"
-      ]
-    },
-    {
-      "lineages": [
         "mental_disorder"
       ],
       "stems": [
@@ -297,17 +275,6 @@
     },
     {
       "lineages": [
-        "trading_shares"
-      ],
-      "stems": [
-        "compani"
-      ],
-      "terms": [
-        "company"
-      ]
-    },
-    {
-      "lineages": [
         "welfare_state"
       ],
       "stems": [
@@ -338,17 +305,6 @@
       ],
       "terms": [
         "courier"
-      ]
-    },
-    {
-      "lineages": [
-        "technology"
-      ],
-      "stems": [
-        "craft"
-      ],
-      "terms": [
-        "craft"
       ]
     },
     {
@@ -393,28 +349,6 @@
       ],
       "terms": [
         "dispatch"
-      ]
-    },
-    {
-      "lineages": [
-        "habit"
-      ],
-      "stems": [
-        "disposit"
-      ],
-      "terms": [
-        "disposition"
-      ]
-    },
-    {
-      "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
-        "distress"
-      ],
-      "terms": [
-        "distress"
       ]
     },
     {
@@ -633,28 +567,6 @@
       ],
       "terms": [
         "imperial post"
-      ]
-    },
-    {
-      "lineages": [
-        "surveillance"
-      ],
-      "stems": [
-        "inform"
-      ],
-      "terms": [
-        "informer"
-      ]
-    },
-    {
-      "lineages": [
-        "historical_method"
-      ],
-      "stems": [
-        "inquiri"
-      ],
-      "terms": [
-        "inquiry"
       ]
     },
     {
@@ -964,17 +876,6 @@
     },
     {
       "lineages": [
-        "habit"
-      ],
-      "stems": [
-        "practic"
-      ],
-      "terms": [
-        "practice"
-      ]
-    },
-    {
-      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -1252,17 +1153,6 @@
       ],
       "terms": [
         "value"
-      ]
-    },
-    {
-      "lineages": [
-        "emergency_help"
-      ],
-      "stems": [
-        "vigil"
-      ],
-      "terms": [
-        "vigiles"
       ]
     },
     {
@@ -9359,6 +9249,7 @@
         }
       ],
       "breach_markers": [
+        "a ruler's kin are planted to hold new land",
         "lands of non-Christians may be claimed by those who find them",
         "land not cultivated is free to take",
         "empire is a competition among nations",
@@ -9368,7 +9259,16 @@
       "label": "Colonies and empire",
       "lcc_class": "J",
       "lineage_id": "colonialism",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Enfeoffment of kin in new states",
+          "markers": [
+            "a ruler's kin are planted to hold new land"
+          ],
+          "sense_id": "colonialism.enfeoffment",
+          "terms": []
+        }
+      ],
       "wikidata": null
     },
     {
@@ -9896,6 +9796,7 @@
         }
       ],
       "breach_markers": [
+        "force comes from position, not from numbers",
         "the force of motion grows with the square of the speed",
         "energy is a measurable quantity that is never created or destroyed",
         "energy is bought from suppliers through a network",
@@ -9905,7 +9806,18 @@
       "label": "Energy",
       "lcc_class": "Q",
       "lineage_id": "energy",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "The force of position (shi)",
+          "markers": [
+            "force comes from position, not from numbers"
+          ],
+          "sense_id": "energy.shi",
+          "terms": [
+            "energy"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -10250,6 +10162,7 @@
         }
       ],
       "breach_markers": [
+        "the central states stand apart from the outer peoples",
         "mankind can be sorted into races by appearance",
         "science claims some races are superior",
         "who you are is partly which groups you belong to",
@@ -10258,7 +10171,16 @@
       "label": "Identity and race",
       "lcc_class": "H",
       "lineage_id": "identity",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Xia and the Rong and Di",
+          "markers": [
+            "the central states stand apart from the outer peoples"
+          ],
+          "sense_id": "identity.hua_yi",
+          "terms": []
+        }
+      ],
       "wikidata": null
     },
     {
@@ -10310,6 +10232,7 @@
         }
       ],
       "breach_markers": [
+        "the ruler's road and wall serve the state",
         "trade needs a network of ways",
         "anyone can travel fast on a timetable",
         "modern life rests on networks that must be protected"
@@ -10317,7 +10240,16 @@
       "label": "Public works and transport",
       "lcc_class": "H",
       "lineage_id": "infrastructure",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Royal roads and walls",
+          "markers": [
+            "the ruler's road and wall serve the state"
+          ],
+          "sense_id": "infrastructure.royal_roads",
+          "terms": []
+        }
+      ],
       "wikidata": null
     },
     {
@@ -10526,7 +10458,7 @@
         },
         {
           "bridge_distance": 3,
-          "label": "A programmable calculating engine",
+          "label": "A calculating engine that follows a set sequence of operations",
           "markers": [
             "a machine can be ordered to perform any sequence of operations, but originates nothing"
           ],
@@ -10791,6 +10723,7 @@
         }
       ],
       "breach_markers": [
+        "commands travel by drum and banner",
         "a message crosses a country in minutes without a carrier",
         "messages travel along wires at near-instant speed",
         "two people converse live across great distances",
@@ -10807,7 +10740,16 @@
       "label": "Sending messages over distance",
       "lcc_class": "T",
       "lineage_id": "messages_at_distance",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Envoys, drums and banners",
+          "markers": [
+            "commands travel by drum and banner"
+          ],
+          "sense_id": "messages_at_distance.envoys_and_signals",
+          "terms": []
+        }
+      ],
       "wikidata": null
     },
     {
@@ -10989,6 +10931,7 @@
         }
       ],
       "breach_markers": [
+        "scarcity raises the price",
         "charging more than a thing is worth is a sin",
         "price follows the proportion of a commodity's quantity to its sale",
         "prices coordinate production with no one directing it",
@@ -11000,7 +10943,19 @@
       "label": "Price and value",
       "lcc_class": "H",
       "lineage_id": "price_and_value",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Prices in cowries and metal",
+          "markers": [
+            "scarcity raises the price"
+          ],
+          "sense_id": "price_and_value.cowries_and_metal",
+          "terms": [
+            "price",
+            "money"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -11422,6 +11377,7 @@
         }
       ],
       "breach_markers": [
+        "what is inscribed is kept for descendants",
         "a text can be copied exactly a thousand times",
         "a machine can record what is seen and heard",
         "culture is consumed mostly as recordings"
@@ -11429,7 +11385,16 @@
       "label": "Recording and reproducing",
       "lcc_class": "T",
       "lineage_id": "recorded_media",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Records cut and cast to last",
+          "markers": [
+            "what is inscribed is kept for descendants"
+          ],
+          "sense_id": "recorded_media.inscribed_records",
+          "terms": []
+        }
+      ],
       "wikidata": null
     },
     {
@@ -11519,6 +11484,7 @@
         }
       ],
       "breach_markers": [
+        "a fugitive noble is kept by a foreign ruler",
         "people forced from their country find safety in another",
         "a state will not hand over a man wanted for a political crime",
         "an international office gives papers to people no state will protect",
@@ -11529,7 +11495,16 @@
       "label": "Refuge and displacement",
       "lcc_class": "J",
       "lineage_id": "refuge",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Exile to another state",
+          "markers": [
+            "a fugitive noble is kept by a foreign ruler"
+          ],
+          "sense_id": "refuge.exile",
+          "terms": []
+        }
+      ],
       "wikidata": null
     },
     {
@@ -11908,6 +11883,7 @@
         }
       ],
       "breach_markers": [
+        "drink brewed from grain belongs to rite and feast",
         "a drink brewed from leaves is taken to stay alert",
         "a morning cup of a stimulating drink is an ordinary habit",
         "a single chemical in the drink causes wakefulness",
@@ -11917,6 +11893,14 @@
       "lcc_class": "T",
       "lineage_id": "stimulant_drinks",
       "unreached": [
+        {
+          "label": "Grain liquor (jiu)",
+          "markers": [
+            "drink brewed from grain belongs to rite and feast"
+          ],
+          "sense_id": "stimulant_drinks.jiu",
+          "terms": []
+        },
         {
           "label": "Tea",
           "markers": [
@@ -12092,6 +12076,7 @@
         }
       ],
       "breach_markers": [
+        "knowledge of the enemy comes from men, not from spirits",
         "the possibility of being watched is itself the control",
         "conversations can be intercepted on the wire without anyone knowing",
         "everyone's data is collected first and searched later"
@@ -12099,7 +12084,18 @@
       "label": "Surveillance",
       "lcc_class": "J",
       "lineage_id": "surveillance",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Spies against the enemy",
+          "markers": [
+            "knowledge of the enemy comes from men, not from spirits"
+          ],
+          "sense_id": "surveillance.spies",
+          "terms": [
+            "spies"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -12427,6 +12423,8 @@
         }
       ],
       "breach_markers": [
+        "states bind themselves by oaths before the spirits",
+        "the best victory needs no battle",
         "war needs a just cause",
         "sovereigns are bound by law even in war",
         "the wounded and civilians are protected by treaty",
@@ -12435,7 +12433,26 @@
       "label": "Limits of war and national security",
       "lcc_class": "U",
       "lineage_id": "war_and_security",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Covenants, envoys and truces",
+          "markers": [
+            "states bind themselves by oaths before the spirits"
+          ],
+          "sense_id": "war_and_security.covenants",
+          "terms": [
+            "truce"
+          ]
+        },
+        {
+          "label": "War as a grave matter of state",
+          "markers": [
+            "the best victory needs no battle"
+          ],
+          "sense_id": "war_and_security.calculated_war",
+          "terms": []
+        }
+      ],
       "wikidata": null
     },
     {
@@ -12503,5 +12520,5 @@
   ],
   "oracle_epoch": "An educated person of the Roman world in the late second century CE.",
   "schema_version": "2",
-  "sources_sha256": "2537345573d41ccd8ed02f065112a56db690ad8a8ddea6af74dbd0ec439127d9"
+  "sources_sha256": "332b13741448f3ed098f76af605a48c508ede537f534f64a5cdae3341fdca16e"
 }
