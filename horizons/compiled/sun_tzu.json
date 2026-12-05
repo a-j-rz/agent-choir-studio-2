@@ -8875,7 +8875,7 @@
     "written constitution",
     "written word"
   ],
-  "compiler_version": "3",
+  "compiler_version": "4",
   "figure_id": "sun_tzu",
   "horizon_year": -400,
   "lineages": [
@@ -13111,5 +13111,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 400 BCE.",
   "schema_version": "3",
-  "sources_sha256": "8ba980f7936ac2754eeec8c6cc9d0f172933b3d88ad009818e987b3fed29b77d"
+  "sources_sha256": "5e3d978b8c41b90417f56763a90bb5d4ac26cf9e60aa1fd60b33715c9c740a3f"
 }

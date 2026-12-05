@@ -8792,7 +8792,7 @@
     "world wide web",
     "written constitution"
   ],
-  "compiler_version": "3",
+  "compiler_version": "4",
   "figure_id": "plato",
   "horizon_year": -348,
   "lineages": [
@@ -12732,5 +12732,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the mid-fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "bbface72b214683df6a5f7a0a12cc2990598e8c3417113fbe7dbd65e8ccc5242"
+  "sources_sha256": "126a93d42bcc44e09d3e15638e5403cfc6944d3d07aa8592673fe505cd95a6e4"
 }

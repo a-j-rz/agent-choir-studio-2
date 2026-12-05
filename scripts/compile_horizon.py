@@ -162,8 +162,8 @@ def years_after(horizon_year: int, year: int) -> int:
 def window_data(root: Path, figure_id: str) -> dict:
     """Per lineage, from the sources: available senses (with the edge), beyond, unreached.
     Availability is horizon.availability, the compiler's own rule. Shows; never judges."""
-    _, lineages, profile, _ = horizon.load(root, figure_id)
-    mine = {t.tradition for t in profile.traditions}
+    traditions, lineages, profile, _ = horizon.load(root, figure_id)
+    mine = set(horizon.carried(traditions, profile))
     exceptions = {e.sense_id: e.include for e in profile.exceptions}
     year = profile.horizon_year
     records = []
@@ -305,7 +305,7 @@ def window_selftest():
     check("stimulant_drinks.tea is unreached, with the traditions that have it",
           tea is not None and bool(tea["available_in"]), f"{tea}")
 
-    print("\nWINDOW: temporary tree, latin-medieval dropped from Darwin's profile")
+    print("\nWINDOW: temporary tree, latin-medieval dropped from Darwin's profile, then inheritance")
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "horizons"
         shutil.copytree(real, copy)
@@ -314,8 +314,16 @@ def window_selftest():
         profile["traditions"] = [t for t in profile["traditions"]
                                  if t["tradition"] != "latin-medieval"]
         path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        kept = {r["lineage_id"]: r for r in window_data(copy, "charles_darwin")["lineages"]}
+        check("still available: european-early-modern carries latin-medieval (K16)",
+              all(_find(kept[lin], "available", sid) is not None for lin, sid in both))
+        tpath = copy / "traditions.json"
+        trad = json.loads(tpath.read_text(encoding="utf-8"))
+        for t in trad["traditions"]:
+            t.pop("inherits", None)
+        tpath.write_text(json.dumps(trad, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         moved = {r["lineage_id"]: r for r in window_data(copy, "charles_darwin")["lineages"]}
-        check("prohibition and just_price move to unreached",
+        check("with no inheritance declared, prohibition and just_price move to unreached",
               all(_find(moved[lin], "unreached", sid) is not None for lin, sid in both))
     stale = {f: horizon.check(real, f) for f in ("charles_darwin", "marcus_aurelius")}
     check("the real tree's compiled files are still current", stale == {
@@ -327,8 +335,8 @@ def window_selftest():
 
 def unresearched_cells(root: Path, figure_id: str) -> list[tuple[str, str]]:
     """The figure's unresearched (lineage, tradition) cells: horizon.unresearched, stage A's."""
-    _, lineages, profile, _ = horizon.load(root, figure_id)
-    return horizon.unresearched(lineages, profile)
+    traditions, lineages, profile, _ = horizon.load(root, figure_id)
+    return horizon.unresearched(lineages, profile, traditions)
 
 
 def compile_figure(root: Path, figure_id: str) -> tuple[bool, str]:
@@ -439,6 +447,51 @@ EXPECTED_SPELLED_HITS = [
 ]
 
 
+# Inheritance (Decisions K16). Hand-written, not derived from horizon.py: B inherits A, and the
+# profile lists B alone with no exception, so A's senses reach the figure only by inheritance. L5
+# (one sense, in B) leaves its A cell unresearched: a parent's cell must be researched itself.
+EXPECTED_INHERITED = {
+    "L1": ("s3", [("s4", 1)], [], ["m4"]),   # s1 (A 100) and s3 (A 300) inherited; s2 (B 150) own
+    "L2": ("t1", [("t2", 1)], [], []),       # t1 (B 50) own, no exception needed
+    "L3": (None, [("u1", 1)], [], ["mu1"]),
+    "L5": ("w1", [], [], []),
+}
+EXPECTED_NOT_INHERITED = {"L1": ("s2", [("s4", 1)], ["s1", "s3"], ["m3", "m4"])}  # B alone
+EXPECTED_INHERITED_CELLS = [("L3", "B"), ("L5", "A")]
+
+
+def inheritance_selftest():
+    failures = 0
+
+    def tree(inherits):
+        files = toy_files()
+        files["traditions.json"]["traditions"][1]["inherits"] = inherits
+        files["profiles/toy.json"]["traditions"] = [{"tradition": "B", "basis": "toy",
+                                                     "confidence": "high"}]
+        files["profiles/toy.json"]["exceptions"] = []
+        files["lineages/L5.json"] = _lineage("L5", [_sense("L5.w1", "B", 10, ["omega"])])
+        return files
+
+    print("\nINHERITANCE (K16): B inherits A; the profile lists B alone")
+    for label, inherits, want in (("B inherits A", ["A"], EXPECTED_INHERITED),
+                                  ("B inherits nothing", [], EXPECTED_NOT_INHERITED)):
+        with tempfile.TemporaryDirectory() as tmp:
+            write_tree(Path(tmp), tree(inherits))
+            got = _actual(json.loads(horizon.build(Path(tmp), "toy")))
+        for lid, exp in want.items():
+            ok = got.get(lid) == exp
+            failures += not ok
+            print(f"  {label}: {lid} {got.get(lid)} (want {exp})   {'PASS' if ok else 'FAIL'}")
+    with tempfile.TemporaryDirectory() as tmp:
+        write_tree(Path(tmp), tree(["A"]))
+        cells = unresearched_cells(Path(tmp), "toy")
+    ok = cells == EXPECTED_INHERITED_CELLS
+    failures += not ok
+    print(f"  unresearched cells, inherited A included: {cells} "
+          f"(want {EXPECTED_INHERITED_CELLS})   {'PASS' if ok else 'FAIL'}")
+    return failures
+
+
 def spelled_selftest():
     failures = 0
     files = toy_files()
@@ -527,6 +580,7 @@ def selftest():
         print(f"     actual   {got}   {'PASS' if ok else 'FAIL'}")
 
     failures += spelled_selftest()
+    failures += inheritance_selftest()
 
     print("\nREJECTIONS")
     cases = []
@@ -551,6 +605,13 @@ def selftest():
     f = toy_files(); s4 = f["lineages/L1.json"]["senses"][3]
     s4["terms"].append("A B"); s4["spelled_terms"] = ["A B"]
     cases.append(("spelled term of two words ('A B')", f))
+    f = toy_files(); f["traditions.json"]["traditions"][1]["inherits"] = ["Z"]
+    cases.append(("inherits an unknown tradition", f))
+    f = toy_files(); f["traditions.json"]["traditions"][1]["inherits"] = ["B"]
+    cases.append(("inherits itself", f))
+    f = toy_files(); f["traditions.json"]["traditions"][0]["inherits"] = ["B"]
+    f["traditions.json"]["traditions"][1]["inherits"] = ["A"]
+    cases.append(("inheritance cycle A -> B -> A", f))
     for label, files in cases:
         failures += _rejects(label, files)
 

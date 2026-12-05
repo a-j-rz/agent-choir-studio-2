@@ -11,23 +11,38 @@
     },
     {
       "tradition_id": "latin-medieval",
-      "label": "Latin Christian West, c. 300 – 1500"
+      "label": "Latin Christian West, c. 300 – 1500",
+      "inherits": [
+        "greco-roman"
+      ]
     },
     {
       "tradition_id": "islamic-golden-age",
-      "label": "Arabic-language scholarship, c. 750 – 1300"
+      "label": "Arabic-language scholarship, c. 750 – 1300",
+      "inherits": [
+        "greco-roman"
+      ]
     },
     {
       "tradition_id": "european-early-modern",
-      "label": "Europe, c. 1500 – 1750"
+      "label": "Europe, c. 1500 – 1750",
+      "inherits": [
+        "latin-medieval"
+      ]
     },
     {
       "tradition_id": "european-modern",
-      "label": "Europe and the Atlantic world, c. 1750 – 1900"
+      "label": "Europe and the Atlantic world, c. 1750 – 1900",
+      "inherits": [
+        "european-early-modern"
+      ]
     },
     {
       "tradition_id": "global-modern",
-      "label": "Worldwide science and institutions, c. 1900 onward"
+      "label": "Worldwide science and institutions, c. 1900 onward",
+      "inherits": [
+        "european-modern"
+      ]
     }
   ]
 }

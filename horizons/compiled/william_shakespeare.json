@@ -8704,7 +8704,7 @@
     "world wide web",
     "written constitution"
   ],
-  "compiler_version": "3",
+  "compiler_version": "4",
   "figure_id": "william_shakespeare",
   "horizon_year": 1616,
   "lineages": [
@@ -12072,5 +12072,5 @@
   ],
   "oracle_epoch": "An educated person in England in the early seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "92c1fd85aa722d0e78edee7759d377355d6006ff8de97d93fa40c53ee5e04934"
+  "sources_sha256": "0e65b7490cc05375e54e8a8ecfed34504f4cea59b3e5d4bc98825ae040825e7d"
 }

@@ -8508,7 +8508,7 @@
     "wiretapping",
     "world wide web"
   ],
-  "compiler_version": "3",
+  "compiler_version": "4",
   "figure_id": "frederick_douglass",
   "horizon_year": 1895,
   "lineages": [
@@ -10770,5 +10770,5 @@
   ],
   "oracle_epoch": "An educated person in the United States in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "821a9cc080ef707dd839b5491bfc4435f47b9a65c5e2fd5d8ad8faf0cee48c40"
+  "sources_sha256": "45d1d510839d6205dff6905cb500cb974855c064f564bd1c473aee027655099e"
 }

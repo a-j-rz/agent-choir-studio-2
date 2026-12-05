@@ -31,7 +31,7 @@ def coverage(traditions, lineages, profiles) -> dict:
     totals = {s: sum(row["cells"][t] == s for row in grid for t in ids) for s in STATES}
     figures = []
     for profile in sorted(profiles, key=lambda p: p.figure_id):
-        cells = horizon.unresearched(lineages, profile)
+        cells = horizon.unresearched(lineages, profile, traditions)
         figures.append({"figure_id": profile.figure_id,
                         "traditions": [t.tradition for t in profile.traditions],
                         "unresearched": len(cells), "cells": [list(c) for c in cells]})

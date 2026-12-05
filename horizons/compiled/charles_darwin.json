@@ -8531,7 +8531,7 @@
     "wiretapping",
     "world wide web"
   ],
-  "compiler_version": "3",
+  "compiler_version": "4",
   "figure_id": "charles_darwin",
   "horizon_year": 1882,
   "lineages": [
@@ -10930,5 +10930,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "f121fb502a7fab822a18db4f35d293712bc640ca175025e86fe30318fe8e31d7"
+  "sources_sha256": "cec8b174f6235aa0b27c4ab578e82c5e6efe5c3bfc8f555116517328cff3a41e"
 }

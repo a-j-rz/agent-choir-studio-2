@@ -5,8 +5,10 @@ the traditions it reached and from when. A *profile* says where one figure stood
 year, the traditions it stood in, and reviewed exceptions. Compiling is deterministic set
 arithmetic — no model, no judgement:
 
-  available   a sense with an available_in entry in one of the figure's traditions, dated at
-              or before the horizon year — then exceptions override (include true / false)
+  available   a sense with an available_in entry in one of the traditions the figure carries
+              (its profile's, and every tradition they inherit, traditions.json; Decisions
+              K16), dated at or before the horizon year — then exceptions override
+              (include true / false)
   per lineage available_sense = the last available sense in list order (or null)
               each unavailable sense is split by date, not by tradition:
               beyond    = its earliest available_in year is after the horizon year — it did
@@ -45,7 +47,7 @@ from retrieval.bm25 import analyse, cased_tokens
 
 SCHEMA_VERSION = "1"  # lineage, profile and traditions files
 COMPILED_SCHEMA_VERSION = "3"  # 3: optional spellings on a stem entry (spelled terms)
-COMPILER_VERSION = "3"
+COMPILER_VERSION = "4"  # 4: a figure carries its traditions' inherited traditions (K16)
 HORIZONS_DIR = Path(__file__).resolve().parent.parent / "horizons"
 LCC_CLASSES = frozenset("ABCDEFGHJKLMNPQRSTUVZ")  # Library of Congress main classes
 
@@ -81,6 +83,8 @@ class _Frozen(BaseModel):
 class Tradition(_Frozen):
     tradition_id: str
     label: str
+    # Traditions this one carries (Decisions K16): direct parents only; carried() follows them.
+    inherits: list[str] = Field(default_factory=list)
 
 
 class TraditionList(_Frozen):
@@ -288,6 +292,24 @@ def validate_set(traditions, lineages, profile) -> None:
     if len(known_traditions) != len(tradition_ids):
         problems.append("duplicate tradition_id in traditions.json")
 
+    for t in traditions.traditions:
+        for parent in t.inherits:
+            if parent not in known_traditions:
+                problems.append(f"tradition {t.tradition_id}: inherits unknown tradition {parent!r}")
+            elif parent == t.tradition_id:
+                problems.append(f"tradition {t.tradition_id}: inherits itself")
+    parents = {t.tradition_id: t.inherits for t in traditions.traditions}
+    for start in tradition_ids:  # a cycle: start reachable from its own parents
+        seen, todo = set(), list(parents.get(start, []))
+        while todo:
+            nxt = todo.pop()
+            if nxt == start:
+                problems.append(f"tradition {start}: inheritance cycle")
+                break
+            if nxt not in seen:
+                seen.add(nxt)
+                todo += parents.get(nxt, [])
+
     lineage_ids = [lin.lineage_id for lin in lineages]
     for dup in sorted({i for i in lineage_ids if lineage_ids.count(i) > 1}):
         problems.append(f"duplicate lineage_id {dup!r}")
@@ -327,6 +349,18 @@ def validate_set(traditions, lineages, profile) -> None:
         raise HorizonError("; ".join(problems))
 
 
+def carried(traditions, profile) -> list[str]:
+    """The traditions a figure's world carried (Decisions K16): the profile's own, in order, then
+    each inherited one, breadth first, once. Visits each tradition once, so it ends on any input."""
+    parents = {t.tradition_id: t.inherits for t in traditions.traditions}
+    out = [t.tradition for t in profile.traditions]
+    i = 0
+    while i < len(out):
+        out += [p for p in parents.get(out[i], []) if p not in out]
+        i += 1
+    return out
+
+
 def availability(sense, mine, horizon_year, exceptions):
     """(available, via) for one sense: via is 'tradition', 'exception', or None.
 
@@ -350,12 +384,14 @@ def cell_state(lineage, tradition) -> str:
     return "not_researched"
 
 
-def unresearched(lineages, profile) -> list[tuple[str, str]]:
-    """Every (lineage_id, tradition) cell not researched among the figure's profile traditions,
-    by lineage_id, then in profile order."""
-    return [(lin.lineage_id, t.tradition)
+def unresearched(lineages, profile, traditions) -> list[tuple[str, str]]:
+    """Every (lineage_id, tradition) cell not researched among the traditions the figure carries,
+    inherited ones included: a parent's research never counts for a child (O10, settled with
+    K16). By lineage_id, then in carried() order."""
+    mine = carried(traditions, profile)
+    return [(lin.lineage_id, t)
             for lin in sorted(lineages, key=lambda lin: lin.lineage_id)
-            for t in profile.traditions if cell_state(lin, t.tradition) == "not_researched"]
+            for t in mine if cell_state(lin, t) == "not_researched"]
 
 
 def not_yet_anywhere(sense, horizon_year):
@@ -365,7 +401,7 @@ def not_yet_anywhere(sense, horizon_year):
 
 def compile_horizon(traditions, lineages, profile, sources_sha256) -> dict:
     """The compiled Horizon as a plain dict. Deterministic: same inputs, same output."""
-    mine = {t.tradition for t in profile.traditions}
+    mine = set(carried(traditions, profile))
     exceptions = {e.sense_id: e.include for e in profile.exceptions}
 
     records = []
