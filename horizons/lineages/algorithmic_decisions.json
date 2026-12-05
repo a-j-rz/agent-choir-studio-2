@@ -13,33 +13,6 @@
   ],
   "senses": [
     {
-      "sense_id": "algorithmic_decisions.lot",
-      "label": "Decision by lot",
-      "summary": "Offices and verdicts are assigned by a procedure, not by a person's choice.",
-      "available_in": [
-        {
-          "tradition": "greco-roman",
-          "from": -450,
-          "precision": "century"
-        }
-      ],
-      "prerequisites": [],
-      "terms": [
-        "by lot"
-      ],
-      "markers": [
-        "chance, not a man, decides who serves"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Aristotle, Athenian Constitution 63-66; the kleroterion",
-          "note": "allotment of Athenian juries and offices."
-        }
-      ],
-      "confidence": "high"
-    },
-    {
       "sense_id": "algorithmic_decisions.actuarial",
       "label": "Decisions by statistical table",
       "summary": "Risk and price are set from tables of past cases rather than judgement of the person.",
@@ -50,9 +23,7 @@
           "precision": "exact"
         }
       ],
-      "prerequisites": [
-        "algorithmic_decisions.lot"
-      ],
+      "prerequisites": [],
       "terms": [
         "actuarial",
         "life table"

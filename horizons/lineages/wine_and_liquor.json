@@ -1,0 +1,73 @@
+{
+  "schema_version": "1",
+  "lineage_id": "wine_and_liquor",
+  "label": "Wine and grain liquor",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "wine_and_liquor.wine",
+      "label": "Wine",
+      "summary": "Wine, usually mixed with water, is the everyday drink that lifts and relaxes.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -1000,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "wine",
+        "mixed wine"
+      ],
+      "markers": [
+        "wine is the ordinary stimulant and social drink"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Pliny the Elder, Natural History XIV",
+          "note": "Roman knowledge of wines."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "wine_and_liquor.jiu",
+      "label": "Grain liquor (jiu)",
+      "summary": "Liquor brewed from grain is drunk at sacrifices and feasts, and its excess is condemned as ruinous to rulers.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -1000,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "drink brewed from grain belongs to rite and feast"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Shangshu, 'Jiu gao' (Western Zhou)",
+          "note": "A warning against drink."
+        },
+        {
+          "citation": "Da Yu ding inscription (King Kang)",
+          "note": "The Shang lost the mandate through drink."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

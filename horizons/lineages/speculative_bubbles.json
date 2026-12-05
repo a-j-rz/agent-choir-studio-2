@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "lineage_id": "speculative_bubbles",
+  "label": "Speculative bubbles",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "speculative_bubbles.bubble",
+      "label": "Speculative bubbles",
+      "summary": "Share prices rise far beyond any value on expectation alone, then collapse.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1720,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "speculative bubble"
+      ],
+      "markers": [
+        "prices rise because buyers expect them to keep rising"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "South Sea Bubble, 1720",
+          "note": "Speculative mania and collapse."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

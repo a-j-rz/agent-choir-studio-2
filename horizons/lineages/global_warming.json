@@ -1,0 +1,90 @@
+{
+  "schema_version": "1",
+  "lineage_id": "global_warming",
+  "label": "Warming by heat-trapping gases",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "global_warming.greenhouse_physics",
+      "label": "Gases that hold in the earth's heat",
+      "summary": "The atmosphere retains the earth's heat, and certain gases, among them water vapour and carbonic acid, absorb radiant heat strongly.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1824,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "greenhouse effect",
+        "heat-trapping gases"
+      ],
+      "markers": [
+        "gases in the air hold in the earth's heat"
+      ],
+      "hazards": [
+        "The phrase 'greenhouse effect' is twentieth-century, but the concept is Fourier's (1824) and Tyndall's (from 1859); it is placed by concept, so a figure of 1824 or later saying it is not flagged."
+      ],
+      "sources": [
+        {
+          "citation": "Joseph Fourier, 'Remarques générales sur les températures du globe terrestre et des espaces planétaires' (1824)",
+          "note": "The atmosphere raises the earth's temperature by retaining heat."
+        },
+        {
+          "citation": "John Tyndall, 'On the absorption and radiation of heat by gases and vapours', Philosophical Transactions (1861)",
+          "note": "Measured, from 1859, that water vapour and carbonic acid absorb radiant heat; speculated that changes in them produced past changes of climate."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "global_warming.anthropogenic",
+      "label": "Human-caused warming",
+      "summary": "Burning fuel adds carbon dioxide to the air, and this is warming the whole planet.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1906,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "global_warming.greenhouse_physics"
+      ],
+      "terms": [
+        "global warming",
+        "carbon emissions",
+        "greenhouse gas emissions",
+        "climate risk",
+        "anthropogenic climate change",
+        "human-caused climate change"
+      ],
+      "markers": [
+        "human burning of fuel is warming the whole planet"
+      ],
+      "hazards": [
+        "Bare 'climate change' and 'emissions' are deliberately not terms: changes of climate through geological time are an older idea (Darwin writes of them; Tyndall speculated on their cause), and 'emission' of heat and light is old physics. The modern sense is carried by the markers; an answer saying only 'climate change' is a known gap for term matching."
+      ],
+      "sources": [
+        {
+          "citation": "Svante Arrhenius, Världarnas utveckling (1906); English, Worlds in the Making (1908)",
+          "note": "Presented the idea that carbon dioxide from burning fossil fuels could raise the average global temperature."
+        },
+        {
+          "citation": "G. S. Callendar, 'The artificial production of carbon dioxide and its influence on temperature', Quarterly Journal of the Royal Meteorological Society 64 (1938)",
+          "note": "First to link measured warming to fuel combustion."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

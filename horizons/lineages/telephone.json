@@ -1,0 +1,117 @@
+{
+  "schema_version": "1",
+  "lineage_id": "telephone",
+  "label": "The telephone",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "telephone.telephone",
+      "label": "Telephone",
+      "summary": "The voice itself is carried live over wires between two people.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1876,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "telephone",
+        "phone call",
+        "phone"
+      ],
+      "markers": [
+        "two people converse live across great distances"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Bell, US patent 174,465, 1876",
+          "note": "Telephone patent."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "telephone.mobile_phone",
+      "label": "Mobile phone",
+      "summary": "A pocket device connects by radio to a network from almost anywhere, for calls and short text messages.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1973,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "telephone.telephone"
+      ],
+      "terms": [
+        "mobile phone",
+        "cell phone",
+        "text message"
+      ],
+      "markers": [
+        "anyone can be reached anywhere, at any hour",
+        "messages arrive instantly wherever the person is"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Motorola handheld call, 1973; commercial cellular service from 1983",
+          "note": "Handheld mobile telephony."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "telephone.smartphone",
+      "label": "Smartphone",
+      "summary": "A networked pocket computer that delivers news, messages and feeds continuously and signals for attention.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2007,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "telephone.mobile_phone"
+      ],
+      "terms": [
+        "smartphone",
+        "app",
+        "notification",
+        "social media",
+        "scrolling",
+        "social feed",
+        "focus mode"
+      ],
+      "markers": [
+        "a device constantly signals for its owner's attention",
+        "endless content is designed to keep the user looking",
+        "alerts from a device interrupt its owner throughout the day",
+        "messages are checked on a screen many times a day"
+      ],
+      "hazards": [
+        "'Checking' a device is a modern habit with no ancient equivalent; letters were not constant."
+      ],
+      "sources": [
+        {
+          "citation": "Mass-market touchscreen smartphones from 2007",
+          "note": "Earlier devices existed (1994); 2007 marks mass adoption."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

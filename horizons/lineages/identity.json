@@ -164,35 +164,6 @@
         }
       ],
       "confidence": "high"
-    },
-    {
-      "sense_id": "identity.identity_politics",
-      "label": "Identity politics",
-      "summary": "Groups organise politically around shared identity and intersecting oppressions.",
-      "available_in": [
-        {
-          "tradition": "global-modern",
-          "from": 1977,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "identity.social_identity"
-      ],
-      "terms": [
-        "identity politics"
-      ],
-      "markers": [
-        "politics is organised around who people are"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Combahee River Collective Statement (1977); Kimberlé Crenshaw (1989)",
-          "note": "identity politics; intersectionality."
-        }
-      ],
-      "confidence": "high"
     }
   ]
 }

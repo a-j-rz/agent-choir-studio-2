@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "lineage_id": "disaster_management",
+  "label": "Disaster risk management",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "disaster_management.disaster_risk",
+      "label": "Disaster risk management",
+      "summary": "Hazards are mapped and disasters planned for by a standing emergency-management system.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1979,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "emergency management",
+        "disaster risk reduction",
+        "hazard map"
+      ],
+      "markers": [
+        "disasters are prepared for before they happen"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Federal Emergency Management Agency (1979); Hyogo Framework for Action (2005)",
+          "note": "emergency management; disaster risk reduction."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

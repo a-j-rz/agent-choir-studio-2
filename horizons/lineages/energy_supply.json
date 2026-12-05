@@ -1,0 +1,77 @@
+{
+  "schema_version": "1",
+  "lineage_id": "energy_supply",
+  "label": "Energy as a supplied commodity",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "energy_supply.utility",
+      "label": "Energy as a supplied commodity",
+      "summary": "Energy is generated, sold and delivered through networks; its price shapes the economy.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1882,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "electricity",
+        "energy bill",
+        "energy prices",
+        "fossil fuels"
+      ],
+      "markers": [
+        "energy is bought from suppliers through a network",
+        "energy prices drive what everything else costs"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Edison's Pearl Street Station, New York, 1882",
+          "note": "First commercial central power station."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "energy_supply.grid",
+      "label": "Power grid",
+      "summary": "Power stations linked by a transmission network supplying a whole region or nation.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1926,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "energy_supply.utility"
+      ],
+      "terms": [
+        "power grid",
+        "national grid"
+      ],
+      "markers": [
+        "electricity reaches homes through a nationwide network of linked stations"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Electricity (Supply) Act 1926 (UK)",
+          "note": "Established the Central Electricity Board, which built the National Grid (1927–33)."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

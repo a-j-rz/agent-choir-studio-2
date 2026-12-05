@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "lineage_id": "identity_politics",
+  "label": "Identity politics",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "identity_politics.identity_politics",
+      "label": "Identity politics",
+      "summary": "Groups organise politically around shared identity and intersecting oppressions.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1977,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "identity politics"
+      ],
+      "markers": [
+        "politics is organised around who people are"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Combahee River Collective Statement (1977); Kimberlé Crenshaw (1989)",
+          "note": "identity politics; intersectionality."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

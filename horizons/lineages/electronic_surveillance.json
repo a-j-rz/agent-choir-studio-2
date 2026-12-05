@@ -1,0 +1,76 @@
+{
+  "schema_version": "1",
+  "lineage_id": "electronic_surveillance",
+  "label": "Electronic surveillance",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "electronic_surveillance.electronic",
+      "label": "Electronic surveillance",
+      "summary": "The state intercepts telephone and radio traffic in secret.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1914,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "wiretap",
+        "wiretapping",
+        "signals intelligence"
+      ],
+      "markers": [
+        "conversations can be intercepted on the wire without anyone knowing"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Room 40, British Admiralty (1914); Olmstead v. United States, 277 U.S. 438 (1928)",
+          "note": "secret interception; wiretapping in law."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "electronic_surveillance.mass_data",
+      "label": "Mass data surveillance",
+      "summary": "Whole populations are monitored through the data their devices and transactions leave.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1988,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "electronic_surveillance.electronic"
+      ],
+      "terms": [
+        "mass surveillance",
+        "dataveillance",
+        "metadata collection"
+      ],
+      "markers": [
+        "everyone's data is collected first and searched later"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Roger Clarke, 'Information Technology and Dataveillance', CACM 31 (1988); the 2013 Snowden disclosures",
+          "note": "the term; the scale."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

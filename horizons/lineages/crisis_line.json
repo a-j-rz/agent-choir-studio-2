@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "lineage_id": "crisis_line",
+  "label": "Telephone crisis line",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "crisis_line.crisis_line",
+      "label": "Telephone crisis line",
+      "summary": "A person in distress can telephone a trained listener at any hour.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1953,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "crisis line",
+        "helpline",
+        "hotline"
+      ],
+      "markers": [
+        "a distressed person can phone a trained listener at any hour"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "The Samaritans, founded in London, 1953",
+          "note": "First telephone crisis service."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

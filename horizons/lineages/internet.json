@@ -1,0 +1,56 @@
+{
+  "schema_version": "1",
+  "lineage_id": "internet",
+  "label": "The internet",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "internet.internet",
+      "label": "The internet",
+      "summary": "Computers in distant places are linked in one network, and work, friendship and meeting are carried on through it.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1969,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "online",
+        "internet",
+        "online platform",
+        "digital platform",
+        "digital tools",
+        "digital spaces",
+        "website",
+        "world wide web",
+        "hyperlink",
+        "broadband",
+        "wifi",
+        "content moderation"
+      ],
+      "markers": [
+        "work, friendship and meeting happen through a network of computers"
+      ],
+      "hazards": [
+        "Bare 'platform' (railway, political; Darwin uses it 4 times) and bare 'digital' (anatomical digits) are old words: only the phrases are terms."
+      ],
+      "sources": [
+        {
+          "citation": "UCLA IMP log, 29 October 1969 (Kleinrock, Kline)",
+          "note": "First host-to-host message over the ARPANET, the precursor of the internet."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

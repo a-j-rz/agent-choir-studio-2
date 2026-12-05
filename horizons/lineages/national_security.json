@@ -1,0 +1,48 @@
+{
+  "schema_version": "1",
+  "lineage_id": "national_security",
+  "label": "Arms control and national security",
+  "lcc_class": "U",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "national_security.nuclear_age",
+      "label": "Arms control and national security",
+      "summary": "Nuclear weapons make deterrence, arms control and crisis hotlines the core of national security.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1945,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "nuclear weapons",
+        "nuclear deterrence",
+        "arms control",
+        "national security",
+        "international humanitarian law",
+        "mutually assured destruction"
+      ],
+      "markers": [
+        "weapons too terrible to use must be controlled"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hiroshima (1945); Washington-Moscow hotline (1963); Nuclear Non-Proliferation Treaty (1968)",
+          "note": "the nuclear age."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

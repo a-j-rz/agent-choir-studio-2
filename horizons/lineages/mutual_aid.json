@@ -69,37 +69,6 @@
         }
       ],
       "confidence": "high"
-    },
-    {
-      "sense_id": "mutual_aid.mutual_aid",
-      "label": "Mutual aid as politics",
-      "summary": "Communities organise mutual aid as solidarity, outside and against the state.",
-      "available_in": [
-        {
-          "tradition": "global-modern",
-          "from": 1902,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "mutual_aid.friendly_society"
-      ],
-      "terms": [
-        "mutual-aid network"
-      ],
-      "markers": [
-        "solidarity, not charity"
-      ],
-      "hazards": [
-        "'Mutual aid' was earlier an ordinary phrase; Kropotkin made it a doctrine."
-      ],
-      "sources": [
-        {
-          "citation": "Peter Kropotkin, Mutual Aid: A Factor of Evolution (1902)",
-          "note": "the doctrine."
-        }
-      ],
-      "confidence": "medium"
     }
   ]
 }

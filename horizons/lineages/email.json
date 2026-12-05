@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "lineage_id": "email",
+  "label": "Email",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "email.email",
+      "label": "Email",
+      "summary": "Written messages arrive instantly over computer networks and wait in an inbox.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1971,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "email",
+        "e-mail",
+        "inbox"
+      ],
+      "markers": [
+        "written messages arrive instantly and pile up waiting to be read"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ray Tomlinson, network email on ARPANET, 1971",
+          "note": "First email between computers."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

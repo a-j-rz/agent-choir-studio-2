@@ -40,36 +40,6 @@
       "confidence": "high"
     },
     {
-      "sense_id": "public_education.university",
-      "label": "The university",
-      "summary": "Masters and students form a corporation granting degrees.",
-      "available_in": [
-        {
-          "tradition": "latin-medieval",
-          "from": 1088,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "public_education.paideia"
-      ],
-      "terms": [
-        "university",
-        "universities"
-      ],
-      "markers": [
-        "learning is organised in a chartered corporation"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "University of Bologna (1088, traditional date)",
-          "note": "the university."
-        }
-      ],
-      "confidence": "high"
-    },
-    {
       "sense_id": "public_education.compulsory",
       "label": "Compulsory schooling",
       "summary": "Every child must be taught to read, by law.",
@@ -81,7 +51,7 @@
         }
       ],
       "prerequisites": [
-        "public_education.university"
+        "public_education.paideia"
       ],
       "terms": [
         "compulsory schooling"

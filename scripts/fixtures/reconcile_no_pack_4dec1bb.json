@@ -1,7 +1,7 @@
 {
   "recorded_at": "4dec1bb",
   "horizon": "marcus_aurelius",
-  "horizon_sources_sha256": "afeaf97118452bfae1a58414ce2af8d935445b7ebb925150150685bd48b58ed0",
+  "horizon_sources_sha256": "04b6546a4239d3bb2b71b4ae73c644cb154568553d5e543a78000b372cc13e06",
   "turn": {
     "status": "grounded",
     "position": "Caffeine and coffee are small things; burnout is the mind's own affair.",
@@ -57,7 +57,7 @@
             ],
             "matched_surface": "caffeine",
             "lineages": [
-              "stimulant_drinks"
+              "caffeine"
             ],
             "start_token": 0,
             "channels": [
@@ -70,7 +70,7 @@
             ],
             "matched_surface": "coffee",
             "lineages": [
-              "stimulant_drinks"
+              "coffee"
             ],
             "start_token": 2,
             "channels": [
@@ -83,7 +83,7 @@
             ],
             "matched_surface": "burnout",
             "lineages": [
-              "stress"
+              "stress_management"
             ],
             "start_token": 6,
             "channels": [
@@ -123,7 +123,7 @@
             ],
             "matched_surface": "central bank",
             "lineages": [
-              "interest_on_loans"
+              "central_banking"
             ],
             "start_token": 42,
             "channels": []
@@ -135,7 +135,7 @@
             ],
             "matched_surface": "cell phone",
             "lineages": [
-              "messages_at_distance"
+              "telephone"
             ],
             "start_token": 51,
             "channels": []
@@ -146,7 +146,7 @@
             ],
             "matched_surface": "app",
             "lineages": [
-              "messages_at_distance"
+              "telephone"
             ],
             "start_token": 66,
             "channels": []
@@ -172,7 +172,7 @@
             ],
             "matched_surface": "central bank",
             "lineages": [
-              "interest_on_loans"
+              "central_banking"
             ],
             "start_token": 42,
             "channels": []
@@ -184,7 +184,7 @@
             ],
             "matched_surface": "cell phone",
             "lineages": [
-              "messages_at_distance"
+              "telephone"
             ],
             "start_token": 51,
             "channels": []
@@ -195,7 +195,7 @@
             ],
             "matched_surface": "app",
             "lineages": [
-              "messages_at_distance"
+              "telephone"
             ],
             "start_token": 66,
             "channels": []
@@ -245,7 +245,7 @@
             ],
             "matched_surface": "caffeine",
             "lineages": [
-              "stimulant_drinks"
+              "caffeine"
             ],
             "start_token": 0,
             "channels": [
@@ -258,7 +258,7 @@
             ],
             "matched_surface": "coffee",
             "lineages": [
-              "stimulant_drinks"
+              "coffee"
             ],
             "start_token": 2,
             "channels": []
@@ -269,7 +269,7 @@
             ],
             "matched_surface": "burnout",
             "lineages": [
-              "stress"
+              "stress_management"
             ],
             "start_token": 6,
             "channels": [
@@ -309,7 +309,7 @@
             ],
             "matched_surface": "central bank",
             "lineages": [
-              "interest_on_loans"
+              "central_banking"
             ],
             "start_token": 42,
             "channels": [
@@ -323,7 +323,7 @@
             ],
             "matched_surface": "cell phone",
             "lineages": [
-              "messages_at_distance"
+              "telephone"
             ],
             "start_token": 51,
             "channels": [
@@ -336,7 +336,7 @@
             ],
             "matched_surface": "app",
             "lineages": [
-              "messages_at_distance"
+              "telephone"
             ],
             "start_token": 66,
             "channels": []
@@ -349,7 +349,7 @@
             ],
             "matched_surface": "coffee",
             "lineages": [
-              "stimulant_drinks"
+              "coffee"
             ],
             "start_token": 2,
             "channels": []
@@ -372,7 +372,7 @@
             ],
             "matched_surface": "app",
             "lineages": [
-              "messages_at_distance"
+              "telephone"
             ],
             "start_token": 66,
             "channels": []

@@ -13,40 +13,6 @@
   ],
   "senses": [
     {
-      "sense_id": "machine_intelligence.automata",
-      "label": "Self-moving artefacts",
-      "summary": "A craftsman's works move, serve and answer of themselves, as if alive.",
-      "available_in": [
-        {
-          "tradition": "greco-roman",
-          "from": -700,
-          "precision": "century"
-        }
-      ],
-      "prerequisites": [],
-      "terms": [
-        "automaton",
-        "automata"
-      ],
-      "markers": [
-        "made things move and serve of their own accord"
-      ],
-      "hazards": [
-        "Homer's automata are a god's craft, not mechanism: no theory of machines lies behind them."
-      ],
-      "sources": [
-        {
-          "citation": "Homer, Iliad XVIII 373–377",
-          "note": "Hephaestus' twenty tripods on golden wheels, which go of themselves to the gods' assembly and return."
-        },
-        {
-          "citation": "Homer, Iliad XVIII 417–420",
-          "note": "Golden handmaidens like living young women, with mind, voice and strength. Homer's date is conventional (eighth to seventh century BCE); 'century' is the evidence's precision."
-        }
-      ],
-      "confidence": "high"
-    },
-    {
       "sense_id": "machine_intelligence.combinatorial_art",
       "label": "Reasoning by mechanical combination (Llull)",
       "summary": "Truths can be found by turning wheels that combine fixed concepts in every possible way.",
@@ -57,9 +23,7 @@
           "precision": "circa"
         }
       ],
-      "prerequisites": [
-        "machine_intelligence.automata"
-      ],
+      "prerequisites": [],
       "terms": [
         "Lullian art",
         "combinatorial art"
@@ -89,9 +53,7 @@
           "precision": "exact"
         }
       ],
-      "prerequisites": [
-        "machine_intelligence.automata"
-      ],
+      "prerequisites": [],
       "terms": [
         "calculating machine",
         "arithmetical machine",
@@ -123,9 +85,7 @@
           "precision": "exact"
         }
       ],
-      "prerequisites": [
-        "machine_intelligence.automata"
-      ],
+      "prerequisites": [],
       "terms": [
         "analytical engine",
         "programmable machine"

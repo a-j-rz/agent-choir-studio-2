@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "lineage_id": "aerial_photography",
+  "label": "Aerial photography",
+  "lcc_class": "G",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "aerial_photography.aerial",
+      "label": "Aerial photography",
+      "summary": "The land is photographed from above.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1858,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "aerial photograph",
+        "aerial photography"
+      ],
+      "markers": [
+        "the earth can be seen from above"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nadar's balloon photographs (1858)",
+          "note": "aerial photography."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

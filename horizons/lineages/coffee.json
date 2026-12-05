@@ -1,0 +1,46 @@
+{
+  "schema_version": "1",
+  "lineage_id": "coffee",
+  "label": "Coffee",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "coffee.coffee",
+      "label": "Coffee",
+      "summary": "A roasted-bean drink, drunk in coffeehouses as a stimulant and social habit.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1650,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "coffee",
+        "coffeehouse"
+      ],
+      "markers": [
+        "a morning cup of a stimulating drink is an ordinary habit"
+      ],
+      "hazards": [
+        "Drunk in Yemen from the 15th century; reached Europe in the 17th."
+      ],
+      "sources": [
+        {
+          "citation": "First coffeehouses in England: Oxford c. 1650, London 1652",
+          "note": "Arrival in Europe."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

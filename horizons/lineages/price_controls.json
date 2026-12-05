@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "lineage_id": "price_controls",
+  "label": "Price controls",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "price_controls.price_edict",
+      "label": "Imperial price controls",
+      "summary": "The state fixes maximum prices across the empire to stop prices rising.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 301,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "maximum prices",
+        "price edict"
+      ],
+      "markers": [
+        "an empire-wide decree fixes the price of goods"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Diocletian, Edict on Maximum Prices (301)",
+          "note": "Imperial price controls."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

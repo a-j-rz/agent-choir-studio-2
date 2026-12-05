@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "lineage_id": "multitasking",
+  "label": "Multitasking",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "multitasking.multitasking",
+      "label": "Multitasking",
+      "summary": "A person divides attention among many tasks or streams at once, described on the model of a machine.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1966,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "multitasking"
+      ],
+      "markers": [
+        "a person switches attention among many tasks at once, like a machine"
+      ],
+      "hazards": [
+        "Doing several things at once is not new; the machine model and the self-description are. 'Multitask' is not listed separately: it shares the stem."
+      ],
+      "sources": [
+        {
+          "citation": "Merriam-Webster, 'multitasking', first known use 1966",
+          "note": "Coined for computers running several jobs at once; the figurative human sense followed later, undated."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1",
+  "lineage_id": "automata",
+  "label": "Self-moving artefacts",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "automata.automata",
+      "label": "Self-moving artefacts",
+      "summary": "A craftsman's works move, serve and answer of themselves, as if alive.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -700,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "automaton",
+        "automata"
+      ],
+      "markers": [
+        "made things move and serve of their own accord"
+      ],
+      "hazards": [
+        "Homer's automata are a god's craft, not mechanism: no theory of machines lies behind them."
+      ],
+      "sources": [
+        {
+          "citation": "Homer, Iliad XVIII 373–377",
+          "note": "Hephaestus' twenty tripods on golden wheels, which go of themselves to the gods' assembly and return."
+        },
+        {
+          "citation": "Homer, Iliad XVIII 417–420",
+          "note": "Golden handmaidens like living young women, with mind, voice and strength. Homer's date is conventional (eighth to seventh century BCE); 'century' is the evidence's precision."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

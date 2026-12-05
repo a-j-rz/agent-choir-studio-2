@@ -77,37 +77,6 @@
         }
       ],
       "confidence": "high"
-    },
-    {
-      "sense_id": "interest_on_loans.central_bank",
-      "label": "Central banking and policy rates",
-      "summary": "A central bank sets the price of money for a whole economy, raising or lowering rates to steer it.",
-      "available_in": [
-        {
-          "tradition": "european-early-modern",
-          "from": 1694,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "interest_on_loans.prohibition"
-      ],
-      "terms": [
-        "central bank",
-        "base rate",
-        "monetary policy"
-      ],
-      "markers": [
-        "a national bank sets interest rates to steer the economy"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Bank of England, founded 1694",
-          "note": "Later the model of central banking."
-        }
-      ],
-      "confidence": "high"
     }
   ]
 }

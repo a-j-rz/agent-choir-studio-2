@@ -83,38 +83,6 @@
       "confidence": "high"
     },
     {
-      "sense_id": "talking_cures.confession",
-      "label": "Confession as a physician's cure of the soul",
-      "summary": "A priest hears a sinner's confession and, like a physician, treats the soul's wounds with fitting counsel.",
-      "available_in": [
-        {
-          "tradition": "latin-medieval",
-          "from": 1215,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "talking_cures.speech_as_drug"
-      ],
-      "terms": [
-        "auricular confession",
-        "confessor"
-      ],
-      "markers": [
-        "the confessor, like a skilled physician, inquires into circumstances and prescribes"
-      ],
-      "hazards": [
-        "Penance for sin, not treatment of illness; the physician is a metaphor."
-      ],
-      "sources": [
-        {
-          "citation": "Fourth Lateran Council (1215), canon 21, Omnis utriusque sexus",
-          "note": "annual confession; the priest 'like a skilled physician'."
-        }
-      ],
-      "confidence": "high"
-    },
-    {
       "sense_id": "talking_cures.psychoanalysis",
       "label": "Psychoanalysis",
       "summary": "Symptoms come from unconscious conflicts, relieved by talking freely to an analyst.",

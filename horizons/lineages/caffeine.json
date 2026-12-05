@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "lineage_id": "caffeine",
+  "label": "Caffeine",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "caffeine.caffeine",
+      "label": "Caffeine",
+      "summary": "A specific chemical compound in these drinks causes wakefulness.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1819,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "caffeine"
+      ],
+      "markers": [
+        "a single chemical in the drink causes wakefulness"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Friedlieb Ferdinand Runge isolates caffeine, 1819",
+          "note": "Identification of the compound."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "lineage_id": "underwater_robots",
+  "label": "Uncrewed underwater vehicles",
+  "lcc_class": "V",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "underwater_robots.uncrewed",
+      "label": "Uncrewed underwater vehicles",
+      "summary": "Robot vehicles explore and patrol under the sea without crews.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1957,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "uncrewed underwater vehicle",
+        "underwater drone"
+      ],
+      "markers": [
+        "the deep sea is patrolled by machines"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "SPURV, University of Washington (1957)",
+          "note": "the first uncrewed underwater research vehicle."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

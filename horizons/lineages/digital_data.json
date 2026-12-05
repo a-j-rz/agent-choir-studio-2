@@ -1,0 +1,47 @@
+{
+  "schema_version": "1",
+  "lineage_id": "digital_data",
+  "label": "Digital files and databases",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "digital_data.digital_data",
+      "label": "Digital files and databases",
+      "summary": "Information of every kind is held as digital files and databases, copied and migrated between formats.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1956,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "hard disk",
+        "database",
+        "digital file",
+        "file format",
+        "dataset"
+      ],
+      "markers": [
+        "anything can be digitised, stored and searched"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "IBM 350 disk storage (1956); 'data base' (1960s)",
+          "note": "random-access storage; databases."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

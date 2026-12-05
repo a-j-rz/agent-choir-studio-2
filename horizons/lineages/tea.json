@@ -1,0 +1,54 @@
+{
+  "schema_version": "1",
+  "lineage_id": "tea",
+  "label": "Tea",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "tea.tea",
+      "label": "Tea",
+      "summary": "A drink brewed from leaves, taken for alertness.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -59,
+          "precision": "circa"
+        },
+        {
+          "tradition": "european-early-modern",
+          "from": 1658,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "tea"
+      ],
+      "markers": [
+        "a drink brewed from leaves is taken to stay alert"
+      ],
+      "hazards": [
+        "Existed in Han China in Marcus's lifetime but never reached the Roman world: unreached, not beyond."
+      ],
+      "sources": [
+        {
+          "citation": "Wang Bao, 'Contract with a Servant' (59 BCE)",
+          "note": "Early reference to buying and preparing tea."
+        },
+        {
+          "citation": "Mercurius Politicus, September 1658",
+          "note": "Advertisement for tea ('Tcha … Tay alias Tee') sold at the Sultaness Head coffee-house, London."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

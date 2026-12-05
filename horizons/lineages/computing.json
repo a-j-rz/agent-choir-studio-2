@@ -132,39 +132,6 @@
         }
       ],
       "confidence": "high"
-    },
-    {
-      "sense_id": "computing.digital_data",
-      "label": "Digital files and databases",
-      "summary": "Information of every kind is held as digital files and databases, copied and migrated between formats.",
-      "available_in": [
-        {
-          "tradition": "global-modern",
-          "from": 1956,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "computing.stored_program"
-      ],
-      "terms": [
-        "hard disk",
-        "database",
-        "digital file",
-        "file format",
-        "dataset"
-      ],
-      "markers": [
-        "anything can be digitised, stored and searched"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "IBM 350 disk storage (1956); 'data base' (1960s)",
-          "note": "random-access storage; databases."
-        }
-      ],
-      "confidence": "high"
     }
   ]
 }

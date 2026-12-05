@@ -1,0 +1,74 @@
+{
+  "schema_version": "1",
+  "lineage_id": "telegraph",
+  "label": "The telegraph",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "telegraph.optical_telegraph",
+      "label": "Optical telegraph",
+      "summary": "Chains of semaphore towers relay coded messages across a country in minutes.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1794,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "telegraph",
+        "semaphore"
+      ],
+      "markers": [
+        "a message crosses a country in minutes without a carrier"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Chappe semaphore line, Paris–Lille, 1794",
+          "note": "First operational line."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "telegraph.electric_telegraph",
+      "label": "Electric telegraph",
+      "summary": "Coded electrical pulses along wires carry messages almost instantly between distant offices.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1837,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "telegraph.optical_telegraph"
+      ],
+      "terms": [
+        "telegram",
+        "Morse code"
+      ],
+      "markers": [
+        "messages travel along wires at near-instant speed"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Cooke and Wheatstone patent, 1837; Morse line Washington–Baltimore, 1844",
+          "note": "Commercial electric telegraphy."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

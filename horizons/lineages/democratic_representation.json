@@ -103,37 +103,6 @@
         }
       ],
       "confidence": "high"
-    },
-    {
-      "sense_id": "democratic_representation.deliberative",
-      "label": "Deliberative and participatory democracy",
-      "summary": "Randomly chosen citizens deliberate on policy, and citizens allocate budgets directly.",
-      "available_in": [
-        {
-          "tradition": "global-modern",
-          "from": 1974,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "democratic_representation.suffrage"
-      ],
-      "terms": [
-        "citizens' assembly",
-        "participatory budgeting",
-        "deliberative democracy"
-      ],
-      "markers": [
-        "ordinary citizens, chosen by lot, can deliberate on policy"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Ned Crosby's citizens' jury (1974); Porto Alegre participatory budgeting (1989); British Columbia Citizens' Assembly (2004)",
-          "note": "deliberation by lot; participatory budgets."
-        }
-      ],
-      "confidence": "high"
     }
   ]
 }

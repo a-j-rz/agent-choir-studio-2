@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "lineage_id": "panopticism",
+  "label": "Watching without being seen",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "panopticism.panopticon",
+      "label": "Watching without being seen",
+      "summary": "People who may be watched at any moment, unseen, come to govern themselves.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1791,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "panopticon",
+        "inspection house"
+      ],
+      "markers": [
+        "the possibility of being watched is itself the control"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jeremy Bentham, Panopticon; or, The Inspection-House (1791)",
+          "note": "the design and its principle."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

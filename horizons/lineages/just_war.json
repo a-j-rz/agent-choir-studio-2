@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "lineage_id": "just_war",
+  "label": "Just war",
+  "lcc_class": "U",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "just_war.just_war",
+      "label": "Just war",
+      "summary": "War is lawful only with right authority, just cause and right intention.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 400,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "just war"
+      ],
+      "markers": [
+        "war needs a just cause"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Augustine, Contra Faustum XXII.74-75 (c. 400); Gratian, Decretum C.23 (c. 1140); Aquinas, Summa II-II q. 40 (1271-72)",
+          "note": "just war."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

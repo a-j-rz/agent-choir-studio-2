@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "lineage_id": "war_by_calculation",
+  "label": "War as a grave matter of state",
+  "lcc_class": "U",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "war_by_calculation.calculated_war",
+      "label": "War as a grave matter of state",
+      "summary": "War is a matter of life and death for the state, to be undertaken only on calculation; the best victory is won without fighting.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "the best victory needs no battle"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Sunzi bingfa, ch. I, §1–2",
+          "note": "War is of vital importance to the state."
+        },
+        {
+          "citation": "Sunzi bingfa, ch. III, §2",
+          "note": "Breaking the enemy's resistance without fighting."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

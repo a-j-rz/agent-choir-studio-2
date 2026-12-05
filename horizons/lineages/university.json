@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "lineage_id": "university",
+  "label": "The university",
+  "lcc_class": "L",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "university.university",
+      "label": "The university",
+      "summary": "Masters and students form a corporation granting degrees.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1088,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "university",
+        "universities"
+      ],
+      "markers": [
+        "learning is organised in a chartered corporation"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "University of Bologna (1088, traditional date)",
+          "note": "the university."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

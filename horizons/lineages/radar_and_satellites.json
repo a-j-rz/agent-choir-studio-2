@@ -1,0 +1,48 @@
+{
+  "schema_version": "1",
+  "lineage_id": "radar_and_satellites",
+  "label": "Radar, sonar and satellites",
+  "lcc_class": "G",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "radar_and_satellites.radar_sonar",
+      "label": "Radar, sonar and satellites",
+      "summary": "Radio and sound waves and orbiting satellites detect ships, aircraft and the sea from afar.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1915,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "radar",
+        "sonar",
+        "hydrophone",
+        "satellite imagery",
+        "remote sensing",
+        "sensor network"
+      ],
+      "markers": [
+        "what cannot be seen can be detected"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hydrophones (1915); radar (Watson-Watt, 1935); Explorer 6 (1959) and TIROS-1 (1960)",
+          "note": "acoustic detection; radar; satellite images."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

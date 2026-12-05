@@ -1,0 +1,58 @@
+{
+  "schema_version": "1",
+  "lineage_id": "climate_policy",
+  "label": "International climate policy",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "climate_policy.policy",
+      "label": "International climate policy",
+      "summary": "Nations act together on climate change: cutting emissions, adapting to its effects, and paying for losses that cannot be prevented.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1992,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "climate policy",
+        "climate adaptation",
+        "loss and damage",
+        "climate finance",
+        "climate impacts",
+        "energy transition",
+        "net zero",
+        "polluter pays",
+        "carbon pricing",
+        "climate action"
+      ],
+      "markers": [
+        "wealthy nations owe help to those harmed by a changing climate"
+      ],
+      "hazards": [
+        "Bare 'adaptation' is never a term: it is Darwin's own central word, in its biological sense. Only 'climate adaptation' signals this sense."
+      ],
+      "sources": [
+        {
+          "citation": "United Nations Framework Convention on Climate Change (1992)",
+          "note": "The first international climate treaty."
+        },
+        {
+          "citation": "Vanuatu, for the Alliance of Small Island States, proposal to the Intergovernmental Negotiating Committee (December 1991)",
+          "note": "Proposed an international insurance pool for loss and damage; the origin of the concept."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

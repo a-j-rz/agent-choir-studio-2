@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "lineage_id": "fire_and_watch",
+  "label": "Fire brigade and night watch",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "fire_and_watch.vigiles",
+      "label": "Night watch and fire brigade",
+      "summary": "A standing city watch fights fires and keeps order at night.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 6,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "night watch",
+        "fire brigade"
+      ],
+      "markers": [
+        "the city keeps a standing watch against fire and disorder"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Cassius Dio, Roman History LV.26",
+          "note": "Augustus establishes the vigiles, 6 CE."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

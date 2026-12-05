@@ -76,64 +76,6 @@
       "confidence": "high"
     },
     {
-      "sense_id": "war_and_security.calculated_war",
-      "label": "War as a grave matter of state",
-      "summary": "War is a matter of life and death for the state, to be undertaken only on calculation; the best victory is won without fighting.",
-      "available_in": [
-        {
-          "tradition": "chinese",
-          "from": -400,
-          "precision": "century"
-        }
-      ],
-      "prerequisites": [],
-      "terms": [],
-      "markers": [
-        "the best victory needs no battle"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Sunzi bingfa, ch. I, §1–2",
-          "note": "War is of vital importance to the state."
-        },
-        {
-          "citation": "Sunzi bingfa, ch. III, §2",
-          "note": "Breaking the enemy's resistance without fighting."
-        }
-      ],
-      "confidence": "medium"
-    },
-    {
-      "sense_id": "war_and_security.just_war",
-      "label": "Just war",
-      "summary": "War is lawful only with right authority, just cause and right intention.",
-      "available_in": [
-        {
-          "tradition": "latin-medieval",
-          "from": 400,
-          "precision": "circa"
-        }
-      ],
-      "prerequisites": [
-        "war_and_security.customs"
-      ],
-      "terms": [
-        "just war"
-      ],
-      "markers": [
-        "war needs a just cause"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Augustine, Contra Faustum XXII.74-75 (c. 400); Gratian, Decretum C.23 (c. 1140); Aquinas, Summa II-II q. 40 (1271-72)",
-          "note": "just war."
-        }
-      ],
-      "confidence": "high"
-    },
-    {
       "sense_id": "war_and_security.law_of_nations",
       "label": "The law of nations in war",
       "summary": "War between sovereigns is bound by a law of nations limiting its conduct.",
@@ -145,7 +87,7 @@
         }
       ],
       "prerequisites": [
-        "war_and_security.just_war"
+        "war_and_security.customs"
       ],
       "terms": [
         "law of nations"
@@ -188,40 +130,6 @@
         {
           "citation": "First Geneva Convention (1864)",
           "note": "humanitarian law."
-        }
-      ],
-      "confidence": "high"
-    },
-    {
-      "sense_id": "war_and_security.nuclear_age",
-      "label": "Arms control and national security",
-      "summary": "Nuclear weapons make deterrence, arms control and crisis hotlines the core of national security.",
-      "available_in": [
-        {
-          "tradition": "global-modern",
-          "from": 1945,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "war_and_security.geneva"
-      ],
-      "terms": [
-        "nuclear weapons",
-        "nuclear deterrence",
-        "arms control",
-        "national security",
-        "international humanitarian law",
-        "mutually assured destruction"
-      ],
-      "markers": [
-        "weapons too terrible to use must be controlled"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Hiroshima (1945); Washington-Moscow hotline (1963); Nuclear Non-Proliferation Treaty (1968)",
-          "note": "the nuclear age."
         }
       ],
       "confidence": "high"

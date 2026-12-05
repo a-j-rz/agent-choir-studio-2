@@ -71,36 +71,6 @@
       "confidence": "medium"
     },
     {
-      "sense_id": "rising_prices.price_edict",
-      "label": "Imperial price controls",
-      "summary": "The state fixes maximum prices across the empire to stop prices rising.",
-      "available_in": [
-        {
-          "tradition": "greco-roman",
-          "from": 301,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "rising_prices.roman_debasement"
-      ],
-      "terms": [
-        "maximum prices",
-        "price edict"
-      ],
-      "markers": [
-        "an empire-wide decree fixes the price of goods"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Diocletian, Edict on Maximum Prices (301)",
-          "note": "Imperial price controls."
-        }
-      ],
-      "confidence": "high"
-    },
-    {
       "sense_id": "rising_prices.quantity_theory",
       "label": "Quantity theory of money",
       "summary": "General price rises follow from more money circulating, such as American silver flowing into Europe.",
@@ -112,7 +82,7 @@
         }
       ],
       "prerequisites": [
-        "rising_prices.price_edict"
+        "rising_prices.roman_debasement"
       ],
       "terms": [
         "money supply",

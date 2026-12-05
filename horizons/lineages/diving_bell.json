@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "lineage_id": "diving_bell",
+  "label": "The diving bell",
+  "lcc_class": "V",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "diving_bell.diving_bell",
+      "label": "The diving bell",
+      "summary": "Men work under water inside an inverted vessel of air.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -330,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "diving bell"
+      ],
+      "markers": [
+        "men can breathe beneath the sea"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "[Aristotle], Problemata XXXII.5",
+          "note": "the diving vessel."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

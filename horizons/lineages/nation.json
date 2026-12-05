@@ -13,34 +13,6 @@
   ],
   "senses": [
     {
-      "sense_id": "nation.people",
-      "label": "A people and its city",
-      "summary": "A people (ethnos) shares kin, speech and gods; a city governs itself.",
-      "available_in": [
-        {
-          "tradition": "greco-roman",
-          "from": -450,
-          "precision": "century"
-        }
-      ],
-      "prerequisites": [],
-      "terms": [
-        "ethnos",
-        "kinsmen"
-      ],
-      "markers": [
-        "a people is bound by blood, language and gods"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Herodotus VIII.144",
-          "note": "Hellenic kinship, speech, gods and customs."
-        }
-      ],
-      "confidence": "high"
-    },
-    {
       "sense_id": "nation.sovereignty",
       "label": "Sovereignty",
       "summary": "The state holds an absolute, perpetual power answerable to no other on earth.",
@@ -51,9 +23,7 @@
           "precision": "exact"
         }
       ],
-      "prerequisites": [
-        "nation.people"
-      ],
+      "prerequisites": [],
       "terms": [
         "sovereign state",
         "state sovereignty"

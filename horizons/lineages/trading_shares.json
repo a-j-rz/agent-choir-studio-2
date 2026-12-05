@@ -137,35 +137,6 @@
       "confidence": "high"
     },
     {
-      "sense_id": "trading_shares.bubble",
-      "label": "Speculative bubbles",
-      "summary": "Share prices rise far beyond any value on expectation alone, then collapse.",
-      "available_in": [
-        {
-          "tradition": "european-early-modern",
-          "from": 1720,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "trading_shares.joint_stock"
-      ],
-      "terms": [
-        "speculative bubble"
-      ],
-      "markers": [
-        "prices rise because buyers expect them to keep rising"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "South Sea Bubble, 1720",
-          "note": "Speculative mania and collapse."
-        }
-      ],
-      "confidence": "high"
-    },
-    {
       "sense_id": "trading_shares.modern_markets",
       "label": "Modern financial markets",
       "summary": "Mass investment through markets and funds; profiting from price movements is ordinary finance.",
@@ -177,7 +148,7 @@
         }
       ],
       "prerequisites": [
-        "trading_shares.bubble"
+        "trading_shares.joint_stock"
       ],
       "terms": [
         "stock market",

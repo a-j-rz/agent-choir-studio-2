@@ -104,38 +104,6 @@
         }
       ],
       "confidence": "high"
-    },
-    {
-      "sense_id": "stress.management",
-      "label": "Stress management",
-      "summary": "Stress is reduced by learned coping techniques, often taught by professionals or employers.",
-      "available_in": [
-        {
-          "tradition": "global-modern",
-          "from": 1970,
-          "precision": "decade"
-        }
-      ],
-      "prerequisites": [
-        "stress.physiological"
-      ],
-      "terms": [
-        "stress management",
-        "coping strategies",
-        "burnout",
-        "emotion regulation"
-      ],
-      "markers": [
-        "stress can be reduced with techniques taught by professionals"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Lazarus and Folkman, Stress, Appraisal, and Coping (1984)",
-          "note": "The coping framework; stress-management programmes spread from the 1970s."
-        }
-      ],
-      "confidence": "medium"
     }
   ]
 }

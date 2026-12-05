@@ -1,0 +1,46 @@
+{
+  "schema_version": "1",
+  "lineage_id": "internal_displacement",
+  "label": "Internal displacement",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "internal_displacement.internal_displacement",
+      "label": "Internally displaced persons",
+      "summary": "People forced to flee their homes who remain inside their own country are recognised as a category owed protection, though they cross no border.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1998,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "internally displaced",
+        "internal displacement",
+        "IDP",
+        "IDPs"
+      ],
+      "markers": [
+        "the displaced who never leave their own country"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Guiding Principles on Internal Displacement, U.N. Doc. E/CN.4/1998/53/Add.2 (1998)",
+          "note": "The first international standards for internally displaced persons, presented to the UN Commission on Human Rights in April 1998."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

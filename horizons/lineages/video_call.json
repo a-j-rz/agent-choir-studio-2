@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "lineage_id": "video_call",
+  "label": "Video call",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "video_call.video_call",
+      "label": "Video call",
+      "summary": "People see and hear each other live across a distance.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1964,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "video call",
+        "video chat"
+      ],
+      "markers": [
+        "people see and hear each other live across a distance"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Bell System Picturephone, New York World's Fair (April 1964)",
+          "note": "Public demonstration of two-way video calling; commercial service followed that year."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

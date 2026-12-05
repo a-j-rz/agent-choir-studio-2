@@ -1,0 +1,48 @@
+{
+  "schema_version": "1",
+  "lineage_id": "attention_economy",
+  "label": "Attention as a scarce resource",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "attention_economy.economy",
+      "label": "Attention as a scarce resource",
+      "summary": "In an information-rich world, attention is what is scarce, and products compete to capture it.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1971,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "attention economy",
+        "information overload",
+        "screen time",
+        "autoplay",
+        "engagement optimization"
+      ],
+      "markers": [
+        "attention is scarce because information is abundant",
+        "products compete for and sell people's attention"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Herbert Simon, 'Designing organizations for an information-rich world' (1971)",
+          "note": "'A wealth of information creates a poverty of attention.'"
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "lineage_id": "environmental_displacement",
+  "label": "Environmental displacement",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "environmental_displacement.environmental",
+      "label": "Environmental refugees",
+      "summary": "People forced from their homes by drought, flood, disaster or environmental degradation are counted as refugees, though no persecution is involved.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1985,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "environmental refugee",
+        "environmental refugees"
+      ],
+      "markers": [
+        "people driven out by a ruined land, not by a persecutor"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Essam El-Hinnawi, Environmental Refugees (Nairobi: UNEP, 1985)",
+          "note": "The first official use and first formal definition of the term."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

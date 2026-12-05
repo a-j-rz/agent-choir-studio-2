@@ -98,37 +98,6 @@
         }
       ],
       "confidence": "high"
-    },
-    {
-      "sense_id": "psychology.self_help",
-      "label": "The psychological self",
-      "summary": "A person has needs, agency and an authentic self to actualise, and boundaries to set with others.",
-      "available_in": [
-        {
-          "tradition": "global-modern",
-          "from": 1934,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "psychology.experimental"
-      ],
-      "terms": [
-        "self-actualization",
-        "self-actualisation",
-        "personal boundaries"
-      ],
-      "markers": [
-        "each person must find and protect an authentic self"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Kurt Goldstein, Der Aufbau des Organismus (1934) ('self-actualization'); Abraham Maslow, 'A Theory of Human Motivation' (1943)",
-          "note": "self-actualisation."
-        }
-      ],
-      "confidence": "medium"
     }
   ]
 }

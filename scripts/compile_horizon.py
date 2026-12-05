@@ -278,20 +278,25 @@ def window_selftest():
     real = horizon.HORIZONS_DIR
     print("\nWINDOW: charles_darwin (C1's verified facts)")
     darwin = {r["lineage_id"]: r for r in window_data(real, "charles_darwin")["lineages"]}
-    drinks, energy = darwin["stimulant_drinks"], darwin["energy"]
-    check("stimulant_drinks.tea is available",
-          _find(drinks, "available", "stimulant_drinks.tea") is not None)
-    first = drinks["beyond"][0] if drinks["beyond"] else {}
-    check("stimulant drinks: edge caffeine; first beyond energy_drink, 1962, 80 years after",
-          drinks["edge"] == "stimulant_drinks.caffeine"
-          and first.get("sense_id") == "stimulant_drinks.energy_drink"
+    check("tea.tea is available", _find(darwin["tea"], "available", "tea.tea") is not None)
+    first = darwin["energy_drink"]["beyond"][0] if darwin["energy_drink"]["beyond"] else {}
+    check("caffeine: edge caffeine; energy drink its own lineage, beyond, 1962, 80 years after",
+          darwin["caffeine"]["edge"] == "caffeine.caffeine"
+          and darwin["energy_drink"]["edge"] is None
+          and first.get("sense_id") == "energy_drink.energy_drink"
           and first.get("from") == 1962 and first.get("years_after") == 80,
-          f"edge {drinks['edge']}, first beyond {first}")
-    first = energy["beyond"][0] if energy["beyond"] else {}
-    check("energy: edge utility; first beyond grid, 1926, 44 years after",
-          energy["edge"] == "energy.utility" and first.get("sense_id") == "energy.grid"
+          f"caffeine edge {darwin['caffeine']['edge']}, first beyond {first}")
+    check("K17: wine is Darwin's edge in its own lineage, no longer hidden by caffeine",
+          darwin["wine_and_liquor"]["edge"] == "wine_and_liquor.wine",
+          f"{darwin['wine_and_liquor']['edge']}")
+    check("K17: energy's edge is the physical quantity, no longer hidden by the commodity",
+          darwin["energy"]["edge"] == "energy.physical", f"{darwin['energy']['edge']}")
+    supply = darwin["energy_supply"]
+    first = supply["beyond"][0] if supply["beyond"] else {}
+    check("energy supply: edge utility; first beyond grid, 1926, 44 years after",
+          supply["edge"] == "energy_supply.utility" and first.get("sense_id") == "energy_supply.grid"
           and first.get("from") == 1926 and first.get("years_after") == 44,
-          f"edge {energy['edge']}, first beyond {first}")
+          f"edge {supply['edge']}, first beyond {first}")
     both = [("interest_on_loans", "interest_on_loans.prohibition"),
             ("price_and_value", "price_and_value.just_price")]
     routes = {sid: (_find(darwin[lin], "available", sid) or {}).get("via") for lin, sid in both}
@@ -300,9 +305,9 @@ def window_selftest():
 
     print("\nWINDOW: marcus_aurelius")
     drinks = next(r for r in window_data(real, "marcus_aurelius")["lineages"]
-                  if r["lineage_id"] == "stimulant_drinks")
-    tea = _find(drinks, "unreached", "stimulant_drinks.tea")
-    check("stimulant_drinks.tea is unreached, with the traditions that have it",
+                  if r["lineage_id"] == "tea")
+    tea = _find(drinks, "unreached", "tea.tea")
+    check("tea.tea is unreached, with the traditions that have it",
           tea is not None and bool(tea["available_in"]), f"{tea}")
 
     print("\nWINDOW: temporary tree, latin-medieval dropped from Darwin's profile, then inheritance")

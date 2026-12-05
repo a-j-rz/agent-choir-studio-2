@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "lineage_id": "decision_by_lot",
+  "label": "Decision by lot",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "decision_by_lot.lot",
+      "label": "Decision by lot",
+      "summary": "Offices and verdicts are assigned by a procedure, not by a person's choice.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "by lot"
+      ],
+      "markers": [
+        "chance, not a man, decides who serves"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, Athenian Constitution 63-66; the kleroterion",
+          "note": "allotment of Athenian juries and offices."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

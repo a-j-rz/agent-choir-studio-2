@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "lineage_id": "central_banking",
+  "label": "Central banking and policy rates",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "central_banking.central_bank",
+      "label": "Central banking and policy rates",
+      "summary": "A central bank sets the price of money for a whole economy, raising or lowering rates to steer it.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1694,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "central bank",
+        "base rate",
+        "monetary policy"
+      ],
+      "markers": [
+        "a national bank sets interest rates to steer the economy"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Bank of England, founded 1694",
+          "note": "Later the model of central banking."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

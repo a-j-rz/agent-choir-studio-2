@@ -62,7 +62,7 @@
     },
     {
       "lineages": [
-        "remote_sensing"
+        "aerial_photography"
       ],
       "stems": [
         "aerial",
@@ -74,7 +74,7 @@
     },
     {
       "lineages": [
-        "remote_sensing"
+        "aerial_photography"
       ],
       "stems": [
         "aerial",
@@ -334,7 +334,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "confession"
       ],
       "stems": [
         "auricular",
@@ -346,7 +346,7 @@
     },
     {
       "lineages": [
-        "machine_intelligence"
+        "automata"
       ],
       "stems": [
         "automata"
@@ -357,7 +357,7 @@
     },
     {
       "lineages": [
-        "machine_intelligence"
+        "automata"
       ],
       "stems": [
         "automaton"
@@ -406,7 +406,7 @@
     },
     {
       "lineages": [
-        "interest_on_loans"
+        "central_banking"
       ],
       "stems": [
         "base",
@@ -501,7 +501,7 @@
     },
     {
       "lineages": [
-        "algorithmic_decisions"
+        "decision_by_lot"
       ],
       "stems": [
         "by",
@@ -526,7 +526,7 @@
     },
     {
       "lineages": [
-        "stimulant_drinks"
+        "caffeine"
       ],
       "stems": [
         "caffein"
@@ -575,7 +575,7 @@
     },
     {
       "lineages": [
-        "interest_on_loans"
+        "central_banking"
       ],
       "stems": [
         "central",
@@ -681,7 +681,7 @@
     },
     {
       "lineages": [
-        "stimulant_drinks"
+        "coffee"
       ],
       "stems": [
         "coffe"
@@ -692,7 +692,7 @@
     },
     {
       "lineages": [
-        "stimulant_drinks"
+        "coffee"
       ],
       "stems": [
         "coffeehous"
@@ -817,7 +817,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "confession"
       ],
       "stems": [
         "confessor"
@@ -1003,7 +1003,7 @@
     },
     {
       "lineages": [
-        "submarines"
+        "diving_bell"
       ],
       "stems": [
         "dive",
@@ -1100,7 +1100,7 @@
     },
     {
       "lineages": [
-        "energy"
+        "energy_supply"
       ],
       "stems": [
         "electr"
@@ -1147,7 +1147,7 @@
     },
     {
       "lineages": [
-        "energy"
+        "energy_supply"
       ],
       "stems": [
         "energi",
@@ -1159,7 +1159,7 @@
     },
     {
       "lineages": [
-        "energy"
+        "energy_supply"
       ],
       "stems": [
         "energi",
@@ -1196,7 +1196,7 @@
     },
     {
       "lineages": [
-        "nation"
+        "peoples"
       ],
       "stems": [
         "ethno"
@@ -1276,7 +1276,7 @@
     },
     {
       "lineages": [
-        "emergency_help"
+        "fire_and_watch"
       ],
       "stems": [
         "fire",
@@ -1288,7 +1288,7 @@
     },
     {
       "lineages": [
-        "energy"
+        "energy_supply"
       ],
       "stems": [
         "fossil",
@@ -1399,7 +1399,7 @@
     },
     {
       "lineages": [
-        "recorded_media"
+        "recorded_sound_and_image"
       ],
       "stems": [
         "gramophon"
@@ -1410,7 +1410,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "global_warming"
       ],
       "stems": [
         "greenhous",
@@ -1433,7 +1433,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "global_warming"
       ],
       "stems": [
         "heat",
@@ -1576,7 +1576,7 @@
     },
     {
       "lineages": [
-        "surveillance"
+        "panopticism"
       ],
       "stems": [
         "inspect",
@@ -1694,7 +1694,7 @@
     },
     {
       "lineages": [
-        "war_and_security"
+        "just_war"
       ],
       "stems": [
         "just",
@@ -1729,7 +1729,7 @@
     },
     {
       "lineages": [
-        "nation"
+        "peoples"
       ],
       "stems": [
         "kinsmen"
@@ -1965,7 +1965,7 @@
     },
     {
       "lineages": [
-        "rising_prices"
+        "price_controls"
       ],
       "stems": [
         "maximum",
@@ -2022,7 +2022,7 @@
     },
     {
       "lineages": [
-        "stimulant_drinks"
+        "wine_and_liquor"
       ],
       "stems": [
         "mix",
@@ -2034,7 +2034,7 @@
     },
     {
       "lineages": [
-        "interest_on_loans"
+        "central_banking"
       ],
       "stems": [
         "monetari",
@@ -2080,7 +2080,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telegraph"
       ],
       "stems": [
         "mors",
@@ -2245,7 +2245,7 @@
     },
     {
       "lineages": [
-        "emergency_help"
+        "fire_and_watch"
       ],
       "stems": [
         "night",
@@ -2360,7 +2360,7 @@
     },
     {
       "lineages": [
-        "surveillance"
+        "panopticism"
       ],
       "stems": [
         "panopticon"
@@ -2462,7 +2462,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "phone"
@@ -2473,7 +2473,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "phone",
@@ -2485,7 +2485,7 @@
     },
     {
       "lineages": [
-        "recorded_media"
+        "recorded_sound_and_image"
       ],
       "stems": [
         "phonograph"
@@ -2496,7 +2496,7 @@
     },
     {
       "lineages": [
-        "recorded_media"
+        "recorded_sound_and_image"
       ],
       "stems": [
         "photograph"
@@ -2507,7 +2507,7 @@
     },
     {
       "lineages": [
-        "recorded_media"
+        "recorded_sound_and_image"
       ],
       "stems": [
         "photographi"
@@ -2637,7 +2637,7 @@
     },
     {
       "lineages": [
-        "rising_prices"
+        "price_controls"
       ],
       "stems": [
         "price",
@@ -3215,7 +3215,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telegraph"
       ],
       "stems": [
         "semaphor"
@@ -3333,7 +3333,7 @@
     },
     {
       "lineages": [
-        "trading_shares"
+        "speculative_bubbles"
       ],
       "stems": [
         "specul",
@@ -3577,7 +3577,7 @@
     },
     {
       "lineages": [
-        "stimulant_drinks"
+        "tea"
       ],
       "stems": [
         "tea"
@@ -3611,7 +3611,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telegraph"
       ],
       "stems": [
         "telegram"
@@ -3622,7 +3622,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telegraph"
       ],
       "stems": [
         "telegraph"
@@ -3633,7 +3633,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "telephon"
@@ -3785,7 +3785,7 @@
     },
     {
       "lineages": [
-        "public_education"
+        "university"
       ],
       "stems": [
         "universiti"
@@ -3889,7 +3889,7 @@
     },
     {
       "lineages": [
-        "stimulant_drinks"
+        "wine_and_liquor"
       ],
       "stems": [
         "wine"
@@ -4012,7 +4012,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "global_warming"
       ],
       "stems": [
         "anthropogen",
@@ -4108,7 +4108,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "app"
@@ -4119,7 +4119,7 @@
     },
     {
       "lineages": [
-        "war_and_security"
+        "national_security"
       ],
       "stems": [
         "arm",
@@ -4155,7 +4155,7 @@
     },
     {
       "lineages": [
-        "attention"
+        "attention_economy"
       ],
       "stems": [
         "attent",
@@ -4179,7 +4179,7 @@
     },
     {
       "lineages": [
-        "recorded_media"
+        "recorded_sound_and_image"
       ],
       "stems": [
         "audio",
@@ -4264,7 +4264,7 @@
     },
     {
       "lineages": [
-        "attention"
+        "attention_economy"
       ],
       "stems": [
         "autoplay"
@@ -4321,7 +4321,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "broadband"
@@ -4343,7 +4343,7 @@
     },
     {
       "lineages": [
-        "stress"
+        "stress_management"
       ],
       "stems": [
         "burnout"
@@ -4354,7 +4354,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "global_warming"
       ],
       "stems": [
         "carbon",
@@ -4378,7 +4378,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "climate_policy"
       ],
       "stems": [
         "carbon",
@@ -4401,7 +4401,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "cell",
@@ -4413,7 +4413,7 @@
     },
     {
       "lineages": [
-        "democratic_representation"
+        "deliberative_democracy"
       ],
       "stems": [
         "citizen",
@@ -4438,7 +4438,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "climate_policy"
       ],
       "stems": [
         "climat",
@@ -4450,7 +4450,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "climate_policy"
       ],
       "stems": [
         "climat",
@@ -4462,7 +4462,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "climate_policy"
       ],
       "stems": [
         "climat",
@@ -4474,7 +4474,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "climate_policy"
       ],
       "stems": [
         "climat",
@@ -4486,7 +4486,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "climate_policy"
       ],
       "stems": [
         "climat",
@@ -4498,7 +4498,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "global_warming"
       ],
       "stems": [
         "climat",
@@ -4610,7 +4610,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "content",
@@ -4622,7 +4622,7 @@
     },
     {
       "lineages": [
-        "stress"
+        "stress_management"
       ],
       "stems": [
         "cope",
@@ -4659,7 +4659,7 @@
     },
     {
       "lineages": [
-        "emergency_help"
+        "crisis_line"
       ],
       "stems": [
         "crisi",
@@ -4848,7 +4848,7 @@
     },
     {
       "lineages": [
-        "computing"
+        "digital_data"
       ],
       "stems": [
         "databas"
@@ -4859,7 +4859,7 @@
     },
     {
       "lineages": [
-        "computing"
+        "digital_data"
       ],
       "stems": [
         "dataset"
@@ -4870,7 +4870,7 @@
     },
     {
       "lineages": [
-        "surveillance"
+        "electronic_surveillance"
       ],
       "stems": [
         "dataveil"
@@ -4925,7 +4925,7 @@
     },
     {
       "lineages": [
-        "democratic_representation"
+        "deliberative_democracy"
       ],
       "stems": [
         "delib",
@@ -4949,7 +4949,7 @@
     },
     {
       "lineages": [
-        "computing"
+        "digital_data"
       ],
       "stems": [
         "digit",
@@ -4961,7 +4961,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "digit",
@@ -4973,7 +4973,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "digit",
@@ -4985,7 +4985,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "digit",
@@ -5009,7 +5009,7 @@
     },
     {
       "lineages": [
-        "emergency_help"
+        "disaster_management"
       ],
       "stems": [
         "disast",
@@ -5034,7 +5034,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "email"
       ],
       "stems": [
         "e",
@@ -5108,7 +5108,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "email"
       ],
       "stems": [
         "email"
@@ -5131,7 +5131,7 @@
     },
     {
       "lineages": [
-        "emergency_help"
+        "disaster_management"
       ],
       "stems": [
         "emergenc",
@@ -5167,7 +5167,7 @@
     },
     {
       "lineages": [
-        "stress"
+        "stress_management"
       ],
       "stems": [
         "emot",
@@ -5203,7 +5203,7 @@
     },
     {
       "lineages": [
-        "stimulant_drinks"
+        "energy_drink"
       ],
       "stems": [
         "energi",
@@ -5215,7 +5215,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "climate_policy"
       ],
       "stems": [
         "energi",
@@ -5227,7 +5227,7 @@
     },
     {
       "lineages": [
-        "attention"
+        "attention_economy"
       ],
       "stems": [
         "engag",
@@ -5262,7 +5262,7 @@
     },
     {
       "lineages": [
-        "refuge"
+        "environmental_displacement"
       ],
       "stems": [
         "environment",
@@ -5333,7 +5333,7 @@
     },
     {
       "lineages": [
-        "computing"
+        "digital_data"
       ],
       "stems": [
         "file",
@@ -5345,7 +5345,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "focus",
@@ -5446,7 +5446,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "global_warming"
       ],
       "stems": [
         "global",
@@ -5470,7 +5470,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "global_warming"
       ],
       "stems": [
         "greenhous",
@@ -5520,7 +5520,7 @@
     },
     {
       "lineages": [
-        "computing"
+        "digital_data"
       ],
       "stems": [
         "hard",
@@ -5532,7 +5532,7 @@
     },
     {
       "lineages": [
-        "emergency_help"
+        "disaster_management"
       ],
       "stems": [
         "hazard",
@@ -5568,7 +5568,7 @@
     },
     {
       "lineages": [
-        "emergency_help"
+        "crisis_line"
       ],
       "stems": [
         "helplin"
@@ -5631,7 +5631,7 @@
     },
     {
       "lineages": [
-        "emergency_help"
+        "crisis_line"
       ],
       "stems": [
         "hotlin"
@@ -5642,7 +5642,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "global_warming"
       ],
       "stems": [
         "human",
@@ -5695,7 +5695,7 @@
     },
     {
       "lineages": [
-        "remote_sensing"
+        "radar_and_satellites"
       ],
       "stems": [
         "hydrophon"
@@ -5706,7 +5706,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "hyperlink"
@@ -5729,7 +5729,7 @@
     },
     {
       "lineages": [
-        "identity"
+        "identity_politics"
       ],
       "stems": [
         "ident",
@@ -5741,7 +5741,7 @@
     },
     {
       "lineages": [
-        "refuge"
+        "internal_displacement"
       ],
       "stems": [
         "idp"
@@ -5777,7 +5777,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "email"
       ],
       "stems": [
         "inbox"
@@ -5836,7 +5836,7 @@
     },
     {
       "lineages": [
-        "attention"
+        "attention_economy"
       ],
       "stems": [
         "inform",
@@ -5871,7 +5871,7 @@
     },
     {
       "lineages": [
-        "refuge"
+        "internal_displacement"
       ],
       "stems": [
         "internal",
@@ -5884,7 +5884,7 @@
     },
     {
       "lineages": [
-        "war_and_security"
+        "national_security"
       ],
       "stems": [
         "internat",
@@ -5909,7 +5909,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "internet"
@@ -6014,7 +6014,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "climate_policy"
       ],
       "stems": [
         "loss",
@@ -6085,7 +6085,7 @@
     },
     {
       "lineages": [
-        "surveillance"
+        "electronic_surveillance"
       ],
       "stems": [
         "mass",
@@ -6207,7 +6207,7 @@
     },
     {
       "lineages": [
-        "surveillance"
+        "electronic_surveillance"
       ],
       "stems": [
         "metadata",
@@ -6255,7 +6255,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "mobil",
@@ -6267,7 +6267,7 @@
     },
     {
       "lineages": [
-        "recorded_media"
+        "recorded_sound_and_image"
       ],
       "stems": [
         "motion",
@@ -6279,7 +6279,7 @@
     },
     {
       "lineages": [
-        "attention"
+        "multitasking"
       ],
       "stems": [
         "multitask"
@@ -6290,7 +6290,7 @@
     },
     {
       "lineages": [
-        "mutual_aid"
+        "mutual_aid_politics"
       ],
       "stems": [
         "mutual",
@@ -6303,7 +6303,7 @@
     },
     {
       "lineages": [
-        "war_and_security"
+        "national_security"
       ],
       "stems": [
         "mutual",
@@ -6328,7 +6328,7 @@
     },
     {
       "lineages": [
-        "energy"
+        "energy_supply"
       ],
       "stems": [
         "nation",
@@ -6353,7 +6353,7 @@
     },
     {
       "lineages": [
-        "war_and_security"
+        "national_security"
       ],
       "stems": [
         "nation",
@@ -6390,7 +6390,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "climate_policy"
       ],
       "stems": [
         "net",
@@ -6414,7 +6414,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "notif"
@@ -6425,7 +6425,7 @@
     },
     {
       "lineages": [
-        "war_and_security"
+        "national_security"
       ],
       "stems": [
         "nuclear",
@@ -6437,7 +6437,7 @@
     },
     {
       "lineages": [
-        "war_and_security"
+        "national_security"
       ],
       "stems": [
         "nuclear",
@@ -6476,7 +6476,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "onlin"
@@ -6487,7 +6487,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "onlin",
@@ -6593,7 +6593,7 @@
     },
     {
       "lineages": [
-        "democratic_representation"
+        "deliberative_democracy"
       ],
       "stems": [
         "participatori",
@@ -6618,7 +6618,7 @@
     },
     {
       "lineages": [
-        "psychology"
+        "psychological_self"
       ],
       "stems": [
         "person",
@@ -6666,7 +6666,7 @@
     },
     {
       "lineages": [
-        "recorded_media"
+        "recorded_sound_and_image"
       ],
       "stems": [
         "playlist"
@@ -6677,7 +6677,7 @@
     },
     {
       "lineages": [
-        "recorded_media"
+        "recorded_sound_and_image"
       ],
       "stems": [
         "podcast"
@@ -6688,7 +6688,7 @@
     },
     {
       "lineages": [
-        "climate"
+        "climate_policy"
       ],
       "stems": [
         "pollut",
@@ -6748,7 +6748,7 @@
     },
     {
       "lineages": [
-        "energy"
+        "energy_supply"
       ],
       "stems": [
         "power",
@@ -6972,7 +6972,7 @@
     },
     {
       "lineages": [
-        "remote_sensing"
+        "radar_and_satellites"
       ],
       "stems": [
         "radar"
@@ -7081,7 +7081,7 @@
     },
     {
       "lineages": [
-        "remote_sensing"
+        "radar_and_satellites"
       ],
       "stems": [
         "remot",
@@ -7209,7 +7209,7 @@
     },
     {
       "lineages": [
-        "remote_sensing"
+        "radar_and_satellites"
       ],
       "stems": [
         "satellit",
@@ -7270,7 +7270,7 @@
     },
     {
       "lineages": [
-        "attention"
+        "attention_economy"
       ],
       "stems": [
         "screen",
@@ -7282,7 +7282,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "scroll"
@@ -7293,7 +7293,7 @@
     },
     {
       "lineages": [
-        "psychology"
+        "psychological_self"
       ],
       "stems": [
         "self",
@@ -7305,7 +7305,7 @@
     },
     {
       "lineages": [
-        "psychology"
+        "psychological_self"
       ],
       "stems": [
         "self",
@@ -7341,7 +7341,7 @@
     },
     {
       "lineages": [
-        "remote_sensing"
+        "radar_and_satellites"
       ],
       "stems": [
         "sensor",
@@ -7400,7 +7400,7 @@
     },
     {
       "lineages": [
-        "surveillance"
+        "electronic_surveillance"
       ],
       "stems": [
         "signal",
@@ -7412,7 +7412,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "smartphon"
@@ -7445,7 +7445,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "social",
@@ -7493,7 +7493,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "social",
@@ -7543,7 +7543,7 @@
     },
     {
       "lineages": [
-        "remote_sensing"
+        "radar_and_satellites"
       ],
       "stems": [
         "sonar"
@@ -7659,7 +7659,7 @@
     },
     {
       "lineages": [
-        "stress"
+        "stress_management"
       ],
       "stems": [
         "stress",
@@ -7814,7 +7814,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "telephone"
       ],
       "stems": [
         "text",
@@ -7896,7 +7896,7 @@
     },
     {
       "lineages": [
-        "submarines"
+        "underwater_robots"
       ],
       "stems": [
         "uncrew",
@@ -7909,7 +7909,7 @@
     },
     {
       "lineages": [
-        "submarines"
+        "underwater_robots"
       ],
       "stems": [
         "underwat",
@@ -8044,7 +8044,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "video_call"
       ],
       "stems": [
         "video",
@@ -8056,7 +8056,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "video_call"
       ],
       "stems": [
         "video",
@@ -8068,7 +8068,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "websit"
@@ -8127,7 +8127,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "wifi"
@@ -8138,7 +8138,7 @@
     },
     {
       "lineages": [
-        "surveillance"
+        "electronic_surveillance"
       ],
       "stems": [
         "wiretap"
@@ -8150,7 +8150,7 @@
     },
     {
       "lineages": [
-        "messages_at_distance"
+        "internet"
       ],
       "stems": [
         "world",
@@ -8570,6 +8570,20 @@
     },
     {
       "available_sense": {
+        "label": "Aerial photography",
+        "sense_id": "aerial_photography.aerial",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Aerial photography",
+      "lcc_class": "G",
+      "lineage_id": "aerial_photography",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Agricultural chemistry",
         "sense_id": "agricultural_science.chemistry",
         "via": "tradition"
@@ -8668,26 +8682,28 @@
             "attention span",
             "focus of consciousness"
           ]
-        },
+        }
+      ],
+      "breach_markers": [
+        "attention is a measurable, limited capacity"
+      ],
+      "label": "Attention and its direction",
+      "lcc_class": "B",
+      "lineage_id": "attention",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
         {
-          "bridge_distance": 2,
-          "label": "Multitasking",
-          "markers": [
-            "a person switches attention among many tasks at once, like a machine"
-          ],
-          "sense_id": "attention.multitasking",
-          "terms": [
-            "multitasking"
-          ]
-        },
-        {
-          "bridge_distance": 3,
+          "bridge_distance": 1,
           "label": "Attention as a scarce resource",
           "markers": [
             "attention is scarce because information is abundant",
             "products compete for and sell people's attention"
           ],
-          "sense_id": "attention.economy",
+          "sense_id": "attention_economy.economy",
           "terms": [
             "attention economy",
             "information overload",
@@ -8698,14 +8714,26 @@
         }
       ],
       "breach_markers": [
-        "attention is a measurable, limited capacity",
-        "a person switches attention among many tasks at once, like a machine",
         "attention is scarce because information is abundant",
         "products compete for and sell people's attention"
       ],
-      "label": "Attention and its direction",
+      "label": "Attention as a scarce resource",
       "lcc_class": "B",
-      "lineage_id": "attention",
+      "lineage_id": "attention_economy",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Self-moving artefacts",
+        "sense_id": "automata.automata",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Self-moving artefacts",
+      "lcc_class": "Q",
+      "lineage_id": "automata",
       "unreached": [],
       "wikidata": null
     },
@@ -8791,34 +8819,56 @@
     },
     {
       "available_sense": {
-        "label": "Gases that hold in the earth's heat",
-        "sense_id": "climate.greenhouse_physics",
+        "label": "Caffeine",
+        "sense_id": "caffeine.caffeine",
         "via": "tradition"
       },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Caffeine",
+      "lcc_class": "T",
+      "lineage_id": "caffeine",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Central banking and policy rates",
+        "sense_id": "central_banking.central_bank",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Central banking and policy rates",
+      "lcc_class": "H",
+      "lineage_id": "central_banking",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Climate of a region",
+        "sense_id": "climate.regional",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Climate",
+      "lcc_class": "Q",
+      "lineage_id": "climate",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "Human-caused warming",
-          "markers": [
-            "human burning of fuel is warming the whole planet"
-          ],
-          "sense_id": "climate.anthropogenic",
-          "terms": [
-            "global warming",
-            "carbon emissions",
-            "greenhouse gas emissions",
-            "climate risk",
-            "anthropogenic climate change",
-            "human-caused climate change"
-          ]
-        },
-        {
-          "bridge_distance": 2,
           "label": "International climate policy",
           "markers": [
             "wealthy nations owe help to those harmed by a changing climate"
           ],
-          "sense_id": "climate.policy",
+          "sense_id": "climate_policy.policy",
           "terms": [
             "climate policy",
             "climate adaptation",
@@ -8834,12 +8884,25 @@
         }
       ],
       "breach_markers": [
-        "human burning of fuel is warming the whole planet",
         "wealthy nations owe help to those harmed by a changing climate"
       ],
-      "label": "Climate",
+      "label": "International climate policy",
       "lcc_class": "Q",
-      "lineage_id": "climate",
+      "lineage_id": "climate_policy",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Coffee",
+        "sense_id": "coffee.coffee",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Coffee",
+      "lcc_class": "T",
+      "lineage_id": "coffee",
       "unreached": [],
       "wikidata": null
     },
@@ -8935,31 +8998,29 @@
             "programmer",
             "programming language"
           ]
-        },
-        {
-          "bridge_distance": 3,
-          "label": "Digital files and databases",
-          "markers": [
-            "anything can be digitised, stored and searched"
-          ],
-          "sense_id": "computing.digital_data",
-          "terms": [
-            "hard disk",
-            "database",
-            "digital file",
-            "file format",
-            "dataset"
-          ]
         }
       ],
       "breach_markers": [
         "a machine can count and sort a nation's records",
-        "software tells a general machine what to do",
-        "anything can be digitised, stored and searched"
+        "software tells a general machine what to do"
       ],
       "label": "Computing and data",
       "lcc_class": "Q",
       "lineage_id": "computing",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Confession as a physician's cure of the soul",
+        "sense_id": "confession.confession",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Confession as cure of the soul",
+      "lcc_class": "R",
+      "lineage_id": "confession",
       "unreached": [],
       "wikidata": null
     },
@@ -8988,6 +9049,32 @@
       "label": "Limited, constitutional government",
       "lcc_class": "K",
       "lineage_id": "constitutional_government",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Telephone crisis line",
+          "markers": [
+            "a distressed person can phone a trained listener at any hour"
+          ],
+          "sense_id": "crisis_line.crisis_line",
+          "terms": [
+            "crisis line",
+            "helpline",
+            "hotline"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a distressed person can phone a trained listener at any hour"
+      ],
+      "label": "Telephone crisis line",
+      "lcc_class": "H",
+      "lineage_id": "crisis_line",
       "unreached": [],
       "wikidata": null
     },
@@ -9054,10 +9141,20 @@
     },
     {
       "available_sense": {
-        "label": "Universal suffrage and the secret ballot",
-        "sense_id": "democratic_representation.suffrage",
+        "label": "Decision by lot",
+        "sense_id": "decision_by_lot.lot",
         "via": "tradition"
       },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Decision by lot",
+      "lcc_class": "Q",
+      "lineage_id": "decision_by_lot",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
       "beyond": [
         {
           "bridge_distance": 1,
@@ -9065,7 +9162,7 @@
           "markers": [
             "ordinary citizens, chosen by lot, can deliberate on policy"
           ],
-          "sense_id": "democratic_representation.deliberative",
+          "sense_id": "deliberative_democracy.deliberative",
           "terms": [
             "citizens' assembly",
             "participatory budgeting",
@@ -9076,9 +9173,91 @@
       "breach_markers": [
         "ordinary citizens, chosen by lot, can deliberate on policy"
       ],
+      "label": "Deliberative and participatory democracy",
+      "lcc_class": "J",
+      "lineage_id": "deliberative_democracy",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Universal suffrage and the secret ballot",
+        "sense_id": "democratic_representation.suffrage",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
       "label": "Representation and elections",
       "lcc_class": "J",
       "lineage_id": "democratic_representation",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Digital files and databases",
+          "markers": [
+            "anything can be digitised, stored and searched"
+          ],
+          "sense_id": "digital_data.digital_data",
+          "terms": [
+            "hard disk",
+            "database",
+            "digital file",
+            "file format",
+            "dataset"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "anything can be digitised, stored and searched"
+      ],
+      "label": "Digital files and databases",
+      "lcc_class": "Q",
+      "lineage_id": "digital_data",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Disaster risk management",
+          "markers": [
+            "disasters are prepared for before they happen"
+          ],
+          "sense_id": "disaster_management.disaster_risk",
+          "terms": [
+            "emergency management",
+            "disaster risk reduction",
+            "hazard map"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "disasters are prepared for before they happen"
+      ],
+      "label": "Disaster risk management",
+      "lcc_class": "H",
+      "lineage_id": "disaster_management",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "The diving bell",
+        "sense_id": "diving_bell.diving_bell",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "The diving bell",
+      "lcc_class": "V",
+      "lineage_id": "diving_bell",
       "unreached": [],
       "wikidata": null
     },
@@ -9166,6 +9345,72 @@
       "wikidata": null
     },
     {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Electronic surveillance",
+          "markers": [
+            "conversations can be intercepted on the wire without anyone knowing"
+          ],
+          "sense_id": "electronic_surveillance.electronic",
+          "terms": [
+            "wiretap",
+            "wiretapping",
+            "signals intelligence"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Mass data surveillance",
+          "markers": [
+            "everyone's data is collected first and searched later"
+          ],
+          "sense_id": "electronic_surveillance.mass_data",
+          "terms": [
+            "mass surveillance",
+            "dataveillance",
+            "metadata collection"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "conversations can be intercepted on the wire without anyone knowing",
+        "everyone's data is collected first and searched later"
+      ],
+      "label": "Electronic surveillance",
+      "lcc_class": "J",
+      "lineage_id": "electronic_surveillance",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Email",
+          "markers": [
+            "written messages arrive instantly and pile up waiting to be read"
+          ],
+          "sense_id": "email.email",
+          "terms": [
+            "email",
+            "e-mail",
+            "inbox"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "written messages arrive instantly and pile up waiting to be read"
+      ],
+      "label": "Email",
+      "lcc_class": "T",
+      "lineage_id": "email",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": {
         "label": "Ambulance service",
         "sense_id": "emergency_help.ambulance",
@@ -9184,38 +9429,10 @@
             "emergency number",
             "paramedic"
           ]
-        },
-        {
-          "bridge_distance": 2,
-          "label": "Telephone crisis line",
-          "markers": [
-            "a distressed person can phone a trained listener at any hour"
-          ],
-          "sense_id": "emergency_help.crisis_line",
-          "terms": [
-            "crisis line",
-            "helpline",
-            "hotline"
-          ]
-        },
-        {
-          "bridge_distance": 3,
-          "label": "Disaster risk management",
-          "markers": [
-            "disasters are prepared for before they happen"
-          ],
-          "sense_id": "emergency_help.disaster_risk",
-          "terms": [
-            "emergency management",
-            "disaster risk reduction",
-            "hazard map"
-          ]
         }
       ],
       "breach_markers": [
-        "anyone can summon help at once by calling a public number",
-        "a distressed person can phone a trained listener at any hour",
-        "disasters are prepared for before they happen"
+        "anyone can summon help at once by calling a public number"
       ],
       "label": "Help in an emergency",
       "lcc_class": "H",
@@ -9225,27 +9442,13 @@
     },
     {
       "available_sense": {
-        "label": "Energy as a supplied commodity",
-        "sense_id": "energy.utility",
+        "label": "Energy as a physical quantity",
+        "sense_id": "energy.physical",
         "via": "tradition"
       },
-      "beyond": [
-        {
-          "bridge_distance": 1,
-          "label": "Power grid",
-          "markers": [
-            "electricity reaches homes through a nationwide network of linked stations"
-          ],
-          "sense_id": "energy.grid",
-          "terms": [
-            "power grid",
-            "national grid"
-          ]
-        }
-      ],
+      "beyond": [],
       "breach_markers": [
-        "force comes from position, not from numbers",
-        "electricity reaches homes through a nationwide network of linked stations"
+        "force comes from position, not from numbers"
       ],
       "label": "Energy",
       "lcc_class": "Q",
@@ -9262,6 +9465,84 @@
           ]
         }
       ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Energy drink",
+          "markers": [
+            "drinks are sold specifically to boost energy and alertness"
+          ],
+          "sense_id": "energy_drink.energy_drink",
+          "terms": [
+            "energy drink"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "drinks are sold specifically to boost energy and alertness"
+      ],
+      "label": "Energy drink",
+      "lcc_class": "T",
+      "lineage_id": "energy_drink",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Energy as a supplied commodity",
+        "sense_id": "energy_supply.utility",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Power grid",
+          "markers": [
+            "electricity reaches homes through a nationwide network of linked stations"
+          ],
+          "sense_id": "energy_supply.grid",
+          "terms": [
+            "power grid",
+            "national grid"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "electricity reaches homes through a nationwide network of linked stations"
+      ],
+      "label": "Energy as a supplied commodity",
+      "lcc_class": "Q",
+      "lineage_id": "energy_supply",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Environmental refugees",
+          "markers": [
+            "people driven out by a ruined land, not by a persecutor"
+          ],
+          "sense_id": "environmental_displacement.environmental",
+          "terms": [
+            "environmental refugee",
+            "environmental refugees"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "people driven out by a ruined land, not by a persecutor"
+      ],
+      "label": "Environmental displacement",
+      "lcc_class": "J",
+      "lineage_id": "environmental_displacement",
+      "unreached": [],
       "wikidata": null
     },
     {
@@ -9293,6 +9574,53 @@
       "label": "Protecting the environment",
       "lcc_class": "G",
       "lineage_id": "environmental_protection",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Night watch and fire brigade",
+        "sense_id": "fire_and_watch.vigiles",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Fire brigade and night watch",
+      "lcc_class": "H",
+      "lineage_id": "fire_and_watch",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Gases that hold in the earth's heat",
+        "sense_id": "global_warming.greenhouse_physics",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Human-caused warming",
+          "markers": [
+            "human burning of fuel is warming the whole planet"
+          ],
+          "sense_id": "global_warming.anthropogenic",
+          "terms": [
+            "global warming",
+            "carbon emissions",
+            "greenhouse gas emissions",
+            "climate risk",
+            "anthropogenic climate change",
+            "human-caused climate change"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "human burning of fuel is warming the whole planet"
+      ],
+      "label": "Warming by heat-trapping gases",
+      "lcc_class": "Q",
+      "lineage_id": "global_warming",
       "unreached": [],
       "wikidata": null
     },
@@ -9458,23 +9786,11 @@
             "cultural identity",
             "ethnicity"
           ]
-        },
-        {
-          "bridge_distance": 2,
-          "label": "Identity politics",
-          "markers": [
-            "politics is organised around who people are"
-          ],
-          "sense_id": "identity.identity_politics",
-          "terms": [
-            "identity politics"
-          ]
         }
       ],
       "breach_markers": [
         "the central states stand apart from the outer peoples",
-        "who you are is partly which groups you belong to",
-        "politics is organised around who people are"
+        "who you are is partly which groups you belong to"
       ],
       "label": "Identity and race",
       "lcc_class": "H",
@@ -9489,6 +9805,30 @@
           "terms": []
         }
       ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Identity politics",
+          "markers": [
+            "politics is organised around who people are"
+          ],
+          "sense_id": "identity_politics.identity_politics",
+          "terms": [
+            "identity politics"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "politics is organised around who people are"
+      ],
+      "label": "Identity politics",
+      "lcc_class": "H",
+      "lineage_id": "identity_politics",
+      "unreached": [],
       "wikidata": null
     },
     {
@@ -9535,8 +9875,8 @@
     },
     {
       "available_sense": {
-        "label": "Central banking and policy rates",
-        "sense_id": "interest_on_loans.central_bank",
+        "label": "Usury as sin",
+        "sense_id": "interest_on_loans.prohibition",
         "via": "tradition"
       },
       "beyond": [],
@@ -9544,6 +9884,82 @@
       "label": "Interest on loans",
       "lcc_class": "H",
       "lineage_id": "interest_on_loans",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Internally displaced persons",
+          "markers": [
+            "the displaced who never leave their own country"
+          ],
+          "sense_id": "internal_displacement.internal_displacement",
+          "terms": [
+            "internally displaced",
+            "internal displacement",
+            "IDP",
+            "IDPs"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the displaced who never leave their own country"
+      ],
+      "label": "Internal displacement",
+      "lcc_class": "J",
+      "lineage_id": "internal_displacement",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "The internet",
+          "markers": [
+            "work, friendship and meeting happen through a network of computers"
+          ],
+          "sense_id": "internet.internet",
+          "terms": [
+            "online",
+            "internet",
+            "online platform",
+            "digital platform",
+            "digital tools",
+            "digital spaces",
+            "website",
+            "world wide web",
+            "hyperlink",
+            "broadband",
+            "wifi",
+            "content moderation"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "work, friendship and meeting happen through a network of computers"
+      ],
+      "label": "The internet",
+      "lcc_class": "T",
+      "lineage_id": "internet",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Just war",
+        "sense_id": "just_war.just_war",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Just war",
+      "lcc_class": "U",
+      "lineage_id": "just_war",
       "unreached": [],
       "wikidata": null
     },
@@ -9743,106 +10159,15 @@
     },
     {
       "available_sense": {
-        "label": "Telephone",
-        "sense_id": "messages_at_distance.telephone",
+        "label": "Couriers, letters and fire signals",
+        "sense_id": "messages_at_distance.courier_and_signal",
         "via": "tradition"
       },
-      "beyond": [
-        {
-          "bridge_distance": 1,
-          "label": "Video call",
-          "markers": [
-            "people see and hear each other live across a distance"
-          ],
-          "sense_id": "messages_at_distance.video_call",
-          "terms": [
-            "video call",
-            "video chat"
-          ]
-        },
-        {
-          "bridge_distance": 2,
-          "label": "The internet",
-          "markers": [
-            "work, friendship and meeting happen through a network of computers"
-          ],
-          "sense_id": "messages_at_distance.internet",
-          "terms": [
-            "online",
-            "internet",
-            "online platform",
-            "digital platform",
-            "digital tools",
-            "digital spaces",
-            "website",
-            "world wide web",
-            "hyperlink",
-            "broadband",
-            "wifi",
-            "content moderation"
-          ]
-        },
-        {
-          "bridge_distance": 3,
-          "label": "Email",
-          "markers": [
-            "written messages arrive instantly and pile up waiting to be read"
-          ],
-          "sense_id": "messages_at_distance.email",
-          "terms": [
-            "email",
-            "e-mail",
-            "inbox"
-          ]
-        },
-        {
-          "bridge_distance": 4,
-          "label": "Mobile phone",
-          "markers": [
-            "anyone can be reached anywhere, at any hour",
-            "messages arrive instantly wherever the person is"
-          ],
-          "sense_id": "messages_at_distance.mobile_phone",
-          "terms": [
-            "mobile phone",
-            "cell phone",
-            "text message"
-          ]
-        },
-        {
-          "bridge_distance": 5,
-          "label": "Smartphone",
-          "markers": [
-            "a device constantly signals for its owner's attention",
-            "endless content is designed to keep the user looking",
-            "alerts from a device interrupt its owner throughout the day",
-            "messages are checked on a screen many times a day"
-          ],
-          "sense_id": "messages_at_distance.smartphone",
-          "terms": [
-            "smartphone",
-            "app",
-            "notification",
-            "social media",
-            "scrolling",
-            "social feed",
-            "focus mode"
-          ]
-        }
-      ],
+      "beyond": [],
       "breach_markers": [
-        "commands travel by drum and banner",
-        "people see and hear each other live across a distance",
-        "work, friendship and meeting happen through a network of computers",
-        "written messages arrive instantly and pile up waiting to be read",
-        "anyone can be reached anywhere, at any hour",
-        "messages arrive instantly wherever the person is",
-        "a device constantly signals for its owner's attention",
-        "endless content is designed to keep the user looking",
-        "alerts from a device interrupt its owner throughout the day",
-        "messages are checked on a screen many times a day"
+        "commands travel by drum and banner"
       ],
-      "label": "Sending messages over distance",
+      "label": "Letters, couriers and signals",
       "lcc_class": "T",
       "lineage_id": "messages_at_distance",
       "unreached": [
@@ -9858,11 +10183,45 @@
       "wikidata": null
     },
     {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Multitasking",
+          "markers": [
+            "a person switches attention among many tasks at once, like a machine"
+          ],
+          "sense_id": "multitasking.multitasking",
+          "terms": [
+            "multitasking"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a person switches attention among many tasks at once, like a machine"
+      ],
+      "label": "Multitasking",
+      "lcc_class": "B",
+      "lineage_id": "multitasking",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": {
         "label": "Friendly societies and cooperatives",
         "sense_id": "mutual_aid.friendly_society",
         "via": "tradition"
       },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Mutual aid",
+      "lcc_class": "H",
+      "lineage_id": "mutual_aid",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
       "beyond": [
         {
           "bridge_distance": 1,
@@ -9870,7 +10229,7 @@
           "markers": [
             "solidarity, not charity"
           ],
-          "sense_id": "mutual_aid.mutual_aid",
+          "sense_id": "mutual_aid_politics.mutual_aid",
           "terms": [
             "mutual-aid network"
           ]
@@ -9879,9 +10238,9 @@
       "breach_markers": [
         "solidarity, not charity"
       ],
-      "label": "Mutual aid",
+      "label": "Mutual aid as politics",
       "lcc_class": "H",
-      "lineage_id": "mutual_aid",
+      "lineage_id": "mutual_aid_politics",
       "unreached": [],
       "wikidata": null
     },
@@ -9912,6 +10271,63 @@
       "label": "Nation and sovereignty",
       "lcc_class": "J",
       "lineage_id": "nation",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Arms control and national security",
+          "markers": [
+            "weapons too terrible to use must be controlled"
+          ],
+          "sense_id": "national_security.nuclear_age",
+          "terms": [
+            "nuclear weapons",
+            "nuclear deterrence",
+            "arms control",
+            "national security",
+            "international humanitarian law",
+            "mutually assured destruction"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "weapons too terrible to use must be controlled"
+      ],
+      "label": "Arms control and national security",
+      "lcc_class": "U",
+      "lineage_id": "national_security",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Watching without being seen",
+        "sense_id": "panopticism.panopticon",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Watching without being seen",
+      "lcc_class": "J",
+      "lineage_id": "panopticism",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "A people and its city",
+        "sense_id": "peoples.people",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "A people",
+      "lcc_class": "J",
+      "lineage_id": "peoples",
       "unreached": [],
       "wikidata": null
     },
@@ -9969,6 +10385,20 @@
           ]
         }
       ],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Imperial price controls",
+        "sense_id": "price_controls.price_edict",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Price controls",
+      "lcc_class": "H",
+      "lineage_id": "price_controls",
+      "unreached": [],
       "wikidata": null
     },
     {
@@ -10075,11 +10505,7 @@
       "wikidata": null
     },
     {
-      "available_sense": {
-        "label": "Experimental psychology",
-        "sense_id": "psychology.experimental",
-        "via": "tradition"
-      },
+      "available_sense": null,
       "beyond": [
         {
           "bridge_distance": 1,
@@ -10087,7 +10513,7 @@
           "markers": [
             "each person must find and protect an authentic self"
           ],
-          "sense_id": "psychology.self_help",
+          "sense_id": "psychological_self.self_help",
           "terms": [
             "self-actualization",
             "self-actualisation",
@@ -10098,6 +10524,20 @@
       "breach_markers": [
         "each person must find and protect an authentic self"
       ],
+      "label": "The psychological self",
+      "lcc_class": "B",
+      "lineage_id": "psychological_self",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Experimental psychology",
+        "sense_id": "psychology.experimental",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
       "label": "The psychological self",
       "lcc_class": "B",
       "lineage_id": "psychology",
@@ -10199,30 +10639,43 @@
       "wikidata": null
     },
     {
-      "available_sense": {
-        "label": "Photograph and phonograph",
-        "sense_id": "recorded_media.photo_phono",
-        "via": "tradition"
-      },
+      "available_sense": null,
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "Recorded and digital media",
+          "label": "Radar, sonar and satellites",
           "markers": [
-            "culture is consumed mostly as recordings"
+            "what cannot be seen can be detected"
           ],
-          "sense_id": "recorded_media.recorded_culture",
+          "sense_id": "radar_and_satellites.radar_sonar",
           "terms": [
-            "motion picture",
-            "audio recording",
-            "podcast",
-            "playlist"
+            "radar",
+            "sonar",
+            "hydrophone",
+            "satellite imagery",
+            "remote sensing",
+            "sensor network"
           ]
         }
       ],
       "breach_markers": [
-        "what is inscribed is kept for descendants",
-        "culture is consumed mostly as recordings"
+        "what cannot be seen can be detected"
+      ],
+      "label": "Radar, sonar and satellites",
+      "lcc_class": "G",
+      "lineage_id": "radar_and_satellites",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Printing",
+        "sense_id": "recorded_media.printing",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [
+        "what is inscribed is kept for descendants"
       ],
       "label": "Recording and reproducing",
       "lcc_class": "T",
@@ -10237,6 +10690,37 @@
           "terms": []
         }
       ],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Photograph and phonograph",
+        "sense_id": "recorded_sound_and_image.photo_phono",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Recorded and digital media",
+          "markers": [
+            "culture is consumed mostly as recordings"
+          ],
+          "sense_id": "recorded_sound_and_image.recorded_culture",
+          "terms": [
+            "motion picture",
+            "audio recording",
+            "podcast",
+            "playlist"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "culture is consumed mostly as recordings"
+      ],
+      "label": "Recorded sound and image",
+      "lcc_class": "T",
+      "lineage_id": "recorded_sound_and_image",
+      "unreached": [],
       "wikidata": null
     },
     {
@@ -10272,40 +10756,12 @@
             "non-refoulement",
             "UNHCR"
           ]
-        },
-        {
-          "bridge_distance": 3,
-          "label": "Environmental refugees",
-          "markers": [
-            "people driven out by a ruined land, not by a persecutor"
-          ],
-          "sense_id": "refuge.environmental",
-          "terms": [
-            "environmental refugee",
-            "environmental refugees"
-          ]
-        },
-        {
-          "bridge_distance": 4,
-          "label": "Internally displaced persons",
-          "markers": [
-            "the displaced who never leave their own country"
-          ],
-          "sense_id": "refuge.internal_displacement",
-          "terms": [
-            "internally displaced",
-            "internal displacement",
-            "IDP",
-            "IDPs"
-          ]
         }
       ],
       "breach_markers": [
         "a fugitive noble is kept by a foreign ruler",
         "an international office gives papers to people no state will protect",
-        "a refugee may not be sent back to where he faces persecution",
-        "people driven out by a ruined land, not by a persecutor",
-        "the displaced who never leave their own country"
+        "a refugee may not be sent back to where he faces persecution"
       ],
       "label": "Refuge and displacement",
       "lcc_class": "J",
@@ -10324,31 +10780,12 @@
     },
     {
       "available_sense": {
-        "label": "Aerial photography",
-        "sense_id": "remote_sensing.aerial",
+        "label": "The telescope",
+        "sense_id": "remote_sensing.telescope",
         "via": "tradition"
       },
-      "beyond": [
-        {
-          "bridge_distance": 1,
-          "label": "Radar, sonar and satellites",
-          "markers": [
-            "what cannot be seen can be detected"
-          ],
-          "sense_id": "remote_sensing.radar_sonar",
-          "terms": [
-            "radar",
-            "sonar",
-            "hydrophone",
-            "satellite imagery",
-            "remote sensing",
-            "sensor network"
-          ]
-        }
-      ],
-      "breach_markers": [
-        "what cannot be seen can be detected"
-      ],
+      "beyond": [],
+      "breach_markers": [],
       "label": "Seeing at a distance",
       "lcc_class": "G",
       "lineage_id": "remote_sensing",
@@ -10456,6 +10893,20 @@
     },
     {
       "available_sense": {
+        "label": "Speculative bubbles",
+        "sense_id": "speculative_bubbles.bubble",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Speculative bubbles",
+      "lcc_class": "H",
+      "lineage_id": "speculative_bubbles",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Statistics and the average man",
         "sense_id": "statistical_evidence.statistics",
         "via": "tradition"
@@ -10507,44 +10958,6 @@
     },
     {
       "available_sense": {
-        "label": "Caffeine",
-        "sense_id": "stimulant_drinks.caffeine",
-        "via": "tradition"
-      },
-      "beyond": [
-        {
-          "bridge_distance": 1,
-          "label": "Energy drink",
-          "markers": [
-            "drinks are sold specifically to boost energy and alertness"
-          ],
-          "sense_id": "stimulant_drinks.energy_drink",
-          "terms": [
-            "energy drink"
-          ]
-        }
-      ],
-      "breach_markers": [
-        "drink brewed from grain belongs to rite and feast",
-        "drinks are sold specifically to boost energy and alertness"
-      ],
-      "label": "Stimulant drinks",
-      "lcc_class": "T",
-      "lineage_id": "stimulant_drinks",
-      "unreached": [
-        {
-          "label": "Grain liquor (jiu)",
-          "markers": [
-            "drink brewed from grain belongs to rite and feast"
-          ],
-          "sense_id": "stimulant_drinks.jiu",
-          "terms": []
-        }
-      ],
-      "wikidata": null
-    },
-    {
-      "available_sense": {
         "label": "Nervous exhaustion from modern life",
         "sense_id": "stress.neurasthenia",
         "via": "tradition"
@@ -10563,14 +10976,28 @@
             "stress response",
             "stress hormone"
           ]
-        },
+        }
+      ],
+      "breach_markers": [
+        "the body mounts a general physical response to any demand",
+        "prolonged stress damages health"
+      ],
+      "label": "Stress",
+      "lcc_class": "R",
+      "lineage_id": "stress",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
         {
-          "bridge_distance": 2,
+          "bridge_distance": 1,
           "label": "Stress management",
           "markers": [
             "stress can be reduced with techniques taught by professionals"
           ],
-          "sense_id": "stress.management",
+          "sense_id": "stress_management.management",
           "terms": [
             "stress management",
             "coping strategies",
@@ -10580,13 +11007,11 @@
         }
       ],
       "breach_markers": [
-        "the body mounts a general physical response to any demand",
-        "prolonged stress damages health",
         "stress can be reduced with techniques taught by professionals"
       ],
-      "label": "Stress",
+      "label": "Stress management",
       "lcc_class": "R",
-      "lineage_id": "stress",
+      "lineage_id": "stress_management",
       "unreached": [],
       "wikidata": null
     },
@@ -10596,23 +11021,8 @@
         "sense_id": "submarines.military",
         "via": "tradition"
       },
-      "beyond": [
-        {
-          "bridge_distance": 1,
-          "label": "Uncrewed underwater vehicles",
-          "markers": [
-            "the deep sea is patrolled by machines"
-          ],
-          "sense_id": "submarines.uncrewed",
-          "terms": [
-            "uncrewed underwater vehicle",
-            "underwater drone"
-          ]
-        }
-      ],
-      "breach_markers": [
-        "the deep sea is patrolled by machines"
-      ],
+      "beyond": [],
+      "breach_markers": [],
       "label": "Under the sea",
       "lcc_class": "V",
       "lineage_id": "submarines",
@@ -10621,42 +11031,13 @@
     },
     {
       "available_sense": {
-        "label": "Watching without being seen",
-        "sense_id": "surveillance.panopticon",
+        "label": "Informers and spies",
+        "sense_id": "surveillance.informers",
         "via": "tradition"
       },
-      "beyond": [
-        {
-          "bridge_distance": 1,
-          "label": "Electronic surveillance",
-          "markers": [
-            "conversations can be intercepted on the wire without anyone knowing"
-          ],
-          "sense_id": "surveillance.electronic",
-          "terms": [
-            "wiretap",
-            "wiretapping",
-            "signals intelligence"
-          ]
-        },
-        {
-          "bridge_distance": 2,
-          "label": "Mass data surveillance",
-          "markers": [
-            "everyone's data is collected first and searched later"
-          ],
-          "sense_id": "surveillance.mass_data",
-          "terms": [
-            "mass surveillance",
-            "dataveillance",
-            "metadata collection"
-          ]
-        }
-      ],
+      "beyond": [],
       "breach_markers": [
-        "knowledge of the enemy comes from men, not from spirits",
-        "conversations can be intercepted on the wire without anyone knowing",
-        "everyone's data is collected first and searched later"
+        "knowledge of the enemy comes from men, not from spirits"
       ],
       "label": "Surveillance",
       "lcc_class": "J",
@@ -10677,8 +11058,8 @@
     },
     {
       "available_sense": {
-        "label": "Confession as a physician's cure of the soul",
-        "sense_id": "talking_cures.confession",
+        "label": "Stoic therapy of the passions",
+        "sense_id": "talking_cures.stoic_therapy",
         "via": "tradition"
       },
       "beyond": [
@@ -10729,6 +11110,20 @@
     },
     {
       "available_sense": {
+        "label": "Tea",
+        "sense_id": "tea.tea",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Tea",
+      "lcc_class": "T",
+      "lineage_id": "tea",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Technology as applied science",
         "sense_id": "technology.technology",
         "via": "tradition"
@@ -10756,6 +11151,76 @@
       "label": "Technology",
       "lcc_class": "T",
       "lineage_id": "technology",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Electric telegraph",
+        "sense_id": "telegraph.electric_telegraph",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "The telegraph",
+      "lcc_class": "T",
+      "lineage_id": "telegraph",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Telephone",
+        "sense_id": "telephone.telephone",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Mobile phone",
+          "markers": [
+            "anyone can be reached anywhere, at any hour",
+            "messages arrive instantly wherever the person is"
+          ],
+          "sense_id": "telephone.mobile_phone",
+          "terms": [
+            "mobile phone",
+            "cell phone",
+            "text message"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Smartphone",
+          "markers": [
+            "a device constantly signals for its owner's attention",
+            "endless content is designed to keep the user looking",
+            "alerts from a device interrupt its owner throughout the day",
+            "messages are checked on a screen many times a day"
+          ],
+          "sense_id": "telephone.smartphone",
+          "terms": [
+            "smartphone",
+            "app",
+            "notification",
+            "social media",
+            "scrolling",
+            "social feed",
+            "focus mode"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "anyone can be reached anywhere, at any hour",
+        "messages arrive instantly wherever the person is",
+        "a device constantly signals for its owner's attention",
+        "endless content is designed to keep the user looking",
+        "alerts from a device interrupt its owner throughout the day",
+        "messages are checked on a screen many times a day"
+      ],
+      "label": "The telephone",
+      "lcc_class": "T",
+      "lineage_id": "telephone",
       "unreached": [],
       "wikidata": null
     },
@@ -10794,8 +11259,8 @@
     },
     {
       "available_sense": {
-        "label": "Speculative bubbles",
-        "sense_id": "trading_shares.bubble",
+        "label": "Joint-stock company and stock exchange",
+        "sense_id": "trading_shares.joint_stock",
         "via": "tradition"
       },
       "beyond": [
@@ -10826,33 +11291,78 @@
       "wikidata": null
     },
     {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Uncrewed underwater vehicles",
+          "markers": [
+            "the deep sea is patrolled by machines"
+          ],
+          "sense_id": "underwater_robots.uncrewed",
+          "terms": [
+            "uncrewed underwater vehicle",
+            "underwater drone"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the deep sea is patrolled by machines"
+      ],
+      "label": "Uncrewed underwater vehicles",
+      "lcc_class": "V",
+      "lineage_id": "underwater_robots",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "The university",
+        "sense_id": "university.university",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "The university",
+      "lcc_class": "L",
+      "lineage_id": "university",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Video call",
+          "markers": [
+            "people see and hear each other live across a distance"
+          ],
+          "sense_id": "video_call.video_call",
+          "terms": [
+            "video call",
+            "video chat"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "people see and hear each other live across a distance"
+      ],
+      "label": "Video call",
+      "lcc_class": "T",
+      "lineage_id": "video_call",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": {
         "label": "Humanitarian law",
         "sense_id": "war_and_security.geneva",
         "via": "tradition"
       },
-      "beyond": [
-        {
-          "bridge_distance": 1,
-          "label": "Arms control and national security",
-          "markers": [
-            "weapons too terrible to use must be controlled"
-          ],
-          "sense_id": "war_and_security.nuclear_age",
-          "terms": [
-            "nuclear weapons",
-            "nuclear deterrence",
-            "arms control",
-            "national security",
-            "international humanitarian law",
-            "mutually assured destruction"
-          ]
-        }
-      ],
+      "beyond": [],
       "breach_markers": [
-        "states bind themselves by oaths before the spirits",
-        "the best victory needs no battle",
-        "weapons too terrible to use must be controlled"
+        "states bind themselves by oaths before the spirits"
       ],
       "label": "Limits of war and national security",
       "lcc_class": "U",
@@ -10867,13 +11377,26 @@
           "terms": [
             "truce"
           ]
-        },
+        }
+      ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [],
+      "breach_markers": [
+        "the best victory needs no battle"
+      ],
+      "label": "War as a grave matter of state",
+      "lcc_class": "U",
+      "lineage_id": "war_by_calculation",
+      "unreached": [
         {
           "label": "War as a grave matter of state",
           "markers": [
             "the best victory needs no battle"
           ],
-          "sense_id": "war_and_security.calculated_war",
+          "sense_id": "war_by_calculation.calculated_war",
           "terms": []
         }
       ],
@@ -10926,9 +11449,34 @@
       "lineage_id": "welfare_state",
       "unreached": [],
       "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Wine",
+        "sense_id": "wine_and_liquor.wine",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [
+        "drink brewed from grain belongs to rite and feast"
+      ],
+      "label": "Wine and grain liquor",
+      "lcc_class": "T",
+      "lineage_id": "wine_and_liquor",
+      "unreached": [
+        {
+          "label": "Grain liquor (jiu)",
+          "markers": [
+            "drink brewed from grain belongs to rite and feast"
+          ],
+          "sense_id": "wine_and_liquor.jiu",
+          "terms": []
+        }
+      ],
+      "wikidata": null
     }
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "cec8b174f6235aa0b27c4ab578e82c5e6efe5c3bfc8f555116517328cff3a41e"
+  "sources_sha256": "a7d9d1a8988d3617b5a2688e9363f4db8dda14e0c6ccb586578d0b9439751d23"
 }
