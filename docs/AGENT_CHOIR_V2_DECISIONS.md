@@ -1039,11 +1039,13 @@ been. Each item is updated with evidence as its slice lands.
   talk of humours. Built as its own slice before Jung (figure 7; K13), proving every compiled
   Horizon byte-identical; `traditions.json` has no `inherits` field today. *Rejected:* building
   it inside C3 (no effect on Douglass).
+  *Built 2026-12-05 (`8ba5089`; O21).*
 - **K17 — Coexisting kinds are separate lineages.** **RESOLVED 2026-11-29 (owner), as design; not
   built.** A lineage is a chain of supersession. Kinds that coexist (wine, tea and coffee;
   physical energy and energy as a commodity) belong in separate lineages, so an edge never treats
   wine as replaced by caffeine. Built in the same slice as K16. `refuge.environmental` and
   `refuge.internal_displacement` carry hazards naming this item, for that slice.
+  *Built 2026-12-05 (`071764b`; O22).*
 - **K18 — The roster flip goes with the corpus commit.** **RESOLVED 2026-11-29.** `load_roster`
   requires a figure's manifest to exist exactly when the roster says `built`, so the flip lands
   in the commit that adds the manifest. C1 and C2 did it that way; New Figure's table placed it at
@@ -2289,6 +2291,59 @@ clones.
   run's failure is a race; it passed in the sweeps before and after. To Phase 10, with N8's list.
   (2) A Chinese figure with a horizon later than −400 reopens the `chinese` column (O14).
   (3) With K16, `chinese` inherits nothing.
+- **O21 — Tradition inheritance, built (K16; stage 1 of the K16/K17 slice).** **RESOLVED
+  2026-12-05 (owner, on Claude's recommendation).** `traditions.json` declares each tradition's
+  direct parents: latin-medieval and islamic-golden-age ← greco-roman; european-early-modern ←
+  latin-medieval; european-modern ← european-early-modern; global-modern ← european-modern.
+  `chinese` inherits nothing, and nothing inherits `islamic-golden-age` (making Shakespeare's or
+  Darwin's world carry it would open 55 unresearched cells in a tradition the tree has no senses
+  for; recorded as a gap). `horizon.carried()` gives the traditions a figure's world carried: the
+  profile's own, then each inherited one, once; the compiler, the window and the compile guard use
+  it. **O10's question, settled:** each carried tradition's own cell must be researched; a parent's
+  research never counts for a child, because a later tradition can hold its own later sense (the
+  joint-stock company is european-early-modern's). Unknown parents, self-inheritance and cycles are
+  rejected; compiler version 3 → 4. *The proof, amended:* K16 asked for every compiled Horizon
+  byte-identical, but `traditions.json` is a hashed source, so `sources_sha256` must move; all six
+  compiled files differ from the previous commit only in `compiler_version` and `sources_sha256`.
+  *Shown:* four mutations (inheritance ignored; the guard checking only the profile's own
+  traditions; no cycle check; no unknown-parent check) each failed the selftest as predicted, each
+  restored by hash. The window test that dropped latin-medieval from Darwin's profile now checks
+  both sides: his medieval senses stay available through european-early-modern, and move to
+  unreached with no inheritance declared. The six profiles keep their explicit lists.
+- **O22 — Coexisting kinds, built (K17; stage 2).** **RESOLVED 2026-12-05 (owner chose the grain,
+  on Claude's recommendation).** *The test (owner):* a later sense supersedes an earlier one only if
+  it is a later understanding of the same thing, so that a person holding both would use the later
+  in place of the earlier; a different thing that came later (a new drink, a product, an
+  institution built on the concept, a widened category alongside the old one) coexists. *What was
+  judged:* the edge is the last available sense in list order, so it hides every earlier available
+  sense; 246 items, the 194 prerequisite links and 52 pairs one figure's world could hold where
+  neither sense descends from the other. *Method (O12):* Claude's verdicts sealed first (salted
+  SHA-256 `9c4bf9fb…`, verified on reveal): 76 coexist; a blind verifier, shown only the items and
+  the test: 198. Agreement 118 of 246 (48%); 125 of the 128 disagreements had the verifier reading
+  every new institution as a different thing (assembly → parliament, the hospital, the university).
+  The test's clause "an institution built on the concept" carried two readings its author did not
+  see. *Grain (owner):* the dispute rule, splitting only where both said coexists; pairs never
+  judged stay together. *Rejected:* the verifier's grain (219 lineages, 192 of one sense: a lineage
+  stops meaning a line of development); sharpening the test and re-running (another pass, for a
+  grain the rule already gives). *Built (`071764b`):* 26 lineages split, 55 → 98; `stimulant_drinks`
+  retired (wine and grain liquor together; tea, coffee, caffeine and energy drink each alone);
+  moved senses take their new lineage's prefix; prerequisites across a cut dropped, four re-pointed
+  to the earlier sense of the same line; each split lineage keeps its source's researched
+  traditions, global-modern only where the source listed it (it was never researched by column).
+  *What changed:* breach terms unchanged for all six (a sense's availability does not depend on its
+  lineage), so the Detective is untouched; every old edge is still an edge; edges Darwin and
+  Douglass 55 → 76, Shakespeare 52 → 58, Sun Tzu 11 → 12, Marcus and Plato unchanged. Darwin
+  now holds wine, coffee, the telescope, printing, the physical quantity of energy and the climate
+  of a region beside his later senses. The two K17 checks were seen failing when a modern sense was
+  put back after an old one. *Re-pinned, after the build's first offline run:* two probes the
+  brief expected to pass failed, both K17 showing through a pin: the condition-B prompts (the block
+  is one line per lineage in lineage-id order, so Marcus's and Plato's same lines reordered and
+  Douglass and Darwin gained the 21 new edges; A and ring unchanged) and the reconcile fixture
+  (identical but for six hits' lineage ids). Claude had not run either probe before writing the
+  brief. *A cost of the rule, recorded:* lending → prohibition stayed chained
+  (the verifier read it as supersedes), so with central banking in its own lineage, Darwin's and
+  Douglass's interest-on-loans edge is "Usury as sin", which is wrong for them; Shakespeare's usury
+  gap (O19) stands. The first candidate for a manual exception.
 - **O18 — Spelled terms.** **RESOLVED 2026-12-05 (owner, on Claude's recommendation).** A sense
   may list one-word terms in `spelled_terms` (each also in `terms`). A breach entry whose terms are
   all spelled matches only where the word as written is one of its spellings, or a spelling plus

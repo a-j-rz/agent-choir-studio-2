@@ -68,7 +68,8 @@ flowchart TD
 - **A figure fills columns, never rows** (Decisions O6, O10). New lineages come only from a class
   round. Step 8 researches each of the figure's traditions in every lineage: either a sense
   (new, or an existing sense's `available_in` extended) or the tradition added to `researched`
-  as empty. Compile refuses while any cell is unresearched, naming each. The step-12 probe
+  as empty. A figure's traditions include the ones they inherit (Decisions O21), and each of
+  those needs its own cell researched. Compile refuses while any cell is unresearched, naming each. The step-12 probe
   measures; its gaps are recorded in the lineages README, not seeded.
 - **A dry run of the gate comes before step 8** (Decisions O14): compile in a temporary copy with
   the figure's traditions marked researched, and run the gate over the figure's own text. Its

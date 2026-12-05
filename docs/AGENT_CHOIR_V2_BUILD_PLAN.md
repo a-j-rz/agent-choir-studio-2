@@ -631,6 +631,12 @@ timeout that token-ring's larger inputs will press.
 - **A second class round, by register** (O11): personal and practical questions as well as
   civic ones, since round 1 by LC class came back civic. Placement: with the normalisation
   session.
+- **Spelled-term recovery** (owner, 2026-12-05; Decisions O18, O20): one-word terms kept out of
+  the tree for stem collisions with a figure's own words ("productivity", "sustainability",
+  "nationalism", "digitization", "imperialism", "intersectionality", "emissions", "efficiency") can
+  return as spelled terms, each still naming its sense at its date and gated over every figure.
+  Placement: with the normalisation session, one pass over the tree; the list is settled after
+  the normalisation design.
 - **Portability, the build's closing phase(s)** (owner, 2026-12-05). First a Mac-to-Mac rebuild
   from the repo and the original texts, proven by identical chunk and Horizon hashes. Then the
   move to GCP, cloud native with no VMs (Axiontide org, Google sign-in). Placement in the phase
@@ -974,7 +980,9 @@ of his text; one Chinese tradition, researched through 400 BCE, with 12 new sens
 each figure's own-era block. Shakespeare's Horizon (`2f69ed8`; O18–O20): horizon 1616; his
 three traditions already researched; spelled terms, after a gate dry run on his text found French
 "ai" and Hamlet's "statists"; all six built figures compiled, so deliberation runs no longer
-refuse. Next: the K16/K17 slice.
+refuse. The K16/K17 slice (`8ba5089`, `071764b`; O21–O22): traditions inherit their parents;
+coexisting kinds split into their own lineages after a blind audit of 246 links, 55 → 98
+lineages, no breach term changed. Next: Jung (figure 7).
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

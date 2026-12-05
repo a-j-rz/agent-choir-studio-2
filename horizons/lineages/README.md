@@ -193,3 +193,32 @@ relocation, complementary protection, early-warning services and labor mobility,
 administration Douglass's probe also showed; and ordinary words the extractor dated just after
 1616 ("harassment", "unproductive", "firsthand knowledge"). They feed the next class round, by
 register (O11).
+
+## Coexisting kinds split (K16/K17 slice; Decisions O21–O22)
+
+**Inheritance.** `traditions.json` declares each tradition's parents (O21); a figure's traditions
+include the ones they inherit, and each needs its own cell researched.
+
+**26 lineages split, 55 → 98,** where both readers of a blind audit judged a later sense a
+coexisting kind. `stimulant_drinks` is retired: `wine_and_liquor` (wine; jiu), `tea`, `coffee`,
+`caffeine`, `energy_drink`. Others split off: `decision_by_lot`; `multitasking`,
+`attention_economy`; `global_warming`, `climate_policy` (`climate` keeps the climate of a region);
+`digital_data`; `deliberative_democracy`; `fire_and_watch`, `crisis_line`, `disaster_management`
+(`emergency_help` keeps the ambulance and the emergency number); `energy_supply` (utility, grid);
+`identity_politics`; `central_banking`; `automata`; `telegraph`, `telephone` (with mobile phone
+and smartphone), `video_call`, `internet`, `email` (`messages_at_distance`, relabelled "Letters,
+couriers and signals", keeps couriers and envoys); `mutual_aid_politics`; `peoples`;
+`psychological_self`; `university`; `recorded_sound_and_image`; `environmental_displacement`,
+`internal_displacement`; `aerial_photography`, `radar_and_satellites`; `price_controls`;
+`stress_management`; `diving_bell`, `underwater_robots`; `panopticism`, `electronic_surveillance`;
+`confession`; `speculative_bubbles`; `just_war`, `war_by_calculation`, `national_security`.
+Prerequisites re-pointed within a line: compulsory schooling ← paideia; quantity theory ← Roman
+debasement; modern markets ← joint-stock; the law of nations ← customs of war.
+
+**Research cells.** Each split lineage keeps its source's researched traditions; global-modern
+only where the source listed it, since no global-modern column has been researched.
+
+**Disputed, kept chained by the rule:** lending → usury as sin (so Darwin's and Douglass's
+interest-on-loans edge is the prohibition); the just price → quantity against vent and → the
+Smithian market. The audit's items and both readers' verdicts are in the design chat's workspace,
+not the repository.
