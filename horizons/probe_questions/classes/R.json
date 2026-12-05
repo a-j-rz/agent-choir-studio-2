@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_class_questions.py, one blind builder call, class R, label \"MEDICINE\", 2026-12-05T09:09:05.185Z, prompt sha256 8046e93326aa200173b5938cad83209cd07eca0de394b3d3223be86a256e4680",
+  "questions": [
+    "How should I weigh the benefits and risks of preventive medicine when deciding which screenings or treatments are right for me?",
+    "How can health systems make essential medicines and high-quality care accessible to people regardless of income or where they live?",
+    "As artificial intelligence becomes more common in medicine, how can doctors use it without losing the trust and human judgment patients need?"
+  ]
+}

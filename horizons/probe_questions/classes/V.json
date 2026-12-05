@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_class_questions.py, one blind builder call, class V, label \"NAVAL SCIENCE\", 2026-12-05T09:09:12.880Z, prompt sha256 099431e1a69958c48de5087df1aac3df86f4ecc068e08c702cc016d9ee1f54db",
+  "questions": [
+    "How can I better understand the role naval science plays in protecting sea lanes and the people who depend on them?",
+    "What should governments weigh when deciding whether to invest in autonomous naval systems?",
+    "How can advances in ocean sensing help navies protect marine ecosystems as well as national security?"
+  ]
+}

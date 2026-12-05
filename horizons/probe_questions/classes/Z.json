@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_class_questions.py, one blind builder call, class Z, label \"BIBLIOGRAPHY. LIBRARY SCIENCE. INFORMATION RESOURCES (GENERAL)\", 2026-12-05T09:09:14.641Z, prompt sha256 ba2ecd9c504bf555da5c6d3d7b3999b5e7648adc62dc7760bb4cd271fe7959c3",
+  "questions": [
+    "How can I tell whether the sources I find online are reliable and worth citing?",
+    "What should public libraries do to keep essential information accessible to people who lack stable internet access?",
+    "How can communities preserve local knowledge and historical records as information moves from print to digital formats?"
+  ]
+}

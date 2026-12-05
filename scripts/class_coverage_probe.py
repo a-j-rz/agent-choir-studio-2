@@ -126,8 +126,39 @@ def tree_lineages(root=horizon.HORIZONS_DIR):
     return horizon.load_tree(root)[1]
 
 
-def from_trace(trace_dir, lineages=None, out=print):
-    """Re-classify an earlier run's extractions against the current tree. No calls; writes nothing."""
+def run_report(trace_dir):
+    """The run's own class_coverage_report payload (calls, cost, counts), or None."""
+    path = Path(trace_dir) / "events.jsonl"
+    if not path.is_file():
+        return None
+    with path.open(encoding="utf-8") as f:
+        for text in f:
+            if '"class_coverage_report"' in text:
+                event = json.loads(text)
+                if event["type"] == "class_coverage_report":
+                    return event["payload"]
+    return None
+
+
+def results(trace_dir, records, report):
+    """The results file: per class, per question, every term and its tree-wide status. The
+    questions are kept; the answer texts are not (they stay in the trace)."""
+    run = run_report(trace_dir)
+    by_class = {}
+    for r in records:
+        by_class.setdefault(r["class"], []).append(
+            {"question_number": r["question_number"], "question": r["question"],
+             "extra_message_items": r["extra_message_items"], "items": r["items"]})
+    return {"schema_version": "1", "trace_id": Path(trace_dir).name,
+            "run": None if run is None else {k: run[k] for k in ("calls", "cost_usd", "counts")},
+            "classified": "re-classified from the trace against the tree at write time "
+                          "(class_coverage_probe --from-trace --results)",
+            "extract_year": EXTRACT_YEAR, "counts": report["counts"], "by_class": by_class}
+
+
+def from_trace(trace_dir, lineages=None, out=print, results_path=None):
+    """Re-classify an earlier run's extractions against the current tree. No calls. Writes
+    nothing unless results_path is given, then only that file."""
     index = hcp.tree_index(tree_lineages() if lineages is None else lineages)
     records = [{**r, "items": classified(r["items"], index)} for r in read_records(trace_dir)]
     if not records:
@@ -136,6 +167,10 @@ def from_trace(trace_dir, lineages=None, out=print):
     report = build_report(records, calls=0, spent=0.0)
     out(f"re-classified {len(records)} answers from {trace_dir} against the current tree; 0 calls")
     out(render(report))
+    if results_path is not None:
+        Path(results_path).write_text(json.dumps(results(trace_dir, records, report), indent=2,
+                                                 ensure_ascii=False) + "\n", encoding="utf-8")
+        out(f"wrote {results_path}")
     return report
 
 
@@ -272,6 +307,20 @@ def selftest():
         failures += _case("(f) --from-trace re-classifies the run identically, 0 calls",
                           again is not None and again["by_class"] == report["by_class"]
                           and again["calls"] == 0 and len(seen) == 4)
+        out_path = Path(tmp) / "results.json"
+        from_trace(trace_dir, lineages, out=lambda _: None, results_path=out_path)
+        written = out_path.is_file()
+        text = out_path.read_text(encoding="utf-8") if written else ""
+        data = json.loads(text) if written else {}
+        terms = [i for qs in data.get("by_class", {}).values() for q in qs for i in q["items"]]
+        tally = {"extracted": len(terms),
+                 **{s: sum(i["status"] == s for i in terms) for s in STATUSES}}
+        failures += _case("(i) --results writes the file, no answer text, counts match",
+                          written and "A scripted answer." not in text
+                          and not any("answer" in q for qs in data["by_class"].values()
+                                      for q in qs)
+                          and tally == report["counts"] == data["counts"]
+                          and data["run"]["calls"] == 4, f"{tally}")
         for letter in CLASS_LETTERS:
             (Path(tmp) / f"{letter}.json").write_text(json.dumps({
                 "schema_version": "1", "source": "selftest",
@@ -299,12 +348,16 @@ if __name__ == "__main__":
     parser.add_argument("letter", nargs="?", choices=CLASS_LETTERS)
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--from-trace", type=Path, metavar="RUN_DIR")
+    parser.add_argument("--results", type=Path, metavar="PATH",
+                        help="with --from-trace: write the results JSON (no answer texts)")
     parser.add_argument("--selftest", action="store_true")
     args = parser.parse_args()
     if args.selftest:
         sys.exit(selftest())
+    if args.results and not args.from_trace:
+        parser.error("--results needs --from-trace")
     if args.from_trace:
-        sys.exit(0 if from_trace(args.from_trace) is not None else 1)
+        sys.exit(0 if from_trace(args.from_trace, results_path=args.results) is not None else 1)
     if bool(args.letter) == args.all:
         parser.error("give one class letter, --all, --from-trace or --selftest")
     sys.exit(asyncio.run(main(list(CLASS_LETTERS) if args.all else [args.letter])))

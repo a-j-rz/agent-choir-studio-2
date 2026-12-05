@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_class_questions.py, one blind builder call, class J, label \"POLITICAL SCIENCE\", 2026-12-05T09:08:48.324Z, prompt sha256 835540ae858941b28d07d02fbe8f44d632a4d1dadfc538dfe95b201512a058e7",
+  "questions": [
+    "How can I tell whether my elected representatives are genuinely accountable to the people they serve?",
+    "What reforms could make political institutions more responsive without weakening protections for minority rights?",
+    "How should democracies balance national security with citizens’ privacy and civil liberties?"
+  ]
+}

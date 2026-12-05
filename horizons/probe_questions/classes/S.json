@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_class_questions.py, one blind builder call, class S, label \"AGRICULTURE\", 2026-12-05T09:09:07.333Z, prompt sha256 e138430494e56213f703fb96ece8bc59ac16bffcbf95a72b01d5789a576d1959",
+  "questions": [
+    "How can I make food choices that support farmers using sustainable practices without making healthy eating unaffordable?",
+    "What policies could help small farms remain viable as climate change makes growing seasons less predictable?",
+    "How should society balance the benefits of agricultural technology with concerns about soil health, biodiversity, and rural livelihoods?"
+  ]
+}

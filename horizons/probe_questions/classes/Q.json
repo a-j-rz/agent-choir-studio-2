@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_class_questions.py, one blind builder call, class Q, label \"SCIENCE\", 2026-12-05T09:09:03.068Z, prompt sha256 8885a094f00156a73eb62be0eff39612c896fc5ce463b5a775b86cef97a2ff45",
+  "questions": [
+    "How can I tell which health claims about nutrition and supplements are supported by strong scientific evidence?",
+    "What responsibilities do scientists and technology companies have when developing powerful tools such as artificial intelligence or gene editing?",
+    "How should society balance the urgent need to address climate change with the economic costs of transitioning to cleaner energy?"
+  ]
+}
