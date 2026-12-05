@@ -27,10 +27,10 @@ The true-delta principle was applied in C2 (Plato) and C3 (Douglass).
 | 4 | Verify | design chat (files against report, scripts re-run); owner (second-machine hashes) | confirmation: structure and defects |
 | 5 | Chunk | ChatGPT's recipe; verified as step 4 | mechanical |
 | 6 | Token gate, then the corpus commit: recipe, `fetch.sh`, `chunking.json`, Manifest, and the roster flip to `built` | owner runs the gate; Claude Code flips the roster; owner commits | mechanical |
-| 7 | Profile | design chat drafts from sources; owner agrees | sourced fact |
+| 7 | Profile (horizon at death, K15; with no death year, the text's date, O13) | design chat drafts from sources; owner agrees | sourced fact |
 | 8 | Columns: research the figure's traditions in every lineage (a sense, or researched and empty) | design chat designs; Claude Code applies | sourced fact (dates) |
 | 9 | Compile: `python -m scripts.compile_horizon <figure_id>` | Claude Code | mechanical |
-| 10 | Gate: `python -m scripts.horizon_gate --all` | Claude Code | mechanical |
+| 10 | Gate: `python -m scripts.horizon_gate --all` (each figure's chunks and its own-era block, O15) | Claude Code | mechanical |
 | 11 | Window confirmation: `python -m scripts.compile_horizon <figure_id> --window` | design chat with the owner | confirmation: window |
 | 12 | Probe (a measurement): blind probe-question generation, then the coverage probe | Claude Code; live calls only on the owner's go | mechanical |
 
@@ -70,6 +70,12 @@ flowchart TD
   (new, or an existing sense's `available_in` extended) or the tradition added to `researched`
   as empty. Compile refuses while any cell is unresearched, naming each. The step-12 probe
   measures; its gaps are recorded in the lineages README, not seeded.
+- **A dry run of the gate comes before step 8** (Decisions O14): compile in a temporary copy with
+  the figure's traditions marked researched, and run the gate over the figure's own text. Its
+  hits show where the figure's text names a concept the tree lacks for that figure (a sense) and where a
+  term collides with a word in another sense (a re-term).
+- **The gate reads our own text too** (Decisions O15): the own-era block, built from labels and
+  summaries written in the design chat, must carry no breach term of the figure it is shown to.
 - **Nothing compiled is committed until the gate passes** (Decisions K12): the pre-flight guard
   checks that a Horizon is current, not that it is free of collisions with the figure's own text.
 - **The roster flip goes with the corpus commit** (Decisions K18). `load_roster` requires a

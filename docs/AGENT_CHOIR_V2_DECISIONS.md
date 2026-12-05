@@ -1028,6 +1028,8 @@ been. Each item is updated with evidence as its slice lands.
   `mental_disorder.anxiety_neurosis` and `talking_cures.psychoanalysis`, both his edges.
   *Rejected:* 1894 for Douglass (Claude's recommendation, misapplying the Plato precedent: the
   year of his death is not in doubt).
+  *Amended 2026-12-05 (O13):* a figure with no recorded death year takes the date of its
+  received text.
 - **K16 — Tradition inheritance.** **RESOLVED 2026-11-29 (owner), as design; not built.** Later
   traditions inherit earlier ones by a declared `inherits` list in `horizons/traditions.json`
   (for example latin-medieval ← greco-roman; european-early-modern ← latin-medieval,
@@ -2207,6 +2209,86 @@ clones.
   All were fixed by rule; 0 hits after. *Lesson:* unsetting `OPENAI_API_KEY` never guarded the
   offline briefs, because `load_dotenv()` refills it. No call leaked (the census shows none), but
   future offline briefs need a guard that `.env` cannot undo.
+
+- **O13 — Sun Tzu's profile (step 7).** **RESOLVED 2026-12-05 (owner, on Claude's
+  recommendation).** *The horizon of a figure with no death year (amends K15):* the date of the
+  received text, the earliest date mainstream modern scholarship gives it; senses sourced on the
+  text take the same date. Sun Tzu: **−400**. Modern scholarship places the thirteen chapters in
+  the Warring States period (Griffith, from internal style: c. 400–320 BCE); tradition puts Sun
+  Wu under King Helü of Wu (r. 514–496 BCE), and Giles (1910) dated the book to that reign.
+  *Why the text's date:* step 8 dates senses on the text itself (spies, shi), and a horizon
+  before that date would put his own chapters beyond him; dating the text to c. 500 BCE would
+  hand its ideas to Confucius (died 479 BCE). *Rejected:* −496, Helü's death (the most cautious
+  horizon alone, incoherent with the tree); −320 or later (against O12). *`lived` may be
+  unrecorded:* `born` and `died` both null or both set. *The stand-in's life line is a slot,*
+  `{lived}`, filled by code: "You lived from X to Y." for dated figures; for Sun Tzu, "The years
+  of your life are not recorded; your writings are taken to date from about 400 BCE." The twelve
+  filled prompts of the four dated figures (conditions A and B, and the ring) are byte-identical
+  before and after; the template hash moves `7b515e6f…` → `51e0345b…`. *Rejected:* the
+  traditional dates in the line (invented, and they contradict the horizon); "from an unrecorded
+  year to an unrecorded year" (no era at all). *One Chinese tradition:* `han-chinese` renamed
+  `chinese`, "Chinese world, c. 1200 BCE onward"; Sun Tzu's only tradition. Every sense carries
+  its own date, so a separate pre-Han parent would change no compiled window, and would bring
+  O10's inheritance question into China before K16 is built (greco-roman spans Homer to Marcus
+  the same way). *Rejected:* a pre-Han parent (the handoff's lean); widening `han-chinese` by
+  label only (a misleading id). *Found while building:* condition B was refused for Douglass and
+  Darwin (O15).
+- **O14 — The `chinese` column, through 400 BCE (step 8).** **RESOLVED 2026-12-05 (owner
+  confirmed the window).** *Scope:* researched through 400 BCE only, enough for both Chinese
+  figures on the roster (Sun Tzu −400; Confucius, died 479 BCE); a later Chinese figure reopens
+  it. *Source rule:* a sense dated by 400 BCE rests on a source securely dated by then: oracle
+  bones, Western Zhou and Spring and Autumn bronzes, the Shijing (by c. 600 BCE), the Western Zhou
+  chapters of the Shangshu, the Chunqiu, the Sunzi (−400). The Zuo zhuan, Guoyu, Analects, Mozi
+  and later texts count as after 400 BCE. *Method (O12):* Claude's 55 cells sealed first (salted
+  SHA-256 `c3ddce72…`, verified on reveal); a blind verifier decided the same 55. For the first
+  seconds after the verifier launched, the sealed file sat in its working folder; it was told to
+  read only the packet, and reports reading only that (recorded, not provable). The verifier
+  found 20 Chinese senses, Claude 12; agreement on sense against empty 42 of 54 cells (habit then
+  open). The cautious rule kept 11 disputed cells empty and, where both found a sense, the
+  narrower content and the later date: no Greek sense was extended. *The gate as evidence:* a
+  read-only dry run found 70 hits on Sun Tzu's own text in 43 chunks. Where his text names a
+  concept he had, it reopened a cell (shi, as Giles's "energy"; the verifier's covenants, through
+  "truce") and gave his senses terms (`energy`, `price`, `money`, `spies`, `truce`). Where the
+  word meant something else (troop "dispositions", "practical", "information", "vigilance", a
+  "company" of soldiers, a boat's "craft", "allotments"; ordinary "inquiry", "activity",
+  "distress"), the term was removed: ten terms in nine senses. Habit closed empty. *A prediction
+  miss, recorded:* Claude said the four built figures lose nothing by the re-terms; Plato lost one
+  breach term, `vigiles`, which postdates him (625 → 624). *Result:* 12 new Chinese senses (13
+  with tea), `chinese` researched in all 55 lineages; `horizon_gate --all` 0 hits for all five
+  compiled figures. Window confirmed by the owner, 2026-12-05: 11 lineages available, each
+  through a Chinese sense; no habit, no counting; tea beyond. The disputes are in the lineages
+  README.
+- **O15 — The own-era block is gated at build time.** **RESOLVED 2026-12-05 (Claude, by rule;
+  no Decision amended).** E3's guard ran only at turn time, on condition B's own-era block, which
+  no run uses (K2), so a collision in curated text stayed unseen. `horizon_gate` now also builds
+  each figure's block as `fill_prompt` does and fails on any breach in it. First run: Douglass and
+  Darwin, "programmable" in the Analytical Engine's label (stem of `programmer`, a later sense's
+  term); Sun Tzu, "kinsmen" in the enfeoffment summary Claude wrote in step 8 (a term of the
+  Greek `nation.people`). Both reworded, each candidate tested by code before it was written; the
+  check was seen firing on both before the fixes, and under mutation for the label. The report of
+  the summary fix was not read in the design chat; its result is in `d3d34a4`. The label fix
+  moved the two condition-B pins of Douglass and Darwin (the one label line), re-pinned. *Rejected:* letting the guard skip
+  stems found in a figure's own available senses (weakens E3, which exists because a summary
+  leaked "investors"); narrowing `programmer` (blinds the Detective to a common modern word).
+  *Lesson:* the design chat's own text needs the same gate as anyone's.
+- **O16 — Sun Tzu's probe (step 12), a measurement.** **RECORDED 2026-12-05.** Questions
+  generated blind (`horizons/probe_questions/sun_tzu.json`, `33f3d63c…`); probe
+  `20261205T163025Z-58c5`; 13 calls, about $0.0065. 42 terms: mapped beyond 6, near 12, his 0,
+  unmapped 24 (0.57). Claude's prediction, sealed and salted (`689816a7…`, salt
+  `90ecb89af9ce345e9a2bd9f7d3a01c23`): four of five items held; the share unmapped was in range,
+  but near outnumbered mapped beyond, against the prediction. No term mapped `his`, as predicted,
+  though one came near through a Chinese sense (below). *Findings:* (1) everyday words
+  that are terms of Greek senses unreached for him ("value", "share", "shared", "elections")
+  fire on modern prose, so his live reconciliation will carry noise the four dated figures do
+  not; (2) "affordable energy" came near through his own `energy` (Giles's word for shi): the
+  Phase 3 `his`-lookup problem, an old word in a new sense, now on a Chinese sense; (3) the
+  unmapped terms are again everyday life (career, caregiving, calendar, bus service), as in O11.
+  Recorded, not seeded (lineages README).
+- **O17 — Carried from Sun Tzu's Horizon.** **RECORDED 2026-12-05.** (1) `failure_probe` case
+  25 ("run cap: round-1 lanes") failed once: two lanes hit the cap at once, and which becomes the
+  run's failure is a race; it passed in the sweeps before and after. To Phase 10, with N8's list.
+  (2) A Chinese figure with a horizon later than −400 reopens the `chinese` column (O14).
+  (3) With K16, `chinese` inherits nothing.
 
 ---
 

@@ -161,3 +161,10 @@ sense were removed: `allotment` (lot), `vigiles`, `activity` (energeia), `practi
 (tax farming). Terms that did name a concept he had were given to his senses: `energy`, `price`,
 `money`, `spies`, `truce`. The verifier's bronze and Chunqiu citations are from its own
 knowledge; their wording is unconfirmed.
+
+**Sun Tzu's probe (step 12; Decisions O16): recorded, not seeded.** Unmapped (24 of 42 terms):
+career (twice), autonomy, calendar, flexibility, manager expectations, caregiving, reinvention,
+fit, working culture, data disclosure, transparent and accountable institutions, standards,
+systemic problems, responsible design, human dignity, test a promising policy, measure its effects, and revise it,
+weatherizing homes, transit line, emissions data, misinformation, institutional power, bus
+service, pilot programs. They feed the next class round, by register (O11).
