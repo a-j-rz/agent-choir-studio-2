@@ -168,3 +168,28 @@ fit, working culture, data disclosure, transparent and accountable institutions,
 systemic problems, responsible design, human dignity, test a promising policy, measure its effects, and revise it,
 weatherizing homes, transit line, emissions data, misinformation, institutional power, bus
 service, pilot programs. They feed the next class round, by register (O11).
+
+## Shakespeare's Horizon (Phase 9; Decisions O18–O20)
+
+**No new column.** His traditions (`european-early-modern`, `greco-roman`, `latin-medieval`)
+were researched in every lineage by the coverage backfill.
+
+**Gate dry run on his text** (3 hits in 1,455 chunks), none a concept he had. `price_and_value.smithian`:
+"invisible hand" (Macbeth's night) re-termed to "the invisible hand", "an invisible hand" and
+"Smith's invisible hand". `machine_intelligence.thinking_machines`: "AI" and "AIs" spelled (French
+"ai", Henry V). `statistical_evidence.statistics`: "statistic" and "statistically" added, and all
+four forms spelled (Hamlet's "statists"). The own-era block gate caught "investor" in
+`business_duties.commenda`, reworded "sleeping partner".
+
+**Spelled terms can bring back words kept out for stem collisions** (O18): "productivity"
+(Darwin's "product"), "digitization", "sustainability", "imperialism", "nationalism",
+"intersectionality", "emissions" and "efficiency" are one-word candidates. Banked, not done;
+each needs the gate over every figure. Multi-word ones ("climate change", "public opinion") are
+not covered.
+
+**Shakespeare's probe (step 12; Decisions O20): recorded, not seeded.** Unmapped (23 of 41 terms),
+mostly from the climate-displacement question: humanitarian visas, family reunification, planned
+relocation, complementary protection, early-warning services and labor mobility, the migration
+administration Douglass's probe also showed; and ordinary words the extractor dated just after
+1616 ("harassment", "unproductive", "firsthand knowledge"). They feed the next class round, by
+register (O11).

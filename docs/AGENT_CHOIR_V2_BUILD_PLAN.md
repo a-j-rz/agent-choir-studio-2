@@ -971,7 +971,10 @@ O1. The coverage slice (`4968f3c`, `adb3b69`, `dee7282`; O6–O12): 19 → 55 li
 compile guard against unresearched cells, and a replay that found the tree still blind to
 everyday-life concepts (O11). Sun Tzu's Horizon (`d3d34a4`; O13–O17): horizon −400, the date
 of his text; one Chinese tradition, researched through 400 BCE, with 12 new senses; a gate on
-each figure's own-era block. Next: Shakespeare's Horizon.
+each figure's own-era block. Shakespeare's Horizon (`2f69ed8`; O18–O20): horizon 1616; his
+three traditions already researched; spelled terms, after a gate dry run on his text found French
+"ai" and Hamlet's "statists"; all six built figures compiled, so deliberation runs no longer
+refuse. Next: the K16/K17 slice.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

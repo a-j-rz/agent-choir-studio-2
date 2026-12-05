@@ -73,7 +73,9 @@ flowchart TD
 - **A dry run of the gate comes before step 8** (Decisions O14): compile in a temporary copy with
   the figure's traditions marked researched, and run the gate over the figure's own text. Its
   hits show where the figure's text names a concept the tree lacks for that figure (a sense) and where a
-  term collides with a word in another sense (a re-term).
+  term collides with a word in another sense (a re-term). Where the term is one word the
+  Detective needs and the collision is a different word that shares its stem or differs only in
+  case, spell it rather than remove it (Decisions O18): Shakespeare's "statists" and French "ai".
 - **The gate reads our own text too** (Decisions O15): the own-era block, built from labels and
   summaries written in the design chat, must carry no breach term of the figure it is shown to.
 - **Nothing compiled is committed until the gate passes** (Decisions K12): the pre-flight guard

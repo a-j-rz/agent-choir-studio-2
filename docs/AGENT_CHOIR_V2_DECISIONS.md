@@ -2289,6 +2289,71 @@ clones.
   run's failure is a race; it passed in the sweeps before and after. To Phase 10, with N8's list.
   (2) A Chinese figure with a horizon later than −400 reopens the `chinese` column (O14).
   (3) With K16, `chinese` inherits nothing.
+- **O18 — Spelled terms.** **RESOLVED 2026-12-05 (owner, on Claude's recommendation).** A sense
+  may list one-word terms in `spelled_terms` (each also in `terms`). A breach entry whose terms are
+  all spelled matches only where the word as written is one of its spellings, or a spelling plus
+  "'s"; a capital in a spelling must match as written, and an all-lowercase spelling ignores
+  case. One unspelled term behind an entry and it matches by stems alone. If the cased words
+  cannot be aligned with the analysed ones (a letter whose lowercase changes length), spelled
+  entries match by stems: the cautious direction. *Why:* Shakespeare's gate dry run (O19) found
+  two collisions on terms the Detective most needs. Tokenising lowercases before stemming, so
+  "AI" was French "ai" (Henry V); and "statistics" and "statistical" stem to `statist`, as do
+  Hamlet's "statists" and the modern political "statist". *Applied:* "AI" and "AIs"
+  (`machine_intelligence.thinking_machines`); "statistics", "statistical", and the added
+  "statistic" and "statistically" (`statistical_evidence.statistics`). *Built:*
+  `retrieval.bm25.cased_tokens` (retrieval never uses it); `Sense.spelled_terms`, validated (in
+  `terms`, one word, no duplicates); an optional `spellings` on a compiled stem entry; compiled
+  schema and compiler version 2 → 3. *Shown:* four mutations of the rule each failed the compile
+  selftest as predicted (2, 5, 1 and 1 failures), and the first also brought back his two hits
+  in the gate; each file restored by hash. `horizon_gate --selftest` section 6 pins his three
+  collisions on his own chunks: the old matching finds exactly them, the committed tree none.
+  *Rejected:* removing "AI" (the blind spot K4 rejected); multi-word re-terms only ("an AI", "AI
+  system": a fraction of real usage); a per-figure exemption list (blinds the Detective to that
+  word in that figure's real output, O15's reason); cutting the lines from the corpus (they are
+  the author's text, and a gate cleared by editing the text proves nothing). *Not covered:*
+  multi-word terms; reconcile's channel attribution and the coverage probe still match by stems.
+- **O19 — Shakespeare's Horizon (steps 7–11).** **RESOLVED 2026-12-05 (owner, on Claude's
+  recommendation; window confirmed by the owner).** *Profile:* horizon **1616**, knowledge as of
+  death (K15): died 23 April 1616; baptised 26 April 1564. Traditions by the Douglass rule (what
+  his world carried): `european-early-modern`, `greco-roman`, `latin-medieval`, all high; no
+  exceptions. `islamic-golden-age` left out: no senses and unresearched in all 55 lineages, and
+  in no profile (Darwin's and Douglass's precedent). *Step 8:* his three traditions were already
+  researched in every lineage (coverage backfill), so compile found 0 unresearched cells. *Gate
+  dry run* (O14), read-only, in a temporary copy: 3 hits in 1,455 chunks, none a concept he had:
+  French "ai" (`ws-king_henry_v-013-002`), Macbeth's "invisible hand" (`ws-macbeth-013-002`) and
+  Hamlet's "statists" (`ws-hamlet-020-002`). Spelled terms (O18) cleared two; "invisible hand"
+  was re-termed to "the invisible hand", "an invisible hand" and "Smith's invisible hand". The
+  dry run also fired the own-era block gate (O15): the commenda's label and summary carried
+  "investor", a term of `trading_shares.modern_markets`, and he is the first figure whose block
+  shows the commenda; reworded "sleeping partner", tested by code for all six figures first.
+  *Compiled* (`2f69ed8`): 540 breach terms; `horizon_gate --all` 0 hits and 0 block hits for all
+  six. *Window:* 52 of 55 lineages available, all through his traditions; closed: `ecology`,
+  `statistical_evidence` and `accessibility_and_inclusion`. His latest senses are 1601–1612
+  (poor law, joint-stock company, useful knowledge, printed news, settler plantations, the
+  telescope, language academies); Montchrestien's political economy (1615) is his by date and
+  tradition (K15's consequence, as Freud for Douglass). *Recorded:* his latest `interest_on_loans`
+  sense is the usury prohibition, though England allowed capped interest from 1571; his text gave
+  no hit, so it is a gap, not a fix. *Why only three hits:* his traditions make most of the tree
+  his (540 breach terms against Sun Tzu's 711), and the archaic forms K13 chose him for ("thee",
+  "doth") stem into no modern term. With six compiled Horizons, deliberation runs no longer
+  refuse (K12).
+- **O20 — Shakespeare's probe (step 12), a measurement.** **RECORDED 2026-12-05.** Questions
+  generated blind (`horizons/probe_questions/william_shakespeare.json`, `31140f27…`; trace
+  `20261205T175203Z-8830`); probe `20261205T193441Z-9745`; 13 calls in all, about $0.0062. 41
+  terms: mapped beyond 5, near 13, his 0, unmapped 23 (0.56); `find_breaches` over the six
+  answers, 10 hits. Claude's prediction, sealed and salted (`33dd1c95…`, salt
+  `664d694ee6060c3d5f2817ea1d369e92`): three of five items held (term count, share unmapped, no
+  Chinese sense). Two missed, both misreadings of the instrument: `his` would be at least 2 (the
+  extractor lists only what it dates after the horizon, so `his` counts its dating errors that
+  the tree catches, not the figure's coverage); and mapped beyond at least near, the miss of O16
+  repeated (near is any shared stem with a mapped term, a property of the matcher, not the
+  figure). *Findings:* (1) migration administration (humanitarian visas, planned relocation,
+  family reunification, complementary protection) is unmapped a second time, after Douglass's
+  probe; (2) "productivity" and "climate change" came near, not beyond: both were kept out as
+  terms for stem collisions in Darwin's text (the coverage slice), and a one-word term kept out
+  that way can now return as a spelled term (O18) — banked, not done; (3) the extractor dated
+  "harassment" and "unproductive" just after 1616, ordinary words its dating cannot settle.
+  Recorded, not seeded (lineages README).
 
 ---
 
