@@ -136,9 +136,15 @@ class Lineage(_Frozen):
     lcc_class: str
     wikidata: str | None
     senses: list[Sense] = Field(min_length=1)
+    # Traditions someone has looked in for this concept (Decisions D5). Ids are checked against
+    # traditions.json in validate_set. A tradition a sense lists counts as researched anyway.
+    researched: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _check(self):
+        dupes = sorted({t for t in self.researched if self.researched.count(t) > 1})
+        if dupes:
+            raise ValueError(f"researched: duplicate tradition(s) {dupes}")
         if self.lcc_class not in LCC_CLASSES:
             raise ValueError(f"lcc_class {self.lcc_class!r} is not a Library of Congress main "
                              f"class ({' '.join(sorted(LCC_CLASSES))})")
@@ -231,8 +237,32 @@ def load(root: Path, figure_id: str):
     return traditions, lineages, profile, sources_hash(root, paths)
 
 
+def load_tree(root: Path):
+    """(traditions, lineages, profiles): every source file, parsed and cross-validated.
+    The tree is checked once on its own, then with each profile."""
+    root = Path(root)
+    traditions = _parse(TraditionList, root / "traditions.json", root)
+    lineages = []
+    for path in sorted((root / "lineages").glob("*.json")):
+        lineage = _parse(Lineage, path, root)
+        if path.stem != lineage.lineage_id:
+            raise HorizonError(f"{path.name}: file name must be {lineage.lineage_id}.json")
+        lineages.append(lineage)
+    validate_set(traditions, lineages, None)
+    profiles = []
+    for path in sorted((root / "profiles").glob("*.json")):
+        profile = _parse(Profile, path, root)
+        profiles.append(profile)
+        if profile.figure_id != path.stem:
+            raise HorizonError(f"profile figure_id {profile.figure_id!r} != file name "
+                               f"{path.stem!r}")
+        validate_set(traditions, lineages, profile)
+    return traditions, lineages, profiles
+
+
 def validate_set(traditions, lineages, profile) -> None:
-    """Cross-file checks. Collects every problem, then raises once listing them all."""
+    """Cross-file checks. Collects every problem, then raises once listing them all.
+    profile may be None: the tree alone is checked."""
     problems = []
     tradition_ids = [t.tradition_id for t in traditions.traditions]
     known_traditions = set(tradition_ids)
@@ -255,7 +285,15 @@ def validate_set(traditions, lineages, profile) -> None:
             for entry in sense.available_in:
                 if entry.tradition not in known_traditions:
                     problems.append(f"{sense.sense_id}: unknown tradition {entry.tradition!r}")
+        for tradition in lineage.researched:
+            if tradition not in known_traditions:
+                problems.append(f"{lineage.lineage_id}: researched names unknown tradition "
+                                f"{tradition!r}")
 
+    if profile is None:
+        if problems:
+            raise HorizonError("; ".join(problems))
+        return
     for entry in profile.traditions:
         if entry.tradition not in known_traditions:
             problems.append(f"profile {profile.figure_id}: unknown tradition {entry.tradition!r}")
@@ -280,6 +318,25 @@ def availability(sense, mine, horizon_year, exceptions):
         return exceptions[sense.sense_id], ("exception" if exceptions[sense.sense_id] else None)
     ok = any(a.tradition in mine and a.from_ <= horizon_year for a in sense.available_in)
     return ok, ("tradition" if ok else None)
+
+
+def cell_state(lineage, tradition) -> str:
+    """One lineage × tradition cell (Decisions D5): sense_listed | researched_empty |
+    not_researched. A tradition any sense lists in available_in, at any date, counts as
+    researched; one in neither the senses nor `researched` does not. Nothing else is inferred."""
+    if any(a.tradition == tradition for s in lineage.senses for a in s.available_in):
+        return "sense_listed"
+    if tradition in lineage.researched:
+        return "researched_empty"
+    return "not_researched"
+
+
+def unresearched(lineages, profile) -> list[tuple[str, str]]:
+    """Every (lineage_id, tradition) cell not researched among the figure's profile traditions,
+    by lineage_id, then in profile order."""
+    return [(lin.lineage_id, t.tradition)
+            for lin in sorted(lineages, key=lambda lin: lin.lineage_id)
+            for t in profile.traditions if cell_state(lin, t.tradition) == "not_researched"]
 
 
 def not_yet_anywhere(sense, horizon_year):

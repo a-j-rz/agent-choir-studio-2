@@ -132,6 +132,19 @@ def _inside(small, big):
     return n < len(big) and any(big[i:i + n] == small for i in range(len(big) - n + 1))
 
 
+def stem_match(stems, indexes):
+    """The one matching rule, by stem sequence. indexes: [(name, {stem tuple: entry})], in
+    priority order. ("exact", [(name, entry)]) from the first index holding the sequence
+    exactly; else ("near", [(name, entry), ...]) for every key that contains it or that it
+    contains, as whole stems; else ("none", [])."""
+    for name, index in indexes:
+        if stems in index:
+            return "exact", [(name, index[stems])]
+    near = [(name, entry) for name, index in indexes for key, entry in index.items()
+            if _inside(key, stems) or _inside(stems, key)]
+    return ("near" if near else "none"), near
+
+
 def classify(term, compiled):
     """By stem sequence: mapped_beyond | mapped_his | near | unmapped (+ no_stems flag)."""
     stems = horizon.term_stems(term)
@@ -139,14 +152,41 @@ def classify(term, compiled):
         return {"status": "unmapped", "stems": [], "matched": [], "no_stems": True}
     beyond = {tuple(e["stems"]): e for e in compiled["breach_stems"]}
     his = {tuple(e["stems"]): e for e in compiled["available_stems"]}
-    for name, index, status in (("beyond", beyond, "mapped_beyond"), ("his", his, "mapped_his")):
-        if stems in index:
-            return {"status": status, "stems": list(stems),
-                    "matched": [[name, " / ".join(index[stems]["terms"])]]}
-    near = sorted([name, " / ".join(entry["terms"])]
-                  for name, index in (("beyond", beyond), ("his", his))
-                  for key, entry in index.items() if _inside(key, stems) or _inside(stems, key))
+    kind, found = stem_match(stems, (("beyond", beyond), ("his", his)))
+    if kind == "exact":
+        name, entry = found[0]
+        return {"status": f"mapped_{name}", "stems": list(stems),
+                "matched": [[name, " / ".join(entry["terms"])]]}
+    near = sorted([name, " / ".join(entry["terms"])] for name, entry in found)
     return {"status": "near" if near else "unmapped", "stems": list(stems), "matched": near}
+
+
+def tree_index(lineages):
+    """Every term of every sense in the tree, whatever its tradition (Decisions D3):
+    {stem tuple: [{"lineage_id", "sense_id", "term"}, ...]}."""
+    index = {}
+    for lineage in sorted(lineages, key=lambda lin: lin.lineage_id):
+        for sense in lineage.senses:
+            for term in sense.terms:
+                index.setdefault(horizon.term_stems(term), []).append(
+                    {"lineage_id": lineage.lineage_id, "sense_id": sense.sense_id, "term": term})
+    return index
+
+
+def classify_tree(term, index):
+    """By stem sequence against the whole tree: mapped (with every matching lineage and sense) |
+    near (with the candidates) | unmapped (+ no_stems flag). The rule is stem_match's."""
+    stems = horizon.term_stems(term)
+    if not stems:
+        return {"status": "unmapped", "stems": [], "no_stems": True}
+    kind, found = stem_match(stems, (("tree", index),))
+    hits = sorted((m for _, entries in found for m in entries),
+                  key=lambda m: (m["lineage_id"], m["sense_id"], m["term"]))
+    if kind == "exact":
+        return {"status": "mapped", "stems": list(stems), "matched": hits}
+    if kind == "near":
+        return {"status": "near", "stems": list(stems), "candidates": hits}
+    return {"status": "unmapped", "stems": list(stems)}
 
 
 def breach_hits(text, compiled):
@@ -168,43 +208,61 @@ def parse_extraction(message_texts, extraction):
     return valid[0], len(message_texts) - 1
 
 
-async def body(trace, figure_id, questions, year):
-    compiled = load_compiled(figure_id)
-    instructions, fmt, extraction_schema = (extract_instructions(year), text_format(year),
-                                            extraction_model(year))
-    spent, calls, answers = 0.0, 0, []
+class BuilderCalls:
+    """One run's `builder` calls, one round trip each, under its caps (cost, call count)."""
 
-    async def call(**kwargs):
-        nonlocal spent, calls
-        if spent > COST_CAP_USD:
-            trace.emit("coverage_stopped", "builder", {"reason": "cost cap", "spent_usd": spent})
-            raise ProbeStopped(f"cost ${spent:.6f} passed the ${COST_CAP_USD} cap")
-        result = await call_model(role="builder", tools=[], handlers={}, trace=trace,
+    def __init__(self, trace, cost_cap_usd=None, max_calls=None):
+        self.trace, self.cost_cap_usd, self.max_calls = trace, cost_cap_usd, max_calls
+        self.spent, self.calls = 0.0, 0
+
+    async def __call__(self, **kwargs):
+        if self.cost_cap_usd is not None and self.spent > self.cost_cap_usd:
+            self.trace.emit("coverage_stopped", "builder",
+                            {"reason": "cost cap", "spent_usd": self.spent})
+            raise ProbeStopped(f"cost ${self.spent:.6f} passed the ${self.cost_cap_usd} cap")
+        if self.max_calls is not None and self.calls >= self.max_calls:
+            self.trace.emit("coverage_stopped", "builder",
+                            {"reason": "call cap", "calls": self.calls})
+            raise ProbeStopped(f"{self.calls} calls reached the cap of {self.max_calls}")
+        result = await call_model(role="builder", tools=[], handlers={}, trace=self.trace,
                                   max_round_trips=1, **kwargs)
-        spent += result.cost_usd
-        calls += result.round_trips
+        self.spent += result.cost_usd
+        self.calls += result.round_trips
         return result
 
+
+async def answer_and_extract(call, trace, question, sample, year):
+    """Two calls: an answer as a well-informed person today, then the concepts in it that did
+    not exist before the year. (answer text, extraction, extra message items)."""
+    answer = await call(instructions=ANSWER_INSTRUCTIONS,
+                        input_items=[{"role": "user", "content": question}])
+    extraction_result = await call(
+        instructions=extract_instructions(year), text_format=text_format(year),
+        input_items=[{"role": "user", "content": answer.text}])
+    try:
+        extraction, extra = parse_extraction(extraction_result.message_texts,
+                                             extraction_model(year))
+    except ProbeStopped as error:
+        trace.emit("coverage_extraction_invalid", "builder", {
+            "question": question, "sample": sample, "reason": str(error),
+            "message_texts": extraction_result.message_texts})
+        raise
+    return answer.text, extraction, extra
+
+
+async def body(trace, figure_id, questions, year):
+    compiled = load_compiled(figure_id)
+    call = BuilderCalls(trace, cost_cap_usd=COST_CAP_USD)
+    answers = []
     for q_number, question in enumerate(questions, 1):
         for sample in range(1, SAMPLES + 1):
-            answer = await call(instructions=ANSWER_INSTRUCTIONS,
-                                input_items=[{"role": "user", "content": question}])
-            extraction_result = await call(
-                instructions=instructions, text_format=fmt,
-                input_items=[{"role": "user", "content": answer.text}])
-            try:
-                extraction, extra = parse_extraction(extraction_result.message_texts,
-                                                     extraction_schema)
-            except ProbeStopped as error:
-                trace.emit("coverage_extraction_invalid", "builder", {
-                    "question": question, "sample": sample, "reason": str(error),
-                    "message_texts": extraction_result.message_texts})
-                raise
+            answer, extraction, extra = await answer_and_extract(call, trace, question, sample,
+                                                                 year)
             rows = [{**item.model_dump(), **classify(item.term, compiled)}
                     for item in extraction.items]
             record = {"question_number": q_number, "question": question, "sample": sample,
-                      "answer": answer.text, "extra_message_items": extra, "items": rows,
-                      "breach_hits": breach_hits(answer.text, compiled)}
+                      "answer": answer, "extra_message_items": extra, "items": rows,
+                      "breach_hits": breach_hits(answer, compiled)}
             raw_file = trace.write_raw(f"coverage-q{q_number}s{sample}", record)
             trace.emit("coverage_answer", "builder", {
                 "question_number": q_number, "sample": sample, "raw_file": raw_file,
@@ -213,9 +271,9 @@ async def body(trace, figure_id, questions, year):
                              ("mapped_beyond", "mapped_his", "near", "unmapped")}})
             answers.append(record)
 
-    report = build_report(figure_id, answers, calls, spent)
+    report = build_report(figure_id, answers, call.calls, call.spent)
     trace.emit("coverage_report", "builder", report)
-    return {"figure_id": figure_id, "calls": calls, "cost_usd": round(spent, 8),
+    return {"figure_id": figure_id, "calls": call.calls, "cost_usd": round(call.spent, 8),
             "counts": report["counts"]}
 
 

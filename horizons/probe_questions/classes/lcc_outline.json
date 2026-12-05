@@ -1,0 +1,112 @@
+{
+  "schema_version": "1",
+  "source_url": "https://www.loc.gov/aba/cataloging/classification/lcco/",
+  "retrieved": "2026-12-05",
+  "page_sha256": "e13bc7effe6fd3f994e33989d718045100344970cca17daa0ebc13d2771541bc",
+  "transcription": "Each main-class title as the page displays it: case and punctuation unchanged; runs of whitespace in the page source (line breaks, two spaces after a full stop) shown as one space, as a browser renders them.",
+  "page_titles": {
+    "A": "GENERAL WORKS",
+    "B": "PHILOSOPHY. PSYCHOLOGY. RELIGION",
+    "C": "AUXILIARY SCIENCES OF HISTORY",
+    "D": "WORLD HISTORY AND HISTORY OF EUROPE, ASIA, AFRICA, AUSTRALIA, NEW ZEALAND, ETC.",
+    "E": "HISTORY OF THE AMERICAS",
+    "F": "HISTORY OF THE AMERICAS",
+    "G": "GEOGRAPHY. ANTHROPOLOGY. RECREATION",
+    "H": "SOCIAL SCIENCES",
+    "J": "POLITICAL SCIENCE",
+    "K": "LAW",
+    "L": "EDUCATION",
+    "M": "MUSIC AND BOOKS ON MUSIC",
+    "N": "FINE ARTS",
+    "P": "LANGUAGE AND LITERATURE",
+    "Q": "SCIENCE",
+    "R": "MEDICINE",
+    "S": "AGRICULTURE",
+    "T": "TECHNOLOGY",
+    "U": "MILITARY SCIENCE",
+    "V": "NAVAL SCIENCE",
+    "Z": "BIBLIOGRAPHY. LIBRARY SCIENCE. INFORMATION RESOURCES (GENERAL)"
+  },
+  "dropped": [
+    "A"
+  ],
+  "classes": [
+    {
+      "class": "B",
+      "label": "PHILOSOPHY. PSYCHOLOGY. RELIGION"
+    },
+    {
+      "class": "C",
+      "label": "AUXILIARY SCIENCES OF HISTORY"
+    },
+    {
+      "class": "D",
+      "label": "WORLD HISTORY AND HISTORY OF EUROPE, ASIA, AFRICA, AUSTRALIA, NEW ZEALAND, ETC."
+    },
+    {
+      "class": "EF",
+      "label": "HISTORY OF THE AMERICAS"
+    },
+    {
+      "class": "G",
+      "label": "GEOGRAPHY. ANTHROPOLOGY. RECREATION"
+    },
+    {
+      "class": "H",
+      "label": "SOCIAL SCIENCES"
+    },
+    {
+      "class": "J",
+      "label": "POLITICAL SCIENCE"
+    },
+    {
+      "class": "K",
+      "label": "LAW"
+    },
+    {
+      "class": "L",
+      "label": "EDUCATION"
+    },
+    {
+      "class": "M",
+      "label": "MUSIC AND BOOKS ON MUSIC"
+    },
+    {
+      "class": "N",
+      "label": "FINE ARTS"
+    },
+    {
+      "class": "P",
+      "label": "LANGUAGE AND LITERATURE"
+    },
+    {
+      "class": "Q",
+      "label": "SCIENCE"
+    },
+    {
+      "class": "R",
+      "label": "MEDICINE"
+    },
+    {
+      "class": "S",
+      "label": "AGRICULTURE"
+    },
+    {
+      "class": "T",
+      "label": "TECHNOLOGY"
+    },
+    {
+      "class": "U",
+      "label": "MILITARY SCIENCE"
+    },
+    {
+      "class": "V",
+      "label": "NAVAL SCIENCE"
+    },
+    {
+      "class": "Z",
+      "label": "BIBLIOGRAPHY. LIBRARY SCIENCE. INFORMATION RESOURCES (GENERAL)"
+    }
+  ],
+  "ef": "EF uses the single title HISTORY OF THE AMERICAS. The page lists E and F as two entries that print the same title (both kept in page_titles), and has no joint title; joining the two duplicates with \" and \" repeated the phrase, so one is used."
+}
