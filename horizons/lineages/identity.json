@@ -1,0 +1,168 @@
+{
+  "schema_version": "1",
+  "lineage_id": "identity",
+  "label": "Identity and race",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "identity.hellene_barbarian",
+      "label": "Greek and barbarian",
+      "summary": "Peoples differ by speech and custom; outsiders are barbarians.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "barbarian",
+        "barbarians"
+      ],
+      "markers": [
+        "peoples are set apart by language and custom"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Herodotus, Histories; Aristotle, Politics I.2",
+          "note": "Hellene and barbarian."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "identity.race",
+      "label": "Racial classification",
+      "summary": "Humanity is divided into races by bodily traits.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1684,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "identity.hellene_barbarian"
+      ],
+      "terms": [
+        "races of mankind",
+        "racial classification"
+      ],
+      "markers": [
+        "mankind can be sorted into races by appearance"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "François Bernier, 'Nouvelle division de la terre' (1684); Linnaeus, Systema Naturae (1735)",
+          "note": "racial division."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "identity.race_science",
+      "label": "Scientific racism",
+      "summary": "Races are ranked as superior and inferior by supposed science.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1853,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "identity.race"
+      ],
+      "terms": [
+        "racial hierarchy",
+        "Aryan race",
+        "race science"
+      ],
+      "markers": [
+        "science claims some races are superior"
+      ],
+      "hazards": [
+        "Douglass contested this sense directly."
+      ],
+      "sources": [
+        {
+          "citation": "Arthur de Gobineau, Essai sur l'inégalité des races humaines (1853-55)",
+          "note": "racial ranking."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "identity.social_identity",
+      "label": "Identity",
+      "summary": "A person's sense of self is shaped by membership of groups: ethnic, cultural, gendered, disabled.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1950,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "identity.race_science"
+      ],
+      "terms": [
+        "identity crisis",
+        "social identity",
+        "ethnic identity",
+        "cultural identity",
+        "ethnicity"
+      ],
+      "markers": [
+        "who you are is partly which groups you belong to"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Erik Erikson, Childhood and Society (1950); Tajfel and Turner, social identity theory (1979)",
+          "note": "identity."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "identity.identity_politics",
+      "label": "Identity politics",
+      "summary": "Groups organise politically around shared identity and intersecting oppressions.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1977,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "identity.social_identity"
+      ],
+      "terms": [
+        "identity politics"
+      ],
+      "markers": [
+        "politics is organised around who people are"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Combahee River Collective Statement (1977); Kimberlé Crenshaw (1989)",
+          "note": "identity politics; intersectionality."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

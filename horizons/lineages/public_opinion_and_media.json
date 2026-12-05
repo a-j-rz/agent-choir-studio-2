@@ -1,0 +1,137 @@
+{
+  "schema_version": "1",
+  "lineage_id": "public_opinion_and_media",
+  "label": "Public opinion and the press",
+  "lcc_class": "P",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "public_opinion_and_media.rumour",
+      "label": "Rumour and the assembly",
+      "summary": "What the people think travels by rumour and is swayed by orators.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "rumour",
+        "orator"
+      ],
+      "markers": [
+        "opinion is moved by speech in the assembly"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Thucydides III.36-49 (the Mytilenean debate)",
+          "note": "the assembly swayed."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_opinion_and_media.newspaper",
+      "label": "Printed news",
+      "summary": "News is printed and sold weekly to anyone who can pay.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1605,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_opinion_and_media.rumour"
+      ],
+      "terms": [
+        "newspaper",
+        "newspapers",
+        "printed news"
+      ],
+      "markers": [
+        "anyone can buy the news"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Johann Carolus, Relation aller Fürnemmen und gedenckwürdigen Historien (Strasbourg, 1605)",
+          "note": "the first newspaper."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_opinion_and_media.public_opinion",
+      "label": "Public opinion and a free press",
+      "summary": "Public opinion, formed in a free press, is a power governments must answer to.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1784,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_opinion_and_media.newspaper"
+      ],
+      "terms": [
+        "fourth estate",
+        "freedom of the press"
+      ],
+      "markers": [
+        "the press is a check on government"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Necker, De l'administration des finances de la France (1784); Macaulay on the 'fourth estate' (1828)",
+          "note": "public opinion; the press."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_opinion_and_media.mass_media",
+      "label": "Mass media",
+      "summary": "Radio, film and television reach whole nations at once; opinion is measured and managed.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1922,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_opinion_and_media.public_opinion"
+      ],
+      "terms": [
+        "mass media",
+        "public relations",
+        "broadcasting",
+        "media literacy",
+        "media framing"
+      ],
+      "markers": [
+        "one broadcast can reach everyone"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Walter Lippmann, Public Opinion (1922); BBC (1922)",
+          "note": "manufactured opinion; broadcasting."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

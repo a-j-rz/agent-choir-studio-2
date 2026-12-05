@@ -1,0 +1,167 @@
+{
+  "schema_version": "1",
+  "lineage_id": "privacy",
+  "label": "Privacy",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "privacy.household",
+      "label": "The private household",
+      "summary": "Private life is the household's sphere, apart from the life of the city.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -350,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "private life"
+      ],
+      "markers": [
+        "what is private belongs to the household, not to the city"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, Politics I (c. 350 BCE)",
+          "note": "oikos and polis."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "privacy.home_castle",
+      "label": "The home protected from intrusion",
+      "summary": "A man's house may not be entered by the king's officers without lawful cause.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1604,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "privacy.household"
+      ],
+      "terms": [
+        "home is his castle"
+      ],
+      "markers": [
+        "the law protects a man's house against the state"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Semayne's Case, 5 Co. Rep. 91 (1604)",
+          "note": "'the house of every one is to him as his castle'."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "privacy.right_to_be_let_alone",
+      "label": "A right to privacy",
+      "summary": "Each person has a legal right to be let alone, against press and camera.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1890,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "privacy.home_castle"
+      ],
+      "terms": [
+        "right to privacy",
+        "right to be let alone"
+      ],
+      "markers": [
+        "privacy is a right the courts should protect"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Warren and Brandeis, 'The Right to Privacy', Harvard Law Review 4 (1890)",
+          "note": "the founding formulation."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "privacy.data_protection",
+      "label": "Data protection",
+      "summary": "Information about a person held in files and computers is protected by law.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1970,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "privacy.right_to_be_let_alone"
+      ],
+      "terms": [
+        "data protection",
+        "personal data",
+        "data subject"
+      ],
+      "markers": [
+        "organisations must protect the personal data they hold"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hessisches Datenschutzgesetz (1970); US HEW Fair Information Practices (1973)",
+          "note": "first data-protection law; FIPPs."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "privacy.consent_regime",
+      "label": "Consent and data rights",
+      "summary": "People hold enforceable rights over data about them: consent, access, erasure, minimisation.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2016,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "privacy.data_protection"
+      ],
+      "terms": [
+        "GDPR",
+        "data minimization",
+        "data minimisation",
+        "right to be forgotten",
+        "privacy policy"
+      ],
+      "markers": [
+        "a person can demand to see and erase the data held on them"
+      ],
+      "hazards": [
+        "The right to erasure was first enforced in Google Spain, CJEU C-131/12 (2014); 2016 dates the consolidated regime."
+      ],
+      "sources": [
+        {
+          "citation": "EU General Data Protection Regulation 2016/679 (2016)",
+          "note": "consent, minimisation, erasure."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

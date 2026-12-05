@@ -1,0 +1,139 @@
+{
+  "schema_version": "1",
+  "lineage_id": "infrastructure",
+  "label": "Public works and transport",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "infrastructure.public_works",
+      "label": "Roads and aqueducts",
+      "summary": "The state builds roads, aqueducts and harbours for public use.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -312,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "aqueduct",
+        "aqueducts"
+      ],
+      "markers": [
+        "great works serve the whole city"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Via Appia and Aqua Appia (312 BCE); Frontinus, De aquis",
+          "note": "Roman public works."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "infrastructure.canal_turnpike",
+      "label": "Canals and turnpikes",
+      "summary": "Canals and toll roads link a country's trade.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1663,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "infrastructure.public_works"
+      ],
+      "terms": [
+        "turnpike",
+        "Canal du Midi"
+      ],
+      "markers": [
+        "trade needs a network of ways"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Canal du Midi (1681); Turnpike Act (1663)",
+          "note": "canals; turnpikes."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "infrastructure.railway",
+      "label": "Railways and public transport",
+      "summary": "Railways and omnibuses carry the public on scheduled services.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1825,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "infrastructure.canal_turnpike"
+      ],
+      "terms": [
+        "railway",
+        "railways",
+        "omnibus"
+      ],
+      "markers": [
+        "anyone can travel fast on a timetable"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Stockton and Darlington Railway (1825); Shillibeer's omnibus (1829)",
+          "note": "rail; buses."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "infrastructure.infrastructure",
+      "label": "Infrastructure",
+      "summary": "Societies depend on interconnected networks (power, transport, water, communications) as critical systems.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1950,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [
+        "infrastructure.railway"
+      ],
+      "terms": [
+        "infrastructure",
+        "critical infrastructure",
+        "mass transit",
+        "public transit",
+        "cycle lane"
+      ],
+      "markers": [
+        "modern life rests on networks that must be protected"
+      ],
+      "hazards": [
+        "The word entered English in 1887 in a military-engineering sense; the general sense dates from after 1945."
+      ],
+      "sources": [
+        {
+          "citation": "Merriam-Webster, history of 'infrastructure' (general use after 1945); US PCCIP (1996)",
+          "note": "general sense; critical infrastructure."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

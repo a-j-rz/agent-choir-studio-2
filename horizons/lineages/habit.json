@@ -4,6 +4,12 @@
   "label": "Habit and how it is formed",
   "lcc_class": "B",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "habit.hexis",
@@ -40,6 +46,42 @@
         {
           "citation": "Aristotle, Nicomachean Ethics II.1",
           "note": "Virtue comes about by habituation."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "habit.custom",
+      "label": "Habit as custom shaping belief",
+      "summary": "Repeated experience of things together makes the mind expect one from the other: custom, not reason, grounds belief.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1739,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "habit.hexis"
+      ],
+      "terms": [
+        "association of ideas",
+        "constant conjunction"
+      ],
+      "markers": [
+        "custom, not reason, makes us expect the future to resemble the past"
+      ],
+      "hazards": [
+        "Locke named the association of ideas in 1700 (Essay, 4th ed., II.xxxiii); Hume made custom the ground of causal belief (Treatise I.iii, 1739)."
+      ],
+      "sources": [
+        {
+          "citation": "Hume, A Treatise of Human Nature I.iii (1739)",
+          "note": "constant conjunction; custom."
+        },
+        {
+          "citation": "Locke, An Essay Concerning Human Understanding, 4th ed., II.xxxiii (1700)",
+          "note": "'Of the Association of Ideas'."
         }
       ],
       "confidence": "high"

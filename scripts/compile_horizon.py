@@ -6,6 +6,9 @@
     python -m scripts.compile_horizon <figure_id> --window   # the figure's epistemic window
 
 --root DIR points at another horizons directory (default: the repo's horizons/).
+
+Writing refuses a figure, naming each cell and writing nothing, while any of its profile's
+traditions is unresearched in any lineage (Decisions D5). --check does not apply that rule.
 """
 
 import argparse
@@ -319,6 +322,71 @@ def window_selftest():
     return failures
 
 
+# ---- the compile guard (Decisions D5): no compile over an unresearched cell -----------------
+
+def unresearched_cells(root: Path, figure_id: str) -> list[tuple[str, str]]:
+    """The figure's unresearched (lineage, tradition) cells: horizon.unresearched, stage A's."""
+    _, lineages, profile, _ = horizon.load(root, figure_id)
+    return horizon.unresearched(lineages, profile)
+
+
+def compile_figure(root: Path, figure_id: str) -> tuple[bool, str]:
+    """Refuse, naming every cell and writing nothing, if any of the profile's traditions is
+    unresearched in any lineage; otherwise compile and write. (ok, message). Only this write
+    path is guarded: horizon.check and horizon_preflight check currency only (K12)."""
+    cells = unresearched_cells(root, figure_id)
+    if cells:
+        return False, (f"REFUSED: {figure_id} has {len(cells)} unresearched cell(s): "
+                       + ", ".join(f"{lin} × {t}" for lin, t in cells))
+    text = horizon.build(root, figure_id)
+    path = horizon.compiled_path(root, figure_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    compiled = json.loads(text)
+    return True, (f"wrote compiled/{figure_id}.json · {len(compiled['lineages'])} lineages · "
+                  f"{len(compiled['breach_terms'])} breach terms · sources_sha256 "
+                  f"{compiled['sources_sha256'][:12]}…")
+
+
+def guard_selftest():
+    """On a temporary copy of the real horizons/: the tree compiles; one researched entry
+    removed (a tradition no sense of that lineage lists) refuses, names the cell, writes nothing."""
+    failures = 0
+
+    def check(label, ok, detail=""):
+        nonlocal failures
+        failures += not ok
+        print(f"  {label}{'  — ' + detail if detail else ''}   {'PASS' if ok else 'FAIL'}")
+
+    print("\nCOMPILE GUARD (Decisions D5), temporary copy of horizons/")
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "horizons"
+        shutil.copytree(horizon.HORIZONS_DIR, copy)
+        ok, message = compile_figure(copy, "plato")
+        check("the current tree compiles (plato)", ok, message[:90])
+        # The first lineage, by id, that lists greco-roman only in `researched`.
+        target = None
+        for path in sorted((copy / "lineages").glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            listed = {a["tradition"] for s in data["senses"] for a in s["available_in"]}
+            if "greco-roman" in data.get("researched", []) and "greco-roman" not in listed:
+                target = (path, data)
+                break
+        check("a lineage researched-empty in greco-roman exists", target is not None)
+        if target is None:
+            return failures
+        path, data = target
+        data["researched"] = [t for t in data["researched"] if t != "greco-roman"]
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        compiled = horizon.compiled_path(copy, "plato")
+        before = compiled.read_bytes()
+        ok, message = compile_figure(copy, "plato")
+        cell = f"{data['lineage_id']} × greco-roman"
+        check(f"refused, naming {cell}", not ok and cell in message, message[:120])
+        check("the refusal wrote nothing", compiled.read_bytes() == before)
+    return failures
+
+
 def selftest():
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -425,6 +493,7 @@ def selftest():
               f"{'PASS' if ok else 'FAIL'}")
 
     failures += window_selftest()
+    failures += guard_selftest()
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
@@ -453,17 +522,13 @@ def main():
                 sys.exit(1)
             print(f"current: {args.figure_id}")
             return
-        text = horizon.build(args.root, args.figure_id)
+        ok, message = compile_figure(args.root, args.figure_id)
     except HorizonError as error:
         print(f"INVALID: {error}")
         sys.exit(1)
-    path = horizon.compiled_path(args.root, args.figure_id)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
-    compiled = json.loads(text)
-    print(f"wrote compiled/{args.figure_id}.json · {len(compiled['lineages'])} lineages · "
-          f"{len(compiled['breach_terms'])} breach terms · sources_sha256 "
-          f"{compiled['sources_sha256'][:12]}…")
+    print(message)
+    if not ok:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

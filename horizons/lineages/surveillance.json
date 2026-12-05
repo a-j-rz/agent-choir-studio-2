@@ -1,0 +1,135 @@
+{
+  "schema_version": "1",
+  "lineage_id": "surveillance",
+  "label": "Surveillance",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "surveillance.informers",
+      "label": "Informers and spies",
+      "summary": "Rulers learn what subjects say and do through spies and paid informers.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -500,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "informer",
+        "spies"
+      ],
+      "markers": [
+        "the ruler's eyes and ears are men paid to watch"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Herodotus I.114 ('the King's eye'); Tacitus, Annals I.74 on delatores",
+          "note": "royal spies; Roman informers."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "surveillance.panopticon",
+      "label": "Watching without being seen",
+      "summary": "People who may be watched at any moment, unseen, come to govern themselves.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1791,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "surveillance.informers"
+      ],
+      "terms": [
+        "panopticon",
+        "inspection house"
+      ],
+      "markers": [
+        "the possibility of being watched is itself the control"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jeremy Bentham, Panopticon; or, The Inspection-House (1791)",
+          "note": "the design and its principle."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "surveillance.electronic",
+      "label": "Electronic surveillance",
+      "summary": "The state intercepts telephone and radio traffic in secret.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1914,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "surveillance.panopticon"
+      ],
+      "terms": [
+        "wiretap",
+        "wiretapping",
+        "signals intelligence"
+      ],
+      "markers": [
+        "conversations can be intercepted on the wire without anyone knowing"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Room 40, British Admiralty (1914); Olmstead v. United States, 277 U.S. 438 (1928)",
+          "note": "secret interception; wiretapping in law."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "surveillance.mass_data",
+      "label": "Mass data surveillance",
+      "summary": "Whole populations are monitored through the data their devices and transactions leave.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1988,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "surveillance.electronic"
+      ],
+      "terms": [
+        "mass surveillance",
+        "dataveillance",
+        "metadata collection"
+      ],
+      "markers": [
+        "everyone's data is collected first and searched later"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Roger Clarke, 'Information Technology and Dataveillance', CACM 31 (1988); the 2013 Snowden disclosures",
+          "note": "the term; the scale."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

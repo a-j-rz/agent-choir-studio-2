@@ -1,0 +1,104 @@
+{
+  "schema_version": "1",
+  "lineage_id": "mutual_aid",
+  "label": "Mutual aid",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "mutual_aid.eranos",
+      "label": "Friendly loans and burial clubs",
+      "summary": "Members pay into a club that lends to members and buries the dead.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "eranos",
+        "burial club"
+      ],
+      "markers": [
+        "neighbours insure one another"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Athenian eranos loans; Roman collegia tenuiorum",
+          "note": "mutual clubs."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "mutual_aid.friendly_society",
+      "label": "Friendly societies and cooperatives",
+      "summary": "Workers insure each other through friendly societies and own cooperatives together.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1793,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "mutual_aid.eranos"
+      ],
+      "terms": [
+        "friendly society",
+        "cooperative society"
+      ],
+      "markers": [
+        "working people organise their own insurance and trade"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Friendly Societies Act, 33 Geo. III c. 54 (1793); Rochdale Pioneers (1844)",
+          "note": "friendly societies; cooperatives."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "mutual_aid.mutual_aid",
+      "label": "Mutual aid as politics",
+      "summary": "Communities organise mutual aid as solidarity, outside and against the state.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1902,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "mutual_aid.friendly_society"
+      ],
+      "terms": [
+        "mutual-aid network"
+      ],
+      "markers": [
+        "solidarity, not charity"
+      ],
+      "hazards": [
+        "'Mutual aid' was earlier an ordinary phrase; Kropotkin made it a doctrine."
+      ],
+      "sources": [
+        {
+          "citation": "Peter Kropotkin, Mutual Aid: A Factor of Evolution (1902)",
+          "note": "the doctrine."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

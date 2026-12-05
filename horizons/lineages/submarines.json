@@ -1,0 +1,132 @@
+{
+  "schema_version": "1",
+  "lineage_id": "submarines",
+  "label": "Under the sea",
+  "lcc_class": "V",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "submarines.diving_bell",
+      "label": "The diving bell",
+      "summary": "Men work under water inside an inverted vessel of air.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -330,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "diving bell"
+      ],
+      "markers": [
+        "men can breathe beneath the sea"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "[Aristotle], Problemata XXXII.5",
+          "note": "the diving vessel."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "submarines.drebbel",
+      "label": "The submersible boat",
+      "summary": "A boat travels under water.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1620,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "submarines.diving_bell"
+      ],
+      "terms": [
+        "submersible",
+        "submarine boat"
+      ],
+      "markers": [
+        "a boat can sail beneath the surface"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Cornelis Drebbel's submersible on the Thames (c. 1620)",
+          "note": "the first navigable submarine."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "submarines.military",
+      "label": "The military submarine and torpedo",
+      "summary": "Submarines attack ships with torpedoes.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1864,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "submarines.drebbel"
+      ],
+      "terms": [
+        "submarine",
+        "Whitehead torpedo"
+      ],
+      "markers": [
+        "war can be fought from beneath the sea"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "H. L. Hunley sinks USS Housatonic (1864); Whitehead torpedo (1866)",
+          "note": "submarine warfare."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "submarines.uncrewed",
+      "label": "Uncrewed underwater vehicles",
+      "summary": "Robot vehicles explore and patrol under the sea without crews.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1957,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "submarines.military"
+      ],
+      "terms": [
+        "uncrewed underwater vehicle",
+        "underwater drone"
+      ],
+      "markers": [
+        "the deep sea is patrolled by machines"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "SPURV, University of Washington (1957)",
+          "note": "the first uncrewed underwater research vehicle."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

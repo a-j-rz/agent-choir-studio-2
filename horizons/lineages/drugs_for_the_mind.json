@@ -4,6 +4,12 @@
   "label": "Remedies that act on the mind",
   "lcc_class": "R",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "drugs_for_the_mind.hippocratic",
@@ -70,6 +76,40 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "drugs_for_the_mind.chemical",
+      "label": "Chemical remedies (Paracelsian)",
+      "summary": "Remedies are prepared by chemical operations from minerals and extracts, dosed as poisons are dosed.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1527,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "drugs_for_the_mind.galenic"
+      ],
+      "terms": [
+        "laudanum",
+        "iatrochemistry",
+        "spagyric"
+      ],
+      "markers": [
+        "the dose alone makes a thing a poison or a cure",
+        "a remedy is extracted and concentrated by chemistry"
+      ],
+      "hazards": [
+        "Opium itself is ancient (drugs_for_the_mind.galenic); the alcoholic tincture and the chemical method are what's new."
+      ],
+      "sources": [
+        {
+          "citation": "Paracelsus at Basel, 1527; A. G. Debus, The Chemical Philosophy (1977)",
+          "note": "iatrochemistry; laudanum, a name he gave."
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "drugs_for_the_mind.synthetic",

@@ -1,0 +1,167 @@
+{
+  "schema_version": "1",
+  "lineage_id": "labour_rights",
+  "label": "Workers and their rights",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "labour_rights.collegia",
+      "label": "Associations of craftsmen",
+      "summary": "Craftsmen form associations for worship, burial and fellowship.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -100,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "collegium",
+        "collegia"
+      ],
+      "markers": [
+        "men of one trade form a society"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Roman collegia; Lex Julia de collegiis (c. 21 BCE)",
+          "note": "craft associations."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "labour_rights.guild",
+      "label": "The craft guild",
+      "summary": "A guild regulates its trade: entry, standards, prices and members' welfare.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1100,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [
+        "labour_rights.collegia"
+      ],
+      "terms": [
+        "craft guild",
+        "craft guilds"
+      ],
+      "markers": [
+        "the trade governs itself"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Medieval craft guilds (12th c. onward); S. R. Epstein, 'Craft Guilds' (1998)",
+          "note": "guild regulation."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "labour_rights.trade_union",
+      "label": "Trade unions and collective bargaining",
+      "summary": "Workers combine to bargain collectively with employers; law begins to limit hours.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1824,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "labour_rights.guild"
+      ],
+      "terms": [
+        "trade union",
+        "trade unions",
+        "collective bargaining",
+        "factory act"
+      ],
+      "markers": [
+        "workers bargain together, not one by one"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Repeal of the Combination Acts (1824); Factory Act (1833); Beatrice Potter Webb, 'collective bargaining' (1891)",
+          "note": "unions; factory law."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "labour_rights.minimum_wage",
+      "label": "A legal minimum wage",
+      "summary": "The law fixes a minimum wage and arbitrates industrial disputes.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1894,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "labour_rights.trade_union"
+      ],
+      "terms": [
+        "minimum wage"
+      ],
+      "markers": [
+        "no worker may be paid below a legal floor"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "New Zealand Industrial Conciliation and Arbitration Act (1894)",
+          "note": "compulsory arbitration and wage fixing."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "labour_rights.employment_rights",
+      "label": "Employment rights",
+      "summary": "Employees hold legal rights against dismissal, discrimination and retaliation; firms manage 'human resources'.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1971,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "labour_rights.minimum_wage"
+      ],
+      "terms": [
+        "unfair dismissal",
+        "employment rights",
+        "human resources",
+        "whistleblower protection",
+        "parental leave"
+      ],
+      "markers": [
+        "a job carries legal protections"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "UK Industrial Relations Act (1971), unfair dismissal",
+          "note": "statutory employment protection."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

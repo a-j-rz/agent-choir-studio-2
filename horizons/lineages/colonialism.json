@@ -1,0 +1,172 @@
+{
+  "schema_version": "1",
+  "lineage_id": "colonialism",
+  "label": "Colonies and empire",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "colonialism.colony",
+      "label": "Founding colonies",
+      "summary": "A city sends out settlers to found a new city abroad.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -750,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "colony",
+        "colonists"
+      ],
+      "markers": [
+        "settlers carry their city to a new land"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Thucydides VI.3-5 on Greek colonies in Sicily",
+          "note": "apoikia."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "colonialism.discovery",
+      "label": "The right of discovery",
+      "summary": "Christian princes may claim lands of unbelievers they reach and subject their peoples.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1455,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "colonialism.colony"
+      ],
+      "terms": [
+        "Romanus Pontifex",
+        "Dum Diversas",
+        "Inter caetera"
+      ],
+      "markers": [
+        "lands of non-Christians may be claimed by those who find them"
+      ],
+      "hazards": [
+        "'Doctrine of discovery' is an 1823 coinage (Johnson v. M'Intosh), not a term of this sense."
+      ],
+      "sources": [
+        {
+          "citation": "Nicholas V, Dum Diversas (1452) and Romanus Pontifex (1455); Alexander VI, Inter caetera (1493)",
+          "note": "papal grants."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "colonialism.settler",
+      "label": "Settler plantations",
+      "summary": "Settlers take land deemed waste or unowned and plant colonies worked by forced labour.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1607,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "colonialism.discovery"
+      ],
+      "terms": [
+        "plantation colony",
+        "vacuum domicilium"
+      ],
+      "markers": [
+        "land not cultivated is free to take"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jamestown (1607); Locke, Second Treatise V (1689)",
+          "note": "plantation; the waste-land argument."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "colonialism.imperialism",
+      "label": "Imperialism",
+      "summary": "Powers divide whole continents into empires for markets, raw materials and prestige.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1884,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "colonialism.settler"
+      ],
+      "terms": [
+        "Scramble for Africa",
+        "Berlin Conference",
+        "terra nullius"
+      ],
+      "markers": [
+        "empire is a competition among nations"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Berlin Conference (1884-85)",
+          "note": "partition of Africa."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "colonialism.decolonization",
+      "label": "Decolonisation and Indigenous rights",
+      "summary": "Colonies win independence; colonialism's effects persist; Indigenous peoples hold collective rights.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1960,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "colonialism.imperialism"
+      ],
+      "terms": [
+        "decolonization",
+        "decolonisation",
+        "postcolonial",
+        "settler colonialism",
+        "Indigenous rights",
+        "free, prior and informed consent"
+      ],
+      "markers": [
+        "colonialism was a wrong whose effects persist",
+        "Indigenous peoples hold rights as peoples"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "UN General Assembly Res. 1514 (1960); UN Declaration on the Rights of Indigenous Peoples (2007)",
+          "note": "decolonisation; Indigenous rights."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

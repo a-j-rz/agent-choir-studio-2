@@ -4,6 +4,12 @@
   "label": "Energy",
   "lcc_class": "Q",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "energy.energeia",
@@ -40,6 +46,37 @@
         {
           "citation": "Aristotle, Metaphysics IX (Theta)",
           "note": "Energeia and dynamis: actuality and potentiality."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "energy.vis_viva",
+      "label": "Living force (vis viva)",
+      "summary": "The force of a moving body is measured by its mass times the square of its speed, and is conserved.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1686,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "energy.energeia"
+      ],
+      "terms": [
+        "vis viva"
+      ],
+      "markers": [
+        "the force of motion grows with the square of the speed"
+      ],
+      "hazards": [
+        "The concept dates from Leibniz's Brevis demonstratio (1686); the name vis viva from his Specimen dynamicum (1695). Not yet 'energy' as one quantity across forms (energy.physical, 1807)."
+      ],
+      "sources": [
+        {
+          "citation": "Leibniz, Brevis demonstratio, Acta Eruditorum (1686); Specimen dynamicum (1695)",
+          "note": "mv squared as the measure of force; the vis viva controversy."
         }
       ],
       "confidence": "high"

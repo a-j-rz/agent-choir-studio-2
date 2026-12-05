@@ -1,0 +1,139 @@
+{
+  "schema_version": "1",
+  "lineage_id": "cyber_security",
+  "label": "Securing information",
+  "lcc_class": "U",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "cyber_security.cipher",
+      "label": "Secret writing",
+      "summary": "Messages are hidden from enemies by ciphers.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "cipher",
+        "scytale"
+      ],
+      "markers": [
+        "a message can be made unreadable to all but the intended reader"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Plutarch, Lysander 19 (the scytale); Suetonius, Julius 56 (Caesar's cipher)",
+          "note": "ancient ciphers."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "cyber_security.computer_security",
+      "label": "Computer security",
+      "summary": "Computers holding valuable data must be protected from unauthorised access.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1970,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "cyber_security.cipher"
+      ],
+      "terms": [
+        "computer security",
+        "hacker",
+        "hackers"
+      ],
+      "markers": [
+        "someone can break into a computer from outside"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Willis Ware (ed.), Security Controls for Computer Systems (RAND, 1970)",
+          "note": "the Ware report."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "cyber_security.malware",
+      "label": "Malicious software",
+      "summary": "Programs can infect, spoof and corrupt other programs and data.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1983,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "cyber_security.computer_security"
+      ],
+      "terms": [
+        "computer virus",
+        "malware",
+        "spoofing"
+      ],
+      "markers": [
+        "software itself can be the attacker"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Fred Cohen, 'Computer Viruses' (1983/84)",
+          "note": "the term and demonstration."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "cyber_security.cyberwar",
+      "label": "Cyber conflict",
+      "summary": "States and criminals attack networks, infrastructure and weapons through cyberspace.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1993,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "cyber_security.malware"
+      ],
+      "terms": [
+        "cyberattack",
+        "cyber attack",
+        "cybersecurity",
+        "cyber security",
+        "cyberwar",
+        "cyber operations"
+      ],
+      "markers": [
+        "war can be waged through networks"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Arquilla and Ronfeldt, 'Cyberwar is Coming!', Comparative Strategy 12 (1993)",
+          "note": "cyberwar as a concept."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

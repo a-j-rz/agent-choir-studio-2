@@ -1,0 +1,138 @@
+{
+  "schema_version": "1",
+  "lineage_id": "democratic_representation",
+  "label": "Representation and elections",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "democratic_representation.assembly",
+      "label": "Citizens deciding in assembly",
+      "summary": "Citizens decide public matters by voting in assembly and choose some officers by election.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -508,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "assembly",
+        "vote",
+        "election"
+      ],
+      "markers": [
+        "the citizen body itself decides"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, Athenian Constitution 21-22, 43-44",
+          "note": "the Athenian assembly and elections."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "democratic_representation.parliament",
+      "label": "A parliament of the estates",
+      "summary": "The realm is represented by delegates of its estates, summoned to consent to taxes and laws.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1188,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "democratic_representation.assembly"
+      ],
+      "terms": [
+        "parliament",
+        "estates of the realm"
+      ],
+      "markers": [
+        "those who pay must consent through representatives"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Cortes of León (1188); Simon de Montfort's parliament (1265)",
+          "note": "early representative assemblies."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "democratic_representation.suffrage",
+      "label": "Universal suffrage and the secret ballot",
+      "summary": "Men, then all adults, elect representatives by a secret, equal vote.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1848,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "democratic_representation.parliament"
+      ],
+      "terms": [
+        "universal suffrage",
+        "secret ballot",
+        "proportional representation",
+        "manhood suffrage",
+        "ranked-choice voting"
+      ],
+      "markers": [
+        "every man's vote counts the same, cast in secret"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "French universal male suffrage (1848); Victorian secret ballot (1856); Thomas Hare (1859); New Zealand Electoral Act (1893)",
+          "note": "manhood suffrage, ballot, proportional representation, women's suffrage."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "democratic_representation.deliberative",
+      "label": "Deliberative and participatory democracy",
+      "summary": "Randomly chosen citizens deliberate on policy, and citizens allocate budgets directly.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1974,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "democratic_representation.suffrage"
+      ],
+      "terms": [
+        "citizens' assembly",
+        "participatory budgeting",
+        "deliberative democracy"
+      ],
+      "markers": [
+        "ordinary citizens, chosen by lot, can deliberate on policy"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ned Crosby's citizens' jury (1974); Porto Alegre participatory budgeting (1989); British Columbia Citizens' Assembly (2004)",
+          "note": "deliberation by lot; participatory budgets."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

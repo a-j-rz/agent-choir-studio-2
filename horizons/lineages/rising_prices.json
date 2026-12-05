@@ -4,6 +4,12 @@
   "label": "Rising prices",
   "lcc_class": "H",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "rising_prices.debasement",
@@ -120,6 +126,39 @@
         {
           "citation": "Jean Bodin, Reply to Malestroit (1568); David Hume, 'Of Money' (1752)",
           "note": "Prices follow the quantity of money."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "rising_prices.currency_inflation",
+      "label": "Inflation of the currency",
+      "summary": "Issuing too much paper money swells the currency beyond its metal backing and raises prices.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1838,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "rising_prices.quantity_theory"
+      ],
+      "terms": [
+        "currency inflation",
+        "inflation of the currency",
+        "paper currency"
+      ],
+      "markers": [
+        "over-issue of paper money swells the currency and depreciates it"
+      ],
+      "hazards": [
+        "The OED's first economic 'inflation' is 1838 (an American use); a 1821 English footnote antedates it. Not yet a measured annual rate (rising_prices.inflation, 1919). Bare 'inflation' stays excluded."
+      ],
+      "sources": [
+        {
+          "citation": "OED, 'inflation' sense 6 (first quotation 1838); Webster (1864): 'an undue expansion or increase from over-issue'",
+          "note": "currency inflation as over-issue."
         }
       ],
       "confidence": "high"

@@ -4,6 +4,12 @@
   "label": "Price and value",
   "lcc_class": "H",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "price_and_value.classical",
@@ -71,6 +77,38 @@
         {
           "citation": "Thomas Aquinas, Summa Theologiae II–II q. 77",
           "note": "Fraud in buying and selling."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "price_and_value.quantity_and_vent",
+      "label": "Price set by quantity against vent",
+      "summary": "A thing's market price rises or falls with its quantity in proportion to its vent (its sale).",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1691,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "price_and_value.classical"
+      ],
+      "terms": [
+        "quantity and vent",
+        "proportion to the vent"
+      ],
+      "markers": [
+        "price follows the proportion of a commodity's quantity to its sale"
+      ],
+      "hazards": [
+        "A precursor of supply and demand (price_and_value.smithian, 1776), without the invisible hand."
+      ],
+      "sources": [
+        {
+          "citation": "Locke, Some Considerations of the Consequences of the Lowering of Interest (1691)",
+          "note": "'the proportion of their quantity to the vent'."
         }
       ],
       "confidence": "high"

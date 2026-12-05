@@ -1,0 +1,136 @@
+{
+  "schema_version": "1",
+  "lineage_id": "health_care_systems",
+  "label": "Organised health care",
+  "lcc_class": "R",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "health_care_systems.public_physician",
+      "label": "The public physician",
+      "summary": "A city pays a physician from public funds to treat its citizens.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -500,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "public physician"
+      ],
+      "markers": [
+        "the city provides a doctor"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Herodotus III.131 (Democedes, public physician at Aegina and Athens)",
+          "note": "demosios iatros."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "health_care_systems.hospital",
+      "label": "The hospital",
+      "summary": "Charitable houses care for the sick poor as a work of mercy.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 390,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "health_care_systems.public_physician"
+      ],
+      "terms": [
+        "infirmary",
+        "nosocomium"
+      ],
+      "markers": [
+        "the sick are cared for in an institution"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jerome, Epistle 77 (Fabiola's nosocomium, Rome, c. 390); Horden, Hospitals and Healing (2008)",
+          "note": "the hospital in the Latin West."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "health_care_systems.public_health",
+      "label": "Public health",
+      "summary": "The state improves health by sanitation and law across a whole population.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1848,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "health_care_systems.hospital"
+      ],
+      "terms": [
+        "public health",
+        "sanitary reform",
+        "Public Health Act"
+      ],
+      "markers": [
+        "health is a matter for government"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Edwin Chadwick, Report on the Sanitary Condition (1842); Public Health Act (1848)",
+          "note": "public health."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "health_care_systems.national_health",
+      "label": "Health systems for all",
+      "summary": "Health care is a right provided to everyone through a national system, primary care and essential medicines.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1948,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "health_care_systems.public_health"
+      ],
+      "terms": [
+        "National Health Service",
+        "primary health care",
+        "essential medicines",
+        "health system",
+        "telemedicine"
+      ],
+      "markers": [
+        "everyone is entitled to health care"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "NHS (1948); Alma-Ata Declaration (1978); WHO Essential Medicines List (1977)",
+          "note": "universal systems; primary care."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

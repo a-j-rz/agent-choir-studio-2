@@ -1,0 +1,134 @@
+{
+  "schema_version": "1",
+  "lineage_id": "language_preservation",
+  "label": "Keeping a language alive",
+  "lcc_class": "P",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "language_preservation.atticism",
+      "label": "Preserving the pure tongue",
+      "summary": "Writers keep to the classical form of the language against change.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -50,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Atticism"
+      ],
+      "markers": [
+        "the old form of the language is the right one"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Dionysius of Halicarnassus, On the Ancient Orators (c. 30 BCE)",
+          "note": "Atticism."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "language_preservation.academy",
+      "label": "Language academies",
+      "summary": "An academy fixes and guards the national language by dictionary.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1612,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "language_preservation.atticism"
+      ],
+      "terms": [
+        "Académie française",
+        "Accademia della Crusca"
+      ],
+      "markers": [
+        "a language can be regulated"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Accademia della Crusca (1583), Vocabolario (1612); Académie française (1635)",
+          "note": "academies and dictionaries."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "language_preservation.revival",
+      "label": "Language revival",
+      "summary": "A nation revives its ancestral language as a living speech.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1881,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "language_preservation.academy"
+      ],
+      "terms": [
+        "language revival",
+        "Gaelic League"
+      ],
+      "markers": [
+        "a dying language can be brought back"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Eliezer Ben-Yehuda's Hebrew revival (1881); Gaelic League (1893)",
+          "note": "revival."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "language_preservation.revitalization",
+      "label": "Endangered language revitalisation",
+      "summary": "Endangered and heritage languages are documented and revitalised by their communities.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1992,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "language_preservation.revival"
+      ],
+      "terms": [
+        "endangered language",
+        "language revitalization",
+        "language revitalisation",
+        "heritage language"
+      ],
+      "markers": [
+        "every language lost is a loss to all"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ken Hale et al., 'Endangered Languages', Language 68 (1992)",
+          "note": "endangered languages."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

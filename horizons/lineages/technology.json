@@ -1,0 +1,164 @@
+{
+  "schema_version": "1",
+  "lineage_id": "technology",
+  "label": "Technology",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "technology.techne",
+      "label": "Craft knowledge",
+      "summary": "Techne is the craftsman's knowledge of how to make.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "craft",
+        "techne"
+      ],
+      "markers": [
+        "making is a kind of knowing"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, Nicomachean Ethics VI.4",
+          "note": "techne."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "technology.mechanical_arts",
+      "label": "The mechanical arts",
+      "summary": "The mechanical arts remedy human weakness and belong to learning.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1120,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "technology.techne"
+      ],
+      "terms": [
+        "artes mechanicae"
+      ],
+      "markers": [
+        "practical arts are part of knowledge"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hugh of St Victor, Didascalicon II (c. 1120)",
+          "note": "the seven mechanical arts."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "technology.useful_knowledge",
+      "label": "Knowledge as power over nature",
+      "summary": "Science should be pursued for useful works that relieve man's estate.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1605,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "technology.mechanical_arts"
+      ],
+      "terms": [
+        "relief of man's estate"
+      ],
+      "markers": [
+        "knowledge is for power over nature"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Francis Bacon, The Advancement of Learning (1605), Book I; Novum Organum (1620)",
+          "note": "the relief of man's estate; knowledge and power."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "technology.technology",
+      "label": "Technology as applied science",
+      "summary": "Technology is the systematic application of science to industry.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1829,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "technology.useful_knowledge"
+      ],
+      "terms": [
+        "technology",
+        "technological"
+      ],
+      "markers": [
+        "science, applied, transforms production"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jacob Bigelow, Elements of Technology (1829)",
+          "note": "the English word in this sense."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "technology.governed_technology",
+      "label": "Technology as a force to be governed",
+      "summary": "Technologies are dual-use, deployed in stages and assessed for social impact by independent bodies.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1972,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "technology.technology"
+      ],
+      "terms": [
+        "technology assessment",
+        "dual-use",
+        "emerging technology",
+        "tech companies",
+        "responsible innovation"
+      ],
+      "markers": [
+        "new technology must be assessed before it is deployed"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Office of Technology Assessment (1972)",
+          "note": "technology assessment."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

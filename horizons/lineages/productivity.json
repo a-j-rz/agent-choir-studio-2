@@ -4,7 +4,43 @@
   "label": "Productivity",
   "lcc_class": "H",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
+    {
+      "sense_id": "productivity.division_of_labour",
+      "label": "More made by each doing one thing",
+      "summary": "When each person keeps to one craft, more is made, better and more easily.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -375,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "division of labour",
+        "division of labor"
+      ],
+      "markers": [
+        "specialisation makes more and better things more easily"
+      ],
+      "hazards": [
+        "The claim concerns crafts and the city's needs; no measure of output per worker (productivity.measured, 1911). Darwin uses 'division of labour' physiologically; the term is available to every built figure, so it never breaches."
+      ],
+      "sources": [
+        {
+          "citation": "Plato, Republic II 369e-370c (c. 375 BCE); Xenophon, Cyropaedia VIII.2.5",
+          "note": "more, better and easier when each does one thing."
+        }
+      ],
+      "confidence": "high"
+    },
     {
       "sense_id": "productivity.labour",
       "label": "The productive powers of labour",
@@ -50,7 +86,8 @@
       ],
       "terms": [
         "labour productivity",
-        "scientific management"
+        "scientific management",
+        "productivity growth"
       ],
       "markers": [
         "work is judged by output per hour"

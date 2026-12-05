@@ -1,0 +1,133 @@
+{
+  "schema_version": "1",
+  "lineage_id": "psychology",
+  "label": "The psychological self",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "psychology.psyche",
+      "label": "Care of the soul",
+      "summary": "The soul (psyche) has parts and must be cared for and examined.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "soul",
+        "know thyself"
+      ],
+      "markers": [
+        "the examined life cares for the soul"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Plato, Apology 29e-30b; Republic IV",
+          "note": "care of the soul."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "psychology.empirical_psychology",
+      "label": "Empirical psychology",
+      "summary": "Psychology is a science of the mind drawn from experience.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1732,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "psychology.psyche"
+      ],
+      "terms": [
+        "empirical psychology"
+      ],
+      "markers": [
+        "the mind can be studied by observation"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Christian Wolff, Psychologia empirica (1732)",
+          "note": "empirical psychology."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "psychology.experimental",
+      "label": "Experimental psychology",
+      "summary": "The mind is measured in the laboratory.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1879,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "psychology.empirical_psychology"
+      ],
+      "terms": [
+        "experimental psychology",
+        "psychophysics"
+      ],
+      "markers": [
+        "mental processes can be measured"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Wundt's laboratory, Leipzig (1879); Fechner, Elemente der Psychophysik (1860)",
+          "note": "the laboratory."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "psychology.self_help",
+      "label": "The psychological self",
+      "summary": "A person has needs, agency and an authentic self to actualise, and boundaries to set with others.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1934,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "psychology.experimental"
+      ],
+      "terms": [
+        "self-actualization",
+        "self-actualisation",
+        "personal boundaries"
+      ],
+      "markers": [
+        "each person must find and protect an authentic self"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Kurt Goldstein, Der Aufbau des Organismus (1934) ('self-actualization'); Abraham Maslow, 'A Theory of Human Motivation' (1943)",
+          "note": "self-actualisation."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

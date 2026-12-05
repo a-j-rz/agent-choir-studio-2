@@ -1,0 +1,140 @@
+{
+  "schema_version": "1",
+  "lineage_id": "welfare_state",
+  "label": "Public welfare",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "welfare_state.grain_dole",
+      "label": "The public grain dole",
+      "summary": "The state distributes grain cheaply or free to citizens.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -123,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "grain dole",
+        "corn dole"
+      ],
+      "markers": [
+        "the city feeds its poorer citizens"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Gaius Gracchus's lex frumentaria (123 BCE); the annona",
+          "note": "public grain."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "welfare_state.poor_law",
+      "label": "Parish poor relief",
+      "summary": "Each parish taxes its householders to relieve its own poor.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1601,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "welfare_state.grain_dole"
+      ],
+      "terms": [
+        "poor law",
+        "poor rate",
+        "overseers of the poor"
+      ],
+      "markers": [
+        "relief of the poor is a public duty paid by a rate"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Act for the Relief of the Poor, 43 Eliz. c. 2 (1601)",
+          "note": "the Elizabethan Poor Law."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "welfare_state.social_insurance",
+      "label": "Social insurance",
+      "summary": "Workers are insured by law against sickness, accident and old age.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1883,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "welfare_state.poor_law"
+      ],
+      "terms": [
+        "social insurance",
+        "old-age pension",
+        "sickness insurance"
+      ],
+      "markers": [
+        "the state insures workers against life's risks"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "German Health Insurance Act (1883), Accident (1884), Old Age (1889)",
+          "note": "Bismarck's social insurance."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "welfare_state.welfare_state",
+      "label": "The welfare state",
+      "summary": "The state guarantees citizens income, health care and security from cradle to grave.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1942,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "welfare_state.social_insurance"
+      ],
+      "terms": [
+        "welfare state",
+        "Beveridge Report",
+        "Social Security Act",
+        "unemployment insurance",
+        "universal health coverage",
+        "means-tested",
+        "tax credit"
+      ],
+      "markers": [
+        "every citizen is guaranteed a minimum by the state"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Archbishop William Temple, 'welfare state' (1941); Beveridge Report (1942); US Social Security Act (1935)",
+          "note": "the welfare state."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

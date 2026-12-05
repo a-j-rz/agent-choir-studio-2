@@ -4,6 +4,12 @@
   "label": "Stress",
   "lcc_class": "R",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "stress.perturbation",
@@ -28,6 +34,38 @@
         {
           "citation": "Cicero, Tusculan Disputations IV.11–14",
           "note": "Perturbationes animi: the Stoic classification of passions."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "stress.neurasthenia",
+      "label": "Nervous exhaustion from modern life",
+      "summary": "The pace and pressure of modern civilisation exhaust the nerves, causing fatigue, worry and ill health.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1869,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "stress.perturbation"
+      ],
+      "terms": [
+        "neurasthenia",
+        "nervous exhaustion"
+      ],
+      "markers": [
+        "modern life wears out the nervous system"
+      ],
+      "hazards": [
+        "A disease of the nerves, not yet a general bodily response to any demand (stress.physiological, 1936)."
+      ],
+      "sources": [
+        {
+          "citation": "George M. Beard, 'Neurasthenia, or Nervous Exhaustion', Boston Medical and Surgical Journal (1869); American Nervousness (1881)",
+          "note": "the diagnosis and its cause in modern civilisation."
         }
       ],
       "confidence": "high"
@@ -83,7 +121,8 @@
       "terms": [
         "stress management",
         "coping strategies",
-        "burnout"
+        "burnout",
+        "emotion regulation"
       ],
       "markers": [
         "stress can be reduced with techniques taught by professionals"

@@ -1,0 +1,145 @@
+{
+  "schema_version": "1",
+  "lineage_id": "statistical_evidence",
+  "label": "Statistical evidence",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "statistical_evidence.probability",
+      "label": "The calculus of chance",
+      "summary": "Chance can be calculated; deaths and births counted give knowledge of a population.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1654,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "calculus of probabilities",
+        "political arithmetic",
+        "bills of mortality"
+      ],
+      "markers": [
+        "numbers of births and deaths reveal laws"
+      ],
+      "hazards": [
+        "Bare 'probability' is not a term: in translation it renders the ancient eikos (likelihood)."
+      ],
+      "sources": [
+        {
+          "citation": "Pascal-Fermat correspondence (1654); John Graunt, Observations on the Bills of Mortality (1662)",
+          "note": "probability; demographic counting."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "statistical_evidence.statistics",
+      "label": "Statistics and the average man",
+      "summary": "Mass observation shows regularities: averages, error curves, social statistics.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1835,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "statistical_evidence.probability"
+      ],
+      "terms": [
+        "statistics",
+        "statistical"
+      ],
+      "markers": [
+        "society obeys statistical laws"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Adolphe Quetelet, Sur l'homme (1835)",
+          "note": "social statistics."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "statistical_evidence.sampling",
+      "label": "Sampling and controlled trials",
+      "summary": "A random sample or a randomised trial gives reliable knowledge of the whole.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1935,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [
+        "statistical_evidence.statistics"
+      ],
+      "terms": [
+        "random sample",
+        "randomized controlled trial",
+        "randomised controlled trial",
+        "opinion poll",
+        "placebo-controlled",
+        "statistical significance"
+      ],
+      "markers": [
+        "chance allocation makes a fair test"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "R. A. Fisher, The Design of Experiments (1935); MRC streptomycin trial (1948); Gallup (1936)",
+          "note": "randomisation; polling."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "statistical_evidence.evidence_based",
+      "label": "Evidence-based practice",
+      "summary": "Decisions should rest on systematic reviews of the best research, weighed by measures of effect.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1991,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "statistical_evidence.sampling"
+      ],
+      "terms": [
+        "evidence-based",
+        "systematic review",
+        "meta-analysis",
+        "relative risk",
+        "absolute risk",
+        "number needed to treat",
+        "overdiagnosis"
+      ],
+      "markers": [
+        "practice should follow the systematic weight of evidence"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Gordon Guyatt, 'Evidence-Based Medicine', ACP Journal Club (1991); Cochrane Collaboration (1993)",
+          "note": "EBM."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

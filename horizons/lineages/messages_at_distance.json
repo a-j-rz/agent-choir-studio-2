@@ -4,6 +4,12 @@
   "label": "Sending messages over distance",
   "lcc_class": "T",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "messages_at_distance.courier_and_signal",
@@ -185,7 +191,13 @@
         "online platform",
         "digital platform",
         "digital tools",
-        "digital spaces"
+        "digital spaces",
+        "website",
+        "world wide web",
+        "hyperlink",
+        "broadband",
+        "wifi",
+        "content moderation"
       ],
       "markers": [
         "work, friendship and meeting happen through a network of computers"

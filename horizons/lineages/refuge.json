@@ -4,6 +4,12 @@
   "label": "Refuge and displacement",
   "lcc_class": "J",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "refuge.sanctuary",

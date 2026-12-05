@@ -4,6 +4,12 @@
   "label": "Climate",
   "lcc_class": "Q",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "climate.regional",
@@ -85,7 +91,10 @@
       "terms": [
         "global warming",
         "carbon emissions",
-        "greenhouse gas emissions"
+        "greenhouse gas emissions",
+        "climate risk",
+        "anthropogenic climate change",
+        "human-caused climate change"
       ],
       "markers": [
         "human burning of fuel is warming the whole planet"
@@ -124,7 +133,12 @@
         "climate adaptation",
         "loss and damage",
         "climate finance",
-        "climate impacts"
+        "climate impacts",
+        "energy transition",
+        "net zero",
+        "polluter pays",
+        "carbon pricing",
+        "climate action"
       ],
       "markers": [
         "wealthy nations owe help to those harmed by a changing climate"

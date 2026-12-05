@@ -1,0 +1,107 @@
+{
+  "schema_version": "1",
+  "lineage_id": "remote_sensing",
+  "label": "Seeing at a distance",
+  "lcc_class": "G",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "remote_sensing.telescope",
+      "label": "The telescope",
+      "summary": "Distant things are seen magnified through lenses.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1608,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "telescope",
+        "spyglass"
+      ],
+      "markers": [
+        "instruments extend sight"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Lipperhey's patent application (1608); Galileo (1609)",
+          "note": "the telescope."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "remote_sensing.aerial",
+      "label": "Aerial photography",
+      "summary": "The land is photographed from above.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1858,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "remote_sensing.telescope"
+      ],
+      "terms": [
+        "aerial photograph",
+        "aerial photography"
+      ],
+      "markers": [
+        "the earth can be seen from above"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nadar's balloon photographs (1858)",
+          "note": "aerial photography."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "remote_sensing.radar_sonar",
+      "label": "Radar, sonar and satellites",
+      "summary": "Radio and sound waves and orbiting satellites detect ships, aircraft and the sea from afar.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1915,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "remote_sensing.aerial"
+      ],
+      "terms": [
+        "radar",
+        "sonar",
+        "hydrophone",
+        "satellite imagery",
+        "remote sensing",
+        "sensor network"
+      ],
+      "markers": [
+        "what cannot be seen can be detected"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hydrophones (1915); radar (Watson-Watt, 1935); Explorer 6 (1959) and TIROS-1 (1960)",
+          "note": "acoustic detection; radar; satellite images."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": "1",
+  "lineage_id": "automation",
+  "label": "Machines that replace work",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "automation.water_mill",
+      "label": "The mill that frees the grinder",
+      "summary": "A water-driven mill does work that slaves once did by hand.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -10,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "water mill"
+      ],
+      "markers": [
+        "a machine can lift labour from people"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Antipater of Thessalonica, Greek Anthology IX.418 (c. 20 BCE-10 CE)",
+          "note": "the mill-girls freed by the water mill."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "automation.labour_saving",
+      "label": "Machines that take work away",
+      "summary": "A labour-saving machine may throw workers into idleness and poverty.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1589,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "automation.water_mill"
+      ],
+      "terms": [
+        "stocking frame",
+        "labour-saving machine"
+      ],
+      "markers": [
+        "the ruler fears machines will leave the poor without work"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "William Lee's stocking frame (1589), refused a patent by Elizabeth I",
+          "note": "fear of displaced labour."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "automation.factory",
+      "label": "The self-acting factory",
+      "summary": "Self-acting machinery in factories does the skilled work; men tend machines.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1811,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "automation.labour_saving"
+      ],
+      "terms": [
+        "self-acting",
+        "factory system",
+        "Luddite",
+        "machinery question"
+      ],
+      "markers": [
+        "machines, not hands, make the goods"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "The Luddite risings (1811); Andrew Ure, The Philosophy of Manufactures (1835)",
+          "note": "machine-breaking; the factory system."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "automation.automation",
+      "label": "Automation",
+      "summary": "Whole processes run under automatic control with little human intervention.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1947,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "automation.factory"
+      ],
+      "terms": [
+        "automation",
+        "automated",
+        "robot",
+        "robots",
+        "robotics"
+      ],
+      "markers": [
+        "machines run the process; people supervise"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ford Motor Company 'Automation Department' (1947); Karel Čapek, R.U.R. (1920)",
+          "note": "the word; robot."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "automation.autonomous",
+      "label": "Autonomous machines",
+      "summary": "Vehicles and weapons sense, decide and act without a human operator.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2004,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "automation.automation"
+      ],
+      "terms": [
+        "autonomous vehicle",
+        "self-driving",
+        "uncrewed",
+        "unmanned vehicle",
+        "autonomous weapon",
+        "military drone",
+        "unmanned aerial vehicle"
+      ],
+      "markers": [
+        "a machine can choose its own path or target"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "DARPA Grand Challenge (2004)",
+          "note": "autonomous vehicles in the open."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

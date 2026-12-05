@@ -1,0 +1,164 @@
+{
+  "schema_version": "1",
+  "lineage_id": "public_education",
+  "label": "Schooling",
+  "lcc_class": "L",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "public_education.paideia",
+      "label": "Education of citizens",
+      "summary": "Citizens' sons are educated by teachers in letters, music and gymnastics.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "schoolmaster"
+      ],
+      "markers": [
+        "the city's youth must be educated"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Plato, Protagoras 325c-326e",
+          "note": "Athenian education."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_education.university",
+      "label": "The university",
+      "summary": "Masters and students form a corporation granting degrees.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1088,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_education.paideia"
+      ],
+      "terms": [
+        "university",
+        "universities"
+      ],
+      "markers": [
+        "learning is organised in a chartered corporation"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "University of Bologna (1088, traditional date)",
+          "note": "the university."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_education.compulsory",
+      "label": "Compulsory schooling",
+      "summary": "Every child must be taught to read, by law.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1642,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_education.university"
+      ],
+      "terms": [
+        "compulsory schooling"
+      ],
+      "markers": [
+        "the law obliges every child to be schooled"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Massachusetts law of 1642; 'Old Deluder Satan' Act (1647)",
+          "note": "parents answerable for children's reading; town schools."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_education.public_system",
+      "label": "A national system of public schools",
+      "summary": "The state provides free elementary schools for all and kindergartens for the youngest.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1840,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_education.compulsory"
+      ],
+      "terms": [
+        "kindergarten",
+        "common school",
+        "elementary education act"
+      ],
+      "markers": [
+        "schooling is a public service"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Fröbel names the Kindergarten (1840); Horace Mann's common schools (1837); Elementary Education Act (1870)",
+          "note": "public systems."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_education.entitlement",
+      "label": "Education as a right for all",
+      "summary": "Education is a universal right: inclusive, funded by need, supported by meals and counselling.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1948,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_education.public_system"
+      ],
+      "terms": [
+        "right to education",
+        "school meals",
+        "special educational needs",
+        "early childhood education"
+      ],
+      "markers": [
+        "every child, whatever their needs, is entitled to schooling"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Universal Declaration of Human Rights Art. 26 (1948); Salamanca Statement (1994)",
+          "note": "right; inclusion."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

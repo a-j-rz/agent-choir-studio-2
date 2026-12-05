@@ -4,6 +4,12 @@
   "label": "Help in an emergency",
   "lcc_class": "H",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "emergency_help.vigiles",
@@ -121,6 +127,37 @@
         {
           "citation": "The Samaritans, founded in London, 1953",
           "note": "First telephone crisis service."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "emergency_help.disaster_risk",
+      "label": "Disaster risk management",
+      "summary": "Hazards are mapped and disasters planned for by a standing emergency-management system.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1979,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "emergency_help.emergency_number"
+      ],
+      "terms": [
+        "emergency management",
+        "disaster risk reduction",
+        "hazard map"
+      ],
+      "markers": [
+        "disasters are prepared for before they happen"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Federal Emergency Management Agency (1979); Hyogo Framework for Action (2005)",
+          "note": "emergency management; disaster risk reduction."
         }
       ],
       "confidence": "high"

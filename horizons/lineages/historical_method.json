@@ -1,0 +1,137 @@
+{
+  "schema_version": "1",
+  "lineage_id": "historical_method",
+  "label": "Historical method",
+  "lcc_class": "D",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "historical_method.inquiry",
+      "label": "History as inquiry",
+      "summary": "History is inquiry into events from witnesses and evidence, judged for reliability.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -430,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "inquiry",
+        "eyewitness"
+      ],
+      "markers": [
+        "accounts must be tested against evidence"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Thucydides I.20-22; Herodotus I.1",
+          "note": "historie."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "historical_method.diplomatics",
+      "label": "Criticism of documents",
+      "summary": "Documents can be tested for authenticity by script, form and seal.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1681,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "historical_method.inquiry"
+      ],
+      "terms": [
+        "diplomatics",
+        "palaeography",
+        "paleography"
+      ],
+      "markers": [
+        "a charter's script and form reveal forgery"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jean Mabillon, De re diplomatica (1681); Montfaucon, Palaeographia Graeca (1708)",
+          "note": "diplomatics; palaeography."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "historical_method.source_criticism",
+      "label": "Source-critical history and archaeology",
+      "summary": "History is written from archives by source criticism; material remains are dated by system.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1824,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "historical_method.diplomatics"
+      ],
+      "terms": [
+        "source criticism",
+        "primary sources",
+        "three-age system",
+        "archaeology"
+      ],
+      "markers": [
+        "history rests on primary sources and material evidence"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Leopold von Ranke (1824); C. J. Thomsen's three-age system (1836)",
+          "note": "source criticism; archaeology."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "historical_method.oral_history",
+      "label": "Oral and social history",
+      "summary": "The lives of ordinary people are recovered from recorded testimony and everyday evidence.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1948,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "historical_method.source_criticism"
+      ],
+      "terms": [
+        "oral history",
+        "history from below",
+        "social history"
+      ],
+      "markers": [
+        "ordinary voices are historical evidence"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Allan Nevins, Columbia oral history office (1948); E. P. Thompson (1966)",
+          "note": "oral history; history from below."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

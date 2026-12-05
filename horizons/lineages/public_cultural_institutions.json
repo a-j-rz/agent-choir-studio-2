@@ -1,0 +1,137 @@
+{
+  "schema_version": "1",
+  "lineage_id": "public_cultural_institutions",
+  "label": "Public museums, parks and libraries",
+  "lcc_class": "A",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "public_cultural_institutions.mouseion",
+      "label": "Shrine of the Muses and picture hall",
+      "summary": "Collections of learning and painting are kept in sanctuaries and halls.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -290,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Mouseion",
+        "picture gallery"
+      ],
+      "markers": [
+        "works are kept and shown in a sacred hall"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ptolemy I's Mouseion, Alexandria (c. 290 BCE); Pausanias I.22 (the Pinakotheke)",
+          "note": "Mouseion; picture hall."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_cultural_institutions.public_museum",
+      "label": "The public museum",
+      "summary": "Collections are opened to the public in a museum.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1671,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_cultural_institutions.mouseion"
+      ],
+      "terms": [
+        "public museum",
+        "cabinet of curiosities"
+      ],
+      "markers": [
+        "anyone may see the collection"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Amerbach Cabinet, Basel, opened to the public (1671); Ashmolean Museum (1683)",
+          "note": "the first public museums."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_cultural_institutions.national",
+      "label": "National museums, galleries, parks and libraries",
+      "summary": "The nation provides museums, galleries, parks and free libraries for all.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1793,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_cultural_institutions.public_museum"
+      ],
+      "terms": [
+        "national gallery",
+        "public library",
+        "public park",
+        "free library"
+      ],
+      "markers": [
+        "culture and recreation are public goods"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Louvre opened (1793); Birkenhead Park (1847); Public Libraries Act (1850)",
+          "note": "national provision."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_cultural_institutions.cultural_policy",
+      "label": "Cultural policy and participation",
+      "summary": "Governments fund the arts and measure and widen cultural participation.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1946,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_cultural_institutions.national"
+      ],
+      "terms": [
+        "arts council",
+        "cultural policy",
+        "cultural participation",
+        "outreach programme"
+      ],
+      "markers": [
+        "the state funds culture for all"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Arts Council of Great Britain (1946)",
+          "note": "cultural policy."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

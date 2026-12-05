@@ -4,6 +4,12 @@
   "label": "Owning and trading shares",
   "lcc_class": "H",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "trading_shares.tax_farming",
@@ -65,6 +71,38 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "sense_id": "trading_shares.mill_shares",
+      "label": "Transferable shares in a mill company",
+      "summary": "Townspeople hold shares in a mill company, sell them freely, and take dividends from its profits.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1372,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "trading_shares.publicani"
+      ],
+      "terms": [
+        "uchaux",
+        "Bazacle"
+      ],
+      "markers": [
+        "shares in a lasting company are sold to strangers without the partners' consent"
+      ],
+      "hazards": [
+        "Dated cautiously by the Bazacle company's formal constitution (1372); share trading in the Toulouse mills is reported earlier, from about 1250."
+      ],
+      "sources": [
+        {
+          "citation": "G. Sicard, Aux origines des sociétés anonymes: les moulins de Toulouse au Moyen Âge (1953); Le Bris, Goetzmann and Pouget, NBER w20199 (2014)",
+          "note": "the Bazacle company, 1372-1946."
+        }
+      ],
+      "confidence": "high"
     },
     {
       "sense_id": "trading_shares.joint_stock",

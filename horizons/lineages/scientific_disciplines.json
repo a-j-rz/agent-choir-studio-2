@@ -1,0 +1,134 @@
+{
+  "schema_version": "1",
+  "lineage_id": "scientific_disciplines",
+  "label": "Science as an institution",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "scientific_disciplines.natural_inquiry",
+      "label": "Inquiry into nature",
+      "summary": "Philosophers inquire into the causes and order of nature.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -585,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "natural philosopher"
+      ],
+      "markers": [
+        "nature has knowable causes"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, Metaphysics I.3 (on Thales, c. 585 BCE)",
+          "note": "the physikoi."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "scientific_disciplines.royal_society",
+      "label": "Scientific societies and journals",
+      "summary": "Natural knowledge is tested by experiment and published in a society's journal.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1660,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "scientific_disciplines.natural_inquiry"
+      ],
+      "terms": [
+        "Royal Society",
+        "Philosophical Transactions"
+      ],
+      "markers": [
+        "claims are tested by experiment and published"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Royal Society (1660); Philosophical Transactions (1665)",
+          "note": "the society; the journal."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "scientific_disciplines.scientist",
+      "label": "The scientist",
+      "summary": "Science is a profession of specialists in distinct disciplines.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1833,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "scientific_disciplines.royal_society"
+      ],
+      "terms": [
+        "scientist",
+        "scientists"
+      ],
+      "markers": [
+        "science is a profession"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "William Whewell coins 'scientist' (1833-34)",
+          "note": "the word."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "scientific_disciplines.research_system",
+      "label": "Organised research and peer review",
+      "summary": "Science is funded research, judged by peer review, and must stay independent.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1945,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "scientific_disciplines.scientist"
+      ],
+      "terms": [
+        "peer review",
+        "peer-reviewed",
+        "research funding",
+        "scientific consensus"
+      ],
+      "markers": [
+        "science is organised, funded and peer-reviewed"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Vannevar Bush, Science, the Endless Frontier (1945)",
+          "note": "the research system."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

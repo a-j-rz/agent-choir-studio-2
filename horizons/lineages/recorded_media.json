@@ -1,0 +1,138 @@
+{
+  "schema_version": "1",
+  "lineage_id": "recorded_media",
+  "label": "Recording and reproducing",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "recorded_media.writing",
+      "label": "Writing as a record",
+      "summary": "Writing fixes speech so it can be read later, though it cannot answer back.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -370,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "written word"
+      ],
+      "markers": [
+        "words can be fixed and read in another's absence"
+      ],
+      "hazards": [
+        "Plato's own Phaedrus (274c-277a) is the locus."
+      ],
+      "sources": [
+        {
+          "citation": "Plato, Phaedrus 274c-277a",
+          "note": "writing as memory's aid."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "recorded_media.printing",
+      "label": "Printing",
+      "summary": "Texts and pictures are reproduced in identical copies by the press.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1450,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "recorded_media.writing"
+      ],
+      "terms": [
+        "printing press",
+        "printed book"
+      ],
+      "markers": [
+        "a text can be copied exactly a thousand times"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Gutenberg's press, Mainz (c. 1450)",
+          "note": "printing."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "recorded_media.photo_phono",
+      "label": "Photograph and phonograph",
+      "summary": "Light and sound themselves are recorded and reproduced by machine.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1839,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "recorded_media.printing"
+      ],
+      "terms": [
+        "photograph",
+        "photography",
+        "phonograph",
+        "gramophone"
+      ],
+      "markers": [
+        "a machine can record what is seen and heard"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Daguerre (1839); Edison's phonograph (1877)",
+          "note": "photography; sound recording."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "recorded_media.recorded_culture",
+      "label": "Recorded and digital media",
+      "summary": "Music and film are recorded, broadcast and streamed; recordings are curated and shared digitally.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1895,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "recorded_media.photo_phono"
+      ],
+      "terms": [
+        "motion picture",
+        "audio recording",
+        "podcast",
+        "playlist"
+      ],
+      "markers": [
+        "culture is consumed mostly as recordings"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Lumière Cinématographe (December 1895); the long-playing record (1948); podcasting (2004)",
+          "note": "film; records; podcasts."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

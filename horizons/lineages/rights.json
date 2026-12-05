@@ -1,0 +1,169 @@
+{
+  "schema_version": "1",
+  "lineage_id": "rights",
+  "label": "Rights and equality",
+  "lcc_class": "K",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "rights.equality_before_law",
+      "label": "Equality before the law",
+      "summary": "Citizens share equally in the law (isonomia); justice is owed by nature.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "isonomia",
+        "natural justice"
+      ],
+      "markers": [
+        "citizens are equal under the law"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Herodotus III.80 (isonomia); Cicero, De legibus I",
+          "note": "isonomia; natural law."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "rights.subjective_right",
+      "label": "Rights a person holds",
+      "summary": "A right (ius) is a power a person holds by natural law, not only what is just.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1200,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [
+        "rights.equality_before_law"
+      ],
+      "terms": [
+        "ius naturale"
+      ],
+      "markers": [
+        "a person has rights by nature"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Brian Tierney, The Idea of Natural Rights (1997), chs. 2-3: the canonists c. 1150-1200",
+          "note": "subjective natural rights."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "rights.natural_rights",
+      "label": "Inalienable natural rights",
+      "summary": "Every man has natural rights to life, liberty and property that government must protect.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1689,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "rights.subjective_right"
+      ],
+      "terms": [
+        "liberty of conscience"
+      ],
+      "markers": [
+        "government exists to protect rights men already have"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Locke, Second Treatise and Letter Concerning Toleration (1689)",
+          "note": "natural rights; conscience."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "rights.rights_of_man",
+      "label": "Declared rights of man and citizen",
+      "summary": "Rights are declared in founding law: speech, press, religion, due process.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1776,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "rights.natural_rights"
+      ],
+      "terms": [
+        "rights of man",
+        "bill of rights",
+        "civil liberties"
+      ],
+      "markers": [
+        "rights are written into the state's founding law"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Virginia Declaration of Rights (1776); Declaration of the Rights of Man and of the Citizen (1789); US Bill of Rights (1791)",
+          "note": "declared rights."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "rights.human_rights",
+      "label": "Universal human rights and non-discrimination",
+      "summary": "Every human being holds equal rights in international law; discrimination is unlawful.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1948,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "rights.rights_of_man"
+      ],
+      "terms": [
+        "Universal Declaration of Human Rights",
+        "human rights law",
+        "anti-discrimination",
+        "anti-discrimination law",
+        "minority rights",
+        "Civil Rights Act"
+      ],
+      "markers": [
+        "rights belong to every human being under international law",
+        "unequal treatment by group is unlawful"
+      ],
+      "hazards": [
+        "Bare 'human rights' is not a term: the phrase is older (19th-century abolitionists used it)."
+      ],
+      "sources": [
+        {
+          "citation": "Universal Declaration of Human Rights (1948); US Civil Rights Act (1964)",
+          "note": "universal rights; anti-discrimination."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

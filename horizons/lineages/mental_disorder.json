@@ -4,6 +4,12 @@
   "label": "Disorders of the mind",
   "lcc_class": "R",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "mental_disorder.humoral",
@@ -124,7 +130,9 @@
         "psychiatric",
         "psychiatry",
         "mental health professional",
-        "mental health condition"
+        "mental health condition",
+        "post-traumatic stress disorder",
+        "PTSD"
       ],
       "markers": [
         "excessive worry for months meets criteria for a diagnosable disorder",

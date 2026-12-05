@@ -1,0 +1,135 @@
+{
+  "schema_version": "1",
+  "lineage_id": "nation",
+  "label": "Nation and sovereignty",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "nation.people",
+      "label": "A people and its city",
+      "summary": "A people (ethnos) shares kin, speech and gods; a city governs itself.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "ethnos",
+        "kinsmen"
+      ],
+      "markers": [
+        "a people is bound by blood, language and gods"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Herodotus VIII.144",
+          "note": "Hellenic kinship, speech, gods and customs."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "nation.sovereignty",
+      "label": "Sovereignty",
+      "summary": "The state holds an absolute, perpetual power answerable to no other on earth.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1576,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "nation.people"
+      ],
+      "terms": [
+        "sovereign state",
+        "state sovereignty"
+      ],
+      "markers": [
+        "the state's power is supreme within its borders"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jean Bodin, Les six livres de la République (1576); Peace of Westphalia (1648)",
+          "note": "sovereignty; the state system."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "nation.nationalism",
+      "label": "Nationalism and the nation-state",
+      "summary": "Each nation, a people of shared language and history, should have its own state.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1798,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "nation.sovereignty"
+      ],
+      "terms": [
+        "nation-state",
+        "national identity",
+        "nationality principle"
+      ],
+      "markers": [
+        "the nation, not the dynasty, is the source of the state"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Augustin Barruel's 'nationalisme' (1798); Mazzini; J. G. Herder",
+          "note": "the word; the principle."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "nation.self_determination",
+      "label": "Self-determination of peoples",
+      "summary": "Every people has a right to choose its own political status, enforced by international order.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1918,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "nation.nationalism"
+      ],
+      "terms": [
+        "self-determination",
+        "national self-determination",
+        "international order"
+      ],
+      "markers": [
+        "peoples, not empires, decide their states"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Woodrow Wilson, address to Congress (11 Feb 1918); Lenin, 'The Right of Nations to Self-Determination' (1914); UN Charter Art. 1(2) (1945)",
+          "note": "self-determination."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

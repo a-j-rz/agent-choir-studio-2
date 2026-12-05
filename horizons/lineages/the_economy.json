@@ -1,0 +1,136 @@
+{
+  "schema_version": "1",
+  "lineage_id": "the_economy",
+  "label": "The economy",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "the_economy.oikonomia",
+      "label": "Household management",
+      "summary": "Economy is the management of a household's resources.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -370,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "household management"
+      ],
+      "markers": [
+        "economy is the art of running a household"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Xenophon, Oeconomicus (c. 370 BCE)",
+          "note": "oikonomia."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "the_economy.political_economy",
+      "label": "Political economy",
+      "summary": "The wealth of the state is to be managed like a great household.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1615,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "the_economy.oikonomia"
+      ],
+      "terms": [
+        "political economy",
+        "balance of trade"
+      ],
+      "markers": [
+        "the nation's wealth can be managed"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Antoine de Montchrestien, Traicté de l'oeconomie politique (1615)",
+          "note": "the phrase."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "the_economy.circular_flow",
+      "label": "The economy as a system",
+      "summary": "Production, spending and income circulate through the whole society as one system.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1758,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "the_economy.political_economy"
+      ],
+      "terms": [
+        "circular flow",
+        "Tableau économique"
+      ],
+      "markers": [
+        "the economy is a self-ordering whole"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "François Quesnay, Tableau économique (1758)",
+          "note": "the circular flow."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "the_economy.macroeconomy",
+      "label": "The national economy",
+      "summary": "'The economy' is a measured national aggregate (GDP) that governments steer; goods move through global supply chains.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1934,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "the_economy.circular_flow"
+      ],
+      "terms": [
+        "GDP",
+        "gross domestic product",
+        "macroeconomics",
+        "supply chain",
+        "supply chains",
+        "job market"
+      ],
+      "markers": [
+        "the economy is measured and managed as one number"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Simon Kuznets, National Income 1929-1932 (1934); Keynes, General Theory (1936)",
+          "note": "national accounts; macroeconomics."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

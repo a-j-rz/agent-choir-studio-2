@@ -1,0 +1,138 @@
+{
+  "schema_version": "1",
+  "lineage_id": "algorithmic_decisions",
+  "label": "Decisions by procedure",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "algorithmic_decisions.lot",
+      "label": "Decision by lot",
+      "summary": "Offices and verdicts are assigned by a procedure, not by a person's choice.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "by lot",
+        "allotment"
+      ],
+      "markers": [
+        "chance, not a man, decides who serves"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, Athenian Constitution 63-66; the kleroterion",
+          "note": "allotment of Athenian juries and offices."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "algorithmic_decisions.actuarial",
+      "label": "Decisions by statistical table",
+      "summary": "Risk and price are set from tables of past cases rather than judgement of the person.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1762,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "algorithmic_decisions.lot"
+      ],
+      "terms": [
+        "actuarial",
+        "life table"
+      ],
+      "markers": [
+        "a person is judged by the statistics of people like him"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Equitable Life Assurance Society (1762), premiums from mortality tables",
+          "note": "actuarial pricing."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "algorithmic_decisions.risk_score",
+      "label": "Predictive risk scores",
+      "summary": "A score computed from a person's data predicts their behaviour and decides their case.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1928,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "algorithmic_decisions.actuarial"
+      ],
+      "terms": [
+        "risk score",
+        "credit score",
+        "predictive model"
+      ],
+      "markers": [
+        "a number predicts what you will do"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "E. W. Burgess, parole prediction (1928); FICO score (1989)",
+          "note": "statistical prediction instruments."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "algorithmic_decisions.automated",
+      "label": "Automated decision-making",
+      "summary": "Decisions about people are made or recommended by software, raising questions of bias, oversight and appeal.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1990,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [
+        "algorithmic_decisions.risk_score"
+      ],
+      "terms": [
+        "automated decision-making",
+        "algorithmic bias",
+        "recommendation algorithm",
+        "human in the loop",
+        "automation bias"
+      ],
+      "markers": [
+        "a program, not a person, decides your case",
+        "algorithms can discriminate"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Friedman and Nissenbaum, 'Bias in Computer Systems', ACM TOIS 14 (1996); GDPR Art. 22 (2016)",
+          "note": "bias; the right not to be subject to automated decisions."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1",
+  "lineage_id": "ecology",
+  "label": "Ecology",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "ecology.economy_of_nature",
+      "label": "The economy of nature",
+      "summary": "Each creature has its place in an ordered balance of nature.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1749,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "economy of nature",
+        "balance of nature"
+      ],
+      "markers": [
+        "nature is a balanced household"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Linnaeus, Oeconomia naturae (1749)",
+          "note": "the economy of nature."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "ecology.ecology",
+      "label": "Ecology",
+      "summary": "The science of organisms' relations to their surroundings and each other.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1866,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "ecology.economy_of_nature"
+      ],
+      "terms": [
+        "ecology",
+        "ecological"
+      ],
+      "markers": [
+        "organisms must be studied in their web of relations"
+      ],
+      "hazards": [
+        "Darwin's 'entangled bank' is this sense's source."
+      ],
+      "sources": [
+        {
+          "citation": "Ernst Haeckel, Generelle Morphologie (1866)",
+          "note": "the word."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "ecology.ecosystem",
+      "label": "Ecosystems and biodiversity",
+      "summary": "Living communities and their physical setting form ecosystems; the variety of life is itself a value to protect.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1935,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "ecology.ecology"
+      ],
+      "terms": [
+        "ecosystem",
+        "ecosystems",
+        "biodiversity",
+        "habitat loss",
+        "ecological resilience"
+      ],
+      "markers": [
+        "ecosystems can collapse; biodiversity must be protected"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "A. G. Tansley, 'The Use and Abuse of Vegetational Concepts' (1935); E. O. Wilson (ed.), BioDiversity (1988)",
+          "note": "ecosystem; biodiversity."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "1",
+  "lineage_id": "accessibility_and_inclusion",
+  "label": "Disability and access",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "accessibility_and_inclusion.special_schools",
+      "label": "Schools for the blind and deaf",
+      "summary": "Blind and deaf people can be educated by special methods in special schools.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1760,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "school for the blind",
+        "deaf school"
+      ],
+      "markers": [
+        "disabled people can be taught"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Abbé de l'Épée's school for the deaf, Paris (c. 1760); Valentin Haüy's Institution for the blind (1784)",
+          "note": "special schools."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "accessibility_and_inclusion.disability_rights",
+      "label": "Disability rights and access",
+      "summary": "Disability is created by barriers; society must remove them and make reasonable accommodation.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1976,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "accessibility_and_inclusion.special_schools"
+      ],
+      "terms": [
+        "social model of disability",
+        "disability rights",
+        "reasonable accommodation",
+        "wheelchair accessible",
+        "universal design",
+        "inclusive education"
+      ],
+      "markers": [
+        "the barrier, not the impairment, disables"
+      ],
+      "hazards": [
+        "Bare 'accessibility' and 'access' are not terms: they stem to 'access', ordinary since antiquity.",
+        "'Social model of disability' (Oliver, 1983) and 'universal design' (Mace, 1985) name the 1976 conception later."
+      ],
+      "sources": [
+        {
+          "citation": "UPIAS, Fundamental Principles of Disability (1976); Americans with Disabilities Act (1990)",
+          "note": "the social model; access law."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

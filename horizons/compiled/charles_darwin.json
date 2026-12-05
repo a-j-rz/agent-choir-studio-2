@@ -2,6 +2,55 @@
   "available_stems": [
     {
       "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "abacus"
+      ],
+      "terms": [
+        "abacus"
+      ]
+    },
+    {
+      "lineages": [
+        "language_preservation"
+      ],
+      "stems": [
+        "académi",
+        "français"
+      ],
+      "terms": [
+        "académie française"
+      ]
+    },
+    {
+      "lineages": [
+        "language_preservation"
+      ],
+      "stems": [
+        "accademia",
+        "della",
+        "crusca"
+      ],
+      "terms": [
+        "accademia della crusca"
+      ]
+    },
+    {
+      "lineages": [
+        "attention"
+      ],
+      "stems": [
+        "act",
+        "of",
+        "attent"
+      ],
+      "terms": [
+        "act of attention"
+      ]
+    },
+    {
+      "lineages": [
         "energy"
       ],
       "stems": [
@@ -9,6 +58,87 @@
       ],
       "terms": [
         "activity"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "actuari"
+      ],
+      "terms": [
+        "actuarial"
+      ]
+    },
+    {
+      "lineages": [
+        "remote_sensing"
+      ],
+      "stems": [
+        "aerial",
+        "photograph"
+      ],
+      "terms": [
+        "aerial photograph"
+      ]
+    },
+    {
+      "lineages": [
+        "remote_sensing"
+      ],
+      "stems": [
+        "aerial",
+        "photographi"
+      ],
+      "terms": [
+        "aerial photography"
+      ]
+    },
+    {
+      "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "agricultur",
+        "improv"
+      ],
+      "terms": [
+        "agricultural improvement"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "algor"
+      ],
+      "terms": [
+        "algorism"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "alkali",
+        "act"
+      ],
+      "terms": [
+        "alkali act"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "allot"
+      ],
+      "terms": [
+        "allotment"
       ]
     },
     {
@@ -47,6 +177,100 @@
     },
     {
       "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "aqueduct"
+      ],
+      "terms": [
+        "aqueduct",
+        "aqueducts"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "arab",
+        "numer"
+      ],
+      "terms": [
+        "arabic numerals"
+      ]
+    },
+    {
+      "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "archaeolog"
+      ],
+      "terms": [
+        "archaeology"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "arithmet",
+        "machin"
+      ],
+      "terms": [
+        "arithmetical machine"
+      ]
+    },
+    {
+      "lineages": [
+        "technology"
+      ],
+      "stems": [
+        "art",
+        "mechanica"
+      ],
+      "terms": [
+        "artes mechanicae"
+      ]
+    },
+    {
+      "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "artifici",
+        "manur"
+      ],
+      "terms": [
+        "artificial manure"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "aryan",
+        "race"
+      ],
+      "terms": [
+        "aryan race"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "assembl"
+      ],
+      "terms": [
+        "assembly"
+      ]
+    },
+    {
+      "lineages": [
         "talking_cures"
       ],
       "stems": [
@@ -56,6 +280,19 @@
       ],
       "terms": [
         "assent to impressions"
+      ]
+    },
+    {
+      "lineages": [
+        "habit"
+      ],
+      "stems": [
+        "associ",
+        "of",
+        "idea"
+      ],
+      "terms": [
+        "association of ideas"
       ]
     },
     {
@@ -84,6 +321,40 @@
     },
     {
       "lineages": [
+        "language_preservation"
+      ],
+      "stems": [
+        "attic"
+      ],
+      "terms": [
+        "atticism"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "audit"
+      ],
+      "terms": [
+        "audit"
+      ]
+    },
+    {
+      "lineages": [
+        "talking_cures"
+      ],
+      "stems": [
+        "auricular",
+        "confess"
+      ],
+      "terms": [
+        "auricular confession"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -102,6 +373,44 @@
       ],
       "terms": [
         "automaton"
+      ]
+    },
+    {
+      "lineages": [
+        "ecology"
+      ],
+      "stems": [
+        "balanc",
+        "of",
+        "natur"
+      ],
+      "terms": [
+        "balance of nature"
+      ]
+    },
+    {
+      "lineages": [
+        "the_economy"
+      ],
+      "stems": [
+        "balanc",
+        "of",
+        "trade"
+      ],
+      "terms": [
+        "balance of trade"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "barbarian"
+      ],
+      "terms": [
+        "barbarian",
+        "barbarians"
       ]
     },
     {
@@ -118,6 +427,17 @@
     },
     {
       "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "bazacl"
+      ],
+      "terms": [
+        "bazacle"
+      ]
+    },
+    {
+      "lineages": [
         "messages_at_distance"
       ],
       "stems": [
@@ -125,6 +445,32 @@
       ],
       "terms": [
         "beacon"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "bill",
+        "of",
+        "mortal"
+      ],
+      "terms": [
+        "bills of mortality"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "bill",
+        "of",
+        "right"
+      ],
+      "terms": [
+        "bill of rights"
       ]
     },
     {
@@ -141,6 +487,18 @@
     },
     {
       "lineages": [
+        "mutual_aid"
+      ],
+      "stems": [
+        "burial",
+        "club"
+      ],
+      "terms": [
+        "burial club"
+      ]
+    },
+    {
+      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -152,6 +510,31 @@
     },
     {
       "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "by",
+        "lot"
+      ],
+      "terms": [
+        "by lot"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "cabinet",
+        "of",
+        "curios"
+      ],
+      "terms": [
+        "cabinet of curiosities"
+      ]
+    },
+    {
+      "lineages": [
         "stimulant_drinks"
       ],
       "stems": [
@@ -159,6 +542,44 @@
       ],
       "terms": [
         "caffeine"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "calcul",
+        "machin"
+      ],
+      "terms": [
+        "calculating machine"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "calculus",
+        "of",
+        "probabl"
+      ],
+      "terms": [
+        "calculus of probabilities"
+      ]
+    },
+    {
+      "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "canal",
+        "du",
+        "midi"
+      ],
+      "terms": [
+        "canal du midi"
       ]
     },
     {
@@ -186,6 +607,19 @@
     },
     {
       "lineages": [
+        "constitutional_government"
+      ],
+      "stems": [
+        "check",
+        "and",
+        "balanc"
+      ],
+      "terms": [
+        "checks and balances"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -194,6 +628,53 @@
       ],
       "terms": [
         "chemical compound"
+      ]
+    },
+    {
+      "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "chemic",
+        "fertil"
+      ],
+      "terms": [
+        "chemical fertilizer"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "cipher"
+      ],
+      "terms": [
+        "cipher"
+      ]
+    },
+    {
+      "lineages": [
+        "the_economy"
+      ],
+      "stems": [
+        "circular",
+        "flow"
+      ],
+      "terms": [
+        "circular flow"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "civil",
+        "liberti"
+      ],
+      "terms": [
+        "civil liberties"
       ]
     },
     {
@@ -231,6 +712,108 @@
     },
     {
       "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "collect",
+        "bargain"
+      ],
+      "terms": [
+        "collective bargaining"
+      ]
+    },
+    {
+      "lineages": [
+        "business_duties"
+      ],
+      "stems": [
+        "colleganza"
+      ],
+      "terms": [
+        "colleganza"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "collegia"
+      ],
+      "terms": [
+        "collegia"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "collegium"
+      ],
+      "terms": [
+        "collegium"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "coloni"
+      ],
+      "terms": [
+        "colony"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "colonist"
+      ],
+      "terms": [
+        "colonists"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "combinatori",
+        "art"
+      ],
+      "terms": [
+        "combinatorial art"
+      ]
+    },
+    {
+      "lineages": [
+        "business_duties"
+      ],
+      "stems": [
+        "commenda"
+      ],
+      "terms": [
+        "commenda"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "common",
+        "school"
+      ],
+      "terms": [
+        "common school"
+      ]
+    },
+    {
+      "lineages": [
         "trading_shares"
       ],
       "stems": [
@@ -238,6 +821,41 @@
       ],
       "terms": [
         "company"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "compulsori",
+        "school"
+      ],
+      "terms": [
+        "compulsory schooling"
+      ]
+    },
+    {
+      "lineages": [
+        "talking_cures"
+      ],
+      "stems": [
+        "confessor"
+      ],
+      "terms": [
+        "confessor"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "conserv",
+        "movement"
+      ],
+      "terms": [
+        "conservation movement"
       ]
     },
     {
@@ -255,6 +873,53 @@
     },
     {
       "lineages": [
+        "habit"
+      ],
+      "stems": [
+        "constant",
+        "conjunct"
+      ],
+      "terms": [
+        "constant conjunction"
+      ]
+    },
+    {
+      "lineages": [
+        "mutual_aid"
+      ],
+      "stems": [
+        "cooper",
+        "societi"
+      ],
+      "terms": [
+        "cooperative society"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "corn",
+        "dole"
+      ],
+      "terms": [
+        "corn dole"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "counter"
+      ],
+      "terms": [
+        "counters"
+      ]
+    },
+    {
+      "lineages": [
         "messages_at_distance"
       ],
       "stems": [
@@ -262,6 +927,54 @@
       ],
       "terms": [
         "courier"
+      ]
+    },
+    {
+      "lineages": [
+        "technology"
+      ],
+      "stems": [
+        "craft"
+      ],
+      "terms": [
+        "craft"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "craft",
+        "guild"
+      ],
+      "terms": [
+        "craft guild",
+        "craft guilds"
+      ]
+    },
+    {
+      "lineages": [
+        "rising_prices"
+      ],
+      "stems": [
+        "currenc",
+        "inflat"
+      ],
+      "terms": [
+        "currency inflation"
+      ]
+    },
+    {
+      "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "deaf",
+        "school"
+      ],
+      "terms": [
+        "deaf school"
       ]
     },
     {
@@ -299,6 +1012,17 @@
     },
     {
       "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "diplomat"
+      ],
+      "terms": [
+        "diplomatics"
+      ]
+    },
+    {
+      "lineages": [
         "messages_at_distance"
       ],
       "stems": [
@@ -332,6 +1056,18 @@
     },
     {
       "lineages": [
+        "submarines"
+      ],
+      "stems": [
+        "dive",
+        "bell"
+      ],
+      "terms": [
+        "diving bell"
+      ]
+    },
+    {
+      "lineages": [
         "trading_shares"
       ],
       "stems": [
@@ -343,6 +1079,80 @@
     },
     {
       "lineages": [
+        "productivity"
+      ],
+      "stems": [
+        "divis",
+        "of",
+        "labor"
+      ],
+      "terms": [
+        "division of labor"
+      ]
+    },
+    {
+      "lineages": [
+        "productivity"
+      ],
+      "stems": [
+        "divis",
+        "of",
+        "labour"
+      ],
+      "terms": [
+        "division of labour"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "dum",
+        "diversa"
+      ],
+      "terms": [
+        "dum diversas"
+      ]
+    },
+    {
+      "lineages": [
+        "ecology"
+      ],
+      "stems": [
+        "ecolog"
+      ],
+      "terms": [
+        "ecological",
+        "ecology"
+      ]
+    },
+    {
+      "lineages": [
+        "ecology"
+      ],
+      "stems": [
+        "economi",
+        "of",
+        "natur"
+      ],
+      "terms": [
+        "economy of nature"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "elect"
+      ],
+      "terms": [
+        "election"
+      ]
+    },
+    {
+      "lineages": [
         "energy"
       ],
       "stems": [
@@ -350,6 +1160,31 @@
       ],
       "terms": [
         "electricity"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "elementari",
+        "educ",
+        "act"
+      ],
+      "terms": [
+        "elementary education act"
+      ]
+    },
+    {
+      "lineages": [
+        "psychology"
+      ],
+      "stems": [
+        "empir",
+        "psycholog"
+      ],
+      "terms": [
+        "empirical psychology"
       ]
     },
     {
@@ -389,6 +1224,111 @@
     },
     {
       "lineages": [
+        "mutual_aid"
+      ],
+      "stems": [
+        "erano"
+      ],
+      "terms": [
+        "eranos"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "estat",
+        "of",
+        "the",
+        "realm"
+      ],
+      "terms": [
+        "estates of the realm"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "stems": [
+        "ethno"
+      ],
+      "terms": [
+        "ethnos"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "euthyna"
+      ],
+      "terms": [
+        "euthyna"
+      ]
+    },
+    {
+      "lineages": [
+        "psychology"
+      ],
+      "stems": [
+        "experiment",
+        "psycholog"
+      ],
+      "terms": [
+        "experimental psychology"
+      ]
+    },
+    {
+      "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "eyewit"
+      ],
+      "terms": [
+        "eyewitness"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "factori",
+        "act"
+      ],
+      "terms": [
+        "factory act"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "factori",
+        "system"
+      ],
+      "terms": [
+        "factory system"
+      ]
+    },
+    {
+      "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "fallow"
+      ],
+      "terms": [
+        "fallow"
+      ]
+    },
+    {
+      "lineages": [
         "emergency_help"
       ],
       "stems": [
@@ -409,6 +1349,116 @@
       ],
       "terms": [
         "fossil fuels"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "fourth",
+        "estat"
+      ],
+      "terms": [
+        "fourth estate"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "free",
+        "librari"
+      ],
+      "terms": [
+        "free library"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "freedom",
+        "of",
+        "inform"
+      ],
+      "terms": [
+        "freedom of information"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "freedom",
+        "of",
+        "the",
+        "press"
+      ],
+      "terms": [
+        "freedom of the press"
+      ]
+    },
+    {
+      "lineages": [
+        "mutual_aid"
+      ],
+      "stems": [
+        "friend",
+        "societi"
+      ],
+      "terms": [
+        "friendly society"
+      ]
+    },
+    {
+      "lineages": [
+        "language_preservation"
+      ],
+      "stems": [
+        "gaelic",
+        "leagu"
+      ],
+      "terms": [
+        "gaelic league"
+      ]
+    },
+    {
+      "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "geneva",
+        "convent"
+      ],
+      "terms": [
+        "geneva convention"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "grain",
+        "dole"
+      ],
+      "terms": [
+        "grain dole"
+      ]
+    },
+    {
+      "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "gramophon"
+      ],
+      "terms": [
+        "gramophone"
       ]
     },
     {
@@ -449,6 +1499,18 @@
     },
     {
       "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "heavi",
+        "plough"
+      ],
+      "terms": [
+        "heavy plough"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -456,6 +1518,43 @@
       ],
       "terms": [
         "hellebore"
+      ]
+    },
+    {
+      "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "herald"
+      ],
+      "terms": [
+        "herald"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "home",
+        "is",
+        "his",
+        "castl"
+      ],
+      "terms": [
+        "home is his castle"
+      ]
+    },
+    {
+      "lineages": [
+        "the_economy"
+      ],
+      "stems": [
+        "household",
+        "manag"
+      ],
+      "terms": [
+        "household management"
       ]
     },
     {
@@ -471,6 +1570,28 @@
     },
     {
       "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "husbandri"
+      ],
+      "terms": [
+        "husbandry"
+      ]
+    },
+    {
+      "lineages": [
+        "drugs_for_the_mind"
+      ],
+      "stems": [
+        "iatrochemistri"
+      ],
+      "terms": [
+        "iatrochemistry"
+      ]
+    },
+    {
+      "lineages": [
         "messages_at_distance"
       ],
       "stems": [
@@ -479,6 +1600,89 @@
       ],
       "terms": [
         "imperial post"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "infirmari"
+      ],
+      "terms": [
+        "infirmary"
+      ]
+    },
+    {
+      "lineages": [
+        "rising_prices"
+      ],
+      "stems": [
+        "inflat",
+        "of",
+        "the",
+        "currenc"
+      ],
+      "terms": [
+        "inflation of the currency"
+      ]
+    },
+    {
+      "lineages": [
+        "surveillance"
+      ],
+      "stems": [
+        "inform"
+      ],
+      "terms": [
+        "informer"
+      ]
+    },
+    {
+      "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "inquiri"
+      ],
+      "terms": [
+        "inquiry"
+      ]
+    },
+    {
+      "lineages": [
+        "surveillance"
+      ],
+      "stems": [
+        "inspect",
+        "hous"
+      ],
+      "terms": [
+        "inspection house"
+      ]
+    },
+    {
+      "lineages": [
+        "attention"
+      ],
+      "stems": [
+        "intentio",
+        "animi"
+      ],
+      "terms": [
+        "intentio animi"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "inter",
+        "caetera"
+      ],
+      "terms": [
+        "inter caetera"
       ]
     },
     {
@@ -502,6 +1706,29 @@
       ],
       "terms": [
         "invisible hand"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "isonomia"
+      ],
+      "terms": [
+        "isonomia"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "ius",
+        "natural"
+      ],
+      "terms": [
+        "ius naturale"
       ]
     },
     {
@@ -530,6 +1757,18 @@
     },
     {
       "lineages": [
+        "constitutional_government"
+      ],
+      "stems": [
+        "judici",
+        "review"
+      ],
+      "terms": [
+        "judicial review"
+      ]
+    },
+    {
+      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -542,6 +1781,29 @@
     },
     {
       "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "just",
+        "war"
+      ],
+      "terms": [
+        "just war"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "kindergarten"
+      ],
+      "terms": [
+        "kindergarten"
+      ]
+    },
+    {
+      "lineages": [
         "energy"
       ],
       "stems": [
@@ -550,6 +1812,78 @@
       ],
       "terms": [
         "kinetic energy"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "stems": [
+        "kinsmen"
+      ],
+      "terms": [
+        "kinsmen"
+      ]
+    },
+    {
+      "lineages": [
+        "psychology"
+      ],
+      "stems": [
+        "know",
+        "thyself"
+      ],
+      "terms": [
+        "know thyself"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "labour",
+        "save",
+        "machin"
+      ],
+      "terms": [
+        "labour-saving machine"
+      ]
+    },
+    {
+      "lineages": [
+        "language_preservation"
+      ],
+      "stems": [
+        "languag",
+        "reviv"
+      ],
+      "terms": [
+        "language revival"
+      ]
+    },
+    {
+      "lineages": [
+        "drugs_for_the_mind"
+      ],
+      "stems": [
+        "laudanum"
+      ],
+      "terms": [
+        "laudanum"
+      ]
+    },
+    {
+      "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "law",
+        "of",
+        "nation"
+      ],
+      "terms": [
+        "law of nations"
       ]
     },
     {
@@ -572,6 +1906,31 @@
       ],
       "terms": [
         "letter"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "liberti",
+        "of",
+        "conscienc"
+      ],
+      "terms": [
+        "liberty of conscience"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "life",
+        "tabl"
+      ],
+      "terms": [
+        "life table"
       ]
     },
     {
@@ -607,6 +1966,65 @@
       ],
       "terms": [
         "loan"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "luddit"
+      ],
+      "terms": [
+        "luddite"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "lullian",
+        "art"
+      ],
+      "terms": [
+        "lullian art"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "machineri",
+        "question"
+      ],
+      "terms": [
+        "machinery question"
+      ]
+    },
+    {
+      "lineages": [
+        "constitutional_government"
+      ],
+      "stems": [
+        "magna",
+        "carta"
+      ],
+      "terms": [
+        "magna carta"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "manhood",
+        "suffrag"
+      ],
+      "terms": [
+        "manhood suffrage"
       ]
     },
     {
@@ -675,6 +2093,18 @@
       ],
       "terms": [
         "messenger"
+      ]
+    },
+    {
+      "lineages": [
+        "constitutional_government"
+      ],
+      "stems": [
+        "mix",
+        "constitut"
+      ],
+      "terms": [
+        "mixed constitution"
       ]
     },
     {
@@ -749,6 +2179,101 @@
     },
     {
       "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "mouseion"
+      ],
+      "terms": [
+        "mouseion"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "nation",
+        "galleri"
+      ],
+      "terms": [
+        "national gallery"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "stems": [
+        "nation",
+        "ident"
+      ],
+      "terms": [
+        "national identity"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "nation",
+        "park"
+      ],
+      "terms": [
+        "national park"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "stems": [
+        "nation",
+        "principl"
+      ],
+      "terms": [
+        "nationality principle"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "stems": [
+        "nation",
+        "state"
+      ],
+      "terms": [
+        "nation-state"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "natur",
+        "justic"
+      ],
+      "terms": [
+        "natural justice"
+      ]
+    },
+    {
+      "lineages": [
+        "scientific_disciplines"
+      ],
+      "stems": [
+        "natur",
+        "philosoph"
+      ],
+      "terms": [
+        "natural philosopher"
+      ]
+    },
+    {
+      "lineages": [
         "mental_disorder"
       ],
       "stems": [
@@ -761,6 +2286,29 @@
     },
     {
       "lineages": [
+        "stress"
+      ],
+      "stems": [
+        "nervous",
+        "exhaust"
+      ],
+      "terms": [
+        "nervous exhaustion"
+      ]
+    },
+    {
+      "lineages": [
+        "stress"
+      ],
+      "stems": [
+        "neurasthenia"
+      ],
+      "terms": [
+        "neurasthenia"
+      ]
+    },
+    {
+      "lineages": [
         "mental_disorder"
       ],
       "stems": [
@@ -768,6 +2316,18 @@
       ],
       "terms": [
         "neurosis"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "newspap"
+      ],
+      "terms": [
+        "newspaper",
+        "newspapers"
       ]
     },
     {
@@ -784,6 +2344,51 @@
     },
     {
       "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "norfolk",
+        "rotat"
+      ],
+      "terms": [
+        "norfolk rotation"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "nosocomium"
+      ],
+      "terms": [
+        "nosocomium"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "ombudsman"
+      ],
+      "terms": [
+        "ombudsman"
+      ]
+    },
+    {
+      "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "omnibus"
+      ],
+      "terms": [
+        "omnibus"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -791,6 +2396,87 @@
       ],
       "terms": [
         "opium"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "orat"
+      ],
+      "terms": [
+        "orator"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "overs",
+        "of",
+        "the",
+        "poor"
+      ],
+      "terms": [
+        "overseers of the poor"
+      ]
+    },
+    {
+      "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "palaeographi"
+      ],
+      "terms": [
+        "palaeography"
+      ]
+    },
+    {
+      "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "paleographi"
+      ],
+      "terms": [
+        "paleography"
+      ]
+    },
+    {
+      "lineages": [
+        "surveillance"
+      ],
+      "stems": [
+        "panopticon"
+      ],
+      "terms": [
+        "panopticon"
+      ]
+    },
+    {
+      "lineages": [
+        "rising_prices"
+      ],
+      "stems": [
+        "paper",
+        "currenc"
+      ],
+      "terms": [
+        "paper currency"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "parliament"
+      ],
+      "terms": [
+        "parliament"
       ]
     },
     {
@@ -818,6 +2504,17 @@
     },
     {
       "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "pascalin"
+      ],
+      "terms": [
+        "pascaline"
+      ]
+    },
+    {
+      "lineages": [
         "talking_cures"
       ],
       "stems": [
@@ -836,6 +2533,18 @@
       ],
       "terms": [
         "perturbation"
+      ]
+    },
+    {
+      "lineages": [
+        "scientific_disciplines"
+      ],
+      "stems": [
+        "philosoph",
+        "transact"
+      ],
+      "terms": [
+        "philosophical transactions"
       ]
     },
     {
@@ -863,6 +2572,39 @@
     },
     {
       "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "phonograph"
+      ],
+      "terms": [
+        "phonograph"
+      ]
+    },
+    {
+      "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "photograph"
+      ],
+      "terms": [
+        "photograph"
+      ]
+    },
+    {
+      "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "photographi"
+      ],
+      "terms": [
+        "photography"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -870,6 +2612,42 @@
       ],
       "terms": [
         "physician"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "pictur",
+        "galleri"
+      ],
+      "terms": [
+        "picture gallery"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "plantat",
+        "coloni"
+      ],
+      "terms": [
+        "plantation colony"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "polit",
+        "arithmet"
+      ],
+      "terms": [
+        "political arithmetic"
       ]
     },
     {
@@ -886,6 +2664,18 @@
     },
     {
       "lineages": [
+        "the_economy"
+      ],
+      "stems": [
+        "polit",
+        "economi"
+      ],
+      "terms": [
+        "political economy"
+      ]
+    },
+    {
+      "lineages": [
         "refuge"
       ],
       "stems": [
@@ -895,6 +2685,30 @@
       "terms": [
         "political refugee",
         "political refugees"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "poor",
+        "law"
+      ],
+      "terms": [
+        "poor law"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "poor",
+        "rate"
+      ],
+      "terms": [
+        "poor rate"
       ]
     },
     {
@@ -945,6 +2759,66 @@
     },
     {
       "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "primari",
+        "sourc"
+      ],
+      "terms": [
+        "primary sources"
+      ]
+    },
+    {
+      "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "print",
+        "book"
+      ],
+      "terms": [
+        "printed book"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "print",
+        "news"
+      ],
+      "terms": [
+        "printed news"
+      ]
+    },
+    {
+      "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "print",
+        "press"
+      ],
+      "terms": [
+        "printing press"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "privat",
+        "life"
+      ],
+      "terms": [
+        "private life"
+      ]
+    },
+    {
+      "lineages": [
         "productivity"
       ],
       "stems": [
@@ -969,6 +2843,32 @@
     },
     {
       "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "proport",
+        "represent"
+      ],
+      "terms": [
+        "proportional representation"
+      ]
+    },
+    {
+      "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "proport",
+        "to",
+        "the",
+        "vent"
+      ],
+      "terms": [
+        "proportion to the vent"
+      ]
+    },
+    {
+      "lineages": [
         "attention"
       ],
       "stems": [
@@ -980,6 +2880,90 @@
     },
     {
       "lineages": [
+        "psychology"
+      ],
+      "stems": [
+        "psychophys"
+      ],
+      "terms": [
+        "psychophysics"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "public",
+        "health"
+      ],
+      "terms": [
+        "public health"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "public",
+        "health",
+        "act"
+      ],
+      "terms": [
+        "public health act"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "public",
+        "librari"
+      ],
+      "terms": [
+        "public library"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "public",
+        "museum"
+      ],
+      "terms": [
+        "public museum"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "public",
+        "park"
+      ],
+      "terms": [
+        "public park"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "public",
+        "physician"
+      ],
+      "terms": [
+        "public physician"
+      ]
+    },
+    {
+      "lineages": [
         "trading_shares"
       ],
       "stems": [
@@ -987,6 +2971,19 @@
       ],
       "terms": [
         "publicani"
+      ]
+    },
+    {
+      "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "quantiti",
+        "and",
+        "vent"
+      ],
+      "terms": [
+        "quantity and vent"
       ]
     },
     {
@@ -1004,6 +3001,92 @@
     },
     {
       "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "race",
+        "of",
+        "mankind"
+      ],
+      "terms": [
+        "races of mankind"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "race",
+        "scienc"
+      ],
+      "terms": [
+        "race science"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "racial",
+        "classif"
+      ],
+      "terms": [
+        "racial classification"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "racial",
+        "hierarchi"
+      ],
+      "terms": [
+        "racial hierarchy"
+      ]
+    },
+    {
+      "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "railway"
+      ],
+      "terms": [
+        "railway",
+        "railways"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "rank",
+        "choic",
+        "vote"
+      ],
+      "terms": [
+        "ranked-choice voting"
+      ]
+    },
+    {
+      "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "red",
+        "cross"
+      ],
+      "terms": [
+        "red cross"
+      ]
+    },
+    {
+      "lineages": [
         "refuge"
       ],
       "stems": [
@@ -1012,6 +3095,20 @@
       "terms": [
         "refugee",
         "refugees"
+      ]
+    },
+    {
+      "lineages": [
+        "technology"
+      ],
+      "stems": [
+        "relief",
+        "of",
+        "man",
+        "estat"
+      ],
+      "terms": [
+        "relief of man's estate"
       ]
     },
     {
@@ -1027,6 +3124,66 @@
     },
     {
       "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "right",
+        "of",
+        "man"
+      ],
+      "terms": [
+        "rights of man"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "romanus",
+        "pontifex"
+      ],
+      "terms": [
+        "romanus pontifex"
+      ]
+    },
+    {
+      "lineages": [
+        "scientific_disciplines"
+      ],
+      "stems": [
+        "royal",
+        "societi"
+      ],
+      "terms": [
+        "royal society"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "rumour"
+      ],
+      "terms": [
+        "rumour"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "sacr",
+        "grove"
+      ],
+      "terms": [
+        "sacred grove"
+      ]
+    },
+    {
+      "lineages": [
         "refuge"
       ],
       "stems": [
@@ -1038,6 +3195,78 @@
     },
     {
       "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "sanitari",
+        "reform"
+      ],
+      "terms": [
+        "sanitary reform"
+      ]
+    },
+    {
+      "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "school",
+        "for",
+        "the",
+        "blind"
+      ],
+      "terms": [
+        "school for the blind"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "schoolmast"
+      ],
+      "terms": [
+        "schoolmaster"
+      ]
+    },
+    {
+      "lineages": [
+        "scientific_disciplines"
+      ],
+      "stems": [
+        "scientist"
+      ],
+      "terms": [
+        "scientist",
+        "scientists"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "scytal"
+      ],
+      "terms": [
+        "scytale"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "secret",
+        "ballot"
+      ],
+      "terms": [
+        "secret ballot"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -1045,6 +3274,30 @@
       ],
       "terms": [
         "sedative"
+      ]
+    },
+    {
+      "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "seed",
+        "drill"
+      ],
+      "terms": [
+        "seed drill"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "self",
+        "act"
+      ],
+      "terms": [
+        "self-acting"
       ]
     },
     {
@@ -1067,6 +3320,19 @@
       ],
       "terms": [
         "semaphore"
+      ]
+    },
+    {
+      "lineages": [
+        "constitutional_government"
+      ],
+      "stems": [
+        "separ",
+        "of",
+        "power"
+      ],
+      "terms": [
+        "separation of powers"
       ]
     },
     {
@@ -1106,6 +3372,52 @@
     },
     {
       "lineages": [
+        "psychology"
+      ],
+      "stems": [
+        "soul"
+      ],
+      "terms": [
+        "soul"
+      ]
+    },
+    {
+      "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "sourc",
+        "critic"
+      ],
+      "terms": [
+        "source criticism"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "stems": [
+        "sovereign",
+        "state"
+      ],
+      "terms": [
+        "sovereign state"
+      ]
+    },
+    {
+      "lineages": [
+        "drugs_for_the_mind"
+      ],
+      "stems": [
+        "spagyr"
+      ],
+      "terms": [
+        "spagyric"
+      ]
+    },
+    {
+      "lineages": [
         "trading_shares"
       ],
       "stems": [
@@ -1114,6 +3426,64 @@
       ],
       "terms": [
         "speculative bubble"
+      ]
+    },
+    {
+      "lineages": [
+        "surveillance"
+      ],
+      "stems": [
+        "spi"
+      ],
+      "terms": [
+        "spies"
+      ]
+    },
+    {
+      "lineages": [
+        "remote_sensing"
+      ],
+      "stems": [
+        "spyglass"
+      ],
+      "terms": [
+        "spyglass"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "stems": [
+        "state",
+        "sovereignti"
+      ],
+      "terms": [
+        "state sovereignty"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "statist"
+      ],
+      "terms": [
+        "statistical",
+        "statistics"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "step",
+        "reckon"
+      ],
+      "terms": [
+        "stepped reckoner"
       ]
     },
     {
@@ -1130,6 +3500,18 @@
     },
     {
       "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "stock",
+        "frame"
+      ],
+      "terms": [
+        "stocking frame"
+      ]
+    },
+    {
+      "lineages": [
         "talking_cures"
       ],
       "stems": [
@@ -1138,6 +3520,51 @@
       ],
       "terms": [
         "stoic therapy"
+      ]
+    },
+    {
+      "lineages": [
+        "submarines"
+      ],
+      "stems": [
+        "submarin"
+      ],
+      "terms": [
+        "submarine"
+      ]
+    },
+    {
+      "lineages": [
+        "submarines"
+      ],
+      "stems": [
+        "submarin",
+        "boat"
+      ],
+      "terms": [
+        "submarine boat"
+      ]
+    },
+    {
+      "lineages": [
+        "submarines"
+      ],
+      "stems": [
+        "submers"
+      ],
+      "terms": [
+        "submersible"
+      ]
+    },
+    {
+      "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "superphosph"
+      ],
+      "terms": [
+        "superphosphate"
       ]
     },
     {
@@ -1167,6 +3594,30 @@
     },
     {
       "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "sustain",
+        "forestri"
+      ],
+      "terms": [
+        "sustainable forestry"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "sustain",
+        "yield"
+      ],
+      "terms": [
+        "sustained yield"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -1175,6 +3626,18 @@
       ],
       "terms": [
         "synthetic drug"
+      ]
+    },
+    {
+      "lineages": [
+        "the_economy"
+      ],
+      "stems": [
+        "tableau",
+        "économiqu"
+      ],
+      "terms": [
+        "tableau économique"
       ]
     },
     {
@@ -1198,6 +3661,29 @@
       ],
       "terms": [
         "tea"
+      ]
+    },
+    {
+      "lineages": [
+        "technology"
+      ],
+      "stems": [
+        "techn"
+      ],
+      "terms": [
+        "techne"
+      ]
+    },
+    {
+      "lineages": [
+        "technology"
+      ],
+      "stems": [
+        "technolog"
+      ],
+      "terms": [
+        "technological",
+        "technology"
       ]
     },
     {
@@ -1235,6 +3721,17 @@
     },
     {
       "lineages": [
+        "remote_sensing"
+      ],
+      "stems": [
+        "telescop"
+      ],
+      "terms": [
+        "telescope"
+      ]
+    },
+    {
+      "lineages": [
         "talking_cures"
       ],
       "stems": [
@@ -1257,6 +3754,113 @@
     },
     {
       "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "three",
+        "age",
+        "system"
+      ],
+      "terms": [
+        "three-age system"
+      ]
+    },
+    {
+      "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "three",
+        "field",
+        "system"
+      ],
+      "terms": [
+        "three-field system"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "trade",
+        "union"
+      ],
+      "terms": [
+        "trade union",
+        "trade unions"
+      ]
+    },
+    {
+      "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "truce"
+      ],
+      "terms": [
+        "truce"
+      ]
+    },
+    {
+      "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "turnpik"
+      ],
+      "terms": [
+        "turnpike"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "uchaux"
+      ],
+      "terms": [
+        "uchaux"
+      ]
+    },
+    {
+      "lineages": [
+        "constitutional_government"
+      ],
+      "stems": [
+        "unconstitut"
+      ],
+      "terms": [
+        "unconstitutional"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "universal",
+        "suffrag"
+      ],
+      "terms": [
+        "universal suffrage"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "universiti"
+      ],
+      "terms": [
+        "universities",
+        "university"
+      ]
+    },
+    {
+      "lineages": [
         "interest_on_loans"
       ],
       "stems": [
@@ -1264,6 +3868,18 @@
       ],
       "terms": [
         "usury"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "vacuum",
+        "domicilium"
+      ],
+      "terms": [
+        "vacuum domicilium"
       ]
     },
     {
@@ -1301,6 +3917,53 @@
     },
     {
       "lineages": [
+        "energy"
+      ],
+      "stems": [
+        "vis",
+        "viva"
+      ],
+      "terms": [
+        "vis viva"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "vote"
+      ],
+      "terms": [
+        "vote"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "water",
+        "mill"
+      ],
+      "terms": [
+        "water mill"
+      ]
+    },
+    {
+      "lineages": [
+        "submarines"
+      ],
+      "stems": [
+        "whitehead",
+        "torpedo"
+      ],
+      "terms": [
+        "whitehead torpedo"
+      ]
+    },
+    {
+      "lineages": [
         "stimulant_drinks"
       ],
       "stems": [
@@ -1320,9 +3983,56 @@
       "terms": [
         "worth"
       ]
+    },
+    {
+      "lineages": [
+        "constitutional_government"
+      ],
+      "stems": [
+        "written",
+        "constitut"
+      ],
+      "terms": [
+        "written constitution"
+      ]
+    },
+    {
+      "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "written",
+        "word"
+      ],
+      "terms": [
+        "written word"
+      ]
     }
   ],
   "breach_stems": [
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "absolut",
+        "risk"
+      ],
+      "terms": [
+        "absolute risk"
+      ]
+    },
+    {
+      "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "agroforestri"
+      ],
+      "terms": [
+        "agroforestry"
+      ]
+    },
     {
       "lineages": [
         "machine_intelligence"
@@ -1333,6 +4043,80 @@
       "terms": [
         "ai",
         "ais"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "ai",
+        "assist"
+      ],
+      "terms": [
+        "ai-assisted"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "ai",
+        "generat"
+      ],
+      "terms": [
+        "ai-generated"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "algorithm",
+        "bias"
+      ],
+      "terms": [
+        "algorithmic bias"
+      ]
+    },
+    {
+      "lineages": [
+        "climate"
+      ],
+      "stems": [
+        "anthropogen",
+        "climat",
+        "chang"
+      ],
+      "terms": [
+        "anthropogenic climate change"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "anti",
+        "discrimin"
+      ],
+      "terms": [
+        "anti-discrimination"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "anti",
+        "discrimin",
+        "law"
+      ],
+      "terms": [
+        "anti-discrimination law"
       ]
     },
     {
@@ -1406,6 +4190,30 @@
     },
     {
       "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "arm",
+        "control"
+      ],
+      "terms": [
+        "arms control"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "art",
+        "council"
+      ],
+      "terms": [
+        "arts council"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -1442,6 +4250,55 @@
     },
     {
       "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "audio",
+        "record"
+      ],
+      "terms": [
+        "audio recording"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "autom"
+      ],
+      "terms": [
+        "automated",
+        "automation"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "autom",
+        "bias"
+      ],
+      "terms": [
+        "automation bias"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "autom",
+        "decis",
+        "make"
+      ],
+      "terms": [
+        "automated decision-making"
+      ]
+    },
+    {
+      "lineages": [
         "habit"
       ],
       "stems": [
@@ -1454,6 +4311,41 @@
     },
     {
       "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "autonom",
+        "vehicl"
+      ],
+      "terms": [
+        "autonomous vehicle"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "autonom",
+        "weapon"
+      ],
+      "terms": [
+        "autonomous weapon"
+      ]
+    },
+    {
+      "lineages": [
+        "attention"
+      ],
+      "stems": [
+        "autoplay"
+      ],
+      "terms": [
+        "autoplay"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -1461,6 +4353,63 @@
       ],
       "terms": [
         "benzodiazepine"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "berlin",
+        "confer"
+      ],
+      "terms": [
+        "berlin conference"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "beveridg",
+        "report"
+      ],
+      "terms": [
+        "beveridge report"
+      ]
+    },
+    {
+      "lineages": [
+        "ecology"
+      ],
+      "stems": [
+        "biodivers"
+      ],
+      "terms": [
+        "biodiversity"
+      ]
+    },
+    {
+      "lineages": [
+        "messages_at_distance"
+      ],
+      "stems": [
+        "broadband"
+      ],
+      "terms": [
+        "broadband"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "broadcast"
+      ],
+      "terms": [
+        "broadcasting"
       ]
     },
     {
@@ -1488,6 +4437,30 @@
     },
     {
       "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "carbon",
+        "footprint"
+      ],
+      "terms": [
+        "carbon footprint"
+      ]
+    },
+    {
+      "lineages": [
+        "climate"
+      ],
+      "stems": [
+        "carbon",
+        "price"
+      ],
+      "terms": [
+        "carbon pricing"
+      ]
+    },
+    {
+      "lineages": [
         "talking_cures"
       ],
       "stems": [
@@ -1507,6 +4480,43 @@
       ],
       "terms": [
         "cell phone"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "citizen",
+        "assembl"
+      ],
+      "terms": [
+        "citizens' assembly"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "civil",
+        "right",
+        "act"
+      ],
+      "terms": [
+        "civil rights act"
+      ]
+    },
+    {
+      "lineages": [
+        "climate"
+      ],
+      "stems": [
+        "climat",
+        "action"
+      ],
+      "terms": [
+        "climate action"
       ]
     },
     {
@@ -1559,6 +4569,18 @@
     },
     {
       "lineages": [
+        "climate"
+      ],
+      "stems": [
+        "climat",
+        "risk"
+      ],
+      "terms": [
+        "climate risk"
+      ]
+    },
+    {
+      "lineages": [
         "talking_cures"
       ],
       "stems": [
@@ -1597,6 +4619,80 @@
     },
     {
       "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "comput",
+        "program"
+      ],
+      "terms": [
+        "computer program"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "comput",
+        "secur"
+      ],
+      "terms": [
+        "computer security"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "comput",
+        "virus"
+      ],
+      "terms": [
+        "computer virus"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "conflict",
+        "of",
+        "interest",
+        "rule"
+      ],
+      "terms": [
+        "conflict-of-interest rules"
+      ]
+    },
+    {
+      "lineages": [
+        "constitutional_government"
+      ],
+      "stems": [
+        "constitut",
+        "court"
+      ],
+      "terms": [
+        "constitutional court"
+      ]
+    },
+    {
+      "lineages": [
+        "messages_at_distance"
+      ],
+      "stems": [
+        "content",
+        "moder"
+      ],
+      "terms": [
+        "content moderation"
+      ]
+    },
+    {
+      "lineages": [
         "stress"
       ],
       "stems": [
@@ -1622,6 +4718,18 @@
     },
     {
       "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "credit",
+        "score"
+      ],
+      "terms": [
+        "credit score"
+      ]
+    },
+    {
+      "lineages": [
         "emergency_help"
       ],
       "stems": [
@@ -1630,6 +4738,249 @@
       ],
       "terms": [
         "crisis line"
+      ]
+    },
+    {
+      "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "critic",
+        "infrastructur"
+      ],
+      "terms": [
+        "critical infrastructure"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "cultur",
+        "ident"
+      ],
+      "terms": [
+        "cultural identity"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "cultur",
+        "particip"
+      ],
+      "terms": [
+        "cultural participation"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "cultur",
+        "polici"
+      ],
+      "terms": [
+        "cultural policy"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "cyber",
+        "attack"
+      ],
+      "terms": [
+        "cyber attack"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "cyber",
+        "oper"
+      ],
+      "terms": [
+        "cyber operations"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "cyber",
+        "secur"
+      ],
+      "terms": [
+        "cyber security"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "cyberattack"
+      ],
+      "terms": [
+        "cyberattack"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "cybersecur"
+      ],
+      "terms": [
+        "cybersecurity"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "cyberwar"
+      ],
+      "terms": [
+        "cyberwar"
+      ]
+    },
+    {
+      "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "cycl",
+        "lane"
+      ],
+      "terms": [
+        "cycle lane"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "data",
+        "minim"
+      ],
+      "terms": [
+        "data minimization"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "data",
+        "minimis"
+      ],
+      "terms": [
+        "data minimisation"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "data",
+        "protect"
+      ],
+      "terms": [
+        "data protection"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "data",
+        "subject"
+      ],
+      "terms": [
+        "data subject"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "databas"
+      ],
+      "terms": [
+        "database"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "dataset"
+      ],
+      "terms": [
+        "dataset"
+      ]
+    },
+    {
+      "lineages": [
+        "surveillance"
+      ],
+      "stems": [
+        "dataveil"
+      ],
+      "terms": [
+        "dataveillance"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "decolon"
+      ],
+      "terms": [
+        "decolonization"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "decolonis"
+      ],
+      "terms": [
+        "decolonisation"
+      ]
+    },
+    {
+      "lineages": [
+        "machine_intelligence"
+      ],
+      "stems": [
+        "deepfak"
+      ],
+      "terms": [
+        "deepfake"
       ]
     },
     {
@@ -1645,6 +4996,18 @@
     },
     {
       "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "delib",
+        "democraci"
+      ],
+      "terms": [
+        "deliberative democracy"
+      ]
+    },
+    {
+      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -1653,6 +5016,18 @@
       ],
       "terms": [
         "demand curve"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "digit",
+        "file"
+      ],
+      "terms": [
+        "digital file"
       ]
     },
     {
@@ -1693,6 +5068,43 @@
     },
     {
       "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "disabl",
+        "right"
+      ],
+      "terms": [
+        "disability rights"
+      ]
+    },
+    {
+      "lineages": [
+        "emergency_help"
+      ],
+      "stems": [
+        "disast",
+        "risk",
+        "reduct"
+      ],
+      "terms": [
+        "disaster risk reduction"
+      ]
+    },
+    {
+      "lineages": [
+        "technology"
+      ],
+      "stems": [
+        "dual",
+        "use"
+      ],
+      "terms": [
+        "dual-use"
+      ]
+    },
+    {
+      "lineages": [
         "messages_at_distance"
       ],
       "stems": [
@@ -1701,6 +5113,55 @@
       ],
       "terms": [
         "e-mail"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "earli",
+        "childhood",
+        "educ"
+      ],
+      "terms": [
+        "early childhood education"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "eco",
+        "label"
+      ],
+      "terms": [
+        "eco-label"
+      ]
+    },
+    {
+      "lineages": [
+        "ecology"
+      ],
+      "stems": [
+        "ecolog",
+        "resili"
+      ],
+      "terms": [
+        "ecological resilience"
+      ]
+    },
+    {
+      "lineages": [
+        "ecology"
+      ],
+      "stems": [
+        "ecosystem"
+      ],
+      "terms": [
+        "ecosystem",
+        "ecosystems"
       ]
     },
     {
@@ -1729,6 +5190,30 @@
     },
     {
       "lineages": [
+        "technology"
+      ],
+      "stems": [
+        "emerg",
+        "technolog"
+      ],
+      "terms": [
+        "emerging technology"
+      ]
+    },
+    {
+      "lineages": [
+        "emergency_help"
+      ],
+      "stems": [
+        "emergenc",
+        "manag"
+      ],
+      "terms": [
+        "emergency management"
+      ]
+    },
+    {
+      "lineages": [
         "emergency_help"
       ],
       "stems": [
@@ -1753,6 +5238,42 @@
     },
     {
       "lineages": [
+        "stress"
+      ],
+      "stems": [
+        "emot",
+        "regul"
+      ],
+      "terms": [
+        "emotion regulation"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "employ",
+        "right"
+      ],
+      "terms": [
+        "employment rights"
+      ]
+    },
+    {
+      "lineages": [
+        "language_preservation"
+      ],
+      "stems": [
+        "endang",
+        "languag"
+      ],
+      "terms": [
+        "endangered language"
+      ]
+    },
+    {
+      "lineages": [
         "stimulant_drinks"
       ],
       "stems": [
@@ -1761,6 +5282,53 @@
       ],
       "terms": [
         "energy drink"
+      ]
+    },
+    {
+      "lineages": [
+        "climate"
+      ],
+      "stems": [
+        "energi",
+        "transit"
+      ],
+      "terms": [
+        "energy transition"
+      ]
+    },
+    {
+      "lineages": [
+        "attention"
+      ],
+      "stems": [
+        "engag",
+        "optim"
+      ],
+      "terms": [
+        "engagement optimization"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "environment"
+      ],
+      "terms": [
+        "environmentalism"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "environment",
+        "protect"
+      ],
+      "terms": [
+        "environmental protection"
       ]
     },
     {
@@ -1785,6 +5353,65 @@
       ],
       "terms": [
         "esg"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "essenti",
+        "medicin"
+      ],
+      "terms": [
+        "essential medicines"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "ethnic"
+      ],
+      "terms": [
+        "ethnicity"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "ethnic",
+        "ident"
+      ],
+      "terms": [
+        "ethnic identity"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "evid",
+        "base"
+      ],
+      "terms": [
+        "evidence-based"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "file",
+        "format"
+      ],
+      "terms": [
+        "file format"
       ]
     },
     {
@@ -1814,6 +5441,70 @@
     },
     {
       "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "food",
+        "system"
+      ],
+      "terms": [
+        "food system",
+        "food systems"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "free",
+        "prior",
+        "and",
+        "inform",
+        "consent"
+      ],
+      "terms": [
+        "free, prior and informed consent"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "freedom",
+        "of",
+        "inform",
+        "act"
+      ],
+      "terms": [
+        "freedom of information act"
+      ]
+    },
+    {
+      "lineages": [
+        "the_economy"
+      ],
+      "stems": [
+        "gdp"
+      ],
+      "terms": [
+        "gdp"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "gdpr"
+      ],
+      "terms": [
+        "gdpr"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -1838,6 +5529,18 @@
     },
     {
       "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "green",
+        "revolut"
+      ],
+      "terms": [
+        "green revolution"
+      ]
+    },
+    {
+      "lineages": [
         "climate"
       ],
       "stems": [
@@ -1847,6 +5550,79 @@
       ],
       "terms": [
         "greenhouse gas emissions"
+      ]
+    },
+    {
+      "lineages": [
+        "the_economy"
+      ],
+      "stems": [
+        "gross",
+        "domest",
+        "product"
+      ],
+      "terms": [
+        "gross domestic product"
+      ]
+    },
+    {
+      "lineages": [
+        "ecology"
+      ],
+      "stems": [
+        "habitat",
+        "loss"
+      ],
+      "terms": [
+        "habitat loss"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "hacker"
+      ],
+      "terms": [
+        "hacker",
+        "hackers"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "hard",
+        "disk"
+      ],
+      "terms": [
+        "hard disk"
+      ]
+    },
+    {
+      "lineages": [
+        "emergency_help"
+      ],
+      "stems": [
+        "hazard",
+        "map"
+      ],
+      "terms": [
+        "hazard map"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "health",
+        "system"
+      ],
+      "terms": [
+        "health system"
       ]
     },
     {
@@ -1874,6 +5650,18 @@
     },
     {
       "lineages": [
+        "language_preservation"
+      ],
+      "stems": [
+        "heritag",
+        "languag"
+      ],
+      "terms": [
+        "heritage language"
+      ]
+    },
+    {
+      "lineages": [
         "refuge"
       ],
       "stems": [
@@ -1888,6 +5676,32 @@
     },
     {
       "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "high",
+        "yield",
+        "varieti"
+      ],
+      "terms": [
+        "high-yielding varieties"
+      ]
+    },
+    {
+      "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "histori",
+        "from",
+        "below"
+      ],
+      "terms": [
+        "history from below"
+      ]
+    },
+    {
+      "lineages": [
         "emergency_help"
       ],
       "stems": [
@@ -1895,6 +5709,105 @@
       ],
       "terms": [
         "hotline"
+      ]
+    },
+    {
+      "lineages": [
+        "climate"
+      ],
+      "stems": [
+        "human",
+        "caus",
+        "climat",
+        "chang"
+      ],
+      "terms": [
+        "human-caused climate change"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "human",
+        "in",
+        "the",
+        "loop"
+      ],
+      "terms": [
+        "human in the loop"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "human",
+        "resourc"
+      ],
+      "terms": [
+        "human resources"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "human",
+        "right",
+        "law"
+      ],
+      "terms": [
+        "human rights law"
+      ]
+    },
+    {
+      "lineages": [
+        "remote_sensing"
+      ],
+      "stems": [
+        "hydrophon"
+      ],
+      "terms": [
+        "hydrophone"
+      ]
+    },
+    {
+      "lineages": [
+        "messages_at_distance"
+      ],
+      "stems": [
+        "hyperlink"
+      ],
+      "terms": [
+        "hyperlink"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "ident",
+        "crisi"
+      ],
+      "terms": [
+        "identity crisis"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "ident",
+        "polit"
+      ],
+      "terms": [
+        "identity politics"
       ]
     },
     {
@@ -1946,6 +5859,42 @@
     },
     {
       "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "inclus",
+        "educ"
+      ],
+      "terms": [
+        "inclusive education"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "independ",
+        "regul"
+      ],
+      "terms": [
+        "independent regulator"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "indigen",
+        "right"
+      ],
+      "terms": [
+        "indigenous rights"
+      ]
+    },
+    {
+      "lineages": [
         "rising_prices"
       ],
       "stems": [
@@ -1970,6 +5919,29 @@
     },
     {
       "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "infrastructur"
+      ],
+      "terms": [
+        "infrastructure"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "inspector",
+        "general"
+      ],
+      "terms": [
+        "inspector general"
+      ]
+    },
+    {
+      "lineages": [
         "refuge"
       ],
       "stems": [
@@ -1979,6 +5951,31 @@
       "terms": [
         "internal displacement",
         "internally displaced"
+      ]
+    },
+    {
+      "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "internat",
+        "humanitarian",
+        "law"
+      ],
+      "terms": [
+        "international humanitarian law"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "stems": [
+        "internat",
+        "order"
+      ],
+      "terms": [
+        "international order"
       ]
     },
     {
@@ -2005,6 +6002,18 @@
     },
     {
       "lineages": [
+        "the_economy"
+      ],
+      "stems": [
+        "job",
+        "market"
+      ],
+      "terms": [
+        "job market"
+      ]
+    },
+    {
+      "lineages": [
         "productivity"
       ],
       "stems": [
@@ -2013,6 +6022,30 @@
       ],
       "terms": [
         "labour productivity"
+      ]
+    },
+    {
+      "lineages": [
+        "language_preservation"
+      ],
+      "stems": [
+        "languag",
+        "revit"
+      ],
+      "terms": [
+        "language revitalization"
+      ]
+    },
+    {
+      "lineages": [
+        "language_preservation"
+      ],
+      "stems": [
+        "languag",
+        "revitalis"
+      ],
+      "terms": [
+        "language revitalisation"
       ]
     },
     {
@@ -2077,6 +6110,28 @@
     },
     {
       "lineages": [
+        "the_economy"
+      ],
+      "stems": [
+        "macroeconom"
+      ],
+      "terms": [
+        "macroeconomics"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "malwar"
+      ],
+      "terms": [
+        "malware"
+      ]
+    },
+    {
+      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -2085,6 +6140,78 @@
       ],
       "terms": [
         "market power"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "mass",
+        "media"
+      ],
+      "terms": [
+        "mass media"
+      ]
+    },
+    {
+      "lineages": [
+        "surveillance"
+      ],
+      "stems": [
+        "mass",
+        "surveil"
+      ],
+      "terms": [
+        "mass surveillance"
+      ]
+    },
+    {
+      "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "mass",
+        "transit"
+      ],
+      "terms": [
+        "mass transit"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "mean",
+        "test"
+      ],
+      "terms": [
+        "means-tested"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "media",
+        "frame"
+      ],
+      "terms": [
+        "media framing"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "media",
+        "literaci"
+      ],
+      "terms": [
+        "media literacy"
       ]
     },
     {
@@ -2139,6 +6266,66 @@
     },
     {
       "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "meta",
+        "analysi"
+      ],
+      "terms": [
+        "meta-analysis"
+      ]
+    },
+    {
+      "lineages": [
+        "surveillance"
+      ],
+      "stems": [
+        "metadata",
+        "collect"
+      ],
+      "terms": [
+        "metadata collection"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "militari",
+        "drone"
+      ],
+      "terms": [
+        "military drone"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "minimum",
+        "wage"
+      ],
+      "terms": [
+        "minimum wage"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "minor",
+        "right"
+      ],
+      "terms": [
+        "minority rights"
+      ]
+    },
+    {
+      "lineages": [
         "messages_at_distance"
       ],
       "stems": [
@@ -2151,6 +6338,18 @@
     },
     {
       "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "motion",
+        "pictur"
+      ],
+      "terms": [
+        "motion picture"
+      ]
+    },
+    {
+      "lineages": [
         "attention"
       ],
       "stems": [
@@ -2158,6 +6357,32 @@
       ],
       "terms": [
         "multitasking"
+      ]
+    },
+    {
+      "lineages": [
+        "mutual_aid"
+      ],
+      "stems": [
+        "mutual",
+        "aid",
+        "network"
+      ],
+      "terms": [
+        "mutual-aid network"
+      ]
+    },
+    {
+      "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "mutual",
+        "assur",
+        "destruct"
+      ],
+      "terms": [
+        "mutually assured destruction"
       ]
     },
     {
@@ -2186,6 +6411,44 @@
     },
     {
       "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "nation",
+        "health",
+        "servic"
+      ],
+      "terms": [
+        "national health service"
+      ]
+    },
+    {
+      "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "nation",
+        "secur"
+      ],
+      "terms": [
+        "national security"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "stems": [
+        "nation",
+        "self",
+        "determin"
+      ],
+      "terms": [
+        "national self-determination"
+      ]
+    },
+    {
+      "lineages": [
         "habit"
       ],
       "stems": [
@@ -2194,6 +6457,18 @@
       ],
       "terms": [
         "negative reinforcement"
+      ]
+    },
+    {
+      "lineages": [
+        "climate"
+      ],
+      "stems": [
+        "net",
+        "zero"
+      ],
+      "terms": [
+        "net zero"
       ]
     },
     {
@@ -2217,6 +6492,57 @@
       ],
       "terms": [
         "notification"
+      ]
+    },
+    {
+      "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "nuclear",
+        "deterr"
+      ],
+      "terms": [
+        "nuclear deterrence"
+      ]
+    },
+    {
+      "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "nuclear",
+        "weapon"
+      ],
+      "terms": [
+        "nuclear weapons"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "number",
+        "need",
+        "to",
+        "treat"
+      ],
+      "terms": [
+        "number needed to treat"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "old",
+        "age",
+        "pension"
+      ],
+      "terms": [
+        "old-age pension"
       ]
     },
     {
@@ -2256,6 +6582,65 @@
     },
     {
       "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "opinion",
+        "poll"
+      ],
+      "terms": [
+        "opinion poll"
+      ]
+    },
+    {
+      "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "oral",
+        "histori"
+      ],
+      "terms": [
+        "oral history"
+      ]
+    },
+    {
+      "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "organic",
+        "farm"
+      ],
+      "terms": [
+        "organic farming"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "outreach",
+        "programm"
+      ],
+      "terms": [
+        "outreach programme"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "overdiagnosi"
+      ],
+      "terms": [
+        "overdiagnosis"
+      ]
+    },
+    {
+      "lineages": [
         "emergency_help"
       ],
       "stems": [
@@ -2263,6 +6648,67 @@
       ],
       "terms": [
         "paramedic"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "parent",
+        "leav"
+      ],
+      "terms": [
+        "parental leave"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "participatori",
+        "budget"
+      ],
+      "terms": [
+        "participatory budgeting"
+      ]
+    },
+    {
+      "lineages": [
+        "scientific_disciplines"
+      ],
+      "stems": [
+        "peer",
+        "review"
+      ],
+      "terms": [
+        "peer review",
+        "peer-reviewed"
+      ]
+    },
+    {
+      "lineages": [
+        "psychology"
+      ],
+      "stems": [
+        "person",
+        "boundari"
+      ],
+      "terms": [
+        "personal boundaries"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "person",
+        "data"
+      ],
+      "terms": [
+        "personal data"
       ]
     },
     {
@@ -2275,6 +6721,52 @@
       ],
       "terms": [
         "personal productivity"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "placebo",
+        "control"
+      ],
+      "terms": [
+        "placebo-controlled"
+      ]
+    },
+    {
+      "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "playlist"
+      ],
+      "terms": [
+        "playlist"
+      ]
+    },
+    {
+      "lineages": [
+        "recorded_media"
+      ],
+      "stems": [
+        "podcast"
+      ],
+      "terms": [
+        "podcast"
+      ]
+    },
+    {
+      "lineages": [
+        "climate"
+      ],
+      "stems": [
+        "pollut",
+        "pay"
+      ],
+      "terms": [
+        "polluter pays"
       ]
     },
     {
@@ -2302,6 +6794,31 @@
     },
     {
       "lineages": [
+        "mental_disorder"
+      ],
+      "stems": [
+        "post",
+        "traumat",
+        "stress",
+        "disord"
+      ],
+      "terms": [
+        "post-traumatic stress disorder"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "postcoloni"
+      ],
+      "terms": [
+        "postcolonial"
+      ]
+    },
+    {
+      "lineages": [
         "energy"
       ],
       "stems": [
@@ -2310,6 +6827,30 @@
       ],
       "terms": [
         "power grid"
+      ]
+    },
+    {
+      "lineages": [
+        "agricultural_science"
+      ],
+      "stems": [
+        "precis",
+        "agricultur"
+      ],
+      "terms": [
+        "precision agriculture"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "predict",
+        "model"
+      ],
+      "terms": [
+        "predictive model"
       ]
     },
     {
@@ -2346,6 +6887,66 @@
       ],
       "terms": [
         "price inflation"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "primari",
+        "health",
+        "care"
+      ],
+      "terms": [
+        "primary health care"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "privaci",
+        "polici"
+      ],
+      "terms": [
+        "privacy policy"
+      ]
+    },
+    {
+      "lineages": [
+        "productivity"
+      ],
+      "stems": [
+        "product",
+        "growth"
+      ],
+      "terms": [
+        "productivity growth"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "program",
+        "languag"
+      ],
+      "terms": [
+        "programming language"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "programm"
+      ],
+      "terms": [
+        "programmer"
       ]
     },
     {
@@ -2394,6 +6995,127 @@
     },
     {
       "lineages": [
+        "mental_disorder"
+      ],
+      "stems": [
+        "ptsd"
+      ],
+      "terms": [
+        "ptsd"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "public",
+        "relat"
+      ],
+      "terms": [
+        "public relations"
+      ]
+    },
+    {
+      "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "public",
+        "transit"
+      ],
+      "terms": [
+        "public transit"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "punch",
+        "card"
+      ],
+      "terms": [
+        "punch card",
+        "punched card"
+      ]
+    },
+    {
+      "lineages": [
+        "remote_sensing"
+      ],
+      "stems": [
+        "radar"
+      ],
+      "terms": [
+        "radar"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "random",
+        "control",
+        "trial"
+      ],
+      "terms": [
+        "randomized controlled trial"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "random",
+        "sampl"
+      ],
+      "terms": [
+        "random sample"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "randomis",
+        "control",
+        "trial"
+      ],
+      "terms": [
+        "randomised controlled trial"
+      ]
+    },
+    {
+      "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "reason",
+        "accommod"
+      ],
+      "terms": [
+        "reasonable accommodation"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "recommend",
+        "algorithm"
+      ],
+      "terms": [
+        "recommendation algorithm"
+      ]
+    },
+    {
+      "lineages": [
         "refuge"
       ],
       "stems": [
@@ -2418,6 +7140,54 @@
     },
     {
       "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "relat",
+        "risk"
+      ],
+      "terms": [
+        "relative risk"
+      ]
+    },
+    {
+      "lineages": [
+        "remote_sensing"
+      ],
+      "stems": [
+        "remot",
+        "sens"
+      ],
+      "terms": [
+        "remote sensing"
+      ]
+    },
+    {
+      "lineages": [
+        "scientific_disciplines"
+      ],
+      "stems": [
+        "research",
+        "fund"
+      ],
+      "terms": [
+        "research funding"
+      ]
+    },
+    {
+      "lineages": [
+        "technology"
+      ],
+      "stems": [
+        "respons",
+        "innov"
+      ],
+      "terms": [
+        "responsible innovation"
+      ]
+    },
+    {
+      "lineages": [
         "habit"
       ],
       "stems": [
@@ -2426,6 +7196,122 @@
       ],
       "terms": [
         "reward schedule"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "right",
+        "to",
+        "be",
+        "forgotten"
+      ],
+      "terms": [
+        "right to be forgotten"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "right",
+        "to",
+        "be",
+        "let",
+        "alon"
+      ],
+      "terms": [
+        "right to be let alone"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "right",
+        "to",
+        "educ"
+      ],
+      "terms": [
+        "right to education"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "right",
+        "to",
+        "privaci"
+      ],
+      "terms": [
+        "right to privacy"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "risk",
+        "score"
+      ],
+      "terms": [
+        "risk score"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "robot"
+      ],
+      "terms": [
+        "robot",
+        "robotics",
+        "robots"
+      ]
+    },
+    {
+      "lineages": [
+        "remote_sensing"
+      ],
+      "stems": [
+        "satellit",
+        "imageri"
+      ],
+      "terms": [
+        "satellite imagery"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "school",
+        "meal"
+      ],
+      "terms": [
+        "school meals"
+      ]
+    },
+    {
+      "lineages": [
+        "scientific_disciplines"
+      ],
+      "stems": [
+        "scientif",
+        "consensus"
+      ],
+      "terms": [
+        "scientific consensus"
       ]
     },
     {
@@ -2442,6 +7328,31 @@
     },
     {
       "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "scrambl",
+        "for",
+        "africa"
+      ],
+      "terms": [
+        "scramble for africa"
+      ]
+    },
+    {
+      "lineages": [
+        "attention"
+      ],
+      "stems": [
+        "screen",
+        "time"
+      ],
+      "terms": [
+        "screen time"
+      ]
+    },
+    {
+      "lineages": [
         "messages_at_distance"
       ],
       "stems": [
@@ -2453,6 +7364,66 @@
     },
     {
       "lineages": [
+        "psychology"
+      ],
+      "stems": [
+        "self",
+        "actual"
+      ],
+      "terms": [
+        "self-actualization"
+      ]
+    },
+    {
+      "lineages": [
+        "psychology"
+      ],
+      "stems": [
+        "self",
+        "actualis"
+      ],
+      "terms": [
+        "self-actualisation"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "stems": [
+        "self",
+        "determin"
+      ],
+      "terms": [
+        "self-determination"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "self",
+        "drive"
+      ],
+      "terms": [
+        "self-driving"
+      ]
+    },
+    {
+      "lineages": [
+        "remote_sensing"
+      ],
+      "stems": [
+        "sensor",
+        "network"
+      ],
+      "terms": [
+        "sensor network"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -2460,6 +7431,30 @@
       ],
       "terms": [
         "serotonin"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "settler",
+        "coloni"
+      ],
+      "terms": [
+        "settler colonialism"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "sick",
+        "insur"
+      ],
+      "terms": [
+        "sickness insurance"
       ]
     },
     {
@@ -2472,6 +7467,18 @@
       ],
       "terms": [
         "side effects"
+      ]
+    },
+    {
+      "lineages": [
+        "surveillance"
+      ],
+      "stems": [
+        "signal",
+        "intellig"
+      ],
+      "terms": [
+        "signals intelligence"
       ]
     },
     {
@@ -2521,6 +7528,42 @@
     },
     {
       "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "social",
+        "histori"
+      ],
+      "terms": [
+        "social history"
+      ]
+    },
+    {
+      "lineages": [
+        "identity"
+      ],
+      "stems": [
+        "social",
+        "ident"
+      ],
+      "terms": [
+        "social identity"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "social",
+        "insur"
+      ],
+      "terms": [
+        "social insurance"
+      ]
+    },
+    {
+      "lineages": [
         "messages_at_distance"
       ],
       "stems": [
@@ -2529,6 +7572,79 @@
       ],
       "terms": [
         "social media"
+      ]
+    },
+    {
+      "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "social",
+        "model",
+        "of",
+        "disabl"
+      ],
+      "terms": [
+        "social model of disability"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "social",
+        "secur",
+        "act"
+      ],
+      "terms": [
+        "social security act"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "softwar"
+      ],
+      "terms": [
+        "software"
+      ]
+    },
+    {
+      "lineages": [
+        "remote_sensing"
+      ],
+      "stems": [
+        "sonar"
+      ],
+      "terms": [
+        "sonar"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "special",
+        "educ",
+        "need"
+      ],
+      "terms": [
+        "special educational needs"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "spoof"
+      ],
+      "terms": [
+        "spoofing"
       ]
     },
     {
@@ -2574,6 +7690,18 @@
       ],
       "terms": [
         "stateless refugees"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "statist",
+        "signific"
+      ],
+      "terms": [
+        "statistical significance"
       ]
     },
     {
@@ -2637,6 +7765,55 @@
     },
     {
       "lineages": [
+        "the_economy"
+      ],
+      "stems": [
+        "suppli",
+        "chain"
+      ],
+      "terms": [
+        "supply chain",
+        "supply chains"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "sustain",
+        "develop"
+      ],
+      "terms": [
+        "sustainable development"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "systemat",
+        "review"
+      ],
+      "terms": [
+        "systematic review"
+      ]
+    },
+    {
+      "lineages": [
+        "computing"
+      ],
+      "stems": [
+        "tabul",
+        "machin"
+      ],
+      "terms": [
+        "tabulating machine"
+      ]
+    },
+    {
+      "lineages": [
         "talking_cures"
       ],
       "stems": [
@@ -2645,6 +7822,65 @@
       ],
       "terms": [
         "talking cure"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "tax",
+        "credit"
+      ],
+      "terms": [
+        "tax credit"
+      ]
+    },
+    {
+      "lineages": [
+        "technology"
+      ],
+      "stems": [
+        "tech",
+        "compani"
+      ],
+      "terms": [
+        "tech companies"
+      ]
+    },
+    {
+      "lineages": [
+        "technology"
+      ],
+      "stems": [
+        "technolog",
+        "assess"
+      ],
+      "terms": [
+        "technology assessment"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "telemedicin"
+      ],
+      "terms": [
+        "telemedicine"
+      ]
+    },
+    {
+      "lineages": [
+        "colonialism"
+      ],
+      "stems": [
+        "terra",
+        "nullius"
+      ],
+      "terms": [
+        "terra nullius"
       ]
     },
     {
@@ -2720,6 +7956,66 @@
     },
     {
       "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "uncrew"
+      ],
+      "terms": [
+        "uncrewed"
+      ]
+    },
+    {
+      "lineages": [
+        "submarines"
+      ],
+      "stems": [
+        "uncrew",
+        "underwat",
+        "vehicl"
+      ],
+      "terms": [
+        "uncrewed underwater vehicle"
+      ]
+    },
+    {
+      "lineages": [
+        "submarines"
+      ],
+      "stems": [
+        "underwat",
+        "drone"
+      ],
+      "terms": [
+        "underwater drone"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "unemploy",
+        "insur"
+      ],
+      "terms": [
+        "unemployment insurance"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "unfair",
+        "dismiss"
+      ],
+      "terms": [
+        "unfair dismissal"
+      ]
+    },
+    {
+      "lineages": [
         "refuge"
       ],
       "stems": [
@@ -2727,6 +8023,71 @@
       ],
       "terms": [
         "unhcr"
+      ]
+    },
+    {
+      "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "universal",
+        "declar",
+        "of",
+        "human",
+        "right"
+      ],
+      "terms": [
+        "universal declaration of human rights"
+      ]
+    },
+    {
+      "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "universal",
+        "design"
+      ],
+      "terms": [
+        "universal design"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "universal",
+        "health",
+        "coverag"
+      ],
+      "terms": [
+        "universal health coverage"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "unman",
+        "aerial",
+        "vehicl"
+      ],
+      "terms": [
+        "unmanned aerial vehicle"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "unman",
+        "vehicl"
+      ],
+      "terms": [
+        "unmanned vehicle"
       ]
     },
     {
@@ -2775,136 +8136,471 @@
       "terms": [
         "video chat"
       ]
+    },
+    {
+      "lineages": [
+        "messages_at_distance"
+      ],
+      "stems": [
+        "websit"
+      ],
+      "terms": [
+        "website"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "welfar",
+        "state"
+      ],
+      "terms": [
+        "welfare state"
+      ]
+    },
+    {
+      "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "wheelchair",
+        "access"
+      ],
+      "terms": [
+        "wheelchair accessible"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "whistleblow"
+      ],
+      "terms": [
+        "whistleblower",
+        "whistleblowing"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "whistleblow",
+        "protect"
+      ],
+      "terms": [
+        "whistleblower protection"
+      ]
+    },
+    {
+      "lineages": [
+        "messages_at_distance"
+      ],
+      "stems": [
+        "wifi"
+      ],
+      "terms": [
+        "wifi"
+      ]
+    },
+    {
+      "lineages": [
+        "surveillance"
+      ],
+      "stems": [
+        "wiretap"
+      ],
+      "terms": [
+        "wiretap",
+        "wiretapping"
+      ]
+    },
+    {
+      "lineages": [
+        "messages_at_distance"
+      ],
+      "stems": [
+        "world",
+        "wide",
+        "web"
+      ],
+      "terms": [
+        "world wide web"
+      ]
     }
   ],
   "breach_terms": [
+    "absolute risk",
+    "agroforestry",
     "ai",
+    "ai-assisted",
+    "ai-generated",
     "ais",
+    "algorithmic bias",
+    "anthropogenic climate change",
+    "anti-discrimination",
+    "anti-discrimination law",
     "antidepressant",
     "anxiety attack",
     "anxiety disorder",
     "anxiety neurosis",
     "anxiolytic",
     "app",
+    "arms control",
     "artificial intelligence",
+    "arts council",
     "attention economy",
     "attention span",
+    "audio recording",
+    "automated",
+    "automated decision-making",
     "automatic behaviour",
+    "automation",
+    "automation bias",
+    "autonomous vehicle",
+    "autonomous weapon",
+    "autoplay",
     "benzodiazepine",
+    "berlin conference",
+    "beveridge report",
+    "biodiversity",
+    "broadband",
+    "broadcasting",
     "burnout",
     "carbon emissions",
+    "carbon footprint",
+    "carbon pricing",
     "cbt",
     "cell phone",
+    "citizens' assembly",
+    "civil rights act",
+    "climate action",
     "climate adaptation",
     "climate finance",
     "climate impacts",
     "climate policy",
+    "climate risk",
     "cognitive behavioral therapy",
     "cognitive behavioural therapy",
     "cognitive distortion",
+    "computer program",
+    "computer security",
+    "computer virus",
+    "conflict-of-interest rules",
+    "constitutional court",
+    "content moderation",
     "coping strategies",
     "corporate social responsibility",
+    "credit score",
     "crisis line",
+    "critical infrastructure",
+    "cultural identity",
+    "cultural participation",
+    "cultural policy",
+    "cyber attack",
+    "cyber operations",
+    "cyber security",
+    "cyberattack",
+    "cybersecurity",
+    "cyberwar",
+    "cycle lane",
+    "data minimisation",
+    "data minimization",
+    "data protection",
+    "data subject",
+    "database",
+    "dataset",
+    "dataveillance",
+    "decolonisation",
+    "decolonization",
+    "deepfake",
     "deflation",
+    "deliberative democracy",
     "demand curve",
+    "digital file",
     "digital platform",
     "digital spaces",
     "digital tools",
+    "disability rights",
+    "disaster risk reduction",
+    "dual-use",
     "e-mail",
+    "early childhood education",
+    "eco-label",
+    "ecological resilience",
+    "ecosystem",
+    "ecosystems",
     "elasticity of demand",
     "email",
+    "emergency management",
     "emergency number",
     "emergency services",
+    "emerging technology",
+    "emotion regulation",
+    "employment rights",
+    "endangered language",
     "energy drink",
+    "energy transition",
+    "engagement optimization",
+    "environmental protection",
     "environmental refugee",
     "environmental refugees",
+    "environmentalism",
     "esg",
+    "essential medicines",
+    "ethnic identity",
+    "ethnicity",
+    "evidence-based",
+    "file format",
     "focus mode",
     "focus of consciousness",
+    "food system",
+    "food systems",
+    "free, prior and informed consent",
+    "freedom of information act",
+    "gdp",
+    "gdpr",
     "generative ai",
     "global warming",
+    "green revolution",
     "greenhouse gas emissions",
+    "gross domestic product",
+    "habitat loss",
+    "hacker",
+    "hackers",
+    "hard disk",
+    "hazard map",
+    "health system",
     "hedge fund",
     "helpline",
+    "heritage language",
     "high commissioner for refugees",
+    "high-yielding varieties",
+    "history from below",
     "hotline",
+    "human in the loop",
+    "human resources",
+    "human rights law",
+    "human-caused climate change",
+    "hydrophone",
+    "hyperlink",
+    "identity crisis",
+    "identity politics",
     "idp",
     "idps",
     "imitation game",
     "imperfect competition",
     "inbox",
+    "inclusive education",
+    "independent regulator",
+    "indigenous rights",
     "inflation rate",
     "information overload",
+    "infrastructure",
+    "inspector general",
     "internal displacement",
     "internally displaced",
+    "international humanitarian law",
+    "international order",
     "internet",
     "investor",
+    "job market",
     "labour productivity",
+    "language revitalisation",
+    "language revitalization",
     "large language model",
     "llm",
     "llms",
     "loss and damage",
     "machine learning",
+    "macroeconomics",
+    "malware",
     "market power",
+    "mass media",
+    "mass surveillance",
+    "mass transit",
+    "means-tested",
+    "media framing",
+    "media literacy",
     "mental health",
     "mental health condition",
     "mental health professional",
     "mental illness",
+    "meta-analysis",
+    "metadata collection",
+    "military drone",
+    "minimum wage",
+    "minority rights",
     "mobile phone",
+    "motion picture",
     "multitasking",
+    "mutual-aid network",
+    "mutually assured destruction",
     "nansen passport",
     "national grid",
+    "national health service",
+    "national security",
+    "national self-determination",
     "negative reinforcement",
+    "net zero",
     "non-refoulement",
     "notification",
+    "nuclear deterrence",
+    "nuclear weapons",
+    "number needed to treat",
+    "old-age pension",
     "online",
     "online platform",
     "operant conditioning",
+    "opinion poll",
+    "oral history",
+    "organic farming",
+    "outreach programme",
+    "overdiagnosis",
     "paramedic",
+    "parental leave",
+    "participatory budgeting",
+    "peer review",
+    "peer-reviewed",
+    "personal boundaries",
+    "personal data",
     "personal productivity",
+    "placebo-controlled",
+    "playlist",
+    "podcast",
+    "polluter pays",
     "portfolio",
     "positive reinforcement",
+    "post-traumatic stress disorder",
+    "postcolonial",
     "power grid",
+    "precision agriculture",
+    "predictive model",
     "price elasticity",
     "price index",
     "price inflation",
+    "primary health care",
+    "privacy policy",
+    "productivity growth",
+    "programmer",
+    "programming language",
     "prozac",
     "psychiatric",
     "psychiatry",
     "psychoanalysis",
+    "ptsd",
+    "public relations",
+    "public transit",
+    "punch card",
+    "punched card",
+    "radar",
+    "random sample",
+    "randomised controlled trial",
+    "randomized controlled trial",
+    "reasonable accommodation",
+    "recommendation algorithm",
     "refugee convention",
     "refugee status",
+    "relative risk",
+    "remote sensing",
+    "research funding",
+    "responsible innovation",
     "reward schedule",
+    "right to be forgotten",
+    "right to be let alone",
+    "right to education",
+    "right to privacy",
+    "risk score",
+    "robot",
+    "robotics",
+    "robots",
+    "satellite imagery",
+    "school meals",
+    "scientific consensus",
     "scientific management",
+    "scramble for africa",
+    "screen time",
     "scrolling",
+    "self-actualisation",
+    "self-actualization",
+    "self-determination",
+    "self-driving",
+    "sensor network",
     "serotonin",
+    "settler colonialism",
+    "sickness insurance",
     "side effects",
+    "signals intelligence",
     "smartphone",
     "snri",
     "snris",
     "social feed",
+    "social history",
+    "social identity",
+    "social insurance",
     "social media",
+    "social model of disability",
+    "social security act",
+    "software",
+    "sonar",
+    "special educational needs",
+    "spoofing",
     "ssri",
     "ssris",
     "stakeholders",
     "stateless refugees",
+    "statistical significance",
     "stock market",
     "stress hormone",
     "stress management",
     "stress response",
     "stressor",
+    "supply chain",
+    "supply chains",
+    "sustainable development",
+    "systematic review",
+    "tabulating machine",
     "talking cure",
+    "tax credit",
+    "tech companies",
+    "technology assessment",
+    "telemedicine",
+    "terra nullius",
     "text message",
     "the unconscious",
     "therapist",
     "thinking machine",
     "training data",
     "turing test",
+    "uncrewed",
+    "uncrewed underwater vehicle",
+    "underwater drone",
+    "unemployment insurance",
+    "unfair dismissal",
     "unhcr",
+    "universal declaration of human rights",
+    "universal design",
+    "universal health coverage",
+    "unmanned aerial vehicle",
+    "unmanned vehicle",
     "valium",
     "variable reward",
     "video call",
-    "video chat"
+    "video chat",
+    "website",
+    "welfare state",
+    "wheelchair accessible",
+    "whistleblower",
+    "whistleblower protection",
+    "whistleblowing",
+    "wifi",
+    "wiretap",
+    "wiretapping",
+    "world wide web"
   ],
   "compiler_version": "2",
   "figure_id": "charles_darwin",
@@ -2912,8 +8608,123 @@
   "lineages": [
     {
       "available_sense": {
-        "label": "Stoic attention (prosochē)",
-        "sense_id": "attention.prosoche",
+        "label": "Schools for the blind and deaf",
+        "sense_id": "accessibility_and_inclusion.special_schools",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Disability rights and access",
+          "markers": [
+            "the barrier, not the impairment, disables"
+          ],
+          "sense_id": "accessibility_and_inclusion.disability_rights",
+          "terms": [
+            "social model of disability",
+            "disability rights",
+            "reasonable accommodation",
+            "wheelchair accessible",
+            "universal design",
+            "inclusive education"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the barrier, not the impairment, disables"
+      ],
+      "label": "Disability and access",
+      "lcc_class": "H",
+      "lineage_id": "accessibility_and_inclusion",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Agricultural chemistry",
+        "sense_id": "agricultural_science.chemistry",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Scientific and sustainable farming",
+          "markers": [
+            "yields are engineered; or farming must sustain the soil"
+          ],
+          "sense_id": "agricultural_science.green_revolution",
+          "terms": [
+            "green revolution",
+            "high-yielding varieties",
+            "precision agriculture",
+            "organic farming",
+            "agroforestry",
+            "food system",
+            "food systems"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "yields are engineered; or farming must sustain the soil"
+      ],
+      "label": "Improving farming",
+      "lcc_class": "S",
+      "lineage_id": "agricultural_science",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Decisions by statistical table",
+        "sense_id": "algorithmic_decisions.actuarial",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Predictive risk scores",
+          "markers": [
+            "a number predicts what you will do"
+          ],
+          "sense_id": "algorithmic_decisions.risk_score",
+          "terms": [
+            "risk score",
+            "credit score",
+            "predictive model"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Automated decision-making",
+          "markers": [
+            "a program, not a person, decides your case",
+            "algorithms can discriminate"
+          ],
+          "sense_id": "algorithmic_decisions.automated",
+          "terms": [
+            "automated decision-making",
+            "algorithmic bias",
+            "recommendation algorithm",
+            "human in the loop",
+            "automation bias"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a number predicts what you will do",
+        "a program, not a person, decides your case",
+        "algorithms can discriminate"
+      ],
+      "label": "Decisions by procedure",
+      "lcc_class": "Q",
+      "lineage_id": "algorithmic_decisions",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Attention as the mind's directed effort",
+        "sense_id": "attention.intentio",
         "via": "tradition"
       },
       "beyond": [
@@ -2950,7 +8761,10 @@
           "sense_id": "attention.economy",
           "terms": [
             "attention economy",
-            "information overload"
+            "information overload",
+            "screen time",
+            "autoplay",
+            "engagement optimization"
           ]
         }
       ],
@@ -2963,6 +8777,56 @@
       "label": "Attention and its direction",
       "lcc_class": "B",
       "lineage_id": "attention",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "The self-acting factory",
+        "sense_id": "automation.factory",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Automation",
+          "markers": [
+            "machines run the process; people supervise"
+          ],
+          "sense_id": "automation.automation",
+          "terms": [
+            "automation",
+            "automated",
+            "robot",
+            "robots",
+            "robotics"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Autonomous machines",
+          "markers": [
+            "a machine can choose its own path or target"
+          ],
+          "sense_id": "automation.autonomous",
+          "terms": [
+            "autonomous vehicle",
+            "self-driving",
+            "uncrewed",
+            "unmanned vehicle",
+            "autonomous weapon",
+            "military drone",
+            "unmanned aerial vehicle"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "machines run the process; people supervise",
+        "a machine can choose its own path or target"
+      ],
+      "label": "Machines that replace work",
+      "lcc_class": "T",
+      "lineage_id": "automation",
       "unreached": [],
       "wikidata": null
     },
@@ -3013,7 +8877,10 @@
           "terms": [
             "global warming",
             "carbon emissions",
-            "greenhouse gas emissions"
+            "greenhouse gas emissions",
+            "climate risk",
+            "anthropogenic climate change",
+            "human-caused climate change"
           ]
         },
         {
@@ -3028,7 +8895,12 @@
             "climate adaptation",
             "loss and damage",
             "climate finance",
-            "climate impacts"
+            "climate impacts",
+            "energy transition",
+            "net zero",
+            "polluter pays",
+            "carbon pricing",
+            "climate action"
           ]
         }
       ],
@@ -3039,6 +8911,235 @@
       "label": "Climate",
       "lcc_class": "Q",
       "lineage_id": "climate",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Settler plantations",
+        "sense_id": "colonialism.settler",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Imperialism",
+          "markers": [
+            "empire is a competition among nations"
+          ],
+          "sense_id": "colonialism.imperialism",
+          "terms": [
+            "Scramble for Africa",
+            "Berlin Conference",
+            "terra nullius"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Decolonisation and Indigenous rights",
+          "markers": [
+            "colonialism was a wrong whose effects persist",
+            "Indigenous peoples hold rights as peoples"
+          ],
+          "sense_id": "colonialism.decolonization",
+          "terms": [
+            "decolonization",
+            "decolonisation",
+            "postcolonial",
+            "settler colonialism",
+            "Indigenous rights",
+            "free, prior and informed consent"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "empire is a competition among nations",
+        "colonialism was a wrong whose effects persist",
+        "Indigenous peoples hold rights as peoples"
+      ],
+      "label": "Colonies and empire",
+      "lcc_class": "J",
+      "lineage_id": "colonialism",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Written arithmetic with Arabic numerals",
+        "sense_id": "computing.algorism",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Machine tabulation of records",
+          "markers": [
+            "a machine can count and sort a nation's records"
+          ],
+          "sense_id": "computing.punched_card",
+          "terms": [
+            "punched card",
+            "punch card",
+            "tabulating machine"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "The programmable digital computer",
+          "markers": [
+            "software tells a general machine what to do"
+          ],
+          "sense_id": "computing.stored_program",
+          "terms": [
+            "computer program",
+            "software",
+            "programmer",
+            "programming language"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Digital files and databases",
+          "markers": [
+            "anything can be digitised, stored and searched"
+          ],
+          "sense_id": "computing.digital_data",
+          "terms": [
+            "hard disk",
+            "database",
+            "digital file",
+            "file format",
+            "dataset"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a machine can count and sort a nation's records",
+        "software tells a general machine what to do",
+        "anything can be digitised, stored and searched"
+      ],
+      "label": "Computing and data",
+      "lcc_class": "Q",
+      "lineage_id": "computing",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "The written constitution and judicial review",
+        "sense_id": "constitutional_government.written",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Constitutional courts",
+          "markers": [
+            "a court exists only to guard the constitution"
+          ],
+          "sense_id": "constitutional_government.constitutional_court",
+          "terms": [
+            "constitutional court"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a court exists only to guard the constitution"
+      ],
+      "label": "Limited, constitutional government",
+      "lcc_class": "K",
+      "lineage_id": "constitutional_government",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Secret writing",
+        "sense_id": "cyber_security.cipher",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Computer security",
+          "markers": [
+            "someone can break into a computer from outside"
+          ],
+          "sense_id": "cyber_security.computer_security",
+          "terms": [
+            "computer security",
+            "hacker",
+            "hackers"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Malicious software",
+          "markers": [
+            "software itself can be the attacker"
+          ],
+          "sense_id": "cyber_security.malware",
+          "terms": [
+            "computer virus",
+            "malware",
+            "spoofing"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Cyber conflict",
+          "markers": [
+            "war can be waged through networks"
+          ],
+          "sense_id": "cyber_security.cyberwar",
+          "terms": [
+            "cyberattack",
+            "cyber attack",
+            "cybersecurity",
+            "cyber security",
+            "cyberwar",
+            "cyber operations"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "someone can break into a computer from outside",
+        "software itself can be the attacker",
+        "war can be waged through networks"
+      ],
+      "label": "Securing information",
+      "lcc_class": "U",
+      "lineage_id": "cyber_security",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Universal suffrage and the secret ballot",
+        "sense_id": "democratic_representation.suffrage",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Deliberative and participatory democracy",
+          "markers": [
+            "ordinary citizens, chosen by lot, can deliberate on policy"
+          ],
+          "sense_id": "democratic_representation.deliberative",
+          "terms": [
+            "citizens' assembly",
+            "participatory budgeting",
+            "deliberative democracy"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "ordinary citizens, chosen by lot, can deliberate on policy"
+      ],
+      "label": "Representation and elections",
+      "lcc_class": "J",
+      "lineage_id": "democratic_representation",
       "unreached": [],
       "wikidata": null
     },
@@ -3095,6 +9196,38 @@
     },
     {
       "available_sense": {
+        "label": "Ecology",
+        "sense_id": "ecology.ecology",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Ecosystems and biodiversity",
+          "markers": [
+            "ecosystems can collapse; biodiversity must be protected"
+          ],
+          "sense_id": "ecology.ecosystem",
+          "terms": [
+            "ecosystem",
+            "ecosystems",
+            "biodiversity",
+            "habitat loss",
+            "ecological resilience"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "ecosystems can collapse; biodiversity must be protected"
+      ],
+      "label": "Ecology",
+      "lcc_class": "Q",
+      "lineage_id": "ecology",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Ambulance service",
         "sense_id": "emergency_help.ambulance",
         "via": "tradition"
@@ -3125,11 +9258,25 @@
             "helpline",
             "hotline"
           ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Disaster risk management",
+          "markers": [
+            "disasters are prepared for before they happen"
+          ],
+          "sense_id": "emergency_help.disaster_risk",
+          "terms": [
+            "emergency management",
+            "disaster risk reduction",
+            "hazard map"
+          ]
         }
       ],
       "breach_markers": [
         "anyone can summon help at once by calling a public number",
-        "a distressed person can phone a trained listener at any hour"
+        "a distressed person can phone a trained listener at any hour",
+        "disasters are prepared for before they happen"
       ],
       "label": "Help in an emergency",
       "lcc_class": "H",
@@ -3168,8 +9315,73 @@
     },
     {
       "available_sense": {
-        "label": "Habit as character",
-        "sense_id": "habit.hexis",
+        "label": "Conservation and pollution law",
+        "sense_id": "environmental_protection.conservation",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Environmentalism and sustainable development",
+          "markers": [
+            "human activity endangers the planet's environment"
+          ],
+          "sense_id": "environmental_protection.environmentalism",
+          "terms": [
+            "environmentalism",
+            "environmental protection",
+            "sustainable development",
+            "eco-label",
+            "carbon footprint"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "human activity endangers the planet's environment"
+      ],
+      "label": "Protecting the environment",
+      "lcc_class": "G",
+      "lineage_id": "environmental_protection",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Open records and the ombudsman",
+        "sense_id": "government_accountability.ombudsman",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Transparency and independent oversight",
+          "markers": [
+            "openness is the default; oversight is independent"
+          ],
+          "sense_id": "government_accountability.transparency",
+          "terms": [
+            "Freedom of Information Act",
+            "inspector general",
+            "whistleblower",
+            "whistleblowing",
+            "independent regulator",
+            "conflict-of-interest rules"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "openness is the default; oversight is independent"
+      ],
+      "label": "Holding power to account",
+      "lcc_class": "J",
+      "lineage_id": "government_accountability",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Habit as custom shaping belief",
+        "sense_id": "habit.custom",
         "via": "tradition"
       },
       "beyond": [
@@ -3214,6 +9426,144 @@
     },
     {
       "available_sense": {
+        "label": "Public health",
+        "sense_id": "health_care_systems.public_health",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Health systems for all",
+          "markers": [
+            "everyone is entitled to health care"
+          ],
+          "sense_id": "health_care_systems.national_health",
+          "terms": [
+            "National Health Service",
+            "primary health care",
+            "essential medicines",
+            "health system",
+            "telemedicine"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "everyone is entitled to health care"
+      ],
+      "label": "Organised health care",
+      "lcc_class": "R",
+      "lineage_id": "health_care_systems",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Source-critical history and archaeology",
+        "sense_id": "historical_method.source_criticism",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Oral and social history",
+          "markers": [
+            "ordinary voices are historical evidence"
+          ],
+          "sense_id": "historical_method.oral_history",
+          "terms": [
+            "oral history",
+            "history from below",
+            "social history"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "ordinary voices are historical evidence"
+      ],
+      "label": "Historical method",
+      "lcc_class": "D",
+      "lineage_id": "historical_method",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Scientific racism",
+        "sense_id": "identity.race_science",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Identity",
+          "markers": [
+            "who you are is partly which groups you belong to"
+          ],
+          "sense_id": "identity.social_identity",
+          "terms": [
+            "identity crisis",
+            "social identity",
+            "ethnic identity",
+            "cultural identity",
+            "ethnicity"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Identity politics",
+          "markers": [
+            "politics is organised around who people are"
+          ],
+          "sense_id": "identity.identity_politics",
+          "terms": [
+            "identity politics"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "who you are is partly which groups you belong to",
+        "politics is organised around who people are"
+      ],
+      "label": "Identity and race",
+      "lcc_class": "H",
+      "lineage_id": "identity",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Railways and public transport",
+        "sense_id": "infrastructure.railway",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Infrastructure",
+          "markers": [
+            "modern life rests on networks that must be protected"
+          ],
+          "sense_id": "infrastructure.infrastructure",
+          "terms": [
+            "infrastructure",
+            "critical infrastructure",
+            "mass transit",
+            "public transit",
+            "cycle lane"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "modern life rests on networks that must be protected"
+      ],
+      "label": "Public works and transport",
+      "lcc_class": "H",
+      "lineage_id": "infrastructure",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Central banking and policy rates",
         "sense_id": "interest_on_loans.central_bank",
         "via": "tradition"
@@ -3223,6 +9573,81 @@
       "label": "Interest on loans",
       "lcc_class": "H",
       "lineage_id": "interest_on_loans",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Trade unions and collective bargaining",
+        "sense_id": "labour_rights.trade_union",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "A legal minimum wage",
+          "markers": [
+            "no worker may be paid below a legal floor"
+          ],
+          "sense_id": "labour_rights.minimum_wage",
+          "terms": [
+            "minimum wage"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Employment rights",
+          "markers": [
+            "a job carries legal protections"
+          ],
+          "sense_id": "labour_rights.employment_rights",
+          "terms": [
+            "unfair dismissal",
+            "employment rights",
+            "human resources",
+            "whistleblower protection",
+            "parental leave"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "no worker may be paid below a legal floor",
+        "a job carries legal protections"
+      ],
+      "label": "Workers and their rights",
+      "lcc_class": "H",
+      "lineage_id": "labour_rights",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Language revival",
+        "sense_id": "language_preservation.revival",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Endangered language revitalisation",
+          "markers": [
+            "every language lost is a loss to all"
+          ],
+          "sense_id": "language_preservation.revitalization",
+          "terms": [
+            "endangered language",
+            "language revitalization",
+            "language revitalisation",
+            "heritage language"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "every language lost is a loss to all"
+      ],
+      "label": "Keeping a language alive",
+      "lcc_class": "P",
+      "lineage_id": "language_preservation",
       "unreached": [],
       "wikidata": null
     },
@@ -3274,7 +9699,10 @@
             "large language model",
             "LLM",
             "LLMs",
-            "generative AI"
+            "generative AI",
+            "AI-generated",
+            "AI-assisted",
+            "deepfake"
           ]
         }
       ],
@@ -3325,7 +9753,9 @@
             "psychiatric",
             "psychiatry",
             "mental health professional",
-            "mental health condition"
+            "mental health condition",
+            "post-traumatic stress disorder",
+            "PTSD"
           ]
         }
       ],
@@ -3372,7 +9802,13 @@
             "online platform",
             "digital platform",
             "digital tools",
-            "digital spaces"
+            "digital spaces",
+            "website",
+            "world wide web",
+            "hyperlink",
+            "broadband",
+            "wifi",
+            "content moderation"
           ]
         },
         {
@@ -3442,6 +9878,64 @@
     },
     {
       "available_sense": {
+        "label": "Friendly societies and cooperatives",
+        "sense_id": "mutual_aid.friendly_society",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Mutual aid as politics",
+          "markers": [
+            "solidarity, not charity"
+          ],
+          "sense_id": "mutual_aid.mutual_aid",
+          "terms": [
+            "mutual-aid network"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "solidarity, not charity"
+      ],
+      "label": "Mutual aid",
+      "lcc_class": "H",
+      "lineage_id": "mutual_aid",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Nationalism and the nation-state",
+        "sense_id": "nation.nationalism",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Self-determination of peoples",
+          "markers": [
+            "peoples, not empires, decide their states"
+          ],
+          "sense_id": "nation.self_determination",
+          "terms": [
+            "self-determination",
+            "national self-determination",
+            "international order"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "peoples, not empires, decide their states"
+      ],
+      "label": "Nation and sovereignty",
+      "lcc_class": "J",
+      "lineage_id": "nation",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Marginal utility",
         "sense_id": "price_and_value.marginal",
         "via": "tradition"
@@ -3485,6 +9979,65 @@
     },
     {
       "available_sense": {
+        "label": "The home protected from intrusion",
+        "sense_id": "privacy.home_castle",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "A right to privacy",
+          "markers": [
+            "privacy is a right the courts should protect"
+          ],
+          "sense_id": "privacy.right_to_be_let_alone",
+          "terms": [
+            "right to privacy",
+            "right to be let alone"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Data protection",
+          "markers": [
+            "organisations must protect the personal data they hold"
+          ],
+          "sense_id": "privacy.data_protection",
+          "terms": [
+            "data protection",
+            "personal data",
+            "data subject"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Consent and data rights",
+          "markers": [
+            "a person can demand to see and erase the data held on them"
+          ],
+          "sense_id": "privacy.consent_regime",
+          "terms": [
+            "GDPR",
+            "data minimization",
+            "data minimisation",
+            "right to be forgotten",
+            "privacy policy"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "privacy is a right the courts should protect",
+        "organisations must protect the personal data they hold",
+        "a person can demand to see and erase the data held on them"
+      ],
+      "label": "Privacy",
+      "lcc_class": "J",
+      "lineage_id": "privacy",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "The productive powers of labour",
         "sense_id": "productivity.labour",
         "via": "tradition"
@@ -3499,7 +10052,8 @@
           "sense_id": "productivity.measured",
           "terms": [
             "labour productivity",
-            "scientific management"
+            "scientific management",
+            "productivity growth"
           ]
         },
         {
@@ -3523,6 +10077,161 @@
       "label": "Productivity",
       "lcc_class": "H",
       "lineage_id": "productivity",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Experimental psychology",
+        "sense_id": "psychology.experimental",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "The psychological self",
+          "markers": [
+            "each person must find and protect an authentic self"
+          ],
+          "sense_id": "psychology.self_help",
+          "terms": [
+            "self-actualization",
+            "self-actualisation",
+            "personal boundaries"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "each person must find and protect an authentic self"
+      ],
+      "label": "The psychological self",
+      "lcc_class": "B",
+      "lineage_id": "psychology",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "National museums, galleries, parks and libraries",
+        "sense_id": "public_cultural_institutions.national",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Cultural policy and participation",
+          "markers": [
+            "the state funds culture for all"
+          ],
+          "sense_id": "public_cultural_institutions.cultural_policy",
+          "terms": [
+            "arts council",
+            "cultural policy",
+            "cultural participation",
+            "outreach programme"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the state funds culture for all"
+      ],
+      "label": "Public museums, parks and libraries",
+      "lcc_class": "A",
+      "lineage_id": "public_cultural_institutions",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "A national system of public schools",
+        "sense_id": "public_education.public_system",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Education as a right for all",
+          "markers": [
+            "every child, whatever their needs, is entitled to schooling"
+          ],
+          "sense_id": "public_education.entitlement",
+          "terms": [
+            "right to education",
+            "school meals",
+            "special educational needs",
+            "early childhood education"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "every child, whatever their needs, is entitled to schooling"
+      ],
+      "label": "Schooling",
+      "lcc_class": "L",
+      "lineage_id": "public_education",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Public opinion and a free press",
+        "sense_id": "public_opinion_and_media.public_opinion",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Mass media",
+          "markers": [
+            "one broadcast can reach everyone"
+          ],
+          "sense_id": "public_opinion_and_media.mass_media",
+          "terms": [
+            "mass media",
+            "public relations",
+            "broadcasting",
+            "media literacy",
+            "media framing"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "one broadcast can reach everyone"
+      ],
+      "label": "Public opinion and the press",
+      "lcc_class": "P",
+      "lineage_id": "public_opinion_and_media",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Photograph and phonograph",
+        "sense_id": "recorded_media.photo_phono",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Recorded and digital media",
+          "markers": [
+            "culture is consumed mostly as recordings"
+          ],
+          "sense_id": "recorded_media.recorded_culture",
+          "terms": [
+            "motion picture",
+            "audio recording",
+            "podcast",
+            "playlist"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "culture is consumed mostly as recordings"
+      ],
+      "label": "Recording and reproducing",
+      "lcc_class": "T",
+      "lineage_id": "recorded_media",
       "unreached": [],
       "wikidata": null
     },
@@ -3601,8 +10310,76 @@
     },
     {
       "available_sense": {
-        "label": "Quantity theory of money",
-        "sense_id": "rising_prices.quantity_theory",
+        "label": "Aerial photography",
+        "sense_id": "remote_sensing.aerial",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Radar, sonar and satellites",
+          "markers": [
+            "what cannot be seen can be detected"
+          ],
+          "sense_id": "remote_sensing.radar_sonar",
+          "terms": [
+            "radar",
+            "sonar",
+            "hydrophone",
+            "satellite imagery",
+            "remote sensing",
+            "sensor network"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "what cannot be seen can be detected"
+      ],
+      "label": "Seeing at a distance",
+      "lcc_class": "G",
+      "lineage_id": "remote_sensing",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Declared rights of man and citizen",
+        "sense_id": "rights.rights_of_man",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Universal human rights and non-discrimination",
+          "markers": [
+            "rights belong to every human being under international law",
+            "unequal treatment by group is unlawful"
+          ],
+          "sense_id": "rights.human_rights",
+          "terms": [
+            "Universal Declaration of Human Rights",
+            "human rights law",
+            "anti-discrimination",
+            "anti-discrimination law",
+            "minority rights",
+            "Civil Rights Act"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "rights belong to every human being under international law",
+        "unequal treatment by group is unlawful"
+      ],
+      "label": "Rights and equality",
+      "lcc_class": "K",
+      "lineage_id": "rights",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Inflation of the currency",
+        "sense_id": "rising_prices.currency_inflation",
         "via": "tradition"
       },
       "beyond": [
@@ -3629,6 +10406,88 @@
       "label": "Rising prices",
       "lcc_class": "H",
       "lineage_id": "rising_prices",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "The scientist",
+        "sense_id": "scientific_disciplines.scientist",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Organised research and peer review",
+          "markers": [
+            "science is organised, funded and peer-reviewed"
+          ],
+          "sense_id": "scientific_disciplines.research_system",
+          "terms": [
+            "peer review",
+            "peer-reviewed",
+            "research funding",
+            "scientific consensus"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "science is organised, funded and peer-reviewed"
+      ],
+      "label": "Science as an institution",
+      "lcc_class": "Q",
+      "lineage_id": "scientific_disciplines",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Statistics and the average man",
+        "sense_id": "statistical_evidence.statistics",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Sampling and controlled trials",
+          "markers": [
+            "chance allocation makes a fair test"
+          ],
+          "sense_id": "statistical_evidence.sampling",
+          "terms": [
+            "random sample",
+            "randomized controlled trial",
+            "randomised controlled trial",
+            "opinion poll",
+            "placebo-controlled",
+            "statistical significance"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Evidence-based practice",
+          "markers": [
+            "practice should follow the systematic weight of evidence"
+          ],
+          "sense_id": "statistical_evidence.evidence_based",
+          "terms": [
+            "evidence-based",
+            "systematic review",
+            "meta-analysis",
+            "relative risk",
+            "absolute risk",
+            "number needed to treat",
+            "overdiagnosis"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "chance allocation makes a fair test",
+        "practice should follow the systematic weight of evidence"
+      ],
+      "label": "Statistical evidence",
+      "lcc_class": "H",
+      "lineage_id": "statistical_evidence",
       "unreached": [],
       "wikidata": null
     },
@@ -3662,8 +10521,8 @@
     },
     {
       "available_sense": {
-        "label": "Distress as a passion",
-        "sense_id": "stress.perturbation",
+        "label": "Nervous exhaustion from modern life",
+        "sense_id": "stress.neurasthenia",
         "via": "tradition"
       },
       "beyond": [
@@ -3691,7 +10550,8 @@
           "terms": [
             "stress management",
             "coping strategies",
-            "burnout"
+            "burnout",
+            "emotion regulation"
           ]
         }
       ],
@@ -3708,8 +10568,81 @@
     },
     {
       "available_sense": {
-        "label": "Stoic therapy of the passions",
-        "sense_id": "talking_cures.stoic_therapy",
+        "label": "The military submarine and torpedo",
+        "sense_id": "submarines.military",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Uncrewed underwater vehicles",
+          "markers": [
+            "the deep sea is patrolled by machines"
+          ],
+          "sense_id": "submarines.uncrewed",
+          "terms": [
+            "uncrewed underwater vehicle",
+            "underwater drone"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the deep sea is patrolled by machines"
+      ],
+      "label": "Under the sea",
+      "lcc_class": "V",
+      "lineage_id": "submarines",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Watching without being seen",
+        "sense_id": "surveillance.panopticon",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Electronic surveillance",
+          "markers": [
+            "conversations can be intercepted on the wire without anyone knowing"
+          ],
+          "sense_id": "surveillance.electronic",
+          "terms": [
+            "wiretap",
+            "wiretapping",
+            "signals intelligence"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Mass data surveillance",
+          "markers": [
+            "everyone's data is collected first and searched later"
+          ],
+          "sense_id": "surveillance.mass_data",
+          "terms": [
+            "mass surveillance",
+            "dataveillance",
+            "metadata collection"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "conversations can be intercepted on the wire without anyone knowing",
+        "everyone's data is collected first and searched later"
+      ],
+      "label": "Surveillance",
+      "lcc_class": "J",
+      "lineage_id": "surveillance",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Confession as a physician's cure of the soul",
+        "sense_id": "talking_cures.confession",
         "via": "tradition"
       },
       "beyond": [
@@ -3760,6 +10693,71 @@
     },
     {
       "available_sense": {
+        "label": "Technology as applied science",
+        "sense_id": "technology.technology",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Technology as a force to be governed",
+          "markers": [
+            "new technology must be assessed before it is deployed"
+          ],
+          "sense_id": "technology.governed_technology",
+          "terms": [
+            "technology assessment",
+            "dual-use",
+            "emerging technology",
+            "tech companies",
+            "responsible innovation"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "new technology must be assessed before it is deployed"
+      ],
+      "label": "Technology",
+      "lcc_class": "T",
+      "lineage_id": "technology",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "The economy as a system",
+        "sense_id": "the_economy.circular_flow",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "The national economy",
+          "markers": [
+            "the economy is measured and managed as one number"
+          ],
+          "sense_id": "the_economy.macroeconomy",
+          "terms": [
+            "GDP",
+            "gross domestic product",
+            "macroeconomics",
+            "supply chain",
+            "supply chains",
+            "job market"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the economy is measured and managed as one number"
+      ],
+      "label": "The economy",
+      "lcc_class": "H",
+      "lineage_id": "the_economy",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Speculative bubbles",
         "sense_id": "trading_shares.bubble",
         "via": "tradition"
@@ -3790,9 +10788,90 @@
       "lineage_id": "trading_shares",
       "unreached": [],
       "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Humanitarian law",
+        "sense_id": "war_and_security.geneva",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Arms control and national security",
+          "markers": [
+            "weapons too terrible to use must be controlled"
+          ],
+          "sense_id": "war_and_security.nuclear_age",
+          "terms": [
+            "nuclear weapons",
+            "nuclear deterrence",
+            "arms control",
+            "national security",
+            "international humanitarian law",
+            "mutually assured destruction"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "weapons too terrible to use must be controlled"
+      ],
+      "label": "Limits of war and national security",
+      "lcc_class": "U",
+      "lineage_id": "war_and_security",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Parish poor relief",
+        "sense_id": "welfare_state.poor_law",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Social insurance",
+          "markers": [
+            "the state insures workers against life's risks"
+          ],
+          "sense_id": "welfare_state.social_insurance",
+          "terms": [
+            "social insurance",
+            "old-age pension",
+            "sickness insurance"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "The welfare state",
+          "markers": [
+            "every citizen is guaranteed a minimum by the state"
+          ],
+          "sense_id": "welfare_state.welfare_state",
+          "terms": [
+            "welfare state",
+            "Beveridge Report",
+            "Social Security Act",
+            "unemployment insurance",
+            "universal health coverage",
+            "means-tested",
+            "tax credit"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the state insures workers against life's risks",
+        "every citizen is guaranteed a minimum by the state"
+      ],
+      "label": "Public welfare",
+      "lcc_class": "H",
+      "lineage_id": "welfare_state",
+      "unreached": [],
+      "wikidata": null
     }
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "2",
-  "sources_sha256": "ea425f7d4cdf90443b69ca140303a3688b0640ad3f71ce8b4fec15b2754a0769"
+  "sources_sha256": "cbd0614666087f29de2cfae80bb5e475ff56b0304879e662e8923da5420be4ee"
 }

@@ -4,6 +4,12 @@
   "label": "Stimulant drinks",
   "lcc_class": "T",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "stimulant_drinks.wine",

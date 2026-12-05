@@ -1,0 +1,170 @@
+{
+  "schema_version": "1",
+  "lineage_id": "agricultural_science",
+  "label": "Improving farming",
+  "lcc_class": "S",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "agricultural_science.husbandry",
+      "label": "Husbandry by rule",
+      "summary": "Farming follows rules of soil, season, fallow and manure set down in books.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -700,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "husbandry",
+        "fallow"
+      ],
+      "markers": [
+        "good farming can be taught from books"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hesiod, Works and Days (c. 700 BCE); Xenophon, Oeconomicus (c. 370 BCE); Cato, De agri cultura (c. 160 BCE)",
+          "note": "rules of husbandry set down in verse and prose."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "agricultural_science.three_field",
+      "label": "Three-field rotation",
+      "summary": "Land rotates through winter crop, spring crop and fallow; the heavy plough turns it.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 800,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [
+        "agricultural_science.husbandry"
+      ],
+      "terms": [
+        "three-field system",
+        "heavy plough"
+      ],
+      "markers": [
+        "rotation keeps land fertile"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Lynn White, Medieval Technology and Social Change (1962)",
+          "note": "three-field system."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "agricultural_science.improvement",
+      "label": "Agricultural improvement",
+      "summary": "Experiment and machines (seed drill, new rotations) raise yields.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1701,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "agricultural_science.three_field"
+      ],
+      "terms": [
+        "seed drill",
+        "Norfolk rotation",
+        "agricultural improvement"
+      ],
+      "markers": [
+        "farming can be improved by experiment"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jethro Tull's seed drill (1701); Horse-hoeing Husbandry (1731)",
+          "note": "improvement."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "agricultural_science.chemistry",
+      "label": "Agricultural chemistry",
+      "summary": "Plants need mineral nutrients; chemical fertilizers restore them.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1840,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "agricultural_science.improvement"
+      ],
+      "terms": [
+        "chemical fertilizer",
+        "artificial manure",
+        "superphosphate"
+      ],
+      "markers": [
+        "soil fertility is chemistry"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Justus von Liebig, Organic Chemistry in its Application to Agriculture (1840)",
+          "note": "mineral theory."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "agricultural_science.green_revolution",
+      "label": "Scientific and sustainable farming",
+      "summary": "Bred high-yield varieties, precision methods and, in reaction, organic and sustainable farming.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1940,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [
+        "agricultural_science.chemistry"
+      ],
+      "terms": [
+        "green revolution",
+        "high-yielding varieties",
+        "precision agriculture",
+        "organic farming",
+        "agroforestry",
+        "food system",
+        "food systems"
+      ],
+      "markers": [
+        "yields are engineered; or farming must sustain the soil"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Lord Northbourne, Look to the Land (1940) ('organic farming'); Borlaug and the Green Revolution (1960s)",
+          "note": "organic; high-yield."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

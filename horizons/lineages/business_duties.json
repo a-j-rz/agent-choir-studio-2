@@ -4,6 +4,12 @@
   "label": "The duties of a business",
   "lcc_class": "H",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "business_duties.partnership",
@@ -33,6 +39,39 @@
         {
           "citation": "Gaius, Institutes III.148–154",
           "note": "Roman law of partnership (societas), written in Marcus's lifetime."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "business_duties.commenda",
+      "label": "The commenda: an investor's limited stake",
+      "summary": "A sleeping investor funds a travelling merchant's venture and risks only the capital he put in.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1073,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "business_duties.partnership"
+      ],
+      "terms": [
+        "commenda",
+        "colleganza"
+      ],
+      "markers": [
+        "an investor risks only what he puts into the venture",
+        "the travelling partner manages; profits are split by agreed shares"
+      ],
+      "hazards": [
+        "Not yet a company with legal personality: each contract covers one voyage."
+      ],
+      "sources": [
+        {
+          "citation": "Venetian colleganza, first documented 1073; J. H. Pryor, 'The Origins of the Commenda Contract', Speculum 52 (1977)",
+          "note": "the contract and its limited liability for the investing partner."
         }
       ],
       "confidence": "high"

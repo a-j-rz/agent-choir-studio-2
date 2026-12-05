@@ -1,0 +1,161 @@
+{
+  "schema_version": "1",
+  "lineage_id": "constitutional_government",
+  "label": "Limited, constitutional government",
+  "lcc_class": "K",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "constitutional_government.mixed",
+      "label": "The mixed constitution",
+      "summary": "The best state mixes rule by one, few and many, so each checks the others.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -350,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "mixed constitution"
+      ],
+      "markers": [
+        "power is safest when shared among parts that check each other"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Polybius, Histories VI (c. 150 BCE); Aristotle, Politics IV",
+          "note": "the mixed constitution."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "constitutional_government.charter",
+      "label": "The king under the law",
+      "summary": "The king is bound by a charter: no free man punished but by lawful judgment.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1215,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "constitutional_government.mixed"
+      ],
+      "terms": [
+        "Magna Carta"
+      ],
+      "markers": [
+        "even the king is bound by the law"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Magna Carta (1215), cl. 39",
+          "note": "lawful judgment of peers."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "constitutional_government.separation",
+      "label": "Separation of powers",
+      "summary": "Legislative, executive and judicial powers are held by different hands so liberty is safe.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1748,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "constitutional_government.charter"
+      ],
+      "terms": [
+        "separation of powers",
+        "checks and balances"
+      ],
+      "markers": [
+        "liberty needs the three powers kept apart"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Montesquieu, De l'esprit des lois XI.6 (1748); Locke, Second Treatise (1689)",
+          "note": "the doctrine."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "constitutional_government.written",
+      "label": "The written constitution and judicial review",
+      "summary": "A written constitution is supreme law; courts strike down acts that breach it.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1803,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "constitutional_government.separation"
+      ],
+      "terms": [
+        "judicial review",
+        "unconstitutional",
+        "written constitution"
+      ],
+      "markers": [
+        "judges can void a law for breaching the constitution"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Constitution (1787); Marbury v. Madison, 5 U.S. 137 (1803)",
+          "note": "supreme law; judicial review."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "constitutional_government.constitutional_court",
+      "label": "Constitutional courts",
+      "summary": "Special courts exist to guard the constitution and strike down laws.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1920,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "constitutional_government.written"
+      ],
+      "terms": [
+        "constitutional court"
+      ],
+      "markers": [
+        "a court exists only to guard the constitution"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Czechoslovak Constitution (Feb 1920); Austrian Federal Constitution, Kelsen's design (Oct 1920)",
+          "note": "the first constitutional courts."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

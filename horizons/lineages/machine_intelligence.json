@@ -4,6 +4,12 @@
   "label": "Machines that act or think as minds do",
   "lcc_class": "Q",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "machine_intelligence.automata",
@@ -35,6 +41,72 @@
         {
           "citation": "Homer, Iliad XVIII 417–420",
           "note": "Golden handmaidens like living young women, with mind, voice and strength. Homer's date is conventional (eighth to seventh century BCE); 'century' is the evidence's precision."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "machine_intelligence.combinatorial_art",
+      "label": "Reasoning by mechanical combination (Llull)",
+      "summary": "Truths can be found by turning wheels that combine fixed concepts in every possible way.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1274,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "machine_intelligence.automata"
+      ],
+      "terms": [
+        "Lullian art",
+        "combinatorial art"
+      ],
+      "markers": [
+        "a device of rotating wheels generates arguments by combining concepts"
+      ],
+      "hazards": [
+        "A device for combining ideas, not a machine that reasons; its purpose was theological persuasion."
+      ],
+      "sources": [
+        {
+          "citation": "Ramon Llull, Ars compendiosa inveniendi veritatem (c. 1274); Ars generalis ultima (1305-08)",
+          "note": "the Art and its rotating figures."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "machine_intelligence.calculating_machine",
+      "label": "A machine that calculates",
+      "summary": "A geared machine performs arithmetic that once needed a person's reasoning.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1642,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "machine_intelligence.automata"
+      ],
+      "terms": [
+        "calculating machine",
+        "arithmetical machine",
+        "Pascaline",
+        "stepped reckoner"
+      ],
+      "markers": [
+        "a machine can do arithmetic, which seemed a work of the mind"
+      ],
+      "hazards": [
+        "Hobbes's 'reasoning is reckoning' (1651, 1655) belongs here as the claim; the machine does arithmetic only."
+      ],
+      "sources": [
+        {
+          "citation": "Pascal's arithmetical machine (1642); Leibniz's stepped reckoner (1673)",
+          "note": "mechanical calculation."
         }
       ],
       "confidence": "high"
@@ -158,7 +230,10 @@
         "large language model",
         "LLM",
         "LLMs",
-        "generative AI"
+        "generative AI",
+        "AI-generated",
+        "AI-assisted",
+        "deepfake"
       ],
       "markers": [
         "a machine writes fluent text by predicting the next word",

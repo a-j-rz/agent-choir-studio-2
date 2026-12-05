@@ -1,0 +1,169 @@
+{
+  "schema_version": "1",
+  "lineage_id": "computing",
+  "label": "Computing and data",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "computing.counting_board",
+      "label": "Reckoning on a counting board",
+      "summary": "Sums are worked by moving counters on a board.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "abacus",
+        "counters"
+      ],
+      "markers": [
+        "calculation is done with counters, not written figures"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Herodotus II.36 (reckoning with pebbles, c. 430 BCE); Salamis tablet (c. 300 BCE)",
+          "note": "Greek reckoning with counters."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "computing.algorism",
+      "label": "Written arithmetic with Arabic numerals",
+      "summary": "Calculation is done in writing with nine figures and a zero.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1202,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "computing.counting_board"
+      ],
+      "terms": [
+        "algorism",
+        "Arabic numerals"
+      ],
+      "markers": [
+        "any sum can be worked on paper with place-value figures"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Leonardo of Pisa, Liber Abaci (1202)",
+          "note": "Hindu-Arabic numerals and algorism in Latin Europe."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "computing.punched_card",
+      "label": "Machine tabulation of records",
+      "summary": "Records punched onto cards are counted and sorted by machine.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1890,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "computing.algorism"
+      ],
+      "terms": [
+        "punched card",
+        "punch card",
+        "tabulating machine"
+      ],
+      "markers": [
+        "a machine can count and sort a nation's records"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hollerith tabulators, US Census (1890)",
+          "note": "machine tabulation."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "computing.stored_program",
+      "label": "The programmable digital computer",
+      "summary": "A machine stores its program and data and runs any procedure it is given.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1948,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "computing.punched_card"
+      ],
+      "terms": [
+        "computer program",
+        "software",
+        "programmer",
+        "programming language"
+      ],
+      "markers": [
+        "software tells a general machine what to do"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Manchester Baby (1948); John W. Tukey's 'software' (1958)",
+          "note": "first stored-program run; the word."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "computing.digital_data",
+      "label": "Digital files and databases",
+      "summary": "Information of every kind is held as digital files and databases, copied and migrated between formats.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1956,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "computing.stored_program"
+      ],
+      "terms": [
+        "hard disk",
+        "database",
+        "digital file",
+        "file format",
+        "dataset"
+      ],
+      "markers": [
+        "anything can be digitised, stored and searched"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "IBM 350 disk storage (1956); 'data base' (1960s)",
+          "note": "random-access storage; databases."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

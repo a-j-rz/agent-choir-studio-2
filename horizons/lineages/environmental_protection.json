@@ -1,0 +1,136 @@
+{
+  "schema_version": "1",
+  "lineage_id": "environmental_protection",
+  "label": "Protecting the environment",
+  "lcc_class": "G",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "environmental_protection.sacred_grove",
+      "label": "Protected groves",
+      "summary": "Groves and springs sacred to a god may not be cut or fouled.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "sacred grove"
+      ],
+      "markers": [
+        "some places of nature are protected by the gods"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Inscriptions forbidding wood-cutting in sanctuaries (e.g. IG II2 1362)",
+          "note": "sacred-grove laws."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "environmental_protection.sustained_yield",
+      "label": "Sustained yield",
+      "summary": "Forests must be cut no faster than they regrow.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1713,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "environmental_protection.sacred_grove"
+      ],
+      "terms": [
+        "sustained yield",
+        "sustainable forestry"
+      ],
+      "markers": [
+        "use nature only as fast as it renews"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hans Carl von Carlowitz, Sylvicultura oeconomica (1713)",
+          "note": "Nachhaltigkeit."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "environmental_protection.conservation",
+      "label": "Conservation and pollution law",
+      "summary": "Nature is set aside in national parks; laws limit industrial pollution.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1863,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "environmental_protection.sustained_yield"
+      ],
+      "terms": [
+        "national park",
+        "Alkali Act",
+        "conservation movement"
+      ],
+      "markers": [
+        "the state must protect nature from industry"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Alkali Act (1863); Yellowstone National Park (1872)",
+          "note": "pollution control; parks."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "environmental_protection.environmentalism",
+      "label": "Environmentalism and sustainable development",
+      "summary": "Human activity threatens the whole environment; development must be sustainable and certified.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1962,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "environmental_protection.conservation"
+      ],
+      "terms": [
+        "environmentalism",
+        "environmental protection",
+        "sustainable development",
+        "eco-label",
+        "carbon footprint"
+      ],
+      "markers": [
+        "human activity endangers the planet's environment"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Rachel Carson, Silent Spring (1962); Brundtland Report (1987)",
+          "note": "environmentalism; sustainable development."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

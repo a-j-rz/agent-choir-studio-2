@@ -4,6 +4,12 @@
   "label": "Attention and its direction",
   "lcc_class": "B",
   "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
   "senses": [
     {
       "sense_id": "attention.prosoche",
@@ -35,6 +41,48 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "attention.intentio",
+      "label": "Attention as the mind's directed effort",
+      "summary": "Attention is the will's directing of the mind on an object, the condition of perceiving and knowing it clearly.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 400,
+          "precision": "circa"
+        },
+        {
+          "tradition": "european-early-modern",
+          "from": 1644,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "attention.prosoche"
+      ],
+      "terms": [
+        "intentio animi",
+        "act of attention"
+      ],
+      "markers": [
+        "attention is an act of the will directing the mind",
+        "what is clearly known is what the attentive mind holds present"
+      ],
+      "hazards": [
+        "Augustine's intentio (De Trinitate XI) and Descartes's attentive mind (Principles I.45) are one conception arriving twice; not yet a measurable capacity (attention.psychological, 1890)."
+      ],
+      "sources": [
+        {
+          "citation": "Augustine, De Trinitate XI (c. 400-416); Confessions XI.28 (c. 400)",
+          "note": "intentio animi: the will joining sense to object; attentio in the threefold present."
+        },
+        {
+          "citation": "Descartes, Principles of Philosophy I.45 (1644)",
+          "note": "a clear perception is one 'present and accessible to the attentive mind'."
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "attention.psychological",
@@ -113,7 +161,10 @@
       ],
       "terms": [
         "attention economy",
-        "information overload"
+        "information overload",
+        "screen time",
+        "autoplay",
+        "engagement optimization"
       ],
       "markers": [
         "attention is scarce because information is abundant",

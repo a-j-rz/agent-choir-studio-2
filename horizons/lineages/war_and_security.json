@@ -1,0 +1,165 @@
+{
+  "schema_version": "1",
+  "lineage_id": "war_and_security",
+  "label": "Limits of war and national security",
+  "lcc_class": "U",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "war_and_security.customs",
+      "label": "Customs of war",
+      "summary": "Heralds, truces and the burial of the dead are owed even to enemies.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "herald",
+        "truce"
+      ],
+      "markers": [
+        "even war has rules the gods enforce"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Thucydides IV.97-98; Euripides, Suppliants",
+          "note": "customs of war."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "war_and_security.just_war",
+      "label": "Just war",
+      "summary": "War is lawful only with right authority, just cause and right intention.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 400,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "war_and_security.customs"
+      ],
+      "terms": [
+        "just war"
+      ],
+      "markers": [
+        "war needs a just cause"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Augustine, Contra Faustum XXII.74-75 (c. 400); Gratian, Decretum C.23 (c. 1140); Aquinas, Summa II-II q. 40 (1271-72)",
+          "note": "just war."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "war_and_security.law_of_nations",
+      "label": "The law of nations in war",
+      "summary": "War between sovereigns is bound by a law of nations limiting its conduct.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1625,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "war_and_security.just_war"
+      ],
+      "terms": [
+        "law of nations"
+      ],
+      "markers": [
+        "sovereigns are bound by law even in war"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hugo Grotius, De jure belli ac pacis (1625)",
+          "note": "the law of nations."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "war_and_security.geneva",
+      "label": "Humanitarian law",
+      "summary": "Treaties protect the wounded and civilians; the Red Cross acts neutrally.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1864,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "war_and_security.law_of_nations"
+      ],
+      "terms": [
+        "Geneva Convention",
+        "Red Cross"
+      ],
+      "markers": [
+        "the wounded and civilians are protected by treaty"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "First Geneva Convention (1864)",
+          "note": "humanitarian law."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "war_and_security.nuclear_age",
+      "label": "Arms control and national security",
+      "summary": "Nuclear weapons make deterrence, arms control and crisis hotlines the core of national security.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1945,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "war_and_security.geneva"
+      ],
+      "terms": [
+        "nuclear weapons",
+        "nuclear deterrence",
+        "arms control",
+        "national security",
+        "international humanitarian law",
+        "mutually assured destruction"
+      ],
+      "markers": [
+        "weapons too terrible to use must be controlled"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hiroshima (1945); Washington-Moscow hotline (1963); Nuclear Non-Proliferation Treaty (1968)",
+          "note": "the nuclear age."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

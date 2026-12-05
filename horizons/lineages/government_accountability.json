@@ -1,0 +1,107 @@
+{
+  "schema_version": "1",
+  "lineage_id": "government_accountability",
+  "label": "Holding power to account",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "government_accountability.audit",
+      "label": "The audit of officials",
+      "summary": "Every official must give an account of his office when it ends.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "euthyna",
+        "audit"
+      ],
+      "markers": [
+        "no office without an accounting"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, Athenian Constitution 48, 54 (euthynai)",
+          "note": "Athenian audits."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "government_accountability.ombudsman",
+      "label": "Open records and the ombudsman",
+      "summary": "Citizens may read public documents; an officer of parliament investigates complaints.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1766,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "government_accountability.audit"
+      ],
+      "terms": [
+        "freedom of information",
+        "ombudsman"
+      ],
+      "markers": [
+        "the people may see what government does"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Swedish Freedom of the Press Act (1766); Justitieombudsman (1809)",
+          "note": "access to records; ombudsman."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "government_accountability.transparency",
+      "label": "Transparency and independent oversight",
+      "summary": "Government is accountable through transparency laws, independent regulators, inspectors general and protected whistleblowers.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1966,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "government_accountability.ombudsman"
+      ],
+      "terms": [
+        "Freedom of Information Act",
+        "inspector general",
+        "whistleblower",
+        "whistleblowing",
+        "independent regulator",
+        "conflict-of-interest rules"
+      ],
+      "markers": [
+        "openness is the default; oversight is independent"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Freedom of Information Act (1966); Inspector General Act (1978); Whistleblower Protection Act (1989)",
+          "note": "modern accountability."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}
