@@ -42,6 +42,13 @@
       "handle": "Human Nature",
       "primary_contribution": "Ambition, jealousy, love, loyalty, betrayal, rhetoric, tragedy",
       "corpus": "built"
+    },
+    {
+      "figure_id": "carl_jung",
+      "name": "Carl Jung",
+      "handle": "Depth",
+      "primary_contribution": "Projection, shadow, symbolism, inner conflict, individuation",
+      "corpus": "built"
     }
   ]
 }

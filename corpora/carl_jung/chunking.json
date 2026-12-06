@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "unit": "dated unit, subdivided at H1 standalone headings",
+  "max_words": 280,
+  "max_words_rationale": "Lowered from 340 to 280 for Jung. At 340, nine chunks, all in Psychology of the Unconscious, measured over 512 bge-small tokens (Pt I, Ch. IV: 728), from Latin, Greek and German quotation at up to 2.7 tokens per word. A sweep found 290 still over (728) and 280 the largest value with none over 512 (max 502). Collected Papers and The Theory of Psychoanalysis pass at 340; one ceiling keeps chunk size even across his three works.",
+  "word_count": "Whitespace-delimited tokens, including punctuation-only tokens.",
+  "split_strategy": "Recursively choose the paragraph boundary closest to half the words; if none, the nearest sentence boundary; if none, the nearest point just after a semicolon followed by whitespace. Preserve order and paragraph breaks. Fail if a span with no paragraph, sentence or semicolon boundary exceeds max_words. No overlap. A sentence boundary following a listed abbreviation ending in a full stop is excluded (case-sensitive). A sentence boundary after a token consisting of one or more uppercase initials, each followed by a full stop, is excluded.",
+  "abbreviations": [
+    "Mr",
+    "Mrs",
+    "Dr",
+    "Prof",
+    "Rev",
+    "St",
+    "Capt",
+    "Hon",
+    "etc",
+    "vol",
+    "p",
+    "pp",
+    "viz",
+    "cf",
+    "i.e",
+    "e.g",
+    "Fig",
+    "ff",
+    "loc",
+    "op",
+    "cit",
+    "Jahrb",
+    "Vol",
+    "No",
+    "Figs",
+    "FIG",
+    "Cf",
+    "Cp",
+    "Mlle",
+    "Mme",
+    "Sts",
+    "Fr",
+    "Th",
+    "u",
+    "poln",
+    "lib",
+    "Kal",
+    "Apr",
+    "v",
+    "vv",
+    "chap",
+    "Eph",
+    "Col",
+    "Heb",
+    "cent",
+    "cm",
+    "mm",
+    "w.c",
+    "e",
+    "g",
+    "i",
+    "c"
+  ],
+  "initials": true,
+  "abbreviation_examples": {
+    "Mr": {
+      "unit": "cp-01",
+      "clean_lf_line": 1019,
+      "example": "lf as the dead brother of a Mr. R., who was then taking part in",
+      "retained": true
+    },
+    "Mrs": {
+      "unit": "cp-14",
+      "clean_lf_line": 361,
+      "example": "riendship with him and with Mrs. A., she often met Mr. A. His pr",
+      "retained": true
+    },
+    "Dr": {
+      "unit": "cp-02",
+      "clean_lf_line": 799,
+      "example": "d the differences among all Dr. Fürst's test-persons, not relat",
+      "retained": true
+    },
+    "Prof": {
+      "source": "pg65903.txt",
+      "lf_line": 17860,
+      "example": "rmicus Maternus (“De Errore Prof. Relig.,” 104, p. 28) acquaints ",
+      "retained": false
+    },
+    "Rev": {
+      "unit": "cp-01",
+      "clean_lf_line": 284,
+      "example": " an \"ambulatory sort.\"  The Rev. Ansel Bourne, an itinerant prea",
+      "retained": true
+    },
+    "St": {
+      "unit": "cp-01",
+      "clean_lf_line": 2000,
+      "example": "me time there stepped forth St. Michael, St. Catherine and St. ",
+      "retained": true
+    },
+    "Capt": {
+      "example": null,
+      "reason": "No literal occurrence found in the three pinned texts; retained in config because the brief requires it."
+    },
+    "Hon": {
+      "example": null,
+      "reason": "No literal occurrence found in the three pinned texts; retained in config because the brief requires it."
+    },
+    "etc": {
+      "unit": "cp-01",
+      "clean_lf_line": 7,
+      "example": "states, pathological lying, etc.  These states are sometimes att",
+      "retained": true
+    },
+    "vol": {
+      "unit": "cp-01",
+      "clean_lf_line": 2786,
+      "example": "er, \"Blätter aus Prevorst,\" vol. IV., p, 57.  The four captains ",
+      "retained": true
+    },
+    "p": {
+      "unit": "cp-02",
+      "clean_lf_line": 1253,
+      "example": "analysis of _Kleiner Hans_, p. 5).  The birth occurred early i",
+      "retained": true
+    },
+    "pp": {
+      "source": "pg48225.txt",
+      "lf_line": 4417,
+      "example": "Mörchen, \"Essay on Stupor,\" pp. 51 and 59, 1901.]  [Footnote 80",
+      "retained": false
+    },
+    "viz": {
+      "unit": "cp-01",
+      "clean_lf_line": 2400,
+      "example": "as described by Loewenfeld, viz. the shallow breathing, the dimi",
+      "retained": true
+    },
+    "cf": {
+      "unit": "cp-09-x",
+      "clean_lf_line": 62,
+      "example": "icance. (For the two types, cf. Adler's \"Trotz und Gehorsam.\") ",
+      "retained": true
+    },
+    "i.e": {
+      "unit": "cp-01",
+      "clean_lf_line": 1335,
+      "example": "ary power is most violent, _i.e._ in the Power Connesor. Within ",
+      "retained": true
+    },
+    "e.g": {
+      "unit": "cp-01",
+      "clean_lf_line": 985,
+      "example": ", sometimes unknown names, _e.g._ Berthe de Valours, Elizabeth v",
+      "retained": true
+    },
+    "Fig": {
+      "source": "pg65903.txt",
+      "lf_line": 20074,
+      "example": "umenti,” Roma, 1889, I, IV, Fig. 5). Likewise the Veronese Priap",
+      "retained": false
+    },
+    "ff": {
+      "unit": "pu-1-04",
+      "clean_lf_line": 702,
+      "example": "s   strength.”—_Rev._ i: 12 ff.    “And I looked, and beheld a ",
+      "retained": true
+    },
+    "loc": {
+      "source": "pg48225.txt",
+      "lf_line": 10481,
+      "example": "iness of reality\" (Stekel, _loc. cit._, p. 187). In the second h",
+      "retained": false
+    },
+    "op": {
+      "example": null,
+      "reason": "No literal occurrence found in the three pinned texts; retained in config because the brief requires it."
+    },
+    "cit": {
+      "source": "pg48225.txt",
+      "lf_line": 10481,
+      "example": " of reality\" (Stekel, _loc. cit._, p. 187). In the second he wou",
+      "retained": false
+    },
+    "Jahrb": {
+      "source": "pg48225.txt",
+      "lf_line": 13758,
+      "example": "Pathogenese der Paranoia,\" _Jahrb._, III., p. 101.]  [Footnote 205",
+      "retained": false
+    },
+    "Vol": {
+      "unit": "pu-1-01",
+      "clean_lf_line": 907,
+      "example": " créatrice subconsciente.”—_Vol. V., Archives de Psychologie, 19",
+      "retained": true
+    },
+    "No": {
+      "unit": "cp-05",
+      "clean_lf_line": 77,
+      "example": " the lady lived at X Street No. 17, then Y Street No. 129, then",
+      "retained": true
+    },
+    "Figs": {
+      "unit": "cp-02",
+      "clean_lf_line": 848,
+      "example": " are shown in the tracings (Figs. 11-15).  In the tracings I have",
+      "retained": true
+    },
+    "FIG": {
+      "source": "pg48225.txt",
+      "lf_line": 2527,
+      "example": "heme to me.  [Illustration: FIG. 1.]  I can remember clearly tha",
+      "retained": false
+    },
+    "Cf": {
+      "unit": "cp-06",
+      "clean_lf_line": 118,
+      "example": " are therefore identical. (_Cf._ \"Psychology of Dementia Præcox",
+      "retained": true
+    },
+    "Cp": {
+      "unit": "cp-04",
+      "clean_lf_line": 218,
+      "example": "lication is very striking. (Cp. the Trinity and the two mystica",
+      "retained": true
+    },
+    "Mlle": {
+      "unit": "cp-01",
+      "clean_lf_line": 2015,
+      "example": "xpérience dans l'obscurité. Mlle. Smith voit un ballon tantôt lum",
+      "retained": true
+    },
+    "Mme": {
+      "unit": "cp-01",
+      "clean_lf_line": 1233,
+      "example": "en, otherwise strangers. As Mme. de Valours she was the present ",
+      "retained": true
+    },
+    "Sts": {
+      "unit": "pu-2-05",
+      "clean_lf_line": 667,
+      "example": "so partly in the physicians Sts. Kosma and Damien, who graciousl",
+      "retained": true
+    },
+    "Fr": {
+      "unit": "cp-13-2",
+      "clean_lf_line": 418,
+      "example": "n his book on \"Pragmatism.\" Fr. Th. Vischer has differentiated ",
+      "retained": true
+    },
+    "Th": {
+      "unit": "cp-13-2",
+      "clean_lf_line": 418,
+      "example": "s book on \"Pragmatism.\" Fr. Th. Vischer has differentiated the ",
+      "retained": true
+    },
+    "u": {
+      "unit": "cp-03",
+      "clean_lf_line": 475,
+      "example": "rbuch für Psychoanalytische u. Psychopathologische Forschungen",
+      "retained": true
+    },
+    "poln": {
+      "unit": "pu-2-05",
+      "clean_lf_line": 1319,
+      "example": " Slav _mara_ means “witch”; poln. _mora_ = demon, nightmare; _mōr",
+      "retained": true
+    },
+    "lib": {
+      "unit": "pu-2-06",
+      "clean_lf_line": 360,
+      "example": " Apuleius (“Metamorphoses,” lib. ii: 32) is one of the clearest ",
+      "retained": true
+    },
+    "Kal": {
+      "unit": "pu-1-04",
+      "clean_lf_line": 742,
+      "example": "die nasceretur Christus, v. Kal. Apr. feria IV, et ideo de ipso ",
+      "retained": true
+    },
+    "Apr": {
+      "unit": "pu-1-04",
+      "clean_lf_line": 742,
+      "example": "asceretur Christus, v. Kal. Apr. feria IV, et ideo de ipso ad   ",
+      "retained": true
+    },
+    "v": {
+      "unit": "pu-1-04",
+      "clean_lf_line": 742,
+      "example": "   die nasceretur Christus, v. Kal. Apr. feria IV, et ideo de ",
+      "retained": true
+    },
+    "vv": {
+      "unit": "pu-2-07",
+      "clean_lf_line": 229,
+      "example": "the same idea in Psalm lxv, vv. 9 to 11:    “Thou visitest the ",
+      "retained": true
+    },
+    "chap": {
+      "unit": "pu-2-05",
+      "clean_lf_line": 1509,
+      "example": "on a special motive in Job, chap. xli, v. 1:    “Canst thou draw ",
+      "retained": true
+    },
+    "Eph": {
+      "unit": "pu-1-03",
+      "clean_lf_line": 756,
+      "example": "e forgiveness of sins....” (Eph. i: 7 and Col. i: 14.) He is the",
+      "retained": true
+    },
+    "Col": {
+      "unit": "pu-1-03",
+      "clean_lf_line": 756,
+      "example": "of sins....” (Eph. i: 7 and Col. i: 14.) He is the deliverer and",
+      "retained": true
+    },
+    "Heb": {
+      "unit": "pu-1-03",
+      "clean_lf_line": 760,
+      "example": "ake away the sins of many” (Heb. ix: 28). The God, thus thought ",
+      "retained": true
+    },
+    "cent": {
+      "unit": "cp-02",
+      "clean_lf_line": 694,
+      "example": " seldom more than 19-20 per cent., while in abnormal persons, esp",
+      "retained": true
+    },
+    "cm": {
+      "unit": "cp-01",
+      "clean_lf_line": 884,
+      "example": "es and zigzag lines about 8 cm. high. In later attempts there c",
+      "retained": true
+    },
+    "mm": {
+      "unit": "cp-01",
+      "clean_lf_line": 1939,
+      "example": "een lent, at a length of 20 mm. in front of her. The further qu",
+      "retained": true
+    },
+    "w.c": {
+      "unit": "cp-02",
+      "clean_lf_line": 1679,
+      "example": "s one makes a motion in the w.c. Here we find the egoistic wish ",
+      "retained": true
+    },
+    "e": {
+      "unit": "pu-1-03",
+      "clean_lf_line": 710,
+      "example": "lacement to another object (e. g. a person is, in official relati",
+      "retained": true,
+      "reason": "Kit candidate from spaced Latin abbreviation or &c."
+    },
+    "g": {
+      "unit": "pu-1-03",
+      "clean_lf_line": 710,
+      "example": "lacement to another object (e. g. a person is, in official relati",
+      "retained": true,
+      "reason": "Kit candidate from spaced Latin abbreviation or &c."
+    },
+    "i": {
+      "unit": "pu-2-03",
+      "clean_lf_line": 51,
+      "example": "inality of its productions, i. e. dementia præcox. The peculiarit",
+      "retained": true,
+      "reason": "Kit candidate from spaced Latin abbreviation or &c."
+    },
+    "c": {
+      "unit": "cp-08",
+      "clean_lf_line": 15,
+      "example": "ative Religion, Philosophy, &c. But if I am to discuss certain ",
+      "retained": true,
+      "reason": "Kit candidate from spaced Latin abbreviation or &c."
+    }
+  }
+}

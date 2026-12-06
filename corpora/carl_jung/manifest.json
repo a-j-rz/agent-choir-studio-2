@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "figure_id": "carl_jung",
+  "author": "Carl Jung",
+  "included_works": [
+    "Collected Papers on Analytical Psychology (1917)",
+    "Psychology of the Unconscious (1916)",
+    "The Theory of Psychoanalysis (1915)"
+  ],
+  "period": "1902–1917",
+  "genre": "Clinical case studies, scientific and theoretical essays, lectures, correspondence and prefaces",
+  "audience_context": "Clinical and psychoanalytic readers, medical congresses, lecture audiences and professional correspondents; early English translation editions.",
+  "authorship_status": "Jung’s authored prose and quotations he embeds; all notes are stripped because authorial and editorial notes are mixed. Loÿ’s letters and edition-added apparatus are excluded.",
+  "prompt_edition": "in early English translations of your writings",
+  "reading_rule": "Your writings span 1902 to 1917, and each passage carries its date. Your views changed in those years, above all on the libido and on Freud's theory: where passages from different years disagree, say so and name the year of each. Words you quote from patients, mediums and other writers are not your view.",
+  "translation_edition": {
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 48225,
+        "edition": "2nd ed., Baillière, Tindall & Cox, London, 1917 (1920 reprint), edited by Constance E. Long",
+        "translator": "Various hands; see chapter-title footnotes. M. D. Eder, A. A. Brill, Edith Eder, C. E. Long, Dora Hecht."
+      },
+      {
+        "gutenberg_number": 65903,
+        "edition": "Moffat, Yard and Company, New York, 1916",
+        "translator": "Beatrice M. Hinkle"
+      },
+      {
+        "gutenberg_number": 66041,
+        "edition": "Nervous and Mental Disease Monograph Series No. 19, Journal of Nervous and Mental Disease Publishing Company, New York, 1915",
+        "translator": "M. Moltzer, Edith Eder and M. D. Eder (Introduction)"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/48225/pg48225.txt",
+      "gutenberg_number": 48225,
+      "sha256": "ab21ad83f972ee93a3a62ee34927259d102200839159aa99b665be41d90bfc17",
+      "retrieval_date": "2026-12-06",
+      "retrieval_context": "Owner-fetched CRLF bytes by rsync from gutenberg.pglaf.org; acquire.py verifies the exact pin."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/65903/pg65903.txt",
+      "gutenberg_number": 65903,
+      "sha256": "07b808b69c98854f3a5e8745439d889cf1e8c01b7b4f957511c6a3d18152e498",
+      "retrieval_date": "2026-12-06",
+      "retrieval_context": "Owner-fetched CRLF bytes by rsync from gutenberg.pglaf.org; acquire.py verifies the exact pin."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/66041/pg66041.txt",
+      "gutenberg_number": 66041,
+      "sha256": "1a23be386f70f7815466383d6126dfaa1e91a5f920be7946d2642e2d584d4d87",
+      "retrieval_date": "2026-12-06",
+      "retrieval_context": "Owner-fetched CRLF bytes by rsync from gutenberg.pglaf.org; acquire.py verifies the exact pin."
+    }
+  ],
+  "chronology": {
+    "rule": "Edition heading, framing, signature or chapter-title footnote; external dates for Psychology of the Unconscious only. Never inferred. Sorted by printed date string; ties preserve edition order without implying finer precision.",
+    "external_dates": "Wandlungen und Symbole der Libido, Jahrbuch für psychoanalytische und psychopathologische Forschungen III (1911) and IV (1912); book edition Deuticke, 1912. Part I 1911, Part II and Author’s Note 1912.",
+    "units": [
+      {
+        "unit_id": "cp-01",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1902",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. I — ON THE PSYCHOLOGY AND PATHOLOGY OF SO-CALLED OCCULT PHENOMENA"
+      },
+      {
+        "unit_id": "cp-13-1",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1908",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. XIII — THE CONTENT OF THE PSYCHOSES, Part I"
+      },
+      {
+        "unit_id": "cp-03",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1909",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. III — THE SIGNIFICANCE OF THE FATHER IN THE DESTINY OF THE INDIVIDUAL"
+      },
+      {
+        "unit_id": "cp-02",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1909-09",
+        "date_precision": "month",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. II — THE ASSOCIATION METHOD"
+      },
+      {
+        "unit_id": "cp-04",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1911",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. IV — A CONTRIBUTION TO THE PSYCHOLOGY OF RUMOUR"
+      },
+      {
+        "unit_id": "cp-05",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1911",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. V — ON THE SIGNIFICANCE OF NUMBER-DREAMS"
+      },
+      {
+        "unit_id": "pu-1-intro",
+        "work": "Psychology of the Unconscious",
+        "date": "1911",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt I, Introduction — Introduction"
+      },
+      {
+        "unit_id": "pu-1-01",
+        "work": "Psychology of the Unconscious",
+        "date": "1911",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt I, Ch. I — CONCERNING THE TWO KINDS OF THINKING"
+      },
+      {
+        "unit_id": "pu-1-02",
+        "work": "Psychology of the Unconscious",
+        "date": "1911",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt I, Ch. II — THE MILLER PHANTASIES"
+      },
+      {
+        "unit_id": "pu-1-03",
+        "work": "Psychology of the Unconscious",
+        "date": "1911",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt I, Ch. III — THE HYMN OF CREATION"
+      },
+      {
+        "unit_id": "pu-1-04",
+        "work": "Psychology of the Unconscious",
+        "date": "1911",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt I, Ch. IV — THE SONG OF THE MOTH"
+      },
+      {
+        "unit_id": "cp-06",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1912",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. VI — A CRITICISM OF BLEULER'S \"THEORY OF SCHIZOPHRENIC NEGATIVISM\""
+      },
+      {
+        "unit_id": "pu-note",
+        "work": "Psychology of the Unconscious",
+        "date": "1912",
+        "date_precision": "year",
+        "basis": "external German book edition",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Author’s Note"
+      },
+      {
+        "unit_id": "pu-2-01",
+        "work": "Psychology of the Unconscious",
+        "date": "1912",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt II, Ch. I — ASPECTS OF THE LIBIDO"
+      },
+      {
+        "unit_id": "pu-2-02",
+        "work": "Psychology of the Unconscious",
+        "date": "1912",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt II, Ch. II — THE CONCEPTION AND THE GENETIC THEORY OF LIBIDO"
+      },
+      {
+        "unit_id": "pu-2-03",
+        "work": "Psychology of the Unconscious",
+        "date": "1912",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt II, Ch. III — THE TRANSFORMATION OF THE LIBIDO. A POSSIBLE SOURCE OF PRIMITIVE HUMAN DISCOVERIES"
+      },
+      {
+        "unit_id": "pu-2-04",
+        "work": "Psychology of the Unconscious",
+        "date": "1912",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt II, Ch. IV — THE UNCONSCIOUS ORIGIN OF THE HERO"
+      },
+      {
+        "unit_id": "pu-2-05",
+        "work": "Psychology of the Unconscious",
+        "date": "1912",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt II, Ch. V — SYMBOLISM OF THE MOTHER AND OF REBIRTH"
+      },
+      {
+        "unit_id": "pu-2-06",
+        "work": "Psychology of the Unconscious",
+        "date": "1912",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt II, Ch. VI — THE BATTLE FOR DELIVERANCE FROM THE MOTHER"
+      },
+      {
+        "unit_id": "pu-2-07",
+        "work": "Psychology of the Unconscious",
+        "date": "1912",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt II, Ch. VII — THE DUAL MOTHER RÔLE"
+      },
+      {
+        "unit_id": "pu-2-08",
+        "work": "Psychology of the Unconscious",
+        "date": "1912",
+        "date_precision": "year",
+        "basis": "external German original",
+        "basis_type": "external",
+        "locator": "Psychology of the Unconscious (1916), Pt II, Ch. VIII — THE SACRIFICE"
+      },
+      {
+        "unit_id": "tp-intro",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Introduction"
+      },
+      {
+        "unit_id": "tp-01",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Ch. I — Consideration of Early Hypotheses"
+      },
+      {
+        "unit_id": "tp-02",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Ch. II — The Infantile Sexuality"
+      },
+      {
+        "unit_id": "tp-03",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Ch. III — The Conception of Libido"
+      },
+      {
+        "unit_id": "tp-04",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Ch. IV — The Etiological Significance of the Infantile Sexuality"
+      },
+      {
+        "unit_id": "tp-05",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Ch. V — The Unconscious"
+      },
+      {
+        "unit_id": "tp-06",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Ch. VI — The Dream"
+      },
+      {
+        "unit_id": "tp-07",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Ch. VII — The Content of the Unconscious"
+      },
+      {
+        "unit_id": "tp-08",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Ch. VIII — The Etiology of the Neuroses"
+      },
+      {
+        "unit_id": "tp-09",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Ch. IX — The Therapeutical Principles of Psychoanalysis"
+      },
+      {
+        "unit_id": "tp-10",
+        "work": "The Theory of Psychoanalysis",
+        "date": "1912-09",
+        "date_precision": "month",
+        "basis": "Jung Introduction, lecture month",
+        "basis_type": "edition",
+        "locator": "Theory of Psychoanalysis (1915), Ch. X — Some General Remarks on Psychoanalysis"
+      },
+      {
+        "unit_id": "cp-08",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1913",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. VIII — ON PSYCHOANALYSIS"
+      },
+      {
+        "unit_id": "cp-11",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1913",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. XI — A CONTRIBUTION TO THE STUDY OF PSYCHOLOGICAL TYPES"
+      },
+      {
+        "unit_id": "cp-09-ii",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1913-01-28",
+        "date_precision": "day",
+        "basis": "letter dateline",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. IX — letter to Dr. Loÿ, 1913-01-28"
+      },
+      {
+        "unit_id": "cp-09-iv",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1913-02-04",
+        "date_precision": "day",
+        "basis": "letter dateline",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. IX — letter to Dr. Loÿ, 1913-02-04"
+      },
+      {
+        "unit_id": "cp-09-vi",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1913-02-11",
+        "date_precision": "day",
+        "basis": "letter dateline",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. IX — letter to Dr. Loÿ, 1913-02-11"
+      },
+      {
+        "unit_id": "cp-09-viii",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1913-02-18",
+        "date_precision": "day",
+        "basis": "letter dateline",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. IX — letter to Dr. Loÿ, 1913-02-18"
+      },
+      {
+        "unit_id": "cp-09-x",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1913-03",
+        "date_precision": "month",
+        "basis": "letter dateline",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. IX — letter to Dr. Loÿ, 1913-03"
+      },
+      {
+        "unit_id": "cp-07",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1913-08-05",
+        "date_precision": "day",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. VII — PSYCHOANALYSIS"
+      },
+      {
+        "unit_id": "cp-10",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1914",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. X — ON THE IMPORTANCE OF THE UNCONSCIOUS IN PSYCHOPATHOLOGY"
+      },
+      {
+        "unit_id": "cp-12",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1914",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. XII — THE PSYCHOLOGY OF DREAMS"
+      },
+      {
+        "unit_id": "cp-13-intro",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1914",
+        "date_precision": "year",
+        "basis": "chapter-title footnote: Part I is the unaltered 1908 text; the introduction precedes it",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. XIII — THE CONTENT OF THE PSYCHOSES, Introduction"
+      },
+      {
+        "unit_id": "cp-13-2",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1914",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. XIII — THE CONTENT OF THE PSYCHOSES, Part II"
+      },
+      {
+        "unit_id": "cp-15",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1916",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. XV — THE CONCEPTION OF THE UNCONSCIOUS"
+      },
+      {
+        "unit_id": "cp-preface-1",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1916-01",
+        "date_precision": "month",
+        "basis": "edition preface date",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Author’s Preface to First Edition"
+      },
+      {
+        "unit_id": "cp-14",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1917",
+        "date_precision": "year",
+        "basis": "chapter-title footnote",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. XIV — THE PSYCHOLOGY OF THE UNCONSCIOUS PROCESSES"
+      },
+      {
+        "unit_id": "cp-14-foreword",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1917-03",
+        "date_precision": "month",
+        "basis": "foreword signature",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Ch. XIV — Foreword"
+      },
+      {
+        "unit_id": "cp-preface-2",
+        "work": "Collected Papers on Analytical Psychology",
+        "date": "1917-06",
+        "date_precision": "month",
+        "basis": "edition preface date",
+        "basis_type": "edition",
+        "locator": "Collected Papers (1917), Author’s Preface to Second Edition"
+      }
+    ]
+  },
+  "locators": "Each unit’s approved locator is carried verbatim; standalone heading text and section ordinal identify subsections. No chunk crosses a unit or standalone heading.",
+  "exclusions": [
+    "pg48225: bibliography: 1 spans",
+    "pg48225: contents: 1 spans",
+    "pg48225: correspondence_heading: 6 spans",
+    "pg48225: editor_preface: 1 spans",
+    "pg48225: front_matter: 1 spans",
+    "pg48225: gutenberg_footer: 1 spans",
+    "pg48225: gutenberg_header: 1 spans",
+    "pg48225: heading: 57 spans",
+    "pg48225: illustration: 16 spans",
+    "pg48225: index: 1 spans",
+    "pg48225: letter_dateline: 5 spans",
+    "pg48225: letter_loy: 5 spans",
+    "pg48225: note_body: 257 spans",
+    "pg48225: note_heading: 15 spans",
+    "pg48225: note_marker: 244 spans",
+    "pg48225: part_heading: 3 spans",
+    "pg48225: table: 22 spans",
+    "pg48225: transcriber: 1 spans",
+    "pg65903: contents: 1 spans",
+    "pg65903: front_matter: 1 spans",
+    "pg65903: gutenberg_footer: 1 spans",
+    "pg65903: gutenberg_header: 1 spans",
+    "pg65903: heading: 17 spans",
+    "pg65903: illustration: 9 spans",
+    "pg65903: index: 1 spans",
+    "pg65903: note_body: 856 spans",
+    "pg65903: note_heading: 1 spans",
+    "pg65903: note_marker: 855 spans",
+    "pg65903: transcriber: 1 spans",
+    "pg65903: translator_introduction: 1 spans",
+    "pg65903: translator_note: 1 spans",
+    "pg66041: contents: 1 spans",
+    "pg66041: front_matter: 1 spans",
+    "pg66041: gutenberg_footer: 1 spans",
+    "pg66041: gutenberg_header: 1 spans",
+    "pg66041: heading: 11 spans",
+    "pg66041: index: 1 spans",
+    "pg66041: note_body: 13 spans",
+    "pg66041: note_marker: 13 spans",
+    "pg66041: transcriber: 1 spans",
+    "Note bodies: 257 + 856 + 13; four accepted marker defects, no text corrections.",
+    "Bibliography: one span, entries 1–14.",
+    "Displayed arithmetic: all displayed calculations, tables, numeric lists and rules stripped (22 table spans); integral prose arithmetic stays, including wrapped prose."
+  ],
+  "caveats": [
+    "The corpus ends in 1917, while the figure horizon will be 1961.",
+    "Loÿ’s letters are stripped by provenance; Jung’s replies answer letters absent from the corpus.",
+    "Tables, boxed figures and displayed arithmetic are stripped; surrounding prose remains.",
+    "The Ferrero epigraph is kept at the opening of pu-1-intro as the book's own motto; that Jung set it was not confirmed against the 1912 German edition.",
+    "The Chapter II bibliography is stripped.",
+    "The four authorised note-marker exceptions are recorded in strip_report.json; no silent repair.",
+    "With initials on, one cut after 'I.' was refused, a Roman numeral in tp-08; no cut after the pronoun was refused (Decisions O4).",
+    "Paragraph cuts are exempt from the end check and logged."
+  ],
+  "rights_status": {
+    "source_statement": "US public-domain editions published 1915–1917.",
+    "scope": "For the local experiment only (Choir & Corpus §8); no UK deployment rights asserted (Jung died 1961)."
+  }
+}
