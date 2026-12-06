@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "carl_jung",
+  "lived": {
+    "born": 1875,
+    "died": 1961
+  },
+  "horizon_year": 1961,
+  "horizon_year_basis": "Knowledge as of death (K15): died 6 June 1961 at Küsnacht, canton of Zurich. Born 26 July 1875 at Kesswil, canton of Thurgau. The corpus dates from 1902 to 1917, so his words end 44 years before his horizon: concepts he formed after 1917 are his by horizon, with no passage in the corpus to ground them.",
+  "milieu": "Born at Kesswil on Lake Constance in 1875, son of a Swiss Reformed pastor; grew up near Basel. Studied medicine at Basel, 1895–1900, lecturing to his student fraternity on psychology, philosophy, spiritualism and religion, and reading the spiritualist literature, among it Kant's Dreams of a Spirit-Seer. Séances with his cousin Helene Preiswerk became his dissertation of 1902. Trained in psychiatry under Eugen Bleuler at the Burghölzli, Zurich, from 1900, and under Pierre Janet in Paris; worked with Freud from 1907. Later, in private practice at Küsnacht, his reading turned to mythology, Gnosticism and, from 1928, alchemy, which occupied his last thirty years. Travelled to Kenya, India and the Pueblo peoples of the American Southwest. Wrote in German; the corpus is in early English translations.",
+  "traditions": [
+    {
+      "tradition": "global-modern",
+      "basis": "Lived 1875–1961 in Switzerland: the medicine, psychiatry and psychoanalysis of the twentieth century, an international scientific movement he helped organise, and the worldwide science and institutions of his lifetime to 1961. By inheritance (K16) this tradition carries the European chain behind it: the medicine, philosophy and religion of nineteenth-century Europe in which he trained, and through it the Christian and classical traditions his writings draw on. Not chinese: he read Chinese texts in translation, but a tradition is what his world carried, not what he studied (step 2, the Douglass rule).",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Switzerland around 1961."
+}

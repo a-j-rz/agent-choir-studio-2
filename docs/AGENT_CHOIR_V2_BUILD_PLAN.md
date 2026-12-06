@@ -637,6 +637,11 @@ timeout that token-ring's larger inputs will press.
   return as spelled terms, each still naming its sense at its date and gated over every figure.
   Placement: with the normalisation session, one pass over the tree; the list is settled after
   the normalisation design.
+- **Coexisting schools within a lineage** (owner, 2026-12-06; Decisions O25). Jung's window
+  showed `talking_cures` ending in cognitive and behavioural therapy (1955), as if it had
+  superseded psychoanalysis; `habit.reinforcement` (1938) has the same shape. K17's split, applied
+  to schools of thought: each is checked as a chain of supersession, and a school that coexisted
+  gets its own lineage. Placement: the same pass, before the first eight-figure live runs.
 - **Portability, the build's closing phase(s)** (owner, 2026-12-05). First a Mac-to-Mac rebuild
   from the repo and the original texts, proven by identical chunk and Horizon hashes. Then the
   move to GCP, cloud native with no VMs (Axiontide org, Google sign-in). Placement in the phase
@@ -982,7 +987,12 @@ three traditions already researched; spelled terms, after a gate dry run on his 
 "ai" and Hamlet's "statists"; all six built figures compiled, so deliberation runs no longer
 refuse. The K16/K17 slice (`8ba5089`, `071764b`; O21–O22): traditions inherit their parents;
 coexisting kinds split into their own lineages after a blind audit of 246 links, 55 → 98
-lineages, no breach term changed. Next: Jung (figure 7).
+lineages, no breach term changed. The global-modern column through 1961 (`39dc823`; O23). Jung,
+the seventh figure: his corpus (C7, `e6cace9`; O24), three early English translations, 1,784
+chunks at 280 words, the ceiling set by the token gate; his Horizon (O25): horizon 1961, five term
+fixes after a gate dry run found his profession's words ("psychiatry") among the 1980 sense's
+terms, and a recorded misfit in his window (`talking_cures`). Next: Jung's probe (step 12), then
+Aristotle.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

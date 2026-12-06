@@ -2409,6 +2409,117 @@ clones.
   that way can now return as a spelled term (O18) — banked, not done; (3) the extractor dated
   "harassment" and "unproductive" just after 1616, ordinary words its dating cannot settle.
   Recorded, not seeded (lineages README).
+- **O23 — The global-modern column, through 1961 (for Jung's step 8).** **RESOLVED 2026-12-05
+  (Claude, by the review model, O12; started at the owner's request).** *Scope:* the 32 lineages
+  with no global-modern sense, researched through 1961, Jung's horizon; a later figure reopens it.
+  *Method (O12):* Claude's verdicts sealed first (salted SHA-256 `4d80bda4…`): 5 senses; a blind
+  verifier decided the same 32 from the lineages alone: 6 (by its report it used no web search, so
+  its dates are its own knowledge). Agreement 27 of 32. Disputes left empty; where both found a
+  sense, the later date and the narrower content. *Added (`39dc823`):* `energy.mass_energy` (1905,
+  Einstein); `just_war.charter` (1945, the UN Charter's ban on force save self-defence;
+  Kellogg–Briand 1928 cited as forerunner); `automata.cybernetics` (1943, Rosenblueth, Wiener and
+  Bigelow; the verifier's content, which also avoided Claude's "robots", a term
+  `automation.automation` already holds at 1947). *Disputed, left empty:* attention as a
+  limited-capacity filter (Broadbent 1958) and war crimes (Nuremberg 1945), Claude's; information
+  theory (Shannon 1948), ethnicity as believed common descent (Weber 1922) and nuclear deterrence
+  (Brodie 1946), the verifier's. 29 cells researched empty. *Shown:* a stand-in global-modern
+  profile at 1961 has no unresearched cell in any tradition it carries, and a removed cell is
+  caught; every built figure +9 breach terms, no edge changed; `horizon_gate --all` 0 hits and 0
+  block hits over all six corpora. *Rejected:* rival schools and new kinds (behaviourism, nuclear
+  submarines, instant coffee) as senses: by O22's test they are not later understandings of the
+  same thing, and a figure's step 8 adds no lineage (O6).
+- **O24 — Jung's corpus (C7).** **RESOLVED 2026-12-06 (owner).** *Texts:* three early English
+  translations, United States public-domain editions, pinned as fetched by rsync from
+  gutenberg.pglaf.org (K14): *Collected Papers on Analytical Psychology* (2nd ed. 1917, ed.
+  Constance E. Long; #48225), *Psychology of the Unconscious* (1916, tr. Beatrice M. Hinkle;
+  #65903), *The Theory of Psychoanalysis* (1915, tr. M. Moltzer, Edith Eder and M. D. Eder;
+  #66041). Gutenberg's one other Jung title, *Psychologische Typen*, is German (out: English only).
+  *Voice:* `prompt_edition` "in early English translations of your writings"; `reading_rule` "Your
+  writings span 1902 to 1917, and each passage carries its date. Your views changed in those years,
+  above all on the libido and on Freud's theory: where passages from different years disagree, say
+  so and name the year of each. Words you quote from patients, mediums and other writers are not
+  your view." *Strip rule, by provenance:* every note and note marker (translators' and Jung's
+  notes are mixed and cannot be separated: the Darwin and Douglass rule); editors' and translators'
+  prefaces and introductions; contents, with *Psychology of the Unconscious*'s chapter synopses;
+  indexes; illustrations; series front matter; Dr Loÿ's five letters in Ch. IX (Jung's five kept as
+  dated units, their headings and datelines to metadata). *By Darwin's rule (prose written as
+  argument only; owner):* tables and **displayed arithmetic**: numbers or calculations set on their
+  own lines apart from a prose sentence (lists, column sums, rules, one-line equations). Arithmetic
+  inside a sentence stays, even when it wraps onto its own line ("146 + 6 = 152."). 22 spans, all
+  in *Collected Papers* (Ch. I 2, II 14, V 6). The recipe prompt said "Chapter V's two number
+  lists", the survey's count, narrower than the rule: it stopped the build twice before the
+  rule replaced the count. Ch. II's bibliography (14 entries) stripped by the same rule (owner).
+  *Kept:* his prefaces, Author's Note and Introduction; words he quotes; five bracketed glosses
+  whose provenance cannot be shown (`[Janet]`, `[matriarchal]`, `[nocturnal journey on the sea]`,
+  `[Τ]`, `[Greek: Kat' exochên]`; the Greek kept as K4 kept Plato's); the Ferrero epigraph at the
+  opening of *Psychology of the Unconscious*, as the book's own motto (owner; that Jung set it was
+  not confirmed against the 1912 German). *Units:* 49, dated by Douglass's rule: *Collected Papers*
+  chapters from each chapter-title footnote; Ch. XIII split at its Part II, with its introduction a
+  unit of its own dated 1914 (the footnote makes Part I the unaltered 1908 text; the introduction
+  precedes it and looks back on it); Ch. XIV's foreword a unit of its own, signed March 1917;
+  *Psychology of the Unconscious* from the German original (Part I 1911; Part II and the Author's
+  Note 1912; external dates); *The Theory of Psychoanalysis* September 1912, from his Introduction.
+  *Source facts recorded:* note markers `[235]`, `[443]` and `[787]` appear twice in his text and
+  `[856]` sits inside note 140; all stripped, none in kept text. *Headings:* an exact inventory,
+  not detection. 97 standalone headings bound chunks; 37 run-in labels ("_Remarks._--…") open their
+  paragraphs and bind nothing, so a witness's dream in Ch. IV stays with his remarks on it. *Attach
+  rule:* the kit's splitter takes any paragraph break before any sentence break, so 22 chunks at
+  first held only a heading, a signature, an ornament or an epigraph; each is now joined to its
+  paragraph by whitespace only, and a guard refuses a chunk made of nothing else. *Counts:* 325,864
+  words; conservation difference 0 per source; 1,784 chunks at `max_words` 280 (5–280 words, median
+  182); 364 sentence splits, 0 semicolon. *The token gate set the ceiling:* at 340, nine chunks,
+  all in *Psychology of the Unconscious*, ran over 512 tokens (max 728), from Latin, Greek and
+  German quotation at up to 2.7 tokens per word; at 290 one still ran over; 280 is the largest
+  value with none over, max 502. One ceiling for his three works (owner, on Claude's
+  recommendation): chunk size stays even within the figure, so neither retrieval path favours a
+  book by size. *Rejected:* a ceiling per work (new code in a recipe from an outside builder); a
+  token-aware splitter (the recipe is the standard library and the kit). `chunks.jsonl` `673ad09c…`
+  identical on two machines. One cut after "I." refused, a Roman numeral in `tp-08`; no pronoun
+  (O4). *The build:* ChatGPT reported instead of building, then refused without explanation; the
+  owner moved the recipe to another model, with the same prompt and an addendum. Claude did not
+  write it (the verifier is not the builder) and verified each stage by re-running it on the pinned
+  bytes, byte-identical each time, and by checking strips, units and headings against the raw text;
+  every guard was shown firing by mutation. *Roster:* built in C7 (`e6cace9`, K18); `host_probe
+  --offline` and `choir_probe --offline` gave the same totals before and after (52 and 52), and
+  neither exercises Jung. Rights: Choir & Corpus §8.
+- **O25 — Jung's Horizon (steps 7–11).** **RESOLVED 2026-12-06 (owner, on Claude's recommendation;
+  window confirmed by the owner).** *Profile:* horizon **1961**, knowledge as of death (K15): died
+  6 June 1961 at Küsnacht; born 26 July 1875 at Kesswil. Tradition `global-modern` alone (high), by
+  the Douglass rule; by inheritance (K16) it carries the European chain. Not `chinese`: he read
+  Chinese texts in translation, but a tradition is what his world carried. No exceptions. Oracle
+  epoch "An educated person in Switzerland around 1961." *Recorded trait:* his words end in 1917,
+  44 years before his horizon. *Milieu:* the first draft read as a career record (owner's catch);
+  the milieu justifies traditions, not identity (C5), so it now names what formed him (a Reformed
+  pastor's household, the spiritualist reading of his student years, Bleuler and Janet, Freud, then
+  mythology, Gnosticism and alchemy), each line from a source. *Step 8:* the column was already
+  researched through 1961 (O23); compile found 0 unresearched cells. *Gate dry run* (O14),
+  read-only, on his 1,455 chunks at 340 words: 31 hits and 2 block hits. "psychiatry" (18),
+  "psychiatric" (8) and "mental health" (2), all terms of `mental_disorder.diagnostic` (DSM-III,
+  1980), his own profession's words; "notification" (2), `telephone.smartphone`; "employment
+  rights" (1), the stems of "employed rightly". In his own-era block,
+  `algorithmic_decisions.risk_score`'s summary ("a person's data", against privacy's "personal
+  data") and `underwater_robots.uncrewed`'s label (against `automation.autonomous`'s "uncrewed").
+  *Fixed by K4's rule* (did the concept exist for him? then the term does not name its later sense:
+  re-term or drop it; never a profile exception or an allowance list): "psychiatry", "psychiatric",
+  "mental health" and "mental illness" dropped from the 1980 sense (the last gave no hit, but is as
+  old); "notification" re-termed "push notification"; "employment rights" re-termed "statutory
+  employment rights"; "uncrewed" dropped from `automation.autonomous` (its six other terms stay);
+  the risk-score summary reworded "computed from records about a person". *Shown:* every other
+  figure loses the same seven breach terms and gains two, each a superset of a dropped term's
+  stems, so it can hit only where the dropped term did; no edge changed for any figure; Jung's gate
+  0 hits and 0 block hits on his 1,784 chunks; `horizon_gate --all` 0 and 0 for all seven; Marcus's
+  reconcile fixture re-pinned, its outputs byte-identical. *Compiled:* 153 breach terms. *Window:*
+  84 of 98 lineages have an edge. Closed: 13 whose first sense postdates 1961 (among them
+  `internet`, `email`, `climate_policy`), and `war_by_calculation`, whose one sense is Chinese. His
+  latest edges include the stored-program computer (1948), machine learning (1959),
+  psychopharmacology (1955) and decolonisation (1960). *Recorded misfit (owner):* his
+  `talking_cures` edge is cognitive and behavioural therapy (1955), not psychoanalysis. Condition B
+  tells a figure "what your own world understood" by its edges, so it would hand Jung behavioural
+  therapy as his world's talking cure. The schools coexist; neither superseded the other: K17's
+  pattern, unseen until a figure lived past 1955. `habit.reinforcement` (Skinner, 1938) has the
+  same shape, less clearly. *Not fixed here:* a split adds a lineage, which a figure's step 8 does
+  not (O6); banked with the pass before the first eight-figure live runs (Build Plan), and Jung
+  runs no live turn before then.
 
 ---
 

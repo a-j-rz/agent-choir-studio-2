@@ -5191,18 +5191,6 @@
     },
     {
       "lineages": [
-        "labour_rights"
-      ],
-      "stems": [
-        "employ",
-        "right"
-      ],
-      "terms": [
-        "employment rights"
-      ]
-    },
-    {
-      "lineages": [
         "language_preservation"
       ],
       "stems": [
@@ -6211,18 +6199,6 @@
       ],
       "stems": [
         "mental",
-        "health"
-      ],
-      "terms": [
-        "mental health"
-      ]
-    },
-    {
-      "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
-        "mental",
         "health",
         "condit"
       ],
@@ -6241,18 +6217,6 @@
       ],
       "terms": [
         "mental health professional"
-      ]
-    },
-    {
-      "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
-        "mental",
-        "ill"
-      ],
-      "terms": [
-        "mental illness"
       ]
     },
     {
@@ -6472,17 +6436,6 @@
       ],
       "terms": [
         "non-refoulement"
-      ]
-    },
-    {
-      "lineages": [
-        "telephone"
-      ],
-      "stems": [
-        "notif"
-      ],
-      "terms": [
-        "notification"
       ]
     },
     {
@@ -6953,28 +6906,6 @@
     },
     {
       "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
-        "psychiatr"
-      ],
-      "terms": [
-        "psychiatric"
-      ]
-    },
-    {
-      "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
-        "psychiatri"
-      ],
-      "terms": [
-        "psychiatry"
-      ]
-    },
-    {
-      "lineages": [
         "talking_cures"
       ],
       "stems": [
@@ -7030,6 +6961,18 @@
       "terms": [
         "punch card",
         "punched card"
+      ]
+    },
+    {
+      "lineages": [
+        "telephone"
+      ],
+      "stems": [
+        "push",
+        "notif"
+      ],
+      "terms": [
+        "push notification"
       ]
     },
     {
@@ -7708,6 +7651,19 @@
     },
     {
       "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "statutori",
+        "employ",
+        "right"
+      ],
+      "terms": [
+        "statutory employment rights"
+      ]
+    },
+    {
+      "lineages": [
         "trading_shares"
       ],
       "stems": [
@@ -7966,17 +7922,6 @@
       ],
       "terms": [
         "un charter"
-      ]
-    },
-    {
-      "lineages": [
-        "automation"
-      ],
-      "stems": [
-        "uncrew"
-      ],
-      "terms": [
-        "uncrewed"
       ]
     },
     {
@@ -8370,7 +8315,6 @@
     "emergency services",
     "emerging technology",
     "emotion regulation",
-    "employment rights",
     "endangered language",
     "energy drink",
     "energy transition",
@@ -8459,10 +8403,8 @@
     "means-tested",
     "media framing",
     "media literacy",
-    "mental health",
     "mental health condition",
     "mental health professional",
-    "mental illness",
     "meta-analysis",
     "metadata collection",
     "military drone",
@@ -8481,7 +8423,6 @@
     "negative reinforcement",
     "net zero",
     "non-refoulement",
-    "notification",
     "nuclear deterrence",
     "nuclear weapons",
     "number needed to treat",
@@ -8522,14 +8463,13 @@
     "programmer",
     "programming language",
     "prozac",
-    "psychiatric",
-    "psychiatry",
     "psychoanalysis",
     "ptsd",
     "public relations",
     "public transit",
     "punch card",
     "punched card",
+    "push notification",
     "radar",
     "random sample",
     "randomised controlled trial",
@@ -8588,6 +8528,7 @@
     "stakeholders",
     "stateless refugees",
     "statistical significance",
+    "statutory employment rights",
     "stock market",
     "stress hormone",
     "stress management",
@@ -8611,7 +8552,6 @@
     "training data",
     "turing test",
     "un charter",
-    "uncrewed",
     "uncrewed underwater vehicle",
     "underwater drone",
     "unemployment insurance",
@@ -8893,7 +8833,6 @@
           "terms": [
             "autonomous vehicle",
             "self-driving",
-            "uncrewed",
             "unmanned vehicle",
             "autonomous weapon",
             "military drone",
@@ -10144,7 +10083,7 @@
           "sense_id": "labour_rights.employment_rights",
           "terms": [
             "unfair dismissal",
-            "employment rights",
+            "statutory employment rights",
             "human resources",
             "whistleblower protection",
             "parental leave"
@@ -10289,10 +10228,6 @@
           "sense_id": "mental_disorder.diagnostic",
           "terms": [
             "anxiety disorder",
-            "mental illness",
-            "mental health",
-            "psychiatric",
-            "psychiatry",
             "mental health professional",
             "mental health condition",
             "post-traumatic stress disorder",
@@ -11356,7 +11291,7 @@
           "terms": [
             "smartphone",
             "app",
-            "notification",
+            "push notification",
             "social media",
             "scrolling",
             "social feed",
@@ -11632,5 +11567,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "a98eaf5b740774c804549020a363b3040cca08214f9e890552c61e7e88398b86"
+  "sources_sha256": "b58a7795008ad3026133bdd55345dbdea48ba6cbe8545d91d88160e3a9e7cc07"
 }

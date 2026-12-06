@@ -440,7 +440,9 @@ figure through the reading-rule slot, verbatim from the Manifest (Decisions K2, 
 **United States public-domain editions** for the local experiment. This does **not** establish
 UK organisational deployment rights (Jung died in 1961; UK rights may run through ~2031
 depending on work and translation). Re-check per source and translation before any wider
-deployment.
+deployment. Built from three such editions: *Collected Papers on Analytical Psychology* (1917),
+*Psychology of the Unconscious* (1916, tr. Hinkle) and *The Theory of Psychoanalysis* (1915),
+his words of 1902–1917 in early English translations (Decisions O24).
 
 **Sun Tzu.** Lionel Giles's 1910 translation (Gutenberg #66706). Giles died in 1958, so the
 translation is public domain in the United States and in UK copyright until the end of 2028:

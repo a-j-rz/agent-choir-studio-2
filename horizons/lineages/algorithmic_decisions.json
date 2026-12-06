@@ -43,7 +43,7 @@
     {
       "sense_id": "algorithmic_decisions.risk_score",
       "label": "Predictive risk scores",
-      "summary": "A score computed from a person's data predicts their behaviour and decides their case.",
+      "summary": "A score computed from records about a person predicts their behaviour and decides their case.",
       "available_in": [
         {
           "tradition": "global-modern",
