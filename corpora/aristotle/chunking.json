@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "unit": "book (Poetics: single work), subdivided at stripped chapter boundaries and E3",
+  "max_words": 320,
+  "max_words_rationale": "Initial owner-authorised ceiling, as Plato. The owner runs the token gate; change max_words here without code changes.",
+  "word_count": "Whitespace-delimited tokens, including punctuation-only tokens.",
+  "split_strategy": "Recursively choose the paragraph boundary closest to half the words; if none, the nearest sentence boundary; if none, the nearest point just after a semicolon followed by whitespace. Preserve order and paragraph breaks. Fail if a span with no paragraph, sentence or semicolon boundary exceeds max_words. No overlap. A sentence boundary following a listed abbreviation ending in a full stop is excluded (case-sensitive). A sentence boundary after a token consisting of one or more uppercase initials, each followed by a full stop, is excluded.",
+  "abbreviations": [
+    "Mr",
+    "Mrs",
+    "Dr",
+    "Prof",
+    "Rev",
+    "St",
+    "Capt",
+    "Hon",
+    "etc",
+    "vol",
+    "p",
+    "pp",
+    "viz",
+    "cf",
+    "i.e",
+    "e.g",
+    "e",
+    "g",
+    "i",
+    "c",
+    "II",
+    "III",
+    "IV",
+    "VI",
+    "VII"
+  ],
+  "initials": true,
+  "abbreviation_examples": {
+    "Mr": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "Mrs": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "Dr": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "Prof": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "Rev": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "St": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "Capt": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "Hon": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "etc": {
+      "unit": "eth-08",
+      "clean_lf_line": 535,
+      "clean_offset": 29746,
+      "token": "etc.",
+      "example": "ttain\nthe mean, and so of the hot, etc.\n\nHowever, let us drop these questions, becau",
+      "retained": true
+    },
+    "vol": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "p": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "pp": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "viz": {
+      "unit": "eth-03",
+      "clean_lf_line": 126,
+      "clean_offset": 6431,
+      "token": "viz.",
+      "example": "ails; what\nthey are, and how many; viz. who acts, what he is doing, with respect\nto ",
+      "retained": true
+    },
+    "cf": {
+      "example": null,
+      "reason": "No matching kept-text token; retained because it is in the kit base list."
+    },
+    "i.e": {
+      "unit": "eth-01",
+      "clean_lf_line": 212,
+      "clean_offset": 11577,
+      "token": "i.e.",
+      "example": "; now\nthat which exists of itself, i.e. Substance, is prior in the nature of\nthings ",
+      "retained": true
+    },
+    "e.g": {
+      "unit": "poe",
+      "clean_lf_line": 21,
+      "clean_offset": 1201,
+      "token": "e.g.",
+      "example": "re may be of the same\ndescription, e.g. imitative piping. Rhythm alone, without harm",
+      "retained": true
+    },
+    "e": {
+      "unit": "eth-06",
+      "clean_lf_line": 79,
+      "clean_offset": 4325,
+      "token": "e.",
+      "example": "ither independent of intellect, i. e. intellectual\noperation, nor of a certain mor",
+      "retained": true
+    },
+    "g": {
+      "unit": "poe",
+      "clean_lf_line": 1051,
+      "clean_offset": 60192,
+      "token": "g.",
+      "example": " or an extra syllable inserted; e. g. _polleos_ for _poleos_,\n_Peleiadeo_ for _Pel",
+      "retained": true
+    },
+    "i": {
+      "unit": "eth-06",
+      "clean_lf_line": 79,
+      "clean_offset": 4322,
+      "token": "i.",
+      "example": " neither independent of intellect, i. e. intellectual\noperation, nor of a certain ",
+      "retained": true
+    },
+    "c": {
+      "unit": "eth-06",
+      "clean_lf_line": 140,
+      "clean_offset": 7338,
+      "token": "&c.",
+      "example": "t to demonstrate\nsyllogistically,” &c. as in the Analytics: because a man, strictly",
+      "retained": true
+    },
+    "II": {
+      "unit": "eth-02",
+      "clean_lf_line": 418,
+      "clean_offset": 22547,
+      "token": "II.",
+      "example": "le confidence is called a coward.\n\nII. In respect of pleasures and pains (but not a",
+      "retained": true
+    },
+    "III": {
+      "unit": "eth-02",
+      "clean_lf_line": 427,
+      "clean_offset": 22962,
+      "token": "III.",
+      "example": "hem one and call them insensible.\n\nIII. In respect of giving and taking wealth (_a_)",
+      "retained": true
+    },
+    "IV": {
+      "unit": "eth-02",
+      "clean_lf_line": 438,
+      "clean_offset": 23498,
+      "token": "IV.",
+      "example": "inctions with greater\nexactness.)\n\nIV. In respect of wealth (b):\n\nThere are other d",
+      "retained": true
+    },
+    "VI": {
+      "unit": "eth-02",
+      "clean_lf_line": 453,
+      "clean_offset": 24142,
+      "token": "VI.",
+      "example": "nd the defect Littleness of Soul.\n\nVI. In respect of honour and dishonour (b):\n\nNow",
+      "retained": true
+    },
+    "VII": {
+      "unit": "eth-02",
+      "clean_lf_line": 471,
+      "clean_offset": 25192,
+      "token": "VII.",
+      "example": "after the plan we have laid down.\n\nVII. In respect of anger:\n\nHere too there is exce",
+      "retained": true
+    }
+  },
+  "initial_examples": {
+    "I": {
+      "unit": "eth-02",
+      "clean_lf_line": 411,
+      "clean_offset": 22228,
+      "token": "I.",
+      "example": " then from the well-known scheme.\n\nI. In respect of fears and confidence or boldne",
+      "retained": true
+    },
+    "V": {
+      "unit": "eth-02",
+      "clean_lf_line": 448,
+      "clean_offset": 23987,
+      "token": "V.",
+      "example": "e\nshall also be spoken of later).\n\nV. In respect of honour and dishonour (a):\n\nThe",
+      "retained": true
+    },
+    "C": {
+      "unit": "eth-05",
+      "clean_lf_line": 260,
+      "clean_offset": 13815,
+      "token": "A:B::B:C.",
+      "example": "twice; thus A:B:C may be\nexpressed A:B::B:C. In the first, B is named twice; and so, if, ",
+      "retained": true
+    },
+    "B": {
+      "unit": "eth-05",
+      "clean_lf_line": 266,
+      "clean_offset": 14237,
+      "token": "A+C:B+D::A:B.",
+      "example": "g C and D to\nrepresent the things) A+C:B+D::A:B. The distribution in fact consisting\nin putti",
+      "retained": true
+    },
+    "R": {
+      "unit": "poe",
+      "clean_lf_line": 943,
+      "clean_offset": 53516,
+      "token": "R.",
+      "example": "tion of another\nLetter; e.g. S and R. A mute, one having no sound at all by itself",
+      "retained": true
+    },
+    "G": {
+      "unit": "poe",
+      "clean_lf_line": 945,
+      "clean_offset": 53686,
+      "token": "G.",
+      "example": "some sort of their own; e.g. D and G. The Letters differ in\nvarious ways: as produ",
+      "retained": true
+    },
+    "A": {
+      "unit": "poe",
+      "clean_lf_line": 954,
+      "clean_offset": 54226,
+      "token": "A.",
+      "example": "as much a Syllable as GRA, with an A. The various forms of the\nSyllable also belon",
+      "retained": true
+    },
+    "O": {
+      "unit": "poe",
+      "clean_lf_line": 1064,
+      "clean_offset": 61037,
+      "token": "O.",
+      "example": "her of the two short vowels, E and O. Only three (_meli, kommi,\npeperi_) end in I,",
+      "retained": true
+    },
+    "T": {
+      "unit": "poe",
+      "clean_lf_line": 1065,
+      "clean_offset": 61097,
+      "token": "T.",
+      "example": "mi,\npeperi_) end in I, and five in T. The intermediates, or neuters, end in\nthe va",
+      "retained": true
+    },
+    "X": {
+      "unit": "poe",
+      "clean_lf_line": 1066,
+      "clean_offset": 61170,
+      "token": "X.",
+      "example": "in\nthe variable vowels or in N, P, X.\n\n\n\n\n\n\n\nThe perfection of Diction is for it t",
+      "retained": true
+    },
+    "D": {
+      "unit": "ha-5",
+      "clean_lf_line": 857,
+      "clean_offset": 46667,
+      "token": "D.",
+      "example": " C, and the embryo\nsepia itself at D. The female contains ova during the spring. T",
+      "retained": true
+    }
+  },
+  "abbreviation_policy": "Plato/Darwin kit base list (first 16 entries of Jung); add spaced Latin abbreviation candidates e, g, i and &c. candidate c, and multi-letter Roman run-in labels II, III, IV, VI, VII. Single uppercase labels are already protected by initials. Absent base terms remain configured, without fabricated examples. Jung-specific absent extensions are not copied."
+}

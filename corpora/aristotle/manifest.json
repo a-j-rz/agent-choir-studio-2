@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "figure_id": "aristotle",
+  "author": "Aristotle",
+  "included_works": [
+    "Nicomachean Ethics",
+    "Politics",
+    "Poetics",
+    "History of Animals (Books I–IX)"
+  ],
+  "period": "Treatises of the 4th century BCE",
+  "genre": "Philosophical and scientific treatises",
+  "audience_context": "Lecture treatises of his school, transmitted and edited after him; English translations of 1776 to 1920.",
+  "authorship_status": "Aristotle's treatises in English translation, as transmitted. Words he quotes from poets and other writers are kept. Excluded: History of Animals Book X, which the edition marks as erroneously ascribed to him; Chase's appendix of extracts from the Posterior Analytics; every translator's and editor's introduction, preface, note, appendix and index.",
+  "prompt_edition": "in older English translations of your treatises",
+  "reading_rule": "Your writings are treatises that come down to us as lecture texts, edited after you. You often set out the opinions of others before your own, to examine them: a view you report is not your view unless you endorse it. Much of what you say of animals rests on report rather than your own observation; say which, where the text shows it. Reason from where an argument settles, and say when a reading is interpretive.",
+  "translation_edition": {
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 8438,
+        "work": "Nicomachean Ethics",
+        "edition": "Everyman’s Library 547, J. M. Dent, 1911; introduction by J. A. Smith",
+        "translator": "D. P. Chase (1820–1902)",
+        "translator_basis": "the printed title page of Everyman's Library 547 (1911), 'Translated by D. P. Chase', and the Texas A&M University Libraries catalogue record for that edition; not stated in the Gutenberg file."
+      },
+      {
+        "gutenberg_number": 6762,
+        "work": "Politics",
+        "edition": "Everyman, J. M. Dent, 1912; introduction by A. D. Lindsay",
+        "translator": "William Ellis (1776)"
+      },
+      {
+        "gutenberg_number": 6763,
+        "work": "Poetics",
+        "edition": "Clarendon Press, 1920; preface by Gilbert Murray",
+        "translator": "Ingram Bywater"
+      },
+      {
+        "gutenberg_number": 59058,
+        "work": "History of Animals",
+        "edition": "George Bell & Sons, London, 1887; translator’s preface dated 1862",
+        "translator": "Richard Cresswell"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/8438/pg8438.txt",
+      "gutenberg_number": 8438,
+      "sha256": "a68264a6537bb58b899ed68e25d1c7d8ea1bcb3e9544b4d1b464f74d99c3d059",
+      "retrieval_date": "2026-12-07",
+      "retrieval_context": "Owner-fetched CRLF bytes by rsync from gutenberg.pglaf.org; acquire.py verifies the exact pin."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/6762/pg6762.txt",
+      "gutenberg_number": 6762,
+      "sha256": "4b5f5d1bc2859780ba5954f5e98b5a8ebf0a0945ace77c861d5b164454155e9f",
+      "retrieval_date": "2026-12-07",
+      "retrieval_context": "Owner-fetched CRLF bytes by rsync from gutenberg.pglaf.org; acquire.py verifies the exact pin."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/6763/pg6763.txt",
+      "gutenberg_number": 6763,
+      "sha256": "0ccc639a38f8d076ca8e86a6b210e8ccc374cf312ec374de5c141f67335b0d61",
+      "retrieval_date": "2026-12-07",
+      "retrieval_context": "Owner-fetched CRLF bytes by rsync from gutenberg.pglaf.org; acquire.py verifies the exact pin."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/59058/pg59058.txt",
+      "gutenberg_number": 59058,
+      "sha256": "44c371cec84aa3c1f057ca75ca7d04fadb89e1e19b14dc43e612985ebb975127",
+      "retrieval_date": "2026-12-07",
+      "retrieval_context": "Owner-fetched CRLF bytes by rsync from gutenberg.pglaf.org; acquire.py verifies the exact pin."
+    }
+  ],
+  "chronology": {
+    "work_order": "Ethics, Politics, Poetics, History of Animals; no composition chronology inferred."
+  },
+  "locators": "Ethics, Book and printed Chase Chapter (no inferred Bekker numbers); the authorised Book VII end passage has locator Ethics, Book VII, Chapters 12–15 (Bekker). Politics, Book, Chapter and Bekker page in force at the beginning of a chunk, initially 1252a; Poetics, ch. 1–26; History of Animals, Book, Chapter, printed §section in force at chunk start, §0 for an unnumbered opening, with section range in the chunk report. All standalone headings are metadata and stripped, all run-in labels stay, and no chunk crosses a chapter or unit. Duplicate printed section labels remain distinguishable by source and clean offsets and section order.",
+  "exclusions": [
+    "pg8438: edition_heading: 1 spans",
+    "pg8438: front_matter: 1 spans",
+    "pg8438: gutenberg_footer: 1 spans",
+    "pg8438: gutenberg_header: 1 spans",
+    "pg8438: heading: 127 spans",
+    "pg8438: illustration: 1 spans",
+    "pg8438: note_marker: 228 spans",
+    "pg8438: notes: 1 spans",
+    "pg8438: translator_appendix: 1 spans",
+    "pg6762: bekker_marker: 161 spans",
+    "pg6762: edition_marker: 1 spans",
+    "pg6762: edition_note: 1 spans",
+    "pg6762: front_matter: 1 spans",
+    "pg6762: gutenberg_footer: 1 spans",
+    "pg6762: gutenberg_header: 1 spans",
+    "pg6762: heading: 111 spans",
+    "pg6762: index: 1 spans",
+    "pg6763: front_matter: 1 spans",
+    "pg6763: gutenberg_footer: 1 spans",
+    "pg6763: gutenberg_header: 1 spans",
+    "pg6763: heading: 26 spans",
+    "pg59058: appendix: 1 spans",
+    "pg59058: footnote: 228 spans",
+    "pg59058: footnote_marker: 228 spans",
+    "pg59058: front_matter: 1 spans",
+    "pg59058: gutenberg_footer: 1 spans",
+    "pg59058: gutenberg_header: 1 spans",
+    "pg59058: heading: 198 spans",
+    "pg59058: index: 1 spans",
+    "pg59058: section_number: 962 spans",
+    "pg59058: spurious_book: 1 spans",
+    "pg59058: transcriber_corrections: 1 spans"
+  ],
+  "caveats": [
+    "Politics is Ellis's 1776 English, the oldest translation in any corpus.",
+    "History of Animals footnotes (modern taxonomic identifications) are stripped.",
+    "Politics, Book V, Chapter XII: the edition marks the text as unintelligible at this point; nothing reconstructed.",
+    "Politics [I259b] is stripped as printed; 1259b is used only as locator metadata.",
+    "PENDING: Politics \"be-These\" and \"each. other\" are kept as printed; Poetics \"*te homadon*\" retains its stray asterisk markup.",
+    "Ethics E1 and E2 are authorised retentions; editorial brackets retained; words Aristotle's (E2). Book VII's second appendix is Aristotle's text: its two edition heading lines are stripped and the printed Bekker reference is metadata only.",
+    "PENDING: Ethics Book I note [4] has no inline anchor; Books II [23], VI [54], VII [13], X [6] have inline markers but no matching numbered label in the excluded notes. No correction to the source or its prose.",
+    "PENDING: History of Animals Book IX, Chapter XXXVI has printed section labels 1, 3, 3, 4, 5; Chapter XXXVII has 1, 2, 8, 4, 5, 6. The printed values are recorded in locator metadata; no renumbering."
+  ],
+  "rights_status": {
+    "source_statement": "US public-domain editions; translators died 1801 (Ellis), 1902 (Chase), 1914 (Bywater) and 1882 (Cresswell)",
+    "scope": "For the local experiment only (Choir & Corpus §8)."
+  }
+}

@@ -49,6 +49,13 @@
       "handle": "Depth",
       "primary_contribution": "Projection, shadow, symbolism, inner conflict, individuation",
       "corpus": "built"
+    },
+    {
+      "figure_id": "aristotle",
+      "name": "Aristotle",
+      "handle": "Judgement",
+      "primary_contribution": "Practical judgement, causation, categories, virtue",
+      "corpus": "built"
     }
   ]
 }
