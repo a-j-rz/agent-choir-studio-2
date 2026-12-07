@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Senses, Traditions, Lineages</title>
-<meta name="claude:search" content="An interactive chronological chart of 265 concept senses across 98 lineages, each sense coloured by the tradition that carried it, in the manner of an eighteenth-century chart of history. Pick a historical figure to see their horizon: which sense is their edge in each lineage, which lie beyond, and which existed elsewhere unreached. Also shows how the traditions inherit from one another and how senses spread across library classes.">
+<meta name="claude:search" content="An interactive chronological chart of concept senses across lineages, each sense coloured by the tradition that carried it, in the manner of an eighteenth-century chart of history. Pick a historical figure to see their horizon: which sense is their edge in each lineage, which lie beyond, and which existed elsewhere unreached. Also shows how the traditions inherit from one another and how senses spread across library classes.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ h1{font-size:clamp(32px,4.4vw,50px)}
 </style>
 <header class="band" style="padding-bottom:18px"><div class="wrap head">
   <div>
-    <h1>265 senses, 98 lineages, carried by six traditions</h1>
+    <h1 id="headline">Senses, lineages and the traditions that carried them</h1>
     <p class="lede">Each row is one concept through time; each dot a sense, placed at its first date and coloured by the tradition that carried it. Choose a figure to draw their <b>horizon</b>: the <b>edge</b> they hold in each lineage, what lies <b>beyond</b>, and what existed in their time but outside their world, <b>unreached</b>.</p>
   </div>
   <div class="tally" id="tally"></div>
@@ -173,6 +173,7 @@ function init(d){
   cls.forEach(c=>{rows.push({h:c});D.L.filter(l=>l.c===c).sort((a,b)=>a.first-b.first||a.label.localeCompare(b.label)).forEach(l=>rows.push({l}))});
   const n=D.L.reduce((a,l)=>a+l.s.length,0),links=D.L.reduce((a,l)=>a+l.s.reduce((b,s)=>b+s.p.length,0),0);
   const used=D.T.filter(t=>tradUse(t.tradition_id)>0).length;
+  $('#headline').textContent=`${n} senses, ${D.L.length} lineages, carried by ${used} traditions`;
   $('#tally').innerHTML=[[n,'senses'],[D.L.length,'lineages'],[used+' of '+D.T.length,'traditions in use'],[cls.length,'LC classes'],[links,'prerequisite links']].map(([v,k])=>`<div><b>${esc(v)}</b><span>${k}</span></div>`).join('');
   $('#fig').innerHTML+=D.F.map(f=>`<option value="${esc(f.id)}">${esc(f.n)} (${esc(yr(f.h))})</option>`).join('');
   $('#chips').innerHTML=D.T.map(t=>`<button class="chip" aria-pressed="true" data-t="${esc(t.tradition_id)}" style="--c:${col(t.tradition_id)}"><i></i>${esc(TN[t.tradition_id]||t.tradition_id)}</button>`).join('');

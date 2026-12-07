@@ -1,0 +1,51 @@
+{
+  "schema_version": "1",
+  "lineage_id": "cognitive_therapy",
+  "label": "Cognitive and behavioural therapy",
+  "lcc_class": "R",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "chinese"
+  ],
+  "senses": [
+    {
+      "sense_id": "cognitive_therapy.cognitive",
+      "label": "Cognitive and behavioural therapy",
+      "summary": "A structured clinical method in which a therapist helps a patient identify and test distorted thoughts.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1955,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "cognitive behavioural therapy",
+        "cognitive behavioral therapy",
+        "CBT",
+        "cognitive distortion",
+        "therapist"
+      ],
+      "markers": [
+        "thoughts are tested like hypotheses in structured sessions",
+        "a therapist treats anxiety as a clinical condition",
+        "'therapy' means a course of sessions with a trained professional"
+      ],
+      "hazards": [
+        "Split from talking_cures (Decisions O25; the tree pass, 2026-12-07): a coexisting clinical school, not the successor of psychoanalysis, so it has its own row and no prerequisite across the cut. Ellis and Beck drew on Epictetus; the Stoic sense stays in talking_cures."
+      ],
+      "sources": [
+        {
+          "citation": "Albert Ellis, rational therapy, from 1955; A. T. Beck, cognitive therapy, 1960s",
+          "note": "Ellis cites Epictetus as a source."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

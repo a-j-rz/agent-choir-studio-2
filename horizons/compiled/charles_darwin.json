@@ -4368,7 +4368,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cbt"
@@ -4488,7 +4488,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -4501,7 +4501,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -4514,7 +4514,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -7845,7 +7845,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "therapist"
@@ -8944,6 +8944,38 @@
       "label": "Coffee",
       "lcc_class": "T",
       "lineage_id": "coffee",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Cognitive and behavioural therapy",
+          "markers": [
+            "thoughts are tested like hypotheses in structured sessions",
+            "a therapist treats anxiety as a clinical condition",
+            "'therapy' means a course of sessions with a trained professional"
+          ],
+          "sense_id": "cognitive_therapy.cognitive",
+          "terms": [
+            "cognitive behavioural therapy",
+            "cognitive behavioral therapy",
+            "CBT",
+            "cognitive distortion",
+            "therapist"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "thoughts are tested like hypotheses in structured sessions",
+        "a therapist treats anxiety as a clinical condition",
+        "'therapy' means a course of sessions with a trained professional"
+      ],
+      "label": "Cognitive and behavioural therapy",
+      "lcc_class": "R",
+      "lineage_id": "cognitive_therapy",
       "unreached": [],
       "wikidata": null
     },
@@ -11143,31 +11175,11 @@
             "talking cure",
             "the unconscious"
           ]
-        },
-        {
-          "bridge_distance": 2,
-          "label": "Cognitive and behavioural therapy",
-          "markers": [
-            "thoughts are tested like hypotheses in structured sessions",
-            "a therapist treats anxiety as a clinical condition",
-            "'therapy' means a course of sessions with a trained professional"
-          ],
-          "sense_id": "talking_cures.cognitive",
-          "terms": [
-            "cognitive behavioural therapy",
-            "cognitive behavioral therapy",
-            "CBT",
-            "cognitive distortion",
-            "therapist"
-          ]
         }
       ],
       "breach_markers": [
         "hidden unconscious causes produce symptoms",
-        "talking to an analyst over many sessions relieves them",
-        "thoughts are tested like hypotheses in structured sessions",
-        "a therapist treats anxiety as a clinical condition",
-        "'therapy' means a course of sessions with a trained professional"
+        "talking to an analyst over many sessions relieves them"
       ],
       "label": "Cures by reasoning and talk",
       "lcc_class": "R",
@@ -11545,5 +11557,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "d4d752e27f93e7e642fd1f860aed141ffe012b8c3dc6f2814305834f0a68ccef"
+  "sources_sha256": "884426bc29c6e87fb6aeb384d44d44da93ebe214677661856869d277b2c13dad"
 }

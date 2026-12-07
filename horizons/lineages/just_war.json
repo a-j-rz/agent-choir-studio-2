@@ -13,6 +13,40 @@
   ],
   "senses": [
     {
+      "sense_id": "just_war.roman",
+      "label": "Just war in Roman thought",
+      "summary": "A war is just only for a just cause, declared after redress is refused, and waged for the sake of peace.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -44,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "just war"
+      ],
+      "markers": [
+        "no war is just unless declared after redress is demanded and refused",
+        "war is waged so that we may live in peace"
+      ],
+      "hazards": [
+        "Aristotle's 'naturally just' war (Politics I.8) concerns who may be conquered, a different and narrower content; it is not this sense (Decisions O22: the narrower content)."
+      ],
+      "sources": [
+        {
+          "citation": "Cicero, De officiis I.34–38 (44 BCE)",
+          "note": "War only for the sake of living in peace unharmed; no war just unless declared after a demand for redress."
+        },
+        {
+          "citation": "Cicero, De re publica III.35 (c. 54–51 BCE)",
+          "note": "No war is just unless waged for redress or to repel enemies."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "just_war.just_war",
       "label": "Just war",
       "summary": "War is lawful only with right authority, just cause and right intention.",
@@ -23,14 +57,16 @@
           "precision": "circa"
         }
       ],
-      "prerequisites": [],
-      "terms": [
-        "just war"
+      "prerequisites": [
+        "just_war.roman"
       ],
+      "terms": [],
       "markers": [
         "war needs a just cause"
       ],
-      "hazards": [],
+      "hazards": [
+        "The term 'just war' sits on just_war.roman, the first sense to carry the content (the tree pass, 2026-12-07)."
+      ],
       "sources": [
         {
           "citation": "Augustine, Contra Faustum XXII.74-75 (c. 400); Gratian, Decretum C.23 (c. 1140); Aquinas, Summa II-II q. 40 (1271-72)",

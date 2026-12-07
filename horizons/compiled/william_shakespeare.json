@@ -2671,7 +2671,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cbt"
@@ -2886,7 +2886,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -2899,7 +2899,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -2912,7 +2912,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -7749,7 +7749,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "therapist"
@@ -9239,6 +9239,38 @@
       "wikidata": null
     },
     {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Cognitive and behavioural therapy",
+          "markers": [
+            "thoughts are tested like hypotheses in structured sessions",
+            "a therapist treats anxiety as a clinical condition",
+            "'therapy' means a course of sessions with a trained professional"
+          ],
+          "sense_id": "cognitive_therapy.cognitive",
+          "terms": [
+            "cognitive behavioural therapy",
+            "cognitive behavioral therapy",
+            "CBT",
+            "cognitive distortion",
+            "therapist"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "thoughts are tested like hypotheses in structured sessions",
+        "a therapist treats anxiety as a clinical condition",
+        "'therapy' means a course of sessions with a trained professional"
+      ],
+      "label": "Cognitive and behavioural therapy",
+      "lcc_class": "R",
+      "lineage_id": "cognitive_therapy",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": {
         "label": "Settler plantations",
         "sense_id": "colonialism.settler",
@@ -10438,7 +10470,7 @@
     },
     {
       "available_sense": {
-        "label": "Roads and aqueducts",
+        "label": "Aqueducts and harbours",
         "sense_id": "infrastructure.public_works",
         "via": "tradition"
       },
@@ -12153,31 +12185,11 @@
             "talking cure",
             "the unconscious"
           ]
-        },
-        {
-          "bridge_distance": 2,
-          "label": "Cognitive and behavioural therapy",
-          "markers": [
-            "thoughts are tested like hypotheses in structured sessions",
-            "a therapist treats anxiety as a clinical condition",
-            "'therapy' means a course of sessions with a trained professional"
-          ],
-          "sense_id": "talking_cures.cognitive",
-          "terms": [
-            "cognitive behavioural therapy",
-            "cognitive behavioral therapy",
-            "CBT",
-            "cognitive distortion",
-            "therapist"
-          ]
         }
       ],
       "breach_markers": [
         "hidden unconscious causes produce symptoms",
-        "talking to an analyst over many sessions relieves them",
-        "thoughts are tested like hypotheses in structured sessions",
-        "a therapist treats anxiety as a clinical condition",
-        "'therapy' means a course of sessions with a trained professional"
+        "talking to an analyst over many sessions relieves them"
       ],
       "label": "Cures by reasoning and talk",
       "lcc_class": "R",
@@ -12650,5 +12662,5 @@
   ],
   "oracle_epoch": "An educated person in England in the early seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "d077b5b6b16218570b04f6d0a360ffcee79493f60d0c6ff00db446af6ab37e8d"
+  "sources_sha256": "2271e4f576339eb93577c53093b2f72fe719cb5f981b8b48f477275239a436f1"
 }

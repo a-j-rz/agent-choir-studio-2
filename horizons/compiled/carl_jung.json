@@ -828,7 +828,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cbt"
@@ -992,7 +992,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -1005,7 +1005,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -1018,7 +1018,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -5964,7 +5964,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "therapist"
@@ -8633,6 +8633,20 @@
     },
     {
       "available_sense": {
+        "label": "Cognitive and behavioural therapy",
+        "sense_id": "cognitive_therapy.cognitive",
+        "via": "tradition"
+      },
+      "beyond": [],
+      "breach_markers": [],
+      "label": "Cognitive and behavioural therapy",
+      "lcc_class": "R",
+      "lineage_id": "cognitive_therapy",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Decolonisation and Indigenous rights",
         "sense_id": "colonialism.decolonization",
         "via": "tradition"
@@ -10108,8 +10122,8 @@
     },
     {
       "available_sense": {
-        "label": "Cognitive and behavioural therapy",
-        "sense_id": "talking_cures.cognitive",
+        "label": "Psychoanalysis",
+        "sense_id": "talking_cures.psychoanalysis",
         "via": "tradition"
       },
       "beyond": [],
@@ -10407,5 +10421,5 @@
   ],
   "oracle_epoch": "An educated person in Switzerland around 1961.",
   "schema_version": "3",
-  "sources_sha256": "6f79be071bf2406ea63f2e2b8d5696b9b6704e8776d76b1818b3dfe33e105c44"
+  "sources_sha256": "a06080edbf48377f2adfcac20eccfdb8319f6fb0cbb20da3d85bc7fba6e2db8b"
 }

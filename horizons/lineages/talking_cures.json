@@ -9,7 +9,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "chinese"
+    "chinese",
+    "global-modern"
   ],
   "senses": [
     {
@@ -110,41 +111,6 @@
         {
           "citation": "Breuer and Freud, Studies on Hysteria (1895)",
           "note": "The 'talking cure'."
-        }
-      ],
-      "confidence": "high"
-    },
-    {
-      "sense_id": "talking_cures.cognitive",
-      "label": "Cognitive and behavioural therapy",
-      "summary": "A structured clinical method in which a therapist helps a patient identify and test distorted thoughts.",
-      "available_in": [
-        {
-          "tradition": "global-modern",
-          "from": 1955,
-          "precision": "exact"
-        }
-      ],
-      "prerequisites": [
-        "talking_cures.psychoanalysis"
-      ],
-      "terms": [
-        "cognitive behavioural therapy",
-        "cognitive behavioral therapy",
-        "CBT",
-        "cognitive distortion",
-        "therapist"
-      ],
-      "markers": [
-        "thoughts are tested like hypotheses in structured sessions",
-        "a therapist treats anxiety as a clinical condition",
-        "'therapy' means a course of sessions with a trained professional"
-      ],
-      "hazards": [],
-      "sources": [
-        {
-          "citation": "Albert Ellis, rational therapy, from 1955; A. T. Beck, cognitive therapy, 1960s",
-          "note": "Ellis cites Epictetus as a source."
         }
       ],
       "confidence": "high"

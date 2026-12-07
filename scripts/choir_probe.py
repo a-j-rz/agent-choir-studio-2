@@ -1696,13 +1696,16 @@ async def case_r9():
 # All four B re-pinned for K17 (coexisting kinds split into their own lineages): the block is one
 # line per lineage in lineage-id order, so moved senses reorder Marcus's and Plato's lines (the same
 # 51 and 41 lines), and Douglass and Darwin gain the 21 edges the split made visible, losing none.
+# Marcus's and Plato's B re-pinned for the tree pass's misfits (2026-12-07): both gain the
+# "Aqueducts and harbours" edge line (public_works re-dated to c. 530 BCE; Marcus's replaces
+# "Roads and aqueducts"), and Marcus gains "Just war in Roman thought"; no other line changes.
 # A and ring carry no block and are unchanged.
 FILLED_BEFORE_SLOT = {
     "marcus_aurelius/A": "1f3d0e77f7565938001c9ba0d1981435883c7b94c9fda4d54a61e9bb249a5054",
-    "marcus_aurelius/B": "55e07832a3ce88a49d17d5c2a6a490f3c4116e1de77f6285a189ffdf23c2c171",
+    "marcus_aurelius/B": "c6e573b7919d3ee011cf4c2319d39741a53de6060494895ebc1cc18df50b0b93",
     "marcus_aurelius/ring": "82fc9305dda8acd9b946096e206c0b3b6ac22dd840cc695613e385799a1da9af",
     "plato/A": "06c9b7f2462a0be9739faa419b3c2018737dd7a59d497fdc8cc36635bd7d2bd2",
-    "plato/B": "000a73ceaadd9d79259cbe3dbd9f78d9e74a76a61387fec2b0bb91b1667725f0",
+    "plato/B": "41faf6661674461c7b067405be29ddf258faedbbd14a358db8746e481fb7f9ba",
     "plato/ring": "a6b5655ef4a075f3a09d678b56a76cf022443c7acbf5508230d437f87323fc48",
     "frederick_douglass/A": "7f04db9a699839704aa70c02406746a3a915059419bd184502af1f43bf148a0c",
     "frederick_douglass/B": "5a626bf27200f83855a735c92642575d0f60126cc6496e26c4ce4f7430bab53a",

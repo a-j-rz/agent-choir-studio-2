@@ -24,6 +24,18 @@
     },
     {
       "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "aqueduct"
+      ],
+      "terms": [
+        "aqueduct",
+        "aqueducts"
+      ]
+    },
+    {
+      "lineages": [
         "democratic_representation"
       ],
       "stems": [
@@ -1310,18 +1322,6 @@
     },
     {
       "lineages": [
-        "infrastructure"
-      ],
-      "stems": [
-        "aqueduct"
-      ],
-      "terms": [
-        "aqueduct",
-        "aqueducts"
-      ]
-    },
-    {
-      "lineages": [
         "computing"
       ],
       "stems": [
@@ -1863,7 +1863,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cbt"
@@ -2078,7 +2078,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -2091,7 +2091,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -2104,7 +2104,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "cognit",
@@ -7678,7 +7678,7 @@
     },
     {
       "lineages": [
-        "talking_cures"
+        "cognitive_therapy"
       ],
       "stems": [
         "therapist"
@@ -8212,8 +8212,6 @@
     "anxiety neurosis",
     "anxiolytic",
     "app",
-    "aqueduct",
-    "aqueducts",
     "arabic numerals",
     "archaeology",
     "arithmetical machine",
@@ -9395,6 +9393,38 @@
       "label": "Coffee",
       "lcc_class": "T",
       "lineage_id": "coffee",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Cognitive and behavioural therapy",
+          "markers": [
+            "thoughts are tested like hypotheses in structured sessions",
+            "a therapist treats anxiety as a clinical condition",
+            "'therapy' means a course of sessions with a trained professional"
+          ],
+          "sense_id": "cognitive_therapy.cognitive",
+          "terms": [
+            "cognitive behavioural therapy",
+            "cognitive behavioral therapy",
+            "CBT",
+            "cognitive distortion",
+            "therapist"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "thoughts are tested like hypotheses in structured sessions",
+        "a therapist treats anxiety as a clinical condition",
+        "'therapy' means a course of sessions with a trained professional"
+      ],
+      "label": "Cognitive and behavioural therapy",
+      "lcc_class": "R",
+      "lineage_id": "cognitive_therapy",
       "unreached": [],
       "wikidata": null
     },
@@ -10726,22 +10756,14 @@
       "wikidata": null
     },
     {
-      "available_sense": null,
+      "available_sense": {
+        "label": "Aqueducts and harbours",
+        "sense_id": "infrastructure.public_works",
+        "via": "tradition"
+      },
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "Roads and aqueducts",
-          "markers": [
-            "great works serve the whole city"
-          ],
-          "sense_id": "infrastructure.public_works",
-          "terms": [
-            "aqueduct",
-            "aqueducts"
-          ]
-        },
-        {
-          "bridge_distance": 2,
           "label": "Canals and turnpikes",
           "markers": [
             "trade needs a network of ways"
@@ -10753,7 +10775,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 2,
           "label": "Railways and public transport",
           "markers": [
             "anyone can travel fast on a timetable"
@@ -10766,7 +10788,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 3,
           "label": "Infrastructure",
           "markers": [
             "modern life rests on networks that must be protected"
@@ -10783,7 +10805,6 @@
       ],
       "breach_markers": [
         "the ruler's road and wall serve the state",
-        "great works serve the whole city",
         "trade needs a network of ways",
         "anyone can travel fast on a timetable",
         "modern life rests on networks that must be protected"
@@ -10898,17 +10919,27 @@
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "Just war",
+          "label": "Just war in Roman thought",
           "markers": [
-            "war needs a just cause"
+            "no war is just unless declared after redress is demanded and refused",
+            "war is waged so that we may live in peace"
           ],
-          "sense_id": "just_war.just_war",
+          "sense_id": "just_war.roman",
           "terms": [
             "just war"
           ]
         },
         {
           "bridge_distance": 2,
+          "label": "Just war",
+          "markers": [
+            "war needs a just cause"
+          ],
+          "sense_id": "just_war.just_war",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
           "label": "War outlawed save in self-defence",
           "markers": [
             "the use of force between states is unlawful except in self-defence"
@@ -10922,6 +10953,8 @@
         }
       ],
       "breach_markers": [
+        "no war is just unless declared after redress is demanded and refused",
+        "war is waged so that we may live in peace",
         "war needs a just cause",
         "the use of force between states is unlawful except in self-defence"
       ],
@@ -12675,33 +12708,13 @@
             "talking cure",
             "the unconscious"
           ]
-        },
-        {
-          "bridge_distance": 3,
-          "label": "Cognitive and behavioural therapy",
-          "markers": [
-            "thoughts are tested like hypotheses in structured sessions",
-            "a therapist treats anxiety as a clinical condition",
-            "'therapy' means a course of sessions with a trained professional"
-          ],
-          "sense_id": "talking_cures.cognitive",
-          "terms": [
-            "cognitive behavioural therapy",
-            "cognitive behavioral therapy",
-            "CBT",
-            "cognitive distortion",
-            "therapist"
-          ]
         }
       ],
       "breach_markers": [
         "it is not things that disturb us but our judgements about them",
         "a passion is cured by correcting a false belief",
         "hidden unconscious causes produce symptoms",
-        "talking to an analyst over many sessions relieves them",
-        "thoughts are tested like hypotheses in structured sessions",
-        "a therapist treats anxiety as a clinical condition",
-        "'therapy' means a course of sessions with a trained professional"
+        "talking to an analyst over many sessions relieves them"
       ],
       "label": "Cures by reasoning and talk",
       "lcc_class": "R",
@@ -13286,5 +13299,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the late fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "cc37ae6169fd30cb3707b1dfad63f5e98c5eab9b338a8b2545a41e29c8baf1c4"
+  "sources_sha256": "563d5fcaf87c5654ecd6fc1579778262316e4823f8187727a56d6f98a44acb24"
 }

@@ -43,13 +43,13 @@
     },
     {
       "sense_id": "infrastructure.public_works",
-      "label": "Roads and aqueducts",
-      "summary": "The state builds roads, aqueducts and harbours for public use.",
+      "label": "Aqueducts and harbours",
+      "summary": "The state builds aqueducts, tunnels and harbour works for public use.",
       "available_in": [
         {
           "tradition": "greco-roman",
-          "from": -312,
-          "precision": "exact"
+          "from": -530,
+          "precision": "circa"
         }
       ],
       "prerequisites": [],
@@ -63,8 +63,12 @@
       "hazards": [],
       "sources": [
         {
+          "citation": "Herodotus, Histories III.60 (c. 530 BCE works, written c. 430 BCE)",
+          "note": "Eupalinos's tunnel aqueduct and the harbour mole on Samos, public works of the Greek city."
+        },
+        {
           "citation": "Via Appia and Aqua Appia (312 BCE); Frontinus, De aquis",
-          "note": "Roman public works."
+          "note": "Roman public works, later evidence of the same sense."
         }
       ],
       "confidence": "high"

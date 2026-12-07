@@ -121,7 +121,7 @@
       "available_in": [
         {
           "tradition": "global-modern",
-          "from": 1938,
+          "from": 1957,
           "precision": "exact"
         }
       ],
@@ -145,7 +145,7 @@
       "sources": [
         {
           "citation": "B. F. Skinner, The Behavior of Organisms (1938); Ferster and Skinner, Schedules of Reinforcement (1957)",
-          "note": "Operant conditioning and reward schedules."
+          "note": "Operant conditioning (1938); the content here, unpredictable rewards producing the most persistent behaviour, rests on the schedules of 1957, so 1957 is the date (Decisions O22: the later date)."
         }
       ],
       "confidence": "high"

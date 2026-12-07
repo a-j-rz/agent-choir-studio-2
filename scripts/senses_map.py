@@ -116,6 +116,18 @@ def rel_repo(path):
     return path.relative_to(REPO).as_posix()
 
 
+def page_counts_free(page=OUT.parent / "index.html"):
+    """The page's <h1> and meta description carry no digits: counts are drawn from data.json at
+    load, so they cannot go stale when the tree grows. Returns (ok, detail)."""
+    import re
+    html = page.read_text(encoding="utf-8")
+    spots = re.findall(r"<h1[^>]*>(.*?)</h1>", html, re.S) + re.findall(
+        r'<meta name="[^"]*search[^"]*" content="([^"]*)"', html)
+    stale = [s for s in spots if re.search(r"\d", s)]
+    return (bool(spots) and not stale,
+            f"{len(spots)} spots read; {len(stale)} with digits" if stale or not spots else "")
+
+
 def _case(label, ok, detail=""):
     print(f"  {label:<66} {'PASS' if ok else 'FAIL'}{'  ' + detail if detail else ''}")
     return not ok
@@ -155,6 +167,8 @@ def selftest(horizons=HORIZONS) -> int:
                           (horizons / "lineages").glob("*.json"), key=lambda p: p.name)])
     failures += _case("(f) two builds give identical bytes",
                       render(data) == render(build(horizons)))
+    failures += _case("(g) the page hard-codes no count in its heading or description",
+                      *page_counts_free())
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
 
