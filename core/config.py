@@ -69,6 +69,8 @@ ROLES: Mapping[str, RoleConfig] = MappingProxyType(
         "detective": RoleConfig(model=LUNA, reasoning_effort="high"),
         # Offline build tooling only (Horizon coverage); never part of a figure run.
         "builder": RoleConfig(model=LUNA, reasoning_effort="medium"),
+        # Offline concept normalisation (epistemic/normalise.py); never part of a figure run.
+        "normaliser": RoleConfig(model=LUNA, reasoning_effort="low"),
     }
 )
 
@@ -202,6 +204,22 @@ class PauseConfig(BaseModel):
 PAUSE = PauseConfig(timeout_s=900)
 
 
+class NormaliseConfig(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    shortlist_k: int  # senses the embedding shortlist hands the chooser
+    prompt_path: str  # the chooser's frozen prompt, relative to the repo root
+    precision_min: float  # pass rule: precision of picks at or above this
+    none_min: float  # pass rule: none rate at or above this
+    sample_size: int  # test items drawn from the held-out pool
+    stratum_cap: int  # most items taken from any one stem-status stratum
+
+
+# Concept normalisation (offline tooling beside the stem matcher, never inside a run).
+NORMALISE = NormaliseConfig(shortlist_k=8, prompt_path="prompts/normaliser.md",
+                            precision_min=0.9, none_min=0.9, sample_size=120, stratum_cap=40)
+
+
 def role_config(role: str) -> RoleConfig:
     """The config for one role. An unknown role raises; there is no silent default."""
     try:
@@ -251,6 +269,7 @@ def config_snapshot() -> dict[str, dict[str, Any]]:
         "oracle": ORACLE.model_dump(),
         "calls": CALLS.model_dump(),
         "pause": PAUSE.model_dump(),
+        "normalise": NORMALISE.model_dump(),
         # 8a (Decisions M9): every EXA_* and RESEARCH_* constant, by name, read now (so a patched
         # value is what is recorded); tuples as lists. A public endpoint and limits only: no key.
         "research": {name: list(value) if isinstance(value, tuple) else value

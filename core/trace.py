@@ -29,6 +29,7 @@ CONVERGENCE_FILE = "convergence.json"  # voice convergence (6f.5; L10)
 RING_FILE = "ring.json"
 
 # summary.json's own shape version, separate from the event schema (core.events).
+# 10: the config snapshot gains normalise
 # 9: annotations gain run_cap_usd and run_cap_source (every run) and fault_injection (a run given
 #    --run-cap or --role-timeout); config gains calls.run_cap_usd (8b).
 # 8: a failed run's annotations gain `failure` (core.failure.describe_failure); a degraded run's
@@ -38,7 +39,7 @@ RING_FILE = "ring.json"
 # 5: config gains calls (5a: timeout and retry waits).
 # 4: annotations (3c). 3: config gains oracle (3b). 2: config nested as {roles, embedding, retrieval} (2e).
 # 1: config was {role: ...} flat.
-SUMMARY_SCHEMA_VERSION = "9"
+SUMMARY_SCHEMA_VERSION = "10"
 
 
 def new_run_id(now: datetime) -> str:
