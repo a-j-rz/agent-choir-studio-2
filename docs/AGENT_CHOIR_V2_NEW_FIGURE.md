@@ -29,7 +29,7 @@ The true-delta principle was applied in C2 (Plato) and C3 (Douglass).
 | 6 | Token gate, then the corpus commit: recipe, `fetch.sh`, `chunking.json`, Manifest, and the roster flip to `built` | owner runs the gate; Claude Code flips the roster; owner commits | mechanical |
 | 7 | Profile (horizon at death, K15; with no death year, the text's date, O13) | design chat drafts from sources; owner agrees | sourced fact |
 | 8 | Columns: research the figure's traditions in every lineage (a sense, or researched and empty) | design chat designs; Claude Code applies | sourced fact (dates) |
-| 9 | Compile: `python -m scripts.compile_horizon <figure_id>` | Claude Code | mechanical |
+| 9 | Compile: `python -m scripts.compile_horizon <figure_id>`, then regenerate the senses map: `python -m scripts.senses_map` | Claude Code | mechanical |
 | 10 | Gate: `python -m scripts.horizon_gate --all` (each figure's chunks and its own-era block, O15) | Claude Code | mechanical |
 | 11 | Window confirmation: `python -m scripts.compile_horizon <figure_id> --window` | design chat with the owner | confirmation: window |
 | 12 | Probe (a measurement): blind probe-question generation, then the coverage probe | Claude Code; live calls only on the owner's go | mechanical |

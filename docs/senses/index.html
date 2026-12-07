@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senses, Traditions, Lineages</title>
+<meta name="claude:search" content="An interactive chronological chart of 265 concept senses across 98 lineages, each sense coloured by the tradition that carried it, in the manner of an eighteenth-century chart of history. Pick a historical figure to see their horizon: which sense is their edge in each lineage, which lie beyond, and which existed elsewhere unreached. Also shows how the traditions inherit from one another and how senses spread across library classes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical reference for one builder, calm and exact
+   IDEA Priestley's Chart of History (1765): concepts laid out as rows against true-ish time
+   PICTURE the chart itself: 98 lineage rows, senses as dots coloured by tradition, prerequisite arcs, a figure's horizon line
+   COLOUR white paper, ink, ultramarine for selection; seven tradition hues as the working colours
+   TYPE Spectral for titles, Inter for everything read
+   LAYOUT title and tallies across the top, controls, then the chart full width with a sticky reading panel at the right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e7f2);--mut:light-dark(#6b6660,#9a97ab);--rule:light-dark(#e4e1dc,#262838);--pan:light-dark(#f6f4f0,#151726);--acc:light-dark(#1d2bd8,#8f99ff);
+--greco-roman:light-dark(#d4572a,#f07a4f);--chinese:light-dark(#b08a12,#e2bd45);--latin-medieval:light-dark(#8a4fb3,#b98ae0);--islamic-golden-age:light-dark(#5f7f1f,#9cc256);--european-early-modern:light-dark(#2f6fd6,#6ea2ff);--european-modern:light-dark(#0f7f7c,#3cc3bd);--global-modern:light-dark(#c8336e,#f1709f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px)}
+.lede{margin:12px 0 0;max-width:62ch;color:var(--mut)}
+.lede b{color:var(--ink);font-weight:600}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:2px;border-top:2px solid var(--ink)}
+.tally div{padding:10px 0 0}
+.tally b{display:block;font:600 clamp(26px,3vw,36px)/1 Spectral,Georgia,serif;font-variant-numeric:tabular-nums}
+.tally span{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+</style>
+<header class="band" style="padding-bottom:18px"><div class="wrap head">
+  <div>
+    <h1>265 senses, 98 lineages, carried by six traditions</h1>
+    <p class="lede">Each row is one concept through time; each dot a sense, placed at its first date and coloured by the tradition that carried it. Choose a figure to draw their <b>horizon</b>: the <b>edge</b> they hold in each lineage, what lies <b>beyond</b>, and what existed in their time but outside their world, <b>unreached</b>.</p>
+  </div>
+  <div class="tally" id="tally"></div>
+</div></header>
+
+<style>
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--rule)}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.ctl label{font-size:13px;color:var(--mut)}
+select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:6px;padding:8px 10px;min-height:44px}
+select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:500 13px Inter,sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer}
+.chip i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=false]{opacity:.38}
+.chip:hover{border-color:var(--mut)}
+.ctl .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer}
+.ctl .chk input{width:18px;height:18px;accent-color:var(--acc)}
+</style>
+<nav class="ctl"><div class="wrap">
+  <label for="fig">Horizon of
+    <select id="fig"><option value="">no figure</option></select></label>
+  <div class="chips" id="chips" aria-label="Traditions"></div>
+  <label class="chk"><input type="checkbox" id="arcs" checked> Prerequisite arcs</label>
+</div></nav>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.figsum{font-size:14px;color:var(--mut);margin:0 0 10px;min-height:1.5em}
+.figsum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin-bottom:8px}
+.key svg{vertical-align:-3px;margin-right:4px}
+.fig{position:relative}
+.fig>svg{display:block;width:100%}
+#chart text{font:13px Inter,system-ui,sans-serif;fill:var(--ink)}
+#chart .ax{fill:var(--mut);font-size:12px}
+#chart .cls{font:600 13px Spectral,Georgia,serif;fill:var(--ink)}
+#chart .rl{cursor:pointer}
+#chart .rl:hover{fill:var(--acc)}
+#chart .off{fill:var(--mut)}
+#chart .dot{cursor:pointer}
+.panel{position:sticky;top:124px;background:var(--pan);border-radius:10px;padding:18px;font-size:14px;max-height:calc(100svh - 140px);overflow:auto}
+.panel h2{font-size:22px;margin-bottom:6px}
+.panel .meta{color:var(--mut);font-size:13px;margin:0 0 10px}
+.panel p{margin:0 0 10px}
+.panel ol{margin:0;padding-left:20px}
+.panel li{margin:0 0 8px}
+.panel .st{font-size:12px;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;border-radius:4px;padding:1px 7px;color:#fff;margin:0 4px 4px 0;white-space:nowrap}
+.panel button.x{display:none}
+.lk{color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit}
+@media(max-width:900px){.main{grid-template-columns:1fr}
+ .ctl{position:static}
+ .panel{position:fixed;left:8px;right:8px;bottom:8px;top:auto;max-height:46svh;z-index:9;box-shadow:0 4px 30px #0004;display:none}
+ .panel.on{display:block}
+ .panel button.x{display:block;position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer}}
+</style>
+<section class="band" style="padding-top:18px"><div class="wrap main">
+  <div>
+    <p class="figsum" id="figsum"></p>
+    <div class="key" id="key"></div>
+    <div class="fig"><svg id="chart" role="img" aria-label="Chart of concept lineages through time"></svg></div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"><button class="x" id="px" aria-label="Close">×</button><div id="pb">
+    <h2>Read a sense</h2>
+    <p class="meta">Tap any dot for its summary, traditions, dates and prerequisites; tap a row name for the whole lineage in order.</p>
+    <p>A lineage is a chain: each later sense replaces the earlier for anyone who holds both. Kinds that coexist sit on separate rows (K17), which is why wine, tea, coffee and caffeine each have a row of their own.</p>
+  </div></aside>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.two h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
+.two p.s{color:var(--mut);margin:0 0 18px;max-width:60ch}
+.trad{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:14px}
+.trad .nm{line-height:1.25}
+.trad .nm small{display:block;color:var(--mut);font-size:12px}
+.bar{height:14px;border-radius:2px;background:var(--c)}
+.trad .v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.inh{font-size:12px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mut);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+td .tr{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;background:var(--c)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--pan)}
+tr.sel td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.foot{font-size:13px;color:var(--mut);border-top:1px solid var(--rule)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 3px}}
+</style>
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap two">
+  <div>
+    <h2>Modern traditions carry most of the tree</h2>
+    <p class="s">Senses per tradition (a sense counts once for each tradition it reached), with the cells researched and found empty: a true "unreached" rather than an unchecked one (O10). Arrows show what each tradition inherits (K16).</p>
+    <div class="trad" id="trad"></div>
+  </div>
+  <div>
+    <h2>Each figure's world, lineage by lineage</h2>
+    <p class="s">From each compiled Horizon: lineages where the figure holds an edge, senses beyond it, senses unreached, and breach terms. Tap a row to draw that horizon on the chart.</p>
+    <div style="overflow-x:auto"><table id="ftab"><thead><tr><th>Figure</th><th>Horizon</th><th>Edges</th><th>Beyond</th><th>Unreached</th><th>Breach terms</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap" id="foot">Data: <code>horizons/lineages</code>, <code>traditions.json</code>, <code>profiles</code> and <code>compiled</code> in agent-choir-studio-2, built by <code>scripts/senses_map.py</code> (sources <code id="src">…</code>). Dates are each sense's earliest <code>from</code> year; the time axis is stretched where senses crowd (after 1500) and compressed where they are sparse.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CLS={A:'General works',B:'Philosophy, psychology, religion',D:'World history',G:'Geography, anthropology',H:'Social sciences',J:'Political science',K:'Law',L:'Education',P:'Language and literature',Q:'Science',R:'Medicine',S:'Agriculture',T:'Technology',U:'Military science',V:'Naval science'};
+const TN={'greco-roman':'Greek and Roman','chinese':'Chinese','latin-medieval':'Latin medieval','islamic-golden-age':'Islamic golden age','european-early-modern':'European early modern','european-modern':'European modern','global-modern':'Global modern'};
+const yr=y=>y<0?(-y)+' BCE':String(y);
+const col=t=>`var(--${t})`;
+const KN=[[-1000,0],[-300,.19],[500,.3],[1500,.43],[1800,.62],[2030,1]];
+const xs=y=>{for(let i=1;i<KN.length;i++){const[a,p]=KN[i-1],[b,q]=KN[i];if(y<=b)return p+(q-p)*(y-a)/(b-a)}return 1};
+const TICKS=[-1000,-500,1,500,1000,1500,1700,1800,1850,1900,1950,2000];
+const st={fig:'',on:{},arcs:true,sel:null};
+let D,rows=[],byId={},drawFn=null;
+
+const tradUse=t=>D.L.reduce((n,l)=>n+l.s.filter(s=>s.a.some(a=>a[0]===t)).length,0);
+
+function init(d){
+  D=d;
+  D.T.forEach(t=>st.on[t.tradition_id]=true);
+  D.L.forEach(l=>{l.first=Math.min(...l.s.map(s=>s.a[0][1]));l.s.forEach(s=>{s.lin=l;byId[s.id]=s})});
+  const cls=[...new Set(D.L.map(l=>l.c))].sort();
+  cls.forEach(c=>{rows.push({h:c});D.L.filter(l=>l.c===c).sort((a,b)=>a.first-b.first||a.label.localeCompare(b.label)).forEach(l=>rows.push({l}))});
+  const n=D.L.reduce((a,l)=>a+l.s.length,0),links=D.L.reduce((a,l)=>a+l.s.reduce((b,s)=>b+s.p.length,0),0);
+  const used=D.T.filter(t=>tradUse(t.tradition_id)>0).length;
+  $('#tally').innerHTML=[[n,'senses'],[D.L.length,'lineages'],[used+' of '+D.T.length,'traditions in use'],[cls.length,'LC classes'],[links,'prerequisite links']].map(([v,k])=>`<div><b>${esc(v)}</b><span>${k}</span></div>`).join('');
+  $('#fig').innerHTML+=D.F.map(f=>`<option value="${esc(f.id)}">${esc(f.n)} (${esc(yr(f.h))})</option>`).join('');
+  $('#chips').innerHTML=D.T.map(t=>`<button class="chip" aria-pressed="true" data-t="${esc(t.tradition_id)}" style="--c:${col(t.tradition_id)}"><i></i>${esc(TN[t.tradition_id]||t.tradition_id)}</button>`).join('');
+  const mx=Math.max(...D.T.map(t=>tradUse(t.tradition_id)));
+  $('#trad').innerHTML=D.T.map(t=>{const id=t.tradition_id,u=tradUse(id),emp=D.L.filter(l=>l.r.includes(id)&&!l.s.some(s=>s.a.some(a=>a[0]===id))).length;
+    return `<div class="nm">${esc(TN[id]||id)}<small>${esc(t.label.split(', ').slice(1).join(', '))}${t.inherits?` · ← ${esc(t.inherits.map(x=>TN[x]||x).join(', '))}`:''}</small></div><div class="bar" style="--c:${col(id)};width:${Math.max(u/mx*100,.8)}%"></div><div class="v">${u}${u?'':' (none yet)'}<div class="inh">${emp} empty</div></div>`}).join('');
+  $('#ftab tbody').innerHTML=D.F.map(f=>{const v=Object.values(f.lin);return `<tr data-f="${esc(f.id)}"><td>${f.t.map(t=>`<span class="tr" style="--c:${col(t)}"></span>`).join('')} ${esc(f.n)}</td><td>${esc(yr(f.h))}</td><td>${v.filter(x=>x[0]).length}</td><td>${v.reduce((a,x)=>a+Object.keys(x[2]).length,0)}</td><td>${v.reduce((a,x)=>a+x[3].length,0)}</td><td>${f.bt}</td></tr>`}).join('');
+  $('#src').textContent=(D.sources_sha256||'').slice(0,12)||'unknown';
+  bind();setupChart();showFig();
+}
+
+function status(s){
+  const f=D.F.find(x=>x.id===st.fig);if(!f)return null;
+  const e=f.lin[s.lin.id];if(!e)return null;
+  if(e[0]===s.id)return'edge';if(s.id in e[2])return'beyond';if(e[3].includes(s.id))return'unreached';return'own';
+}
+
+function setupChart(){
+  const svg=$('#chart');
+  drawFn=()=>{
+    const W=svg.clientWidth||800,narrow=W<560,LW=narrow?118:212,RH=narrow?15:17,HH=narrow?24:28,top=26,pr=10;
+    const X=y=>LW+xs(y)*(W-LW-pr);
+    let y=top,body='',grid='';
+    const f=D.F.find(x=>x.id===st.fig);
+    TICKS.forEach((t,i)=>{if(narrow&&[1,3,7,9].includes(i))return;const x=X(t);grid+=`<line x1="${x}" x2="${x}" y1="${top-6}" y2="__H" stroke="var(--rule)"/><text class="ax" x="${x}" y="14" text-anchor="middle">${t===1?'1 CE':t<0?(-t)+' BCE':t}</text>`});
+    rows.forEach(r=>{
+      if(r.h){body+=`<text class="cls" x="0" y="${y+HH-8}">${esc(r.h)}${narrow?'':' · '+esc(CLS[r.h]||'')}</text>`;y+=HH;return}
+      const l=r.l,cy=y+RH/2+1,e=f?f.lin[l.id]:null,noEdge=f&&e&&!e[0];
+      const lab=narrow&&l.label.length>17?l.label.slice(0,16)+'…':l.label;
+      body+=`<text class="rl${noEdge?' off':''}" data-l="${esc(l.id)}" x="0" y="${cy+4}"><title>${esc(l.label)}</title>${esc(lab)}</text>`;
+      const vis=l.s.filter(s=>s.a.some(a=>st.on[a[0]]));
+      if(vis.length){const xs0=vis.map(s=>X(s.a[0][1]));body+=`<line x1="${Math.min(...xs0)}" x2="${Math.max(...xs0)}" y1="${cy}" y2="${cy}" stroke="var(--mut)" stroke-opacity=".45"/>`}
+      if(st.arcs)l.s.forEach(s=>s.p.forEach(p=>{const q=byId[p];if(!q||!vis.includes(s)||!vis.includes(q))return;const a=X(q.a[0][1]),b=X(s.a[0][1]),h=Math.min(RH*.55,Math.abs(b-a)/3+2);
+        const hl=st.sel===s.id||st.sel===q.id;body+=`<path d="M${a} ${cy}Q${(a+b)/2} ${cy-h*2} ${b} ${cy}" fill="none" stroke="${hl?'var(--acc)':'var(--mut)'}" stroke-opacity="${hl?1:.5}" stroke-width="${hl?2:1}"/>`}));
+      vis.forEach(s=>{
+        const a0=s.a.filter(a=>st.on[a[0]]),x=X(a0[0][1]),c=col(a0[0][0]),k=status(s),sel=st.sel===s.id,r0=narrow?4:4.6;
+        if(a0.length>1){const x2=X(a0[1][1]);body+=`<line x1="${x}" x2="${x2}" y1="${cy}" y2="${cy}" stroke="${col(a0[1][0])}" stroke-dasharray="2 2"/><circle cx="${x2}" cy="${cy}" r="${r0-1}" fill="var(--bg)" stroke="${col(a0[1][0])}" stroke-width="2"/>`}
+        let m;
+        if(k==='beyond')m=`<circle cx="${x}" cy="${cy}" r="${r0-.6}" fill="var(--bg)" stroke="${c}" stroke-width="1.6"/>`;
+        else if(k==='unreached')m=`<path d="M${x-3.5} ${cy-3.5}L${x+3.5} ${cy+3.5}M${x+3.5} ${cy-3.5}L${x-3.5} ${cy+3.5}" stroke="${c}" stroke-width="2.2"/>`;
+        else if(k==='edge')m=`<circle cx="${x}" cy="${cy}" r="${r0+3}" fill="none" stroke="var(--ink)" stroke-width="1.8"/><circle cx="${x}" cy="${cy}" r="${r0}" fill="${c}"/>`;
+        else m=`<circle cx="${x}" cy="${cy}" r="${r0}" fill="${c}"${k==='own'?' fill-opacity=".55"':''}/>`;
+        body+=`<g class="dot" data-s="${esc(s.id)}" tabindex="0">${sel?`<circle cx="${x}" cy="${cy}" r="${r0+6}" fill="none" stroke="var(--acc)" stroke-width="2.4"/>`:''}${m}<circle cx="${x}" cy="${cy}" r="9" fill="transparent"><title>${esc(s.l)} (${esc(yr(s.a[0][1]))})</title></circle></g>`;
+      });
+      y+=RH;
+    });
+    let hz='';
+    if(f){const x=X(f.h);hz=`<line x1="${x}" x2="${x}" y1="${top-6}" y2="${y}" stroke="var(--acc)" stroke-width="2"/><text x="${Math.min(x+5,W-90)}" y="${top+4}" style="fill:var(--acc);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc(f.n.split(' ').pop())}, ${esc(yr(f.h))}</text>`}
+    svg.setAttribute('height',y+8);svg.setAttribute('viewBox',`0 0 ${W} ${y+8}`);
+    svg.innerHTML=grid.replaceAll('__H',y)+body+hz;
+  };
+  const ro=new ResizeObserver(()=>drawFn());ro.observe(svg.parentElement);
+}
+
+function showFig(){
+  const f=D.F.find(x=>x.id===st.fig);
+  document.querySelectorAll('#ftab tbody tr').forEach(r=>r.classList.toggle('sel',r.dataset.f===st.fig));
+  const K=[['own','<circle cx="7" cy="7" r="4.6" fill="var(--mut)"/>','sense']];
+  if(f)K.splice(0,1,['edge','<circle cx="7" cy="7" r="7" fill="none" stroke="var(--ink)" stroke-width="1.6"/><circle cx="7" cy="7" r="4" fill="var(--mut)"/>','edge'],['own','<circle cx="7" cy="7" r="4.6" fill="var(--mut)" fill-opacity=".55"/>','earlier, still his own words'],['beyond','<circle cx="7" cy="7" r="4" fill="none" stroke="var(--mut)" stroke-width="1.6"/>','beyond'],['un','<path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="var(--mut)" stroke-width="2"/>','unreached']);
+  K.push(['arc','<path d="M1 11Q7 1 13 11" fill="none" stroke="var(--mut)"/>','prerequisite'],['two','<line x1="0" x2="14" y1="7" y2="7" stroke="var(--mut)" stroke-dasharray="2 2"/>','reached a second tradition later']);
+  $('#key').innerHTML=K.map(k=>`<span><svg width="14" height="14">${k[1]}</svg>${k[2]}</span>`).join('');
+  if(!f){$('#figsum').innerHTML='Rows run oldest to newest within each Library of Congress class. Pick a figure to draw a horizon.';}
+  else{const v=Object.values(f.lin);$('#figsum').innerHTML=`<b>${esc(f.n)}</b>, horizon ${esc(yr(f.h))}, traditions ${esc(f.t.map(t=>TN[t]||t).join(', '))}: an edge in <b>${v.filter(x=>x[0]).length}</b> of ${v.length} lineages, <b>${v.reduce((a,x)=>a+Object.keys(x[2]).length,0)}</b> senses beyond, <b>${v.reduce((a,x)=>a+x[3].length,0)}</b> unreached. Greyed row names have no edge.`}
+  drawFn&&drawFn();
+}
+
+function tradPills(s){return s.a.map(a=>`<span class="pill" style="background:${col(a[0])}">${esc(TN[a[0]]||a[0])} · ${esc(yr(a[1]))}${a[2]!=='exact'?' ('+esc(a[2])+')':''}</span>`).join('')}
+function lab(k){return{edge:'Edge: the latest sense available to this figure',own:'Available earlier: still the figure’s own words',beyond:'Beyond',unreached:'Unreached: existed by then, outside this figure’s world'}[k]||''}
+
+function showSense(id){
+  const s=byId[id];if(!s)return;st.sel=id;const k=status(s),f=D.F.find(x=>x.id===st.fig);
+  const bd=k==='beyond'?` (bridge distance ${f.lin[s.lin.id][2][id]})`:'';
+  $('#pb').innerHTML=`<h2>${esc(s.l)}</h2><p class="meta"><button class="lk" data-l="${esc(s.lin.id)}">${esc(s.lin.label)}</button> · ${esc(s.lin.c)} ${esc(CLS[s.lin.c]||'')} · confidence ${esc(s.k)}</p>
+  ${k?`<p><b>${esc(f.n)}:</b> ${esc(lab(k))}${esc(bd)}${k==='edge'&&f.lin[s.lin.id][1]==='exception'?' (via a profile exception)':''}</p>`:''}
+  <p>${esc(s.u)}</p><div>${tradPills(s)}</div>
+  <p class="st" style="margin-top:8px">Requires: ${s.p.length?s.p.map(p=>`<button class="lk" data-s="${esc(p)}">${esc(byId[p]?byId[p].l:p)}</button>`).join(', '):'nothing earlier'}</p>
+  <p class="st"><code>${esc(id)}</code></p>`;
+  openPanel();drawFn();
+}
+function showLin(lid){
+  const l=D.L.find(x=>x.id===lid);if(!l)return;st.sel=null;
+  const miss=D.T.map(t=>t.tradition_id).filter(t=>!l.r.includes(t));
+  $('#pb').innerHTML=`<h2>${esc(l.label)}</h2><p class="meta">${esc(l.c)} ${esc(CLS[l.c]||'')} · ${l.s.length} senses · researched in ${l.r.length} of ${D.T.length} traditions${miss.length?' (not: '+esc(miss.map(t=>TN[t]||t).join(', '))+')':''}</p>
+  <ol>${l.s.map(s=>{const k=status(s);return `<li><button class="lk" data-s="${esc(s.id)}">${esc(s.l)}</button> <span class="st">${esc(yr(s.a[0][1]))}${k?' · '+esc(k):''}</span><br>${s.a.map(a=>`<span class="pill" style="background:${col(a[0])}">${esc(TN[a[0]]||a[0])}</span>`).join('')}</li>`}).join('')}</ol>`;
+  openPanel();drawFn();
+}
+function openPanel(){$('#panel').classList.add('on')}
+
+function bind(){
+  $('#fig').addEventListener('change',e=>{st.fig=e.target.value;showFig();if(st.sel)showSense(st.sel)});
+  $('#arcs').addEventListener('change',e=>{st.arcs=e.target.checked;drawFn()});
+  $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;st.on[t]=!st.on[t];b.setAttribute('aria-pressed',st.on[t]);drawFn()});
+  $('#ftab tbody').addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)return;st.fig=st.fig===r.dataset.f?'':r.dataset.f;$('#fig').value=st.fig;showFig();$('#fig').scrollIntoView({behavior:'smooth',block:'start'})});
+  const pick=e=>{const d=e.target.closest('[data-s]'),l=e.target.closest('[data-l]');if(d)showSense(d.dataset.s);else if(l)showLin(l.dataset.l)};
+  $('#chart').addEventListener('click',pick);
+  $('#chart').addEventListener('keydown',e=>{if(e.key==='Enter')pick(e)});
+  $('#pb').addEventListener('click',pick);
+  $('#px').addEventListener('click',()=>$('#panel').classList.remove('on'));
+}
+
+fetch('data.json').then(r=>r.json()).then(init).catch(err=>{$('#figsum').textContent='Could not load the data: '+err.message});
+}
+</script>
+</body>
+</html>

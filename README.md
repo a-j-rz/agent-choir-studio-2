@@ -480,6 +480,8 @@ with hand-computed answers; `vector_probe --selfcheck` spot-checks that the firs
 median-length chunk (plus Marcus's Book I, 17) each retrieve themselves at cosine ≥ 0.999,
 and that the query instruction is applied exactly as embedded.
 `compile_horizon --selftest` proves the Epistemic Horizon compiler.
+[Senses map](docs/senses/): every lineage, sense and tradition, with each figure's horizon
+(interactive); regenerate its data with `python -m scripts.senses_map`.
 `generate_probe_questions <figure_id>` writes a figure's coverage-probe questions blind (one live
 call, write-once); `horizon_coverage_probe <figure_id>` asks them against the profile's horizon
 year (at most 12 live calls), or re-classifies a past run free with `--from-trace`.

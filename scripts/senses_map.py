@@ -1,0 +1,178 @@
+"""The senses map's data: docs/senses/data.json, generated from horizons/ only.
+
+    python -m scripts.senses_map              # writes docs/senses/data.json
+    python -m scripts.senses_map --check      # writes nothing; exit 1 (reason named) if stale
+    python -m scripts.senses_map --selftest   # writes nothing; structure checks on the real tree
+
+Deterministic: no timestamp, no commit hash, nothing machine-dependent, so two machines give
+identical bytes. docs/senses/index.html fetches the file and draws every lineage, sense,
+tradition and figure horizon from it. Zero model calls.
+
+Shape (compact JSON):
+  L  lineages in file-name order: {id, label, c: lcc_class, r: researched, s: senses}; each sense
+     {id, l: label, u: summary, a: [[tradition, from, precision], ...], p: prerequisites,
+     k: confidence}, all in stored order
+  T  traditions.json's traditions list, unchanged
+  F  one per profile, by horizon_year then figure_id: {id, n: display name, h: horizon_year,
+     t: profile tradition ids, x: exceptions as stored, bt: len(breach_terms),
+     lin: {lineage_id: [edge sense or null, edge via or null, {beyond id: bridge_distance},
+     [unreached ids]]}}, from the compiled Horizon
+  sources_sha256  over every input: repo-relative path, NUL, bytes, NUL, in sorted path order
+"""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+REPO = Path(__file__).resolve().parent.parent
+HORIZONS = REPO / "horizons"
+OUT = REPO / "docs" / "senses" / "data.json"
+
+
+def inputs(horizons=HORIZONS):
+    """Every input file, sorted by repo-relative POSIX path. Only .json files (READMEs excluded)."""
+    paths = [horizons / "traditions.json", *(horizons / "lineages").glob("*.json"),
+             *(horizons / "profiles").glob("*.json"), *(horizons / "compiled").glob("*.json")]
+    return sorted(paths, key=lambda p: rel(p, horizons))
+
+
+def rel(path, horizons=HORIZONS):
+    return (Path("horizons") / path.relative_to(horizons)).as_posix()
+
+
+def sources_sha256(paths, horizons=HORIZONS) -> str:
+    h = hashlib.sha256()
+    for path in paths:
+        h.update(rel(path, horizons).encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
+    return h.hexdigest()
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def display_name(figure_id: str) -> str:
+    return figure_id.replace("_", " ").title()
+
+
+def _id(entry):
+    return entry["sense_id"] if isinstance(entry, dict) else entry
+
+
+def build(horizons=HORIZONS) -> dict:
+    lineages = [load(p) for p in sorted((horizons / "lineages").glob("*.json"),
+                                        key=lambda p: p.name)]
+    L = [{"id": lin["lineage_id"], "label": lin["label"], "c": lin["lcc_class"],
+          "r": lin.get("researched", []),
+          "s": [{"id": s["sense_id"], "l": s["label"], "u": s["summary"],
+                 "a": [[a["tradition"], a["from"], a["precision"]] for a in s["available_in"]],
+                 "p": s["prerequisites"], "k": s["confidence"]} for s in lin["senses"]]}
+         for lin in lineages]
+    F = []
+    for path in sorted((horizons / "profiles").glob("*.json")):
+        profile = load(path)
+        compiled = load(horizons / "compiled" / f"{profile['figure_id']}.json")
+        lin = {}
+        for rec in compiled["lineages"]:
+            edge = rec["available_sense"]
+            lin[rec["lineage_id"]] = [
+                edge["sense_id"] if edge else None, edge.get("via") if edge else None,
+                {b["sense_id"]: b["bridge_distance"] for b in rec["beyond"]},
+                [_id(u) for u in rec["unreached"]]]
+        F.append({"id": profile["figure_id"], "n": display_name(profile["figure_id"]),
+                  "h": profile["horizon_year"],
+                  "t": [t["tradition"] for t in profile["traditions"]],
+                  "x": profile["exceptions"], "bt": len(compiled["breach_terms"]), "lin": lin})
+    F.sort(key=lambda f: (f["h"], f["id"]))
+    return {"L": L, "T": load(horizons / "traditions.json")["traditions"], "F": F,
+            "sources_sha256": sources_sha256(inputs(horizons), horizons)}
+
+
+def render(data: dict) -> bytes:
+    return (json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def check(out=OUT, horizons=HORIZONS) -> str | None:
+    """None if the file on disk is what would be written, else the reason."""
+    if not out.is_file():
+        return f"{rel_repo(out)} does not exist"
+    fresh = build(horizons)
+    on_disk = out.read_bytes()
+    if on_disk == render(fresh):
+        return None
+    try:
+        old = json.loads(on_disk)
+    except ValueError:
+        return f"{rel_repo(out)} is not valid JSON"
+    if old.get("sources_sha256") != fresh["sources_sha256"]:
+        return "an input under horizons/ changed (sources_sha256 differs)"
+    differing = [k for k in ("L", "T", "F") if old.get(k) != fresh[k]]
+    return f"content differs with the same inputs: {differing or 'formatting'}"
+
+
+def rel_repo(path):
+    return path.relative_to(REPO).as_posix()
+
+
+def _case(label, ok, detail=""):
+    print(f"  {label:<66} {'PASS' if ok else 'FAIL'}{'  ' + detail if detail else ''}")
+    return not ok
+
+
+def selftest(horizons=HORIZONS) -> int:
+    """Structure only, never fixed counts (the tree grows under other work). Writes nothing."""
+    data = build(horizons)
+    senses = {s["id"]: lin["id"] for lin in data["L"] for s in lin["s"]}
+    lineage_ids = [lin["id"] for lin in data["L"]]
+    profiles = sorted(p.stem for p in (horizons / "profiles").glob("*.json"))
+    print(f"read: {len(senses)} senses · {len(lineage_ids)} lineages · {len(data['F'])} figures "
+          f"· {len(data['T'])} traditions")
+    failures = 0
+    bad = [(s["id"], p) for lin in data["L"] for s in lin["s"] for p in s["p"]
+           if senses.get(p) != lin["id"]]
+    failures += _case("(a) every prerequisite resolves to a sense in the same lineage", not bad,
+                      f"{bad[:5]}" if bad else "")
+    missing = []
+    for f in data["F"]:
+        for lineage_id, (edge, _, beyond, unreached) in f["lin"].items():
+            for sid in ([edge] if edge else []) + list(beyond) + list(unreached):
+                if sid not in senses:
+                    missing.append((f["id"], lineage_id, sid))
+    failures += _case("(b) every compiled edge, beyond and unreached id exists in L",
+                      not missing, f"{missing[:5]}" if missing else "")
+    wrong = [f["id"] for f in data["F"] if sorted(f["lin"]) != sorted(lineage_ids)]
+    failures += _case("(c) every figure's lin has exactly the lineage ids in L", not wrong,
+                      f"{wrong}" if wrong else "")
+    ids = [f["id"] for f in data["F"]]
+    failures += _case("(d) one F entry per profile", sorted(ids) == profiles
+                      and len(ids) == len(set(ids)), f"{len(ids)} entries, {len(profiles)} profiles")
+    order = [(f["h"], f["id"]) for f in data["F"]]
+    names = [lin["id"] for lin in data["L"]]
+    failures += _case("(e) F by horizon year then id; L in file-name order",
+                      order == sorted(order) and names == [load(p)["lineage_id"] for p in sorted(
+                          (horizons / "lineages").glob("*.json"), key=lambda p: p.name)])
+    failures += _case("(f) two builds give identical bytes",
+                      render(data) == render(build(horizons)))
+    print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
+    return 0 if not failures else 1
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--check", action="store_true")
+    group.add_argument("--selftest", action="store_true")
+    args = parser.parse_args()
+    if args.selftest:
+        sys.exit(selftest())
+    if args.check:
+        reason = check()
+        print(f"STALE: {reason}" if reason else f"current: {rel_repo(OUT)}")
+        sys.exit(1 if reason else 0)
+    data = build()
+    OUT.write_bytes(render(data))
+    print(f"wrote {rel_repo(OUT)} · {OUT.stat().st_size} bytes · sha256 "
+          f"{hashlib.sha256(OUT.read_bytes()).hexdigest()} · sources_sha256 "
+          f"{data['sources_sha256']}")

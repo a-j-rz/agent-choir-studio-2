@@ -10,7 +10,8 @@ class letter), `wikidata` (`Q…` or null), and `senses`, each with `available_i
 `hazards`, `sources` and `confidence`.
 
 Seeded only for the questions in hand; grown on trace evidence. After any edit, recompile
-the affected figures: `python -m scripts.compile_horizon <figure_id>`.
+the affected figures: `python -m scripts.compile_horizon <figure_id>`, then regenerate the
+senses map: `python -m scripts.senses_map`.
 
 ## Open gaps, recorded not seeded
 
