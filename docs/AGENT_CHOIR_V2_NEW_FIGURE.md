@@ -57,14 +57,27 @@ flowchart TD
 - **The kit never fetches** (K14). The design chat writes `fetch.sh` for the candidate texts; the
   owner runs it by hand from the repository root. It is committed with the recipe in the corpus
   commit (step 6), once the Manifest exists, because the kit selftest checks its numbers against
-  the Manifest's.
+  the Manifest's. So a text fetched and surveyed but not chosen leaves `fetch.sh` before the
+  commit (Aristotle's Butcher *Poetics*, Decisions O27).
+- **`fetch.sh` reaches the owner as a terminal heredoc,** pasted at the repository root, so it
+  lands at `corpora/<figure_id>/fetch.sh` with exactly the bytes intended; pin the owner's file,
+  not the attachment. An attachment differed by six bytes from the owner's file (Jung), and a
+  saved one landed inside `data/` (Aristotle).
+- **Never send an overlay to unzip at the repository root.** macOS Finder makes "corpora 2"
+  beside an existing folder instead of merging (2026-12-07). Send files flat with a `mv` or `cp`
+  into place, or a terminal `unzip -o`; the step-0 hashes catch a misplacement.
 - **The survey reports; it never decides** (K11). Its candidates go to the design session, which
   decides what the recipe strips.
+- **Search bracket contents by shape, not by one known example.** The survey counts balanced
+  brackets, and a marker system balances: the Politics' 161 Bekker page markers (`[1252b]`)
+  surfaced only during the recipe's stage 1 (Decisions O27).
 - **The gate runs over every built figure** (`--all`, from the roster), because lineages are shared
   and a term added for one figure can collide with another figure's own words.
 - **The window report reads the sources,** not the compiled file, and shows the figure's boundary
   for a human to confirm. It shows; it does not judge.
-- **Probe questions are generated blind,** written once and never curated (Decisions E1).
+- **Probe questions are generated blind,** written once and never curated (Decisions E1). The
+  request is the same for every figure, so the sets repeat one another (one question verbatim in
+  three figures' sets; Decisions O29): a probe re-measures the same few gaps, and is read as that.
 - **A figure fills columns, never rows** (Decisions O6, O10). New lineages come only from a class
   round. Step 8 researches each of the figure's traditions in every lineage: either a sense
   (new, or an existing sense's `available_in` extended) or the tradition added to `researched`

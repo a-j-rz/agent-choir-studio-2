@@ -2520,6 +2520,138 @@ clones.
   same shape, less clearly. *Not fixed here:* a split adds a lineage, which a figure's step 8 does
   not (O6); banked with the pass before the first eight-figure live runs (Build Plan), and Jung
   runs no live turn before then.
+- **O26 — Jung's probe (step 12), a measurement.** **RECORDED 2026-12-06.** Questions generated
+  blind (`horizons/probe_questions/carl_jung.json`, `392c45cd…`, committed `56241eb`; trace
+  `20261206T201156Z-e10f`): a career that supports well-being, duties to people whose lives
+  climate change disrupts, and staying connected when daily life runs through screens. Probe
+  `20261206T201207Z-40bc`; 13 calls in all, about $0.0058. 34 terms: mapped beyond 2
+  ("multitasking", `multitasking.multitasking`; "scrolling", `telephone.smartphone`), near 13, his
+  1, unmapped 18 (0.53); `find_breaches` over the six answers, 6 hits, all in the two answers to
+  the screens question. Claude's prediction, sealed and salted (`34ea92f9…`, salt
+  `ffce249069a846ba77838be49731f331`): four of five items held; the share unmapped missed
+  narrowly (0.53, against at least 0.55). *Findings:* (1) a horizon at 1961 did not raise the
+  share unmapped (0.53, against Sun Tzu's 0.57 and Shakespeare's 0.56): the gap is everyday
+  digital life (voice notes, group chats, online and offline life), thin in the tree whatever
+  the horizon; (2) displacement in plain words ("displaced people", "relocation") came back
+  unmapped, though the tree holds `internal_displacement` (1998) and `environmental_displacement`
+  (1985): their terms do not cover the plain phrasing; the same family was unmapped in Douglass's
+  and Shakespeare's probes (O20); (3) the one `his` term is an extractor dating error the tree
+  catches: it dated "greenhouse-gas emissions" after 1961, and the tree holds the concept as
+  `global_warming.anthropogenic` (1906); (4) the extractor returns clauses as terms ("those most
+  responsible and most able to act"), O11's point again. Recorded, not seeded (lineages README).
+- **O27 — Aristotle's corpus (C8).** **RESOLVED 2026-12-07 (owner, on Claude's recommendations).**
+  *Texts:* four United States public-domain English translations, pinned as fetched by rsync from
+  gutenberg.pglaf.org (K14), CRLF bytes: *Nicomachean Ethics* (#8438, tr. D. P. Chase; Everyman 547,
+  1911, introduction J. A. Smith); *Politics* (#6762, tr. William Ellis, 1776; Everyman 1912,
+  introduction A. D. Lindsay), the only English *Politics* on Gutenberg and the oldest translation
+  in any corpus; *Poetics* (#6763, tr. Ingram Bywater; Clarendon 1920, preface Gilbert Murray);
+  *History of Animals* (#59058, tr. Richard Cresswell; Bell 1887, translator's preface 1862), Books
+  I–IX. The Ethics file names no translator: the 1911 title page and a library catalogue record name
+  Chase, cited as such in the Manifest. Bywater was chosen over S. H. Butcher (#1974), whose file
+  carries the transcriber's Greek inline as `{alpha beta}`; #1974 was fetched and surveyed, then
+  dropped from `fetch.sh`, because the kit selftest requires `fetch.sh`'s numbers to equal the
+  Manifest's. *Voice:* `prompt_edition` "in older English translations of your treatises";
+  `reading_rule` "Your writings are treatises that come down to us as lecture texts, edited after
+  you. You often set out the opinions of others before your own, to examine them: a view you report
+  is not your view unless you endorse it. Much of what you say of animals rests on report rather
+  than your own observation; say which, where the text shows it. Reason from where an argument
+  settles, and say when a reading is interpretive." *Strip rule, by provenance:* introductions and
+  prefaces (Smith, Lindsay, Murray, Cresswell); contents and analytical tables; bibliographies;
+  indexes; transcriber's notes and corrections; the Ethics notes and their 228 inline markers; all
+  228 *History of Animals* footnotes and markers (modern taxonomic identifications: apparatus, and a
+  leakage source); Schneider's appendix; an illustration; every standalone heading, to metadata
+  (Ethics 127, Politics 111, Poetics 26, *History of Animals* 198), the Poetics' chapter numbers
+  included; run-in labels stay. *History of Animals* Book X stripped: the edition heads it
+  "erroneously ascribed to Aristotle" (owner; Plato's doubtful-dialogue precedent). *Two Ethics
+  "appendices":* the first, between Books VI and VII, is Chase's selection from *Posterior
+  Analytics* I.i–ii, stripped (owner); the second, headed "Book VII. Chapters 12 to 15. (Bekker.)",
+  is Aristotle's own first discussion of pleasure, which Chase relabelled: its two heading lines
+  stripped, the text kept at the end of Book VII, locator "Ethics, Book VII, Chapters 12–15
+  (Bekker)" (owner). Also kept, verbatim: a parenthesis that runs across a paragraph (Aristotle
+  quoting Rhadamanthys) and the editor's square brackets around Bekker 1134a17–23. *Locators, not
+  text:* the Politics' 161 Bekker markers (159 bare, one "[Bekker 1252a]", one OCR "[I259b]" read as
+  1259b) and 962 *History of Animals* section numbers are stripped and carried as locator metadata
+  (Plato's Stephanus precedent). Ellis's "[***tr.: text is unintelligible here***]" (Politics V.12)
+  is stripped as an edition note; the gap is recorded and nothing reconstructed. *Units:* 28, by
+  book; none dated (the Plato, Sun Tzu and Marcus precedent). *PENDING, all source-as-printed or
+  locator-only* (Manifest caveats): Ethics note [4] with no anchor and markers [23], [54], [13], [6]
+  with no note; *History of Animals* IX.36 printed sections 1, 3, 3, 4, 5 and IX.37 1, 2, 8, 4, 5,
+  6, recorded as printed; Politics "be-These" and "each. other" and the Poetics' stray asterisk in
+  "*te homadon*", kept as printed. *Headings:* the first recipe prompt both sent standalone headings
+  to metadata and carried Jung's attach rule (O24); it contradicted itself, and the owner settled
+  it: every standalone heading to metadata, no attach rule. *The survey missed a marker system:* it
+  counts balanced brackets, and the Bekker markers balance, so they surfaced only during stage 1
+  (New Figure). *Counts:* 310,371 words; conservation difference 0 per source; 1,449 chunks at
+  `max_words` 320 (5–320 words, median 215); token gate on the owner's machine, max 469 of 512
+  tokens (median 264, p90 362), none over. Three Politics chunks are a quotation alone (5, 8 and 13
+  words): the kit splitter's paragraph preference (open), accepted, not merged. *The build:* the
+  outside builder wrote the recipe from one design-chat prompt and three amendments made at stage-1
+  stops, among them the second Ethics appendix, the Bekker markers and the heading policy. The
+  design chat verified both stages by re-running them on a clean clone with its own pinned copies of
+  the raw texts: `strip_ledger.json`, `strip_report.json` and `chunks.jsonl` (`d96aeeff…`)
+  byte-identical; kit selftest 54 checks pass with `fetch.sh` present. *Roster:* `aristotle`,
+  "Judgement", built in C8 (`94b9948`, K18); `host_probe --offline` and `choir_probe --offline` 52
+  and 52. Rights: Choir & Corpus §8.
+- **O28 — Aristotle's Horizon (steps 7–11).** **RESOLVED 2026-12-07 (owner, on Claude's
+  recommendation; window confirmed by the owner).** *Profile:* horizon **−322**, knowledge as of
+  death (K15): died at Chalcis on Euboea in 322 BCE, the year after he left Athens on Alexander's
+  death; born 384 BCE at Stagira. Tradition `greco-roman` alone (high); not `chinese`: no contact.
+  No exceptions. Oracle epoch "An educated person of the Greek world in the late fourth century
+  BCE." *Milieu:* the standard life (Stagira; Plato's Academy to 347; Assos and Lesbos with
+  Theophrastus; Alexander's tutor from 343; the Lyceum from 335), with his father Nicomachus as
+  physician to Amyntas III from Diogenes Laertius. *Step 8:* `greco-roman` was already researched in
+  all 98 lineages; compile found 0 unresearched cells. *Gate dry run* (O14), read-only, on his 1,449
+  chunks: 4 hits on three terms and 0 block hits, all in Ellis's Politics. *Fixed by K4's rule:*
+  "quantity of money" dropped from `rising_prices.quantity_theory` (1568; Ellis's plain English, not
+  the theory); "night watch" dropped from `fire_and_watch.vigiles` (6 CE; Spartan night-watch duty,
+  not the Roman vigiles); "sedative" spelled in `drugs_for_the_mind.galenic` (Ellis's "sedate",
+  O18). Each shown: "sedative", "money supply" and "fire brigade" still breach; "sedate", "quantity
+  of money" and "night-watch" do not. *Shown, by the compiled files before and after:* breach terms
+  fall only where a sense lies beyond the figure: Plato and Sun Tzu lose two, Marcus one ("quantity
+  of money"; the vigiles are his), Douglass, Darwin, Shakespeare and Jung none; no edge changed for
+  any figure. (The Horizon commit's message says every other figure loses two; the compiled files
+  show the counts above.) `horizon_gate --all` 0 hits and 0 block hits for all eight; Marcus's
+  reconcile fixture re-pinned; `pack_cite_probe` 14 of 14. *Compiled* (`5e3ae7b`): 629 breach terms.
+  *Window:* 42 of 98 lineages have an edge, all `greco-roman`; his latest edges are the diving bell
+  (−330) and the mixed constitution and the private household (−350). Closed: 56, of which ten hold
+  a `greco-roman` sense later than −322 (among them Stoic attention, −300; the shrine of the Muses,
+  −290; Roman public works, −312; the vigiles, 6 CE) and the rest none. *Recorded misfits (owner):*
+  `just_war` has no `greco-roman` sense (its first is Augustine's, c. 400, `latin-medieval`), though
+  Politics I calls a war of acquisition naturally just and Cicero names the just war;
+  `infrastructure.public_works` is dated by Roman works (the Via Appia and Aqua Appia, 312 BCE), so
+  "aqueduct" is a breach term for Plato and Aristotle, though Greek aqueducts are older (Eupalinos's
+  tunnel on Samos, sixth century BCE). Banked with the tree pass before the first eight-figure live
+  runs (Build Plan); Aristotle runs no live turn before then. *Usury, no gap:* his condemnation is
+  in the corpus and maps to his own sense, `interest_on_loans.lending` (−423), which carries "usury"
+  as a term.
+- **O29 — Aristotle's probe (step 12), a measurement; the question generator repeats.** **RECORDED
+  2026-12-07.** Questions generated blind (`horizons/probe_questions/aristotle.json`, `f452cbda…`,
+  committed `5bb01b5`; trace `20261207T144349Z-d5c5`): a meaningful career without work consuming
+  life; what wealthy countries owe people displaced by climate change; rebuilding trust when people
+  disagree on basic facts. Probe `20261207T144401Z-3fb0`; 13 calls in all, about $0.0076. 59 terms:
+  mapped beyond 2 ("greenhouse-gas emissions", "refugee status"), near 18, his 0, unmapped 39
+  (0.66); `find_breaches` over the six answers, 6 hits, all in the two answers to the climate
+  question. Claude's prediction, sealed and salted (`bdc7870d…`, salt
+  `ff50202854e668fb16c6395d0da35138`): three of five items held (near at least mapped beyond; his at
+  most 1; 13 calls under $0.01); two missed: terms 35–50 (59) and share unmapped 0.45–0.65 (0.66,
+  narrowly). *Findings:* (1) the term count follows the answers' vocabulary, not the horizon: the
+  climate question alone gave 32 of the 59; (2) migration administration is unmapped for a third
+  figure, after Douglass's and Shakespeare's probes (O20): terms such as "humanitarian visas",
+  "resettlement", "temporary protection", "family unity" and "relocation"; the strongest candidate
+  for the second class round. Non-refoulement came back only as the extractor's concept label, for a
+  term in plain words ("avoid returning people to situations where they face serious harm"), so the
+  tree's "non-refoulement" had nothing to match: the case for concept normalisation (Build Plan);
+  (3) modern terms come near through his own old words ("worth", "shares", "asylum", "interest",
+  "climate"), each a term of a sense available to him: O16's `his`-lookup problem in BCE form; (4)
+  **the generator repeats itself,** across every figure, not only the last two. The request is
+  byte-identical for every figure (prompt `6e680e48…`; no figure, no year, no examples, by design,
+  E1), so the seven generated sets are seven draws from one distribution. Checked across all seven:
+  every set's first question asks how to build a meaningful life or career; climate change appears
+  in all seven; and "What responsibilities do wealthy countries have toward people displaced by
+  climate change?" is verbatim in three (Douglass, Shakespeare, Aristotle). Successive probes
+  therefore re-measure the same few gaps (finding 2 is partly this), and the per-figure probes
+  behave more like a fixed question set than a sample. Blind removes imprinting; it does not supply
+  diversity. Nothing changed. Recorded, not seeded (lineages README).
 
 ---
 

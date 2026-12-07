@@ -629,8 +629,9 @@ timeout that token-ring's larger inputs will press.
   before the first eight-figure live runs. *Rejected in conversation:* the Host neutralising the
   question (cleans the probe, not the figure; against K6).
 - **A second class round, by register** (O11): personal and practical questions as well as
-  civic ones, since round 1 by LC class came back civic. Placement: with the normalisation
-  session.
+  civic ones, since round 1 by LC class came back civic. Migration administration, unmapped in
+  three figures' probes (Douglass, Shakespeare, Aristotle; O20, O29), is its strongest candidate.
+  Placement: with the normalisation session.
 - **Spelled-term recovery** (owner, 2026-12-05; Decisions O18, O20): one-word terms kept out of
   the tree for stem collisions with a figure's own words ("productivity", "sustainability",
   "nationalism", "digitization", "imperialism", "intersectionality", "emissions", "efficiency") can
@@ -642,6 +643,20 @@ timeout that token-ring's larger inputs will press.
   superseded psychoanalysis; `habit.reinforcement` (1938) has the same shape. K17's split, applied
   to schools of thought: each is checked as a chain of supersession, and a school that coexisted
   gets its own lineage. Placement: the same pass, before the first eight-figure live runs.
+- **Aristotle's window misfits** (owner, 2026-12-07; Decisions O28). `just_war` has no
+  `greco-roman` sense, though Aristotle (Politics I) and Cicero speak of a just war; and
+  `infrastructure.public_works`, dated by Roman works (312 BCE), makes "aqueduct" a breach term for
+  Plato and Aristotle, though Greek aqueducts are older. Placement: the same pass.
+- **A late-horizon figure, as a boundary experiment** (owner, 2026-12-07), after the eight. Does a
+  figure whose horizon sits inside the model's dense knowledge (death around 1970, say) leak what
+  came just after it (the internet, 1969)? The hardest leakage test, because the model knows a
+  great deal on both sides of the line. Not a living figure: a living figure has no horizon (K15),
+  so the Detective would have nothing to find; and English public-domain texts on Gutenberg rule
+  out anyone who wrote late. The shape is wrote early, died late (Bertrand Russell, d. 1970, is an
+  example; his works on Gutenberg unchecked). *Why not now:* 34 of the tree's 265 senses are dated
+  after 1961 (1962–2020; the smartphone 2007, large language models 2020), and finer dates past a
+  figure's horizon change no gate or Detective result for the eight; the unmapped share is missing
+  words (everyday digital life, O26), which is coverage work, not dating.
 - **Portability, the build's closing phase(s)** (owner, 2026-12-05). First a Mac-to-Mac rebuild
   from the repo and the original texts, proven by identical chunk and Horizon hashes. Then the
   move to GCP, cloud native with no VMs (Axiontide org, Google sign-in). Placement in the phase
@@ -989,10 +1004,17 @@ refuse. The K16/K17 slice (`8ba5089`, `071764b`; O21–O22): traditions inherit 
 coexisting kinds split into their own lineages after a blind audit of 246 links, 55 → 98
 lineages, no breach term changed. The global-modern column through 1961 (`39dc823`; O23). Jung,
 the seventh figure: his corpus (C7, `e6cace9`; O24), three early English translations, 1,784
-chunks at 280 words, the ceiling set by the token gate; his Horizon (O25): horizon 1961, five term
-fixes after a gate dry run found his profession's words ("psychiatry") among the 1980 sense's
-terms, and a recorded misfit in his window (`talking_cures`). Next: Jung's probe (step 12), then
-Aristotle.
+chunks at 280 words, the ceiling set by the token gate; his Horizon (`667fa03`; O25): horizon
+1961, five term fixes after a gate dry run found his profession's words ("psychiatry") among the
+1980 sense's terms, and a recorded misfit in his window (`talking_cures`); his probe (`56241eb`;
+O26). Aristotle, the eighth figure: his corpus (C8, `94b9948`; O27), four translations of
+1776–1920, 1,449 chunks at 320 words, the Politics' Bekker markers kept as locators; his Horizon
+(`5e3ae7b`; O28): horizon −322, `greco-roman` alone, three term fixes for Ellis's English, and two
+recorded misfits (`just_war`, `infrastructure`); his probe (`5bb01b5`; O29), which also showed the
+blind question generator repeating itself across all seven generated sets. Eight figures built,
+each with a compiled Horizon. Next: one pass over the tree (concept normalisation, a second class
+round by register, spelled-term recovery, the recorded misfits), then the first eight-figure live
+runs.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

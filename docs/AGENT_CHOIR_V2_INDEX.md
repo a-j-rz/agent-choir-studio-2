@@ -152,8 +152,8 @@ name is induced offline and checked by a probe; a failed run names where it fail
 spend cap stops a run without counting as a figure's failure; and four failures were induced live,
 each ending as the rules require (Decisions N1–N8).
 **Phase 9 is in progress:** cast steering handles a roster larger than four; Sun Tzu,
-Shakespeare and Jung are the fifth to seventh figures built, each with a compiled Horizon
-(Decisions O1–O25). Next: Jung's probe, then Aristotle.
+Shakespeare, Jung and Aristotle are the fifth to eighth figures built, each with a compiled
+Horizon (Decisions O1–O29). Next: one pass over the tree, then the first eight-figure live runs.
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

@@ -194,6 +194,34 @@ administration Douglass's probe also showed; and ordinary words the extractor da
 1616 ("harassment", "unproductive", "firsthand knowledge"). They feed the next class round, by
 register (O11).
 
+## Jung's probe (step 12; Decisions O26): recorded, not seeded
+
+Unmapped (18 of 34 terms): everyday digital life (voice notes, group chats, online and offline
+life), the gap that a horizon at 1961 did not widen; displacement in plain words ("displaced
+people", "relocation"), which the terms of `internal_displacement` and
+`environmental_displacement` do not cover; and clauses returned as terms ("those most responsible
+and most able to act"). They feed the next class round, by register (O11).
+
+## Aristotle's Horizon (Phase 9; Decisions O27–O29)
+
+**No new column.** `greco-roman` was researched in every lineage.
+
+**Gate dry run on his text** (4 hits on three terms in 1,449 chunks, all in Ellis's Politics):
+"quantity of money" dropped from `rising_prices.quantity_theory`; "night watch" dropped from
+`fire_and_watch.vigiles`; "sedative" spelled in `drugs_for_the_mind.galenic` (Ellis's "sedate").
+
+**Recorded misfits, banked for the tree pass:** `just_war` has no `greco-roman` sense;
+`infrastructure.public_works` (312 BCE, Roman works) makes "aqueduct" a breach term for Plato and
+Aristotle, though Greek aqueducts are older.
+
+**Aristotle's probe (step 12; Decisions O29): recorded, not seeded.** Unmapped (39 of 59 terms),
+32 of the 59 terms from the climate-displacement question: migration administration for the
+third figure (humanitarian visas, resettlement, temporary protection, family unity, relocation);
+non-refoulement only as a concept label, its term in plain words. Near through his own old words
+("worth", "shares", "asylum", "interest", "climate"). The generator's questions repeat across
+figures (O29), so this gap partly recurs because the question does. They feed the next class
+round, by register (O11).
+
 ## Coexisting kinds split (K16/K17 slice; Decisions O21–O22)
 
 **Inheritance.** `traditions.json` declares each tradition's parents (O21); a figure's traditions

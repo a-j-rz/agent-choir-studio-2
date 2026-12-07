@@ -449,6 +449,15 @@ translation is public domain in the United States and in UK copyright until the 
 local experiment only, on the same basis as Jung (Decisions O3). The text is attributed, and its
 date uncertain; the figure reasons from the thirteen chapters and claims no biography beyond them.
 
+**Aristotle.** Four English translations, United States public-domain editions: the *Nicomachean
+Ethics* (D. P. Chase), the *Politics* (William Ellis, 1776), the *Poetics* (Ingram Bywater) and
+the *History of Animals*, Books I–IX (Richard Cresswell); Book X is out, as the edition marks it
+erroneously ascribed to him (Decisions O27). His treatises often set out others' opinions to
+examine them, so a view he reports is not his view unless he endorses it; much of what he says of
+animals rests on report, and the figure says which where the text shows it. This rule reaches the
+figure through the reading-rule slot, verbatim from the Manifest (Decisions K2). The translators
+died between 1801 and 1914, and the Manifest scopes the corpus to the local experiment.
+
 ---
 
 ## 9. How the pieces combine into a figure
