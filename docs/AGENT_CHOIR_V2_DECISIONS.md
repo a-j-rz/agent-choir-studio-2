@@ -2651,7 +2651,8 @@ clones.
   climate change?" is verbatim in three (Douglass, Shakespeare, Aristotle). Successive probes
   therefore re-measure the same few gaps (finding 2 is partly this), and the per-figure probes
   behave more like a fixed question set than a sample. Blind removes imprinting; it does not supply
-  diversity. Nothing changed. Recorded, not seeded (lineages README).
+  diversity. Nothing changed; a fix is banked (owner, 2026-12-07; Build Plan). Recorded, not seeded
+  (lineages README).
 
 ---
 

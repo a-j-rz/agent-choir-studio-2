@@ -647,6 +647,14 @@ timeout that token-ring's larger inputs will press.
   `greco-roman` sense, though Aristotle (Politics I) and Cicero speak of a just war; and
   `infrastructure.public_works`, dated by Roman works (312 BCE), makes "aqueduct" a breach term for
   Plato and Aristotle, though Greek aqueducts are older. Placement: the same pass.
+- **A fix for the probe generator's repetition** (owner, 2026-12-07; Decisions O29). The step-12
+  question generator sends one byte-identical request for every figure, so its sets repeat one
+  another (one question verbatim in three figures' sets) and successive probes re-measure the same
+  gaps. Step 12 stays a per-figure measurement, read as that; breadth stays with the
+  class-stratified probe (O7), which names one domain per call. Placement: designed with the
+  second class round, in the same pass.
+  *Rejected:* varying step 12's prompt per figure (it brings back the imprinting E1's blind
+  generation exists to prevent).
 - **A late-horizon figure, as a boundary experiment** (owner, 2026-12-07), after the eight. Does a
   figure whose horizon sits inside the model's dense knowledge (death around 1970, say) leak what
   came just after it (the internet, 1969)? The hardest leakage test, because the model knows a
