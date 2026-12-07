@@ -639,7 +639,7 @@ def selftest():
             ok = nz.load_prompt() == prompt
         failures += _case("13 the prompt's hash is asserted at load; a changed prompt fails", ok)
 
-    print("\nSELFTEST", "PASSED (13 cases)" if not failures else f"FAILED ({failures})")
+    print("\nSELFTEST", "PASSED (14 cases)" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
 
 
@@ -671,6 +671,14 @@ def _score_cases():
     ok = (pass_rule(at, 0.95) and pass_rule(0.95, at) and not pass_rule(under, 0.95)
           and not pass_rule(0.95, under) and not pass_rule(None, 1.0))
     failures += _case("10 pass rule: just at 0.9 passes, just under fails, on each value", ok)
+    sample = [{"item_id": f"coverage:run:{n:03d}"} for n in (7, 3, 5)]  # packet order, not id order
+    try:
+        got = resolve_key({"1": "L.a", "2": "none", "3": "L.b"}, sample)
+    except nz.NormaliseError as error:
+        got = {"error": str(error)}
+    want = {"coverage:run:007": "L.a", "coverage:run:003": "none", "coverage:run:005": "L.b"}
+    failures += _case("14 a key by packet number translates through the sample order",
+                      got == want, "" if got == want else str(got))
     return failures
 
 
