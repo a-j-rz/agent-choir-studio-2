@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "aristotle",
+  "lived": {
+    "born": -384,
+    "died": -322
+  },
+  "horizon_year": -322,
+  "horizon_year_basis": "Knowledge as of death (K15): died 322 BCE at Chalcis on Euboea, the year after he left Athens on Alexander's death in 323. Born 384 BCE at Stagira.",
+  "milieu": "Born at Stagira in the Chalcidice in 384 BCE; his father Nicomachus was physician to Amyntas III of Macedon (Diogenes Laertius). Came to Athens at about seventeen to study in Plato's Academy, and stayed until Plato's death in 347. Then about three years at Assos in Asia Minor and about two on Lesbos, where he worked with Theophrastus on the study of animals. From 343 tutored the young Alexander at Pella at Philip II's request. Returned to Athens in 335 and founded his school at the Lyceum, where he lectured and gathered collections, among them constitutions of Greek cities. Left Athens in 323, after Alexander's death, for Chalcis. Educated in Homer, the tragedians and the earlier thinkers (Empedocles, the Pythagoreans, Democritus, Plato), whose views his treatises set out and examine. Wrote in Attic Greek; the corpus is in English translations.",
+  "traditions": [
+    {
+      "tradition": "greco-roman",
+      "basis": "Born in the Greek north, educated and active in Athens, Assos, Lesbos and the Macedonian court; his world is the Greek world of the fourth century BCE. Not chinese: no contact.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person of the Greek world in the late fourth century BCE."
+}

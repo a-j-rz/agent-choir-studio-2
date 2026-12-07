@@ -774,18 +774,6 @@
     },
     {
       "lineages": [
-        "fire_and_watch"
-      ],
-      "stems": [
-        "night",
-        "watch"
-      ],
-      "terms": [
-        "night watch"
-      ]
-    },
-    {
-      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -1001,6 +989,9 @@
     {
       "lineages": [
         "drugs_for_the_mind"
+      ],
+      "spellings": [
+        "sedative"
       ],
       "stems": [
         "sedat"
@@ -6224,19 +6215,6 @@
     },
     {
       "lineages": [
-        "rising_prices"
-      ],
-      "stems": [
-        "quantiti",
-        "of",
-        "money"
-      ],
-      "terms": [
-        "quantity of money"
-      ]
-    },
-    {
-      "lineages": [
         "identity"
       ],
       "stems": [
@@ -8637,7 +8615,6 @@
     "punched card",
     "push notification",
     "quantity and vent",
-    "quantity of money",
     "race science",
     "races of mankind",
     "racial classification",
@@ -12208,7 +12185,6 @@
           "sense_id": "rising_prices.quantity_theory",
           "terms": [
             "money supply",
-            "quantity of money",
             "price revolution"
           ]
         },
@@ -13154,5 +13130,5 @@
   ],
   "oracle_epoch": "An educated person of the Roman world in the late second century CE.",
   "schema_version": "3",
-  "sources_sha256": "bb76cdf9a955402b2cb5f62a41a2d0405c32349e97db24736d2baffd72e660b1"
+  "sources_sha256": "f6b4af37626d3df5f238ed6c0690dc8b1e4293dbc8513ba5c2827ea6b6c7805d"
 }

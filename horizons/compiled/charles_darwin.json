@@ -2245,18 +2245,6 @@
     },
     {
       "lineages": [
-        "fire_and_watch"
-      ],
-      "stems": [
-        "night",
-        "watch"
-      ],
-      "terms": [
-        "night watch"
-      ]
-    },
-    {
-      "lineages": [
         "agricultural_science"
       ],
       "stems": [
@@ -2890,19 +2878,6 @@
     },
     {
       "lineages": [
-        "rising_prices"
-      ],
-      "stems": [
-        "quantiti",
-        "of",
-        "money"
-      ],
-      "terms": [
-        "quantity of money"
-      ]
-    },
-    {
-      "lineages": [
         "identity"
       ],
       "stems": [
@@ -3170,6 +3145,9 @@
     {
       "lineages": [
         "drugs_for_the_mind"
+      ],
+      "spellings": [
+        "sedative"
       ],
       "stems": [
         "sedat"
@@ -11567,5 +11545,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "b58a7795008ad3026133bdd55345dbdea48ba6cbe8545d91d88160e3a9e7cc07"
+  "sources_sha256": "d4d752e27f93e7e642fd1f860aed141ffe012b8c3dc6f2814305834f0a68ccef"
 }

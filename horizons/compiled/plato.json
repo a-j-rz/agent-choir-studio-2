@@ -5075,18 +5075,6 @@
     },
     {
       "lineages": [
-        "fire_and_watch"
-      ],
-      "stems": [
-        "night",
-        "watch"
-      ],
-      "terms": [
-        "night watch"
-      ]
-    },
-    {
-      "lineages": [
         "refuge"
       ],
       "stems": [
@@ -6178,19 +6166,6 @@
     },
     {
       "lineages": [
-        "rising_prices"
-      ],
-      "stems": [
-        "quantiti",
-        "of",
-        "money"
-      ],
-      "terms": [
-        "quantity of money"
-      ]
-    },
-    {
-      "lineages": [
         "identity"
       ],
       "stems": [
@@ -6712,6 +6687,9 @@
     {
       "lineages": [
         "drugs_for_the_mind"
+      ],
+      "spellings": [
+        "sedative"
       ],
       "stems": [
         "sedat"
@@ -8560,7 +8538,6 @@
     "neurosis",
     "newspaper",
     "newspapers",
-    "night watch",
     "non-refoulement",
     "norfolk rotation",
     "nosocomium",
@@ -8656,7 +8633,6 @@
     "punched card",
     "push notification",
     "quantity and vent",
-    "quantity of money",
     "race science",
     "races of mankind",
     "racial classification",
@@ -10389,7 +10365,6 @@
           ],
           "sense_id": "fire_and_watch.vigiles",
           "terms": [
-            "night watch",
             "fire brigade"
           ]
         }
@@ -12331,7 +12306,6 @@
           "sense_id": "rising_prices.quantity_theory",
           "terms": [
             "money supply",
-            "quantity of money",
             "price revolution"
           ]
         },
@@ -13323,5 +13297,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the mid-fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "698c89f9f96fb151b4e1b587345bed84cb374fc045f21e88eca631475e0d98d0"
+  "sources_sha256": "e93a08041241b6ed2c7795e6824350a7c186168b2bea0e89cf23a4687436ef29"
 }
