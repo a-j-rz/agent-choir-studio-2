@@ -70,7 +70,9 @@ ROLES: Mapping[str, RoleConfig] = MappingProxyType(
         # Offline build tooling only (Horizon coverage); never part of a figure run.
         "builder": RoleConfig(model=LUNA, reasoning_effort="medium"),
         # Offline concept normalisation (epistemic/normalise.py); never part of a figure run.
-        "normaliser": RoleConfig(model=LUNA, reasoning_effort="low"),
+        "normaliser": RoleConfig(model=LUNA, reasoning_effort="medium"),
+        # Stage 3: confirms a chooser's pick against that one sense alone; offline only.
+        "normaliser_confirm": RoleConfig(model=LUNA, reasoning_effort="medium"),
     }
 )
 
@@ -209,6 +211,7 @@ class NormaliseConfig(BaseModel):
 
     shortlist_k: int  # senses the embedding shortlist hands the chooser
     prompt_path: str  # the chooser's frozen prompt, relative to the repo root
+    confirm_prompt_path: str  # stage 3: the confirmer's frozen prompt, relative to the repo root
     precision_min: float  # pass rule: precision of picks at or above this
     none_min: float  # pass rule: none rate at or above this
     sample_size: int  # test items drawn from the held-out pool
@@ -217,6 +220,7 @@ class NormaliseConfig(BaseModel):
 
 # Concept normalisation (offline tooling beside the stem matcher, never inside a run).
 NORMALISE = NormaliseConfig(shortlist_k=8, prompt_path="prompts/normaliser.md",
+                            confirm_prompt_path="prompts/normaliser_confirm.md",
                             precision_min=0.9, none_min=0.9, sample_size=120, stratum_cap=40)
 
 

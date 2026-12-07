@@ -14,6 +14,14 @@ figure's compiled Horizon. Annotation only: no figure, Oracle, Editor or Detecti
   check_choice    exactly one output message must validate (H4); anything else is invalid,
                   recorded raw, never repaired
   place           a chosen sense against one figure's compiled Horizon: beyond | unreached | his
+
+Stage 3, the confirmer: when the chooser picks a sense, a second call sees the item and that one
+sense alone (label and summary: no id, no other candidate) and answers yes or no. Code accepts the
+pick only on yes; no makes the item none; an invalid confirmer output makes it invalid.
+
+  confirm_input   the one input item the confirmer sees
+  confirm_format  strict schema: reason, then same (yes | no)
+  check_confirm   exactly one output message must validate (H4); else invalid, never repaired
 """
 
 import hashlib
@@ -26,7 +34,10 @@ from retrieval import vectors
 REPO_ROOT = Path(__file__).resolve().parent.parent
 # The frozen chooser prompt (stage 1). Asserted at every load: a changed prompt fails loudly.
 PROMPT_SHA256 = "2b70e5734ed48ee58e32b50dbfd97453da081af124c8595f756b17ab8accd4e0"
+# The frozen confirmer prompt (stage 3), asserted the same way.
+CONFIRM_PROMPT_SHA256 = "8e3967ee479062078295718fe3788f5bbca0328bac5e79ffe72c3ccddc81d858"
 NONE = "none"
+YES, NO = "yes", "no"
 
 
 class NormaliseError(Exception):
@@ -148,3 +159,64 @@ def place(sense_id, compiled):
         if any(s["sense_id"] == sense_id for s in lineage["unreached"]):
             return "unreached"
     return "his"
+
+
+# ---- stage 3: the confirmer ----------------------------------------------------------------------
+
+def load_confirm_prompt(path: Path | None = None,
+                        expected_sha256: str = CONFIRM_PROMPT_SHA256) -> str:
+    """The confirmer prompt's text, after asserting its SHA-256 (the bytes as stored)."""
+    path = Path(path) if path is not None else REPO_ROOT / NORMALISE.confirm_prompt_path
+    return load_prompt(path, expected_sha256)
+
+
+def confirm_input(item, record) -> dict:
+    """The one input item the confirmer sees: the item, and one sense's label and summary. No
+    sense id, and no other candidate."""
+    payload = {"item": {"text": item["text"], "gloss": item.get("gloss")},
+               "sense": {"label": record["label"], "summary": record["summary"]}}
+    return {"role": "user", "content": json.dumps(payload, ensure_ascii=False, indent=2)}
+
+
+def confirm_format() -> dict:
+    """Strict JSON: reason (string), then same (yes or no)."""
+    return {"type": "json_schema", "name": "normaliser_confirm", "strict": True,
+            "schema": {"type": "object",
+                       "properties": {"reason": {"type": "string"},
+                                      "same": {"type": "string", "enum": [YES, NO]}},
+                       "required": ["reason", "same"], "additionalProperties": False}}
+
+
+def _valid_confirm(text):
+    try:
+        data = json.loads(text)
+    except (TypeError, ValueError):
+        return None
+    if (not isinstance(data, dict) or set(data) != {"reason", "same"}
+            or not isinstance(data["reason"], str) or data["same"] not in (YES, NO)):
+        return None
+    return data
+
+
+def check_confirm(output) -> dict:
+    """output: the call's message texts. Exactly one must validate (H4): {status: yes | no |
+    invalid, reason, raw}. Never repaired."""
+    texts = [output] if isinstance(output, str) else list(output)
+    valid = [d for d in (_valid_confirm(t) for t in texts) if d is not None]
+    if len(valid) != 1:
+        return {"status": "invalid", "reason": None, "raw": texts}
+    return {"status": valid[0]["same"], "reason": valid[0]["reason"], "raw": texts}
+
+
+def decide(choice, confirm) -> dict:
+    """The item's final outcome. A chooser none or invalid stands (no confirmer call is made); a
+    pick stands only on yes; no makes it none; an invalid confirmer output makes it invalid."""
+    if choice["status"] != "chose":
+        return {"status": choice["status"], "sense_id": None}
+    if confirm is None:
+        raise NormaliseError("a pick needs the confirmer's answer")
+    if confirm["status"] == YES:
+        return {"status": "chose", "sense_id": choice["sense_id"]}
+    if confirm["status"] == NO:
+        return {"status": "none", "sense_id": None}
+    return {"status": "invalid", "sense_id": None}

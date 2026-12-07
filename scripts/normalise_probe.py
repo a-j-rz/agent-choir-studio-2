@@ -7,6 +7,9 @@ and the score.
     python -m scripts.normalise_probe --packet       # no calls: traces/normalise/key_packet.md
     python -m scripts.normalise_probe --run --sample-sha S --shortlists-sha T   # stage 2 only
     python -m scripts.normalise_probe --score KEY CHOICES                       # no calls
+    python -m scripts.normalise_probe --collect --bank   # stage 3: the round 2 bank only
+    python -m scripts.normalise_probe --sample --bank    # (also --shortlists, --packet, --score)
+    python -m scripts.normalise_probe --run --bank --sample-sha S --shortlists-sha T   # stage 3
     python -m scripts.normalise_probe --selftest     # offline: toy tree, fake embedder
 
 Offline tooling beside the stem matcher, never inside a run. Every mode but --run makes no model
@@ -39,6 +42,9 @@ from scripts import horizon_coverage_probe as hcp
 from scripts.oracle_replay import classify_run, events_of, horizon_context
 
 OUT_DIR = TRACES_DIR / "normalise"
+BANK_DIR = OUT_DIR / "bank"  # stage 3: the bank's pool, sample, shortlists, packet and run
+ROUND2_RESULTS = hcp.QUESTIONS_DIR / "registers" / "round2_results.json"
+BANK_MAX_CALLS = 240  # stage 3: a chooser call per item, and a confirmer call per pick
 # The held-out coverage runs, an allowlist: nothing else is read as a coverage source.
 COVERAGE_RUNS = {
     "20261205T163025Z-58c5": "sun_tzu",
@@ -137,6 +143,36 @@ def collect(traces_root: Path, horizons_root: Path, allowlist=COVERAGE_RUNS):
     return items, refused
 
 
+def collect_bank(results_path: Path, horizons_root: Path):
+    """Stage 3's pool: every term extracted from the bank questions' answers in class round 2
+    (registers/round2_results.json, its bank set only). The grow set, round 1, the earlier probes
+    and the Oracle lookups are never read. Duplicates (horizon.norm_term) kept once. Refuses if the
+    file or its bank section is missing."""
+    path = Path(results_path)
+    if not path.is_file():
+        raise nz.NormaliseError(f"{path.name} does not exist: class round 2 has not run")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data.get("bank"), dict) or "by_stratum" not in data["bank"]:
+        raise nz.NormaliseError(f"{path.name} has no bank section")
+    _, lineages, _ = horizon.load_tree(horizons_root)
+    index = hcp.tree_index(lineages)
+    items, seen, counters = [], set(), {}
+    for stratum, questions in data["bank"]["by_stratum"].items():
+        for question in questions:
+            for row in question["items"]:
+                key = horizon.norm_term(row["term"])
+                if not key or key in seen:
+                    continue
+                seen.add(key)
+                counters[stratum] = counters.get(stratum, 0) + 1
+                status, senses = _stem(row["term"], index)
+                items.append({"item_id": f"bank:{stratum}:{counters[stratum]:03d}",
+                              "source": "bank", "figure": None, "text": row["term"],
+                              "gloss": row["concept"], "stem_status": status,
+                              "stem_senses": senses})
+    return items
+
+
 def tally(items, key):
     out = {}
     for item in items:
@@ -149,6 +185,12 @@ def tally(items, key):
 def seed_for(prompt_sha256: str) -> int:
     """From the frozen prompt's hash, so the seed cannot be chosen after seeing the pool."""
     return int(prompt_sha256[:8], 16)
+
+
+def bank_seed_sha(chooser_prompt: bytes, confirm_prompt: bytes) -> str:
+    """Stage 3's seed hash: SHA-256 of the chooser prompt's bytes, then the confirmer's. Fixed by
+    the frozen design before the bank exists; draw() takes it as its prompt hash."""
+    return sha256_bytes(chooser_prompt + confirm_prompt)
 
 
 def draw(items, prompt_sha256, size=NORMALISE.sample_size, cap=NORMALISE.stratum_cap):
@@ -259,7 +301,95 @@ async def run(sample_sha, shortlists_sha, out_dir=OUT_DIR, call=call_model):
     return last
 
 
+async def run_bank_body(trace, sample_doc, shortlists_doc, shortlists_sha, records, prompt,
+                        confirm_prompt, out_path, call=call_model):
+    """Stage 3: per item, the chooser; on a pick, the confirmer with that one sense alone. Each
+    call traced; at most BANK_MAX_CALLS calls; the run's cap RUN_CAP_USD."""
+    trace.set_run_cap(RUN_CAP_USD, "cli")
+    by_id = {r["sense_id"]: r for r in records}
+    choices, calls = {}, 0
+
+    def room():
+        if calls >= BANK_MAX_CALLS:
+            raise nz.NormaliseError(f"{calls} calls reached the cap of {BANK_MAX_CALLS}")
+
+    for number, item in enumerate(sample_doc["items"], 1):
+        short = shortlists_doc["shortlists"][item["item_id"]]
+        room()
+        sent = nz.chooser_input(item, short, records)
+        result = await call(role="normaliser", instructions=prompt, input_items=[sent],
+                            tools=[], handlers={}, trace=trace, max_round_trips=1,
+                            text_format=nz.text_format(short))
+        calls += result.round_trips
+        chooser = nz.check_choice(result.message_texts, short)
+        confirm, confirm_sent, confirm_texts = None, None, None
+        if chooser["status"] == "chose":  # the confirmer is called on a pick, and only then
+            room()
+            confirm_sent = nz.confirm_input(item, by_id[chooser["sense_id"]])
+            answer = await call(role="normaliser_confirm", instructions=confirm_prompt,
+                                input_items=[confirm_sent], tools=[], handlers={}, trace=trace,
+                                max_round_trips=1, text_format=nz.confirm_format())
+            calls += answer.round_trips
+            confirm_texts = answer.message_texts
+            confirm = nz.check_confirm(confirm_texts)
+        final = nz.decide(chooser, confirm)
+        raw_file = trace.write_raw(f"normalise-bank-{number:03d}", {
+            "item_id": item["item_id"], "input_item": sent, "shortlist": short,
+            "message_texts": result.message_texts, "chooser": chooser,
+            "confirm_input_item": confirm_sent, "confirm_message_texts": confirm_texts,
+            "confirm": confirm, "final": final})
+        trace.emit("normalise_choice", "normaliser", {
+            "item_id": item["item_id"], "chooser": chooser["status"],
+            "confirm": None if confirm is None else confirm["status"],
+            "status": final["status"], "raw_file": raw_file})
+        choices[item["item_id"]] = {**final, "chooser": chooser, "confirm": confirm}
+    doc = {"run_id": trace.run_id, "sample_sha256": sample_doc["sha256"],
+           "shortlists_sha256": shortlists_sha, "prompt_sha256": nz.PROMPT_SHA256,
+           "confirm_prompt_sha256": nz.CONFIRM_PROMPT_SHA256, "calls": calls,
+           "choices": choices}
+    file_sha = write(out_path, dump(doc))
+    return {"calls": calls, "choices_sha256": file_sha,
+            "statuses": tally(list(choices.values()), "status")}
+
+
+async def run_bank(sample_sha, shortlists_sha, out_dir=BANK_DIR, call=call_model):
+    sample_path, shortlists_path = out_dir / "sample.json", out_dir / "shortlists.json"
+    check_run_inputs(sample_path, shortlists_path, sample_sha, shortlists_sha)
+    prompt, confirm_prompt = nz.load_prompt(), nz.load_confirm_prompt()
+    sample_doc = {**json.loads(sample_path.read_text(encoding="utf-8")), "sha256": sample_sha}
+    shortlists_doc = json.loads(shortlists_path.read_text(encoding="utf-8"))
+    records = nz.sense_records(horizon.load_tree(horizon.HORIZONS_DIR)[1])
+    last = None
+    async for event in relay(partial(run_bank_body, sample_doc=sample_doc,
+                                     shortlists_doc=shortlists_doc,
+                                     shortlists_sha=shortlists_sha, records=records,
+                                     prompt=prompt, confirm_prompt=confirm_prompt,
+                                     out_path=out_dir / "choices.json", call=call),
+                             "normalise probe: bank run", render=lambda e: e):
+        last = event
+        print(f"#{event.seq:<4} {event.type:<20} "
+              f"{event.payload.get('status', '') if event.type == 'normalise_choice' else ''}")
+    return last
+
+
 # ---- the score ---------------------------------------------------------------------------------
+
+def placement_agreement(key, choices, sample_items, compiled_by_figure) -> dict:
+    """Stage 3, beside the rule: over every (item, figure) pair where the key or the accepted
+    choice names a sense, the share where place() gives the same answer for both. A none (or an
+    invalid output) against a sense disagrees."""
+    agree = pairs = 0
+    for item in sample_items:
+        want = key[item["item_id"]]
+        want = None if want == nz.NONE else want
+        got = choices.get(item["item_id"], {"status": "invalid", "sense_id": None})
+        got = got["sense_id"] if got["status"] == "chose" else None
+        if want is None and got is None:
+            continue
+        for compiled in compiled_by_figure.values():
+            pairs += 1
+            agree += nz.place(want, compiled) == nz.place(got, compiled)
+    return {"placement_agreement": _share(agree, pairs), "placement_counts": [agree, pairs]}
 
 def _share(hits, total):
     return None if total == 0 else hits / total
@@ -358,12 +488,31 @@ def mode_collect(out_dir=OUT_DIR):
     return 0
 
 
-def mode_sample(out_dir=OUT_DIR):
+def mode_collect_bank(out_dir=BANK_DIR, results_path=ROUND2_RESULTS):
+    try:
+        items = collect_bank(results_path, horizon.HORIZONS_DIR)
+    except nz.NormaliseError as error:
+        print(f"REFUSED: {error}")
+        return 1
+    sha = write(out_dir / "pool.json", dump({"items": items, "source": "round2_results.json, "
+                                             "bank set only"}))
+    print(f"bank pool: {len(items)} items · by stem status {tally(items, 'stem_status')}")
+    print(f"bank/pool.json sha256 {sha}")
+    return 0
+
+
+def mode_sample(out_dir=OUT_DIR, bank=False):
     prompt = nz.load_prompt()
     pool = json.loads((out_dir / "pool.json").read_text(encoding="utf-8"))
-    items = draw(pool["items"], sha256_bytes(prompt.encode("utf-8")))
-    doc = {"prompt_sha256": nz.PROMPT_SHA256, "seed": seed_for(nz.PROMPT_SHA256),
+    if bank:  # stage 3's seed: both frozen prompts, asserted at load
+        seed_sha = bank_seed_sha(prompt.encode("utf-8"), nz.load_confirm_prompt().encode("utf-8"))
+    else:
+        seed_sha = sha256_bytes(prompt.encode("utf-8"))
+    items = draw(pool["items"], seed_sha)
+    doc = {"prompt_sha256": nz.PROMPT_SHA256, "seed": seed_for(seed_sha),
            "pool_sha256": sha256_bytes((out_dir / "pool.json").read_bytes()), "items": items}
+    if bank:
+        doc = {"confirm_prompt_sha256": nz.CONFIRM_PROMPT_SHA256, "seed_sha256": seed_sha, **doc}
     sha = write(out_dir / "sample.json", dump(doc))
     print(f"sample: {len(items)} items · by stem status {tally(items, 'stem_status')} · "
           f"by source {tally(items, 'source')}")
@@ -404,15 +553,32 @@ def mode_packet(out_dir=OUT_DIR):
     return 0
 
 
-def mode_score(key_path, choices_path, out_dir=OUT_DIR):
+def mode_score(key_path, choices_path, out_dir=OUT_DIR, bank=False):
     sample_items = json.loads((out_dir / "sample.json").read_text(encoding="utf-8"))["items"]
     shortlists = json.loads((out_dir / "shortlists.json").read_text(encoding="utf-8"))
     choices = json.loads(Path(choices_path).read_text(encoding="utf-8"))["choices"]
     key = resolve_key(json.loads(Path(key_path).read_text(encoding="utf-8")), sample_items)
-    figures = sorted({i["figure"] for i in sample_items if i.get("figure")})
+    if bank:  # stage 3: bank items carry no figure; placement is over every compiled figure
+        figures = sorted(p.stem for p in (horizon.HORIZONS_DIR / "profiles").glob("*.json"))
+    else:
+        figures = sorted({i["figure"] for i in sample_items if i.get("figure")})
     compiled = {f: hcp.load_compiled(f) for f in figures}
     result = score(key, choices, sample_items, shortlists["shortlists"], compiled)
     print(render_score(result))
+    if any("chooser" in c for c in choices.values()):  # stage 3: reported beside, never in the rule
+        chooser = score(key, {k: c["chooser"] for k, c in choices.items()}, sample_items,
+                        shortlists["shortlists"], {})
+
+        def f(v):
+            return "n/a" if v is None else f"{v:.3f}"
+        print(f"beside the rule: chooser alone, before the confirmer: precision "
+              f"{f(chooser['precision'])} ({chooser['precision_counts'][0]}/"
+              f"{chooser['precision_counts'][1]}) · none rate {f(chooser['none_rate'])} "
+              f"({chooser['none_counts'][0]}/{chooser['none_counts'][1]})")
+        agreement = placement_agreement(key, choices, sample_items, compiled)
+        print(f"beside the rule: placement agreement {f(agreement['placement_agreement'])} "
+              f"({agreement['placement_counts'][0]}/{agreement['placement_counts'][1]} "
+              f"item-figure pairs, {len(compiled)} figures)")
     return 0 if result["pass"] else 1
 
 
@@ -639,8 +805,185 @@ def selftest():
             ok = nz.load_prompt() == prompt
         failures += _case("13 the prompt's hash is asserted at load; a changed prompt fails", ok)
 
-    print("\nSELFTEST", "PASSED (14 cases)" if not failures else f"FAILED ({failures})")
+    failures += _stage3_cases()
+    print("\nSELFTEST", "PASSED (21 cases)" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
+
+
+class _StandInTrace:
+    """Just enough of a RunTrace for a scripted run body: cap, raw files and events, in memory."""
+
+    run_id = "selftest"
+
+    def __init__(self):
+        self.events, self.raw, self.cap = [], {}, None
+
+    def set_run_cap(self, usd, source):
+        self.cap = usd
+
+    def write_raw(self, stem, data):
+        self.raw[stem] = data
+        return f"{stem}.json"
+
+    def emit(self, type, role, payload=None):
+        self.events.append((type, role, payload or {}))
+
+
+def _scripted_bank(picks, confirms, seen):
+    """A call_model stand-in for the bank run: the chooser's answer per item (a sense id or
+    "none") in order, the confirmer's ("yes", "no" or "bad") in order."""
+    from core.llm import LLMResult
+    picks, confirms = list(picks), list(confirms)
+
+    async def call(*, role, instructions, input_items, tools, handlers, trace, max_round_trips,
+                   text_format):
+        seen.append({"role": role, "input": input_items[0]["content"]})
+        if role == "normaliser":
+            text = json.dumps({"reason": "r", "choice": picks.pop(0)})
+        else:
+            answer = confirms.pop(0)
+            text = "not json" if answer == "bad" else json.dumps({"reason": "r", "same": answer})
+        return LLMResult(text=text, stop_reason="answered", round_trips=1, input_tokens=0,
+                         cached_input_tokens=0, cache_write_tokens=0, output_tokens=0,
+                         reasoning_tokens=0, cost_usd=0.0, message_texts=[text])
+    return call
+
+
+def _stage3_cases():
+    """Stage 3 (cases 15-21): the confirmer, the bank's seed and collector, placement agreement."""
+    failures = 0
+    records = [{"sense_id": "lin_a.first", "lineage_id": "lin_a", "label": "First label",
+                "summary": "First summary.", "text": "x"},
+               {"sense_id": "lin_b.second", "lineage_id": "lin_b", "label": "Second label",
+                "summary": "Second summary.", "text": "y"}]
+    item = {"text": "a phrase", "gloss": "a gloss"}
+
+    # 15. the confirmer's input
+    sent = nz.confirm_input(item, records[0])["content"]
+    body = json.loads(sent)
+    ok = (body == {"item": {"text": "a phrase", "gloss": "a gloss"},
+                   "sense": {"label": "First label", "summary": "First summary."}}
+          and "lin_a" not in sent and "Second" not in sent and "candidates" not in sent)
+    failures += _case("15 the confirmer sees one sense's label and summary; no id, no other "
+                      "candidate", ok)
+
+    # 16. no makes a pick none; yes keeps it; an invalid confirmer output is invalid
+    pick = {"status": "chose", "sense_id": "lin_a.first"}
+    got = [nz.decide(pick, nz.check_confirm([json.dumps({"reason": "r", "same": s})]))
+           for s in ("yes", "no")]
+    got.append(nz.decide(pick, nz.check_confirm(["not json"])))
+    got.append(nz.decide(pick, nz.check_confirm([json.dumps({"reason": "r", "same": "maybe"})])))
+    want = [{"status": "chose", "sense_id": "lin_a.first"}, {"status": "none", "sense_id": None},
+            {"status": "invalid", "sense_id": None}, {"status": "invalid", "sense_id": None}]
+    failures += _case("16 confirmer: yes keeps the pick, no makes it none, invalid is invalid",
+                      got == want, str([g["status"] for g in got]))
+
+    # 17. the confirmer is never called when the chooser says none
+    sample_doc = {"sha256": "s" * 64, "items": [
+        {"item_id": f"bank:T:{n:03d}", "text": f"phrase {n}", "gloss": None} for n in (1, 2, 3)]}
+    short = [{"sense_id": "lin_a.first", "cosine": 0.9, "rank": 1},
+             {"sense_id": "lin_b.second", "cosine": 0.8, "rank": 2}]
+    shortlists_doc = {"shortlists": {i["item_id"]: short for i in sample_doc["items"]}}
+    seen = []
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "choices.json"
+        asyncio.run(run_bank_body(_StandInTrace(), sample_doc, shortlists_doc, "t" * 64, records,
+                                  "chooser prompt", "confirm prompt", out,
+                                  call=_scripted_bank(["none", "lin_b.second", "lin_a.first"],
+                                                      ["no", "yes"], seen)))
+        choices = json.loads(out.read_text(encoding="utf-8"))["choices"]
+    roles = [s["role"] for s in seen]
+    ok = (roles == ["normaliser", "normaliser", "normaliser_confirm", "normaliser",
+                    "normaliser_confirm"]
+          and [choices[i["item_id"]]["chooser"]["status"] for i in sample_doc["items"]]
+          == ["none", "chose", "chose"]
+          and choices["bank:T:001"]["confirm"] is None
+          and all(choices[i]["confirm"] is not None for i in ("bank:T:002", "bank:T:003")))
+    failures += _case("17 the confirmer is called on a pick only, never after a none", ok,
+                      f"{roles.count('normaliser_confirm')} confirmer calls for 2 picks")
+
+    # 18. the bank seed
+    a, b = b"chooser prompt bytes", b"confirm prompt bytes"
+    ok = (bank_seed_sha(a, b) == hashlib.sha256(a + b).hexdigest()
+          and bank_seed_sha(a + b"!", b) != bank_seed_sha(a, b)
+          and bank_seed_sha(a, b + b"!") != bank_seed_sha(a, b)
+          and draw(_toy_pool(), bank_seed_sha(a, b)) != draw(_toy_pool(), bank_seed_sha(a, b + b"!")))
+    failures += _case("18 the bank seed is SHA-256(chooser + confirmer prompt); either moves it",
+                      ok)
+
+    # 19. --collect --bank: bank items only; refuses without the file or its bank section
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        _toy_tree(tmp / "horizons")
+
+        def q(*terms):
+            return {"question_number": 1, "question": "?", "extra_message_items": 0,
+                    "items": [{"term": t, "concept": f"{t} concept"} for t in terms]}
+        results = {"grow": {"by_stratum": {"S-1": [q("growterm")]}},
+                   "bank": {"by_stratum": {"S-1": [q("bankterm", "alpha")],
+                                           "S-2": [q("otherbank", "Alpha ")]}}}
+        path = tmp / "round2_results.json"
+        path.write_text(json.dumps(results), encoding="utf-8")
+        items = collect_bank(path, tmp / "horizons")
+        texts = sorted(i["text"] for i in items)
+        refusals = []
+        for bad in (tmp / "missing.json", tmp / "no_bank.json"):
+            if bad.name == "no_bank.json":
+                bad.write_text(json.dumps({"grow": results["grow"]}), encoding="utf-8")
+            try:
+                collect_bank(bad, tmp / "horizons")
+                refusals.append(False)
+            except nz.NormaliseError:
+                refusals.append(True)
+        ok = (texts == ["alpha", "bankterm", "otherbank"] and all(refusals)
+              and all(i["source"] == "bank" and i["figure"] is None for i in items))
+        failures += _case("19 --collect --bank: bank items only, kept once; refuses without "
+                          "the file", ok, f"{len(items)} items, refusals {refusals}")
+
+        # 20. placement agreement against two toy compiled Horizons, by hand:
+        #   toy (horizon 350): L1.s3 his, L1.s4 beyond, L1.s2 unreached
+        #   toy2 (horizon 600, no exception): L1.s3 his, L1.s4 his, L1.s2 unreached
+        #   i1 key s4, chose s4   -> agree, agree
+        #   i2 key s3, chose s4   -> disagree (his/beyond), agree (his/his)
+        #   i3 key none, chose s2 -> disagree, disagree
+        #   i4 key s2, chose none -> disagree, disagree
+        #   i5 key none, none     -> no pair
+        #   3 of 8 pairs agree
+        from scripts.compile_horizon import toy_files, write_tree
+        files = toy_files()
+        files["profiles/toy2.json"] = {**files["profiles/toy.json"], "figure_id": "toy2",
+                                       "horizon_year": 600, "exceptions": []}
+        write_tree(tmp / "two", files)
+        compiled = {f: json.loads(horizon.build(tmp / "two", f)) for f in ("toy", "toy2")}
+        key = {"i1": "L1.s4", "i2": "L1.s3", "i3": "none", "i4": "L1.s2", "i5": "none"}
+        picked = {"i1": ("chose", "L1.s4"), "i2": ("chose", "L1.s4"), "i3": ("chose", "L1.s2"),
+                  "i4": ("none", None), "i5": ("none", None)}
+        choices = {k: {"status": s, "sense_id": v} for k, (s, v) in picked.items()}
+        got = placement_agreement(key, choices, [{"item_id": k} for k in key], compiled)
+        failures += _case("20 placement agreement on two toy Horizons equals the hand count",
+                          got["placement_counts"] == [3, 8], str(got["placement_counts"]))
+
+        # 21. the confirmer prompt's hash: the real file loads; a changed copy is refused
+        stored = (nz.REPO_ROOT / NORMALISE.confirm_prompt_path).read_bytes()
+        try:
+            real_ok = nz.load_confirm_prompt() == stored.decode("utf-8")
+        except nz.NormaliseError:
+            real_ok = False
+        changed = tmp / "normaliser_confirm.md"
+        changed.write_bytes(stored + b" ")
+        try:
+            nz.load_confirm_prompt(changed)
+            refused = False
+        except nz.NormaliseError:
+            refused = True
+        failures += _case("21 the confirmer prompt's hash is asserted at load", real_ok and refused,
+                          "" if real_ok else "the stored prompt does not match its pinned hash")
+    return failures
+
+
+def _toy_pool():
+    return [{"item_id": f"t:{s}:{n:03d}", "stem_status": s} for s, count in
+            (("mapped", 50), ("near", 50), ("unmapped", 80)) for n in range(count)]
 
 
 def _score_cases():
@@ -690,26 +1033,30 @@ if __name__ == "__main__":
     for flag in ("--collect", "--sample", "--shortlists", "--packet", "--run", "--selftest"):
         group.add_argument(flag, action="store_true")
     group.add_argument("--score", nargs=2, metavar=("KEY", "CHOICES"))
+    parser.add_argument("--bank", action="store_true",
+                        help="stage 3: the class round 2 bank, in traces/normalise/bank/")
     parser.add_argument("--sample-sha")
     parser.add_argument("--shortlists-sha")
     args = parser.parse_args()
+    out_dir = BANK_DIR if args.bank else OUT_DIR
     if args.selftest:
         sys.exit(selftest())
     if args.collect:
-        sys.exit(mode_collect())
+        sys.exit(mode_collect_bank() if args.bank else mode_collect())
     if args.sample:
-        sys.exit(mode_sample())
+        sys.exit(mode_sample(out_dir, bank=args.bank))
     if args.shortlists:
-        sys.exit(mode_shortlists())
+        sys.exit(mode_shortlists(out_dir))
     if args.packet:
-        sys.exit(mode_packet())
+        sys.exit(mode_packet(out_dir))
     if args.score:
-        sys.exit(mode_score(*args.score))
+        sys.exit(mode_score(*args.score, out_dir=out_dir, bank=args.bank))
     if args.run:
         if not (args.sample_sha and args.shortlists_sha):
             parser.error("--run needs --sample-sha and --shortlists-sha")
         try:
-            last = asyncio.run(run(args.sample_sha, args.shortlists_sha))
+            runner = run_bank if args.bank else run
+            last = asyncio.run(runner(args.sample_sha, args.shortlists_sha))
         except nz.NormaliseError as error:
             print(f"REFUSED: {error}")
             sys.exit(1)
