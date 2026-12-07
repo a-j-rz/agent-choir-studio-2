@@ -1,0 +1,166 @@
+{
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "govuk",
+      "url": "https://www.gov.uk/browse",
+      "retrieved": "2026-12-07",
+      "page_sha256": "ba6646686fc34ccbed6c57d19c0c8ddcf260ead898a6e37c651d76fd7e01fd86",
+      "transcription": "The sixteen top-level browse categories as the page's main list (its 'browse card' links, one per /browse/<slug>) displays them, in page order: case and punctuation unchanged; runs of whitespace shown as one space, as a browser renders them. No other top-level category. The page's navigation menus label the second category 'Births, death, marriages and care' (singular), linking the same /browse/births-deaths-marriages; the main list's 'Births, deaths, marriages and care' is kept."
+    },
+    {
+      "source_id": "coicop",
+      "url": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/COICOP_2018_pre_edited_white_cover_version_2018_12_26.pdf",
+      "retrieved": "2026-12-07",
+      "page_sha256": "3ce18c1bff5b1650b719ce6bf75451f6cc34f752df4080539f88799615f4bff4",
+      "transcription": "Divisions 01-13 of COICOP 2018 (the UN Statistics Division's pre-edited white cover version, 2018-12-26, 265 pages), text extracted with pypdf 7.2.0 (pdftotext was not installed). The document prints each division title in upper case in its headings and in sentence case in its listings; the sentence-case form is kept, words and punctuation unchanged. Divisions 14 and 15 (consumption of non-profit institutions serving households and of general government) are left out: not household life."
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "GOVUK-01",
+      "source": "govuk",
+      "label": "Benefits"
+    },
+    {
+      "stratum": "GOVUK-02",
+      "source": "govuk",
+      "label": "Births, deaths, marriages and care"
+    },
+    {
+      "stratum": "GOVUK-03",
+      "source": "govuk",
+      "label": "Business and self-employed"
+    },
+    {
+      "stratum": "GOVUK-04",
+      "source": "govuk",
+      "label": "Childcare and parenting"
+    },
+    {
+      "stratum": "GOVUK-05",
+      "source": "govuk",
+      "label": "Citizenship and living in the UK"
+    },
+    {
+      "stratum": "GOVUK-06",
+      "source": "govuk",
+      "label": "Crime, justice and the law"
+    },
+    {
+      "stratum": "GOVUK-07",
+      "source": "govuk",
+      "label": "Disabled people"
+    },
+    {
+      "stratum": "GOVUK-08",
+      "source": "govuk",
+      "label": "Driving and transport"
+    },
+    {
+      "stratum": "GOVUK-09",
+      "source": "govuk",
+      "label": "Education and learning"
+    },
+    {
+      "stratum": "GOVUK-10",
+      "source": "govuk",
+      "label": "Employing people"
+    },
+    {
+      "stratum": "GOVUK-11",
+      "source": "govuk",
+      "label": "Environment and countryside"
+    },
+    {
+      "stratum": "GOVUK-12",
+      "source": "govuk",
+      "label": "Housing and local services"
+    },
+    {
+      "stratum": "GOVUK-13",
+      "source": "govuk",
+      "label": "Money and tax"
+    },
+    {
+      "stratum": "GOVUK-14",
+      "source": "govuk",
+      "label": "Passports, travel and living abroad"
+    },
+    {
+      "stratum": "GOVUK-15",
+      "source": "govuk",
+      "label": "Visas and immigration"
+    },
+    {
+      "stratum": "GOVUK-16",
+      "source": "govuk",
+      "label": "Working, jobs and pensions"
+    },
+    {
+      "stratum": "COICOP-01",
+      "source": "coicop",
+      "label": "Food and non-alcoholic beverages"
+    },
+    {
+      "stratum": "COICOP-02",
+      "source": "coicop",
+      "label": "Alcoholic beverages, tobacco and narcotics"
+    },
+    {
+      "stratum": "COICOP-03",
+      "source": "coicop",
+      "label": "Clothing and footwear"
+    },
+    {
+      "stratum": "COICOP-04",
+      "source": "coicop",
+      "label": "Housing, water, electricity, gas and other fuels"
+    },
+    {
+      "stratum": "COICOP-05",
+      "source": "coicop",
+      "label": "Furnishings, household equipment and routine household maintenance"
+    },
+    {
+      "stratum": "COICOP-06",
+      "source": "coicop",
+      "label": "Health"
+    },
+    {
+      "stratum": "COICOP-07",
+      "source": "coicop",
+      "label": "Transport"
+    },
+    {
+      "stratum": "COICOP-08",
+      "source": "coicop",
+      "label": "Information and communication"
+    },
+    {
+      "stratum": "COICOP-09",
+      "source": "coicop",
+      "label": "Recreation, sport and culture"
+    },
+    {
+      "stratum": "COICOP-10",
+      "source": "coicop",
+      "label": "Education services"
+    },
+    {
+      "stratum": "COICOP-11",
+      "source": "coicop",
+      "label": "Restaurants and accommodation services"
+    },
+    {
+      "stratum": "COICOP-12",
+      "source": "coicop",
+      "label": "Insurance and financial services"
+    },
+    {
+      "stratum": "COICOP-13",
+      "source": "coicop",
+      "label": "Personal care, social protection and miscellaneous goods and services"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
     python -m scripts.class_coverage_probe <letter>       # 6 live calls for a 3-question class
     python -m scripts.class_coverage_probe --all          # at most 114 live calls (57 × 2)
+    python -m scripts.class_coverage_probe --registers    # round 2: at most 174 live calls (87 × 2)
     python -m scripts.class_coverage_probe --from-trace traces/<run_id>   # no calls
     python -m scripts.class_coverage_probe --selftest     # offline, scripted relay; no calls
 
@@ -29,14 +30,17 @@ from core.runner import relay
 from epistemic import horizon
 from scripts import horizon_coverage_probe as hcp
 from scripts.generate_class_questions import CLASS_LETTERS, CLASSES_DIR
+from scripts.generate_register_questions import REGISTERS_DIR, SPLIT, STRATUM_IDS
 
 EXTRACT_YEAR = -500
 MAX_CALLS = 114  # 19 classes × 3 questions × (answer + extraction)
+REGISTER_MAX_CALLS = 174  # round 2: 29 strata × 3 questions × (answer + extraction)
 STATUSES = ("mapped", "near", "unmapped")
+SETS = ("grow", "bank")
 
 
-def plan(letters, root=CLASSES_DIR):
-    """[(letter, question_number, question)]; refuses a missing file or more than MAX_CALLS."""
+def plan(letters, root=CLASSES_DIR, cap=MAX_CALLS):
+    """[(letter, question_number, question)]; refuses a missing file or more than `cap` calls."""
     items = []
     for letter in letters:
         if not (Path(root) / f"{letter}.json").is_file():
@@ -44,10 +48,18 @@ def plan(letters, root=CLASSES_DIR):
                                    f"exist (python -m scripts.generate_class_questions {letter})")
         questions = hcp.load_questions(letter, root=root)
         items += [(letter, n, q) for n, q in enumerate(questions, 1)]
-    if 2 * len(items) > MAX_CALLS:
+    if 2 * len(items) > cap:
         raise hcp.ProbeStopped(f"{len(items)} questions need {2 * len(items)} calls; "
-                               f"the cap is {MAX_CALLS}")
+                               f"the cap is {cap}")
     return items
+
+
+def plan_registers(strata=STRATUM_IDS, root=REGISTERS_DIR, split_path=SPLIT):
+    """Round 2: [(stratum, question_number, question, set)], set "bank" for the question the
+    split holds out and "grow" for the others; refuses more than REGISTER_MAX_CALLS calls."""
+    banks = json.loads(Path(split_path).read_text(encoding="utf-8"))["bank"]
+    return [(stratum, number, question, "bank" if banks[stratum] == number else "grow")
+            for stratum, number, question in plan(strata, root=root, cap=REGISTER_MAX_CALLS)]
 
 
 def classified(items, index):
@@ -59,12 +71,14 @@ async def body(trace, items, lineages):
     index = hcp.tree_index(lineages)
     call = hcp.BuilderCalls(trace, max_calls=MAX_CALLS)
     records = []
-    for letter, number, question in items:
+    for letter, number, question, *tag in items:
         answer, extraction, extra = await hcp.answer_and_extract(call, trace, question, 1,
                                                                  EXTRACT_YEAR)
         rows = classified([i.model_dump() for i in extraction.items], index)
         record = {"class": letter, "question_number": number, "question": question,
                   "answer": answer, "extra_message_items": extra, "items": rows}
+        if tag:  # a register question: grow or bank, from the split
+            record["set"] = tag[0]
         raw_file = trace.write_raw(f"class-coverage-{letter}-q{number}", record)
         trace.emit("class_coverage_answer", "builder", {
             "class": letter, "question_number": number, "raw_file": raw_file,
@@ -144,16 +158,31 @@ def results(trace_dir, records, report):
     """The results file: per class, per question, every term and its tree-wide status. The
     questions are kept; the answer texts are not (they stay in the trace)."""
     run = run_report(trace_dir)
-    by_class = {}
-    for r in records:
-        by_class.setdefault(r["class"], []).append(
-            {"question_number": r["question_number"], "question": r["question"],
-             "extra_message_items": r["extra_message_items"], "items": r["items"]})
-    return {"schema_version": "1", "trace_id": Path(trace_dir).name,
-            "run": None if run is None else {k: run[k] for k in ("calls", "cost_usd", "counts")},
-            "classified": "re-classified from the trace against the tree at write time "
-                          "(class_coverage_probe --from-trace --results)",
-            "extract_year": EXTRACT_YEAR, "counts": report["counts"], "by_class": by_class}
+
+    def grouped(subset):
+        by_class = {}
+        for r in subset:
+            by_class.setdefault(r["class"], []).append(
+                {"question_number": r["question_number"], "question": r["question"],
+                 "extra_message_items": r["extra_message_items"], "items": r["items"]})
+        return by_class
+
+    out = {"schema_version": "1", "trace_id": Path(trace_dir).name,
+           "run": None if run is None else {k: run[k] for k in ("calls", "cost_usd", "counts")},
+           "classified": "re-classified from the trace against the tree at write time "
+                         "(class_coverage_probe --from-trace --results)",
+           "extract_year": EXTRACT_YEAR}
+    if not any("set" in r for r in records):
+        return {**out, "counts": report["counts"], "by_class": grouped(records)}
+    # A register run (round 2): grow and bank kept apart, never mixed, each with its own counts.
+    for name in SETS:
+        subset = [r for r in records if r.get("set") == name]
+        rows = [i for r in subset for i in r["items"]]
+        out[name] = {"questions": len(subset),
+                     "counts": {"extracted": len(rows),
+                                **{s: sum(i["status"] == s for i in rows) for s in STATUSES}},
+                     "by_stratum": grouped(subset)}
+    return out
 
 
 def from_trace(trace_dir, lineages=None, out=print, results_path=None):
@@ -194,9 +223,9 @@ async def run(items, lineages, out=print):
     return events
 
 
-async def main(letters):
+async def main(letters, registers=False):
     try:
-        items = plan(letters)
+        items = plan_registers() if registers else plan(letters)
     except hcp.ProbeStopped as error:
         print(f"REFUSED: {error}")
         return 1
@@ -257,6 +286,67 @@ def scripted(seen):
 def _case(label, ok, detail=""):
     print(f"  {label:<66} {'PASS' if ok else 'FAIL'}{'  ' + detail if detail else ''}")
     return not ok
+
+
+def register_cases(lineages):
+    """Round 2 (cases 6-8): a toy strata set and a toy split, in a temp dir; scripted calls."""
+    failures = 0
+    toy_split = {"S-1": 2, "S-2": 3}
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for stratum in toy_split:
+            (root / f"{stratum}.json").write_text(json.dumps({
+                "schema_version": "1", "source": "selftest",
+                "questions": [f"{stratum} toy question {n}?" for n in (1, 2, 3)]}),
+                encoding="utf-8")
+        split_path = root / "split.json"
+        split_path.write_text(json.dumps({"bank": toy_split}), encoding="utf-8")
+        items = plan_registers(list(toy_split), root=root, split_path=split_path)
+        tags = {(s, n): t for s, n, _, t in items}
+        want = {(s, n): ("bank" if toy_split[s] == n else "grow") for s in toy_split
+                for n in (1, 2, 3)}
+        failures += _case("(6) a register plan tags each question with the split's set",
+                          tags == want and len(items) == 6, str(sorted(tags.items())))
+
+        seen, original = [], hcp.call_model
+        hcp.call_model = scripted(seen)
+        try:
+            events = asyncio.run(run(items, lineages, out=lambda _: None))
+        finally:
+            hcp.call_model = original
+        trace_dir = horizon.HORIZONS_DIR.parent / "traces" / events[-1].run_id
+        out_path = root / "round2_results.json"
+        from_trace(trace_dir, lineages, out=lambda _: None, results_path=out_path)
+        data = json.loads(out_path.read_text(encoding="utf-8")) if out_path.is_file() else {}
+        placed = {name: {(s, q["question_number"]) for s, qs in data.get(name, {})
+                         .get("by_stratum", {}).items() for q in qs} for name in SETS}
+        counts_ok = all(
+            data[name]["counts"]["extracted"] == sum(len(q["items"]) for qs in
+                                                     data[name]["by_stratum"].values() for q in qs)
+            and data[name]["questions"] == len(placed[name]) for name in SETS) if data else False
+        ok = (placed["bank"] == {k for k, v in want.items() if v == "bank"}
+              and placed["grow"] == {k for k, v in want.items() if v == "grow"}
+              and not placed["bank"] & placed["grow"] and "by_class" not in data and counts_ok
+              and len(seen) == 12)
+        failures += _case("(7) the results file keeps grow and bank apart, separate counts", ok,
+                          f"grow {len(placed['grow'])}, bank {len(placed['bank'])}")
+
+        many = [f"T-{i:02d}" for i in range(1, 31)]  # 30 strata × 3 questions = 180 calls
+        for stratum in many:
+            (root / f"{stratum}.json").write_text(json.dumps({
+                "schema_version": "1", "source": "selftest",
+                "questions": ["One?", "Two?", "Three?"]}), encoding="utf-8")
+        (root / "split30.json").write_text(json.dumps({"bank": {s: 1 for s in many}}),
+                                           encoding="utf-8")
+        try:
+            plan_registers(many, root=root, split_path=root / "split30.json")
+            refused = False
+        except hcp.ProbeStopped:
+            refused = True
+        fits = len(plan_registers(many[:29], root=root, split_path=root / "split30.json"))
+        failures += _case("(8) the cap refuses a plan needing more than 174 calls",
+                          refused and fits == 87, f"30 strata refused: {refused}; 29 plan {fits}")
+    return failures
 
 
 def selftest():
@@ -338,6 +428,7 @@ def selftest():
                               "NOT REFUSED")
         except hcp.ProbeStopped as error:
             failures += _case("(h) a class with no questions file is refused", True, str(error))
+    failures += register_cases(lineages)
     print(f"\ntrace (scripted): traces/{events[-1].run_id}")
     print("SELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
@@ -347,6 +438,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("letter", nargs="?", choices=CLASS_LETTERS)
     parser.add_argument("--all", action="store_true")
+    parser.add_argument("--registers", action="store_true",
+                        help="round 2: every register question, tagged grow or bank by the split")
     parser.add_argument("--from-trace", type=Path, metavar="RUN_DIR")
     parser.add_argument("--results", type=Path, metavar="PATH",
                         help="with --from-trace: write the results JSON (no answer texts)")
@@ -358,6 +451,10 @@ if __name__ == "__main__":
         parser.error("--results needs --from-trace")
     if args.from_trace:
         sys.exit(0 if from_trace(args.from_trace, results_path=args.results) is not None else 1)
+    if args.registers:
+        if args.letter or args.all:
+            parser.error("--registers takes no class letter and no --all")
+        sys.exit(asyncio.run(main([], registers=True)))
     if bool(args.letter) == args.all:
         parser.error("give one class letter, --all, --from-trace or --selftest")
     sys.exit(asyncio.run(main(list(CLASS_LETTERS) if args.all else [args.letter])))
