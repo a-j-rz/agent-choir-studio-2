@@ -2213,6 +2213,20 @@
     },
     {
       "lineages": [
+        "nation"
+      ],
+      "spellings": [
+        "nationalism"
+      ],
+      "stems": [
+        "nation"
+      ],
+      "terms": [
+        "nationalism"
+      ]
+    },
+    {
+      "lineages": [
         "public_cultural_institutions"
       ],
       "stems": [
@@ -5141,6 +5155,20 @@
       "lineages": [
         "digital_data"
       ],
+      "spellings": [
+        "digitization"
+      ],
+      "stems": [
+        "digit"
+      ],
+      "terms": [
+        "digitization"
+      ]
+    },
+    {
+      "lineages": [
+        "digital_data"
+      ],
       "stems": [
         "digit",
         "file"
@@ -5183,6 +5211,20 @@
       ],
       "terms": [
         "digital tools"
+      ]
+    },
+    {
+      "lineages": [
+        "digital_data"
+      ],
+      "spellings": [
+        "digitisation"
+      ],
+      "stems": [
+        "digitis"
+      ],
+      "terms": [
+        "digitisation"
       ]
     },
     {
@@ -6080,6 +6122,20 @@
       ],
       "terms": [
         "internet"
+      ]
+    },
+    {
+      "lineages": [
+        "identity_politics"
+      ],
+      "spellings": [
+        "intersectionality"
+      ],
+      "stems": [
+        "intersect"
+      ],
+      "terms": [
+        "intersectionality"
       ]
     },
     {
@@ -7764,6 +7820,20 @@
       "lineages": [
         "environmental_protection"
       ],
+      "spellings": [
+        "sustainability"
+      ],
+      "stems": [
+        "sustain"
+      ],
+      "terms": [
+        "sustainability"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
       "stems": [
         "sustain",
         "develop"
@@ -7876,6 +7946,42 @@
       ],
       "terms": [
         "training data"
+      ]
+    },
+    {
+      "lineages": [
+        "drugs_for_the_mind"
+      ],
+      "spellings": [
+        "tranquilizer",
+        "tranquilizers",
+        "tranquillizer",
+        "tranquillizers"
+      ],
+      "stems": [
+        "tranquil"
+      ],
+      "terms": [
+        "tranquilizer",
+        "tranquilizers",
+        "tranquillizer",
+        "tranquillizers"
+      ]
+    },
+    {
+      "lineages": [
+        "drugs_for_the_mind"
+      ],
+      "spellings": [
+        "tranquilliser",
+        "tranquillisers"
+      ],
+      "stems": [
+        "tranquillis"
+      ],
+      "terms": [
+        "tranquilliser",
+        "tranquillisers"
       ]
     },
     {
@@ -8271,6 +8377,8 @@
     "digital platform",
     "digital spaces",
     "digital tools",
+    "digitisation",
+    "digitization",
     "disability rights",
     "disaster risk reduction",
     "dual-use",
@@ -8351,6 +8459,7 @@
     "international humanitarian law",
     "international order",
     "internet",
+    "intersectionality",
     "investor",
     "job market",
     "kellogg-briand pact",
@@ -8495,6 +8604,7 @@
     "stressor",
     "supply chain",
     "supply chains",
+    "sustainability",
     "sustainable development",
     "systematic review",
     "tax credit",
@@ -8505,6 +8615,12 @@
     "therapist",
     "thinking machine",
     "training data",
+    "tranquilizer",
+    "tranquilizers",
+    "tranquilliser",
+    "tranquillisers",
+    "tranquillizer",
+    "tranquillizers",
     "turing test",
     "un charter",
     "uncrewed underwater vehicle",
@@ -9215,7 +9331,9 @@
             "database",
             "digital file",
             "file format",
-            "dataset"
+            "dataset",
+            "digitization",
+            "digitisation"
           ]
         }
       ],
@@ -9287,7 +9405,13 @@
             "benzodiazepine",
             "anxiolytic",
             "Valium",
-            "side effects"
+            "side effects",
+            "tranquilliser",
+            "tranquillisers",
+            "tranquilizer",
+            "tranquilizers",
+            "tranquillizer",
+            "tranquillizers"
           ]
         },
         {
@@ -9585,7 +9709,8 @@
             "environmental protection",
             "sustainable development",
             "eco-label",
-            "carbon footprint"
+            "carbon footprint",
+            "sustainability"
           ]
         }
       ],
@@ -9827,7 +9952,8 @@
           ],
           "sense_id": "identity_politics.identity_politics",
           "terms": [
-            "identity politics"
+            "identity politics",
+            "intersectionality"
           ]
         }
       ],
@@ -11394,5 +11520,5 @@
   ],
   "oracle_epoch": "An educated person in the United States in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "aadae4e28cf5d720655ab138498829a175778a85c1aab95196184e0507a4f9fc"
+  "sources_sha256": "a3359cc367f68e3ce3649d1232e406b5090ac1054629d21deca94de67982c064"
 }

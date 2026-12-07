@@ -164,14 +164,28 @@
         "benzodiazepine",
         "anxiolytic",
         "Valium",
-        "side effects"
+        "side effects",
+        "tranquilliser",
+        "tranquillisers",
+        "tranquilizer",
+        "tranquilizers",
+        "tranquillizer",
+        "tranquillizers"
+      ],
+      "spelled_terms": [
+        "tranquilliser",
+        "tranquillisers",
+        "tranquilizer",
+        "tranquilizers",
+        "tranquillizer",
+        "tranquillizers"
       ],
       "markers": [
         "a pill can reduce anxiety by acting on the brain",
         "a patient can become dependent on a prescribed drug"
       ],
       "hazards": [
-        "'Tranquilliser'/'tranquilizer' are not terms: they stem to 'tranquil', matching Marcus's own 'tranquillity' (18 hits)."
+        "The tranquilliser spellings are spelled terms (Decisions O18; the tree pass, 2026-12-07): they match only as written, so Marcus's 'tranquillity' no longer collides."
       ],
       "sources": [
         {

@@ -1510,12 +1510,40 @@
       "lineages": [
         "digital_data"
       ],
+      "spellings": [
+        "digitization"
+      ],
+      "stems": [
+        "digit"
+      ],
+      "terms": [
+        "digitization"
+      ]
+    },
+    {
+      "lineages": [
+        "digital_data"
+      ],
       "stems": [
         "digit",
         "file"
       ],
       "terms": [
         "digital file"
+      ]
+    },
+    {
+      "lineages": [
+        "digital_data"
+      ],
+      "spellings": [
+        "digitisation"
+      ],
+      "stems": [
+        "digitis"
+      ],
+      "terms": [
+        "digitisation"
       ]
     },
     {
@@ -3370,6 +3398,20 @@
       ],
       "terms": [
         "nansen passport"
+      ]
+    },
+    {
+      "lineages": [
+        "nation"
+      ],
+      "spellings": [
+        "nationalism"
+      ],
+      "stems": [
+        "nation"
+      ],
+      "terms": [
+        "nationalism"
       ]
     },
     {
@@ -6049,6 +6091,42 @@
     },
     {
       "lineages": [
+        "drugs_for_the_mind"
+      ],
+      "spellings": [
+        "tranquilizer",
+        "tranquilizers",
+        "tranquillizer",
+        "tranquillizers"
+      ],
+      "stems": [
+        "tranquil"
+      ],
+      "terms": [
+        "tranquilizer",
+        "tranquilizers",
+        "tranquillizer",
+        "tranquillizers"
+      ]
+    },
+    {
+      "lineages": [
+        "drugs_for_the_mind"
+      ],
+      "spellings": [
+        "tranquilliser",
+        "tranquillisers"
+      ],
+      "stems": [
+        "tranquillis"
+      ],
+      "terms": [
+        "tranquilliser",
+        "tranquillisers"
+      ]
+    },
+    {
+      "lineages": [
         "war_and_security"
       ],
       "stems": [
@@ -7383,6 +7461,20 @@
     },
     {
       "lineages": [
+        "identity_politics"
+      ],
+      "spellings": [
+        "intersectionality"
+      ],
+      "stems": [
+        "intersect"
+      ],
+      "terms": [
+        "intersectionality"
+      ]
+    },
+    {
+      "lineages": [
         "language_preservation"
       ],
       "stems": [
@@ -7982,6 +8074,20 @@
       "lineages": [
         "environmental_protection"
       ],
+      "spellings": [
+        "sustainability"
+      ],
+      "stems": [
+        "sustain"
+      ],
+      "terms": [
+        "sustainability"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
       "stems": [
         "sustain",
         "develop"
@@ -8269,6 +8375,7 @@
     "internal displacement",
     "internally displaced",
     "internet",
+    "intersectionality",
     "language revitalisation",
     "language revitalization",
     "large language model",
@@ -8319,6 +8426,7 @@
     "ssris",
     "statutory employment rights",
     "stress management",
+    "sustainability",
     "sustainable development",
     "systematic review",
     "tech companies",
@@ -9122,7 +9230,8 @@
             "environmental protection",
             "sustainable development",
             "eco-label",
-            "carbon footprint"
+            "carbon footprint",
+            "sustainability"
           ]
         }
       ],
@@ -9274,7 +9383,8 @@
           ],
           "sense_id": "identity_politics.identity_politics",
           "terms": [
-            "identity politics"
+            "identity politics",
+            "intersectionality"
           ]
         }
       ],
@@ -10421,5 +10531,5 @@
   ],
   "oracle_epoch": "An educated person in Switzerland around 1961.",
   "schema_version": "3",
-  "sources_sha256": "a06080edbf48377f2adfcac20eccfdb8319f6fb0cbb20da3d85bc7fba6e2db8b"
+  "sources_sha256": "d764919eec0f518fe517519c035aabb4af0e42859faa0bc7af9340a2e899a5e9"
 }
