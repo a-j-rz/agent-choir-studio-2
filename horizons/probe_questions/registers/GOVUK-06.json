@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-06, label \"Crime, justice and the law\", 2026-12-07T17:49:14.378Z, prompt sha256 2391ebc5da06009ab28c384e66db3f69bc69441980c7b7c05b39bcd6d4d0075d",
+  "questions": [
+    "How can I protect myself from fraud without becoming suspicious of everyone around me?",
+    "What reforms would make the criminal justice system both fairer and more effective at preventing harm?",
+    "How should the law balance public safety with privacy as governments use artificial intelligence to monitor people?"
+  ]
+}

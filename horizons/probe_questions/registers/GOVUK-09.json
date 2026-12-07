@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-09, label \"Education and learning\", 2026-12-07T17:49:20.562Z, prompt sha256 5a92374a4f5c46d57ab87abc3c6b32dfeff87e043f7a1b54db5c47b7111072fd",
+  "questions": [
+    "How can I keep learning new skills throughout adulthood without letting work and family responsibilities crowd out my curiosity?",
+    "What should schools teach children to help them thrive in a world where technology and careers change so quickly?",
+    "How can communities make high-quality education more accessible to adults who were underserved earlier in life?"
+  ]
+}

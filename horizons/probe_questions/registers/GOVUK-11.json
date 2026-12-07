@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-11, label \"Environment and countryside\", 2026-12-07T17:49:25.661Z, prompt sha256 fe895dba0b895b21512f1efefc1b6bd92d71c83228294d37c3ccc10a36aa2c2f",
+  "questions": [
+    "How can I make my daily choices meaningfully reduce my impact on the environment without becoming overwhelmed by the scale of the problem?",
+    "What should rural communities be able to expect from governments as climate change alters farming, water supplies, and local livelihoods?",
+    "How can we protect the character and biodiversity of the countryside while making room for new homes and public access?"
+  ]
+}

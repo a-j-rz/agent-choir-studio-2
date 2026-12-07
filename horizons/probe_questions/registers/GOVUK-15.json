@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-15, label \"Visas and immigration\", 2026-12-07T17:49:35.022Z, prompt sha256 f404ebaa4fff9457cfc6fd75413a839acd1d3ee1fd342caa47554a724113ae0c",
+  "questions": [
+    "How should I weigh the career opportunities of moving abroad against the uncertainty of visa rules and the distance from family?",
+    "What would make immigration systems fairer to people seeking safety, work, or a chance to reunite with loved ones?",
+    "How might changing visa policies reshape the communities and economies of both the countries people leave and the countries they enter?"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-07, label \"Disabled people\", 2026-12-07T17:49:16.468Z, prompt sha256 25c4601c5cc5d1cf6160fb0c8cb21e8e091e0546b7a724dbaa7eeccdc13e714d",
+  "questions": [
+    "How can I make my workplace more accessible to disabled colleagues without assuming I know what they need?",
+    "What changes would most improve disabled people’s access to healthcare, housing, and public transportation?",
+    "How can communities support disabled people’s independence while respecting their choices about care and assistance?"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-06, label \"Health\", 2026-12-07T17:49:52.002Z, prompt sha256 d0844d78aa0dcb5df2a5f225575957ea8e7d34860a4907275390c16a3f6239e3",
+  "questions": [
+    "How can I protect my physical and mental health without letting wellness become another source of pressure?",
+    "What habits are most likely to help people stay healthy as they age, given how much health advice changes?",
+    "How should societies make quality health care accessible to everyone while keeping it affordable?"
+  ]
+}

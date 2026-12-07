@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-05, label \"Citizenship and living in the UK\", 2026-12-07T17:49:11.956Z, prompt sha256 d64c9f72fe83cb2f765fb23b5347195c560910325fd8cc653ccb480078eb2f9c",
+  "questions": [
+    "How can I build a meaningful sense of belonging in the UK while keeping ties to the cultures and communities that shaped me?",
+    "What responsibilities should citizens and long-term residents share in making local communities fairer and more welcoming?",
+    "How can the UK balance immigration, public services, and economic needs in a way that treats people with dignity?"
+  ]
+}

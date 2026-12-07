@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-13, label \"Money and tax\", 2026-12-07T17:49:30.222Z, prompt sha256 cb99ec9b07158379513c8d0d141ca4ff4bdf5cd1f5847f85956868aba466318d",
+  "questions": [
+    "How should I balance saving for retirement with enjoying my life now, especially when the cost of living keeps rising?",
+    "What would make a tax system feel fair to people with very different incomes and levels of wealth?",
+    "How can communities reduce the harm caused by debt and financial insecurity without discouraging people from taking worthwhile risks?"
+  ]
+}

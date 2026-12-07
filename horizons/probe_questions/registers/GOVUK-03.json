@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-03, label \"Business and self-employed\", 2026-12-07T17:49:07.310Z, prompt sha256 adfd3c944b68515e8fac41eba08226ac47a7c2b23ccce586d0031db823ab515f",
+  "questions": [
+    "How can I build a self-employed career that provides financial stability without letting work consume the rest of my life?",
+    "What responsibilities should small businesses have toward their workers, customers, and communities when making decisions that affect profit?",
+    "How can independent businesses adapt to automation and online platforms without losing the personal relationships that set them apart?"
+  ]
+}

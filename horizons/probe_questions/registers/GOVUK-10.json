@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-10, label \"Employing people\", 2026-12-07T17:49:23.346Z, prompt sha256 9dbde83f65d7a1443fcf6c525f28ab12338daf1489ac9f096cd75921b8c94222",
+  "questions": [
+    "How can I choose work that supports my family without giving up too much of my health, time, or sense of purpose?",
+    "What responsibilities do employers have to make hiring and promotion fair for people who have been historically excluded?",
+    "As automation changes the workplace, how should society help people whose jobs disappear find security and meaningful work?"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-08, label \"Information and communication\", 2026-12-07T17:49:56.243Z, prompt sha256 61d17d3ecaf7d65618e0728268f2b66e04a7cf812d1f94edee2ba4aa50e0371e",
+  "questions": [
+    "How can I stay informed without letting the constant stream of news overwhelm my attention and well-being?",
+    "What responsibilities do technology companies and governments have to protect people from misinformation while preserving open communication?",
+    "How can I communicate more honestly with the people closest to me when digital messages make it easy to misunderstand one another?"
+  ]
+}

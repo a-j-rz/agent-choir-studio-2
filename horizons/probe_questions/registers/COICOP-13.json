@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-13, label \"Personal care, social protection and miscellaneous goods and services\", 2026-12-07T17:50:07.258Z, prompt sha256 27cbff4bfda6bb95705442a89a9bebc20a3923472aa6bbf78da4c85403daeb75",
+  "questions": [
+    "How can I balance spending on personal care and wellness with saving for emergencies and long-term security?",
+    "What kinds of social support should communities provide to adults who are isolated, aging, or unable to afford essential services?",
+    "How should governments regulate personal data and consumer services while keeping them accessible and affordable for everyone?"
+  ]
+}

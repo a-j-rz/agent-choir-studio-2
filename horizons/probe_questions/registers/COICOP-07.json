@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-07, label \"Transport\", 2026-12-07T17:49:54.088Z, prompt sha256 82b4e7e96d712afcd078d0b1cab863002b4020fe6412a47205e3aedd97261d35",
+  "questions": [
+    "How should I balance the convenience of driving with the climate impact of my daily commute?",
+    "What would it take to make public transport reliable, safe, and affordable for people in every neighborhood?",
+    "How might emerging technologies such as autonomous vehicles reshape jobs, cities, and our sense of independence?"
+  ]
+}

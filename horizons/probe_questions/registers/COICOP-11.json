@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-11, label \"Restaurants and accommodation services\", 2026-12-07T17:50:02.441Z, prompt sha256 eca189f9af1bc8a4c961cb2772f94f6d009186dd571a1fb77f5d51c9f20926fa",
+  "questions": [
+    "How can I choose restaurants and places to stay that fit my budget without compromising too much on comfort or quality?",
+    "What responsibilities should restaurants and accommodation providers have toward the workers who make their services possible?",
+    "How can the hospitality industry reduce its environmental impact while still welcoming travelers and serving local communities?"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-09, label \"Recreation, sport and culture\", 2026-12-07T17:49:58.314Z, prompt sha256 7dadc04100ebbc8c50edf176f9606965fb3585830f384f2e1e71e82ce43319e2",
+  "questions": [
+    "How can I make more room for recreation and play in a life crowded by work and responsibilities?",
+    "What can communities do to make sports and cultural activities welcoming and affordable for people of all ages and backgrounds?",
+    "As digital entertainment grows, how might we preserve the shared experiences of live sport, music, and the arts?"
+  ]
+}

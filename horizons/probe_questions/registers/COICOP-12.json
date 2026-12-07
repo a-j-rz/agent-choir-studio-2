@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-12, label \"Insurance and financial services\", 2026-12-07T17:50:05.099Z, prompt sha256 58e5c79542faf29bce99189cbbfceffc0043a8438a9d5af690e4882bfe834e1b",
+  "questions": [
+    "How can I choose insurance coverage that protects my family without paying for more than we need?",
+    "What should financial institutions do to make insurance and banking services fairer and easier to understand?",
+    "How might climate change reshape the cost and availability of insurance in the places people live?"
+  ]
+}

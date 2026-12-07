@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-01, label \"Food and non-alcoholic beverages\", 2026-12-07T17:49:40.107Z, prompt sha256 c13b306f7cc1908a56934427e02fcb8b87945824ea4803a415fcf80a32bd70d7",
+  "questions": [
+    "How can I build a nourishing everyday diet that fits my budget, schedule, and cultural preferences?",
+    "What changes to food production and consumption would meaningfully reduce environmental harm without making healthy food less affordable?",
+    "How can communities preserve food traditions while welcoming new ingredients and changing dietary needs?"
+  ]
+}

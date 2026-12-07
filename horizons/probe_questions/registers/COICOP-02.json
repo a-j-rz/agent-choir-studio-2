@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-02, label \"Alcoholic beverages, tobacco and narcotics\", 2026-12-07T17:49:42.104Z, prompt sha256 98379495f9b6cb2425ef6851504045147d4ae30314bfca709f8e4e22b1c08544",
+  "questions": [
+    "How can I tell whether my drinking is affecting my health or relationships before it becomes a serious problem?",
+    "What policies best reduce the harm caused by tobacco and narcotics without worsening stigma or inequality?",
+    "How should communities balance personal freedom with public safety when deciding how to regulate alcohol and other drugs?"
+  ]
+}

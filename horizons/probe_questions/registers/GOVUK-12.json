@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-12, label \"Housing and local services\", 2026-12-07T17:49:27.549Z, prompt sha256 325cb7b775234898d2b4052cadfa849156f68037791fdcb1bf588c0c312ad527",
+  "questions": [
+    "How can I decide whether to keep renting, buy a home, or move somewhere more affordable without sacrificing stability and community?",
+    "What would it take for cities to make safe, affordable housing available to everyone who needs it?",
+    "How can local services such as transit, childcare, and health care be improved so people in every neighborhood can reach them easily?"
+  ]
+}

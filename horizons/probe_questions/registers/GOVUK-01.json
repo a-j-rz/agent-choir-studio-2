@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-01, label \"Benefits\", 2026-12-07T17:48:59.964Z, prompt sha256 6e88c02510e4a7f6a340e2ff14c429aa602285b29b3229486f9bcc16516f07ce",
+  "questions": [
+    "How can I tell whether the benefits I receive at work are genuinely improving my well-being or simply keeping me from seeking a better fit?",
+    "What benefits should society guarantee to everyone as technology reshapes work and everyday life?",
+    "How can I weigh the immediate benefits of convenience against the long-term costs to my health, relationships, or the environment?"
+  ]
+}

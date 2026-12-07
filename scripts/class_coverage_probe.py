@@ -67,9 +67,11 @@ def classified(items, index):
              **hcp.classify_tree(item["term"], index)} for item in items]
 
 
-async def body(trace, items, lineages):
+async def body(trace, items, lineages, cap=MAX_CALLS):
+    """The run: every planned question answered and extracted, counted against `cap`, the cap of
+    the plan it runs (MAX_CALLS for a class run, REGISTER_MAX_CALLS for a register run)."""
     index = hcp.tree_index(lineages)
-    call = hcp.BuilderCalls(trace, max_calls=MAX_CALLS)
+    call = hcp.BuilderCalls(trace, max_calls=cap)
     records = []
     for letter, number, question, *tag in items:
         answer, extraction, extra = await hcp.answer_and_extract(call, trace, question, 1,
@@ -214,9 +216,9 @@ def line(event):
     return f"#{event.seq:<3} {event.type:<28} {event.role:<8} {detail}"
 
 
-async def run(items, lineages, out=print):
+async def run(items, lineages, out=print, cap=MAX_CALLS):
     events = []
-    async for event in relay(partial(body, items=items, lineages=lineages),
+    async for event in relay(partial(body, items=items, lineages=lineages, cap=cap),
                              "class coverage probe", render=lambda e: e):
         out(line(event))
         events.append(event)
@@ -231,7 +233,8 @@ async def main(letters, registers=False):
         return 1
     events = []
     try:
-        events = await run(items, tree_lineages())
+        events = await run(items, tree_lineages(),
+                           cap=REGISTER_MAX_CALLS if registers else MAX_CALLS)
     except Exception as error:
         print(f"RUN FAILED: {error!r}")
     if not events:
@@ -346,6 +349,40 @@ def register_cases(lineages):
         fits = len(plan_registers(many[:29], root=root, split_path=root / "split30.json"))
         failures += _case("(8) the cap refuses a plan needing more than 174 calls",
                           refused and fits == 87, f"30 strata refused: {refused}; 29 plan {fits}")
+
+        # (9) the run counts against its plan's cap: a register run needing 120 calls (over round
+        # 1's 114) completes; a run needing 12 calls under a cap of 10 stops at 10.
+        big = plan_registers(many[:20], root=root, split_path=root / "split30.json")
+        small = plan_registers(many[:6], root=root, split_path=root / "split30.json")
+        seen_big, seen_small, original = [], [], hcp.call_model
+
+        def capped_run(items, cap, seen):
+            """Run a plan through the relay with the given cap; the events, even if it stops."""
+            events = []
+
+            async def go():
+                async for event in relay(partial(body, items=items, lineages=lineages, cap=cap),
+                                         "class coverage probe (selftest cap)",
+                                         render=lambda e: e):
+                    events.append(event)
+            hcp.call_model = scripted(seen)
+            try:
+                asyncio.run(go())
+            except hcp.ProbeStopped:
+                pass
+            return events
+        try:
+            big_events = capped_run(big, REGISTER_MAX_CALLS, seen_big)
+            small_events = capped_run(small, 10, seen_small)
+        finally:
+            hcp.call_model = original
+        stops = [e.payload for e in small_events if e.type == "coverage_stopped"]
+        ok = (big_events[-1].type == "run_complete" and len(seen_big) == 120
+              and len(seen_small) == 10 and stops == [{"reason": "call cap", "calls": 10}]
+              and small_events[-1].type == "run_failed")
+        failures += _case("(9) a run counts against its plan's cap: 120 register calls complete; "
+                          "a cap of 10 stops at 10", ok,
+                          f"register run {len(seen_big)} calls, capped run {len(seen_small)}")
     return failures
 
 

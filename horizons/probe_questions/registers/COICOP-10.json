@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-10, label \"Education services\", 2026-12-07T17:50:00.422Z, prompt sha256 9b7e1aaee4b88353d1626f608a44a9f9e51709d20c8c1cdd5dc3c21a70263d3f",
+  "questions": [
+    "How can I choose education services that will help me change careers without taking on unmanageable debt?",
+    "What should schools and communities do to ensure that children in underserved areas have access to high-quality education services?",
+    "How can education services adapt to artificial intelligence while helping learners develop skills that remain valuable?"
+  ]
+}

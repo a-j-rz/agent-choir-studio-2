@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-03, label \"Clothing and footwear\", 2026-12-07T17:49:45.179Z, prompt sha256 30b5927a5248819ad2216a5ffad80dfe7bcdb964348d902577b7b1d9d45fb4db",
+  "questions": [
+    "How can I build a wardrobe that fits my life without letting fashion trends dictate who I am?",
+    "What responsibilities do clothing brands and shoppers have for the working conditions behind the clothes and shoes we buy?",
+    "How might clothing and footwear help preserve cultural traditions while adapting to a changing world?"
+  ]
+}

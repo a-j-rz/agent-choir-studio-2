@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-02, label \"Births, deaths, marriages and care\", 2026-12-07T17:49:03.892Z, prompt sha256 321f5cabe3e66a6379d3020fbc1685561f5f74de69dc332c4345c08d27a46e73",
+  "questions": [
+    "How can I decide whether to have a child when the future feels uncertain and the choice affects more than just me?",
+    "What should communities do to ensure that everyone can receive dignified care as they age or become ill?",
+    "How should society rethink marriage and other forms of commitment as people’s lives and relationships change?"
+  ]
+}

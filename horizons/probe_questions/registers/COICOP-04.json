@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-04, label \"Housing, water, electricity, gas and other fuels\", 2026-12-07T17:49:47.488Z, prompt sha256 0e3b662a203b4da943be53a7e2f04236494ec78b4a97938fd40e3f020b7a99be",
+  "questions": [
+    "How can I choose a home I can afford without sacrificing safety, stability, or access to the people and places that matter to me?",
+    "What should our community do to ensure everyone has reliable, clean water as droughts and infrastructure problems become more common?",
+    "How can governments make the shift to cleaner electricity and heating without leaving households that struggle with energy bills behind?"
+  ]
+}

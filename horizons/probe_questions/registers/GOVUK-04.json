@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-04, label \"Childcare and parenting\", 2026-12-07T17:49:09.394Z, prompt sha256 8e1c4ff24c543a6ec891e633238e4832186a0f367088527b18123e74209858eb",
+  "questions": [
+    "How can I decide whether to have children when childcare costs and the demands of work already feel overwhelming?",
+    "What would it take for society to make high-quality childcare affordable and accessible to every family?",
+    "How can parents help children build a healthy relationship with technology without turning every screen-time decision into a battle?"
+  ]
+}

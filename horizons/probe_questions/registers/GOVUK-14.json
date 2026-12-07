@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-14, label \"Passports, travel and living abroad\", 2026-12-07T17:49:32.306Z, prompt sha256 a1f459bcd5e0563c12464e2bd1dff3251e2825e6fbfc7fc8958bdfd0c3e13255",
+  "questions": [
+    "How can I decide whether moving abroad would deepen my sense of belonging or make me feel more disconnected from home?",
+    "What responsibilities do travelers from wealthy countries have toward the communities and environments they visit?",
+    "How might passport privilege shape who gets to seek safety, opportunity, or a fresh start across borders?"
+  ]
+}

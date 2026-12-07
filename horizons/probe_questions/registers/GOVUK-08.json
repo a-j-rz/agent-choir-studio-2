@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-08, label \"Driving and transport\", 2026-12-07T17:49:18.497Z, prompt sha256 b66c6b5cc1f780bb06f13754b33e0d8e43a08c4846d934a81735e0f454f747e9",
+  "questions": [
+    "How can I decide whether owning a car still makes sense for my finances, lifestyle, and community?",
+    "What should cities prioritize to make streets safer for pedestrians, cyclists, drivers, and public-transport users?",
+    "How can we reduce transport emissions without leaving rural residents and people with disabilities behind?"
+  ]
+}

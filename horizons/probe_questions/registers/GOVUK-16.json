@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum GOVUK-16, label \"Working, jobs and pensions\", 2026-12-07T17:49:38.186Z, prompt sha256 82ad43f82d1976c720aad248afdbadb0ad9e4418eff39fadc0874caf813b06a3",
+  "questions": [
+    "How can I choose work that supports my well-being and values without sacrificing financial security?",
+    "What should governments and employers do to ensure people in insecure jobs can build a dignified retirement?",
+    "As automation reshapes the workplace, how can society share its benefits while preserving meaningful work and livelihoods?"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_register_questions.py, one blind builder call, stratum COICOP-05, label \"Furnishings, household equipment and routine household maintenance\", 2026-12-07T17:49:49.899Z, prompt sha256 0ce07a97f457468937d01864425a95646b3c1135dc2e13d2c092fad5cb5d13e6",
+  "questions": [
+    "How can I furnish my home affordably without contributing to disposable furniture and excessive waste?",
+    "As smart appliances become more common, what household equipment is genuinely worth the cost and complexity?",
+    "How can households share routine maintenance fairly when people have different abilities, schedules, and standards of cleanliness?"
+  ]
+}
