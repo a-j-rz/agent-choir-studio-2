@@ -1,0 +1,137 @@
+{
+  "schema_version": "1",
+  "lineage_id": "religious_pluralism",
+  "label": "Religious toleration and pluralism",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "religious_pluralism.toleration_edict",
+      "label": "Toleration of religions by the ruler",
+      "summary": "Rulers grant every religion the freedom to worship.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 313,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Edict of Milan"
+      ],
+      "markers": [
+        "freedom of worship granted"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Lactantius, De mortibus persecutorum 48 (the 'Edict of Milan', 313)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "religious_pluralism.toleration",
+      "label": "Religious toleration",
+      "summary": "Toleration of differing religions is argued for as a principle and made law.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1689,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "religious_pluralism.toleration_edict"
+      ],
+      "terms": [
+        "religious toleration",
+        "Toleration Act",
+        "letter concerning toleration"
+      ],
+      "markers": [
+        "the magistrate should tolerate dissent"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "John Locke, A Letter Concerning Toleration (1689); Toleration Act 1689",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "religious_pluralism.interfaith",
+      "label": "Interfaith dialogue",
+      "summary": "Representatives of different religions meet to speak together as equals.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1893,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "religious_pluralism.toleration"
+      ],
+      "terms": [
+        "interfaith",
+        "interreligious",
+        "Parliament of Religions"
+      ],
+      "markers": [
+        "religions in dialogue"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "World's Parliament of Religions, Chicago, 1893",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "religious_pluralism.pluralism",
+      "label": "Religious pluralism",
+      "summary": "Many religions are held to be valid paths, and churches seek unity in ecumenism.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1965,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "religious_pluralism.interfaith"
+      ],
+      "terms": [
+        "religious pluralism",
+        "ecumenical movement"
+      ],
+      "markers": [
+        "many faiths in one public life"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "World Council of Churches, Amsterdam, 1948; John Hick, God and the Universe of Faiths (1973)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": "1",
+  "lineage_id": "gender",
+  "label": "Gender as distinct from sex",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "gender.artificial_nature",
+      "label": "Women's 'nature' as made by custom",
+      "summary": "What is called the nature of women is argued to be the product of custom and education.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1869,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "character of the sexes made by society"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "John Stuart Mill, The Subjection of Women (1869), ch. I",
+          "note": "'an eminently artificial thing'; Mary Wollstonecraft (1792) before him."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "gender.gender_role",
+      "label": "Gender role",
+      "summary": "Behaviour expected of each sex is named a gender role, distinct from biological sex.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1955,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "gender.artificial_nature"
+      ],
+      "terms": [
+        "gender role",
+        "gender roles"
+      ],
+      "markers": [
+        "sex distinguished from the social role"
+      ],
+      "hazards": [
+        "Bare 'gender' is a grammatical and archaic word ('the general gender'); not used as a term."
+      ],
+      "sources": [
+        {
+          "citation": "John Money, Bull. Johns Hopkins Hosp. 97 (1955)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "gender.gender_identity",
+      "label": "Gender identity and gender studies",
+      "summary": "Gender is studied as a social category, and a person's own sense of their gender is named.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1972,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "gender.gender_role"
+      ],
+      "terms": [
+        "gender identity",
+        "gender studies"
+      ],
+      "markers": [
+        "gender as an analytical category"
+      ],
+      "hazards": [
+        "'gendered' left out: it stems to bare 'gender'."
+      ],
+      "sources": [
+        {
+          "citation": "Ann Oakley, Sex, Gender and Society (1972); Robert Stoller, Sex and Gender (1968)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

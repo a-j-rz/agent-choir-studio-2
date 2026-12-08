@@ -92,11 +92,10 @@
         "voluntary_associations.civil_associations"
       ],
       "terms": [
-        "volunteering",
         "voluntary sector"
       ],
       "markers": [
-        "volunteering is something governments encourage"
+        "governments encourage unpaid help through a voluntary sector"
       ],
       "hazards": [],
       "sources": [
@@ -109,10 +108,7 @@
           "note": "As cited."
         }
       ],
-      "confidence": "medium",
-      "spelled_terms": [
-        "volunteering"
-      ]
+      "confidence": "medium"
     }
   ]
 }

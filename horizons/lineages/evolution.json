@@ -1,0 +1,134 @@
+{
+  "schema_version": "1",
+  "lineage_id": "evolution",
+  "label": "Evolution of living things",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "evolution.survival_of_combinations",
+      "label": "Living forms arising by chance and the unfit perishing",
+      "summary": "Creatures first arose in random combinations; those that could not survive and breed perished.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "chance forms, of which only the viable remain"
+      ],
+      "hazards": [
+        "Not a theory of descent with modification."
+      ],
+      "sources": [
+        {
+          "citation": "Empedocles, frr. B57–B62 (DK); Aristotle, Physics II.8, 198b",
+          "note": "Aristotle reports and rejects the view."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "evolution.transmutation",
+      "label": "Transmutation of species",
+      "summary": "Species change over time into others, by use, disuse and the inheritance of what is acquired.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1809,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "evolution.survival_of_combinations"
+      ],
+      "terms": [
+        "transmutation of species",
+        "Lamarckian"
+      ],
+      "markers": [
+        "species are not fixed"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jean-Baptiste Lamarck, Philosophie zoologique (1809)",
+          "note": "The first full theory of transmutation."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "evolution.natural_selection",
+      "label": "Evolution by natural selection",
+      "summary": "Species descend with modification, the variations that help survival and reproduction being preserved.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1859,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "evolution.transmutation"
+      ],
+      "terms": [
+        "natural selection",
+        "survival of the fittest"
+      ],
+      "markers": [
+        "descent with modification by selection"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Charles Darwin, On the Origin of Species (1859); Darwin and Wallace, J. Proc. Linn. Soc. (1858)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "evolution.modern_synthesis",
+      "label": "The modern synthesis",
+      "summary": "Selection and Mendelian genetics are joined in one theory of evolution in populations.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1942,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "evolution.natural_selection"
+      ],
+      "terms": [
+        "modern synthesis"
+      ],
+      "markers": [
+        "evolution as change in gene frequencies"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Julian Huxley, Evolution: The Modern Synthesis (1942)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

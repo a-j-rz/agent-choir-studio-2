@@ -90,6 +90,38 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "internet.content_moderation",
+      "label": "Content moderation and online safety",
+      "summary": "Platforms remove harmful posts and laws impose duties to keep users safe online.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1996,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "internet.platforms"
+      ],
+      "terms": [
+        "content moderation",
+        "content moderator",
+        "online safety",
+        "online harms"
+      ],
+      "markers": [
+        "platforms policing what users post"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Communications Decency Act 1996 (US), s. 230",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

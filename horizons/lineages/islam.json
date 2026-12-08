@@ -1,0 +1,92 @@
+{
+  "schema_version": "1",
+  "lineage_id": "islam",
+  "label": "Islam",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "islam.islam",
+      "label": "Islam",
+      "summary": "The religion revealed to Muhammad, Islam, with its scripture, the Qur'an, and its places of prayer.",
+      "available_in": [
+        {
+          "tradition": "islamic-golden-age",
+          "from": 750,
+          "precision": "circa"
+        },
+        {
+          "tradition": "latin-medieval",
+          "from": 1143,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Islam",
+        "Islamic",
+        "Muslim",
+        "Muslims",
+        "Moslem",
+        "Mahometan",
+        "Mohammedan",
+        "Koran",
+        "Qur'an",
+        "mosque",
+        "mosques"
+      ],
+      "markers": [
+        "submission to God through Muhammad's revelation"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "The Hijra, 622; Robert of Ketton, Lex Mahumet pseudoprophete (Latin Qur'an, 1143)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "islam.political_islam",
+      "label": "Islam as a political programme",
+      "summary": "Movements make Islam the basis of a political order to be built in the modern state.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1928,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "islam.islam"
+      ],
+      "terms": [
+        "Islamist",
+        "Islamists"
+      ],
+      "markers": [
+        "Islam as a political ideology"
+      ],
+      "hazards": [
+        "'Islamism' left out: it stems to bare 'Islam'."
+      ],
+      "sources": [
+        {
+          "citation": "Hasan al-Banna, foundation of the Muslim Brotherhood, Ismailia, 1928",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

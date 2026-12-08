@@ -1,0 +1,144 @@
+{
+  "schema_version": "1",
+  "lineage_id": "genetics",
+  "label": "Heredity and genetics",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "genetics.seed_from_both_parents",
+      "label": "Inheritance through seed from both parents",
+      "summary": "Offspring resemble parents because seed from both, drawn from the whole body, mingles.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -400,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "children resemble both parents through their seed"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hippocratic, On Generation 8; Aristotle, Generation of Animals I.17–18 (critique)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "genetics.mendelian",
+      "label": "Laws of inheritance",
+      "summary": "Characters pass to offspring as discrete units, dominant or recessive, in fixed ratios.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1866,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "genetics.seed_from_both_parents"
+      ],
+      "terms": [
+        "Mendelian",
+        "Mendel's laws",
+        "Mendelism"
+      ],
+      "markers": [
+        "inheritance in ratios of discrete factors"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Gregor Mendel, 'Versuche über Pflanzen-Hybriden', Verh. naturf. Ver. Brünn 4 (1866)",
+          "note": "Rediscovered 1900."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "genetics.gene",
+      "label": "The gene and the science of genetics",
+      "summary": "Heredity is studied as a science, genetics, whose units are genes on chromosomes.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1909,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "genetics.mendelian"
+      ],
+      "terms": [
+        "gene",
+        "genes",
+        "genetics",
+        "chromosome theory"
+      ],
+      "markers": [
+        "heredity carried by genes"
+      ],
+      "hazards": [
+        "'genetics' is spelled (O18): it stems to genet, which Darwin's 'genetic' shares."
+      ],
+      "sources": [
+        {
+          "citation": "Wilhelm Johannsen, Elemente der exakten Erblichkeitslehre (1909); William Bateson, 'genetics' (1905)",
+          "note": ""
+        }
+      ],
+      "confidence": "high",
+      "spelled_terms": [
+        "genetics"
+      ]
+    },
+    {
+      "sense_id": "genetics.dna",
+      "label": "DNA as the material of heredity",
+      "summary": "Genes are sequences in DNA, a double helix that copies itself.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1953,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "genetics.gene"
+      ],
+      "terms": [
+        "DNA",
+        "double helix"
+      ],
+      "spelled_terms": [
+        "DNA"
+      ],
+      "markers": [
+        "the genetic code written in a molecule"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "J. D. Watson and F. H. C. Crick, Nature 171 (1953) 737",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

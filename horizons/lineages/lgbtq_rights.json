@@ -1,0 +1,139 @@
+{
+  "schema_version": "1",
+  "lineage_id": "lgbtq_rights",
+  "label": "Homosexuality and LGBTQ rights",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "lgbtq_rights.homosexuality",
+      "label": "Homosexuality as a category of person",
+      "summary": "Same-sex desire is named as a kind of person, the homosexual.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1869,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "homosexual",
+        "homosexuality"
+      ],
+      "markers": [
+        "a person defined by same-sex desire"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Karl Maria Kertbeny, 1869 (coined 'Homosexualität')",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "lgbtq_rights.homophile",
+      "label": "Campaigns for homosexual rights",
+      "summary": "Organised campaigns seek the repeal of laws against homosexuality.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1897,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "lgbtq_rights.homosexuality"
+      ],
+      "terms": [],
+      "markers": [
+        "a movement for legal reform"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Magnus Hirschfeld, Wissenschaftlich-humanitäres Komitee, Berlin, 1897",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "lgbtq_rights.gay_liberation",
+      "label": "Gay liberation",
+      "summary": "Gay people organise openly for liberation and equal rights.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1969,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "lgbtq_rights.homophile"
+      ],
+      "terms": [
+        "gay rights",
+        "gay liberation"
+      ],
+      "markers": [
+        "coming out as a political act"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Stonewall uprising, New York, June 1969",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "lgbtq_rights.equality",
+      "label": "Legal equality for LGBTQ people",
+      "summary": "Same-sex couples marry and LGBTQ people are included as equals in law and community.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2001,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "lgbtq_rights.gay_liberation"
+      ],
+      "terms": [
+        "same-sex marriage",
+        "LGBT",
+        "LGBTQ",
+        "LGBTQ inclusion"
+      ],
+      "spelled_terms": [
+        "LGBT",
+        "LGBTQ"
+      ],
+      "markers": [
+        "equal marriage"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Netherlands, same-sex marriage in force 1 April 2001",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": "1",
+  "lineage_id": "prejudice_and_discrimination",
+  "label": "Prejudice and discrimination",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "prejudice_and_discrimination.antisemitism",
+      "label": "Hatred of a people named as an ideology",
+      "summary": "Hostility to Jews is given a name, antisemitism, and organised as a political movement.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1879,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "antisemitism",
+        "anti-Semitism",
+        "antisemitic",
+        "anti-Semitic"
+      ],
+      "markers": [
+        "a people hated as a race, under a name"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Wilhelm Marr, Antisemiten-Liga, Berlin, 1879",
+          "note": "The word's first political use."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "prejudice_and_discrimination.anti_discrimination_law",
+      "label": "Discrimination outlawed",
+      "summary": "Unequal treatment by race, sex, religion or origin is made unlawful in work and public life.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1964,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "prejudice_and_discrimination.antisemitism"
+      ],
+      "terms": [
+        "anti-discrimination",
+        "anti-discrimination law",
+        "discrimination law"
+      ],
+      "markers": [
+        "unequal treatment of a group made a legal wrong"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Civil Rights Act 1964 (US), Title VII; ICERD (1965)",
+          "note": "Statutory and treaty bans on discrimination."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "prejudice_and_discrimination.islamophobia",
+      "label": "Hostility to Muslims named",
+      "summary": "Prejudice against Muslims and Islam is named and studied as a distinct hostility.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1997,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "prejudice_and_discrimination.anti_discrimination_law"
+      ],
+      "terms": [
+        "Islamophobia",
+        "Islamophobic"
+      ],
+      "markers": [
+        "fear and hostility toward Islam as a social prejudice"
+      ],
+      "hazards": [
+        "French 'islamophobie' is attested c. 1910."
+      ],
+      "sources": [
+        {
+          "citation": "Runnymede Trust, Islamophobia: A Challenge for Us All (1997)",
+          "note": "Fixed the term in English public use."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

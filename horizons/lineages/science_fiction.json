@@ -1,0 +1,138 @@
+{
+  "schema_version": "1",
+  "lineage_id": "science_fiction",
+  "label": "Imagined journeys and science fiction",
+  "lcc_class": "P",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "science_fiction.fantastic_voyage",
+      "label": "A fantastic voyage beyond the earth (imagined)",
+      "summary": "A satirical tale imagines a voyage to the moon and its inhabitants.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 160,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "voyage to the moon"
+      ],
+      "markers": [
+        "travel to other worlds as fiction"
+      ],
+      "hazards": [
+        "Imagined, not realised."
+      ],
+      "sources": [
+        {
+          "citation": "Lucian of Samosata, A True Story (Verae Historiae) I.9–29",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "science_fiction.scientific_dream",
+      "label": "Other worlds imagined through science (imagined)",
+      "summary": "Fiction pictures other worlds and voyages using astronomy and natural philosophy.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1634,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "science_fiction.fantastic_voyage"
+      ],
+      "terms": [],
+      "markers": [
+        "a moon described by astronomy"
+      ],
+      "hazards": [
+        "Imagined, not realised."
+      ],
+      "sources": [
+        {
+          "citation": "Johannes Kepler, Somnium (1634); Francis Godwin, The Man in the Moone (1638)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "science_fiction.scientific_romance",
+      "label": "Scientific romance (imagined)",
+      "summary": "Novels build voyages, machines and futures on contemporary science: a gun to the moon, a machine to travel in time.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1886,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "science_fiction.scientific_dream"
+      ],
+      "terms": [
+        "scientific romance"
+      ],
+      "markers": [
+        "fiction that extrapolates science"
+      ],
+      "hazards": [
+        "Imagined, not realised."
+      ],
+      "sources": [
+        {
+          "citation": "Jules Verne, De la Terre à la Lune (1865); H. G. Wells, The Time Machine (1895)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "science_fiction.science_fiction",
+      "label": "Science fiction",
+      "summary": "A named genre imagines the consequences of science and technology for human life.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1929,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "science_fiction.scientific_romance"
+      ],
+      "terms": [
+        "science fiction",
+        "science-fiction",
+        "sci-fi"
+      ],
+      "markers": [
+        "the genre named"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hugo Gernsback, Science Wonder Stories (1929)",
+          "note": "'science fiction' as the genre's name."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

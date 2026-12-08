@@ -1,0 +1,108 @@
+{
+  "schema_version": "1",
+  "lineage_id": "rhetoric",
+  "label": "Rhetoric",
+  "lcc_class": "P",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "rhetoric.art",
+      "label": "Rhetoric as an art of persuasion",
+      "summary": "Persuasive speech is taught as an art with rules, for courts and assemblies.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -385,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "rhetoric",
+        "rhetorician",
+        "rhetoricians"
+      ],
+      "markers": [
+        "persuasion taught for a fee"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Gorgias at Athens, 427 BCE (Diodorus XII.53); Plato, Gorgias",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "rhetoric.three_proofs",
+      "label": "Three modes of proof",
+      "summary": "Persuasion works through the speaker's character, the hearer's emotion and the argument itself.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -335,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "rhetoric.art"
+      ],
+      "terms": [
+        "three modes of persuasion",
+        "artistic proofs"
+      ],
+      "markers": [
+        "character, emotion and argument as proofs"
+      ],
+      "hazards": [
+        "Bare ethos, pathos and logos are left out: ordinary words in translations of Plato."
+      ],
+      "sources": [
+        {
+          "citation": "Aristotle, Rhetoric I.2, 1356a",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "rhetoric.persuasion_research",
+      "label": "Persuasion studied empirically",
+      "summary": "Persuasion and political communication become fields of empirical study.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1953,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "rhetoric.three_proofs"
+      ],
+      "terms": [
+        "persuasion research"
+      ],
+      "markers": [
+        "attitude change measured"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Carl Hovland, Irving Janis and Harold Kelley, Communication and Persuasion (1953)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

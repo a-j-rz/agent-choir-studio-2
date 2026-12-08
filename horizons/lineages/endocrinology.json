@@ -1,0 +1,78 @@
+{
+  "schema_version": "1",
+  "lineage_id": "endocrinology",
+  "label": "Hormones and internal secretions",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "endocrinology.internal_secretion",
+      "label": "Internal secretion",
+      "summary": "Organs pour substances into the blood that act on the body elsewhere.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1855,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "internal secretion",
+        "internal secretions"
+      ],
+      "markers": [
+        "glands acting through the blood"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Claude Bernard, Leçons de physiologie expérimentale (1855)",
+          "note": "Coined 'sécrétion interne'; Berthold's testis experiments, 1849."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "endocrinology.hormone",
+      "label": "Hormones and endocrinology",
+      "summary": "Chemical messengers, hormones, made by endocrine glands regulate growth, sex and stress.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1905,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "endocrinology.internal_secretion"
+      ],
+      "terms": [
+        "hormone",
+        "hormones",
+        "endocrine",
+        "endocrinology"
+      ],
+      "markers": [
+        "chemical messengers in the blood"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ernest Starling, Croonian Lectures, Lancet (1905)",
+          "note": "Coined 'hormone'."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

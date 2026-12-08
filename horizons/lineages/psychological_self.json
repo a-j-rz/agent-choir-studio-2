@@ -41,6 +41,37 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "sense_id": "psychological_self.boundaries",
+      "label": "Personal boundaries",
+      "summary": "Limits a person sets on what others may ask or do are named boundaries, to be set and kept.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1986,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "psychological_self.self_help"
+      ],
+      "terms": [
+        "personal boundaries",
+        "interpersonal boundaries",
+        "healthy boundaries"
+      ],
+      "markers": [
+        "boundaries as limits in relationships"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Salvador Minuchin, Families and Family Therapy (1974)",
+          "note": "Popularised by Cloud and Townsend, Boundaries (1992)."
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

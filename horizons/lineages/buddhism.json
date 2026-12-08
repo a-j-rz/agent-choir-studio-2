@@ -1,0 +1,80 @@
+{
+  "schema_version": "1",
+  "lineage_id": "buddhism",
+  "label": "Buddhism",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "buddhism.indian_sages",
+      "label": "The Buddha known as an Indian sage",
+      "summary": "Greek-writing authors report Indian ascetics who follow one 'Boutta', honoured as a god.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 200,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Buddha"
+      ],
+      "spelled_terms": [
+        "Buddha"
+      ],
+      "markers": [
+        "the Buddha named"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Clement of Alexandria, Stromata I.15.71",
+          "note": "Megasthenes (c. 300 BCE) had described 'Sarmanes' without the name."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "buddhism.buddhism",
+      "label": "Buddhism as a religion",
+      "summary": "The Buddha's teaching of suffering, its cause and its end is known as a religion, Buddhism.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1844,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "buddhism.indian_sages"
+      ],
+      "terms": [
+        "Buddhism",
+        "Buddhist",
+        "Buddhists",
+        "four noble truths"
+      ],
+      "markers": [
+        "suffering, craving and release"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Eugène Burnouf, Introduction à l'histoire du Buddhisme indien (1844)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "1",
+  "lineage_id": "christianity",
+  "label": "Christianity",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "christianity.the_way",
+      "label": "Followers of Christ",
+      "summary": "Followers of Jesus, called Christians, gather in churches and read gospels and letters.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 50,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Christian",
+        "Christians",
+        "Christianity",
+        "Gospels"
+      ],
+      "markers": [
+        "salvation through Christ"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Paul, 1 Thessalonians (c. 50) and Romans (c. 57); Acts 11:26; Tacitus, Annals XV.44",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "christianity.confessions",
+      "label": "Protestant and Catholic confessions",
+      "summary": "Western Christianity divides into confessions, Protestant and Catholic, each with its creed.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1517,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "christianity.the_way"
+      ],
+      "terms": [
+        "Protestant",
+        "Protestants",
+        "Lutheran",
+        "Calvinist",
+        "Counter-Reformation"
+      ],
+      "markers": [
+        "Christians divided by confession"
+      ],
+      "hazards": [
+        "'Protestant(s)' spelled (O18): it stems to protest, which Plato's Meno uses."
+      ],
+      "sources": [
+        {
+          "citation": "Martin Luther, Ninety-five Theses (1517); Augsburg Confession (1530)",
+          "note": ""
+        }
+      ],
+      "confidence": "high",
+      "spelled_terms": [
+        "Protestant",
+        "Protestants"
+      ]
+    }
+  ]
+}

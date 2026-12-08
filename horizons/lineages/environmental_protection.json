@@ -137,6 +137,67 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "environmental_protection.conservation_biology",
+      "label": "Conservation biology",
+      "summary": "A science of saving species draws on genetics and ecology: breeding programmes, translocations, genetic diversity.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1980,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "environmental_protection.conservation"
+      ],
+      "terms": [
+        "conservation biology",
+        "wildlife translocation"
+      ],
+      "markers": [
+        "species saved by applied biology"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "M. E. Soulé and B. A. Wilcox, Conservation Biology: An Evolutionary-Ecological Perspective (1980)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "environmental_protection.light_and_noise_pollution",
+      "label": "Light and noise pollution",
+      "summary": "Artificial light and noise are recognised as pollution harming people and wildlife.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1973,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "environmental_protection.environmentalism"
+      ],
+      "terms": [
+        "light pollution",
+        "noise pollution",
+        "artificial light at night"
+      ],
+      "markers": [
+        "light and noise as pollutants"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "K. W. Riegel, 'Light pollution', Science 179 (1973) 1285",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

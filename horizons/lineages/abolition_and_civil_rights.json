@@ -1,0 +1,110 @@
+{
+  "schema_version": "1",
+  "lineage_id": "abolition_and_civil_rights",
+  "label": "Abolition and civil rights",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "abolition_and_civil_rights.antislavery",
+      "label": "An organised movement to abolish slavery",
+      "summary": "Societies campaign, by petition and print, to end the slave trade and then slavery itself.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1787,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "abolitionist",
+        "abolitionists",
+        "abolition of slavery",
+        "antislavery society",
+        "anti-slavery society"
+      ],
+      "markers": [
+        "slavery is a wrong to be ended by public campaign"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Society for Effecting the Abolition of the Slave Trade, founded London, 22 May 1787",
+          "note": "The first national abolition society in Britain."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "abolition_and_civil_rights.emancipation",
+      "label": "Legal emancipation of the enslaved",
+      "summary": "The state abolishes slavery by law and frees those held.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1833,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "abolition_and_civil_rights.antislavery"
+      ],
+      "terms": [
+        "Slavery Abolition Act",
+        "Emancipation Proclamation",
+        "emancipation of the slaves"
+      ],
+      "markers": [
+        "slavery ended by statute or proclamation"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Slavery Abolition Act 1833 (3 & 4 Will. IV c. 73)",
+          "note": "British imperial abolition; the US Emancipation Proclamation followed in 1863."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "abolition_and_civil_rights.civil_rights_movement",
+      "label": "The civil rights movement",
+      "summary": "A mass movement uses boycotts, marches and courts to end legal segregation and secure equal rights.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1955,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "abolition_and_civil_rights.emancipation"
+      ],
+      "terms": [
+        "civil rights movement",
+        "desegregation"
+      ],
+      "markers": [
+        "nonviolent mass protest against segregation laws"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Montgomery bus boycott, December 1955; Brown v. Board of Education, 1954",
+          "note": "Conventional start of the US movement."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

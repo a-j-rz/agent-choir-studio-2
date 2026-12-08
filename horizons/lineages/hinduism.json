@@ -1,0 +1,107 @@
+{
+  "schema_version": "1",
+  "lineage_id": "hinduism",
+  "label": "Hinduism",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "hinduism.brahmans",
+      "label": "Brahmans and gymnosophists of India",
+      "summary": "Greek writers describe the philosophers of India, Brahmans and naked ascetics.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -300,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "gymnosophists",
+        "Brahmins"
+      ],
+      "markers": [
+        "the wise men of India"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Megasthenes, Indica (fr. in Strabo XV.1.59)",
+          "note": "Onesicritus (c. 326 BCE) earlier."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "hinduism.al_hind",
+      "label": "The religion of India described",
+      "summary": "An Arabic scholar describes Indian religion, philosophy and scripture at length.",
+      "available_in": [
+        {
+          "tradition": "islamic-golden-age",
+          "from": 1030,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "hinduism.brahmans"
+      ],
+      "terms": [],
+      "markers": [
+        "Indian doctrine set out from its books"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "al-Bīrūnī, Taḥqīq mā li-l-Hind (c. 1030)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "hinduism.hinduism",
+      "label": "Hinduism as a named religion",
+      "summary": "The religions of India are named Hinduism and known through translated scripture.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1816,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "hinduism.al_hind"
+      ],
+      "terms": [
+        "Hinduism",
+        "Hindu",
+        "Hindus",
+        "Bhagavad Gita"
+      ],
+      "markers": [
+        "the Gita and the Vedas as scripture"
+      ],
+      "hazards": [
+        "'yoga' and 'karma' later also secular."
+      ],
+      "sources": [
+        {
+          "citation": "Rammohun Roy, Translation of an Abridgment of the Vedant (1816); Charles Wilkins, Bhagvat-Geeta (1785)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

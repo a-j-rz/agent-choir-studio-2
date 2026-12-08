@@ -134,6 +134,35 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "public_opinion_and_media.public_sphere",
+      "label": "The public sphere",
+      "summary": "A space of public debate between private people and the state is theorised as the public sphere.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1962,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "public_opinion_and_media.public_opinion"
+      ],
+      "terms": [
+        "public sphere"
+      ],
+      "markers": [
+        "citizens' debate as a sphere of its own"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jürgen Habermas, Strukturwandel der Öffentlichkeit (1962)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
     }
   ]
 }

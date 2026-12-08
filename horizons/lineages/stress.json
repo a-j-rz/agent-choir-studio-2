@@ -105,6 +105,37 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "stress.resilience",
+      "label": "Psychological resilience",
+      "summary": "Some people recover well from adversity; this capacity, resilience, is studied and trained.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1982,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "stress.physiological"
+      ],
+      "terms": [
+        "psychological resilience",
+        "emotional resilience",
+        "resilience training"
+      ],
+      "markers": [
+        "bouncing back from adversity"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Emmy Werner, The Children of Kauai (1971); Norman Garmezy (1970s)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

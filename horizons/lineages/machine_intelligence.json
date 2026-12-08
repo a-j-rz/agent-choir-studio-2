@@ -104,6 +104,33 @@
       "confidence": "high"
     },
     {
+      "sense_id": "machine_intelligence.mechanical_consciousness",
+      "label": "Machines that might evolve consciousness (imagined)",
+      "summary": "A satire argues that machines may evolve, as species do, until they gain consciousness and rule.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1872,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "machines evolving minds"
+      ],
+      "hazards": [
+        "Imagined, not realised."
+      ],
+      "sources": [
+        {
+          "citation": "Samuel Butler, Erewhon (1872), chs. XXIII–XXV 'The Book of the Machines'; 'Darwin among the Machines', The Press, Christchurch, 13 June 1863",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "machine_intelligence.thinking_machines",
       "label": "Machines that might think (artificial intelligence)",
       "summary": "Whether a machine can think, judged by whether its conversation can be told from a person's; the field that set out to make machines simulate every feature of intelligence.",
@@ -198,7 +225,6 @@
         "LLMs",
         "generative AI",
         "AI-generated",
-        "AI-assisted",
         "deepfake"
       ],
       "markers": [

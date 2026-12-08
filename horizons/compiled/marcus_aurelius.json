@@ -59,6 +59,18 @@
     },
     {
       "lineages": [
+        "rhetoric"
+      ],
+      "stems": [
+        "artist",
+        "proof"
+      ],
+      "terms": [
+        "artistic proofs"
+      ]
+    },
+    {
+      "lineages": [
         "democratic_representation"
       ],
       "stems": [
@@ -197,6 +209,17 @@
     },
     {
       "lineages": [
+        "hinduism"
+      ],
+      "stems": [
+        "brahmin"
+      ],
+      "terms": [
+        "brahmins"
+      ]
+    },
+    {
+      "lineages": [
         "mutual_aid"
       ],
       "stems": [
@@ -239,6 +262,19 @@
       ],
       "terms": [
         "character"
+      ]
+    },
+    {
+      "lineages": [
+        "christianity"
+      ],
+      "stems": [
+        "christian"
+      ],
+      "terms": [
+        "christian",
+        "christianity",
+        "christians"
       ]
     },
     {
@@ -525,6 +561,17 @@
     },
     {
       "lineages": [
+        "christianity"
+      ],
+      "stems": [
+        "gospel"
+      ],
+      "terms": [
+        "gospels"
+      ]
+    },
+    {
+      "lineages": [
         "welfare_state"
       ],
       "stems": [
@@ -533,6 +580,17 @@
       ],
       "terms": [
         "grain dole"
+      ]
+    },
+    {
+      "lineages": [
+        "hinduism"
+      ],
+      "stems": [
+        "gymnosophist"
+      ],
+      "terms": [
+        "gymnosophists"
       ]
     },
     {
@@ -832,6 +890,17 @@
     },
     {
       "lineages": [
+        "aesthetics"
+      ],
+      "stems": [
+        "mimesi"
+      ],
+      "terms": [
+        "mimesis"
+      ]
+    },
+    {
+      "lineages": [
         "constitutional_government"
       ],
       "stems": [
@@ -1071,6 +1140,29 @@
     },
     {
       "lineages": [
+        "rhetoric"
+      ],
+      "stems": [
+        "rhetor"
+      ],
+      "terms": [
+        "rhetoric"
+      ]
+    },
+    {
+      "lineages": [
+        "rhetoric"
+      ],
+      "stems": [
+        "rhetorician"
+      ],
+      "terms": [
+        "rhetorician",
+        "rhetoricians"
+      ]
+    },
+    {
+      "lineages": [
         "public_opinion_and_media"
       ],
       "stems": [
@@ -1288,6 +1380,20 @@
     },
     {
       "lineages": [
+        "rhetoric"
+      ],
+      "stems": [
+        "three",
+        "mode",
+        "of",
+        "persuas"
+      ],
+      "terms": [
+        "three modes of persuasion"
+      ]
+    },
+    {
+      "lineages": [
         "war_and_security"
       ],
       "stems": [
@@ -1339,6 +1445,20 @@
       ],
       "terms": [
         "vote"
+      ]
+    },
+    {
+      "lineages": [
+        "science_fiction"
+      ],
+      "stems": [
+        "voyag",
+        "to",
+        "the",
+        "moon"
+      ],
+      "terms": [
+        "voyage to the moon"
       ]
     },
     {
@@ -1402,6 +1522,31 @@
     }
   ],
   "breach_stems": [
+    {
+      "lineages": [
+        "abolition_and_civil_rights"
+      ],
+      "stems": [
+        "abolit",
+        "of",
+        "slaveri"
+      ],
+      "terms": [
+        "abolition of slavery"
+      ]
+    },
+    {
+      "lineages": [
+        "abolition_and_civil_rights"
+      ],
+      "stems": [
+        "abolitionist"
+      ],
+      "terms": [
+        "abolitionist",
+        "abolitionists"
+      ]
+    },
     {
       "lineages": [
         "statistical_evidence"
@@ -1536,6 +1681,64 @@
     },
     {
       "lineages": [
+        "aesthetics"
+      ],
+      "stems": [
+        "aesthet"
+      ],
+      "terms": [
+        "aesthetics"
+      ]
+    },
+    {
+      "lineages": [
+        "aesthetics"
+      ],
+      "stems": [
+        "aesthet",
+        "judgement"
+      ],
+      "terms": [
+        "aesthetic judgement"
+      ]
+    },
+    {
+      "lineages": [
+        "aesthetics"
+      ],
+      "stems": [
+        "aesthet",
+        "judgment"
+      ],
+      "terms": [
+        "aesthetic judgment"
+      ]
+    },
+    {
+      "lineages": [
+        "secularism"
+      ],
+      "stems": [
+        "agnost"
+      ],
+      "terms": [
+        "agnostic",
+        "agnostics"
+      ]
+    },
+    {
+      "lineages": [
+        "secularism"
+      ],
+      "stems": [
+        "agnostic"
+      ],
+      "terms": [
+        "agnosticism"
+      ]
+    },
+    {
+      "lineages": [
         "agricultural_science"
       ],
       "stems": [
@@ -1579,18 +1782,6 @@
       ],
       "stems": [
         "ai",
-        "assist"
-      ],
-      "terms": [
-        "ai-assisted"
-      ]
-    },
-    {
-      "lineages": [
-        "machine_intelligence"
-      ],
-      "stems": [
-        "ai",
         "generat"
       ],
       "terms": [
@@ -1618,6 +1809,18 @@
       ],
       "terms": [
         "algorithmic bias"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "algorithm",
+        "feed"
+      ],
+      "terms": [
+        "algorithmic feed"
       ]
     },
     {
@@ -1683,6 +1886,7 @@
     },
     {
       "lineages": [
+        "prejudice_and_discrimination",
         "rights"
       ],
       "stems": [
@@ -1695,6 +1899,7 @@
     },
     {
       "lineages": [
+        "prejudice_and_discrimination",
         "rights"
       ],
       "stems": [
@@ -1708,6 +1913,32 @@
     },
     {
       "lineages": [
+        "prejudice_and_discrimination"
+      ],
+      "stems": [
+        "anti",
+        "semit"
+      ],
+      "terms": [
+        "anti-semitic",
+        "anti-semitism"
+      ]
+    },
+    {
+      "lineages": [
+        "abolition_and_civil_rights"
+      ],
+      "stems": [
+        "anti",
+        "slaveri",
+        "societi"
+      ],
+      "terms": [
+        "anti-slavery society"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -1715,6 +1946,30 @@
       ],
       "terms": [
         "antidepressant"
+      ]
+    },
+    {
+      "lineages": [
+        "prejudice_and_discrimination"
+      ],
+      "stems": [
+        "antisemit"
+      ],
+      "terms": [
+        "antisemitic",
+        "antisemitism"
+      ]
+    },
+    {
+      "lineages": [
+        "abolition_and_civil_rights"
+      ],
+      "stems": [
+        "antislaveri",
+        "societi"
+      ],
+      "terms": [
+        "antislavery society"
       ]
     },
     {
@@ -1869,6 +2124,20 @@
       ],
       "terms": [
         "artificial intelligence"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "artifici",
+        "light",
+        "at",
+        "night"
+      ],
+      "terms": [
+        "artificial light at night"
       ]
     },
     {
@@ -2210,6 +2479,18 @@
     },
     {
       "lineages": [
+        "hinduism"
+      ],
+      "stems": [
+        "bhagavad",
+        "gita"
+      ],
+      "terms": [
+        "bhagavad gita"
+      ]
+    },
+    {
+      "lineages": [
         "cycling"
       ],
       "stems": [
@@ -2376,6 +2657,43 @@
     },
     {
       "lineages": [
+        "buddhism"
+      ],
+      "spellings": [
+        "Buddha"
+      ],
+      "stems": [
+        "buddha"
+      ],
+      "terms": [
+        "buddha"
+      ]
+    },
+    {
+      "lineages": [
+        "buddhism"
+      ],
+      "stems": [
+        "buddhism"
+      ],
+      "terms": [
+        "buddhism"
+      ]
+    },
+    {
+      "lineages": [
+        "buddhism"
+      ],
+      "stems": [
+        "buddhist"
+      ],
+      "terms": [
+        "buddhist",
+        "buddhists"
+      ]
+    },
+    {
+      "lineages": [
         "addiction"
       ],
       "stems": [
@@ -2443,6 +2761,17 @@
       ],
       "terms": [
         "calculus of probabilities"
+      ]
+    },
+    {
+      "lineages": [
+        "christianity"
+      ],
+      "stems": [
+        "calvinist"
+      ],
+      "terms": [
+        "calvinist"
       ]
     },
     {
@@ -2679,6 +3008,18 @@
     },
     {
       "lineages": [
+        "genetics"
+      ],
+      "stems": [
+        "chromosom",
+        "theori"
+      ],
+      "terms": [
+        "chromosome theory"
+      ]
+    },
+    {
+      "lineages": [
         "waste"
       ],
       "stems": [
@@ -2736,6 +3077,19 @@
       ],
       "terms": [
         "civil rights act"
+      ]
+    },
+    {
+      "lineages": [
+        "abolition_and_civil_rights"
+      ],
+      "stems": [
+        "civil",
+        "right",
+        "movement"
+      ],
+      "terms": [
+        "civil rights movement"
       ]
     },
     {
@@ -2893,6 +3247,18 @@
       ],
       "terms": [
         "cognitive distortion"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "collabor",
+        "filter"
+      ],
+      "terms": [
+        "collaborative filtering"
       ]
     },
     {
@@ -3069,6 +3435,18 @@
       ],
       "stems": [
         "conserv",
+        "biolog"
+      ],
+      "terms": [
+        "conservation biology"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "conserv",
         "movement"
       ],
       "terms": [
@@ -3121,7 +3499,8 @@
         "moder"
       ],
       "terms": [
-        "content moderation"
+        "content moderation",
+        "content moderator"
       ]
     },
     {
@@ -3184,6 +3563,18 @@
       ],
       "terms": [
         "corporate social responsibility"
+      ]
+    },
+    {
+      "lineages": [
+        "christianity"
+      ],
+      "stems": [
+        "counter",
+        "reform"
+      ],
+      "terms": [
+        "counter-reformation"
       ]
     },
     {
@@ -3671,6 +4062,17 @@
     },
     {
       "lineages": [
+        "abolition_and_civil_rights"
+      ],
+      "stems": [
+        "desegreg"
+      ],
+      "terms": [
+        "desegregation"
+      ]
+    },
+    {
+      "lineages": [
         "nutrition"
       ],
       "stems": [
@@ -3891,6 +4293,18 @@
     },
     {
       "lineages": [
+        "prejudice_and_discrimination"
+      ],
+      "stems": [
+        "discrimin",
+        "law"
+      ],
+      "terms": [
+        "discrimination law"
+      ]
+    },
+    {
+      "lineages": [
         "hiring"
       ],
       "stems": [
@@ -3911,6 +4325,32 @@
       ],
       "terms": [
         "dividend"
+      ]
+    },
+    {
+      "lineages": [
+        "genetics"
+      ],
+      "spellings": [
+        "DNA"
+      ],
+      "stems": [
+        "dna"
+      ],
+      "terms": [
+        "dna"
+      ]
+    },
+    {
+      "lineages": [
+        "genetics"
+      ],
+      "stems": [
+        "doubl",
+        "helix"
+      ],
+      "terms": [
+        "double helix"
       ]
     },
     {
@@ -4108,6 +4548,31 @@
     },
     {
       "lineages": [
+        "religious_pluralism"
+      ],
+      "stems": [
+        "ecumen",
+        "movement"
+      ],
+      "terms": [
+        "ecumenical movement"
+      ]
+    },
+    {
+      "lineages": [
+        "religious_pluralism"
+      ],
+      "stems": [
+        "edict",
+        "of",
+        "milan"
+      ],
+      "terms": [
+        "edict of milan"
+      ]
+    },
+    {
+      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -4165,6 +4630,32 @@
       ],
       "terms": [
         "email"
+      ]
+    },
+    {
+      "lineages": [
+        "abolition_and_civil_rights"
+      ],
+      "stems": [
+        "emancip",
+        "of",
+        "the",
+        "slave"
+      ],
+      "terms": [
+        "emancipation of the slaves"
+      ]
+    },
+    {
+      "lineages": [
+        "abolition_and_civil_rights"
+      ],
+      "stems": [
+        "emancip",
+        "proclam"
+      ],
+      "terms": [
+        "emancipation proclamation"
       ]
     },
     {
@@ -4241,6 +4732,18 @@
     },
     {
       "lineages": [
+        "stress"
+      ],
+      "stems": [
+        "emot",
+        "resili"
+      ],
+      "terms": [
+        "emotional resilience"
+      ]
+    },
+    {
+      "lineages": [
         "psychology"
       ],
       "stems": [
@@ -4285,6 +4788,28 @@
       ],
       "terms": [
         "endangered language"
+      ]
+    },
+    {
+      "lineages": [
+        "endocrinology"
+      ],
+      "stems": [
+        "endocrin"
+      ],
+      "terms": [
+        "endocrine"
+      ]
+    },
+    {
+      "lineages": [
+        "endocrinology"
+      ],
+      "stems": [
+        "endocrinolog"
+      ],
+      "terms": [
+        "endocrinology"
       ]
     },
     {
@@ -4750,6 +5275,19 @@
     },
     {
       "lineages": [
+        "buddhism"
+      ],
+      "stems": [
+        "four",
+        "nobl",
+        "truth"
+      ],
+      "terms": [
+        "four noble truths"
+      ]
+    },
+    {
+      "lineages": [
         "public_opinion_and_media"
       ],
       "stems": [
@@ -4914,6 +5452,30 @@
     },
     {
       "lineages": [
+        "lgbtq_rights"
+      ],
+      "stems": [
+        "gay",
+        "liber"
+      ],
+      "terms": [
+        "gay liberation"
+      ]
+    },
+    {
+      "lineages": [
+        "lgbtq_rights"
+      ],
+      "stems": [
+        "gay",
+        "right"
+      ],
+      "terms": [
+        "gay rights"
+      ]
+    },
+    {
+      "lineages": [
         "the_economy"
       ],
       "stems": [
@@ -4936,6 +5498,55 @@
     },
     {
       "lineages": [
+        "gender"
+      ],
+      "stems": [
+        "gender",
+        "ident"
+      ],
+      "terms": [
+        "gender identity"
+      ]
+    },
+    {
+      "lineages": [
+        "gender"
+      ],
+      "stems": [
+        "gender",
+        "role"
+      ],
+      "terms": [
+        "gender role",
+        "gender roles"
+      ]
+    },
+    {
+      "lineages": [
+        "gender"
+      ],
+      "stems": [
+        "gender",
+        "studi"
+      ],
+      "terms": [
+        "gender studies"
+      ]
+    },
+    {
+      "lineages": [
+        "genetics"
+      ],
+      "stems": [
+        "gene"
+      ],
+      "terms": [
+        "gene",
+        "genes"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -4944,6 +5555,20 @@
       ],
       "terms": [
         "generative ai"
+      ]
+    },
+    {
+      "lineages": [
+        "genetics"
+      ],
+      "spellings": [
+        "genetics"
+      ],
+      "stems": [
+        "genet"
+      ],
+      "terms": [
+        "genetics"
       ]
     },
     {
@@ -5166,6 +5791,18 @@
     },
     {
       "lineages": [
+        "psychological_self"
+      ],
+      "stems": [
+        "healthi",
+        "boundari"
+      ],
+      "terms": [
+        "healthy boundaries"
+      ]
+    },
+    {
+      "lineages": [
         "global_warming"
       ],
       "stems": [
@@ -5266,6 +5903,39 @@
     },
     {
       "lineages": [
+        "hinduism"
+      ],
+      "stems": [
+        "hindu"
+      ],
+      "terms": [
+        "hindu"
+      ]
+    },
+    {
+      "lineages": [
+        "hinduism"
+      ],
+      "stems": [
+        "hinduism"
+      ],
+      "terms": [
+        "hinduism"
+      ]
+    },
+    {
+      "lineages": [
+        "hinduism"
+      ],
+      "stems": [
+        "hindus"
+      ],
+      "terms": [
+        "hindus"
+      ]
+    },
+    {
+      "lineages": [
         "heritage"
       ],
       "stems": [
@@ -5327,6 +5997,30 @@
       ],
       "terms": [
         "homelessness"
+      ]
+    },
+    {
+      "lineages": [
+        "lgbtq_rights"
+      ],
+      "stems": [
+        "homosexu"
+      ],
+      "terms": [
+        "homosexual",
+        "homosexuality"
+      ]
+    },
+    {
+      "lineages": [
+        "endocrinology"
+      ],
+      "stems": [
+        "hormon"
+      ],
+      "terms": [
+        "hormone",
+        "hormones"
       ]
     },
     {
@@ -5890,6 +6584,17 @@
     },
     {
       "lineages": [
+        "religious_pluralism"
+      ],
+      "stems": [
+        "interfaith"
+      ],
+      "terms": [
+        "interfaith"
+      ]
+    },
+    {
+      "lineages": [
         "internal_displacement"
       ],
       "stems": [
@@ -5899,6 +6604,19 @@
       "terms": [
         "internal displacement",
         "internally displaced"
+      ]
+    },
+    {
+      "lineages": [
+        "endocrinology"
+      ],
+      "stems": [
+        "internal",
+        "secret"
+      ],
+      "terms": [
+        "internal secretion",
+        "internal secretions"
       ]
     },
     {
@@ -5939,6 +6657,18 @@
     },
     {
       "lineages": [
+        "psychological_self"
+      ],
+      "stems": [
+        "interperson",
+        "boundari"
+      ],
+      "terms": [
+        "interpersonal boundaries"
+      ]
+    },
+    {
+      "lineages": [
         "language_access"
       ],
       "stems": [
@@ -5947,6 +6677,17 @@
       ],
       "terms": [
         "interpretation services"
+      ]
+    },
+    {
+      "lineages": [
+        "religious_pluralism"
+      ],
+      "stems": [
+        "interreligi"
+      ],
+      "terms": [
+        "interreligious"
       ]
     },
     {
@@ -5972,6 +6713,52 @@
       ],
       "terms": [
         "investor"
+      ]
+    },
+    {
+      "lineages": [
+        "islam"
+      ],
+      "stems": [
+        "islam"
+      ],
+      "terms": [
+        "islam",
+        "islamic"
+      ]
+    },
+    {
+      "lineages": [
+        "islam"
+      ],
+      "stems": [
+        "islamist"
+      ],
+      "terms": [
+        "islamist",
+        "islamists"
+      ]
+    },
+    {
+      "lineages": [
+        "prejudice_and_discrimination"
+      ],
+      "stems": [
+        "islamophob"
+      ],
+      "terms": [
+        "islamophobic"
+      ]
+    },
+    {
+      "lineages": [
+        "prejudice_and_discrimination"
+      ],
+      "stems": [
+        "islamophobia"
+      ],
+      "terms": [
+        "islamophobia"
       ]
     },
     {
@@ -6142,6 +6929,17 @@
     },
     {
       "lineages": [
+        "islam"
+      ],
+      "stems": [
+        "koran"
+      ],
+      "terms": [
+        "koran"
+      ]
+    },
+    {
+      "lineages": [
         "productivity"
       ],
       "stems": [
@@ -6163,6 +6961,17 @@
       ],
       "terms": [
         "labour-saving machine"
+      ]
+    },
+    {
+      "lineages": [
+        "evolution"
+      ],
+      "stems": [
+        "lamarckian"
+      ],
+      "terms": [
+        "lamarckian"
       ]
     },
     {
@@ -6327,6 +7136,59 @@
     },
     {
       "lineages": [
+        "religious_pluralism"
+      ],
+      "stems": [
+        "letter",
+        "concern",
+        "toler"
+      ],
+      "terms": [
+        "letter concerning toleration"
+      ]
+    },
+    {
+      "lineages": [
+        "lgbtq_rights"
+      ],
+      "spellings": [
+        "LGBT"
+      ],
+      "stems": [
+        "lgbt"
+      ],
+      "terms": [
+        "lgbt"
+      ]
+    },
+    {
+      "lineages": [
+        "lgbtq_rights"
+      ],
+      "spellings": [
+        "LGBTQ"
+      ],
+      "stems": [
+        "lgbtq"
+      ],
+      "terms": [
+        "lgbtq"
+      ]
+    },
+    {
+      "lineages": [
+        "lgbtq_rights"
+      ],
+      "stems": [
+        "lgbtq",
+        "inclus"
+      ],
+      "terms": [
+        "lgbtq inclusion"
+      ]
+    },
+    {
+      "lineages": [
         "rights"
       ],
       "stems": [
@@ -6372,6 +7234,18 @@
       ],
       "terms": [
         "lifelong learning"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "light",
+        "pollut"
+      ],
+      "terms": [
+        "light pollution"
       ]
     },
     {
@@ -6496,6 +7370,17 @@
     },
     {
       "lineages": [
+        "christianity"
+      ],
+      "stems": [
+        "lutheran"
+      ],
+      "terms": [
+        "lutheran"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -6550,6 +7435,17 @@
       ],
       "terms": [
         "magna carta"
+      ]
+    },
+    {
+      "lineages": [
+        "islam"
+      ],
+      "stems": [
+        "mahometan"
+      ],
+      "terms": [
+        "mahometan"
       ]
     },
     {
@@ -6744,6 +7640,40 @@
     },
     {
       "lineages": [
+        "genetics"
+      ],
+      "stems": [
+        "mendel"
+      ],
+      "terms": [
+        "mendelism"
+      ]
+    },
+    {
+      "lineages": [
+        "genetics"
+      ],
+      "stems": [
+        "mendel",
+        "law"
+      ],
+      "terms": [
+        "mendel's laws"
+      ]
+    },
+    {
+      "lineages": [
+        "genetics"
+      ],
+      "stems": [
+        "mendelian"
+      ],
+      "terms": [
+        "mendelian"
+      ]
+    },
+    {
+      "lineages": [
         "mental_health_care"
       ],
       "stems": [
@@ -6928,6 +7858,29 @@
     },
     {
       "lineages": [
+        "evolution"
+      ],
+      "stems": [
+        "modern",
+        "synthesi"
+      ],
+      "terms": [
+        "modern synthesis"
+      ]
+    },
+    {
+      "lineages": [
+        "islam"
+      ],
+      "stems": [
+        "mohammedan"
+      ],
+      "terms": [
+        "mohammedan"
+      ]
+    },
+    {
+      "lineages": [
         "central_banking"
       ],
       "stems": [
@@ -6995,6 +7948,29 @@
       ],
       "terms": [
         "morse code"
+      ]
+    },
+    {
+      "lineages": [
+        "islam"
+      ],
+      "stems": [
+        "moslem"
+      ],
+      "terms": [
+        "moslem"
+      ]
+    },
+    {
+      "lineages": [
+        "islam"
+      ],
+      "stems": [
+        "mosqu"
+      ],
+      "terms": [
+        "mosque",
+        "mosques"
       ]
     },
     {
@@ -7076,6 +8052,18 @@
       ],
       "terms": [
         "multitasking"
+      ]
+    },
+    {
+      "lineages": [
+        "islam"
+      ],
+      "stems": [
+        "muslim"
+      ],
+      "terms": [
+        "muslim",
+        "muslims"
       ]
     },
     {
@@ -7253,6 +8241,18 @@
     },
     {
       "lineages": [
+        "evolution"
+      ],
+      "stems": [
+        "natur",
+        "select"
+      ],
+      "terms": [
+        "natural selection"
+      ]
+    },
+    {
+      "lineages": [
         "drug_control"
       ],
       "stems": [
@@ -7343,6 +8343,18 @@
       "terms": [
         "newspaper",
         "newspapers"
+      ]
+    },
+    {
+      "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "nois",
+        "pollut"
+      ],
+      "terms": [
+        "noise pollution"
       ]
     },
     {
@@ -7494,6 +8506,18 @@
       ],
       "stems": [
         "onlin",
+        "harm"
+      ],
+      "terms": [
+        "online harms"
+      ]
+    },
+    {
+      "lineages": [
+        "internet"
+      ],
+      "stems": [
+        "onlin",
         "marketplac"
       ],
       "terms": [
@@ -7511,6 +8535,18 @@
       ],
       "terms": [
         "online platform"
+      ]
+    },
+    {
+      "lineages": [
+        "internet"
+      ],
+      "stems": [
+        "onlin",
+        "safeti"
+      ],
+      "terms": [
+        "online safety"
       ]
     },
     {
@@ -7748,6 +8784,19 @@
     },
     {
       "lineages": [
+        "religious_pluralism"
+      ],
+      "stems": [
+        "parliament",
+        "of",
+        "religion"
+      ],
+      "terms": [
+        "parliament of religions"
+      ]
+    },
+    {
+      "lineages": [
         "deliberative_democracy"
       ],
       "stems": [
@@ -7857,6 +8906,18 @@
     },
     {
       "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "person",
+        "feed"
+      ],
+      "terms": [
+        "personalized feed"
+      ]
+    },
+    {
+      "lineages": [
         "saving"
       ],
       "stems": [
@@ -7889,6 +8950,18 @@
       ],
       "terms": [
         "personnel selection"
+      ]
+    },
+    {
+      "lineages": [
+        "rhetoric"
+      ],
+      "stems": [
+        "persuas",
+        "research"
+      ],
+      "terms": [
+        "persuasion research"
       ]
     },
     {
@@ -8613,6 +9686,22 @@
     },
     {
       "lineages": [
+        "christianity"
+      ],
+      "spellings": [
+        "Protestant",
+        "Protestants"
+      ],
+      "stems": [
+        "protest"
+      ],
+      "terms": [
+        "protestant",
+        "protestants"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -8631,6 +9720,18 @@
       ],
       "terms": [
         "psychoanalysis"
+      ]
+    },
+    {
+      "lineages": [
+        "stress"
+      ],
+      "stems": [
+        "psycholog",
+        "resili"
+      ],
+      "terms": [
+        "psychological resilience"
       ]
     },
     {
@@ -8730,6 +9831,18 @@
     },
     {
       "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "public",
+        "sphere"
+      ],
+      "terms": [
+        "public sphere"
+      ]
+    },
+    {
+      "lineages": [
         "infrastructure"
       ],
       "stems": [
@@ -8800,6 +9913,17 @@
       ],
       "terms": [
         "quantity and vent"
+      ]
+    },
+    {
+      "lineages": [
+        "islam"
+      ],
+      "stems": [
+        "qur'an"
+      ],
+      "terms": [
+        "qur'an"
       ]
     },
     {
@@ -8965,6 +10089,20 @@
     },
     {
       "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "recommend",
+        "system"
+      ],
+      "terms": [
+        "recommendation system",
+        "recommendation systems",
+        "recommender system"
+      ]
+    },
+    {
+      "lineages": [
         "waste"
       ],
       "stems": [
@@ -9070,6 +10208,42 @@
       ],
       "terms": [
         "relief of man's estate"
+      ]
+    },
+    {
+      "lineages": [
+        "religious_pluralism"
+      ],
+      "stems": [
+        "religi",
+        "plural"
+      ],
+      "terms": [
+        "religious pluralism"
+      ]
+    },
+    {
+      "lineages": [
+        "religious_pluralism"
+      ],
+      "stems": [
+        "religi",
+        "toler"
+      ],
+      "terms": [
+        "religious toleration"
+      ]
+    },
+    {
+      "lineages": [
+        "secularism"
+      ],
+      "stems": [
+        "religi",
+        "unaffili"
+      ],
+      "terms": [
+        "religiously unaffiliated"
       ]
     },
     {
@@ -9191,6 +10365,18 @@
       ],
       "terms": [
         "research funding"
+      ]
+    },
+    {
+      "lineages": [
+        "stress"
+      ],
+      "stems": [
+        "resili",
+        "train"
+      ],
+      "terms": [
+        "resilience training"
       ]
     },
     {
@@ -9541,6 +10727,19 @@
     },
     {
       "lineages": [
+        "lgbtq_rights"
+      ],
+      "stems": [
+        "same",
+        "sex",
+        "marriag"
+      ],
+      "terms": [
+        "same-sex marriage"
+      ]
+    },
+    {
+      "lineages": [
         "waste"
       ],
       "stems": [
@@ -9628,6 +10827,31 @@
     },
     {
       "lineages": [
+        "science_fiction"
+      ],
+      "stems": [
+        "sci",
+        "fi"
+      ],
+      "terms": [
+        "sci-fi"
+      ]
+    },
+    {
+      "lineages": [
+        "science_fiction"
+      ],
+      "stems": [
+        "scienc",
+        "fiction"
+      ],
+      "terms": [
+        "science fiction",
+        "science-fiction"
+      ]
+    },
+    {
+      "lineages": [
         "scientific_disciplines"
       ],
       "stems": [
@@ -9648,6 +10872,18 @@
       ],
       "terms": [
         "scientific management"
+      ]
+    },
+    {
+      "lineages": [
+        "science_fiction"
+      ],
+      "stems": [
+        "scientif",
+        "romanc"
+      ],
+      "terms": [
+        "scientific romance"
       ]
     },
     {
@@ -9708,6 +10944,41 @@
       ],
       "terms": [
         "secret ballot"
+      ]
+    },
+    {
+      "lineages": [
+        "secularism"
+      ],
+      "stems": [
+        "secular"
+      ],
+      "terms": [
+        "secularism",
+        "secularization"
+      ]
+    },
+    {
+      "lineages": [
+        "secularism"
+      ],
+      "stems": [
+        "secularis"
+      ],
+      "terms": [
+        "secularisation"
+      ]
+    },
+    {
+      "lineages": [
+        "secularism"
+      ],
+      "stems": [
+        "secularist"
+      ],
+      "terms": [
+        "secularist",
+        "secularists"
       ]
     },
     {
@@ -9803,6 +11074,21 @@
       ],
       "terms": [
         "sensor network"
+      ]
+    },
+    {
+      "lineages": [
+        "secularism"
+      ],
+      "stems": [
+        "separ",
+        "of",
+        "church",
+        "and",
+        "state"
+      ],
+      "terms": [
+        "separation of church and state"
       ]
     },
     {
@@ -9922,6 +11208,19 @@
       ],
       "terms": [
         "sin of usury"
+      ]
+    },
+    {
+      "lineages": [
+        "abolition_and_civil_rights"
+      ],
+      "stems": [
+        "slaveri",
+        "abolit",
+        "act"
+      ],
+      "terms": [
+        "slavery abolition act"
       ]
     },
     {
@@ -10280,6 +11579,19 @@
     },
     {
       "lineages": [
+        "aesthetics"
+      ],
+      "stems": [
+        "standard",
+        "of",
+        "tast"
+      ],
+      "terms": [
+        "standard of taste"
+      ]
+    },
+    {
+      "lineages": [
         "nation"
       ],
       "stems": [
@@ -10610,6 +11922,20 @@
       ],
       "terms": [
         "supported decision-making"
+      ]
+    },
+    {
+      "lineages": [
+        "evolution"
+      ],
+      "stems": [
+        "surviv",
+        "of",
+        "the",
+        "fittest"
+      ],
+      "terms": [
+        "survival of the fittest"
       ]
     },
     {
@@ -11050,6 +12376,18 @@
     },
     {
       "lineages": [
+        "religious_pluralism"
+      ],
+      "stems": [
+        "toler",
+        "act"
+      ],
+      "terms": [
+        "toleration act"
+      ]
+    },
+    {
+      "lineages": [
         "tourism"
       ],
       "stems": [
@@ -11155,6 +12493,19 @@
       "terms": [
         "tranquilliser",
         "tranquillisers"
+      ]
+    },
+    {
+      "lineages": [
+        "evolution"
+      ],
+      "stems": [
+        "transmut",
+        "of",
+        "speci"
+      ],
+      "terms": [
+        "transmutation of species"
       ]
     },
     {
@@ -11631,20 +12982,6 @@
       "lineages": [
         "voluntary_associations"
       ],
-      "spellings": [
-        "volunteering"
-      ],
-      "stems": [
-        "volunt"
-      ],
-      "terms": [
-        "volunteering"
-      ]
-    },
-    {
-      "lineages": [
-        "voluntary_associations"
-      ],
       "stems": [
         "voluntari",
         "associ"
@@ -11701,6 +13038,19 @@
       "terms": [
         "walkability",
         "walkable"
+      ]
+    },
+    {
+      "lineages": [
+        "secularism"
+      ],
+      "stems": [
+        "wall",
+        "of",
+        "separ"
+      ],
+      "terms": [
+        "wall of separation"
       ]
     },
     {
@@ -11897,6 +13247,18 @@
     },
     {
       "lineages": [
+        "environmental_protection"
+      ],
+      "stems": [
+        "wildlif",
+        "transloc"
+      ],
+      "terms": [
+        "wildlife translocation"
+      ]
+    },
+    {
+      "lineages": [
         "electronic_surveillance"
       ],
       "stems": [
@@ -11996,6 +13358,9 @@
     }
   ],
   "breach_terms": [
+    "abolition of slavery",
+    "abolitionist",
+    "abolitionists",
     "absolute risk",
     "académie française",
     "accademia della crusca",
@@ -12007,14 +13372,20 @@
     "aerial photography",
     "aerobic exercise",
     "aerobics",
+    "aesthetic judgement",
+    "aesthetic judgment",
+    "aesthetics",
+    "agnostic",
+    "agnosticism",
+    "agnostics",
     "agricultural improvement",
     "agroforestry",
     "ai",
-    "ai-assisted",
     "ai-generated",
     "ais",
     "algorism",
     "algorithmic bias",
+    "algorithmic feed",
     "alkali act",
     "ambulance",
     "an invisible hand",
@@ -12022,7 +13393,13 @@
     "anthropogenic climate change",
     "anti-discrimination",
     "anti-discrimination law",
+    "anti-semitic",
+    "anti-semitism",
+    "anti-slavery society",
     "antidepressant",
+    "antisemitic",
+    "antisemitism",
+    "antislavery society",
     "anxiety attack",
     "anxiety disorder",
     "anxiety neurosis",
@@ -12036,6 +13413,7 @@
     "arms control",
     "artes mechanicae",
     "artificial intelligence",
+    "artificial light at night",
     "artificial manure",
     "arts council",
     "aryan race",
@@ -12067,6 +13445,7 @@
     "benzodiazepine",
     "berlin conference",
     "beveridge report",
+    "bhagavad gita",
     "bicycle",
     "bicycles",
     "bike lane",
@@ -12083,12 +13462,17 @@
     "broadcasting",
     "brownfield",
     "brownfield land",
+    "buddha",
+    "buddhism",
+    "buddhist",
+    "buddhists",
     "buprenorphine",
     "burnout",
     "cabinet of curiosities",
     "caffeine",
     "calculating machine",
     "calculus of probabilities",
+    "calvinist",
     "canal du midi",
     "car sharing",
     "car-dependent",
@@ -12114,11 +13498,13 @@
     "chemical fertilizer",
     "childcare",
     "childcare subsidy",
+    "chromosome theory",
     "circular economy",
     "circular flow",
     "citizens' assembly",
     "civil liberties",
     "civil rights act",
+    "civil rights movement",
     "clean energy",
     "climate action",
     "climate adaptation",
@@ -12133,6 +13519,7 @@
     "cognitive behavioral therapy",
     "cognitive behavioural therapy",
     "cognitive distortion",
+    "collaborative filtering",
     "collective bargaining",
     "colleganza",
     "combinatorial art",
@@ -12148,16 +13535,19 @@
     "computer virus",
     "confessor",
     "conflict-of-interest rules",
+    "conservation biology",
     "conservation movement",
     "conservation of energy",
     "constant conjunction",
     "constitutional court",
     "content moderation",
+    "content moderator",
     "continuing professional development",
     "controlled substances",
     "cooperative society",
     "coping strategies",
     "corporate social responsibility",
+    "counter-reformation",
     "craft guild",
     "craft guilds",
     "creche",
@@ -12204,6 +13594,7 @@
     "deflation",
     "deliberative democracy",
     "demand curve",
+    "desegregation",
     "dietary guidelines",
     "digital access",
     "digital divide",
@@ -12222,8 +13613,11 @@
     "dipsomania",
     "disability rights",
     "disaster risk reduction",
+    "discrimination law",
     "diverse interview panels",
     "dividend",
+    "dna",
+    "double helix",
     "driver's license",
     "driving licence",
     "drought planning",
@@ -12242,21 +13636,28 @@
     "economy of nature",
     "ecosystem",
     "ecosystems",
+    "ecumenical movement",
+    "edict of milan",
     "elasticity of demand",
     "electric-vehicle charging",
     "electricity",
     "elementary education act",
     "email",
+    "emancipation of the slaves",
+    "emancipation proclamation",
     "emergency fund",
     "emergency management",
     "emergency number",
     "emergency services",
     "emerging technology",
     "emotion regulation",
+    "emotional resilience",
     "empirical psychology",
     "employee benefits",
     "employer match",
     "endangered language",
+    "endocrine",
+    "endocrinology",
     "energy bill",
     "energy drink",
     "energy efficiency",
@@ -12300,6 +13701,7 @@
     "food systems",
     "food waste",
     "fossil fuels",
+    "four noble truths",
     "fourth estate",
     "free library",
     "free, prior and informed consent",
@@ -12314,9 +13716,18 @@
     "fringe benefits",
     "fuggerei",
     "gaelic league",
+    "gay liberation",
+    "gay rights",
     "gdp",
     "gdpr",
+    "gender identity",
+    "gender role",
+    "gender roles",
+    "gender studies",
+    "gene",
     "generative ai",
+    "genes",
+    "genetics",
     "geneva convention",
     "gig economy",
     "gig work",
@@ -12337,6 +13748,7 @@
     "hazard map",
     "health system",
     "health warnings",
+    "healthy boundaries",
     "heat-trapping gases",
     "heavy plough",
     "hedge fund",
@@ -12345,11 +13757,18 @@
     "high commissioner for refugees",
     "high-level wellness",
     "high-yielding varieties",
+    "hindu",
+    "hinduism",
+    "hindus",
     "historic monuments",
     "history from below",
     "home help",
     "home is his castle",
     "homelessness",
+    "homosexual",
+    "homosexuality",
+    "hormone",
+    "hormones",
     "hospitality industry",
     "hospitality sector",
     "hotel",
@@ -12402,14 +13821,25 @@
     "integrated water resources management",
     "intentio animi",
     "inter caetera",
+    "interfaith",
     "internal displacement",
+    "internal secretion",
+    "internal secretions",
     "internally displaced",
     "international humanitarian law",
     "international order",
     "internet",
+    "interpersonal boundaries",
     "interpretation services",
+    "interreligious",
     "intersectionality",
     "investor",
+    "islam",
+    "islamic",
+    "islamist",
+    "islamists",
+    "islamophobia",
+    "islamophobic",
     "isnad",
     "ius naturale",
     "jihad",
@@ -12424,8 +13854,10 @@
     "kellogg-briand pact",
     "kindergarten",
     "kinetic energy",
+    "koran",
     "labour productivity",
     "labour-saving machine",
+    "lamarckian",
     "land use planning",
     "land-use planning",
     "landfill",
@@ -12442,10 +13874,15 @@
     "law of nations",
     "least restrictive",
     "legal pathways",
+    "letter concerning toleration",
+    "lgbt",
+    "lgbtq",
+    "lgbtq inclusion",
     "liberty of conscience",
     "life table",
     "lifeline rates",
     "lifelong learning",
+    "light pollution",
     "limited company",
     "limited english proficiency",
     "limited liability",
@@ -12457,11 +13894,13 @@
     "lullian art",
     "lunatic asylum",
     "lunatic asylums",
+    "lutheran",
     "machine learning",
     "machinery question",
     "macroeconomics",
     "madhouse",
     "magna carta",
+    "mahometan",
     "malware",
     "manhood suffrage",
     "marginal utility",
@@ -12478,6 +13917,9 @@
     "means-tested",
     "media framing",
     "media literacy",
+    "mendel's laws",
+    "mendelian",
+    "mendelism",
     "mental health care",
     "mental health condition",
     "mental health professional",
@@ -12494,12 +13936,17 @@
     "minority rights",
     "mobile phone",
     "model dwellings",
+    "modern synthesis",
+    "mohammedan",
     "monetary policy",
     "money supply",
     "monuments historiques",
     "moral treatment",
     "morphine",
     "morse code",
+    "moslem",
+    "mosque",
+    "mosques",
     "motion picture",
     "motor car",
     "motor cars",
@@ -12509,6 +13956,8 @@
     "mudaraba",
     "mudarabah",
     "multitasking",
+    "muslim",
+    "muslims",
     "mutual-aid network",
     "mutually assured destruction",
     "naloxone",
@@ -12523,6 +13972,7 @@
     "national self-determination",
     "nationalism",
     "nationality principle",
+    "natural selection",
     "needle exchange",
     "negative reinforcement",
     "nervous disorder",
@@ -12532,6 +13982,7 @@
     "neurosis",
     "newspaper",
     "newspapers",
+    "noise pollution",
     "non-refoulement",
     "norfolk rotation",
     "nosocomium",
@@ -12544,9 +13995,11 @@
     "ombudsman",
     "omnibus",
     "online",
+    "online harms",
     "online marketplace",
     "online marketplaces",
     "online platform",
+    "online safety",
     "operant conditioning",
     "opinion poll",
     "opioid dependence",
@@ -12567,6 +14020,7 @@
     "paratransit",
     "parental leave",
     "parliament",
+    "parliament of religions",
     "participatory budgeting",
     "pascaline",
     "passport",
@@ -12580,7 +14034,9 @@
     "personal data",
     "personal finance",
     "personal productivity",
+    "personalized feed",
     "personnel selection",
+    "persuasion research",
     "pharmacy act",
     "philosophical transactions",
     "phone",
@@ -12644,8 +14100,11 @@
     "proportional representation",
     "protein",
     "proteins",
+    "protestant",
+    "protestants",
     "prozac",
     "psychoanalysis",
+    "psychological resilience",
     "psychophysics",
     "ptsd",
     "public health",
@@ -12654,6 +14113,7 @@
     "public museum",
     "public park",
     "public relations",
+    "public sphere",
     "public transit",
     "public transport",
     "public transportation",
@@ -12662,6 +14122,7 @@
     "push notification",
     "qirad",
     "quantity and vent",
+    "qur'an",
     "race science",
     "races of mankind",
     "racial classification",
@@ -12676,6 +14137,9 @@
     "reasonable accommodation",
     "recognition of prior learning",
     "recommendation algorithm",
+    "recommendation system",
+    "recommendation systems",
+    "recommender system",
     "recycling",
     "red cross",
     "reentry support",
@@ -12686,6 +14150,9 @@
     "refuse collection",
     "relative risk",
     "relief of man's estate",
+    "religious pluralism",
+    "religious toleration",
+    "religiously unaffiliated",
     "remote sensing",
     "remote work",
     "renewable electricity",
@@ -12696,6 +14163,7 @@
     "repairability",
     "repeat offending",
     "research funding",
+    "resilience training",
     "reskilling",
     "respite care",
     "responsible innovation",
@@ -12728,6 +14196,7 @@
     "safe system",
     "safe working conditions",
     "safer supply",
+    "same-sex marriage",
     "sanitary landfill",
     "sanitary reform",
     "satellite imagery",
@@ -12736,14 +14205,23 @@
     "savings banks",
     "school for the blind",
     "school meals",
+    "sci-fi",
+    "science fiction",
+    "science-fiction",
     "scientific consensus",
     "scientific management",
+    "scientific romance",
     "scientist",
     "scientists",
     "scramble for africa",
     "screen time",
     "scrolling",
     "secret ballot",
+    "secularisation",
+    "secularism",
+    "secularist",
+    "secularists",
+    "secularization",
     "seed drill",
     "self-acting",
     "self-actualisation",
@@ -12752,6 +14230,7 @@
     "self-driving",
     "semaphore",
     "sensor network",
+    "separation of church and state",
     "separation of powers",
     "serotonin",
     "servomechanism",
@@ -12762,6 +14241,7 @@
     "side effects",
     "signals intelligence",
     "sin of usury",
+    "slavery abolition act",
     "slum clearance",
     "smart growth",
     "smartphone",
@@ -12792,6 +14272,7 @@
     "ssri",
     "ssris",
     "stakeholders",
+    "standard of taste",
     "state sovereignty",
     "stateless refugees",
     "statistic",
@@ -12824,6 +14305,7 @@
     "supply chain",
     "supply chains",
     "supported decision-making",
+    "survival of the fittest",
     "sustainability",
     "sustainable development",
     "sustainable forestry",
@@ -12862,6 +14344,7 @@
     "three-field system",
     "tobacco",
     "tobacco control",
+    "toleration act",
     "tourism",
     "tourist",
     "tourists",
@@ -12877,6 +14360,7 @@
     "tranquillisers",
     "tranquillizer",
     "tranquillizers",
+    "transmutation of species",
     "treatment plants",
     "turing test",
     "turnpike",
@@ -12924,11 +14408,11 @@
     "voluntary association",
     "voluntary associations",
     "voluntary sector",
-    "volunteering",
     "wage insurance",
     "walkability",
     "walkable",
     "walking and cycling",
+    "wall of separation",
     "wastewater reuse",
     "water affordability",
     "water filtration",
@@ -12946,6 +14430,7 @@
     "whistleblowing",
     "whitehead torpedo",
     "wifi",
+    "wildlife translocation",
     "wiretap",
     "wiretapping",
     "work visa",
@@ -12960,6 +14445,61 @@
   "figure_id": "marcus_aurelius",
   "horizon_year": 180,
   "lineages": [
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "An organised movement to abolish slavery",
+          "markers": [
+            "slavery is a wrong to be ended by public campaign"
+          ],
+          "sense_id": "abolition_and_civil_rights.antislavery",
+          "terms": [
+            "abolitionist",
+            "abolitionists",
+            "abolition of slavery",
+            "antislavery society",
+            "anti-slavery society"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Legal emancipation of the enslaved",
+          "markers": [
+            "slavery ended by statute or proclamation"
+          ],
+          "sense_id": "abolition_and_civil_rights.emancipation",
+          "terms": [
+            "Slavery Abolition Act",
+            "Emancipation Proclamation",
+            "emancipation of the slaves"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "The civil rights movement",
+          "markers": [
+            "nonviolent mass protest against segregation laws"
+          ],
+          "sense_id": "abolition_and_civil_rights.civil_rights_movement",
+          "terms": [
+            "civil rights movement",
+            "desegregation"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "slavery is a wrong to be ended by public campaign",
+        "slavery ended by statute or proclamation",
+        "nonviolent mass protest against segregation laws"
+      ],
+      "label": "Abolition and civil rights",
+      "lcc_class": "H",
+      "lineage_id": "abolition_and_civil_rights",
+      "unreached": [],
+      "wikidata": null
+    },
     {
       "available_sense": null,
       "beyond": [
@@ -13096,6 +14636,48 @@
     },
     {
       "available_sense": {
+        "label": "Beauty and imitation in the arts",
+        "sense_id": "aesthetics.mimesis",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Taste as an inner sense",
+          "markers": [
+            "a faculty of taste"
+          ],
+          "sense_id": "aesthetics.taste",
+          "terms": [
+            "standard of taste"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Aesthetics as a branch of philosophy",
+          "markers": [
+            "judgement of beauty as its own philosophy"
+          ],
+          "sense_id": "aesthetics.aesthetics",
+          "terms": [
+            "aesthetics",
+            "aesthetic judgement",
+            "aesthetic judgment"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a faculty of taste",
+        "judgement of beauty as its own philosophy"
+      ],
+      "label": "Aesthetics and the theory of beauty",
+      "lcc_class": "B",
+      "lineage_id": "aesthetics",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Husbandry by rule",
         "sense_id": "agricultural_science.husbandry",
         "via": "tradition"
@@ -13214,13 +14796,31 @@
             "right to explanation",
             "human review"
           ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Recommender systems",
+          "markers": [
+            "a feed chosen for you by software"
+          ],
+          "sense_id": "algorithmic_decisions.recommender_systems",
+          "terms": [
+            "recommender system",
+            "recommendation system",
+            "recommendation systems",
+            "recommendation algorithm",
+            "collaborative filtering",
+            "personalized feed",
+            "algorithmic feed"
+          ]
         }
       ],
       "breach_markers": [
         "a person is judged by the statistics of people like him",
         "a number predicts what you will do",
         "a program, not a person, decides your case",
-        "algorithms can discriminate"
+        "algorithms can discriminate",
+        "a feed chosen for you by software"
       ],
       "label": "Decisions by procedure",
       "lcc_class": "Q",
@@ -13407,6 +15007,45 @@
       "label": "Machines that replace work",
       "lcc_class": "T",
       "lineage_id": "automation",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "The Buddha known as an Indian sage",
+          "markers": [
+            "the Buddha named"
+          ],
+          "sense_id": "buddhism.indian_sages",
+          "terms": [
+            "Buddha"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Buddhism as a religion",
+          "markers": [
+            "suffering, craving and release"
+          ],
+          "sense_id": "buddhism.buddhism",
+          "terms": [
+            "Buddhism",
+            "Buddhist",
+            "Buddhists",
+            "four noble truths"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the Buddha named",
+        "suffering, craving and release"
+      ],
+      "label": "Buddhism",
+      "lcc_class": "B",
+      "lineage_id": "buddhism",
       "unreached": [],
       "wikidata": null
     },
@@ -13639,6 +15278,38 @@
       "label": "Childcare",
       "lcc_class": "H",
       "lineage_id": "childcare",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Followers of Christ",
+        "sense_id": "christianity.the_way",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Protestant and Catholic confessions",
+          "markers": [
+            "Christians divided by confession"
+          ],
+          "sense_id": "christianity.confessions",
+          "terms": [
+            "Protestant",
+            "Protestants",
+            "Lutheran",
+            "Calvinist",
+            "Counter-Reformation"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "Christians divided by confession"
+      ],
+      "label": "Christianity",
+      "lcc_class": "B",
+      "lineage_id": "christianity",
       "unreached": [],
       "wikidata": null
     },
@@ -14854,6 +16525,46 @@
       "wikidata": null
     },
     {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Internal secretion",
+          "markers": [
+            "glands acting through the blood"
+          ],
+          "sense_id": "endocrinology.internal_secretion",
+          "terms": [
+            "internal secretion",
+            "internal secretions"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Hormones and endocrinology",
+          "markers": [
+            "chemical messengers in the blood"
+          ],
+          "sense_id": "endocrinology.hormone",
+          "terms": [
+            "hormone",
+            "hormones",
+            "endocrine",
+            "endocrinology"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "glands acting through the blood",
+        "chemical messengers in the blood"
+      ],
+      "label": "Hormones and internal secretions",
+      "lcc_class": "Q",
+      "lineage_id": "endocrinology",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": {
         "label": "Energy as activity",
         "sense_id": "energy.energeia",
@@ -15076,16 +16787,97 @@
             "carbon footprint",
             "sustainability"
           ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Conservation biology",
+          "markers": [
+            "species saved by applied biology"
+          ],
+          "sense_id": "environmental_protection.conservation_biology",
+          "terms": [
+            "conservation biology",
+            "wildlife translocation"
+          ]
+        },
+        {
+          "bridge_distance": 5,
+          "label": "Light and noise pollution",
+          "markers": [
+            "light and noise as pollutants"
+          ],
+          "sense_id": "environmental_protection.light_and_noise_pollution",
+          "terms": [
+            "light pollution",
+            "noise pollution",
+            "artificial light at night"
+          ]
         }
       ],
       "breach_markers": [
         "use nature only as fast as it renews",
         "the state must protect nature from industry",
-        "human activity endangers the planet's environment"
+        "human activity endangers the planet's environment",
+        "species saved by applied biology",
+        "light and noise as pollutants"
       ],
       "label": "Protecting the environment",
       "lcc_class": "G",
       "lineage_id": "environmental_protection",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Living forms arising by chance and the unfit perishing",
+        "sense_id": "evolution.survival_of_combinations",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Transmutation of species",
+          "markers": [
+            "species are not fixed"
+          ],
+          "sense_id": "evolution.transmutation",
+          "terms": [
+            "transmutation of species",
+            "Lamarckian"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Evolution by natural selection",
+          "markers": [
+            "descent with modification by selection"
+          ],
+          "sense_id": "evolution.natural_selection",
+          "terms": [
+            "natural selection",
+            "survival of the fittest"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "The modern synthesis",
+          "markers": [
+            "evolution as change in gene frequencies"
+          ],
+          "sense_id": "evolution.modern_synthesis",
+          "terms": [
+            "modern synthesis"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "species are not fixed",
+        "descent with modification by selection",
+        "evolution as change in gene frequencies"
+      ],
+      "label": "Evolution of living things",
+      "lcc_class": "Q",
+      "lineage_id": "evolution",
       "unreached": [],
       "wikidata": null
     },
@@ -15144,6 +16936,112 @@
       "label": "Job design and flexible work",
       "lcc_class": "H",
       "lineage_id": "flexible_work",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Women's 'nature' as made by custom",
+          "markers": [
+            "character of the sexes made by society"
+          ],
+          "sense_id": "gender.artificial_nature",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Gender role",
+          "markers": [
+            "sex distinguished from the social role"
+          ],
+          "sense_id": "gender.gender_role",
+          "terms": [
+            "gender role",
+            "gender roles"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Gender identity and gender studies",
+          "markers": [
+            "gender as an analytical category"
+          ],
+          "sense_id": "gender.gender_identity",
+          "terms": [
+            "gender identity",
+            "gender studies"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "character of the sexes made by society",
+        "sex distinguished from the social role",
+        "gender as an analytical category"
+      ],
+      "label": "Gender as distinct from sex",
+      "lcc_class": "H",
+      "lineage_id": "gender",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Inheritance through seed from both parents",
+        "sense_id": "genetics.seed_from_both_parents",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Laws of inheritance",
+          "markers": [
+            "inheritance in ratios of discrete factors"
+          ],
+          "sense_id": "genetics.mendelian",
+          "terms": [
+            "Mendelian",
+            "Mendel's laws",
+            "Mendelism"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "The gene and the science of genetics",
+          "markers": [
+            "heredity carried by genes"
+          ],
+          "sense_id": "genetics.gene",
+          "terms": [
+            "gene",
+            "genes",
+            "genetics",
+            "chromosome theory"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "DNA as the material of heredity",
+          "markers": [
+            "the genetic code written in a molecule"
+          ],
+          "sense_id": "genetics.dna",
+          "terms": [
+            "DNA",
+            "double helix"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "inheritance in ratios of discrete factors",
+        "heredity carried by genes",
+        "the genetic code written in a molecule"
+      ],
+      "label": "Heredity and genetics",
+      "lcc_class": "Q",
+      "lineage_id": "genetics",
       "unreached": [],
       "wikidata": null
     },
@@ -15439,6 +17337,47 @@
       "label": "Cultural heritage",
       "lcc_class": "C",
       "lineage_id": "heritage",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Brahmans and gymnosophists of India",
+        "sense_id": "hinduism.brahmans",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "The religion of India described",
+          "markers": [
+            "Indian doctrine set out from its books"
+          ],
+          "sense_id": "hinduism.al_hind",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Hinduism as a named religion",
+          "markers": [
+            "the Gita and the Vedas as scripture"
+          ],
+          "sense_id": "hinduism.hinduism",
+          "terms": [
+            "Hinduism",
+            "Hindu",
+            "Hindus",
+            "Bhagavad Gita"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "Indian doctrine set out from its books",
+        "the Gita and the Vedas as scripture"
+      ],
+      "label": "Hinduism",
+      "lcc_class": "B",
+      "lineage_id": "hinduism",
       "unreached": [],
       "wikidata": null
     },
@@ -15990,15 +17929,77 @@
             "platform companies",
             "two-sided market"
           ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Content moderation and online safety",
+          "markers": [
+            "platforms policing what users post"
+          ],
+          "sense_id": "internet.content_moderation",
+          "terms": [
+            "content moderation",
+            "content moderator",
+            "online safety",
+            "online harms"
+          ]
         }
       ],
       "breach_markers": [
         "work, friendship and meeting happen through a network of computers",
-        "a company owns the marketplace, not the goods"
+        "a company owns the marketplace, not the goods",
+        "platforms policing what users post"
       ],
       "label": "The internet",
       "lcc_class": "T",
       "lineage_id": "internet",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Islam",
+          "markers": [
+            "submission to God through Muhammad's revelation"
+          ],
+          "sense_id": "islam.islam",
+          "terms": [
+            "Islam",
+            "Islamic",
+            "Muslim",
+            "Muslims",
+            "Moslem",
+            "Mahometan",
+            "Mohammedan",
+            "Koran",
+            "Qur'an",
+            "mosque",
+            "mosques"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Islam as a political programme",
+          "markers": [
+            "Islam as a political ideology"
+          ],
+          "sense_id": "islam.political_islam",
+          "terms": [
+            "Islamist",
+            "Islamists"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "submission to God through Muhammad's revelation",
+        "Islam as a political ideology"
+      ],
+      "label": "Islam",
+      "lcc_class": "B",
+      "lineage_id": "islam",
       "unreached": [],
       "wikidata": null
     },
@@ -16219,6 +18220,69 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Homosexuality as a category of person",
+          "markers": [
+            "a person defined by same-sex desire"
+          ],
+          "sense_id": "lgbtq_rights.homosexuality",
+          "terms": [
+            "homosexual",
+            "homosexuality"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Campaigns for homosexual rights",
+          "markers": [
+            "a movement for legal reform"
+          ],
+          "sense_id": "lgbtq_rights.homophile",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Gay liberation",
+          "markers": [
+            "coming out as a political act"
+          ],
+          "sense_id": "lgbtq_rights.gay_liberation",
+          "terms": [
+            "gay rights",
+            "gay liberation"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Legal equality for LGBTQ people",
+          "markers": [
+            "equal marriage"
+          ],
+          "sense_id": "lgbtq_rights.equality",
+          "terms": [
+            "same-sex marriage",
+            "LGBT",
+            "LGBTQ",
+            "LGBTQ inclusion"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a person defined by same-sex desire",
+        "a movement for legal reform",
+        "coming out as a political act",
+        "equal marriage"
+      ],
+      "label": "Homosexuality and LGBTQ rights",
+      "lcc_class": "H",
+      "lineage_id": "lgbtq_rights",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "Reasoning by mechanical combination (Llull)",
           "markers": [
             "a device of rotating wheels generates arguments by combining concepts"
@@ -16257,6 +18321,15 @@
         },
         {
           "bridge_distance": 4,
+          "label": "Machines that might evolve consciousness (imagined)",
+          "markers": [
+            "machines evolving minds"
+          ],
+          "sense_id": "machine_intelligence.mechanical_consciousness",
+          "terms": []
+        },
+        {
+          "bridge_distance": 5,
           "label": "Machines that might think (artificial intelligence)",
           "markers": [
             "a machine may be said to think if its answers cannot be told from a person's",
@@ -16273,7 +18346,7 @@
           ]
         },
         {
-          "bridge_distance": 5,
+          "bridge_distance": 6,
           "label": "Machine learning",
           "markers": [
             "a program improves itself from experience rather than being told what to do"
@@ -16285,7 +18358,7 @@
           ]
         },
         {
-          "bridge_distance": 6,
+          "bridge_distance": 7,
           "label": "Large language models",
           "markers": [
             "a machine writes fluent text by predicting the next word",
@@ -16298,7 +18371,6 @@
             "LLMs",
             "generative AI",
             "AI-generated",
-            "AI-assisted",
             "deepfake"
           ]
         }
@@ -16307,6 +18379,7 @@
         "a device of rotating wheels generates arguments by combining concepts",
         "a machine can do arithmetic, which seemed a work of the mind",
         "a machine can be ordered to perform any sequence of operations, but originates nothing",
+        "machines evolving minds",
         "a machine may be said to think if its answers cannot be told from a person's",
         "every feature of intelligence can in principle be simulated by a machine",
         "a program improves itself from experience rather than being told what to do",
@@ -16943,6 +19016,60 @@
       "wikidata": null
     },
     {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Hatred of a people named as an ideology",
+          "markers": [
+            "a people hated as a race, under a name"
+          ],
+          "sense_id": "prejudice_and_discrimination.antisemitism",
+          "terms": [
+            "antisemitism",
+            "anti-Semitism",
+            "antisemitic",
+            "anti-Semitic"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Discrimination outlawed",
+          "markers": [
+            "unequal treatment of a group made a legal wrong"
+          ],
+          "sense_id": "prejudice_and_discrimination.anti_discrimination_law",
+          "terms": [
+            "anti-discrimination",
+            "anti-discrimination law",
+            "discrimination law"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Hostility to Muslims named",
+          "markers": [
+            "fear and hostility toward Islam as a social prejudice"
+          ],
+          "sense_id": "prejudice_and_discrimination.islamophobia",
+          "terms": [
+            "Islamophobia",
+            "Islamophobic"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a people hated as a race, under a name",
+        "unequal treatment of a group made a legal wrong",
+        "fear and hostility toward Islam as a social prejudice"
+      ],
+      "label": "Prejudice and discrimination",
+      "lcc_class": "H",
+      "lineage_id": "prejudice_and_discrimination",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": {
         "label": "Worth set by exchange",
         "sense_id": "price_and_value.classical",
@@ -17243,10 +19370,24 @@
             "self-actualisation",
             "personal boundaries"
           ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Personal boundaries",
+          "markers": [
+            "boundaries as limits in relationships"
+          ],
+          "sense_id": "psychological_self.boundaries",
+          "terms": [
+            "personal boundaries",
+            "interpersonal boundaries",
+            "healthy boundaries"
+          ]
         }
       ],
       "breach_markers": [
-        "each person must find and protect an authentic self"
+        "each person must find and protect an authentic self",
+        "boundaries as limits in relationships"
       ],
       "label": "The psychological self",
       "lcc_class": "B",
@@ -17457,12 +19598,24 @@
             "media literacy",
             "media framing"
           ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "The public sphere",
+          "markers": [
+            "citizens' debate as a sphere of its own"
+          ],
+          "sense_id": "public_opinion_and_media.public_sphere",
+          "terms": [
+            "public sphere"
+          ]
         }
       ],
       "breach_markers": [
         "anyone can buy the news",
         "the press is a check on government",
-        "one broadcast can reach everyone"
+        "one broadcast can reach everyone",
+        "citizens' debate as a sphere of its own"
       ],
       "label": "Public opinion and the press",
       "lcc_class": "P",
@@ -17667,6 +19820,71 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Toleration of religions by the ruler",
+          "markers": [
+            "freedom of worship granted"
+          ],
+          "sense_id": "religious_pluralism.toleration_edict",
+          "terms": [
+            "Edict of Milan"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Religious toleration",
+          "markers": [
+            "the magistrate should tolerate dissent"
+          ],
+          "sense_id": "religious_pluralism.toleration",
+          "terms": [
+            "religious toleration",
+            "Toleration Act",
+            "letter concerning toleration"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Interfaith dialogue",
+          "markers": [
+            "religions in dialogue"
+          ],
+          "sense_id": "religious_pluralism.interfaith",
+          "terms": [
+            "interfaith",
+            "interreligious",
+            "Parliament of Religions"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Religious pluralism",
+          "markers": [
+            "many faiths in one public life"
+          ],
+          "sense_id": "religious_pluralism.pluralism",
+          "terms": [
+            "religious pluralism",
+            "ecumenical movement"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "freedom of worship granted",
+        "the magistrate should tolerate dissent",
+        "religions in dialogue",
+        "many faiths in one public life"
+      ],
+      "label": "Religious toleration and pluralism",
+      "lcc_class": "B",
+      "lineage_id": "religious_pluralism",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "The telescope",
           "markers": [
             "instruments extend sight"
@@ -17733,6 +19951,34 @@
       "label": "Retirement and pensions",
       "lcc_class": "H",
       "lineage_id": "retirement",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Three modes of proof",
+        "sense_id": "rhetoric.three_proofs",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Persuasion studied empirically",
+          "markers": [
+            "attitude change measured"
+          ],
+          "sense_id": "rhetoric.persuasion_research",
+          "terms": [
+            "persuasion research"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "attitude change measured"
+      ],
+      "label": "Rhetoric",
+      "lcc_class": "P",
+      "lineage_id": "rhetoric",
       "unreached": [],
       "wikidata": null
     },
@@ -17913,6 +20159,58 @@
     },
     {
       "available_sense": {
+        "label": "A fantastic voyage beyond the earth (imagined)",
+        "sense_id": "science_fiction.fantastic_voyage",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Other worlds imagined through science (imagined)",
+          "markers": [
+            "a moon described by astronomy"
+          ],
+          "sense_id": "science_fiction.scientific_dream",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Scientific romance (imagined)",
+          "markers": [
+            "fiction that extrapolates science"
+          ],
+          "sense_id": "science_fiction.scientific_romance",
+          "terms": [
+            "scientific romance"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Science fiction",
+          "markers": [
+            "the genre named"
+          ],
+          "sense_id": "science_fiction.science_fiction",
+          "terms": [
+            "science fiction",
+            "science-fiction",
+            "sci-fi"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a moon described by astronomy",
+        "fiction that extrapolates science",
+        "the genre named"
+      ],
+      "label": "Imagined journeys and science fiction",
+      "lcc_class": "P",
+      "lineage_id": "science_fiction",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Inquiry into nature",
         "sense_id": "scientific_disciplines.natural_inquiry",
         "via": "tradition"
@@ -17965,6 +20263,73 @@
       "label": "Science as an institution",
       "lcc_class": "Q",
       "lineage_id": "scientific_disciplines",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Separation of church and state",
+          "markers": [
+            "no established church"
+          ],
+          "sense_id": "secularism.separation",
+          "terms": [
+            "separation of church and state",
+            "wall of separation"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Secularism",
+          "markers": [
+            "morality without religion as a programme"
+          ],
+          "sense_id": "secularism.secularism",
+          "terms": [
+            "secularism",
+            "secularist",
+            "secularists"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Agnosticism",
+          "markers": [
+            "suspension of belief about God"
+          ],
+          "sense_id": "secularism.agnosticism",
+          "terms": [
+            "agnostic",
+            "agnostics",
+            "agnosticism"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Secularization and the unaffiliated",
+          "markers": [
+            "religion's decline as a social process"
+          ],
+          "sense_id": "secularism.secularization",
+          "terms": [
+            "secularization",
+            "secularisation",
+            "religiously unaffiliated"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "no established church",
+        "morality without religion as a programme",
+        "suspension of belief about God",
+        "religion's decline as a social process"
+      ],
+      "label": "Secularism",
+      "lcc_class": "B",
+      "lineage_id": "secularism",
       "unreached": [],
       "wikidata": null
     },
@@ -18163,12 +20528,26 @@
             "stress response",
             "stress hormone"
           ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Psychological resilience",
+          "markers": [
+            "bouncing back from adversity"
+          ],
+          "sense_id": "stress.resilience",
+          "terms": [
+            "psychological resilience",
+            "emotional resilience",
+            "resilience training"
+          ]
         }
       ],
       "breach_markers": [
         "modern life wears out the nervous system",
         "the body mounts a general physical response to any demand",
-        "prolonged stress damages health"
+        "prolonged stress damages health",
+        "bouncing back from adversity"
       ],
       "label": "Stress",
       "lcc_class": "R",
@@ -18829,18 +21208,17 @@
           "bridge_distance": 2,
           "label": "Volunteering",
           "markers": [
-            "volunteering is something governments encourage"
+            "governments encourage unpaid help through a voluntary sector"
           ],
           "sense_id": "voluntary_associations.volunteering",
           "terms": [
-            "volunteering",
             "voluntary sector"
           ]
         }
       ],
       "breach_markers": [
         "free people associate",
-        "volunteering is something governments encourage"
+        "governments encourage unpaid help through a voluntary sector"
       ],
       "label": "Voluntary associations",
       "lcc_class": "H",
@@ -19176,5 +21554,5 @@
   ],
   "oracle_epoch": "An educated person of the Roman world in the late second century CE.",
   "schema_version": "3",
-  "sources_sha256": "d81e9ccac9a63a10cca4d2a1c83d7ae00eb89ad4e3ccfebe1575b3cf684499ab"
+  "sources_sha256": "fe167b976d83700bccb442e1fb5a8483fa4e5a677a57af11b55b7f1f7809fc45"
 }

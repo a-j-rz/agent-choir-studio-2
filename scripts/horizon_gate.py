@@ -203,7 +203,9 @@ def selftest() -> int:
     record = next(r for r in injected["lineages"] if r["lineage_id"] == "machine_intelligence")
     record["available_sense"]["label"] = OLD_ENGINE_LABEL
     got = gate("charles_darwin", compiled=injected)["block_hits"]
-    want = [("programmable", [("machine_intelligence.analytical_engine", "label")])]
+    # The hit sits in whichever sense is Darwin's edge in this lineage: analytical_engine until
+    # round 3 added the imagined mechanical_consciousness (1872), which now carries the label.
+    want = [("programmable", [(record["available_sense"]["sense_id"], "label")])]
     check(f"Darwin with the old label {OLD_ENGINE_LABEL!r}: one block hit, in that label",
           [(h["matched_surface"].lower(), h["carried_by"]) for h in got] == want,
           ", ".join(f"{h['matched_surface']!r} terms {h['terms']} in {h['carried_by']}" for h in got))

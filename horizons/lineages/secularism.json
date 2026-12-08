@@ -1,0 +1,139 @@
+{
+  "schema_version": "1",
+  "lineage_id": "secularism",
+  "label": "Secularism",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "secularism.separation",
+      "label": "Separation of church and state",
+      "summary": "Government is to establish no church; religion and state are kept apart by law.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1791,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "separation of church and state",
+        "wall of separation"
+      ],
+      "markers": [
+        "no established church"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Constitution, First Amendment (1791); Jefferson to the Danbury Baptists (1802)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "secularism.secularism",
+      "label": "Secularism",
+      "summary": "Public life and morality are to be founded on reason and this world, apart from religion.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1851,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "secularism.separation"
+      ],
+      "terms": [
+        "secularism",
+        "secularist",
+        "secularists"
+      ],
+      "markers": [
+        "morality without religion as a programme"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "George Jacob Holyoake, 1851 (coined); Principles of Secularism (1859)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "secularism.agnosticism",
+      "label": "Agnosticism",
+      "summary": "Whether God exists is held to be unknown and perhaps unknowable.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1869,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "secularism.secularism"
+      ],
+      "terms": [
+        "agnostic",
+        "agnostics",
+        "agnosticism"
+      ],
+      "markers": [
+        "suspension of belief about God"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "T. H. Huxley, coined 1869 (Metaphysical Society); 'Agnosticism' (1889)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "secularism.secularization",
+      "label": "Secularization and the unaffiliated",
+      "summary": "Societies are described as secularising, and many people belong to no religion.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1967,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "secularism.agnosticism"
+      ],
+      "terms": [
+        "secularization",
+        "secularisation",
+        "religiously unaffiliated"
+      ],
+      "markers": [
+        "religion's decline as a social process"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Peter L. Berger, The Sacred Canopy (1967)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

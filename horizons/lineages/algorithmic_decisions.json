@@ -107,6 +107,41 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "algorithmic_decisions.recommender_systems",
+      "label": "Recommender systems",
+      "summary": "Software ranks and recommends items for each user from the behaviour of others.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1992,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "algorithmic_decisions.automated"
+      ],
+      "terms": [
+        "recommender system",
+        "recommendation system",
+        "recommendation systems",
+        "recommendation algorithm",
+        "collaborative filtering",
+        "personalized feed",
+        "algorithmic feed"
+      ],
+      "markers": [
+        "a feed chosen for you by software"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "D. Goldberg et al., 'Using collaborative filtering to weave an information tapestry', CACM 35 (1992)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
     }
   ]
 }

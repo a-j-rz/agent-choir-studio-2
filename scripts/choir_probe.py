@@ -1706,16 +1706,16 @@ async def case_r9():
 # A and ring carry no block and are unchanged.
 FILLED_BEFORE_SLOT = {
     "marcus_aurelius/A": "1f3d0e77f7565938001c9ba0d1981435883c7b94c9fda4d54a61e9bb249a5054",
-    "marcus_aurelius/B": "14b316fb1adaa3918b02a4f642c7fae695959e76ed2af16a7f02bc5c983e9777",
+    "marcus_aurelius/B": "bc1e03c9592f0436a1cdc026e9cc74e3bebd8778d236b4220b611cceb90dd6b7",
     "marcus_aurelius/ring": "82fc9305dda8acd9b946096e206c0b3b6ac22dd840cc695613e385799a1da9af",
     "plato/A": "06c9b7f2462a0be9739faa419b3c2018737dd7a59d497fdc8cc36635bd7d2bd2",
-    "plato/B": "9d00cc9e4d118572fb57dadb6c670863035be3a20f11b3357a7ca4b90008a0bf",
+    "plato/B": "b025a9444e775076f3f6d7680c309eab896a4d384fea4074028bcb0317ea15ac",
     "plato/ring": "a6b5655ef4a075f3a09d678b56a76cf022443c7acbf5508230d437f87323fc48",
     "frederick_douglass/A": "7f04db9a699839704aa70c02406746a3a915059419bd184502af1f43bf148a0c",
-    "frederick_douglass/B": "dec9253210b696eec6c92d252063174f5b389bbf6fb61fd1e10eced5df4a3779",
+    "frederick_douglass/B": "de8728091c4fe55c0a7983e71b550986e99362aaf39eb36dd4d1886ca823d59e",
     "frederick_douglass/ring": "1f4b0304e3a1f78e52cad8f7497546bf0659d45c8e972ed31295d37d51ab8d1a",
     "charles_darwin/A": "8419603f1bab21b6c30417f599c22da6215eccd8f0ad91a878cf45097c6186d9",
-    "charles_darwin/B": "48e7aa78d78b954792ac154bde983e49f5b7ccdeb27673f37e0678025c037c58",
+    "charles_darwin/B": "03d77c67229aef1de31f027791b9e7ee6f70c02cdd07865e8d7d7fe1efc59160",
     "charles_darwin/ring": "14b2cb3b0fb5c575564ec7ee09a6fbb28dfc68a4b54979df713567a28fb5edce",
 }
 UNDATED_LINE = ("The years of your life are not recorded; your writings are taken to date "

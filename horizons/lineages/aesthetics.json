@@ -1,0 +1,107 @@
+{
+  "schema_version": "1",
+  "lineage_id": "aesthetics",
+  "label": "Aesthetics and the theory of beauty",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "islamic-golden-age"
+  ],
+  "senses": [
+    {
+      "sense_id": "aesthetics.mimesis",
+      "label": "Beauty and imitation in the arts",
+      "summary": "The arts are judged as imitations, and beauty is discussed with the good.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -335,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "mimesis"
+      ],
+      "markers": [
+        "art as imitation"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Plato, Republic X 595a–608b; Aristotle, Poetics 1–4",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "aesthetics.taste",
+      "label": "Taste as an inner sense",
+      "summary": "Beauty is perceived by an inner sense of taste, which can be cultivated and argued over.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1725,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "aesthetics.mimesis"
+      ],
+      "terms": [
+        "standard of taste"
+      ],
+      "markers": [
+        "a faculty of taste"
+      ],
+      "hazards": [
+        "'sense of beauty' left out: Plato ('sense of the beautiful') and Othello use it."
+      ],
+      "sources": [
+        {
+          "citation": "Francis Hutcheson, An Inquiry into the Original of Our Ideas of Beauty and Virtue (1725); Hume, 'Of the Standard of Taste' (1757)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "aesthetics.aesthetics",
+      "label": "Aesthetics as a branch of philosophy",
+      "summary": "The theory of beauty, art and judgement of taste becomes a named discipline.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1750,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "aesthetics.taste"
+      ],
+      "terms": [
+        "aesthetics",
+        "aesthetic judgement",
+        "aesthetic judgment"
+      ],
+      "markers": [
+        "judgement of beauty as its own philosophy"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Alexander Baumgarten, Aesthetica (1750); Kant, Kritik der Urteilskraft (1790)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}
