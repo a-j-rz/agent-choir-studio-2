@@ -155,8 +155,10 @@ each ending as the rules require (Decisions N1–N8).
 Shakespeare, Jung and Aristotle are the fifth to eighth figures built, each with a compiled
 Horizon (Decisions O1–O29); one pass over the tree followed, which grew it from 98 to 130 lineages
 (O30–O37). The tree can be browsed in the [senses map](senses/): every lineage against time, each
-sense coloured by tradition, any figure's horizon drawn on choice. Next: the first eight-figure
-live runs.
+sense coloured by tradition, any figure's horizon drawn on choice. The first eight-figure live runs
+found three faults in our code, each fixed, a cast that followed the Host's rating of each
+figure's Manifest, and a tree still thin on everyday life (O38–O39); the cast call now sees what
+one search of each corpus returns for the question (O40).
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

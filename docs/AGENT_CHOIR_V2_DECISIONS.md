@@ -361,6 +361,9 @@ commit author metadata. V2 must expose no corporate identity of any kind.*
   `load_roster` with the real roster, its first built figure marked `not_built` (derived, not
   named; figure-agnostic, like K12's case 18). Shown failing by mutation in the build session;
   `host_probe` 46/46 (`bd90dfc`).
+  *Amended 2026-12-08 (owner, on Claude's recommendation; O40):* corpus suitability is judged from
+  the summary and the passages one search of each built corpus returns for the canonical question
+  (`72ca1eb`), no longer from the Manifest alone.
 - **J7 — Clarify and correction need an in-run pause; it is built once, in Phase 5.** **RESOLVED
   2026-11-25.** Resubmitting as a new run cannot serve the correction boundary: the new run's Host
   could choose a different cast from the one the user reviewed. *Rejected:* building the pause in
@@ -842,6 +845,11 @@ been. Each item is updated with evidence as its slice lands.
   live. *Still offline only:* a deliberate correction. *Not yet verified live:* that no model
   received the view; `events.jsonl` records it once (#17), and a search of the run's `raw/` files
   and `editor_input.json` is what would show it.
+  *Amended 2026-12-08 (`7c725ac`):* `run_deliberation --scripted-answers TEXT` answers every pause
+  by a fixed protocol (a clarify with TEXT, the boundary accepted, the view skipped, never a
+  correction), each answer recorded `via: "scripted"`, so a live batch can run without a person at
+  the terminal and without `--auto` ending a run at a clarify; refused with `--auto` or an empty
+  text; `pause_probe` case 12, shown failing by mutation.
 - **K9 — The four-figure substrate (slice 5a).** **RESOLVED 2026-11-26**, as design before code.
   *Lanes:* every event carries `role`, the seat that acted (`host`, `figure`, `oracle`, `editor`,
   `system`), and `figure`, whose lane it belongs to (none for Host and Editor); event schema 2. A
@@ -2779,6 +2787,92 @@ clones.
   pattern); today that changes nothing (algorism 1202 and the commenda 1073 are latin-medieval
   already). *Rejected:* whole-tradition inheritance (O22's coexisting-kinds problem one level up,
   across traditions).
+- **O38 — Three faults in our code, found by the first eight-figure runs.** **RESOLVED
+  2026-12-08**, each fixed before the runs went on, offline first and proven by mutation. (1)
+  *A missing translator* (`df0a8f5`): Jung's and Aristotle's Manifests (C7, C8) keep a translator
+  per work, and the cast call's roster input and a figure's `list_my_works` read
+  `translation_edition.translator`. Five interactive runs (`20261208T101341Z-f1bd` to
+  `20261208T101828Z-5e86`) failed with `KeyError('translator')` after the Host's scoring, each
+  having made only the Host's first two calls. The field was added from each Manifest's own
+  entries; `--check` now reads every built Manifest through both functions; `host_probe` gained a
+  built-manifest check, shown failing in both directions. (2) *An abbreviated id* (`7c725ac`): in
+  `20261208T110655Z-7666` the cast call assessed `william_shakespeare`, then selected
+  `shakespeare`; code refused it (H4) and the run failed. Every figure id in the cast schema is now
+  an enum of the roster's ids, built per call (`cast_text_format`); code's check stays. L11's
+  finding again: an id convention carried by context alone slips. *Rejected:* mapping the name back
+  (repair). (3) *A descriptive author field* (`9c92ce2`): in `20261208T120254Z-9fed` the Oracle's
+  name stems for Sun Tzu came from every word of "Sun Tzu (Sunzi), to whom the text is
+  attributed", so the guard on the composed Oracle input raised on "is", "the" and "to"; Marcus and
+  Douglass failed in round 1 and the ring hard-failed. Name stems now come from the author field's
+  capitalised words and the figure id; the other seven figures' are unchanged (`choir_probe` L3,
+  whose mutation reproduces the live failure). Not yet seen live with Sun Tzu cast. *Lesson, the
+  third time:* each passed the offline readiness stage, because `--check` loaded every corpus but
+  read none of these paths, and Claude's pre-flight filled all 24 prompts but never built the cast
+  input. A check narrower than the path it guards. *A run our code killed* before it produced an
+  answer, with no prompt changed by the fix, is run again on the fixed code; the failed traces
+  stay as the record (owner, on Claude's recommendation). *Also recorded:* the first interactive
+  run of question 1 (`20261208T101015Z-f013`) ended `clarification_unresolved`: a partial answer
+  to the clarify drew a second (K8), K6's "ask again unless the answer leaves the question as open"
+  read strictly; one sample. Each of the three failures was recorded as class `other`, stage
+  `unknown`: a crash in our own code before the lanes does not name itself (to Phase 10).
+- **O39 — The first eight-figure live runs (Phase 9 step 4).** **RECORDED 2026-12-08.** Six
+  questions from a fresh Gemini chat with no project context, sealed by the owner (`a3ed9532…`,
+  committed `4252ffd`), each run once by Claude Code with `--scripted-answers` (K8) at `7c725ac`:
+  `20261208T115209Z-46ed`, `…115722Z-36cf`, `…120254Z-9fed` (failed, O38 (3)), `…120412Z-5b38`,
+  `…120936Z-1057`, `…121527Z-9c31`, $0.219; question 3 again at `9c92ce2`, `20261208T124300Z-4ca9`,
+  $0.043. Claude's predictions sealed before any question existed (`c9a1d832…`, salt
+  `5cfc144b7aca9dd0df9b43ac0eee1ac3`): 8 of 11 held; missed: `no_viable_panel` at least once (0),
+  fewer than 12 Oracle lookups (15), no failed run (one). *Routing and the stop:* every run
+  token-ring; every completed ring ran to the round cap (L10, L16); no clarify was asked under
+  scripted answers. *The cast (the rejection milestone):* half the roster sat out of every run.
+  Across the six cast records, Aristotle was rated strong on corpus suitability 6 of 6 and cast 6
+  times; Darwin rated weak 6 of 6 and never cast; Marcus cast 5, Jung 4, Shakespeare and Douglass 3,
+  Plato 2, Sun Tzu 1. No figure rated weak was cast (`would_reject` empty throughout),
+  `no_viable_panel` never fired, the gate was never overridden. On question 3 Sun Tzu was rated
+  adequate in one run and weak in the other. The ratings looked tied to the Manifest more than to
+  the question (O2's suspicion), which led to O40. *The tree is thin (O11's rule, fixed before the
+  runs):* of the 15 Oracle lookups that reached the Horizon lookup across the six runs, 13 were
+  unmapped (0.87 against 0.50); with 4ca9 counted for question 3 instead of 9fed, 13 of 19 (0.68).
+  The misses are everyday life again: dementia, care facilities, housing affordability, wearable
+  trackers, genetic testing, a polarised society. 13 of 28 requests were refused `not_a_concept`,
+  the figure sending the question itself (K22). By O6 a thin verdict calls a class round: the third,
+  by figure domain, is the planned one (Build Plan). *The Detective:* hard findings
+  "caregiving"/"caregivers" (36cf, Marcus and Shakespeare), "mental health care" (1057, Douglass),
+  "technology"/"technologies" (9c31, Aristotle and Shakespeare) and "AI-assisted" (4ca9, Douglass,
+  carried by Aristotle); 3 soft findings (46ed, 36cf). Read so far: "AI-assisted" only. Douglass
+  wrote it in round 2, in his extrapolation, after an Oracle bridge for "AI" (the 1950 sense); the
+  tree files "AI-assisted" under the 2020 sense, so term matching saw no bridge. A compound of a
+  bridged term with plain English, and a term filed in the wrong sense (the phrase predates large
+  language models): a false positive, to the next tree pass. Groundedness 0.38 to 0.91 over the five
+  completed batch runs. Every cast call's `figure_id_enum` held the eight ids.
+- **O40 — Cast steering: corpus suitability judged with a search (J6 amended).** **RESOLVED
+  2026-12-08 (owner, on Claude's recommendation; `72ca1eb`).** Before the cast call, code runs one
+  hybrid search per built figure for the canonical question (the figures' own retrieval, on the
+  embedding model's owner thread, no model call), records it as `cast_corpus_search`, and shows
+  the cast call each figure's top 3 passages, locator and 200-character preview, beside its
+  Manifest summary. The cast prompt (`2562d255…`) judges corpus suitability from both and warns
+  that a search returns passages for any question and that three are a sample. `--check` runs the
+  real search over every corpus. The figures still choose their own searches (locked). *Rejected:*
+  dropping corpus suitability from the decision and letting figures decline (J10; it throws away a
+  signal and buys declines); rotating figures across runs for breadth (state between runs, out of
+  scope); richer hand-written Manifest summaries (the writer's wording becomes the selector).
+  *Evidence, a replay:* `scripts/cast_replay.py` ran the cast call on the six questions of O39 in
+  two arms (the prompt at `9c92ce2` without passages; the current one with them), two samples each
+  (`20261208T134248Z-2361`, 24 calls, $0.035, all valid). These questions had been seen: an
+  observation, not evidence (J8). Claude's predictions sealed before the call (`9aa5a0dd…`, salt
+  `701ff98ff81e85a62d38a8a9b3c04537`): 5 of 7 held. Missed: Darwin never cast without passages (he
+  was, once), and passages adding variance (the opposite: the two samples gave identical rows for
+  4 of 6 questions with passages, 1 of 6 without). With passages Darwin went from weak to strong
+  and cast on the inheritance question, his reason citing *Descent* chapter V's passages on
+  bequeathed property and primogeniture, not the embryology passage also returned; adequate on the
+  dementia question, on the moral sense; Aristotle strong 7 of 12 against 11 of 12; Jung weak where
+  his passages were clinical. *The limit, recorded:* on the inheritance question Shakespeare went
+  from strong (citing *King Lear*, whose king divides his estate among his children in his
+  lifetime) to weak, because the search returned a sonnet and missed *Lear*, whose words are not
+  the question's; the prompt's "a sample" did not hold the Host back. A rating grounded in a search
+  is as good as one search. Nothing changed for it on one instance; if it recurs, the levers are
+  more passages or a second query, not a return to the Manifest. The live test is on fresh held-out
+  questions written after this freeze.
 
 ---
 

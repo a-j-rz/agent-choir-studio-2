@@ -693,7 +693,15 @@ timeout that token-ring's larger inputs will press.
   stands, by design, so this round is not read as a sample of everyday questions; the register
   round stays that baseline. *Rejected:* topics written by us (imprinting); topics asked of the
   model or the figures (the probe would measure the model's picture of the figure).
-  *Placement:* after the first eight-figure live runs, before figure 9.
+  *Placement:* after the first eight-figure live runs, before figure 9. *Called:* those runs
+  found the tree thin by O11's rule (O39). *Added (owner, 2026-12-08):* one stratum that is no
+  figure's, "Science fiction", verbatim from the Library of Congress subject headings, for
+  imagined precursors: early fiction can put a concept inside a figure's world as imagined
+  (Butler's thinking machines, 1863 and 1872, reach Darwin and Douglass; Verne's moon voyage,
+  1865; Wells's time machine, 1895). New lineages still enter only by a class round (O6); senses
+  on existing lineages go into the same sealed, verified batch, one sourced and widely read work
+  per sense, dated by publication, labelled as imagined so the Oracle never reads it as realised.
+  *Also for that tree pass:* "AI-assisted" leaves the 2020 sense (O39).
 - **A late-horizon figure, as a boundary experiment** (owner, 2026-12-07), after the eight. Does a
   figure whose horizon sits inside the model's dense knowledge (death around 1970, say) leak what
   came just after it (the internet, 1969)? The hardest leakage test, because the model knows a
@@ -1065,7 +1073,13 @@ each with a compiled Horizon. The senses map (`7bcf6dc`; O30), a generated view 
 O35); the four misfits (`e658cc4`; O32); spelled-term recovery (`301c3e6`; O33); the second class
 round by register, with a bank kept apart (`a119a22`, `6b3a6f1`, `875793e`; O34); its 31 lineages
 and three senses (`8876274`; O36), 99 → 130 lineages; the islamic-golden-age column (`4714773`; O37).
-Next: the first eight-figure live runs.
+The first eight-figure live runs (O39): six questions and a seventh run, after three faults in
+our code each found, fixed and proven offline (`df0a8f5`, `7c725ac`, `9c92ce2`; O38); half the
+roster sat out of every run, the cast following the Host's Manifest-based rating; the tree thin
+by O11's rule. Cast steering with a search of each corpus (`72ca1eb`; O40), J6 amended, tested by
+a replay on those questions.
+Next: the cast search live on fresh held-out questions; then the third class round (O39's
+verdict), before figure 9.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,
@@ -1080,6 +1094,11 @@ runs, and its case 13 freed from run order; `host_probe`'s `run_one` printing th
 swallows. *Recommended here, not yet decided:* switching off the provider's response storage, and
 a `conceptual` factual posture (both carried since Phase 7, M9), since both change behaviour the
 set would measure.
+*Carried from Phase 9 (Decisions O38, O40):* a crash in our own code before the lanes named as
+such, not class `other`, stage `unknown`; the losing lane's exception collected when two lanes hit
+the run cap together (O17's race, which also prints "Task exception was never retrieved");
+`host_probe`'s total reading "all checks FAILED" when one check failed; `oracle_probe` printing a
+case count; `--check`'s "too few passages" also covering too many.
 
 **Phase 11 — Behaviour study: a hundred questions** (owner, 2026-12-02). *A plan, not a result.*
 Phase 10's regression set shows whether the machine breaks; this phase measures how it behaves.
