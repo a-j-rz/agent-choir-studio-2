@@ -1,0 +1,150 @@
+{
+  "schema_version": "1",
+  "lineage_id": "water",
+  "label": "Water management",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "water.water_law",
+      "label": "Water shared and kept clean by law",
+      "summary": "Law sets how neighbours share water, punishes fouling it, and public officers keep the fountains.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -348,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "water is common and its use is regulated"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Plato, Laws VIII 844a-845e",
+          "note": "Water rights and penalties for fouling water."
+        },
+        {
+          "citation": "[Aristotle], Constitution of the Athenians 43.1",
+          "note": "The elected superintendent of fountains."
+        },
+        {
+          "citation": "Frontinus, De aquaeductu (97 CE)",
+          "note": "Rome's water commissioner."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "water.filtration",
+      "label": "Filtered water by law",
+      "summary": "Water companies must filter the water they supply, after cholera is traced to foul water.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1852,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "water.water_law"
+      ],
+      "terms": [
+        "water filtration",
+        "water treatment",
+        "treatment plants"
+      ],
+      "markers": [
+        "drinking water must be treated"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Metropolis Water Act 1852 (UK)",
+          "note": "As cited."
+        },
+        {
+          "citation": "John Snow, On the Mode of Communication of Cholera, 2nd ed. (1855)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "water.river_basin",
+      "label": "Managing the whole river basin",
+      "summary": "One authority plans a whole river basin for flood control, power and supply.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1933,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "water.filtration"
+      ],
+      "terms": [
+        "watershed management",
+        "river basin authority"
+      ],
+      "markers": [
+        "the river is managed from source to mouth"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Tennessee Valley Authority Act 1933 (US)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "water.integrated",
+      "label": "Integrated water management",
+      "summary": "Water is a finite, economic and social good managed across uses: reuse, drought plans, conservation and affordability.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1992,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "water.river_basin"
+      ],
+      "terms": [
+        "integrated water resources management",
+        "wastewater reuse",
+        "water reuse",
+        "drought planning",
+        "water affordability",
+        "water-saving",
+        "water-wise"
+      ],
+      "markers": [
+        "every drop is reused and planned for"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Dublin Statement on Water and Sustainable Development (1992)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

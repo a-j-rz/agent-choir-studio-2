@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "lineage_id": "language_access",
+  "label": "Language access",
+  "lcc_class": "P",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "language_access.rights",
+      "label": "Language access as a right",
+      "summary": "Public services must reach people who do not speak the majority language, with interpreters, translated documents and language support.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1974,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "language access",
+        "language barriers",
+        "language barrier",
+        "language services",
+        "interpretation services",
+        "limited English proficiency"
+      ],
+      "markers": [
+        "a service must be usable in the language its users speak"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Lau v. Nichols, 414 U.S. 563 (1974)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Court Interpreters Act 1978 (US)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Executive Order 13166 (2000)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

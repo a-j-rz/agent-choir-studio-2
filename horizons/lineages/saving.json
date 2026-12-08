@@ -1,0 +1,83 @@
+{
+  "schema_version": "1",
+  "lineage_id": "saving",
+  "label": "Household finance and saving",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "saving.savings_bank",
+      "label": "The savings bank",
+      "summary": "Working people deposit small sums in a bank that keeps them safe and pays interest, to provide against hard times.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1778,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "savings bank",
+        "savings banks",
+        "savings account"
+      ],
+      "markers": [
+        "the poor can save in small sums"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hamburg, Ersparungskasse of the Patriotic Society (1778)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Henry Duncan, Ruthwell Savings Bank (1810)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "saving.financial_planning",
+      "label": "Personal financial planning",
+      "summary": "Households plan their money: a budget, an emergency fund, debt paid down, saving and investing for goals, often with a professional planner.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1969,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "saving.savings_bank"
+      ],
+      "terms": [
+        "emergency fund",
+        "financial planning",
+        "financial planner",
+        "personal finance",
+        "minimum payments"
+      ],
+      "markers": [
+        "a household manages its money to a plan"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "International Association for Financial Planning (1969); Certified Financial Planner designation (1972)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

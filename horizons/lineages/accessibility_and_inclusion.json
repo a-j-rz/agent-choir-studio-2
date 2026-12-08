@@ -41,6 +41,43 @@
       "confidence": "high"
     },
     {
+      "sense_id": "accessibility_and_inclusion.independent_living",
+      "label": "Independent living",
+      "summary": "Disabled people live in the community, not in institutions, directing their own personal assistance and taking ordinary risks, with support for their own decisions.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1972,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "accessibility_and_inclusion.special_schools"
+      ],
+      "terms": [
+        "independent living",
+        "paratransit",
+        "supported decision-making",
+        "dignity of risk",
+        "least restrictive"
+      ],
+      "markers": [
+        "the disabled person, not the institution, runs their own life"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Center for Independent Living, Berkeley (1972)",
+          "note": "As cited."
+        },
+        {
+          "citation": "R. Perske, 'The dignity of risk and the mentally retarded', Mental Retardation (1972)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "accessibility_and_inclusion.disability_rights",
       "label": "Disability rights and access",
       "summary": "Disability is created by barriers; society must remove them and make reasonable accommodation.",
@@ -60,7 +97,9 @@
         "reasonable accommodation",
         "wheelchair accessible",
         "universal design",
-        "inclusive education"
+        "inclusive education",
+        "barrier-free",
+        "step-free"
       ],
       "markers": [
         "the barrier, not the impairment, disables"

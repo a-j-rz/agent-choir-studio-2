@@ -1,0 +1,84 @@
+{
+  "schema_version": "1",
+  "lineage_id": "hospitality",
+  "label": "Hospitality",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "hospitality.inn",
+      "label": "Inns for paying travellers",
+      "summary": "Travellers buy food and a bed from innkeepers, who are bound to treat strangers fairly.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -348,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "innkeeper",
+        "innkeepers"
+      ],
+      "markers": [
+        "a stranger pays for lodging rather than claiming a host's welcome"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Plato, Laws XI 918d-919b",
+          "note": "Innkeepers and the duty to receive the traveller well."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "hospitality.restaurant_hotel",
+      "label": "The restaurant and the hotel",
+      "summary": "Diners choose from a menu at separate tables at set prices, and hotels let rooms with service as a business.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1782,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "hospitality.inn"
+      ],
+      "terms": [
+        "restaurant",
+        "restaurants",
+        "hotel",
+        "hotels",
+        "hospitality industry",
+        "hospitality sector",
+        "accommodation providers"
+      ],
+      "markers": [
+        "eating out and staying away are trades of their own"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Antoine Beauvilliers, La Grande Taverne de Londres, Paris (1782)",
+          "note": "The first restaurant in the modern form."
+        },
+        {
+          "citation": "Tremont House, Boston (1829)",
+          "note": "The first modern hotel."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

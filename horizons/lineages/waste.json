@@ -1,0 +1,147 @@
+{
+  "schema_version": "1",
+  "lineage_id": "waste",
+  "label": "Waste and the circular economy",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "waste.removal_rule",
+      "label": "Refuse carted beyond the walls by rule",
+      "summary": "Officials see that dung and refuse are carried away and dumped well outside the city.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -330,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "the city regulates where its filth goes"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "[Aristotle], Constitution of the Athenians 50.2",
+          "note": "The astynomoi see that dung-collectors dump no closer than ten stades from the wall."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "waste.refuse_collection",
+      "label": "Municipal refuse collection",
+      "summary": "The town collects household refuse from bins and disposes of it as a public service.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1875,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "waste.removal_rule"
+      ],
+      "terms": [
+        "refuse collection",
+        "dustbin"
+      ],
+      "markers": [
+        "the council takes away the rubbish"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Public Health Act 1875 (UK), s. 42",
+          "note": "Removal of house refuse; receptacles."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "waste.landfill",
+      "label": "The sanitary landfill",
+      "summary": "Refuse is buried in engineered pits and covered daily, instead of dumped or burned.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1937,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "waste.refuse_collection"
+      ],
+      "terms": [
+        "landfill",
+        "landfills",
+        "sanitary landfill"
+      ],
+      "markers": [
+        "rubbish is buried by design"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Fresno Municipal Sanitary Landfill (1937)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "waste.circular",
+      "label": "Reduce, reuse, recycle (the circular economy)",
+      "summary": "Waste should be prevented, reused, repaired and recycled before disposal; producers take back products and food loss is tracked.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1975,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "waste.landfill"
+      ],
+      "terms": [
+        "recycling",
+        "circular economy",
+        "zero waste",
+        "repair café",
+        "repair cafe",
+        "repairability",
+        "food waste"
+      ],
+      "markers": [
+        "nothing should be thrown away that can be used again"
+      ],
+      "hazards": [
+        "Wartime salvage drives (1939-45) already recycled materials; this sense dates the policy hierarchy. 'Recycling' entered English in the 1920s in an industrial-process sense."
+      ],
+      "sources": [
+        {
+          "citation": "EU Waste Framework Directive 75/442/EEC (1975)",
+          "note": "Waste prevention and recovery."
+        },
+        {
+          "citation": "D. Pearce and R. K. Turner, Economics of Natural Resources and the Environment (1990)",
+          "note": "'Circular economy'."
+        }
+      ],
+      "confidence": "medium",
+      "spelled_terms": [
+        "repairability"
+      ]
+    }
+  ]
+}

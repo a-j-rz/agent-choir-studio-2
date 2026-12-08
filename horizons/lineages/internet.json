@@ -51,6 +51,44 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "internet.platforms",
+      "label": "Digital platforms",
+      "summary": "Companies run online marketplaces and apps that match buyers, sellers and workers, and the platform owner sets the rules and takes a cut.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1995,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "internet.internet"
+      ],
+      "terms": [
+        "online marketplace",
+        "online marketplaces",
+        "platform economy",
+        "platform owners",
+        "platform companies",
+        "two-sided market"
+      ],
+      "markers": [
+        "a company owns the marketplace, not the goods"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "eBay (AuctionWeb, 1995)",
+          "note": "An early online marketplace."
+        },
+        {
+          "citation": "J.-C. Rochet and J. Tirole, 'Platform competition in two-sided markets', JEEA (2003)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
     }
   ]
 }

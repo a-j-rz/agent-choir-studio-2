@@ -1,0 +1,86 @@
+{
+  "schema_version": "1",
+  "lineage_id": "cycling",
+  "label": "Cycling",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "cycling.bicycle",
+      "label": "The bicycle",
+      "summary": "A two-wheeled machine driven by the rider's own feet carries one person along the road.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1817,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "bicycle",
+        "bicycles",
+        "velocipede",
+        "cyclist",
+        "cyclists"
+      ],
+      "markers": [
+        "a person rides on two wheels under their own power"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Karl Drais, Laufmaschine (Mannheim, 1817)",
+          "note": "The running machine (draisine), first two-wheeled velocipede."
+        },
+        {
+          "citation": "Safety bicycle, J. K. Starley's Rover (1885)",
+          "note": "The modern form."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "cycling.active_travel",
+      "label": "Active travel",
+      "summary": "Walking and cycling are planned as transport, with protected lanes, bike-share and safe links, for health and the climate.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1990,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "cycling.bicycle"
+      ],
+      "terms": [
+        "active travel",
+        "bike lane",
+        "bike lanes",
+        "bike-share",
+        "bike rentals",
+        "walking and cycling"
+      ],
+      "markers": [
+        "cycling is planned for as a way to get to work"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Netherlands, Bicycle Master Plan (Masterplan Fiets), 1990",
+          "note": "National cycling policy."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

@@ -107,6 +107,18 @@
     },
     {
       "lineages": [
+        "hospitality"
+      ],
+      "stems": [
+        "accommod",
+        "provid"
+      ],
+      "terms": [
+        "accommodation providers"
+      ]
+    },
+    {
+      "lineages": [
         "attention"
       ],
       "stems": [
@@ -120,6 +132,18 @@
     },
     {
       "lineages": [
+        "cycling"
+      ],
+      "stems": [
+        "activ",
+        "travel"
+      ],
+      "terms": [
+        "active travel"
+      ]
+    },
+    {
+      "lineages": [
         "algorithmic_decisions"
       ],
       "stems": [
@@ -127,6 +151,18 @@
       ],
       "terms": [
         "actuarial"
+      ]
+    },
+    {
+      "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "aerarium",
+        "militar"
+      ],
+      "terms": [
+        "aerarium militare"
       ]
     },
     {
@@ -151,6 +187,29 @@
       ],
       "terms": [
         "aerial photography"
+      ]
+    },
+    {
+      "lineages": [
+        "wellness"
+      ],
+      "stems": [
+        "aerob"
+      ],
+      "terms": [
+        "aerobics"
+      ]
+    },
+    {
+      "lineages": [
+        "wellness"
+      ],
+      "stems": [
+        "aerob",
+        "exercis"
+      ],
+      "terms": [
+        "aerobic exercise"
       ]
     },
     {
@@ -407,6 +466,30 @@
     },
     {
       "lineages": [
+        "career"
+      ],
+      "stems": [
+        "apprenticeship"
+      ],
+      "terms": [
+        "apprenticeship"
+      ]
+    },
+    {
+      "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "aptitud",
+        "test"
+      ],
+      "terms": [
+        "aptitude test",
+        "aptitude tests"
+      ]
+    },
+    {
+      "lineages": [
         "infrastructure"
       ],
       "stems": [
@@ -657,6 +740,18 @@
     },
     {
       "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "auto",
+        "enrol"
+      ],
+      "terms": [
+        "auto-enrolment"
+      ]
+    },
+    {
+      "lineages": [
         "automation"
       ],
       "stems": [
@@ -706,6 +801,18 @@
     },
     {
       "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "automat",
+        "enrol"
+      ],
+      "terms": [
+        "automatic enrollment"
+      ]
+    },
+    {
+      "lineages": [
         "automata"
       ],
       "stems": [
@@ -724,6 +831,18 @@
       ],
       "terms": [
         "automaton"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "automobil"
+      ],
+      "terms": [
+        "automobile",
+        "automobiles"
       ]
     },
     {
@@ -748,6 +867,19 @@
       ],
       "terms": [
         "autonomous weapon"
+      ]
+    },
+    {
+      "lineages": [
+        "flexible_work"
+      ],
+      "stems": [
+        "autonom",
+        "work",
+        "group"
+      ],
+      "terms": [
+        "autonomous work groups"
       ]
     },
     {
@@ -801,6 +933,18 @@
     },
     {
       "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "barrier",
+        "free"
+      ],
+      "terms": [
+        "barrier-free"
+      ]
+    },
+    {
+      "lineages": [
         "central_banking"
       ],
       "stems": [
@@ -831,6 +975,29 @@
       ],
       "terms": [
         "beacon"
+      ]
+    },
+    {
+      "lineages": [
+        "mental_health_care"
+      ],
+      "stems": [
+        "bedlam"
+      ],
+      "terms": [
+        "bedlam"
+      ]
+    },
+    {
+      "lineages": [
+        "employee_benefits"
+      ],
+      "stems": [
+        "benefit",
+        "packag"
+      ],
+      "terms": [
+        "benefits package"
       ]
     },
     {
@@ -866,6 +1033,67 @@
       ],
       "terms": [
         "beveridge report"
+      ]
+    },
+    {
+      "lineages": [
+        "cycling"
+      ],
+      "stems": [
+        "bicycl"
+      ],
+      "terms": [
+        "bicycle",
+        "bicycles"
+      ]
+    },
+    {
+      "lineages": [
+        "cycling"
+      ],
+      "stems": [
+        "bike",
+        "lane"
+      ],
+      "terms": [
+        "bike lane",
+        "bike lanes"
+      ]
+    },
+    {
+      "lineages": [
+        "cycling"
+      ],
+      "stems": [
+        "bike",
+        "rental"
+      ],
+      "terms": [
+        "bike rentals"
+      ]
+    },
+    {
+      "lineages": [
+        "cycling"
+      ],
+      "stems": [
+        "bike",
+        "share"
+      ],
+      "terms": [
+        "bike-share"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "bill",
+        "assist"
+      ],
+      "terms": [
+        "bill assistance"
       ]
     },
     {
@@ -919,6 +1147,29 @@
     },
     {
       "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "border",
+        "control"
+      ],
+      "terms": [
+        "border control"
+      ]
+    },
+    {
+      "lineages": [
+        "insurance"
+      ],
+      "stems": [
+        "bottomri"
+      ],
+      "terms": [
+        "bottomry"
+      ]
+    },
+    {
+      "lineages": [
         "internet"
       ],
       "stems": [
@@ -937,6 +1188,40 @@
       ],
       "terms": [
         "broadcasting"
+      ]
+    },
+    {
+      "lineages": [
+        "urban_planning"
+      ],
+      "stems": [
+        "brownfield"
+      ],
+      "terms": [
+        "brownfield"
+      ]
+    },
+    {
+      "lineages": [
+        "urban_planning"
+      ],
+      "stems": [
+        "brownfield",
+        "land"
+      ],
+      "terms": [
+        "brownfield land"
+      ]
+    },
+    {
+      "lineages": [
+        "addiction"
+      ],
+      "stems": [
+        "buprenorphin"
+      ],
+      "terms": [
+        "buprenorphine"
       ]
     },
     {
@@ -1049,6 +1334,32 @@
     },
     {
       "lineages": [
+        "urban_planning"
+      ],
+      "stems": [
+        "car",
+        "depend"
+      ],
+      "terms": [
+        "car-dependent"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "car",
+        "share"
+      ],
+      "terms": [
+        "car sharing",
+        "car-share",
+        "car-sharing"
+      ]
+    },
+    {
+      "lineages": [
         "global_warming"
       ],
       "stems": [
@@ -1081,6 +1392,55 @@
       ],
       "terms": [
         "carbon pricing"
+      ]
+    },
+    {
+      "lineages": [
+        "career"
+      ],
+      "stems": [
+        "career",
+        "counsel"
+      ],
+      "terms": [
+        "career counseling",
+        "career counselling"
+      ]
+    },
+    {
+      "lineages": [
+        "career"
+      ],
+      "stems": [
+        "career",
+        "guidanc"
+      ],
+      "terms": [
+        "career guidance"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "caregiv"
+      ],
+      "terms": [
+        "caregiver",
+        "caregivers",
+        "caregiving"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "casework"
+      ],
+      "terms": [
+        "casework"
       ]
     },
     {
@@ -1131,6 +1491,19 @@
     },
     {
       "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "charg",
+        "station"
+      ],
+      "terms": [
+        "charging station",
+        "charging stations"
+      ]
+    },
+    {
+      "lineages": [
         "constitutional_government"
       ],
       "stems": [
@@ -1168,6 +1541,29 @@
     },
     {
       "lineages": [
+        "childcare"
+      ],
+      "stems": [
+        "childcar"
+      ],
+      "terms": [
+        "childcare"
+      ]
+    },
+    {
+      "lineages": [
+        "childcare"
+      ],
+      "stems": [
+        "childcar",
+        "subsidi"
+      ],
+      "terms": [
+        "childcare subsidy"
+      ]
+    },
+    {
+      "lineages": [
         "cyber_security"
       ],
       "stems": [
@@ -1175,6 +1571,18 @@
       ],
       "terms": [
         "cipher"
+      ]
+    },
+    {
+      "lineages": [
+        "waste"
+      ],
+      "stems": [
+        "circular",
+        "economi"
+      ],
+      "terms": [
+        "circular economy"
       ]
     },
     {
@@ -1224,6 +1632,18 @@
       ],
       "terms": [
         "civil rights act"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "clean",
+        "energi"
+      ],
+      "terms": [
+        "clean energy"
       ]
     },
     {
@@ -1295,6 +1715,19 @@
       ],
       "terms": [
         "climate policy"
+      ]
+    },
+    {
+      "lineages": [
+        "climate_policy"
+      ],
+      "stems": [
+        "climat",
+        "resili"
+      ],
+      "terms": [
+        "climate resilience",
+        "climate-resilient"
       ]
     },
     {
@@ -1473,6 +1906,43 @@
     },
     {
       "lineages": [
+        "tourism"
+      ],
+      "stems": [
+        "communiti",
+        "base",
+        "tourism"
+      ],
+      "terms": [
+        "community-based tourism"
+      ]
+    },
+    {
+      "lineages": [
+        "commuting"
+      ],
+      "stems": [
+        "commut"
+      ],
+      "terms": [
+        "commuter",
+        "commuters"
+      ]
+    },
+    {
+      "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "competit",
+        "examin"
+      ],
+      "terms": [
+        "competitive examination"
+      ]
+    },
+    {
+      "lineages": [
         "public_education"
       ],
       "stems": [
@@ -1607,6 +2077,31 @@
     },
     {
       "lineages": [
+        "career"
+      ],
+      "stems": [
+        "continu",
+        "profession",
+        "develop"
+      ],
+      "terms": [
+        "continuing professional development"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "control",
+        "substanc"
+      ],
+      "terms": [
+        "controlled substances"
+      ]
+    },
+    {
+      "lineages": [
         "mutual_aid"
       ],
       "stems": [
@@ -1691,6 +2186,18 @@
     },
     {
       "lineages": [
+        "childcare"
+      ],
+      "stems": [
+        "crech"
+      ],
+      "terms": [
+        "creche",
+        "creches"
+      ]
+    },
+    {
+      "lineages": [
         "algorithmic_decisions"
       ],
       "stems": [
@@ -1699,6 +2206,19 @@
       ],
       "terms": [
         "credit score"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "crimin",
+        "justic",
+        "system"
+      ],
+      "terms": [
+        "criminal justice system"
       ]
     },
     {
@@ -1723,6 +2243,52 @@
       ],
       "terms": [
         "critical infrastructure"
+      ]
+    },
+    {
+      "lineages": [
+        "insurance"
+      ],
+      "stems": [
+        "crop",
+        "insur"
+      ],
+      "terms": [
+        "crop insurance"
+      ]
+    },
+    {
+      "lineages": [
+        "childcare"
+      ],
+      "stems": [
+        "crèche"
+      ],
+      "terms": [
+        "crèche"
+      ]
+    },
+    {
+      "lineages": [
+        "childcare"
+      ],
+      "stems": [
+        "crèches"
+      ],
+      "terms": [
+        "crèches"
+      ]
+    },
+    {
+      "lineages": [
+        "heritage"
+      ],
+      "stems": [
+        "cultur",
+        "continu"
+      ],
+      "terms": [
+        "cultural continuity"
       ]
     },
     {
@@ -1759,6 +2325,18 @@
       ],
       "terms": [
         "cultural policy"
+      ]
+    },
+    {
+      "lineages": [
+        "heritage"
+      ],
+      "stems": [
+        "cultur",
+        "properti"
+      ],
+      "terms": [
+        "cultural property"
       ]
     },
     {
@@ -1868,6 +2446,18 @@
     },
     {
       "lineages": [
+        "cycling"
+      ],
+      "stems": [
+        "cyclist"
+      ],
+      "terms": [
+        "cyclist",
+        "cyclists"
+      ]
+    },
+    {
+      "lineages": [
         "privacy"
       ],
       "stems": [
@@ -1949,6 +2539,19 @@
     },
     {
       "lineages": [
+        "childcare"
+      ],
+      "stems": [
+        "day",
+        "nurseri"
+      ],
+      "terms": [
+        "day nurseries",
+        "day nursery"
+      ]
+    },
+    {
+      "lineages": [
         "accessibility_and_inclusion"
       ],
       "stems": [
@@ -2016,6 +2619,30 @@
     },
     {
       "lineages": [
+        "nutrition"
+      ],
+      "stems": [
+        "defici",
+        "diseas"
+      ],
+      "terms": [
+        "deficiency disease"
+      ]
+    },
+    {
+      "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "defin",
+        "contribut"
+      ],
+      "terms": [
+        "defined contribution"
+      ]
+    },
+    {
+      "lineages": [
         "rising_prices"
       ],
       "stems": [
@@ -2062,6 +2689,29 @@
     },
     {
       "lineages": [
+        "nutrition"
+      ],
+      "stems": [
+        "dietari",
+        "guidelin"
+      ],
+      "terms": [
+        "dietary guidelines"
+      ]
+    },
+    {
+      "lineages": [
+        "nutrition"
+      ],
+      "stems": [
+        "dietet"
+      ],
+      "terms": [
+        "dietetics"
+      ]
+    },
+    {
+      "lineages": [
         "digital_data"
       ],
       "spellings": [
@@ -2072,6 +2722,42 @@
       ],
       "terms": [
         "digitization"
+      ]
+    },
+    {
+      "lineages": [
+        "digital_divide"
+      ],
+      "stems": [
+        "digit",
+        "access"
+      ],
+      "terms": [
+        "digital access"
+      ]
+    },
+    {
+      "lineages": [
+        "digital_divide"
+      ],
+      "stems": [
+        "digit",
+        "divid"
+      ],
+      "terms": [
+        "digital divide"
+      ]
+    },
+    {
+      "lineages": [
+        "digital_divide"
+      ],
+      "stems": [
+        "digit",
+        "exclus"
+      ],
+      "terms": [
+        "digital exclusion"
       ]
     },
     {
@@ -2088,6 +2774,30 @@
     },
     {
       "lineages": [
+        "digital_divide"
+      ],
+      "stems": [
+        "digit",
+        "inclus"
+      ],
+      "terms": [
+        "digital inclusion"
+      ]
+    },
+    {
+      "lineages": [
+        "digital_divide"
+      ],
+      "stems": [
+        "digit",
+        "literaci"
+      ],
+      "terms": [
+        "digital literacy"
+      ]
+    },
+    {
+      "lineages": [
         "internet"
       ],
       "stems": [
@@ -2096,6 +2806,18 @@
       ],
       "terms": [
         "digital platform"
+      ]
+    },
+    {
+      "lineages": [
+        "digital_divide"
+      ],
+      "stems": [
+        "digit",
+        "skill"
+      ],
+      "terms": [
+        "digital skills"
       ]
     },
     {
@@ -2138,6 +2860,19 @@
     },
     {
       "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "digniti",
+        "of",
+        "risk"
+      ],
+      "terms": [
+        "dignity of risk"
+      ]
+    },
+    {
+      "lineages": [
         "historical_method"
       ],
       "stems": [
@@ -2145,6 +2880,17 @@
       ],
       "terms": [
         "diplomatics"
+      ]
+    },
+    {
+      "lineages": [
+        "addiction"
+      ],
+      "stems": [
+        "dipsomania"
+      ],
+      "terms": [
+        "dipsomania"
       ]
     },
     {
@@ -2197,6 +2943,19 @@
     },
     {
       "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "divers",
+        "interview",
+        "panel"
+      ],
+      "terms": [
+        "diverse interview panels"
+      ]
+    },
+    {
+      "lineages": [
         "trading_shares"
       ],
       "stems": [
@@ -2234,6 +2993,78 @@
     },
     {
       "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "drive",
+        "licenc"
+      ],
+      "terms": [
+        "driving licence"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "driver",
+        "licens"
+      ],
+      "terms": [
+        "driver's license"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "drought",
+        "plan"
+      ],
+      "terms": [
+        "drought planning"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "drug",
+        "check"
+      ],
+      "terms": [
+        "drug checking"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "drug",
+        "traffick"
+      ],
+      "terms": [
+        "drug trafficking"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "drunk",
+        "drive"
+      ],
+      "terms": [
+        "drunk driving"
+      ]
+    },
+    {
+      "lineages": [
         "technology"
       ],
       "stems": [
@@ -2254,6 +3085,17 @@
       ],
       "terms": [
         "dum diversas"
+      ]
+    },
+    {
+      "lineages": [
+        "waste"
+      ],
+      "stems": [
+        "dustbin"
+      ],
+      "terms": [
+        "dustbin"
       ]
     },
     {
@@ -2379,6 +3221,19 @@
     },
     {
       "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "electr",
+        "vehicl",
+        "charg"
+      ],
+      "terms": [
+        "electric-vehicle charging"
+      ]
+    },
+    {
+      "lineages": [
         "public_education"
       ],
       "stems": [
@@ -2411,6 +3266,18 @@
       ],
       "terms": [
         "emerging technology"
+      ]
+    },
+    {
+      "lineages": [
+        "saving"
+      ],
+      "stems": [
+        "emergenc",
+        "fund"
+      ],
+      "terms": [
+        "emergency fund"
       ]
     },
     {
@@ -2475,6 +3342,30 @@
     },
     {
       "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "employ",
+        "match"
+      ],
+      "terms": [
+        "employer match"
+      ]
+    },
+    {
+      "lineages": [
+        "employee_benefits"
+      ],
+      "stems": [
+        "employe",
+        "benefit"
+      ],
+      "terms": [
+        "employee benefits"
+      ]
+    },
+    {
+      "lineages": [
         "language_preservation"
       ],
       "stems": [
@@ -2507,6 +3398,19 @@
       ],
       "terms": [
         "energy drink"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "energi",
+        "effici"
+      ],
+      "terms": [
+        "energy efficiency",
+        "energy-efficient"
       ]
     },
     {
@@ -2579,6 +3483,19 @@
       "terms": [
         "environmental refugee",
         "environmental refugees"
+      ]
+    },
+    {
+      "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "equal",
+        "employ",
+        "opportun"
+      ],
+      "terms": [
+        "equal employment opportunity"
       ]
     },
     {
@@ -2676,6 +3593,18 @@
     },
     {
       "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "ev",
+        "charg"
+      ],
+      "terms": [
+        "ev charging"
+      ]
+    },
+    {
+      "lineages": [
         "statistical_evidence"
       ],
       "stems": [
@@ -2723,6 +3652,19 @@
     },
     {
       "lineages": [
+        "occupational_safety"
+      ],
+      "stems": [
+        "factori",
+        "inspector"
+      ],
+      "terms": [
+        "factory inspector",
+        "factory inspectors"
+      ]
+    },
+    {
+      "lineages": [
         "automation"
       ],
       "stems": [
@@ -2746,6 +3688,18 @@
     },
     {
       "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "famili",
+        "reunif"
+      ],
+      "terms": [
+        "family reunification"
+      ]
+    },
+    {
+      "lineages": [
         "automata"
       ],
       "stems": [
@@ -2754,6 +3708,19 @@
       ],
       "terms": [
         "feedback control"
+      ]
+    },
+    {
+      "lineages": [
+        "occupational_safety"
+      ],
+      "stems": [
+        "fenc",
+        "of",
+        "machineri"
+      ],
+      "terms": [
+        "fencing of machinery"
       ]
     },
     {
@@ -2770,6 +3737,30 @@
     },
     {
       "lineages": [
+        "saving"
+      ],
+      "stems": [
+        "financi",
+        "plan"
+      ],
+      "terms": [
+        "financial planning"
+      ]
+    },
+    {
+      "lineages": [
+        "saving"
+      ],
+      "stems": [
+        "financi",
+        "planner"
+      ],
+      "terms": [
+        "financial planner"
+      ]
+    },
+    {
+      "lineages": [
         "fire_and_watch"
       ],
       "stems": [
@@ -2778,6 +3769,53 @@
       ],
       "terms": [
         "fire brigade"
+      ]
+    },
+    {
+      "lineages": [
+        "flexible_work"
+      ],
+      "stems": [
+        "flexibl",
+        "work"
+      ],
+      "terms": [
+        "flexible work",
+        "flexible working"
+      ]
+    },
+    {
+      "lineages": [
+        "flexible_work"
+      ],
+      "stems": [
+        "flexitim"
+      ],
+      "terms": [
+        "flexitime"
+      ]
+    },
+    {
+      "lineages": [
+        "flexible_work"
+      ],
+      "stems": [
+        "flextim"
+      ],
+      "terms": [
+        "flextime"
+      ]
+    },
+    {
+      "lineages": [
+        "insurance"
+      ],
+      "stems": [
+        "flood",
+        "insur"
+      ],
+      "terms": [
+        "flood insurance"
       ]
     },
     {
@@ -2807,6 +3845,30 @@
     },
     {
       "lineages": [
+        "nutrition"
+      ],
+      "stems": [
+        "food",
+        "insecur"
+      ],
+      "terms": [
+        "food insecurity"
+      ]
+    },
+    {
+      "lineages": [
+        "nutrition"
+      ],
+      "stems": [
+        "food",
+        "secur"
+      ],
+      "terms": [
+        "food security"
+      ]
+    },
+    {
+      "lineages": [
         "agricultural_science"
       ],
       "stems": [
@@ -2816,6 +3878,18 @@
       "terms": [
         "food system",
         "food systems"
+      ]
+    },
+    {
+      "lineages": [
+        "waste"
+      ],
+      "stems": [
+        "food",
+        "wast"
+      ],
+      "terms": [
+        "food waste"
       ]
     },
     {
@@ -2924,6 +3998,54 @@
     },
     {
       "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "friend",
+        "visit"
+      ],
+      "terms": [
+        "friendly visiting"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "friend",
+        "visitor"
+      ],
+      "terms": [
+        "friendly visitor",
+        "friendly visitors"
+      ]
+    },
+    {
+      "lineages": [
+        "employee_benefits"
+      ],
+      "stems": [
+        "fring",
+        "benefit"
+      ],
+      "terms": [
+        "fringe benefits"
+      ]
+    },
+    {
+      "lineages": [
+        "housing"
+      ],
+      "stems": [
+        "fuggerei"
+      ],
+      "terms": [
+        "fuggerei"
+      ]
+    },
+    {
+      "lineages": [
         "language_preservation"
       ],
       "stems": [
@@ -2982,6 +4104,30 @@
     },
     {
       "lineages": [
+        "employment"
+      ],
+      "stems": [
+        "gig",
+        "economi"
+      ],
+      "terms": [
+        "gig economy"
+      ]
+    },
+    {
+      "lineages": [
+        "employment"
+      ],
+      "stems": [
+        "gig",
+        "work"
+      ],
+      "terms": [
+        "gig work"
+      ]
+    },
+    {
+      "lineages": [
         "global_warming"
       ],
       "stems": [
@@ -3013,6 +4159,30 @@
       ],
       "terms": [
         "gramophone"
+      ]
+    },
+    {
+      "lineages": [
+        "tourism"
+      ],
+      "stems": [
+        "grand",
+        "tour"
+      ],
+      "terms": [
+        "grand tour"
+      ]
+    },
+    {
+      "lineages": [
+        "urban_planning"
+      ],
+      "stems": [
+        "green",
+        "belt"
+      ],
+      "terms": [
+        "green belt"
       ]
     },
     {
@@ -3090,6 +4260,18 @@
     },
     {
       "lineages": [
+        "addiction"
+      ],
+      "stems": [
+        "habitu",
+        "drunken"
+      ],
+      "terms": [
+        "habitual drunkenness"
+      ]
+    },
+    {
+      "lineages": [
         "cyber_security"
       ],
       "stems": [
@@ -3114,6 +4296,19 @@
     },
     {
       "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "harm",
+        "reduct"
+      ],
+      "terms": [
+        "harm reduction",
+        "harm-reduction"
+      ]
+    },
+    {
+      "lineages": [
         "disaster_management"
       ],
       "stems": [
@@ -3134,6 +4329,18 @@
       ],
       "terms": [
         "health system"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "health",
+        "warn"
+      ],
+      "terms": [
+        "health warnings"
       ]
     },
     {
@@ -3234,6 +4441,19 @@
     },
     {
       "lineages": [
+        "wellness"
+      ],
+      "stems": [
+        "high",
+        "level",
+        "well"
+      ],
+      "terms": [
+        "high-level wellness"
+      ]
+    },
+    {
+      "lineages": [
         "agricultural_science"
       ],
       "stems": [
@@ -3247,6 +4467,29 @@
     },
     {
       "lineages": [
+        "urban_planning"
+      ],
+      "stems": [
+        "hippodamian"
+      ],
+      "terms": [
+        "hippodamian"
+      ]
+    },
+    {
+      "lineages": [
+        "heritage"
+      ],
+      "stems": [
+        "histor",
+        "monument"
+      ],
+      "terms": [
+        "historic monuments"
+      ]
+    },
+    {
+      "lineages": [
         "historical_method"
       ],
       "stems": [
@@ -3256,6 +4499,18 @@
       ],
       "terms": [
         "history from below"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "home",
+        "help"
+      ],
+      "terms": [
+        "home help"
       ]
     },
     {
@@ -3274,6 +4529,56 @@
     },
     {
       "lineages": [
+        "housing"
+      ],
+      "spellings": [
+        "homelessness"
+      ],
+      "stems": [
+        "homeless"
+      ],
+      "terms": [
+        "homelessness"
+      ]
+    },
+    {
+      "lineages": [
+        "hospitality"
+      ],
+      "stems": [
+        "hospit",
+        "industri"
+      ],
+      "terms": [
+        "hospitality industry"
+      ]
+    },
+    {
+      "lineages": [
+        "hospitality"
+      ],
+      "stems": [
+        "hospit",
+        "sector"
+      ],
+      "terms": [
+        "hospitality sector"
+      ]
+    },
+    {
+      "lineages": [
+        "hospitality"
+      ],
+      "stems": [
+        "hotel"
+      ],
+      "terms": [
+        "hotel",
+        "hotels"
+      ]
+    },
+    {
+      "lineages": [
         "crisis_line"
       ],
       "stems": [
@@ -3281,6 +4586,42 @@
       ],
       "terms": [
         "hotline"
+      ]
+    },
+    {
+      "lineages": [
+        "housing"
+      ],
+      "stems": [
+        "hous",
+        "insecur"
+      ],
+      "terms": [
+        "housing insecurity"
+      ]
+    },
+    {
+      "lineages": [
+        "housing"
+      ],
+      "stems": [
+        "hous",
+        "instabl"
+      ],
+      "terms": [
+        "housing instability"
+      ]
+    },
+    {
+      "lineages": [
+        "housing"
+      ],
+      "stems": [
+        "hous",
+        "reform"
+      ],
+      "terms": [
+        "housing reform"
       ]
     },
     {
@@ -3337,6 +4678,18 @@
     },
     {
       "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "human",
+        "review"
+      ],
+      "terms": [
+        "human review"
+      ]
+    },
+    {
+      "lineages": [
         "rights"
       ],
       "stems": [
@@ -3368,6 +4721,18 @@
       ],
       "terms": [
         "husbandry"
+      ]
+    },
+    {
+      "lineages": [
+        "flexible_work"
+      ],
+      "stems": [
+        "hybrid",
+        "work"
+      ],
+      "terms": [
+        "hybrid working"
       ]
     },
     {
@@ -3441,6 +4806,18 @@
     },
     {
       "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "illicit",
+        "drug"
+      ],
+      "terms": [
+        "illicit drugs"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -3449,6 +4826,56 @@
       ],
       "terms": [
         "imitation game"
+      ]
+    },
+    {
+      "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "immigr",
+        "law"
+      ],
+      "terms": [
+        "immigration law",
+        "immigration laws"
+      ]
+    },
+    {
+      "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "immigr",
+        "restrict"
+      ],
+      "terms": [
+        "immigration restriction"
+      ]
+    },
+    {
+      "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "immigr",
+        "system"
+      ],
+      "terms": [
+        "immigration system",
+        "immigration systems"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "impair",
+        "drive"
+      ],
+      "terms": [
+        "impaired driving"
       ]
     },
     {
@@ -3500,6 +4927,18 @@
     },
     {
       "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "independ",
+        "live"
+      ],
+      "terms": [
+        "independent living"
+      ]
+    },
+    {
+      "lineages": [
         "government_accountability"
       ],
       "stems": [
@@ -3520,6 +4959,17 @@
       ],
       "terms": [
         "indigenous rights"
+      ]
+    },
+    {
+      "lineages": [
+        "addiction"
+      ],
+      "stems": [
+        "inebrieti"
+      ],
+      "terms": [
+        "inebriety"
       ]
     },
     {
@@ -3584,6 +5034,18 @@
     },
     {
       "lineages": [
+        "hospitality"
+      ],
+      "stems": [
+        "innkeep"
+      ],
+      "terms": [
+        "innkeeper",
+        "innkeepers"
+      ]
+    },
+    {
+      "lineages": [
         "panopticism"
       ],
       "stems": [
@@ -3604,6 +5066,72 @@
       ],
       "terms": [
         "inspector general"
+      ]
+    },
+    {
+      "lineages": [
+        "insurance"
+      ],
+      "stems": [
+        "insur"
+      ],
+      "terms": [
+        "insurance",
+        "insurer",
+        "insurers"
+      ]
+    },
+    {
+      "lineages": [
+        "insurance"
+      ],
+      "stems": [
+        "insur",
+        "of",
+        "last",
+        "resort"
+      ],
+      "terms": [
+        "insurer of last resort"
+      ]
+    },
+    {
+      "lineages": [
+        "heritage"
+      ],
+      "stems": [
+        "intang",
+        "cultur",
+        "heritag"
+      ],
+      "terms": [
+        "intangible cultural heritage"
+      ]
+    },
+    {
+      "lineages": [
+        "heritage"
+      ],
+      "stems": [
+        "intang",
+        "heritag"
+      ],
+      "terms": [
+        "intangible heritage"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "integr",
+        "water",
+        "resourc",
+        "manag"
+      ],
+      "terms": [
+        "integrated water resources management"
       ]
     },
     {
@@ -3692,6 +5220,18 @@
     },
     {
       "lineages": [
+        "language_access"
+      ],
+      "stems": [
+        "interpret",
+        "servic"
+      ],
+      "terms": [
+        "interpretation services"
+      ]
+    },
+    {
+      "lineages": [
         "identity_politics"
       ],
       "spellings": [
@@ -3740,6 +5280,18 @@
     },
     {
       "lineages": [
+        "flexible_work"
+      ],
+      "stems": [
+        "job",
+        "design"
+      ],
+      "terms": [
+        "job design"
+      ]
+    },
+    {
+      "lineages": [
         "the_economy"
       ],
       "stems": [
@@ -3748,6 +5300,19 @@
       ],
       "terms": [
         "job market"
+      ]
+    },
+    {
+      "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "job",
+        "relat",
+        "criteria"
+      ],
+      "terms": [
+        "job-related criteria"
       ]
     },
     {
@@ -3761,6 +5326,28 @@
       ],
       "terms": [
         "joint-stock company"
+      ]
+    },
+    {
+      "lineages": [
+        "career"
+      ],
+      "stems": [
+        "journeyman"
+      ],
+      "terms": [
+        "journeyman"
+      ]
+    },
+    {
+      "lineages": [
+        "career"
+      ],
+      "stems": [
+        "journeymen"
+      ],
+      "terms": [
+        "journeymen"
       ]
     },
     {
@@ -3896,6 +5483,57 @@
     },
     {
       "lineages": [
+        "urban_planning"
+      ],
+      "stems": [
+        "land",
+        "use",
+        "plan"
+      ],
+      "terms": [
+        "land use planning",
+        "land-use planning"
+      ]
+    },
+    {
+      "lineages": [
+        "waste"
+      ],
+      "stems": [
+        "landfil"
+      ],
+      "terms": [
+        "landfill",
+        "landfills"
+      ]
+    },
+    {
+      "lineages": [
+        "language_access"
+      ],
+      "stems": [
+        "languag",
+        "access"
+      ],
+      "terms": [
+        "language access"
+      ]
+    },
+    {
+      "lineages": [
+        "language_access"
+      ],
+      "stems": [
+        "languag",
+        "barrier"
+      ],
+      "terms": [
+        "language barrier",
+        "language barriers"
+      ]
+    },
+    {
+      "lineages": [
         "language_preservation"
       ],
       "stems": [
@@ -3928,6 +5566,18 @@
       ],
       "terms": [
         "language revival"
+      ]
+    },
+    {
+      "lineages": [
+        "language_access"
+      ],
+      "stems": [
+        "languag",
+        "servic"
+      ],
+      "terms": [
+        "language services"
       ]
     },
     {
@@ -3965,6 +5615,30 @@
       ],
       "terms": [
         "law of nations"
+      ]
+    },
+    {
+      "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "least",
+        "restrict"
+      ],
+      "terms": [
+        "least restrictive"
+      ]
+    },
+    {
+      "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "legal",
+        "pathway"
+      ],
+      "terms": [
+        "legal pathways"
       ]
     },
     {
@@ -4016,6 +5690,30 @@
     },
     {
       "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "lifelin",
+        "rate"
+      ],
+      "terms": [
+        "lifeline rates"
+      ]
+    },
+    {
+      "lineages": [
+        "career"
+      ],
+      "stems": [
+        "lifelong",
+        "learn"
+      ],
+      "terms": [
+        "lifelong learning"
+      ]
+    },
+    {
+      "lineages": [
         "business_duties"
       ],
       "stems": [
@@ -4028,6 +5726,19 @@
     },
     {
       "lineages": [
+        "language_access"
+      ],
+      "stems": [
+        "limit",
+        "english",
+        "profici"
+      ],
+      "terms": [
+        "limited english proficiency"
+      ]
+    },
+    {
+      "lineages": [
         "business_duties"
       ],
       "stems": [
@@ -4036,6 +5747,18 @@
       ],
       "terms": [
         "limited liability"
+      ]
+    },
+    {
+      "lineages": [
+        "heritage"
+      ],
+      "stems": [
+        "live",
+        "heritag"
+      ],
+      "terms": [
+        "living heritage"
       ]
     },
     {
@@ -4069,6 +5792,18 @@
       ],
       "terms": [
         "loan"
+      ]
+    },
+    {
+      "lineages": [
+        "employment"
+      ],
+      "stems": [
+        "locatio",
+        "conductio"
+      ],
+      "terms": [
+        "locatio conductio"
       ]
     },
     {
@@ -4109,6 +5844,19 @@
     },
     {
       "lineages": [
+        "mental_health_care"
+      ],
+      "stems": [
+        "lunat",
+        "asylum"
+      ],
+      "terms": [
+        "lunatic asylum",
+        "lunatic asylums"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -4140,6 +5888,17 @@
       ],
       "terms": [
         "macroeconomics"
+      ]
+    },
+    {
+      "lineages": [
+        "mental_health_care"
+      ],
+      "stems": [
+        "madhous"
+      ],
+      "terms": [
+        "madhouse"
       ]
     },
     {
@@ -4187,6 +5946,18 @@
       ],
       "terms": [
         "marginal utility"
+      ]
+    },
+    {
+      "lineages": [
+        "insurance"
+      ],
+      "stems": [
+        "maritim",
+        "loan"
+      ],
+      "terms": [
+        "maritime loan"
       ]
     },
     {
@@ -4275,6 +6046,18 @@
     },
     {
       "lineages": [
+        "career"
+      ],
+      "stems": [
+        "master",
+        "craftsman"
+      ],
+      "terms": [
+        "master craftsman"
+      ]
+    },
+    {
+      "lineages": [
         "price_controls"
       ],
       "stems": [
@@ -4345,6 +6128,20 @@
     },
     {
       "lineages": [
+        "mental_health_care"
+      ],
+      "stems": [
+        "mental",
+        "health",
+        "care"
+      ],
+      "terms": [
+        "mental health care",
+        "mental-health care"
+      ]
+    },
+    {
+      "lineages": [
         "mental_disorder"
       ],
       "stems": [
@@ -4367,6 +6164,31 @@
       ],
       "terms": [
         "mental health professional"
+      ]
+    },
+    {
+      "lineages": [
+        "mental_health_care"
+      ],
+      "stems": [
+        "mental",
+        "health",
+        "servic"
+      ],
+      "terms": [
+        "mental health services"
+      ]
+    },
+    {
+      "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "merit",
+        "system"
+      ],
+      "terms": [
+        "merit system"
       ]
     },
     {
@@ -4406,6 +6228,29 @@
     },
     {
       "lineages": [
+        "addiction"
+      ],
+      "stems": [
+        "methadon"
+      ],
+      "terms": [
+        "methadone"
+      ]
+    },
+    {
+      "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "metic"
+      ],
+      "terms": [
+        "metic",
+        "metics"
+      ]
+    },
+    {
+      "lineages": [
         "automation"
       ],
       "stems": [
@@ -4414,6 +6259,30 @@
       ],
       "terms": [
         "military drone"
+      ]
+    },
+    {
+      "lineages": [
+        "nutrition"
+      ],
+      "stems": [
+        "minim",
+        "process"
+      ],
+      "terms": [
+        "minimally processed"
+      ]
+    },
+    {
+      "lineages": [
+        "saving"
+      ],
+      "stems": [
+        "minimum",
+        "payment"
+      ],
+      "terms": [
+        "minimum payments"
       ]
     },
     {
@@ -4478,6 +6347,18 @@
     },
     {
       "lineages": [
+        "housing"
+      ],
+      "stems": [
+        "model",
+        "dwell"
+      ],
+      "terms": [
+        "model dwellings"
+      ]
+    },
+    {
+      "lineages": [
         "central_banking"
       ],
       "stems": [
@@ -4498,6 +6379,30 @@
       ],
       "terms": [
         "money supply"
+      ]
+    },
+    {
+      "lineages": [
+        "heritage"
+      ],
+      "stems": [
+        "monument",
+        "historiqu"
+      ],
+      "terms": [
+        "monuments historiques"
+      ]
+    },
+    {
+      "lineages": [
+        "mental_health_care"
+      ],
+      "stems": [
+        "moral",
+        "treatment"
+      ],
+      "terms": [
+        "moral treatment"
       ]
     },
     {
@@ -4533,6 +6438,42 @@
       ],
       "terms": [
         "motion picture"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "motor",
+        "car"
+      ],
+      "terms": [
+        "motor car",
+        "motor cars"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "motorcar"
+      ],
+      "terms": [
+        "motorcar"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "motorist"
+      ],
+      "terms": [
+        "motorist",
+        "motorists"
       ]
     },
     {
@@ -4581,6 +6522,17 @@
       ],
       "terms": [
         "mutually assured destruction"
+      ]
+    },
+    {
+      "lineages": [
+        "addiction"
+      ],
+      "stems": [
+        "naloxon"
+      ],
+      "terms": [
+        "naloxone"
       ]
     },
     {
@@ -4745,6 +6697,18 @@
     },
     {
       "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "needl",
+        "exchang"
+      ],
+      "terms": [
+        "needle exchange"
+      ]
+    },
+    {
+      "lineages": [
         "habit"
       ],
       "stems": [
@@ -4900,6 +6864,30 @@
     },
     {
       "lineages": [
+        "nutrition"
+      ],
+      "stems": [
+        "nutrit",
+        "benefit"
+      ],
+      "terms": [
+        "nutrition benefits"
+      ]
+    },
+    {
+      "lineages": [
+        "occupational_safety"
+      ],
+      "stems": [
+        "occup",
+        "safeti"
+      ],
+      "terms": [
+        "occupational safety"
+      ]
+    },
+    {
+      "lineages": [
         "welfare_state"
       ],
       "stems": [
@@ -4950,6 +6938,19 @@
       ],
       "stems": [
         "onlin",
+        "marketplac"
+      ],
+      "terms": [
+        "online marketplace",
+        "online marketplaces"
+      ]
+    },
+    {
+      "lineages": [
+        "internet"
+      ],
+      "stems": [
+        "onlin",
         "platform"
       ],
       "terms": [
@@ -4978,6 +6979,18 @@
       ],
       "terms": [
         "opinion poll"
+      ]
+    },
+    {
+      "lineages": [
+        "addiction"
+      ],
+      "stems": [
+        "opioid",
+        "depend"
+      ],
+      "terms": [
+        "opioid dependence"
       ]
     },
     {
@@ -5028,6 +7041,28 @@
     },
     {
       "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "orgeon"
+      ],
+      "terms": [
+        "orgeones"
+      ]
+    },
+    {
+      "lineages": [
+        "occupational_safety"
+      ],
+      "stems": [
+        "osha"
+      ],
+      "terms": [
+        "osha"
+      ]
+    },
+    {
+      "lineages": [
         "public_cultural_institutions"
       ],
       "stems": [
@@ -5051,6 +7086,18 @@
     },
     {
       "lineages": [
+        "addiction"
+      ],
+      "stems": [
+        "overdos",
+        "death"
+      ],
+      "terms": [
+        "overdose deaths"
+      ]
+    },
+    {
+      "lineages": [
         "welfare_state"
       ],
       "stems": [
@@ -5061,6 +7108,29 @@
       ],
       "terms": [
         "overseers of the poor"
+      ]
+    },
+    {
+      "lineages": [
+        "tourism"
+      ],
+      "stems": [
+        "overtour"
+      ],
+      "terms": [
+        "overtourism"
+      ]
+    },
+    {
+      "lineages": [
+        "tourism"
+      ],
+      "stems": [
+        "packag",
+        "tour"
+      ],
+      "terms": [
+        "package tour"
       ]
     },
     {
@@ -5117,6 +7187,17 @@
       ],
       "terms": [
         "paramedic"
+      ]
+    },
+    {
+      "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "paratransit"
+      ],
+      "terms": [
+        "paratransit"
       ]
     },
     {
@@ -5201,6 +7282,18 @@
     },
     {
       "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "passport"
+      ],
+      "terms": [
+        "passport",
+        "passports"
+      ]
+    },
+    {
+      "lineages": [
         "scientific_disciplines"
       ],
       "stems": [
@@ -5210,6 +7303,43 @@
       "terms": [
         "peer review",
         "peer-reviewed"
+      ]
+    },
+    {
+      "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "pension",
+        "fund"
+      ],
+      "terms": [
+        "pension fund"
+      ]
+    },
+    {
+      "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "pension",
+        "plan"
+      ],
+      "terms": [
+        "pension plan"
+      ]
+    },
+    {
+      "lineages": [
+        "housing"
+      ],
+      "stems": [
+        "peopl",
+        "experienc",
+        "homeless"
+      ],
+      "terms": [
+        "people experiencing homelessness"
       ]
     },
     {
@@ -5238,6 +7368,18 @@
     },
     {
       "lineages": [
+        "saving"
+      ],
+      "stems": [
+        "person",
+        "financ"
+      ],
+      "terms": [
+        "personal finance"
+      ]
+    },
+    {
+      "lineages": [
         "productivity"
       ],
       "stems": [
@@ -5250,6 +7392,18 @@
     },
     {
       "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "personnel",
+        "select"
+      ],
+      "terms": [
+        "personnel selection"
+      ]
+    },
+    {
+      "lineages": [
         "stress"
       ],
       "stems": [
@@ -5257,6 +7411,18 @@
       ],
       "terms": [
         "perturbation"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "pharmaci",
+        "act"
+      ],
+      "terms": [
+        "pharmacy act"
       ]
     },
     {
@@ -5364,6 +7530,18 @@
     },
     {
       "lineages": [
+        "urban_planning"
+      ],
+      "stems": [
+        "plan",
+        "permiss"
+      ],
+      "terms": [
+        "planning permission"
+      ]
+    },
+    {
+      "lineages": [
         "colonialism"
       ],
       "stems": [
@@ -5376,6 +7554,66 @@
     },
     {
       "lineages": [
+        "internet"
+      ],
+      "stems": [
+        "platform",
+        "compani"
+      ],
+      "terms": [
+        "platform companies"
+      ]
+    },
+    {
+      "lineages": [
+        "internet"
+      ],
+      "stems": [
+        "platform",
+        "economi"
+      ],
+      "terms": [
+        "platform economy"
+      ]
+    },
+    {
+      "lineages": [
+        "internet"
+      ],
+      "stems": [
+        "platform",
+        "owner"
+      ],
+      "terms": [
+        "platform owners"
+      ]
+    },
+    {
+      "lineages": [
+        "employment"
+      ],
+      "stems": [
+        "platform",
+        "work"
+      ],
+      "terms": [
+        "platform work"
+      ]
+    },
+    {
+      "lineages": [
+        "employment"
+      ],
+      "stems": [
+        "platform",
+        "worker"
+      ],
+      "terms": [
+        "platform workers"
+      ]
+    },
+    {
+      "lineages": [
         "recorded_sound_and_image"
       ],
       "stems": [
@@ -5394,6 +7632,45 @@
       ],
       "terms": [
         "podcast"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "spellings": [
+        "policing"
+      ],
+      "stems": [
+        "polic"
+      ],
+      "terms": [
+        "policing"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "polic",
+        "forc"
+      ],
+      "terms": [
+        "police force"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "polic",
+        "offic"
+      ],
+      "terms": [
+        "police officer",
+        "police officers"
       ]
     },
     {
@@ -5483,6 +7760,18 @@
     },
     {
       "lineages": [
+        "employee_benefits"
+      ],
+      "stems": [
+        "portabl",
+        "benefit"
+      ],
+      "terms": [
+        "portable benefits"
+      ]
+    },
+    {
+      "lineages": [
         "trading_shares"
       ],
       "stems": [
@@ -5543,6 +7832,18 @@
     },
     {
       "lineages": [
+        "employment"
+      ],
+      "stems": [
+        "precari",
+        "work"
+      ],
+      "terms": [
+        "precarious work"
+      ]
+    },
+    {
+      "lineages": [
         "agricultural_science"
       ],
       "stems": [
@@ -5563,6 +7864,42 @@
       ],
       "terms": [
         "predictive model"
+      ]
+    },
+    {
+      "lineages": [
+        "employment"
+      ],
+      "stems": [
+        "predict",
+        "schedul"
+      ],
+      "terms": [
+        "predictable scheduling"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "prescript",
+        "drug"
+      ],
+      "terms": [
+        "prescription drugs"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "prescript",
+        "onli"
+      ],
+      "terms": [
+        "prescription-only"
       ]
     },
     {
@@ -5688,6 +8025,18 @@
     },
     {
       "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "prison",
+        "reentri"
+      ],
+      "terms": [
+        "prisoner reentry"
+      ]
+    },
+    {
+      "lineages": [
         "privacy"
       ],
       "stems": [
@@ -5732,6 +8081,18 @@
       ],
       "terms": [
         "productive labour"
+      ]
+    },
+    {
+      "lineages": [
+        "career"
+      ],
+      "stems": [
+        "profession",
+        "develop"
+      ],
+      "terms": [
+        "professional development"
       ]
     },
     {
@@ -5804,6 +8165,18 @@
       ],
       "terms": [
         "prosoche"
+      ]
+    },
+    {
+      "lineages": [
+        "nutrition"
+      ],
+      "stems": [
+        "protein"
+      ],
+      "terms": [
+        "protein",
+        "proteins"
       ]
     },
     {
@@ -5945,6 +8318,19 @@
       ],
       "terms": [
         "public transit"
+      ]
+    },
+    {
+      "lineages": [
+        "infrastructure"
+      ],
+      "stems": [
+        "public",
+        "transport"
+      ],
+      "terms": [
+        "public transport",
+        "public transportation"
       ]
     },
     {
@@ -6133,6 +8519,20 @@
     },
     {
       "lineages": [
+        "career"
+      ],
+      "stems": [
+        "recognit",
+        "of",
+        "prior",
+        "learn"
+      ],
+      "terms": [
+        "recognition of prior learning"
+      ]
+    },
+    {
+      "lineages": [
         "algorithmic_decisions"
       ],
       "stems": [
@@ -6145,6 +8545,17 @@
     },
     {
       "lineages": [
+        "waste"
+      ],
+      "stems": [
+        "recycl"
+      ],
+      "terms": [
+        "recycling"
+      ]
+    },
+    {
+      "lineages": [
         "war_and_security"
       ],
       "stems": [
@@ -6153,6 +8564,18 @@
       ],
       "terms": [
         "red cross"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "reentri",
+        "support"
+      ],
+      "terms": [
+        "reentry support"
       ]
     },
     {
@@ -6189,6 +8612,18 @@
       ],
       "terms": [
         "refugee status"
+      ]
+    },
+    {
+      "lineages": [
+        "waste"
+      ],
+      "stems": [
+        "refus",
+        "collect"
+      ],
+      "terms": [
+        "refuse collection"
       ]
     },
     {
@@ -6242,6 +8677,103 @@
     },
     {
       "lineages": [
+        "flexible_work"
+      ],
+      "stems": [
+        "remot",
+        "work"
+      ],
+      "terms": [
+        "remote work"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "renew",
+        "electr"
+      ],
+      "terms": [
+        "renewable electricity"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "renew",
+        "energi"
+      ],
+      "terms": [
+        "renewable energy"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "reoffend"
+      ],
+      "terms": [
+        "reoffending"
+      ]
+    },
+    {
+      "lineages": [
+        "waste"
+      ],
+      "spellings": [
+        "repairability"
+      ],
+      "stems": [
+        "repair"
+      ],
+      "terms": [
+        "repairability"
+      ]
+    },
+    {
+      "lineages": [
+        "waste"
+      ],
+      "stems": [
+        "repair",
+        "cafe"
+      ],
+      "terms": [
+        "repair cafe"
+      ]
+    },
+    {
+      "lineages": [
+        "waste"
+      ],
+      "stems": [
+        "repair",
+        "café"
+      ],
+      "terms": [
+        "repair café"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "repeat",
+        "offend"
+      ],
+      "terms": [
+        "repeat offending"
+      ]
+    },
+    {
+      "lineages": [
         "scientific_disciplines"
       ],
       "stems": [
@@ -6250,6 +8782,29 @@
       ],
       "terms": [
         "research funding"
+      ]
+    },
+    {
+      "lineages": [
+        "career"
+      ],
+      "stems": [
+        "reskil"
+      ],
+      "terms": [
+        "reskilling"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "respit",
+        "care"
+      ],
+      "terms": [
+        "respite care"
       ]
     },
     {
@@ -6266,6 +8821,67 @@
     },
     {
       "lineages": [
+        "hospitality"
+      ],
+      "stems": [
+        "restaur"
+      ],
+      "terms": [
+        "restaurant",
+        "restaurants"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "restor",
+        "justic"
+      ],
+      "terms": [
+        "restorative justice"
+      ]
+    },
+    {
+      "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "retir",
+        "age"
+      ],
+      "terms": [
+        "retirement age"
+      ]
+    },
+    {
+      "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "retir",
+        "save"
+      ],
+      "terms": [
+        "retirement saving",
+        "retirement savings"
+      ]
+    },
+    {
+      "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "retir",
+        "secur"
+      ],
+      "terms": [
+        "retirement security"
+      ]
+    },
+    {
+      "lineages": [
         "habit"
       ],
       "stems": [
@@ -6274,6 +8890,29 @@
       ],
       "terms": [
         "reward schedule"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "ride",
+        "hail"
+      ],
+      "terms": [
+        "ride-hailing"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "rideshar"
+      ],
+      "terms": [
+        "rideshare"
       ]
     },
     {
@@ -6333,6 +8972,19 @@
     },
     {
       "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "right",
+        "to",
+        "explan"
+      ],
+      "terms": [
+        "right to explanation"
+      ]
+    },
+    {
+      "lineages": [
         "privacy"
       ],
       "stems": [
@@ -6354,6 +9006,43 @@
       ],
       "terms": [
         "risk score"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "river",
+        "basin",
+        "author"
+      ],
+      "terms": [
+        "river basin authority"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "road",
+        "safeti"
+      ],
+      "terms": [
+        "road safety"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "road",
+        "traffic"
+      ],
+      "terms": [
+        "road traffic"
       ]
     },
     {
@@ -6418,6 +9107,43 @@
     },
     {
       "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "safe",
+        "system"
+      ],
+      "terms": [
+        "safe system"
+      ]
+    },
+    {
+      "lineages": [
+        "occupational_safety"
+      ],
+      "stems": [
+        "safe",
+        "work",
+        "condit"
+      ],
+      "terms": [
+        "safe working conditions"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "safer",
+        "suppli"
+      ],
+      "terms": [
+        "safer supply"
+      ]
+    },
+    {
+      "lineages": [
         "refuge"
       ],
       "stems": [
@@ -6425,6 +9151,18 @@
       ],
       "terms": [
         "sanctuary"
+      ]
+    },
+    {
+      "lineages": [
+        "waste"
+      ],
+      "stems": [
+        "sanitari",
+        "landfil"
+      ],
+      "terms": [
+        "sanitary landfill"
       ]
     },
     {
@@ -6449,6 +9187,31 @@
       ],
       "terms": [
         "satellite imagery"
+      ]
+    },
+    {
+      "lineages": [
+        "saving"
+      ],
+      "stems": [
+        "save",
+        "account"
+      ],
+      "terms": [
+        "savings account"
+      ]
+    },
+    {
+      "lineages": [
+        "saving"
+      ],
+      "stems": [
+        "save",
+        "bank"
+      ],
+      "terms": [
+        "savings bank",
+        "savings banks"
       ]
     },
     {
@@ -6569,6 +9332,18 @@
       ],
       "terms": [
         "scytale"
+      ]
+    },
+    {
+      "lineages": [
+        "insurance"
+      ],
+      "stems": [
+        "sea",
+        "loan"
+      ],
+      "terms": [
+        "sea loan"
       ]
     },
     {
@@ -6740,6 +9515,18 @@
     },
     {
       "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "settlement",
+        "hous"
+      ],
+      "terms": [
+        "settlement house"
+      ]
+    },
+    {
+      "lineages": [
         "colonialism"
       ],
       "stems": [
@@ -6823,6 +9610,30 @@
     },
     {
       "lineages": [
+        "housing"
+      ],
+      "stems": [
+        "slum",
+        "clearanc"
+      ],
+      "terms": [
+        "slum clearance"
+      ]
+    },
+    {
+      "lineages": [
+        "urban_planning"
+      ],
+      "stems": [
+        "smart",
+        "growth"
+      ],
+      "terms": [
+        "smart growth"
+      ]
+    },
+    {
+      "lineages": [
         "telephone"
       ],
       "stems": [
@@ -6843,6 +9654,30 @@
       ],
       "terms": [
         "smith's invisible hand"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "smoke",
+        "ban"
+      ],
+      "terms": [
+        "smoking ban"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "smoke",
+        "free"
+      ],
+      "terms": [
+        "smoke-free"
       ]
     },
     {
@@ -6889,6 +9724,18 @@
       ],
       "terms": [
         "social history"
+      ]
+    },
+    {
+      "lineages": [
+        "housing"
+      ],
+      "stems": [
+        "social",
+        "hous"
+      ],
+      "terms": [
+        "social housing"
       ]
     },
     {
@@ -6952,6 +9799,18 @@
       ],
       "terms": [
         "social security act"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "social",
+        "servic"
+      ],
+      "terms": [
+        "social services"
       ]
     },
     {
@@ -7045,6 +9904,18 @@
       ],
       "terms": [
         "speculative bubble"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "speed",
+        "manag"
+      ],
+      "terms": [
+        "speed management"
       ]
     },
     {
@@ -7173,6 +10044,18 @@
     },
     {
       "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "step",
+        "free"
+      ],
+      "terms": [
+        "step-free"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -7280,6 +10163,19 @@
     },
     {
       "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "structur",
+        "interview"
+      ],
+      "terms": [
+        "structured interview",
+        "structured interviews"
+      ]
+    },
+    {
+      "lineages": [
         "submarines"
       ],
       "stems": [
@@ -7314,6 +10210,43 @@
     },
     {
       "lineages": [
+        "addiction"
+      ],
+      "stems": [
+        "substanc",
+        "use",
+        "disord"
+      ],
+      "terms": [
+        "substance use disorder"
+      ]
+    },
+    {
+      "lineages": [
+        "addiction"
+      ],
+      "stems": [
+        "substanc",
+        "use",
+        "treatment"
+      ],
+      "terms": [
+        "substance-use treatment"
+      ]
+    },
+    {
+      "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "superannu"
+      ],
+      "terms": [
+        "superannuation"
+      ]
+    },
+    {
+      "lineages": [
         "agricultural_science"
       ],
       "stems": [
@@ -7321,6 +10254,30 @@
       ],
       "terms": [
         "superphosphate"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "supervis",
+        "consumpt"
+      ],
+      "terms": [
+        "supervised consumption"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "supervis",
+        "inject"
+      ],
+      "terms": [
+        "supervised injection"
       ]
     },
     {
@@ -7363,6 +10320,19 @@
     },
     {
       "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "support",
+        "decis",
+        "make"
+      ],
+      "terms": [
+        "supported decision-making"
+      ]
+    },
+    {
+      "lineages": [
         "environmental_protection"
       ],
       "spellings": [
@@ -7401,6 +10371,18 @@
     },
     {
       "lineages": [
+        "tourism"
+      ],
+      "stems": [
+        "sustain",
+        "tourism"
+      ],
+      "terms": [
+        "sustainable tourism"
+      ]
+    },
+    {
+      "lineages": [
         "environmental_protection"
       ],
       "stems": [
@@ -7421,6 +10403,18 @@
       ],
       "terms": [
         "synthetic drug"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "syring",
+        "servic"
+      ],
+      "terms": [
+        "syringe services"
       ]
     },
     {
@@ -7473,6 +10467,18 @@
     },
     {
       "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "target",
+        "outreach"
+      ],
+      "terms": [
+        "targeted outreach"
+      ]
+    },
+    {
+      "lineages": [
         "welfare_state"
       ],
       "stems": [
@@ -7493,6 +10499,28 @@
       ],
       "terms": [
         "tax-farming"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "taxi"
+      ],
+      "terms": [
+        "taxi"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "taxicab"
+      ],
+      "terms": [
+        "taxicab"
       ]
     },
     {
@@ -7551,6 +10579,17 @@
       ],
       "terms": [
         "technology assessment"
+      ]
+    },
+    {
+      "lineages": [
+        "flexible_work"
+      ],
+      "stems": [
+        "telecommut"
+      ],
+      "terms": [
+        "telecommuting"
       ]
     },
     {
@@ -7692,6 +10731,28 @@
     },
     {
       "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "thiaso"
+      ],
+      "terms": [
+        "thiasos"
+      ]
+    },
+    {
+      "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "thiasoi"
+      ],
+      "terms": [
+        "thiasoi"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -7730,6 +10791,52 @@
     },
     {
       "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "tobacco"
+      ],
+      "terms": [
+        "tobacco"
+      ]
+    },
+    {
+      "lineages": [
+        "drug_control"
+      ],
+      "stems": [
+        "tobacco",
+        "control"
+      ],
+      "terms": [
+        "tobacco control"
+      ]
+    },
+    {
+      "lineages": [
+        "tourism"
+      ],
+      "stems": [
+        "tourism"
+      ],
+      "terms": [
+        "tourism"
+      ]
+    },
+    {
+      "lineages": [
+        "tourism"
+      ],
+      "stems": [
+        "tourist"
+      ],
+      "terms": [
+        "tourist",
+        "tourists"
+      ]
+    },
+    {
+      "lineages": [
         "labour_rights"
       ],
       "stems": [
@@ -7739,6 +10846,31 @@
       "terms": [
         "trade union",
         "trade unions"
+      ]
+    },
+    {
+      "lineages": [
+        "heritage"
+      ],
+      "stems": [
+        "tradit",
+        "bearer"
+      ],
+      "terms": [
+        "tradition bearers",
+        "tradition-bearers"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "traffic",
+        "calm"
+      ],
+      "terms": [
+        "traffic calming"
       ]
     },
     {
@@ -7791,6 +10923,18 @@
     },
     {
       "lineages": [
+        "water"
+      ],
+      "stems": [
+        "treatment",
+        "plant"
+      ],
+      "terms": [
+        "treatment plants"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -7814,6 +10958,19 @@
     },
     {
       "lineages": [
+        "internet"
+      ],
+      "stems": [
+        "two",
+        "side",
+        "market"
+      ],
+      "terms": [
+        "two-sided market"
+      ]
+    },
+    {
+      "lineages": [
         "trading_shares"
       ],
       "stems": [
@@ -7821,6 +10978,18 @@
       ],
       "terms": [
         "uchaux"
+      ]
+    },
+    {
+      "lineages": [
+        "nutrition"
+      ],
+      "stems": [
+        "ultra",
+        "process"
+      ],
+      "terms": [
+        "ultra-processed"
       ]
     },
     {
@@ -7869,6 +11038,18 @@
       ],
       "terms": [
         "underwater drone"
+      ]
+    },
+    {
+      "lineages": [
+        "insurance"
+      ],
+      "stems": [
+        "underwrit"
+      ],
+      "terms": [
+        "underwriter",
+        "underwriters"
       ]
     },
     {
@@ -8010,6 +11191,53 @@
     },
     {
       "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "unpaid",
+        "care"
+      ],
+      "terms": [
+        "unpaid care"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "unpaid",
+        "caregiv"
+      ],
+      "terms": [
+        "unpaid caregivers"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "unpaid",
+        "carer"
+      ],
+      "terms": [
+        "unpaid carers"
+      ]
+    },
+    {
+      "lineages": [
+        "career"
+      ],
+      "stems": [
+        "upskil"
+      ],
+      "terms": [
+        "upskilling"
+      ]
+    },
+    {
+      "lineages": [
         "interest_on_loans"
       ],
       "stems": [
@@ -8017,6 +11245,18 @@
       ],
       "terms": [
         "usury"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "util",
+        "bill"
+      ],
+      "terms": [
+        "utility bills"
       ]
     },
     {
@@ -8067,6 +11307,17 @@
     },
     {
       "lineages": [
+        "cycling"
+      ],
+      "stems": [
+        "velociped"
+      ],
+      "terms": [
+        "velocipede"
+      ]
+    },
+    {
+      "lineages": [
         "video_call"
       ],
       "stems": [
@@ -8102,6 +11353,19 @@
     },
     {
       "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "violenc",
+        "interrupt"
+      ],
+      "terms": [
+        "violence interrupters",
+        "violence interruption"
+      ]
+    },
+    {
+      "lineages": [
         "energy"
       ],
       "stems": [
@@ -8110,6 +11374,93 @@
       ],
       "terms": [
         "vis viva"
+      ]
+    },
+    {
+      "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "visa"
+      ],
+      "terms": [
+        "visa",
+        "visas"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "vision",
+        "zero"
+      ],
+      "terms": [
+        "vision zero"
+      ]
+    },
+    {
+      "lineages": [
+        "nutrition"
+      ],
+      "stems": [
+        "vitamin"
+      ],
+      "terms": [
+        "vitamin",
+        "vitamins"
+      ]
+    },
+    {
+      "lineages": [
+        "career"
+      ],
+      "stems": [
+        "vocat",
+        "guidanc"
+      ],
+      "terms": [
+        "vocational guidance"
+      ]
+    },
+    {
+      "lineages": [
+        "voluntary_associations"
+      ],
+      "spellings": [
+        "volunteering"
+      ],
+      "stems": [
+        "volunt"
+      ],
+      "terms": [
+        "volunteering"
+      ]
+    },
+    {
+      "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "voluntari",
+        "associ"
+      ],
+      "terms": [
+        "voluntary association",
+        "voluntary associations"
+      ]
+    },
+    {
+      "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "voluntari",
+        "sector"
+      ],
+      "terms": [
+        "voluntary sector"
       ]
     },
     {
@@ -8125,6 +11476,79 @@
     },
     {
       "lineages": [
+        "employee_benefits"
+      ],
+      "stems": [
+        "wage",
+        "insur"
+      ],
+      "terms": [
+        "wage insurance"
+      ]
+    },
+    {
+      "lineages": [
+        "cycling"
+      ],
+      "stems": [
+        "walk",
+        "and",
+        "cycl"
+      ],
+      "terms": [
+        "walking and cycling"
+      ]
+    },
+    {
+      "lineages": [
+        "urban_planning"
+      ],
+      "stems": [
+        "walkabl"
+      ],
+      "terms": [
+        "walkability",
+        "walkable"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "wastewat",
+        "reus"
+      ],
+      "terms": [
+        "wastewater reuse"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "water",
+        "afford"
+      ],
+      "terms": [
+        "water affordability"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "water",
+        "filtrat"
+      ],
+      "terms": [
+        "water filtration"
+      ]
+    },
+    {
+      "lineages": [
         "automation"
       ],
       "stems": [
@@ -8133,6 +11557,66 @@
       ],
       "terms": [
         "water mill"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "water",
+        "reus"
+      ],
+      "terms": [
+        "water reuse"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "water",
+        "save"
+      ],
+      "terms": [
+        "water-saving"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "water",
+        "treatment"
+      ],
+      "terms": [
+        "water treatment"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "water",
+        "wise"
+      ],
+      "terms": [
+        "water-wise"
+      ]
+    },
+    {
+      "lineages": [
+        "water"
+      ],
+      "stems": [
+        "watersh",
+        "manag"
+      ],
+      "terms": [
+        "watershed management"
       ]
     },
     {
@@ -8156,6 +11640,33 @@
       ],
       "terms": [
         "welfare state"
+      ]
+    },
+    {
+      "lineages": [
+        "wellness"
+      ],
+      "spellings": [
+        "wellness"
+      ],
+      "stems": [
+        "well"
+      ],
+      "terms": [
+        "wellness"
+      ]
+    },
+    {
+      "lineages": [
+        "childcare"
+      ],
+      "stems": [
+        "wet",
+        "nurs"
+      ],
+      "terms": [
+        "wet nurse",
+        "wet-nurse"
       ]
     },
     {
@@ -8242,6 +11753,56 @@
     },
     {
       "lineages": [
+        "flexible_work"
+      ],
+      "stems": [
+        "work",
+        "life",
+        "balanc"
+      ],
+      "terms": [
+        "work-life balance"
+      ]
+    },
+    {
+      "lineages": [
+        "employee_benefits"
+      ],
+      "stems": [
+        "work",
+        "sick",
+        "fund"
+      ],
+      "terms": [
+        "works sick fund"
+      ]
+    },
+    {
+      "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "work",
+        "visa"
+      ],
+      "terms": [
+        "work visa"
+      ]
+    },
+    {
+      "lineages": [
+        "occupational_safety"
+      ],
+      "stems": [
+        "workplac",
+        "safeti"
+      ],
+      "terms": [
+        "workplace safety"
+      ]
+    },
+    {
+      "lineages": [
         "internet"
       ],
       "stems": [
@@ -8287,6 +11848,18 @@
       "terms": [
         "written word"
       ]
+    },
+    {
+      "lineages": [
+        "waste"
+      ],
+      "stems": [
+        "zero",
+        "wast"
+      ],
+      "terms": [
+        "zero waste"
+      ]
     }
   ],
   "breach_terms": [
@@ -8294,10 +11867,15 @@
     "absolute risk",
     "académie française",
     "accademia della crusca",
+    "accommodation providers",
     "act of attention",
+    "active travel",
     "actuarial",
+    "aerarium militare",
     "aerial photograph",
     "aerial photography",
+    "aerobic exercise",
+    "aerobics",
     "agricultural improvement",
     "agroforestry",
     "ai",
@@ -8320,6 +11898,9 @@
     "anxiety neurosis",
     "anxiolytic",
     "app",
+    "apprenticeship",
+    "aptitude test",
+    "aptitude tests",
     "aqueduct",
     "aqueducts",
     "arabic numerals",
@@ -8342,32 +11923,52 @@
     "audio recording",
     "audit",
     "auricular confession",
+    "auto-enrolment",
     "automata",
     "automated",
     "automated decision-making",
     "automatic behaviour",
+    "automatic enrollment",
     "automation",
     "automation bias",
     "automaton",
+    "automobile",
+    "automobiles",
     "autonomous vehicle",
     "autonomous weapon",
+    "autonomous work groups",
     "autoplay",
     "balance of nature",
     "balance of trade",
     "barbarian",
     "barbarians",
+    "barrier-free",
     "base rate",
     "bazacle",
     "beacon",
+    "bedlam",
+    "benefits package",
     "benzodiazepine",
     "berlin conference",
     "beveridge report",
+    "bicycle",
+    "bicycles",
+    "bike lane",
+    "bike lanes",
+    "bike rentals",
+    "bike-share",
+    "bill assistance",
     "bill of rights",
     "bills of mortality",
     "biodiversity",
     "black bile",
+    "border control",
+    "bottomry",
     "broadband",
     "broadcasting",
+    "brownfield",
+    "brownfield land",
+    "buprenorphine",
     "burial club",
     "burnout",
     "buyer",
@@ -8377,28 +11978,47 @@
     "calculating machine",
     "calculus of probabilities",
     "canal du midi",
+    "car sharing",
+    "car-dependent",
+    "car-share",
+    "car-sharing",
     "carbon emissions",
     "carbon footprint",
     "carbon pricing",
+    "career counseling",
+    "career counselling",
+    "career guidance",
+    "caregiver",
+    "caregivers",
+    "caregiving",
+    "casework",
     "cbt",
     "cell phone",
     "central bank",
     "character",
+    "charging station",
+    "charging stations",
     "checks and balances",
     "chemical compound",
     "chemical fertilizer",
+    "childcare",
+    "childcare subsidy",
     "cipher",
+    "circular economy",
     "circular flow",
     "citizens' assembly",
     "civil liberties",
     "civil rights act",
+    "clean energy",
     "climate",
     "climate action",
     "climate adaptation",
     "climate finance",
     "climate impacts",
     "climate policy",
+    "climate resilience",
     "climate risk",
+    "climate-resilient",
     "coffee",
     "coffeehouse",
     "cognitive behavioral therapy",
@@ -8413,6 +12033,10 @@
     "combinatorial art",
     "commenda",
     "common school",
+    "community-based tourism",
+    "commuter",
+    "commuters",
+    "competitive examination",
     "compulsory schooling",
     "computer program",
     "computer security",
@@ -8424,6 +12048,8 @@
     "constant conjunction",
     "constitutional court",
     "content moderation",
+    "continuing professional development",
+    "controlled substances",
     "cooperative society",
     "coping strategies",
     "corn dole",
@@ -8432,12 +12058,20 @@
     "courier",
     "craft guild",
     "craft guilds",
+    "creche",
+    "creches",
     "credit score",
+    "criminal justice system",
     "crisis line",
     "critical infrastructure",
+    "crop insurance",
+    "crèche",
+    "crèches",
+    "cultural continuity",
     "cultural identity",
     "cultural participation",
     "cultural policy",
+    "cultural property",
     "currency inflation",
     "cyber attack",
     "cyber operations",
@@ -8448,6 +12082,8 @@
     "cybersecurity",
     "cyberwar",
     "cycle lane",
+    "cyclist",
+    "cyclists",
     "data minimisation",
     "data minimization",
     "data protection",
@@ -8455,32 +12091,54 @@
     "database",
     "dataset",
     "dataveillance",
+    "day nurseries",
+    "day nursery",
     "deaf school",
     "debasement",
     "debt",
     "decolonisation",
     "decolonization",
     "deepfake",
+    "deficiency disease",
+    "defined contribution",
     "deflation",
     "deliberative democracy",
     "demand curve",
     "denarius",
+    "dietary guidelines",
+    "dietetics",
+    "digital access",
+    "digital divide",
+    "digital exclusion",
     "digital file",
+    "digital inclusion",
+    "digital literacy",
     "digital platform",
+    "digital skills",
     "digital spaces",
     "digital tools",
     "digitisation",
     "digitization",
+    "dignity of risk",
     "diplomatics",
+    "dipsomania",
     "disability rights",
     "disaster risk reduction",
     "dispatch",
+    "diverse interview panels",
     "dividend",
     "diving bell",
     "division of labor",
     "division of labour",
+    "driver's license",
+    "driving licence",
+    "drought planning",
+    "drug checking",
+    "drug trafficking",
+    "drunk driving",
     "dual-use",
     "dum diversas",
+    "dustbin",
     "e-mail",
     "early childhood education",
     "eco-label",
@@ -8492,25 +12150,32 @@
     "ecosystems",
     "elasticity of demand",
     "election",
+    "electric-vehicle charging",
     "electricity",
     "elementary education act",
     "email",
+    "emergency fund",
     "emergency management",
     "emergency number",
     "emergency services",
     "emerging technology",
     "emotion regulation",
     "empirical psychology",
+    "employee benefits",
+    "employer match",
     "endangered language",
     "energy bill",
     "energy drink",
+    "energy efficiency",
     "energy prices",
     "energy transition",
+    "energy-efficient",
     "engagement optimization",
     "environmental protection",
     "environmental refugee",
     "environmental refugees",
     "environmentalism",
+    "equal employment opportunity",
     "eranos",
     "esg",
     "essential medicines",
@@ -8519,19 +12184,34 @@
     "ethnicity",
     "ethnos",
     "euthyna",
+    "ev charging",
     "evidence-based",
     "experimental psychology",
     "eyewitness",
     "factory act",
+    "factory inspector",
+    "factory inspectors",
     "factory system",
     "fallow",
+    "family reunification",
     "feedback control",
+    "fencing of machinery",
     "file format",
+    "financial planner",
+    "financial planning",
     "fire brigade",
+    "flexible work",
+    "flexible working",
+    "flexitime",
+    "flextime",
+    "flood insurance",
     "focus mode",
     "focus of consciousness",
+    "food insecurity",
+    "food security",
     "food system",
     "food systems",
+    "food waste",
     "fossil fuels",
     "fourth estate",
     "free library",
@@ -8540,25 +12220,38 @@
     "freedom of information act",
     "freedom of the press",
     "friendly society",
+    "friendly visiting",
+    "friendly visitor",
+    "friendly visitors",
+    "fringe benefits",
+    "fuggerei",
     "gaelic league",
     "gdp",
     "gdpr",
     "generative ai",
     "geneva convention",
+    "gig economy",
+    "gig work",
     "global warming",
     "grain dole",
     "gramophone",
+    "grand tour",
+    "green belt",
     "green revolution",
     "greenhouse effect",
     "greenhouse gas emissions",
     "gross domestic product",
     "habit",
     "habitat loss",
+    "habitual drunkenness",
     "hacker",
     "hackers",
     "hard disk",
+    "harm reduction",
+    "harm-reduction",
     "hazard map",
     "health system",
+    "health warnings",
     "heat-trapping gases",
     "heavy plough",
     "hedge fund",
@@ -8567,17 +12260,31 @@
     "herald",
     "heritage language",
     "high commissioner for refugees",
+    "high-level wellness",
     "high-yielding varieties",
+    "hippodamian",
+    "historic monuments",
     "history from below",
+    "home help",
     "home is his castle",
+    "homelessness",
+    "hospitality industry",
+    "hospitality sector",
+    "hotel",
+    "hotels",
     "hotline",
     "household management",
+    "housing insecurity",
+    "housing instability",
+    "housing reform",
     "human in the loop",
     "human resources",
+    "human review",
     "human rights law",
     "human-caused climate change",
     "humours",
     "husbandry",
+    "hybrid working",
     "hydrophone",
     "hyperlink",
     "iatrochemistry",
@@ -8585,20 +12292,38 @@
     "identity politics",
     "idp",
     "idps",
+    "illicit drugs",
     "imitation game",
+    "immigration law",
+    "immigration laws",
+    "immigration restriction",
+    "immigration system",
+    "immigration systems",
+    "impaired driving",
     "imperfect competition",
     "imperial post",
     "inbox",
     "inclusive education",
+    "independent living",
     "independent regulator",
     "indigenous rights",
+    "inebriety",
     "infirmary",
     "inflation of the currency",
     "inflation rate",
     "information overload",
     "infrastructure",
+    "innkeeper",
+    "innkeepers",
     "inspection house",
     "inspector general",
+    "insurance",
+    "insurer",
+    "insurer of last resort",
+    "insurers",
+    "intangible cultural heritage",
+    "intangible heritage",
+    "integrated water resources management",
     "intentio animi",
     "inter caetera",
     "interest",
@@ -8607,12 +12332,17 @@
     "international humanitarian law",
     "international order",
     "internet",
+    "interpretation services",
     "intersectionality",
     "investor",
     "isonomia",
     "ius naturale",
+    "job design",
     "job market",
+    "job-related criteria",
     "joint-stock company",
+    "journeyman",
+    "journeymen",
     "judgement",
     "judicial review",
     "just price",
@@ -8624,31 +12354,50 @@
     "know thyself",
     "labour productivity",
     "labour-saving machine",
+    "land use planning",
+    "land-use planning",
+    "landfill",
+    "landfills",
+    "language access",
+    "language barrier",
+    "language barriers",
     "language revitalisation",
     "language revitalization",
     "language revival",
+    "language services",
     "large language model",
     "laudanum",
     "law of nations",
+    "least restrictive",
+    "legal pathways",
     "lender",
     "letter",
     "liberty of conscience",
     "life table",
+    "lifeline rates",
+    "lifelong learning",
     "limited company",
+    "limited english proficiency",
     "limited liability",
+    "living heritage",
     "llm",
     "llms",
     "loan",
+    "locatio conductio",
     "loss and damage",
     "luddite",
     "lullian art",
+    "lunatic asylum",
+    "lunatic asylums",
     "machine learning",
     "machinery question",
     "macroeconomics",
+    "madhouse",
     "magna carta",
     "malware",
     "manhood suffrage",
     "marginal utility",
+    "maritime loan",
     "market",
     "market power",
     "mass media",
@@ -8656,32 +12405,51 @@
     "mass transit",
     "mass-energy",
     "mass-energy equivalence",
+    "master craftsman",
     "maximum prices",
     "means-tested",
     "media framing",
     "media literacy",
     "melancholia",
     "melancholy",
+    "mental health care",
     "mental health condition",
     "mental health professional",
+    "mental health services",
+    "mental-health care",
+    "merit system",
     "messenger",
     "meta-analysis",
     "metadata collection",
+    "methadone",
+    "metic",
+    "metics",
     "military drone",
+    "minimally processed",
+    "minimum payments",
     "minimum wage",
     "minority rights",
     "mixed constitution",
     "mixed wine",
     "mobile phone",
+    "model dwellings",
     "monetary policy",
     "money supply",
+    "monuments historiques",
+    "moral treatment",
     "morphine",
     "morse code",
     "motion picture",
+    "motor car",
+    "motor cars",
+    "motorcar",
+    "motorist",
+    "motorists",
     "mouseion",
     "multitasking",
     "mutual-aid network",
     "mutually assured destruction",
+    "naloxone",
     "nansen passport",
     "nation-state",
     "national gallery",
@@ -8695,6 +12463,7 @@
     "nationality principle",
     "natural justice",
     "natural philosopher",
+    "needle exchange",
     "negative reinforcement",
     "nervous disorder",
     "nervous exhaustion",
@@ -8709,25 +12478,36 @@
     "nuclear deterrence",
     "nuclear weapons",
     "number needed to treat",
+    "nutrition benefits",
+    "occupational safety",
     "old-age pension",
     "ombudsman",
     "omnibus",
     "online",
+    "online marketplace",
+    "online marketplaces",
     "online platform",
     "operant conditioning",
     "opinion poll",
+    "opioid dependence",
     "opium",
     "oral history",
     "orator",
     "organic farming",
+    "orgeones",
+    "osha",
     "outreach programme",
     "overdiagnosis",
+    "overdose deaths",
     "overseers of the poor",
+    "overtourism",
+    "package tour",
     "palaeography",
     "paleography",
     "panopticon",
     "paper currency",
     "paramedic",
+    "paratransit",
     "parental leave",
     "parliament",
     "participatory budgeting",
@@ -8735,12 +12515,20 @@
     "partnership",
     "pascaline",
     "passions",
+    "passport",
+    "passports",
     "peer review",
     "peer-reviewed",
+    "pension fund",
+    "pension plan",
+    "people experiencing homelessness",
     "personal boundaries",
     "personal data",
+    "personal finance",
     "personal productivity",
+    "personnel selection",
     "perturbation",
+    "pharmacy act",
     "philosophical transactions",
     "phone",
     "phone call",
@@ -8750,9 +12538,19 @@
     "physician",
     "picture gallery",
     "placebo-controlled",
+    "planning permission",
     "plantation colony",
+    "platform companies",
+    "platform economy",
+    "platform owners",
+    "platform work",
+    "platform workers",
     "playlist",
     "podcast",
+    "police force",
+    "police officer",
+    "police officers",
+    "policing",
     "political arithmetic",
     "political asylum",
     "political economy",
@@ -8761,13 +12559,18 @@
     "polluter pays",
     "poor law",
     "poor rate",
+    "portable benefits",
     "portfolio",
     "positive reinforcement",
     "post-traumatic stress disorder",
     "postcolonial",
     "power grid",
+    "precarious work",
     "precision agriculture",
+    "predictable scheduling",
     "predictive model",
+    "prescription drugs",
+    "prescription-only",
     "price edict",
     "price elasticity",
     "price index",
@@ -8778,16 +12581,20 @@
     "printed book",
     "printed news",
     "printing press",
+    "prisoner reentry",
     "privacy policy",
     "private life",
     "productive labour",
     "productivity growth",
+    "professional development",
     "programmable machine",
     "programmer",
     "programming language",
     "proportion to the vent",
     "proportional representation",
     "prosoche",
+    "protein",
+    "proteins",
     "prozac",
     "psychoanalysis",
     "psychophysics",
@@ -8800,6 +12607,8 @@
     "public physician",
     "public relations",
     "public transit",
+    "public transport",
+    "public transportation",
     "publicani",
     "punch card",
     "punched card",
@@ -8817,25 +12626,52 @@
     "randomized controlled trial",
     "ranked-choice voting",
     "reasonable accommodation",
+    "recognition of prior learning",
     "recommendation algorithm",
+    "recycling",
     "red cross",
+    "reentry support",
     "refugee",
     "refugee convention",
     "refugee status",
     "refugees",
+    "refuse collection",
     "relative risk",
     "relief of man's estate",
     "remedy",
     "remote sensing",
+    "remote work",
+    "renewable electricity",
+    "renewable energy",
+    "reoffending",
+    "repair cafe",
+    "repair café",
+    "repairability",
+    "repeat offending",
     "research funding",
+    "reskilling",
+    "respite care",
     "responsible innovation",
+    "restaurant",
+    "restaurants",
+    "restorative justice",
+    "retirement age",
+    "retirement saving",
+    "retirement savings",
+    "retirement security",
     "reward schedule",
+    "ride-hailing",
+    "rideshare",
     "right to be forgotten",
     "right to be let alone",
     "right to education",
+    "right to explanation",
     "right to privacy",
     "rights of man",
     "risk score",
+    "river basin authority",
+    "road safety",
+    "road traffic",
     "robot",
     "robotics",
     "robots",
@@ -8843,9 +12679,16 @@
     "royal society",
     "rumour",
     "sacred grove",
+    "safe system",
+    "safe working conditions",
+    "safer supply",
     "sanctuary",
+    "sanitary landfill",
     "sanitary reform",
     "satellite imagery",
+    "savings account",
+    "savings bank",
+    "savings banks",
     "school for the blind",
     "school meals",
     "schoolmaster",
@@ -8857,6 +12700,7 @@
     "screen time",
     "scrolling",
     "scytale",
+    "sea loan",
     "secret ballot",
     "sedative",
     "seed drill",
@@ -8871,6 +12715,7 @@
     "separation of powers",
     "serotonin",
     "servomechanism",
+    "settlement house",
     "settler colonialism",
     "shareholder",
     "shares",
@@ -8878,17 +12723,23 @@
     "side effects",
     "signals intelligence",
     "sin of usury",
+    "slum clearance",
+    "smart growth",
     "smartphone",
     "smith's invisible hand",
+    "smoke-free",
+    "smoking ban",
     "snri",
     "snris",
     "social feed",
     "social history",
+    "social housing",
     "social identity",
     "social insurance",
     "social media",
     "social model of disability",
     "social security act",
+    "social services",
     "software",
     "sonar",
     "soul",
@@ -8897,6 +12748,7 @@
     "spagyric",
     "special educational needs",
     "speculative bubble",
+    "speed management",
     "spoofing",
     "spyglass",
     "ssri",
@@ -8910,6 +12762,7 @@
     "statistically",
     "statistics",
     "statutory employment rights",
+    "step-free",
     "stepped reckoner",
     "stock exchange",
     "stock market",
@@ -8919,32 +12772,46 @@
     "stress management",
     "stress response",
     "stressor",
+    "structured interview",
+    "structured interviews",
     "submarine",
     "submarine boat",
     "submersible",
+    "substance use disorder",
+    "substance-use treatment",
+    "superannuation",
     "superphosphate",
+    "supervised consumption",
+    "supervised injection",
     "suppliant",
     "suppliants",
     "supply and demand",
     "supply chain",
     "supply chains",
+    "supported decision-making",
     "sustainability",
     "sustainable development",
     "sustainable forestry",
+    "sustainable tourism",
     "sustained yield",
     "synthetic drug",
+    "syringe services",
     "systematic review",
     "tableau économique",
     "tabulating machine",
     "talking cure",
+    "targeted outreach",
     "tax credit",
     "tax-farming",
+    "taxi",
+    "taxicab",
     "tea",
     "tech companies",
     "techne",
     "technological",
     "technology",
     "technology assessment",
+    "telecommuting",
     "telegram",
     "telegraph",
     "telemedicine",
@@ -8957,11 +12824,21 @@
     "therapist",
     "therapy",
     "theriac",
+    "thiasoi",
+    "thiasos",
     "thinking machine",
     "three-age system",
     "three-field system",
+    "tobacco",
+    "tobacco control",
+    "tourism",
+    "tourist",
+    "tourists",
     "trade union",
     "trade unions",
+    "tradition bearers",
+    "tradition-bearers",
+    "traffic calming",
     "training data",
     "tranquilizer",
     "tranquilizers",
@@ -8969,13 +12846,18 @@
     "tranquillisers",
     "tranquillizer",
     "tranquillizers",
+    "treatment plants",
     "turing test",
     "turnpike",
+    "two-sided market",
     "uchaux",
+    "ultra-processed",
     "un charter",
     "unconstitutional",
     "uncrewed underwater vehicle",
     "underwater drone",
+    "underwriter",
+    "underwriters",
     "unemployment insurance",
     "unfair dismissal",
     "unhcr",
@@ -8988,19 +12870,52 @@
     "university",
     "unmanned aerial vehicle",
     "unmanned vehicle",
+    "unpaid care",
+    "unpaid caregivers",
+    "unpaid carers",
+    "upskilling",
     "usury",
+    "utility bills",
     "vacuum domicilium",
     "valium",
     "value",
     "variable reward",
+    "velocipede",
     "video call",
     "video chat",
     "vigour",
+    "violence interrupters",
+    "violence interruption",
     "vis viva",
+    "visa",
+    "visas",
+    "vision zero",
+    "vitamin",
+    "vitamins",
+    "vocational guidance",
+    "voluntary association",
+    "voluntary associations",
+    "voluntary sector",
+    "volunteering",
     "vote",
+    "wage insurance",
+    "walkability",
+    "walkable",
+    "walking and cycling",
+    "wastewater reuse",
+    "water affordability",
+    "water filtration",
     "water mill",
+    "water reuse",
+    "water treatment",
+    "water-saving",
+    "water-wise",
+    "watershed management",
     "website",
     "welfare state",
+    "wellness",
+    "wet nurse",
+    "wet-nurse",
     "wheelchair accessible",
     "whistleblower",
     "whistleblower protection",
@@ -9010,10 +12925,15 @@
     "wine",
     "wiretap",
     "wiretapping",
+    "work visa",
+    "work-life balance",
+    "workplace safety",
+    "works sick fund",
     "world wide web",
     "worth",
     "written constitution",
-    "written word"
+    "written word",
+    "zero waste"
   ],
   "compiler_version": "4",
   "figure_id": "sun_tzu",
@@ -9036,6 +12956,21 @@
         },
         {
           "bridge_distance": 2,
+          "label": "Independent living",
+          "markers": [
+            "the disabled person, not the institution, runs their own life"
+          ],
+          "sense_id": "accessibility_and_inclusion.independent_living",
+          "terms": [
+            "independent living",
+            "paratransit",
+            "supported decision-making",
+            "dignity of risk",
+            "least restrictive"
+          ]
+        },
+        {
+          "bridge_distance": 3,
           "label": "Disability rights and access",
           "markers": [
             "the barrier, not the impairment, disables"
@@ -9047,17 +12982,77 @@
             "reasonable accommodation",
             "wheelchair accessible",
             "universal design",
-            "inclusive education"
+            "inclusive education",
+            "barrier-free",
+            "step-free"
           ]
         }
       ],
       "breach_markers": [
         "disabled people can be taught",
+        "the disabled person, not the institution, runs their own life",
         "the barrier, not the impairment, disables"
       ],
       "label": "Disability and access",
       "lcc_class": "H",
       "lineage_id": "accessibility_and_inclusion",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "A vice chosen, then beyond stopping",
+          "markers": [
+            "the habit was chosen, but now it cannot be dropped at will"
+          ],
+          "sense_id": "addiction.chosen_vice",
+          "terms": [
+            "habitual drunkenness"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Habitual intoxication as a disease",
+          "markers": [
+            "the drunkard is sick, not only sinful"
+          ],
+          "sense_id": "addiction.disease",
+          "terms": [
+            "inebriety",
+            "dipsomania"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Substance dependence and maintenance treatment",
+          "markers": [
+            "a drug given daily keeps the dependent person stable",
+            "an overdose can be reversed by an antidote"
+          ],
+          "sense_id": "addiction.dependence_treatment",
+          "terms": [
+            "substance use disorder",
+            "substance-use treatment",
+            "opioid dependence",
+            "methadone",
+            "buprenorphine",
+            "naloxone",
+            "overdose deaths"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the habit was chosen, but now it cannot be dropped at will",
+        "the drunkard is sick, not only sinful",
+        "a drug given daily keeps the dependent person stable",
+        "an overdose can be reversed by an antidote"
+      ],
+      "label": "Addiction",
+      "lcc_class": "R",
+      "lineage_id": "addiction",
       "unreached": [],
       "wikidata": null
     },
@@ -9211,7 +13206,9 @@
             "algorithmic bias",
             "recommendation algorithm",
             "human in the loop",
-            "automation bias"
+            "automation bias",
+            "right to explanation",
+            "human review"
           ]
         }
       ],
@@ -9533,6 +13530,76 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Learning a trade from a master",
+          "markers": [
+            "a trade is learned by serving a master"
+          ],
+          "sense_id": "career.apprenticeship",
+          "terms": [
+            "apprenticeship"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Apprentice, journeyman, master",
+          "markers": [
+            "a working life climbs fixed rungs inside a trade"
+          ],
+          "sense_id": "career.craft_ladder",
+          "terms": [
+            "journeyman",
+            "journeymen",
+            "master craftsman"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Choosing a career with guidance",
+          "markers": [
+            "a career is chosen from many, with expert advice"
+          ],
+          "sense_id": "career.vocational_guidance",
+          "terms": [
+            "vocational guidance",
+            "career guidance",
+            "career counseling",
+            "career counselling"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Lifelong learning and career development",
+          "markers": [
+            "a working life holds several careers and continual retraining"
+          ],
+          "sense_id": "career.lifelong_learning",
+          "terms": [
+            "lifelong learning",
+            "professional development",
+            "continuing professional development",
+            "recognition of prior learning",
+            "upskilling",
+            "reskilling"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a trade is learned by serving a master",
+        "a working life climbs fixed rungs inside a trade",
+        "a career is chosen from many, with expert advice",
+        "a working life holds several careers and continual retraining"
+      ],
+      "label": "Careers and skills",
+      "lcc_class": "H",
+      "lineage_id": "career",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "Central banking and policy rates",
           "markers": [
             "a national bank sets interest rates to steer the economy"
@@ -9551,6 +13618,61 @@
       "label": "Central banking and policy rates",
       "lcc_class": "H",
       "lineage_id": "central_banking",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Children reared by nurses and attendants",
+          "markers": [
+            "someone other than the mother is paid or owned to look after the child"
+          ],
+          "sense_id": "childcare.nurses",
+          "terms": [
+            "wet nurse",
+            "wet-nurse"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "The crèche: day care for working mothers' infants",
+          "markers": [
+            "children are left with paid carers for the working day"
+          ],
+          "sense_id": "childcare.creche",
+          "terms": [
+            "crèche",
+            "creche",
+            "crèches",
+            "creches",
+            "day nursery",
+            "day nurseries"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Childcare as a public service",
+          "markers": [
+            "every family is entitled to a childcare place"
+          ],
+          "sense_id": "childcare.public_service",
+          "terms": [
+            "childcare",
+            "childcare subsidy"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "someone other than the mother is paid or owned to look after the child",
+        "children are left with paid carers for the working day",
+        "every family is entitled to a childcare place"
+      ],
+      "label": "Childcare",
+      "lcc_class": "H",
+      "lineage_id": "childcare",
       "unreached": [],
       "wikidata": null
     },
@@ -9597,7 +13719,9 @@
             "net zero",
             "polluter pays",
             "carbon pricing",
-            "climate action"
+            "climate action",
+            "climate resilience",
+            "climate-resilient"
           ]
         }
       ],
@@ -9754,6 +13878,31 @@
           ]
         }
       ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Commuting to work by train",
+          "markers": [
+            "home and workplace are a train ride apart"
+          ],
+          "sense_id": "commuting.commuter",
+          "terms": [
+            "commuter",
+            "commuters"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "home and workplace are a train ride apart"
+      ],
+      "label": "Commuting",
+      "lcc_class": "H",
+      "lineage_id": "commuting",
+      "unreached": [],
       "wikidata": null
     },
     {
@@ -9924,6 +14073,77 @@
       "wikidata": null
     },
     {
+      "available_sense": {
+        "label": "Punishment weighed by intent and persistence",
+        "sense_id": "criminal_justice.intent_persistence",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Punishment to make the wrongdoer better",
+          "markers": [
+            "punishment looks to the future, to cure the offender"
+          ],
+          "sense_id": "criminal_justice.correction",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "The professional police",
+          "markers": [
+            "a paid public force keeps order and catches offenders"
+          ],
+          "sense_id": "criminal_justice.police",
+          "terms": [
+            "police force",
+            "police officer",
+            "police officers",
+            "policing"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "The criminal justice system",
+          "markers": [
+            "crime is handled by a system whose parts are measured"
+          ],
+          "sense_id": "criminal_justice.system",
+          "terms": [
+            "criminal justice system",
+            "reoffending",
+            "repeat offending"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Violence prevention and reintegration",
+          "markers": [
+            "violence spreads like a disease and can be interrupted"
+          ],
+          "sense_id": "criminal_justice.public_safety",
+          "terms": [
+            "violence interruption",
+            "violence interrupters",
+            "prisoner reentry",
+            "reentry support",
+            "restorative justice"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "punishment looks to the future, to cure the offender",
+        "a paid public force keeps order and catches offenders",
+        "crime is handled by a system whose parts are measured",
+        "violence spreads like a disease and can be interrupted"
+      ],
+      "label": "Criminal justice and policing",
+      "lcc_class": "K",
+      "lineage_id": "criminal_justice",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": null,
       "beyond": [
         {
@@ -10017,6 +14237,51 @@
           ]
         }
       ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "The bicycle",
+          "markers": [
+            "a person rides on two wheels under their own power"
+          ],
+          "sense_id": "cycling.bicycle",
+          "terms": [
+            "bicycle",
+            "bicycles",
+            "velocipede",
+            "cyclist",
+            "cyclists"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Active travel",
+          "markers": [
+            "cycling is planned for as a way to get to work"
+          ],
+          "sense_id": "cycling.active_travel",
+          "terms": [
+            "active travel",
+            "bike lane",
+            "bike lanes",
+            "bike-share",
+            "bike rentals",
+            "walking and cycling"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a person rides on two wheels under their own power",
+        "cycling is planned for as a way to get to work"
+      ],
+      "label": "Cycling",
+      "lcc_class": "T",
+      "lineage_id": "cycling",
+      "unreached": [],
       "wikidata": null
     },
     {
@@ -10158,6 +14423,35 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The digital divide",
+          "markers": [
+            "being offline is a form of exclusion"
+          ],
+          "sense_id": "digital_divide.divide",
+          "terms": [
+            "digital divide",
+            "digital inclusion",
+            "digital exclusion",
+            "digital literacy",
+            "digital skills",
+            "digital access"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "being offline is a form of exclusion"
+      ],
+      "label": "Digital inclusion",
+      "lcc_class": "H",
+      "lineage_id": "digital_divide",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "Disaster risk management",
           "markers": [
             "disasters are prepared for before they happen"
@@ -10200,6 +14494,96 @@
       "label": "The diving bell",
       "lcc_class": "V",
       "lineage_id": "diving_bell",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "A royal ban on group drinking",
+        "sense_id": "drug_control.drinking_ban",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Tobacco condemned and taxed",
+          "markers": [
+            "the state taxes a drug to discourage it"
+          ],
+          "sense_id": "drug_control.tobacco_tax",
+          "terms": [
+            "tobacco"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Poisons and opium sold only by pharmacists",
+          "markers": [
+            "dangerous drugs are sold only by licensed hands"
+          ],
+          "sense_id": "drug_control.poisons",
+          "terms": [
+            "Pharmacy Act"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "International control of narcotics",
+          "markers": [
+            "some drugs are legal only on prescription; the rest are contraband"
+          ],
+          "sense_id": "drug_control.narcotics",
+          "terms": [
+            "illicit drugs",
+            "drug trafficking",
+            "controlled substances",
+            "prescription drugs",
+            "prescription-only"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Tobacco control",
+          "markers": [
+            "cigarette packets carry warnings by law"
+          ],
+          "sense_id": "drug_control.tobacco_control",
+          "terms": [
+            "tobacco control",
+            "smoke-free",
+            "health warnings",
+            "smoking ban"
+          ]
+        },
+        {
+          "bridge_distance": 5,
+          "label": "Harm reduction",
+          "markers": [
+            "the aim is fewer deaths, not fewer users"
+          ],
+          "sense_id": "drug_control.harm_reduction",
+          "terms": [
+            "harm reduction",
+            "harm-reduction",
+            "needle exchange",
+            "syringe services",
+            "supervised consumption",
+            "supervised injection",
+            "drug checking",
+            "safer supply"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the state taxes a drug to discourage it",
+        "dangerous drugs are sold only by licensed hands",
+        "some drugs are legal only on prescription; the rest are contraband",
+        "cigarette packets carry warnings by law",
+        "the aim is fewer deaths, not fewer users"
+      ],
+      "label": "Drug control and harm reduction",
+      "lcc_class": "H",
+      "lineage_id": "drug_control",
       "unreached": [],
       "wikidata": null
     },
@@ -10473,6 +14857,108 @@
       "wikidata": null
     },
     {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Company welfare",
+          "markers": [
+            "the firm looks after its workers beyond their pay"
+          ],
+          "sense_id": "employee_benefits.company_welfare",
+          "terms": [
+            "works sick fund"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Fringe benefits",
+          "markers": [
+            "a job's worth is the wage plus its benefits"
+          ],
+          "sense_id": "employee_benefits.fringe",
+          "terms": [
+            "fringe benefits",
+            "employee benefits",
+            "benefits package"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Portable benefits",
+          "markers": [
+            "benefits go with you when you change jobs"
+          ],
+          "sense_id": "employee_benefits.portable",
+          "terms": [
+            "portable benefits",
+            "wage insurance"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the firm looks after its workers beyond their pay",
+        "a job's worth is the wage plus its benefits",
+        "benefits go with you when you change jobs"
+      ],
+      "label": "Employee benefits",
+      "lcc_class": "H",
+      "lineage_id": "employee_benefits",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Hire of services or hire of a work",
+          "markers": [
+            "working under another for a wage differs from taking on a job to deliver"
+          ],
+          "sense_id": "employment.locatio",
+          "terms": [
+            "locatio conductio"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Servant or independent contractor",
+          "markers": [
+            "control of how the work is done marks the employee"
+          ],
+          "sense_id": "employment.servant_contractor",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Standard and non-standard work",
+          "markers": [
+            "employment status decides which rights a worker has"
+          ],
+          "sense_id": "employment.non_standard",
+          "terms": [
+            "precarious work",
+            "platform work",
+            "platform workers",
+            "gig work",
+            "gig economy",
+            "predictable scheduling"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "working under another for a wage differs from taking on a job to deliver",
+        "control of how the work is done marks the employee",
+        "employment status decides which rights a worker has"
+      ],
+      "label": "Employment status",
+      "lcc_class": "H",
+      "lineage_id": "employment",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": {
         "label": "The force of position (shi)",
         "sense_id": "energy.shi",
@@ -10592,12 +15078,31 @@
             "power grid",
             "national grid"
           ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Clean, efficient and affordable energy",
+          "markers": [
+            "the cleanest energy is the energy not used"
+          ],
+          "sense_id": "energy_supply.clean_efficient",
+          "terms": [
+            "clean energy",
+            "renewable energy",
+            "renewable electricity",
+            "energy efficiency",
+            "energy-efficient",
+            "lifeline rates",
+            "bill assistance",
+            "utility bills"
+          ]
         }
       ],
       "breach_markers": [
         "energy is bought from suppliers through a network",
         "energy prices drive what everything else costs",
-        "electricity reaches homes through a nationwide network of linked stations"
+        "electricity reaches homes through a nationwide network of linked stations",
+        "the cleanest energy is the energy not used"
       ],
       "label": "Energy as a supplied commodity",
       "lcc_class": "Q",
@@ -10719,6 +15224,50 @@
       "label": "Fire brigade and night watch",
       "lcc_class": "H",
       "lineage_id": "fire_and_watch",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Designing jobs: autonomous work groups",
+          "markers": [
+            "how a job is designed shapes the worker's wellbeing"
+          ],
+          "sense_id": "flexible_work.sociotechnical",
+          "terms": [
+            "job design",
+            "autonomous work groups"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Flexible working",
+          "markers": [
+            "when and where the work is done is up to the worker"
+          ],
+          "sense_id": "flexible_work.flexible",
+          "terms": [
+            "flexitime",
+            "flextime",
+            "flexible working",
+            "flexible work",
+            "telecommuting",
+            "remote work",
+            "hybrid working",
+            "work-life balance"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "how a job is designed shapes the worker's wellbeing",
+        "when and where the work is done is up to the worker"
+      ],
+      "label": "Job design and flexible work",
+      "lcc_class": "H",
+      "lineage_id": "flexible_work",
       "unreached": [],
       "wikidata": null
     },
@@ -10961,6 +15510,126 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Antiquities protected by decree",
+          "markers": [
+            "old things belong to the nation's memory"
+          ],
+          "sense_id": "heritage.antiquities_decree",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Historic monuments listed by the state",
+          "markers": [
+            "the state keeps a list of buildings to protect"
+          ],
+          "sense_id": "heritage.historic_monuments",
+          "terms": [
+            "historic monuments",
+            "monuments historiques"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Cultural property protected in war",
+          "markers": [
+            "culture is protected across borders"
+          ],
+          "sense_id": "heritage.cultural_property",
+          "terms": [
+            "cultural property"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Living heritage",
+          "markers": [
+            "a craft or a song can be heritage, not only a building"
+          ],
+          "sense_id": "heritage.intangible",
+          "terms": [
+            "intangible cultural heritage",
+            "intangible heritage",
+            "living heritage",
+            "tradition bearers",
+            "tradition-bearers",
+            "cultural continuity"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "old things belong to the nation's memory",
+        "the state keeps a list of buildings to protect",
+        "culture is protected across borders",
+        "a craft or a song can be heritage, not only a building"
+      ],
+      "label": "Cultural heritage",
+      "lcc_class": "C",
+      "lineage_id": "heritage",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Appointment by competitive examination",
+          "markers": [
+            "jobs are won by examination, not by connection"
+          ],
+          "sense_id": "hiring.competitive_exam",
+          "terms": [
+            "competitive examination",
+            "merit system"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Selection by psychological test",
+          "markers": [
+            "a test score decides who is hired"
+          ],
+          "sense_id": "hiring.selection_tests",
+          "terms": [
+            "aptitude test",
+            "aptitude tests",
+            "personnel selection"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Fair recruitment",
+          "markers": [
+            "a hiring test must be shown to fit the job"
+          ],
+          "sense_id": "hiring.fair_recruitment",
+          "terms": [
+            "equal employment opportunity",
+            "structured interview",
+            "structured interviews",
+            "job-related criteria",
+            "diverse interview panels",
+            "targeted outreach"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "jobs are won by examination, not by connection",
+        "a test score decides who is hired",
+        "a hiring test must be shown to fit the job"
+      ],
+      "label": "Fair recruitment",
+      "lcc_class": "H",
+      "lineage_id": "hiring",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "Criticism of documents",
           "markers": [
             "a charter's script and form reveal forgery"
@@ -11021,6 +15690,124 @@
           ]
         }
       ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Inns for paying travellers",
+          "markers": [
+            "a stranger pays for lodging rather than claiming a host's welcome"
+          ],
+          "sense_id": "hospitality.inn",
+          "terms": [
+            "innkeeper",
+            "innkeepers"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "The restaurant and the hotel",
+          "markers": [
+            "eating out and staying away are trades of their own"
+          ],
+          "sense_id": "hospitality.restaurant_hotel",
+          "terms": [
+            "restaurant",
+            "restaurants",
+            "hotel",
+            "hotels",
+            "hospitality industry",
+            "hospitality sector",
+            "accommodation providers"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a stranger pays for lodging rather than claiming a host's welcome",
+        "eating out and staying away are trades of their own"
+      ],
+      "label": "Hospitality",
+      "lcc_class": "T",
+      "lineage_id": "hospitality",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Rent relief for city tenants",
+          "markers": [
+            "the state steps in when the poor cannot pay rent"
+          ],
+          "sense_id": "housing.rent_relief",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Charitable housing at a nominal rent",
+          "markers": [
+            "a home is given at a rent the poor can pay"
+          ],
+          "sense_id": "housing.charitable",
+          "terms": [
+            "Fuggerei"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Model dwellings for the labouring poor",
+          "markers": [
+            "decent homes for workers are a public concern"
+          ],
+          "sense_id": "housing.model_dwellings",
+          "terms": [
+            "model dwellings",
+            "slum clearance",
+            "housing reform"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Public housing",
+          "markers": [
+            "the council is the landlord"
+          ],
+          "sense_id": "housing.public",
+          "terms": [
+            "social housing"
+          ]
+        },
+        {
+          "bridge_distance": 5,
+          "label": "Homelessness and housing insecurity",
+          "markers": [
+            "the homeless are owed a home"
+          ],
+          "sense_id": "housing.homelessness",
+          "terms": [
+            "homelessness",
+            "people experiencing homelessness",
+            "housing insecurity",
+            "housing instability"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the state steps in when the poor cannot pay rent",
+        "a home is given at a rent the poor can pay",
+        "decent homes for workers are a public concern",
+        "the council is the landlord",
+        "the homeless are owed a home"
+      ],
+      "label": "Housing",
+      "lcc_class": "H",
+      "lineage_id": "housing",
+      "unreached": [],
       "wikidata": null
     },
     {
@@ -11149,7 +15936,9 @@
           "terms": [
             "railway",
             "railways",
-            "omnibus"
+            "omnibus",
+            "public transport",
+            "public transportation"
           ]
         },
         {
@@ -11190,6 +15979,62 @@
           ]
         }
       ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "The sea loan",
+          "markers": [
+            "someone else carries the risk of the voyage"
+          ],
+          "sense_id": "insurance.sea_loan",
+          "terms": [
+            "bottomry",
+            "maritime loan",
+            "sea loan"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Insurance for a premium",
+          "markers": [
+            "a fee buys protection against loss"
+          ],
+          "sense_id": "insurance.premium",
+          "terms": [
+            "insurance",
+            "insurer",
+            "insurers",
+            "underwriter",
+            "underwriters"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Government insurance where the market fails",
+          "markers": [
+            "when insurers withdraw, the government insures"
+          ],
+          "sense_id": "insurance.state_insurer",
+          "terms": [
+            "insurer of last resort",
+            "crop insurance",
+            "flood insurance"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "someone else carries the risk of the voyage",
+        "a fee buys protection against loss",
+        "when insurers withdraw, the government insures"
+      ],
+      "label": "Insurance",
+      "lcc_class": "H",
+      "lineage_id": "insurance",
+      "unreached": [],
       "wikidata": null
     },
     {
@@ -11283,10 +16128,27 @@
             "wifi",
             "content moderation"
           ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Digital platforms",
+          "markers": [
+            "a company owns the marketplace, not the goods"
+          ],
+          "sense_id": "internet.platforms",
+          "terms": [
+            "online marketplace",
+            "online marketplaces",
+            "platform economy",
+            "platform owners",
+            "platform companies",
+            "two-sided market"
+          ]
         }
       ],
       "breach_markers": [
-        "work, friendship and meeting happen through a network of computers"
+        "work, friendship and meeting happen through a network of computers",
+        "a company owns the marketplace, not the goods"
       ],
       "label": "The internet",
       "lcc_class": "T",
@@ -11422,6 +16284,35 @@
       "label": "Workers and their rights",
       "lcc_class": "H",
       "lineage_id": "labour_rights",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Language access as a right",
+          "markers": [
+            "a service must be usable in the language its users speak"
+          ],
+          "sense_id": "language_access.rights",
+          "terms": [
+            "language access",
+            "language barriers",
+            "language barrier",
+            "language services",
+            "interpretation services",
+            "limited English proficiency"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a service must be usable in the language its users speak"
+      ],
+      "label": "Language access",
+      "lcc_class": "P",
+      "lineage_id": "language_access",
       "unreached": [],
       "wikidata": null
     },
@@ -11668,6 +16559,69 @@
       "wikidata": null
     },
     {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "The mad kept by family and physician",
+          "markers": [
+            "the family is answerable for its mad"
+          ],
+          "sense_id": "mental_health_care.custody",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Hospitals for the insane",
+          "markers": [
+            "the mad are housed in a place of their own"
+          ],
+          "sense_id": "mental_health_care.hospital",
+          "terms": [
+            "madhouse",
+            "Bedlam"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "The asylum and moral treatment",
+          "markers": [
+            "the insane can be calmed by humane regime"
+          ],
+          "sense_id": "mental_health_care.asylum",
+          "terms": [
+            "lunatic asylum",
+            "lunatic asylums",
+            "moral treatment"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Mental health services in the community",
+          "markers": [
+            "patients can be treated without being committed"
+          ],
+          "sense_id": "mental_health_care.community",
+          "terms": [
+            "mental health services",
+            "mental health care",
+            "mental-health care"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the family is answerable for its mad",
+        "the mad are housed in a place of their own",
+        "the insane can be calmed by humane regime",
+        "patients can be treated without being committed"
+      ],
+      "label": "Mental health care",
+      "lcc_class": "R",
+      "lineage_id": "mental_health_care",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": {
         "label": "Envoys, drums and banners",
         "sense_id": "messages_at_distance.envoys_and_signals",
@@ -11699,6 +16653,172 @@
           ]
         }
       ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Letters of safe conduct",
+          "markers": [
+            "a written permission lets a stranger pass"
+          ],
+          "sense_id": "migration_control.safe_conduct",
+          "terms": [
+            "passport",
+            "passports"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "National immigration law",
+          "markers": [
+            "the nation decides who may come in"
+          ],
+          "sense_id": "migration_control.immigration_law",
+          "terms": [
+            "immigration law",
+            "immigration laws",
+            "immigration restriction"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "The passport and visa regime",
+          "markers": [
+            "you cannot cross a border without papers"
+          ],
+          "sense_id": "migration_control.passport_visa",
+          "terms": [
+            "visa",
+            "visas",
+            "border control"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Immigration pathways",
+          "markers": [
+            "the route you come by sets your rights"
+          ],
+          "sense_id": "migration_control.pathways",
+          "terms": [
+            "family reunification",
+            "work visa",
+            "legal pathways",
+            "immigration system",
+            "immigration systems"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a foreigner's legal status decides what he may do",
+        "a written permission lets a stranger pass",
+        "the nation decides who may come in",
+        "you cannot cross a border without papers",
+        "the route you come by sets your rights"
+      ],
+      "label": "Immigration control",
+      "lcc_class": "J",
+      "lineage_id": "migration_control",
+      "unreached": [
+        {
+          "label": "Resident foreigners registered and taxed",
+          "markers": [
+            "a foreigner's legal status decides what he may do"
+          ],
+          "sense_id": "migration_control.metics",
+          "terms": [
+            "metic",
+            "metics"
+          ]
+        }
+      ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "The motor car",
+          "markers": [
+            "a carriage runs without horses"
+          ],
+          "sense_id": "motor_vehicles.motor_car",
+          "terms": [
+            "motor car",
+            "motor cars",
+            "motorcar",
+            "automobile",
+            "automobiles",
+            "motorist",
+            "motorists"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Licensed drivers and road safety law",
+          "markers": [
+            "driving is a licensed activity with its own crimes"
+          ],
+          "sense_id": "motor_vehicles.road_safety",
+          "terms": [
+            "driving licence",
+            "driver's license",
+            "road safety",
+            "road traffic",
+            "drunk driving",
+            "impaired driving",
+            "taxicab",
+            "taxi"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "The Safe System",
+          "markers": [
+            "no road death is acceptable"
+          ],
+          "sense_id": "motor_vehicles.safe_system",
+          "terms": [
+            "Vision Zero",
+            "Safe System",
+            "traffic calming",
+            "speed management"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Electric and shared cars",
+          "markers": [
+            "a car is plugged in, or summoned by app"
+          ],
+          "sense_id": "motor_vehicles.shared_electric",
+          "terms": [
+            "EV charging",
+            "electric-vehicle charging",
+            "charging station",
+            "charging stations",
+            "car-share",
+            "car sharing",
+            "car-sharing",
+            "rideshare",
+            "ride-hailing"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a carriage runs without horses",
+        "driving is a licensed activity with its own crimes",
+        "no road death is acceptable",
+        "a car is plugged in, or summoned by app"
+      ],
+      "label": "The motor car",
+      "lcc_class": "T",
+      "lineage_id": "motor_vehicles",
+      "unreached": [],
       "wikidata": null
     },
     {
@@ -11867,6 +16987,135 @@
       "label": "Arms control and national security",
       "lcc_class": "U",
       "lineage_id": "national_security",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Food as chemistry",
+          "markers": [
+            "the value of food lies in its chemical parts"
+          ],
+          "sense_id": "nutrition.food_chemistry",
+          "terms": [
+            "protein",
+            "proteins"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Vitamins and recommended allowances",
+          "markers": [
+            "a missing trace in the diet causes disease"
+          ],
+          "sense_id": "nutrition.vitamins",
+          "terms": [
+            "vitamin",
+            "vitamins",
+            "deficiency disease"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Food security and dietary guidelines",
+          "markers": [
+            "hunger is measured as insecure access to food"
+          ],
+          "sense_id": "nutrition.food_security",
+          "terms": [
+            "food security",
+            "food insecurity",
+            "dietary guidelines",
+            "nutrition benefits",
+            "ultra-processed",
+            "minimally processed"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "food is the first medicine",
+        "the value of food lies in its chemical parts",
+        "a missing trace in the diet causes disease",
+        "hunger is measured as insecure access to food"
+      ],
+      "label": "Nutrition",
+      "lcc_class": "R",
+      "lineage_id": "nutrition",
+      "unreached": [
+        {
+          "label": "Diet as the ground of health",
+          "markers": [
+            "food is the first medicine"
+          ],
+          "sense_id": "nutrition.diet",
+          "terms": [
+            "dietetics"
+          ]
+        }
+      ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Protecting workers from harmful dust",
+          "markers": [
+            "some work poisons the worker, who can be shielded"
+          ],
+          "sense_id": "occupational_safety.dust_masks",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Diseases of workers",
+          "markers": [
+            "ask the patient what work he does"
+          ],
+          "sense_id": "occupational_safety.diseases_of_workers",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Factory safety by law",
+          "markers": [
+            "the employer must make the machine safe"
+          ],
+          "sense_id": "occupational_safety.factory_law",
+          "terms": [
+            "factory inspector",
+            "factory inspectors",
+            "fencing of machinery"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Occupational safety and health",
+          "markers": [
+            "a safe workplace is a worker's right"
+          ],
+          "sense_id": "occupational_safety.osh",
+          "terms": [
+            "occupational safety",
+            "workplace safety",
+            "safe working conditions",
+            "OSHA"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "some work poisons the worker, who can be shielded",
+        "ask the patient what work he does",
+        "the employer must make the machine safe",
+        "a safe workplace is a worker's right"
+      ],
+      "label": "Occupational safety",
+      "lcc_class": "T",
+      "lineage_id": "occupational_safety",
       "unreached": [],
       "wikidata": null
     },
@@ -12709,6 +17958,63 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Pensions for discharged soldiers",
+          "markers": [
+            "the state pays those who have served out their years"
+          ],
+          "sense_id": "retirement.veterans",
+          "terms": [
+            "aerarium militare"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Retiring on a pension",
+          "markers": [
+            "work ends at an age and a pension follows"
+          ],
+          "sense_id": "retirement.occupational_pension",
+          "terms": [
+            "superannuation",
+            "pension plan",
+            "pension fund",
+            "retirement age"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Retirement saving accounts",
+          "markers": [
+            "your pension is what your account holds"
+          ],
+          "sense_id": "retirement.saving_accounts",
+          "terms": [
+            "retirement savings",
+            "retirement saving",
+            "defined contribution",
+            "employer match",
+            "auto-enrolment",
+            "automatic enrollment",
+            "retirement security"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the state pays those who have served out their years",
+        "work ends at an age and a pension follows",
+        "your pension is what your account holds"
+      ],
+      "label": "Retirement and pensions",
+      "lcc_class": "H",
+      "lineage_id": "retirement",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "Rights a person holds",
           "markers": [
             "a person has rights by nature"
@@ -12871,6 +18177,48 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The savings bank",
+          "markers": [
+            "the poor can save in small sums"
+          ],
+          "sense_id": "saving.savings_bank",
+          "terms": [
+            "savings bank",
+            "savings banks",
+            "savings account"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Personal financial planning",
+          "markers": [
+            "a household manages its money to a plan"
+          ],
+          "sense_id": "saving.financial_planning",
+          "terms": [
+            "emergency fund",
+            "financial planning",
+            "financial planner",
+            "personal finance",
+            "minimum payments"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the poor can save in small sums",
+        "a household manages its money to a plan"
+      ],
+      "label": "Household finance and saving",
+      "lcc_class": "H",
+      "lineage_id": "saving",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "Scientific societies and journals",
           "markers": [
             "claims are tested by experiment and published"
@@ -12929,6 +18277,75 @@
           ]
         }
       ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Children's duty to keep their aged parents",
+          "markers": [
+            "care of the old falls on their children by law"
+          ],
+          "sense_id": "social_care.filial_duty",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Organised charity: casework and friendly visiting",
+          "markers": [
+            "each family's need is assessed by a visitor"
+          ],
+          "sense_id": "social_care.organised_charity",
+          "terms": [
+            "friendly visiting",
+            "friendly visitor",
+            "friendly visitors",
+            "casework",
+            "settlement house"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Social services",
+          "markers": [
+            "the council looks after those who cannot manage alone"
+          ],
+          "sense_id": "social_care.social_services",
+          "terms": [
+            "social services",
+            "home help"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Unpaid carers and care work",
+          "markers": [
+            "looking after a relative is work"
+          ],
+          "sense_id": "social_care.carers",
+          "terms": [
+            "unpaid carers",
+            "unpaid care",
+            "unpaid caregivers",
+            "caregiver",
+            "caregivers",
+            "caregiving",
+            "respite care"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "care of the old falls on their children by law",
+        "each family's need is assessed by a visitor",
+        "the council looks after those who cannot manage alone",
+        "looking after a relative is work"
+      ],
+      "label": "Social care",
+      "lcc_class": "H",
+      "lineage_id": "social_care",
+      "unreached": [],
       "wikidata": null
     },
     {
@@ -13510,6 +18927,69 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Travel to see famous sights",
+          "markers": [
+            "people travel just to look"
+          ],
+          "sense_id": "tourism.sightseeing",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "The Grand Tour",
+          "markers": [
+            "travel completes an education"
+          ],
+          "sense_id": "tourism.grand_tour",
+          "terms": [
+            "Grand Tour"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "The tourist and the package tour",
+          "markers": [
+            "travel is bought as a product"
+          ],
+          "sense_id": "tourism.mass_tourism",
+          "terms": [
+            "tourist",
+            "tourists",
+            "tourism",
+            "package tour"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Sustainable tourism and its limits",
+          "markers": [
+            "a place can have too many visitors"
+          ],
+          "sense_id": "tourism.sustainable",
+          "terms": [
+            "sustainable tourism",
+            "community-based tourism",
+            "overtourism"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "people travel just to look",
+        "travel completes an education",
+        "travel is bought as a product",
+        "a place can have too many visitors"
+      ],
+      "label": "Tourism",
+      "lcc_class": "G",
+      "lineage_id": "tourism",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "Shares in Roman public-contract companies",
           "markers": [
             "citizens hold shares in companies doing public contracts"
@@ -13643,6 +19123,72 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Urbanism and zoning",
+          "markers": [
+            "the growth of the city is planned and zoned"
+          ],
+          "sense_id": "urban_planning.urbanism",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Zoning and planning control",
+          "markers": [
+            "what may be built where is decided by law"
+          ],
+          "sense_id": "urban_planning.zoning",
+          "terms": [
+            "land-use planning",
+            "land use planning",
+            "planning permission",
+            "green belt"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "The walkable, compact city",
+          "markers": [
+            "neighbourhoods should not need a car"
+          ],
+          "sense_id": "urban_planning.compact_city",
+          "terms": [
+            "walkability",
+            "walkable",
+            "brownfield",
+            "brownfield land",
+            "car-dependent",
+            "smart growth"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a town is designed before it is built",
+        "the growth of the city is planned and zoned",
+        "what may be built where is decided by law",
+        "neighbourhoods should not need a car"
+      ],
+      "label": "Land-use planning",
+      "lcc_class": "H",
+      "lineage_id": "urban_planning",
+      "unreached": [
+        {
+          "label": "Towns laid out on a plan",
+          "markers": [
+            "a town is designed before it is built"
+          ],
+          "sense_id": "urban_planning.grid",
+          "terms": [
+            "Hippodamian"
+          ]
+        }
+      ],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "Video call",
           "markers": [
             "people see and hear each other live across a distance"
@@ -13661,6 +19207,58 @@
       "lcc_class": "T",
       "lineage_id": "video_call",
       "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Associations as the school of democracy",
+          "markers": [
+            "free people associate"
+          ],
+          "sense_id": "voluntary_associations.civil_associations",
+          "terms": [
+            "voluntary association",
+            "voluntary associations"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Volunteering",
+          "markers": [
+            "volunteering is something governments encourage"
+          ],
+          "sense_id": "voluntary_associations.volunteering",
+          "terms": [
+            "volunteering",
+            "voluntary sector"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "people band together by choice, outside family and city",
+        "free people associate",
+        "volunteering is something governments encourage"
+      ],
+      "label": "Voluntary associations",
+      "lcc_class": "H",
+      "lineage_id": "voluntary_associations",
+      "unreached": [
+        {
+          "label": "Private religious and dining clubs",
+          "markers": [
+            "people band together by choice, outside family and city"
+          ],
+          "sense_id": "voluntary_associations.clubs",
+          "terms": [
+            "thiasos",
+            "thiasoi",
+            "orgeones"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -13736,6 +19334,140 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Refuse carted beyond the walls by rule",
+          "markers": [
+            "the city regulates where its filth goes"
+          ],
+          "sense_id": "waste.removal_rule",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Municipal refuse collection",
+          "markers": [
+            "the council takes away the rubbish"
+          ],
+          "sense_id": "waste.refuse_collection",
+          "terms": [
+            "refuse collection",
+            "dustbin"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "The sanitary landfill",
+          "markers": [
+            "rubbish is buried by design"
+          ],
+          "sense_id": "waste.landfill",
+          "terms": [
+            "landfill",
+            "landfills",
+            "sanitary landfill"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Reduce, reuse, recycle (the circular economy)",
+          "markers": [
+            "nothing should be thrown away that can be used again"
+          ],
+          "sense_id": "waste.circular",
+          "terms": [
+            "recycling",
+            "circular economy",
+            "zero waste",
+            "repair café",
+            "repair cafe",
+            "repairability",
+            "food waste"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "the city regulates where its filth goes",
+        "the council takes away the rubbish",
+        "rubbish is buried by design",
+        "nothing should be thrown away that can be used again"
+      ],
+      "label": "Waste and the circular economy",
+      "lcc_class": "T",
+      "lineage_id": "waste",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Water shared and kept clean by law",
+          "markers": [
+            "water is common and its use is regulated"
+          ],
+          "sense_id": "water.water_law",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Filtered water by law",
+          "markers": [
+            "drinking water must be treated"
+          ],
+          "sense_id": "water.filtration",
+          "terms": [
+            "water filtration",
+            "water treatment",
+            "treatment plants"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Managing the whole river basin",
+          "markers": [
+            "the river is managed from source to mouth"
+          ],
+          "sense_id": "water.river_basin",
+          "terms": [
+            "watershed management",
+            "river basin authority"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Integrated water management",
+          "markers": [
+            "every drop is reused and planned for"
+          ],
+          "sense_id": "water.integrated",
+          "terms": [
+            "integrated water resources management",
+            "wastewater reuse",
+            "water reuse",
+            "drought planning",
+            "water affordability",
+            "water-saving",
+            "water-wise"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "water is common and its use is regulated",
+        "drinking water must be treated",
+        "the river is managed from source to mouth",
+        "every drop is reused and planned for"
+      ],
+      "label": "Water management",
+      "lcc_class": "T",
+      "lineage_id": "water",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "The public grain dole",
           "markers": [
             "the city feeds its poorer citizens"
@@ -13803,6 +19535,54 @@
       "wikidata": null
     },
     {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Regimen to keep the healthy well",
+          "markers": [
+            "health is kept by a daily plan"
+          ],
+          "sense_id": "wellness.regimen",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "High-level wellness",
+          "markers": [
+            "health is something to maximise, not just keep"
+          ],
+          "sense_id": "wellness.high_level",
+          "terms": [
+            "wellness",
+            "high-level wellness"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Aerobic fitness",
+          "markers": [
+            "exercise is dosed for the heart"
+          ],
+          "sense_id": "wellness.aerobics",
+          "terms": [
+            "aerobic exercise",
+            "aerobics"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "health is kept by a daily plan",
+        "health is something to maximise, not just keep",
+        "exercise is dosed for the heart"
+      ],
+      "label": "Wellness",
+      "lcc_class": "R",
+      "lineage_id": "wellness",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": {
         "label": "Grain liquor (jiu)",
         "sense_id": "wine_and_liquor.jiu",
@@ -13833,5 +19613,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 400 BCE.",
   "schema_version": "3",
-  "sources_sha256": "b038a13d2f8c22bf193c9a93c35b9d9d08f2ce2106dcc09fba9c518f5fe07122"
+  "sources_sha256": "ebc18d7a1184d5fc90f2286f94f9879c9234c818ae73724ec1b0d1cc80fde7e2"
 }

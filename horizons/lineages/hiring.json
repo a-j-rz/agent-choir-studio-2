@@ -1,0 +1,118 @@
+{
+  "schema_version": "1",
+  "lineage_id": "hiring",
+  "label": "Fair recruitment",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "hiring.competitive_exam",
+      "label": "Appointment by competitive examination",
+      "summary": "Public posts go to those who do best in open examinations, not to the patrons' favourites.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1855,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "competitive examination",
+        "merit system"
+      ],
+      "markers": [
+        "jobs are won by examination, not by connection"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Northcote-Trevelyan Report (1854); Civil Service Commission (1855)",
+          "note": "UK."
+        },
+        {
+          "citation": "Pendleton Civil Service Reform Act 1883 (US)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "hiring.selection_tests",
+      "label": "Selection by psychological test",
+      "summary": "Applicants are chosen by standardised tests of ability and aptitude, scored and compared.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1917,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "hiring.competitive_exam"
+      ],
+      "terms": [
+        "aptitude test",
+        "aptitude tests",
+        "personnel selection"
+      ],
+      "markers": [
+        "a test score decides who is hired"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Army Alpha and Beta tests (1917)",
+          "note": "Mass psychological selection."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "hiring.fair_recruitment",
+      "label": "Fair recruitment",
+      "summary": "Hiring must use job-related criteria, structured interviews and diverse panels, reach under-represented groups, and track outcomes by group.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1971,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "hiring.selection_tests"
+      ],
+      "terms": [
+        "equal employment opportunity",
+        "structured interview",
+        "structured interviews",
+        "job-related criteria",
+        "diverse interview panels",
+        "targeted outreach"
+      ],
+      "markers": [
+        "a hiring test must be shown to fit the job"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Griggs v. Duke Power Co., 401 U.S. 424 (1971)",
+          "note": "Employment tests must be job-related."
+        },
+        {
+          "citation": "Civil Rights Act 1964, Title VII (US)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

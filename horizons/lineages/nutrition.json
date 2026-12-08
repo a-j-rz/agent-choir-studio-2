@@ -1,0 +1,149 @@
+{
+  "schema_version": "1",
+  "lineage_id": "nutrition",
+  "label": "Nutrition",
+  "lcc_class": "R",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "nutrition.diet",
+      "label": "Diet as the ground of health",
+      "summary": "What and how much a person eats and drinks, matched to their constitution and the season, keeps or restores health.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "dietetics"
+      ],
+      "markers": [
+        "food is the first medicine"
+      ],
+      "hazards": [
+        "Foods act by their qualities (hot, cold, moist, dry), not by chemical content."
+      ],
+      "sources": [
+        {
+          "citation": "Hippocratic On Ancient Medicine 3-7; Regimen in Acute Diseases",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "nutrition.food_chemistry",
+      "label": "Food as chemistry",
+      "summary": "Food is made of chemical substances, proteins, fats and starches, that build and fuel the body; their value can be measured.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1842,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "nutrition.diet"
+      ],
+      "terms": [
+        "protein",
+        "proteins"
+      ],
+      "markers": [
+        "the value of food lies in its chemical parts"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "G. J. Mulder (1838), the name protein; Justus von Liebig, Animal Chemistry (1842)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "nutrition.vitamins",
+      "label": "Vitamins and recommended allowances",
+      "summary": "Small amounts of particular substances in food prevent deficiency diseases; nutrition sets allowances for whole populations.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1912,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "nutrition.food_chemistry"
+      ],
+      "terms": [
+        "vitamin",
+        "vitamins",
+        "deficiency disease"
+      ],
+      "markers": [
+        "a missing trace in the diet causes disease"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Casimir Funk, 'The etiology of the deficiency diseases' (1912)",
+          "note": "As cited."
+        },
+        {
+          "citation": "US Recommended Dietary Allowances (1941)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "nutrition.food_security",
+      "label": "Food security and dietary guidelines",
+      "summary": "Everyone should have reliable access to enough nutritious food; governments issue dietary guidelines, nutrition labels and food assistance.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1974,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "nutrition.vitamins"
+      ],
+      "terms": [
+        "food security",
+        "food insecurity",
+        "dietary guidelines",
+        "nutrition benefits",
+        "ultra-processed",
+        "minimally processed"
+      ],
+      "markers": [
+        "hunger is measured as insecure access to food"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "World Food Conference, Rome (1974)",
+          "note": "Food security."
+        },
+        {
+          "citation": "US Senate Select Committee, Dietary Goals for the United States (1977)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

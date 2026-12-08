@@ -1,0 +1,150 @@
+{
+  "schema_version": "1",
+  "lineage_id": "social_care",
+  "label": "Social care",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "social_care.filial_duty",
+      "label": "Children's duty to keep their aged parents",
+      "summary": "Sons must house and feed their parents in old age; neglecting them is an offence at law.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -345,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "care of the old falls on their children by law"
+      ],
+      "hazards": [
+        "A family duty, not a service."
+      ],
+      "sources": [
+        {
+          "citation": "Aeschines 1.28 (345 BCE)",
+          "note": "Those who do not support their parents are barred from speaking in the Assembly."
+        },
+        {
+          "citation": "[Aristotle], Constitution of the Athenians 56.6",
+          "note": "Suits for ill-treatment of parents."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "social_care.organised_charity",
+      "label": "Organised charity: casework and friendly visiting",
+      "summary": "Volunteers visit the poor in their homes, assess each case and arrange help; settlements bring the educated to live among the poor.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1869,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "social_care.filial_duty"
+      ],
+      "terms": [
+        "friendly visiting",
+        "friendly visitor",
+        "friendly visitors",
+        "casework",
+        "settlement house"
+      ],
+      "markers": [
+        "each family's need is assessed by a visitor"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Charity Organisation Society, London (1869)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Toynbee Hall (1884)",
+          "note": "Settlement house."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "social_care.social_services",
+      "label": "Social services",
+      "summary": "Local authorities provide residential homes, home help and welfare services for the old, sick and disabled, staffed by social workers.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1948,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "social_care.organised_charity"
+      ],
+      "terms": [
+        "social services",
+        "home help"
+      ],
+      "markers": [
+        "the council looks after those who cannot manage alone"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "National Assistance Act 1948 (UK), Part III",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "social_care.carers",
+      "label": "Unpaid carers and care work",
+      "summary": "Family members who care unpaid are recognised and supported with respite, and paid care workers provide personal care at home.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1995,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "social_care.social_services"
+      ],
+      "terms": [
+        "unpaid carers",
+        "unpaid care",
+        "unpaid caregivers",
+        "caregiver",
+        "caregivers",
+        "caregiving",
+        "respite care"
+      ],
+      "markers": [
+        "looking after a relative is work"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Carers (Recognition and Services) Act 1995 (UK)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

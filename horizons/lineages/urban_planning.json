@@ -1,0 +1,151 @@
+{
+  "schema_version": "1",
+  "lineage_id": "urban_planning",
+  "label": "Land-use planning",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "urban_planning.grid",
+      "label": "Towns laid out on a plan",
+      "summary": "A new town is laid out in a regular grid, with districts set aside for temples, public life and housing.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -450,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Hippodamian"
+      ],
+      "markers": [
+        "a town is designed before it is built"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, Politics II.8 1267b22-30; VII.11 1330b21-31",
+          "note": "Hippodamus of Miletus, planner of Piraeus."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "urban_planning.urbanism",
+      "label": "Urbanism and zoning",
+      "summary": "City growth is planned as a science: extensions laid out in advance, with districts zoned for different uses.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1867,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "urban_planning.grid"
+      ],
+      "terms": [],
+      "markers": [
+        "the growth of the city is planned and zoned"
+      ],
+      "hazards": [
+        "Bare 'zoning' stems to 'zone' (Darwin's climatic zones): not a term."
+      ],
+      "sources": [
+        {
+          "citation": "Ildefons Cerdà, Teoría general de la urbanización (1867)",
+          "note": "Science of urban extension."
+        },
+        {
+          "citation": "Frankfurt zoning ordinance (1891); Ebenezer Howard (1898)",
+          "note": "Zoning and garden cities."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "urban_planning.zoning",
+      "label": "Zoning and planning control",
+      "summary": "Law divides land into zones by permitted use, and building needs planning permission.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1916,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "urban_planning.urbanism"
+      ],
+      "terms": [
+        "land-use planning",
+        "land use planning",
+        "planning permission",
+        "green belt"
+      ],
+      "markers": [
+        "what may be built where is decided by law"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "New York City Zoning Resolution (1916)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Town and Country Planning Act 1947 (UK)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "urban_planning.compact_city",
+      "label": "The walkable, compact city",
+      "summary": "Planning favours dense, mixed, walkable places, reuse of brownfield land and homes near transit, against car-dependent sprawl.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1993,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "urban_planning.zoning"
+      ],
+      "terms": [
+        "walkability",
+        "walkable",
+        "brownfield",
+        "brownfield land",
+        "car-dependent",
+        "smart growth"
+      ],
+      "markers": [
+        "neighbourhoods should not need a car"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Congress for the New Urbanism (1993)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Jane Jacobs, The Death and Life of Great American Cities (November 1961)",
+          "note": "Forerunner."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

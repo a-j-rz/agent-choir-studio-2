@@ -1,0 +1,213 @@
+{
+  "schema_version": "1",
+  "lineage_id": "drug_control",
+  "label": "Drug control and harm reduction",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "drug_control.drinking_ban",
+      "label": "A royal ban on group drinking",
+      "summary": "The king forbids his people to drink together, on pain of death, because drink ruined the dynasty before.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -1000,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "the ruler controls who may drink, and when"
+      ],
+      "hazards": [
+        "Wine drunk in sacrifice is allowed; the ban is political, not medical."
+      ],
+      "sources": [
+        {
+          "citation": "Shangshu, 'Jiu gao' (Announcement about Drink), a Western Zhou chapter",
+          "note": "The Shang fell through drink; Zhou people who drink in groups are to be seized and sent to the capital to be put to death."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "drug_control.tobacco_tax",
+      "label": "Tobacco condemned and taxed",
+      "summary": "The king denounces tobacco as harmful and raises the duty on it steeply to curb its use.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1604,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "tobacco"
+      ],
+      "markers": [
+        "the state taxes a drug to discourage it"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "James I, A Counterblaste to Tobacco (1604)",
+          "note": "With the royal commission of 1604 raising the customs duty on tobacco."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "drug_control.poisons",
+      "label": "Poisons and opium sold only by pharmacists",
+      "summary": "By law, opium and listed poisons may be sold only by registered pharmacists, labelled and recorded.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1868,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "drug_control.tobacco_tax"
+      ],
+      "terms": [
+        "Pharmacy Act"
+      ],
+      "markers": [
+        "dangerous drugs are sold only by licensed hands"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Pharmacy Act 1868 (31 & 32 Vict. c. 121)",
+          "note": "Restricted sale of poisons, opium among them."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "drug_control.narcotics",
+      "label": "International control of narcotics",
+      "summary": "States agree to limit opium, morphine and cocaine to medical use; other possession and trade become crimes.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1912,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "drug_control.poisons"
+      ],
+      "terms": [
+        "illicit drugs",
+        "drug trafficking",
+        "controlled substances",
+        "prescription drugs",
+        "prescription-only"
+      ],
+      "markers": [
+        "some drugs are legal only on prescription; the rest are contraband"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "International Opium Convention, The Hague, 1912",
+          "note": "First international drug control treaty."
+        },
+        {
+          "citation": "Harrison Narcotics Tax Act 1914 (US)",
+          "note": "Prescription-only narcotics."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "drug_control.tobacco_control",
+      "label": "Tobacco control",
+      "summary": "Tobacco's harm is proved; governments require health warnings, ban advertising and make public places smoke-free.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1965,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "drug_control.narcotics"
+      ],
+      "terms": [
+        "tobacco control",
+        "smoke-free",
+        "health warnings",
+        "smoking ban"
+      ],
+      "markers": [
+        "cigarette packets carry warnings by law"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Royal College of Physicians, Smoking and Health (1962); US Surgeon General's report (1964)",
+          "note": "The evidence."
+        },
+        {
+          "citation": "Federal Cigarette Labeling and Advertising Act 1965 (US)",
+          "note": "Mandatory health warnings."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "drug_control.harm_reduction",
+      "label": "Harm reduction",
+      "summary": "Drug use is met with services that reduce its harms without requiring abstinence: clean needles, supervised use, drug checking, and an end to punishing possession.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1986,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "drug_control.tobacco_control"
+      ],
+      "terms": [
+        "harm reduction",
+        "harm-reduction",
+        "needle exchange",
+        "syringe services",
+        "supervised consumption",
+        "supervised injection",
+        "drug checking",
+        "safer supply"
+      ],
+      "markers": [
+        "the aim is fewer deaths, not fewer users"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Mersey Regional Drug Training and Information Centre and syringe exchange, Liverpool (1986)",
+          "note": "The 'Mersey model' of harm reduction."
+        },
+        {
+          "citation": "Amsterdam needle exchange (Junkiebond, 1984); Bern supervised injection room (1986)",
+          "note": "Early services."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "1",
+  "lineage_id": "insurance",
+  "label": "Insurance",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "insurance.sea_loan",
+      "label": "The sea loan",
+      "summary": "A lender advances money on a ship or cargo and loses it if the voyage fails, charging high interest for bearing that risk.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -350,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "bottomry",
+        "maritime loan",
+        "sea loan"
+      ],
+      "markers": [
+        "someone else carries the risk of the voyage"
+      ],
+      "hazards": [
+        "Ordinary lending at interest is interest_on_loans.lending."
+      ],
+      "sources": [
+        {
+          "citation": "Demosthenes 35, Against Lacritus (c. 350 BCE)",
+          "note": "Text of a maritime loan contract."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "insurance.premium",
+      "label": "Insurance for a premium",
+      "summary": "An insurer, separate from any loan, takes on the risk of loss in return for a premium.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1347,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "insurance.sea_loan"
+      ],
+      "terms": [
+        "insurance",
+        "insurer",
+        "insurers",
+        "underwriter",
+        "underwriters"
+      ],
+      "markers": [
+        "a fee buys protection against loss"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Genoese marine insurance contract (23 October 1347)",
+          "note": "Earliest known pure insurance contract."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "insurance.state_insurer",
+      "label": "Government insurance where the market fails",
+      "summary": "The state insures risks private insurers will not carry, such as crop failure and flood, as insurer of last resort.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1938,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "insurance.premium"
+      ],
+      "terms": [
+        "insurer of last resort",
+        "crop insurance",
+        "flood insurance"
+      ],
+      "markers": [
+        "when insurers withdraw, the government insures"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Federal Crop Insurance Act 1938 (US)",
+          "note": "As cited."
+        },
+        {
+          "citation": "National Flood Insurance Act 1968 (US)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

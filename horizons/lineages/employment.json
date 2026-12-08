@@ -1,0 +1,109 @@
+{
+  "schema_version": "1",
+  "lineage_id": "employment",
+  "label": "Employment status",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "employment.locatio",
+      "label": "Hire of services or hire of a work",
+      "summary": "The law tells hiring a person's labour for a time apart from contracting with someone to produce a finished work.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 161,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "locatio conductio"
+      ],
+      "markers": [
+        "working under another for a wage differs from taking on a job to deliver"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Gaius, Institutes III.142-147 (c. 161 CE); Digest 19.2",
+          "note": "Locatio conductio operarum and operis."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "employment.servant_contractor",
+      "label": "Servant or independent contractor",
+      "summary": "Courts decide whether a worker is a servant, under the employer's control, or an independent contractor who decides how to do the work.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1880,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "employment.locatio"
+      ],
+      "terms": [],
+      "markers": [
+        "control of how the work is done marks the employee"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Yewens v Noakes (1880) 6 QBD 530",
+          "note": "The control test."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "employment.non_standard",
+      "label": "Standard and non-standard work",
+      "summary": "Beside the full-time permanent job stand part-time, temporary, agency and platform work, with weaker security and unpredictable hours, regulated as categories of their own.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1997,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "employment.servant_contractor"
+      ],
+      "terms": [
+        "precarious work",
+        "platform work",
+        "platform workers",
+        "gig work",
+        "gig economy",
+        "predictable scheduling"
+      ],
+      "markers": [
+        "employment status decides which rights a worker has"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Council Directive 97/81/EC (Part-Time Work), 1997; 1999/70/EC (Fixed-Term); 2008/104/EC (Temporary Agency Work)",
+          "note": "Non-standard work regulated as categories."
+        },
+        {
+          "citation": "U. Mückenberger, 'Die Krise des Normalarbeitsverhältnisses' (1985)",
+          "note": "The 'standard employment relationship'."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

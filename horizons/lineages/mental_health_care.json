@@ -1,0 +1,152 @@
+{
+  "schema_version": "1",
+  "lineage_id": "mental_health_care",
+  "label": "Mental health care",
+  "lcc_class": "R",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "mental_health_care.custody",
+      "label": "The mad kept by family and physician",
+      "summary": "The mad are kept at home by their families, who answer for them, and treated by physicians with diet, rest and restraint.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -348,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "the family is answerable for its mad"
+      ],
+      "hazards": [
+        "No institution for the mad; care is private."
+      ],
+      "sources": [
+        {
+          "citation": "Plato, Laws XI 934c-d",
+          "note": "Relatives must keep the mad at home or be fined."
+        },
+        {
+          "citation": "Celsus, De medicina III.18 (c. 30 CE)",
+          "note": "Physicians' management of the insane."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "mental_health_care.hospital",
+      "label": "Hospitals for the insane",
+      "summary": "A hospital is founded to receive and keep the insane, apart from other sick and poor.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1409,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "mental_health_care.custody"
+      ],
+      "terms": [
+        "madhouse",
+        "Bedlam"
+      ],
+      "markers": [
+        "the mad are housed in a place of their own"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hospital dels Ignoscents, Folls e Orats, Valencia (1409)",
+          "note": "First hospital for the insane in Latin Europe."
+        },
+        {
+          "citation": "Bethlem, London: insane inmates recorded from 1403",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "mental_health_care.asylum",
+      "label": "The asylum and moral treatment",
+      "summary": "Public asylums treat the insane with kindness, order and occupation instead of chains.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1796,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "mental_health_care.hospital"
+      ],
+      "terms": [
+        "lunatic asylum",
+        "lunatic asylums",
+        "moral treatment"
+      ],
+      "markers": [
+        "the insane can be calmed by humane regime"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "William Tuke, The Retreat, York (1796)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Philippe Pinel, Traité médico-philosophique sur l'aliénation mentale (1801)",
+          "note": "As cited."
+        },
+        {
+          "citation": "County Asylums Act 1808 (UK)",
+          "note": "Public asylums."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "mental_health_care.community",
+      "label": "Mental health services in the community",
+      "summary": "Most mental illness is treated voluntarily, in outpatient and community services, with hospital as one part of a mental health service.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1959,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "mental_health_care.asylum"
+      ],
+      "terms": [
+        "mental health services",
+        "mental health care",
+        "mental-health care"
+      ],
+      "markers": [
+        "patients can be treated without being committed"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Mental Health Act 1959 (England and Wales)",
+          "note": "Informal admission; community care."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -72,6 +72,46 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "energy_supply.clean_efficient",
+      "label": "Clean, efficient and affordable energy",
+      "summary": "Energy should come from clean, renewable sources and be used efficiently, with help for households that cannot afford their bills.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1975,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "energy_supply.grid"
+      ],
+      "terms": [
+        "clean energy",
+        "renewable energy",
+        "renewable electricity",
+        "energy efficiency",
+        "energy-efficient",
+        "lifeline rates",
+        "bill assistance",
+        "utility bills"
+      ],
+      "markers": [
+        "the cleanest energy is the energy not used"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Energy Policy and Conservation Act 1975 (US)",
+          "note": "Efficiency standards."
+        },
+        {
+          "citation": "California, Miller-Warren Energy Lifeline Act (1975)",
+          "note": "Lifeline rates."
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

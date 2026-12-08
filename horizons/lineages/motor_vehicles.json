@@ -1,0 +1,170 @@
+{
+  "schema_version": "1",
+  "lineage_id": "motor_vehicles",
+  "label": "The motor car",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "motor_vehicles.motor_car",
+      "label": "The motor car",
+      "summary": "A carriage driven by its own petrol engine carries people along ordinary roads.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1886,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "motor car",
+        "motor cars",
+        "motorcar",
+        "automobile",
+        "automobiles",
+        "motorist",
+        "motorists"
+      ],
+      "markers": [
+        "a carriage runs without horses"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Carl Benz, Patent DRP 37435, 29 January 1886",
+          "note": "The Benz Patent-Motorwagen."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "motor_vehicles.road_safety",
+      "label": "Licensed drivers and road safety law",
+      "summary": "Drivers are licensed and tested, insured by law, and punished for dangerous or drunk driving; road deaths are a public problem.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1930,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "motor_vehicles.motor_car"
+      ],
+      "terms": [
+        "driving licence",
+        "driver's license",
+        "road safety",
+        "road traffic",
+        "drunk driving",
+        "impaired driving",
+        "taxicab",
+        "taxi"
+      ],
+      "markers": [
+        "driving is a licensed activity with its own crimes"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Road Traffic Act 1930 (UK)",
+          "note": "Compulsory third-party insurance; dangerous driving offences."
+        },
+        {
+          "citation": "Road Traffic Act 1934 (UK)",
+          "note": "The driving test."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "motor_vehicles.safe_system",
+      "label": "The Safe System",
+      "summary": "Roads are designed so that human error is not fatal: speeds managed, traffic calmed, deaths and serious injuries counted toward zero.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1997,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "motor_vehicles.road_safety"
+      ],
+      "terms": [
+        "Vision Zero",
+        "Safe System",
+        "traffic calming",
+        "speed management"
+      ],
+      "markers": [
+        "no road death is acceptable"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Sweden, Vision Zero, adopted by the Riksdag (1997)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Dutch woonerf (1976)",
+          "note": "Traffic calming."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "motor_vehicles.shared_electric",
+      "label": "Electric and shared cars",
+      "summary": "Cars run on batteries charged from the grid, and people use cars as a service through car-sharing and app-based ride-hailing rather than owning one.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2010,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "motor_vehicles.safe_system"
+      ],
+      "terms": [
+        "EV charging",
+        "electric-vehicle charging",
+        "charging station",
+        "charging stations",
+        "car-share",
+        "car sharing",
+        "car-sharing",
+        "rideshare",
+        "ride-hailing"
+      ],
+      "markers": [
+        "a car is plugged in, or summoned by app"
+      ],
+      "hazards": [
+        "Electric cars existed c. 1890-1910; this sense is the 2010s mass market and charging network.",
+        "Self-driving is automation.autonomous."
+      ],
+      "sources": [
+        {
+          "citation": "Nissan Leaf and public charging networks (2010)",
+          "note": "Mass-market electric car."
+        },
+        {
+          "citation": "UberCab launch, San Francisco (2010)",
+          "note": "App-based ride-hailing."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": "1",
+  "lineage_id": "criminal_justice",
+  "label": "Criminal justice and policing",
+  "lcc_class": "K",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "criminal_justice.intent_persistence",
+      "label": "Punishment weighed by intent and persistence",
+      "summary": "A small offence done on purpose and persisted in is punished harshly; a great one done by mischance and confessed is spared.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -1000,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "the offender's purpose and persistence weigh more than the size of the harm"
+      ],
+      "hazards": [
+        "A ruler's instruction on applying punishment; no courts, police or prisons as institutions."
+      ],
+      "sources": [
+        {
+          "citation": "Shangshu, 'Kang gao' (Announcement to the Prince of Kang), a Western Zhou chapter",
+          "note": "The Duke of Zhou distinguishes intentional and persistent offences from accidental ones."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "criminal_justice.correction",
+      "label": "Punishment to make the wrongdoer better",
+      "summary": "Punishment should not avenge the past but improve the offender and deter others; the incurable are removed.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -390,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "punishment looks to the future, to cure the offender"
+      ],
+      "hazards": [
+        "A philosophers' account of punishment, not the practice of Athenian courts."
+      ],
+      "sources": [
+        {
+          "citation": "Plato, Protagoras 324a-b; Gorgias 525a-b; Laws IX 854d-e, 862d-863a",
+          "note": "No one punishes for the sake of the past wrong; punishment as cure."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "criminal_justice.police",
+      "label": "The professional police",
+      "summary": "A salaried, uniformed public force patrols to prevent crime and detect offenders.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1829,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "criminal_justice.correction"
+      ],
+      "terms": [
+        "police force",
+        "police officer",
+        "police officers",
+        "policing"
+      ],
+      "markers": [
+        "a paid public force keeps order and catches offenders"
+      ],
+      "hazards": [
+        "Bare 'police' meant civil administration in 18th-century usage and may render Greek city wardens in translation: not a term.",
+        "The night watch is fire_and_watch.vigiles."
+      ],
+      "sources": [
+        {
+          "citation": "Metropolitan Police Act 1829 (UK)",
+          "note": "Peel's professional police for London."
+        }
+      ],
+      "confidence": "high",
+      "spelled_terms": [
+        "policing"
+      ]
+    },
+    {
+      "sense_id": "criminal_justice.system",
+      "label": "The criminal justice system",
+      "summary": "Police, courts, prosecution, defence and corrections are one system to be measured and reformed together, with reoffending as a key outcome.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1967,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "criminal_justice.police"
+      ],
+      "terms": [
+        "criminal justice system",
+        "reoffending",
+        "repeat offending"
+      ],
+      "markers": [
+        "crime is handled by a system whose parts are measured"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "President's Commission on Law Enforcement and Administration of Justice, The Challenge of Crime in a Free Society (1967)",
+          "note": "Treats criminal justice as a system."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "criminal_justice.public_safety",
+      "label": "Violence prevention and reintegration",
+      "summary": "Violence is treated as a public-health problem interrupted by community workers; people leaving prison are supported back into society, to build trust and cut reoffending.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2000,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "criminal_justice.system"
+      ],
+      "terms": [
+        "violence interruption",
+        "violence interrupters",
+        "prisoner reentry",
+        "reentry support",
+        "restorative justice"
+      ],
+      "markers": [
+        "violence spreads like a disease and can be interrupted"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "CeaseFire (Cure Violence), Chicago (2000)",
+          "note": "Public-health violence interruption."
+        },
+        {
+          "citation": "Jeremy Travis, But They All Come Back (2005)",
+          "note": "Prisoner reentry."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

@@ -90,7 +90,9 @@
         "algorithmic bias",
         "recommendation algorithm",
         "human in the loop",
-        "automation bias"
+        "automation bias",
+        "right to explanation",
+        "human review"
       ],
       "markers": [
         "a program, not a person, decides your case",

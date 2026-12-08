@@ -1,0 +1,53 @@
+{
+  "schema_version": "1",
+  "lineage_id": "digital_divide",
+  "label": "Digital inclusion",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "digital_divide.divide",
+      "label": "The digital divide",
+      "summary": "Those without connection, devices or digital skills are shut out of services and opportunity; inclusion means getting them online and able.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1995,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "digital divide",
+        "digital inclusion",
+        "digital exclusion",
+        "digital literacy",
+        "digital skills",
+        "digital access"
+      ],
+      "markers": [
+        "being offline is a form of exclusion"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US NTIA, Falling Through the Net: A Survey of the 'Have Nots' in Rural and Urban America (1995)",
+          "note": "The first federal report on unequal access to computers and networks."
+        },
+        {
+          "citation": "Paul Gilster, Digital Literacy (1997)",
+          "note": "The term digital literacy."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

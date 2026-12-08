@@ -1,0 +1,188 @@
+{
+  "schema_version": "1",
+  "lineage_id": "migration_control",
+  "label": "Immigration control",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "migration_control.metics",
+      "label": "Resident foreigners registered and taxed",
+      "summary": "Free foreigners may live in the city as metics, registered with a citizen sponsor and paying a special tax, without citizen rights.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -425,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "metic",
+        "metics"
+      ],
+      "markers": [
+        "a foreigner's legal status decides what he may do"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "[Xenophon], Constitution of the Athenians 1.10-12 (c. 425 BCE)",
+          "note": "Metics in Athens."
+        },
+        {
+          "citation": "Xenophon, Poroi 2 (c. 355 BCE)",
+          "note": "Proposals on metics' status."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "migration_control.safe_conduct",
+      "label": "Letters of safe conduct",
+      "summary": "A ruler's letter lets a named foreigner enter and travel in the realm under protection.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1414,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "migration_control.metics"
+      ],
+      "terms": [
+        "passport",
+        "passports"
+      ],
+      "markers": [
+        "a written permission lets a stranger pass"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Statute 2 Hen. V st. 1 c. 6 (1414)",
+          "note": "Breaches of safe conducts made treason; conservators of truces and safe conducts."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "migration_control.immigration_law",
+      "label": "National immigration law",
+      "summary": "The state decides by statute which foreigners may enter and settle, excluding classes by origin or condition and inspecting arrivals.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1882,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "migration_control.safe_conduct"
+      ],
+      "terms": [
+        "immigration law",
+        "immigration laws",
+        "immigration restriction"
+      ],
+      "markers": [
+        "the nation decides who may come in"
+      ],
+      "hazards": [
+        "Bare 'naturalization' is not a term: Darwin uses 'naturalised' of plants."
+      ],
+      "sources": [
+        {
+          "citation": "Chinese Exclusion Act and Immigration Act (US, 1882)",
+          "note": "Federal immigration restriction."
+        },
+        {
+          "citation": "Aliens Act 1905 (UK)",
+          "note": "Immigration control."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "migration_control.passport_visa",
+      "label": "The passport and visa regime",
+      "summary": "Every traveller must carry a passport, and entry needs a visa issued in advance; status in the country is set by law.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1920,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "migration_control.immigration_law"
+      ],
+      "terms": [
+        "visa",
+        "visas",
+        "border control"
+      ],
+      "markers": [
+        "you cannot cross a border without papers"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "League of Nations, Paris Conference on Passports, Customs Formalities and Through Tickets (1920)",
+          "note": "The standard passport."
+        },
+        {
+          "citation": "Immigration Act 1924 (US)",
+          "note": "Consular visas and quotas."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "migration_control.pathways",
+      "label": "Immigration pathways",
+      "summary": "Immigration runs through set routes: family reunification, points-based skilled entry, temporary and employer-tied work visas.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1965,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "migration_control.passport_visa"
+      ],
+      "terms": [
+        "family reunification",
+        "work visa",
+        "legal pathways",
+        "immigration system",
+        "immigration systems"
+      ],
+      "markers": [
+        "the route you come by sets your rights"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Immigration and Nationality Act 1965 (US, Hart-Celler)",
+          "note": "Family reunification."
+        },
+        {
+          "citation": "Canada, Immigration Regulations 1967",
+          "note": "The points system."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

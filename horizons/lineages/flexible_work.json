@@ -1,0 +1,85 @@
+{
+  "schema_version": "1",
+  "lineage_id": "flexible_work",
+  "label": "Job design and flexible work",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "flexible_work.sociotechnical",
+      "label": "Designing jobs: autonomous work groups",
+      "summary": "Jobs are designed, not just assigned: groups of workers given autonomy over how they organise their work do better than men tied to fragmented tasks.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1951,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "job design",
+        "autonomous work groups"
+      ],
+      "markers": [
+        "how a job is designed shapes the worker's wellbeing"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "E. L. Trist and K. W. Bamforth, 'Some social and psychological consequences of the longwall method of coal-getting', Human Relations 4 (1951)",
+          "note": "Tavistock Institute."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "flexible_work.flexible",
+      "label": "Flexible working",
+      "summary": "Workers choose their hours within limits, work from home or elsewhere, and may ask by right for flexible arrangements.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1967,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "flexible_work.sociotechnical"
+      ],
+      "terms": [
+        "flexitime",
+        "flextime",
+        "flexible working",
+        "flexible work",
+        "telecommuting",
+        "remote work",
+        "hybrid working",
+        "work-life balance"
+      ],
+      "markers": [
+        "when and where the work is done is up to the worker"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Christel Kämmerer, gliding time (Gleitzeit) at Messerschmitt-Bölkow-Blohm, Ottobrunn, 1967",
+          "note": "Flexitime."
+        },
+        {
+          "citation": "Jack Nilles, The Telecommunications-Transportation Tradeoff (1976)",
+          "note": "Telecommuting."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

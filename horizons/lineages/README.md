@@ -251,3 +251,51 @@ only where the source listed it, since no global-modern column has been research
 interest-on-loans edge is the prohibition); the just price → quantity against vent and → the
 Smithian market. The audit's items and both readers' verdicts are in the design chat's workspace,
 not the repository.
+
+## Class round 2 (tree pass; Decisions O34)
+
+**31 lineages** from the register round's grow set (`registers/round2_results.json`, triage settled
+2026-12-07 by O9 with a blind verifier): addiction, career, childcare, commuting, criminal_justice,
+cycling, digital_divide, drug_control, employee_benefits, employment, flexible_work, heritage,
+hiring, hospitality, housing, insurance, language_access, mental_health_care, migration_control,
+motor_vehicles, nutrition, occupational_safety, retirement, saving, social_care, tourism,
+urban_planning, voluntary_associations, waste, water, wellness. Each is researched in the six
+traditions the built figures carry (chinese through 400 BCE on secure sources; global-modern fully
+through 1961). **New senses:** `internet.platforms` (1995), `accessibility_and_inclusion.independent_living`
+(1972), `energy_supply.clean_efficient` (1975). **Near terms:** climate resilience, climate-resilient
+(`climate_policy.policy`); right to explanation, human review (`algorithmic_decisions.automated`);
+barrier-free, step-free (`disability_rights`); public transport, public transportation
+(`infrastructure.railway`, 1825: the concept is Darwin's and Douglass's).
+
+**Method (O12).** Claude's research sealed (salted SHA-256 `5f6d0952…`, matched on reveal); one
+blind verifier over the same work. Agreement on sense against empty: 159 of 186 cells (74 both
+empty, 85 both a sense); the 27 one-sided cells (verifier 24, Claude 3) left empty. Where both
+found a sense: the later date, the narrower content, confidence the lower, terms the overlap of
+both readers' (the IGA column's precedent). 103 senses kept.
+
+**Disputed, not kept (one reader only; a one-sided cell is left empty):** verifier: drink as the ruin of rulers (chinese,
+addiction); Levinstein's drug addiction (1877); statutory apprenticeship (1563); qualification by
+examination (1815); the daily commute (1960); trial by inquest (1215); Beccaria's proportionate
+punishment (1764); AI literacy (2020); paid leave (1936); bound servants (1349); the standard job
+(1938); job strain (1979); heirlooms (chinese) and Roman protection of monuments (458); vagrancy
+(1494); fire and life insurance (1680); preaching in the vernacular (813); mental hygiene (1909);
+Roman wheeled traffic barred by day (−45) and hackney coaches (1654); the corrody (1200); thrift
+(−700); charitable home visiting (1617); pilgrimage (384); tourism as an industry (1963); divining
+a capital (chinese) and rebuilding by regulation (1667); lay confraternities (852) and voluntary
+societies (1691); flood taming (chinese), the water board (1255), piped supply (1613); self-tracking
+(2007). Claude: drug addiction defined by WHO (1957); probation (1907); working for hire (Plato);
+world heritage (1972); Plato's wine laws; interpreters (−440) and sworn court interpreters (1563);
+mental health crisis response (1988); road locomotives and speed limits (1865).
+
+**Rule outcomes worth knowing.** `migration_control.immigration_law` is dated 1882 and reaches
+Darwin, who died that April: dates are whole years. `occupational_safety` takes Ramazzini (1700)
+over Agricola (1556), so Shakespeare has no early-modern edge there. "public transport" sits at
+1825.
+
+**The gate, dry run** (read-only, all eight corpora, with step 2's IGA terms): 44 hits on six
+terms, every one an older meaning. Spelled (O18): "repairability" (`repair`: 37 hits across six
+figures), "homelessness" (Plato's and Douglass's "homeless"), "policing" (Plato's "regulations of
+markets, police"); "wellness" and "volunteering" spelled before the run (`well`, `volunt`, found
+by the own-era block check). Dropped: "council housing" and "council houses" (Shakespeare's
+"council house"), "public housing" (Douglass's "public house"), "child-care" (Douglass's "child
+cared for"), "community organisations" (Jung's own "communities organise").

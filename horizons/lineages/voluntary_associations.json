@@ -1,0 +1,117 @@
+{
+  "schema_version": "1",
+  "lineage_id": "voluntary_associations",
+  "label": "Voluntary associations",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "voluntary_associations.clubs",
+      "label": "Private religious and dining clubs",
+      "summary": "Citizens form clubs of their own for worship, feasting and mutual help, making their own rules within the law.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -400,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "thiasos",
+        "thiasoi",
+        "orgeones"
+      ],
+      "markers": [
+        "people band together by choice, outside family and city"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Solon's law on associations, quoted by Gaius, Digest 47.22.4",
+          "note": "As cited."
+        },
+        {
+          "citation": "Attic inscriptions of orgeones and thiasotai, 4th century BCE",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "voluntary_associations.civil_associations",
+      "label": "Associations as the school of democracy",
+      "summary": "Citizens form voluntary associations for every purpose, and this habit sustains free government.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1840,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "voluntary_associations.clubs"
+      ],
+      "terms": [
+        "voluntary association",
+        "voluntary associations"
+      ],
+      "markers": [
+        "free people associate"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Alexis de Tocqueville, Democracy in America, vol. II, part ii, ch. 5 (1840)",
+          "note": "Civil associations."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "voluntary_associations.volunteering",
+      "label": "Volunteering",
+      "summary": "Giving unpaid time to community organisations is promoted, organised and counted as civic participation.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1970,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "voluntary_associations.civil_associations"
+      ],
+      "terms": [
+        "volunteering",
+        "voluntary sector"
+      ],
+      "markers": [
+        "volunteering is something governments encourage"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "United Nations Volunteers (1970)",
+          "note": "As cited."
+        },
+        {
+          "citation": "International Volunteer Day (1985)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "medium",
+      "spelled_terms": [
+        "volunteering"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1",
+  "lineage_id": "retirement",
+  "label": "Retirement and pensions",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "retirement.veterans",
+      "label": "Pensions for discharged soldiers",
+      "summary": "Soldiers who complete their service receive a lump sum or land from a public treasury founded for the purpose.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 6,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "aerarium militare"
+      ],
+      "markers": [
+        "the state pays those who have served out their years"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Augustus, Res Gestae 17; Cassius Dio 55.25",
+          "note": "The military treasury, 6 CE."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "retirement.occupational_pension",
+      "label": "Retiring on a pension",
+      "summary": "Employers pay long-serving employees a pension when age ends their working life; retirement becomes a stage of life.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1859,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "retirement.veterans"
+      ],
+      "terms": [
+        "superannuation",
+        "pension plan",
+        "pension fund",
+        "retirement age"
+      ],
+      "markers": [
+        "work ends at an age and a pension follows"
+      ],
+      "hazards": [
+        "Bare 'pension' (a payment or allowance) and 'retire' are old words: not terms.",
+        "'Old-age pension' is welfare_state.social_insurance's term."
+      ],
+      "sources": [
+        {
+          "citation": "Superannuation Act 1859 (UK civil service)",
+          "note": "Service pensions."
+        },
+        {
+          "citation": "American Express Company pension plan (1875)",
+          "note": "First private employer pension in the US."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "retirement.saving_accounts",
+      "label": "Retirement saving accounts",
+      "summary": "Workers save for retirement in their own accounts, often matched by employers or the state, and invest them.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1978,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "retirement.occupational_pension"
+      ],
+      "terms": [
+        "retirement savings",
+        "retirement saving",
+        "defined contribution",
+        "employer match",
+        "auto-enrolment",
+        "automatic enrollment",
+        "retirement security"
+      ],
+      "markers": [
+        "your pension is what your account holds"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Revenue Act of 1978 (US), section 401(k)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Pensions Act 2008 (UK), automatic enrolment from 2012",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schema_version": "1",
+  "lineage_id": "heritage",
+  "label": "Cultural heritage",
+  "lcc_class": "C",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "heritage.antiquities_decree",
+      "label": "Antiquities protected by decree",
+      "summary": "The crown declares ancient monuments and finds the property of the realm and forbids their destruction.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1666,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "old things belong to the nation's memory"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Sweden, royal proclamation on ancient monuments and antiquities (Placat om gamla monumenter och antiquiteter), 1666",
+          "note": "The first heritage protection law."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "heritage.historic_monuments",
+      "label": "Historic monuments listed by the state",
+      "summary": "A national body lists historic buildings and monuments and funds and protects them by law.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1837,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "heritage.antiquities_decree"
+      ],
+      "terms": [
+        "historic monuments",
+        "monuments historiques"
+      ],
+      "markers": [
+        "the state keeps a list of buildings to protect"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Commission des monuments historiques, France, 1837",
+          "note": "National listing."
+        },
+        {
+          "citation": "Ancient Monuments Protection Act 1882 (UK)",
+          "note": "Scheduled monuments."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "heritage.cultural_property",
+      "label": "Cultural property protected in war",
+      "summary": "Monuments, museums and archives are cultural property of all mankind and must be spared in armed conflict.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1954,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "heritage.historic_monuments"
+      ],
+      "terms": [
+        "cultural property"
+      ],
+      "markers": [
+        "culture is protected across borders"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hague Convention for the Protection of Cultural Property in the Event of Armed Conflict, 1954",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "heritage.intangible",
+      "label": "Living heritage",
+      "summary": "Heritage includes living practices, skills and knowledge carried by communities and their tradition-bearers, safeguarded by passing them on.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2003,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "heritage.cultural_property"
+      ],
+      "terms": [
+        "intangible cultural heritage",
+        "intangible heritage",
+        "living heritage",
+        "tradition bearers",
+        "tradition-bearers",
+        "cultural continuity"
+      ],
+      "markers": [
+        "a craft or a song can be heritage, not only a building"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "UNESCO Convention for the Safeguarding of the Intangible Cultural Heritage, 2003",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

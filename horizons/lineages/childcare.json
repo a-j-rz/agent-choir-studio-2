@@ -1,0 +1,117 @@
+{
+  "schema_version": "1",
+  "lineage_id": "childcare",
+  "label": "Childcare",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "childcare.nurses",
+      "label": "Children reared by nurses and attendants",
+      "summary": "Infants are nursed and young children kept by nurses and household attendants, often slaves, under the parents' direction.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -348,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "wet nurse",
+        "wet-nurse"
+      ],
+      "markers": [
+        "someone other than the mother is paid or owned to look after the child"
+      ],
+      "hazards": [
+        "Care inside the household; no service open to families outside it."
+      ],
+      "sources": [
+        {
+          "citation": "Plato, Laws VII 789e-790a, 792e; Republic II 373c",
+          "note": "Rules for nurses (trophoi) of infants; nurses among the city's needs."
+        },
+        {
+          "citation": "BGU IV 1106-1109 (Alexandria, 13 BCE)",
+          "note": "Wet-nursing contracts."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "childcare.creche",
+      "label": "The crèche: day care for working mothers' infants",
+      "summary": "A charitable house takes in the infants of working mothers by day, so the mothers can work, and cares for them under rules of hygiene.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1844,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "childcare.nurses"
+      ],
+      "terms": [
+        "crèche",
+        "creche",
+        "crèches",
+        "creches",
+        "day nursery",
+        "day nurseries"
+      ],
+      "markers": [
+        "children are left with paid carers for the working day"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Firmin Marbeau, first crèche, rue de Chaillot, Paris, 14 November 1844; Des crèches (1845)",
+          "note": "Founding of the crèche movement."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "childcare.public_service",
+      "label": "Childcare as a public service",
+      "summary": "The state funds and regulates childcare as a service open to all families, setting quality standards and paying much of the cost.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1975,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "childcare.creche"
+      ],
+      "terms": [
+        "childcare",
+        "childcare subsidy"
+      ],
+      "markers": [
+        "every family is entitled to a childcare place"
+      ],
+      "hazards": [
+        "Wartime public day nurseries (US Lanham Act 1943; British wartime nurseries) were emergency measures, closed after the war."
+      ],
+      "sources": [
+        {
+          "citation": "Sweden, Preschool Act (Förskolelag, SFS 1973:1205), in force 1975",
+          "note": "Municipalities obliged to provide preschool places."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

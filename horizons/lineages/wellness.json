@@ -1,0 +1,109 @@
+{
+  "schema_version": "1",
+  "lineage_id": "wellness",
+  "label": "Wellness",
+  "lcc_class": "R",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "wellness.regimen",
+      "label": "Regimen to keep the healthy well",
+      "summary": "The healthy follow a daily regimen of exercise, food and rest to stay well, which can become an obsession.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -375,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "health is kept by a daily plan"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hippocratic Regimen I-III (c. 400 BCE)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Plato, Republic III 406a-b",
+          "note": "Herodicus's regimen, mocked."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "wellness.high_level",
+      "label": "High-level wellness",
+      "summary": "Health is more than not being ill: a person can move toward a higher level of functioning in body, mind and spirit.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1959,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "wellness.regimen"
+      ],
+      "terms": [
+        "wellness",
+        "high-level wellness"
+      ],
+      "markers": [
+        "health is something to maximise, not just keep"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Halbert L. Dunn, 'High-Level Wellness for Man and Society', American Journal of Public Health 49 (June 1959)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high",
+      "spelled_terms": [
+        "wellness"
+      ]
+    },
+    {
+      "sense_id": "wellness.aerobics",
+      "label": "Aerobic fitness",
+      "summary": "Regular aerobic exercise, measured in points or minutes, builds cardiovascular fitness.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1968,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "wellness.high_level"
+      ],
+      "terms": [
+        "aerobic exercise",
+        "aerobics"
+      ],
+      "markers": [
+        "exercise is dosed for the heart"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Kenneth Cooper, Aerobics (1968)",
+          "note": "Aerobic exercise programme."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

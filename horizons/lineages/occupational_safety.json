@@ -1,0 +1,146 @@
+{
+  "schema_version": "1",
+  "lineage_id": "occupational_safety",
+  "label": "Occupational safety",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "occupational_safety.dust_masks",
+      "label": "Protecting workers from harmful dust",
+      "summary": "Workers in dangerous trades cover their faces against poisonous dust while they work.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 77,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "some work poisons the worker, who can be shielded"
+      ],
+      "hazards": [
+        "A practice reported, not a duty laid on employers."
+      ],
+      "sources": [
+        {
+          "citation": "Pliny, Natural History XXXIII.40 (122)",
+          "note": "Minium workers tie bladder-skin masks over their faces."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "occupational_safety.diseases_of_workers",
+      "label": "Diseases of workers",
+      "summary": "Each trade has its own diseases; physicians should ask a patient's occupation and advise protections.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1700,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "occupational_safety.dust_masks"
+      ],
+      "terms": [],
+      "markers": [
+        "ask the patient what work he does"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Bernardino Ramazzini, De morbis artificum diatriba (1700)",
+          "note": "Systematic study of trade diseases."
+        },
+        {
+          "citation": "Georgius Agricola, De re metallica (1556), Book VI",
+          "note": "Miners' diseases and protections."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "occupational_safety.factory_law",
+      "label": "Factory safety by law",
+      "summary": "Dangerous machinery must be fenced by law, and inspectors enforce it.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1844,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "occupational_safety.diseases_of_workers"
+      ],
+      "terms": [
+        "factory inspector",
+        "factory inspectors",
+        "fencing of machinery"
+      ],
+      "markers": [
+        "the employer must make the machine safe"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Factories Act 1844 (7 & 8 Vict. c. 15)",
+          "note": "Fencing of machinery."
+        },
+        {
+          "citation": "Factory Act 1833",
+          "note": "Factory inspectors."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "occupational_safety.osh",
+      "label": "Occupational safety and health",
+      "summary": "Every employer owes a general duty to keep the workplace safe and healthy, enforced by an agency that sets standards.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1970,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "occupational_safety.factory_law"
+      ],
+      "terms": [
+        "occupational safety",
+        "workplace safety",
+        "safe working conditions",
+        "OSHA"
+      ],
+      "markers": [
+        "a safe workplace is a worker's right"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Occupational Safety and Health Act 1970 (US)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Health and Safety at Work etc. Act 1974 (UK)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

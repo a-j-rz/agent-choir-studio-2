@@ -1,0 +1,145 @@
+{
+  "schema_version": "1",
+  "lineage_id": "career",
+  "label": "Careers and skills",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "career.apprenticeship",
+      "label": "Learning a trade from a master",
+      "summary": "A boy learns a craft by serving a master for years, watching and helping before he works alone; later by written contract.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -375,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "apprenticeship"
+      ],
+      "markers": [
+        "a trade is learned by serving a master"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Plato, Republic V, 467a",
+          "note": "Potters' sons serve as helpers and watch long before they work the wheel."
+        },
+        {
+          "citation": "P.Oxy. II 275 (66 CE)",
+          "note": "Contract apprenticing a boy to a weaver for a fixed term."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "career.craft_ladder",
+      "label": "Apprentice, journeyman, master",
+      "summary": "A craft is entered by a fixed apprenticeship, then worked for wages as a journeyman, until a man is admitted master by his guild.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1268,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "career.apprenticeship"
+      ],
+      "terms": [
+        "journeyman",
+        "journeymen",
+        "master craftsman"
+      ],
+      "markers": [
+        "a working life climbs fixed rungs inside a trade"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Étienne Boileau, Livre des métiers (Paris, c. 1268)",
+          "note": "The statutes of about a hundred Paris crafts: terms of apprenticeship, hired workers, admission to mastership."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "career.vocational_guidance",
+      "label": "Choosing a career with guidance",
+      "summary": "A young person studies their own abilities and the openings of many occupations, with a trained counsellor, and chooses a career.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1909,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "career.craft_ladder"
+      ],
+      "terms": [
+        "vocational guidance",
+        "career guidance",
+        "career counseling",
+        "career counselling"
+      ],
+      "markers": [
+        "a career is chosen from many, with expert advice"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Frank Parsons, Choosing a Vocation (Boston, 1909)",
+          "note": "The Vocation Bureau of Boston (1908) and the method of matching person and occupation."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "career.lifelong_learning",
+      "label": "Lifelong learning and career development",
+      "summary": "Learning continues across a working life: people move along career pathways, retrain, and have the skills they already hold recognised.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1972,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "career.vocational_guidance"
+      ],
+      "terms": [
+        "lifelong learning",
+        "professional development",
+        "continuing professional development",
+        "recognition of prior learning",
+        "upskilling",
+        "reskilling"
+      ],
+      "markers": [
+        "a working life holds several careers and continual retraining"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Edgar Faure et al., Learning to Be (UNESCO, 1972)",
+          "note": "Lifelong education as the master concept of educational policy."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

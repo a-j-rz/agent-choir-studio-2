@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "lineage_id": "commuting",
+  "label": "Commuting",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "commuting.commuter",
+      "label": "Commuting to work by train",
+      "summary": "People live in a suburb and travel daily into the city to work, on a cheap regular fare.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1843,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "commuter",
+        "commuters"
+      ],
+      "markers": [
+        "home and workplace are a train ride apart"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Boston & Worcester Railroad, directors' minutes 1843; Boston commuter services 1835-1860 (Business History Review)",
+          "note": "Commuter services and reduced 'commutation' fares in the 1840s, which gave the word."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

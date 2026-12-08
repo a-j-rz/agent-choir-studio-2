@@ -1,0 +1,176 @@
+{
+  "schema_version": "1",
+  "lineage_id": "housing",
+  "label": "Housing",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "housing.rent_relief",
+      "label": "Rent relief for city tenants",
+      "summary": "A ruler pays or remits the rents of poorer city tenants for a year.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -46,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "the state steps in when the poor cannot pay rent"
+      ],
+      "hazards": [
+        "A one-off grant, not a housing policy."
+      ],
+      "sources": [
+        {
+          "citation": "Suetonius, Divus Julius 38.2; Cassius Dio 42.51",
+          "note": "Caesar remits a year's rent up to 2,000 sesterces in Rome."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "housing.charitable",
+      "label": "Charitable housing at a nominal rent",
+      "summary": "A benefactor builds a settlement of houses let to poor working families for a token rent.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1516,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "housing.rent_relief"
+      ],
+      "terms": [
+        "Fuggerei"
+      ],
+      "markers": [
+        "a home is given at a rent the poor can pay"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Jakob Fugger, Fuggerei, Augsburg (founded 1516; deed 1521)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "housing.model_dwellings",
+      "label": "Model dwellings for the labouring poor",
+      "summary": "Trusts and companies build sanitary tenements for working people at modest rents, and the state may clear slums.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1862,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "housing.charitable"
+      ],
+      "terms": [
+        "model dwellings",
+        "slum clearance",
+        "housing reform"
+      ],
+      "markers": [
+        "decent homes for workers are a public concern"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Peabody Donation Fund, London (1862)",
+          "note": "Philanthropic housing."
+        },
+        {
+          "citation": "Artisans' and Labourers' Dwellings Improvement Act 1875 (UK)",
+          "note": "Slum clearance."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "housing.public",
+      "label": "Public housing",
+      "summary": "Local government builds and lets homes at subsidised rents on a large scale.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1919,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "housing.model_dwellings"
+      ],
+      "terms": [
+        "social housing"
+      ],
+      "markers": [
+        "the council is the landlord"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Housing, Town Planning, &c. Act 1919 (UK), the 'Addison Act'",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "housing.homelessness",
+      "label": "Homelessness and housing insecurity",
+      "summary": "Lacking a secure home is a social condition the state must relieve with housing, not punish; housing insecurity is tracked as a risk.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1977,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "housing.public"
+      ],
+      "terms": [
+        "homelessness",
+        "people experiencing homelessness",
+        "housing insecurity",
+        "housing instability"
+      ],
+      "markers": [
+        "the homeless are owed a home"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Housing (Homeless Persons) Act 1977 (UK)",
+          "note": "Duty to house the homeless."
+        },
+        {
+          "citation": "McKinney-Vento Homeless Assistance Act (US, 1987); Housing First (Tsemberis, 1992)",
+          "note": "Homelessness as policy category."
+        }
+      ],
+      "confidence": "high",
+      "spelled_terms": [
+        "homelessness"
+      ]
+    }
+  ]
+}

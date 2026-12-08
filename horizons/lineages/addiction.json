@@ -1,0 +1,120 @@
+{
+  "schema_version": "1",
+  "lineage_id": "addiction",
+  "label": "Addiction",
+  "lcc_class": "R",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "addiction.chosen_vice",
+      "label": "A vice chosen, then beyond stopping",
+      "summary": "Habitual drunkenness is a vice a man chose; once formed, he can no longer stop at will, though he is still to blame.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -335,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "habitual drunkenness"
+      ],
+      "markers": [
+        "the habit was chosen, but now it cannot be dropped at will"
+      ],
+      "hazards": [
+        "A moral vice, not a disease: the drinker is blamed and punished, not treated."
+      ],
+      "sources": [
+        {
+          "citation": "Aristotle, Nicomachean Ethics III.5, 1113b30-1114a21",
+          "note": "The drunkard is responsible for his ignorance; the man who made himself intemperate cannot now cease to be so, as a stone once thrown cannot be recalled."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "addiction.disease",
+      "label": "Habitual intoxication as a disease",
+      "summary": "Habitual drunkenness, and later the craving for morphine, is a disease of body and will to be treated by physicians.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1804,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "addiction.chosen_vice"
+      ],
+      "terms": [
+        "inebriety",
+        "dipsomania"
+      ],
+      "markers": [
+        "the drunkard is sick, not only sinful"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Thomas Trotter, An Essay, Medical, Philosophical, and Chemical, on Drunkenness (London, 1804)",
+          "note": "Calls the habit of drunkenness a disease of the mind; Benjamin Rush's Inquiry into the Effects of Ardent Spirits (1784) had called intemperance an odious disease."
+        },
+        {
+          "citation": "Magnus Huss, Alcoholismus chronicus (1849); Eduard Levinstein, Die Morphiumsucht (1877)",
+          "note": "The disease named 'alcoholism'; morphine craving described as a disease."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "addiction.dependence_treatment",
+      "label": "Substance dependence and maintenance treatment",
+      "summary": "Dependence on a drug is a chronic medical condition, treated with substitute medicines and overdose-reversing drugs rather than by abstinence alone.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1965,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "addiction.disease"
+      ],
+      "terms": [
+        "substance use disorder",
+        "substance-use treatment",
+        "opioid dependence",
+        "methadone",
+        "buprenorphine",
+        "naloxone",
+        "overdose deaths"
+      ],
+      "markers": [
+        "a drug given daily keeps the dependent person stable",
+        "an overdose can be reversed by an antidote"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "V. P. Dole and M. Nyswander, 'A medical treatment for diacetylmorphine (heroin) addiction', JAMA 193 (1965)",
+          "note": "Methadone maintenance."
+        },
+        {
+          "citation": "WHO Expert Committee on Addiction-Producing Drugs, Thirteenth Report (1964)",
+          "note": "Replaces 'addiction' and 'habituation' with 'drug dependence'."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

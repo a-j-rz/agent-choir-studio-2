@@ -1,0 +1,119 @@
+{
+  "schema_version": "1",
+  "lineage_id": "employee_benefits",
+  "label": "Employee benefits",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "employee_benefits.company_welfare",
+      "label": "Company welfare",
+      "summary": "An employer gives workers more than wages: sick funds, housing and pensions for widows, to bind them to the firm.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1861,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "works sick fund"
+      ],
+      "markers": [
+        "the firm looks after its workers beyond their pay"
+      ],
+      "hazards": [
+        "State social insurance is welfare_state.social_insurance."
+      ],
+      "sources": [
+        {
+          "citation": "Krupp social-services programme, Essen (from c. 1861)",
+          "note": "Workers' housing, sickness insurance and benefit schemes."
+        },
+        {
+          "citation": "'Social Welfare and Business: The Krupp Welfare Program, 1860-1914', Business History Review",
+          "note": "Company welfare as policy."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "employee_benefits.fringe",
+      "label": "Fringe benefits",
+      "summary": "Pay includes benefits beyond the wage, such as health insurance, pensions and paid holidays, offered by employers and bargained over.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1943,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "employee_benefits.company_welfare"
+      ],
+      "terms": [
+        "fringe benefits",
+        "employee benefits",
+        "benefits package"
+      ],
+      "markers": [
+        "a job's worth is the wage plus its benefits"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US National War Labor Board, 1942-1945",
+          "note": "Wage controls led employers to offer non-wage benefits; the term 'fringe benefits' dates from about 1943."
+        },
+        {
+          "citation": "ILO Holidays with Pay Convention (No. 52), 1936",
+          "note": "Paid annual holidays."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "employee_benefits.portable",
+      "label": "Portable benefits",
+      "summary": "Benefits attach to the worker, not the job, and follow them between employers; wage insurance tops up pay lost after displacement.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2015,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "employee_benefits.fringe"
+      ],
+      "terms": [
+        "portable benefits",
+        "wage insurance"
+      ],
+      "markers": [
+        "benefits go with you when you change jobs"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aspen Institute, 'Common Ground for Independent Workers' (2015)",
+          "note": "Portable benefits for independent workers."
+        },
+        {
+          "citation": "L. Kletzer and R. Litan, wage insurance proposal (2001)",
+          "note": "Wage insurance."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

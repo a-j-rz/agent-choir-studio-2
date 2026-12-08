@@ -1,0 +1,142 @@
+{
+  "schema_version": "1",
+  "lineage_id": "tourism",
+  "label": "Tourism",
+  "lcc_class": "G",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "tourism.sightseeing",
+      "label": "Travel to see famous sights",
+      "summary": "Travellers go abroad to see famous places and monuments, guided by local guides and written descriptions.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 155,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "people travel just to look"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Pausanias, Description of Greece (c. 155-180 CE)",
+          "note": "A traveller's guide to sites."
+        },
+        {
+          "citation": "Visitors' inscriptions on the Colossi of Memnon, Thebes (from c. 20 CE)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "tourism.grand_tour",
+      "label": "The Grand Tour",
+      "summary": "Young gentlemen travel through France and Italy for years to finish their education.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1670,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "tourism.sightseeing"
+      ],
+      "terms": [
+        "Grand Tour"
+      ],
+      "markers": [
+        "travel completes an education"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Richard Lassels, The Voyage of Italy (1670)",
+          "note": "Coins 'the grand tour'."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "tourism.mass_tourism",
+      "label": "The tourist and the package tour",
+      "summary": "Large numbers travel for leisure on organised tours, with transport and lodging sold together.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1841,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "tourism.grand_tour"
+      ],
+      "terms": [
+        "tourist",
+        "tourists",
+        "tourism",
+        "package tour"
+      ],
+      "markers": [
+        "travel is bought as a product"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Thomas Cook's excursion, Leicester to Loughborough, 5 July 1841",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "tourism.sustainable",
+      "label": "Sustainable tourism and its limits",
+      "summary": "Tourism has hidden costs for host places; communities should share its benefits and decide how much they want.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1980,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "tourism.mass_tourism"
+      ],
+      "terms": [
+        "sustainable tourism",
+        "community-based tourism",
+        "overtourism"
+      ],
+      "markers": [
+        "a place can have too many visitors"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "UNWTO, Manila Declaration on World Tourism (1980)",
+          "note": "As cited."
+        },
+        {
+          "citation": "Jost Krippendorf, Die Landschaftsfresser (1975)",
+          "note": "As cited."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}
