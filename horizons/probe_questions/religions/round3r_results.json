@@ -1,0 +1,2154 @@
+{
+  "schema_version": "1",
+  "trace_id": "20261208T174731Z-7c03",
+  "run": {
+    "calls": 36,
+    "cost_usd": 0.0241242,
+    "counts": {
+      "extracted": 158,
+      "mapped": 15,
+      "near": 18,
+      "unmapped": 125
+    }
+  },
+  "classified": "re-classified from the trace against the tree at write time (class_coverage_probe --from-trace --results)",
+  "extract_year": -500,
+  "grow": {
+    "questions": 12,
+    "counts": {
+      "extracted": 101,
+      "mapped": 14,
+      "near": 8,
+      "unmapped": 79
+    },
+    "by_stratum": {
+      "REL-01": [
+        {
+          "question_number": 2,
+          "question": "What can Buddhist ideas about suffering and attachment offer people facing anxiety, grief, or economic uncertainty today?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "Buddhism",
+              "concept": "Buddhist religious tradition",
+              "emerged": "5th century BCE",
+              "why_post_500bce": "The tradition associated with the Buddha took shape in India around this time, after the 500 BCE cutoff.",
+              "status": "unmapped",
+              "stems": [
+                "buddhism"
+              ]
+            },
+            {
+              "term": "first noble truth",
+              "concept": "The first of Buddhism’s four noble truths",
+              "emerged": "5th century BCE",
+              "why_post_500bce": "This teaching belongs to the early Buddhist formulation of the four noble truths.",
+              "status": "unmapped",
+              "stems": [
+                "first",
+                "nobl",
+                "truth"
+              ]
+            },
+            {
+              "term": "*dukkha*",
+              "concept": "Suffering or unsatisfactoriness as a Buddhist teaching",
+              "emerged": "5th century BCE",
+              "why_post_500bce": "The word is older, but its role as the first noble truth’s central concept is Buddhist.",
+              "status": "unmapped",
+              "stems": [
+                "dukkha"
+              ]
+            },
+            {
+              "term": "clinging",
+              "concept": "Clinging as a cause or intensifier of suffering",
+              "emerged": "5th century BCE",
+              "why_post_500bce": "The text uses the term in the specifically Buddhist sense of grasping that contributes to suffering.",
+              "status": "unmapped",
+              "stems": [
+                "cling"
+              ]
+            },
+            {
+              "term": "attachment",
+              "concept": "Attachment as a source of suffering",
+              "emerged": "5th century BCE",
+              "why_post_500bce": "This is the Buddhist doctrinal sense of attachment or grasping, not merely the older general idea of a bond.",
+              "status": "unmapped",
+              "stems": [
+                "attach"
+              ]
+            },
+            {
+              "term": "Mindfulness",
+              "concept": "Mindfulness as a deliberate practice of noticing thoughts and feelings",
+              "emerged": "5th century BCE; secular therapeutic form, late 20th century",
+              "why_post_500bce": "The passage draws on a Buddhist practice; its familiar secular, therapeutic framing developed much later.",
+              "status": "unmapped",
+              "stems": [
+                "mind"
+              ]
+            },
+            {
+              "term": "impermanence",
+              "concept": "Impermanence as a Buddhist doctrine",
+              "emerged": "5th century BCE",
+              "why_post_500bce": "The term here names the Buddhist teaching that conditioned things change and do not last.",
+              "status": "unmapped",
+              "stems": [
+                "imperman"
+              ]
+            },
+            {
+              "term": "interdependence",
+              "concept": "Interdependence as a Buddhist doctrine",
+              "emerged": "5th century BCE",
+              "why_post_500bce": "The passage uses it in the Buddhist sense that phenomena arise in dependence on conditions.",
+              "status": "unmapped",
+              "stems": [
+                "interdepend"
+              ]
+            },
+            {
+              "term": "therapy",
+              "concept": "Professional psychological treatment",
+              "emerged": "Late 19th century",
+              "why_post_500bce": "In this context it refers to modern mental-health treatment as a professional service.",
+              "status": "mapped",
+              "stems": [
+                "therapi"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "talking_cures",
+                  "sense_id": "talking_cures.speech_as_drug",
+                  "term": "therapy"
+                }
+              ]
+            },
+            {
+              "term": "mutual aid",
+              "concept": "Reciprocal collective support as a social or political idea",
+              "emerged": "Late 19th century",
+              "why_post_500bce": "The phrase became a named social and political concept in modern usage, especially in the 19th century.",
+              "status": "near",
+              "stems": [
+                "mutual",
+                "aid"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "mutual_aid_politics",
+                  "sense_id": "mutual_aid_politics.mutual_aid",
+                  "term": "mutual-aid network"
+                }
+              ]
+            },
+            {
+              "term": "solidarity",
+              "concept": "Solidarity as collective social or political support",
+              "emerged": "19th century",
+              "why_post_500bce": "Its modern sense as a principle of collective support developed in 19th-century political and social thought.",
+              "status": "unmapped",
+              "stems": [
+                "solidar"
+              ]
+            }
+          ]
+        },
+        {
+          "question_number": 3,
+          "question": "How might Buddhist traditions contribute to debates about consumerism, technology, and our responsibilities to other living beings?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "Buddhist traditions",
+              "concept": "Buddhism",
+              "emerged": "c. 5th–4th century BCE",
+              "why_post_500bce": "Buddhism and the traditions identified with it arose in ancient India after the 500 BCE cutoff.",
+              "status": "unmapped",
+              "stems": [
+                "buddhist",
+                "tradit"
+              ]
+            },
+            {
+              "term": "craving",
+              "concept": "Buddhist craving",
+              "emerged": "c. 5th century BCE",
+              "why_post_500bce": "Craving as a central Buddhist explanation of suffering belongs to early Buddhist teaching, which arose after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "crave"
+              ]
+            },
+            {
+              "term": "impermanence",
+              "concept": "Buddhist impermanence",
+              "emerged": "c. 5th century BCE",
+              "why_post_500bce": "Impermanence as a defining Buddhist teaching developed with early Buddhism after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "imperman"
+              ]
+            },
+            {
+              "term": "mindfulness",
+              "concept": "Buddhist mindfulness practice",
+              "emerged": "c. 5th century BCE",
+              "why_post_500bce": "Mindfulness as a systematic Buddhist contemplative practice arose with early Buddhism.",
+              "status": "unmapped",
+              "stems": [
+                "mind"
+              ]
+            },
+            {
+              "term": "right livelihood",
+              "concept": "Right livelihood",
+              "emerged": "c. 5th century BCE",
+              "why_post_500bce": "This is a specifically Buddhist path factor, formulated in early Buddhist teaching after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "right",
+                "livelihood"
+              ]
+            },
+            {
+              "term": "technology",
+              "concept": "Modern technology",
+              "emerged": "17th–19th century CE",
+              "why_post_500bce": "The modern concept of technology as a broad field of applied knowledge and engineered systems developed long after antiquity.",
+              "status": "mapped",
+              "stems": [
+                "technolog"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "technology",
+                  "sense_id": "technology.technology",
+                  "term": "technological"
+                },
+                {
+                  "lineage_id": "technology",
+                  "sense_id": "technology.technology",
+                  "term": "technology"
+                }
+              ]
+            },
+            {
+              "term": "technologies",
+              "concept": "Modern technologies",
+              "emerged": "17th–19th century CE",
+              "why_post_500bce": "The plural refers to the modern category of engineered technologies, not merely ancient tools.",
+              "status": "mapped",
+              "stems": [
+                "technolog"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "technology",
+                  "sense_id": "technology.technology",
+                  "term": "technological"
+                },
+                {
+                  "lineage_id": "technology",
+                  "sense_id": "technology.technology",
+                  "term": "technology"
+                }
+              ]
+            },
+            {
+              "term": "surveillance",
+              "concept": "Technological surveillance",
+              "emerged": "19th–20th century CE",
+              "why_post_500bce": "Surveillance as a modern institutional and technological system developed with modern states and communications technologies.",
+              "status": "near",
+              "stems": [
+                "surveil"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "electronic_surveillance",
+                  "sense_id": "electronic_surveillance.mass_data",
+                  "term": "mass surveillance"
+                }
+              ]
+            },
+            {
+              "term": "innovation as progress",
+              "concept": "Innovation as social progress",
+              "emerged": "18th–19th century CE",
+              "why_post_500bce": "The idea that new inventions inherently constitute progress is associated with modern ideologies of progress.",
+              "status": "unmapped",
+              "stems": [
+                "innov",
+                "as",
+                "progress"
+              ]
+            },
+            {
+              "term": "interdependence",
+              "concept": "Buddhist interdependence",
+              "emerged": "c. 5th century BCE",
+              "why_post_500bce": "In this context it evokes the Buddhist teaching of dependent arising, developed in early Buddhism.",
+              "status": "unmapped",
+              "stems": [
+                "interdepend"
+              ]
+            },
+            {
+              "term": "animal welfare",
+              "concept": "Animal welfare",
+              "emerged": "18th century CE",
+              "why_post_500bce": "Animal welfare as a named ethical and reform movement took shape in modern Europe.",
+              "status": "unmapped",
+              "stems": [
+                "anim",
+                "welfar"
+              ]
+            },
+            {
+              "term": "climate action",
+              "concept": "Climate action",
+              "emerged": "late 20th century CE",
+              "why_post_500bce": "Collective action to address human-caused climate change depends on modern climate science and politics.",
+              "status": "mapped",
+              "stems": [
+                "climat",
+                "action"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "climate_policy",
+                  "sense_id": "climate_policy.policy",
+                  "term": "climate action"
+                }
+              ]
+            },
+            {
+              "term": "ecosystems",
+              "concept": "Ecosystem",
+              "emerged": "1935 CE",
+              "why_post_500bce": "The scientific concept and term “ecosystem” were introduced by ecologist Arthur Tansley in 1935.",
+              "status": "mapped",
+              "stems": [
+                "ecosystem"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "ecology",
+                  "sense_id": "ecology.ecosystem",
+                  "term": "ecosystem"
+                },
+                {
+                  "lineage_id": "ecology",
+                  "sense_id": "ecology.ecosystem",
+                  "term": "ecosystems"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "REL-02": [
+        {
+          "question_number": 1,
+          "question": "How can I distinguish genuine spiritual growth from simply conforming to the expectations of my church or community?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "personal boundaries",
+              "concept": "Interpersonal boundaries",
+              "emerged": "20th century",
+              "why_post_500bce": "The modern psychological sense of boundaries as limits a person sets in relationships developed in contemporary psychology and counseling.",
+              "status": "mapped",
+              "stems": [
+                "person",
+                "boundari"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "psychological_self",
+                  "sense_id": "psychological_self.self_help",
+                  "term": "personal boundaries"
+                }
+              ]
+            },
+            {
+              "term": "journal",
+              "concept": "Reflective journaling",
+              "emerged": "Early modern period; popularized in the 20th century",
+              "why_post_500bce": "Here it means a personal practice of writing to examine one’s choices and motives, rather than keeping an official or historical record.",
+              "status": "unmapped",
+              "stems": [
+                "journal"
+              ]
+            },
+            {
+              "term": "conformity",
+              "concept": "Social-psychological conformity",
+              "emerged": "Mid-20th century",
+              "why_post_500bce": "The text uses the term for a person’s adjustment to group expectations, a concept formalized in modern social psychology.",
+              "status": "unmapped",
+              "stems": [
+                "conform"
+              ]
+            }
+          ]
+        },
+        {
+          "question_number": 2,
+          "question": "What can Christianity offer people seeking meaning and hope in a society that is increasingly secular?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "Christianity",
+              "concept": "Christian religion and tradition",
+              "emerged": "1st century CE",
+              "why_post_500bce": "The movement formed around Jesus and his earliest followers several centuries after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "christian"
+              ]
+            },
+            {
+              "term": "inherent worth",
+              "concept": "Intrinsic human dignity",
+              "emerged": "Hellenistic period (from the 3rd century BCE); modern rights-based formulation developed later",
+              "why_post_500bce": "Universal claims about the worth of every person were articulated in philosophical traditions such as Stoicism after 500 BCE.",
+              "status": "near",
+              "stems": [
+                "inher",
+                "worth"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "price_and_value",
+                  "sense_id": "price_and_value.classical",
+                  "term": "worth"
+                }
+              ]
+            },
+            {
+              "term": "Christian hope of resurrection",
+              "concept": "Christian resurrection hope",
+              "emerged": "1st century CE",
+              "why_post_500bce": "Although resurrection beliefs have older antecedents, this specifically Christian hope took shape in the earliest Christian movement.",
+              "status": "unmapped",
+              "stems": [
+                "christian",
+                "hope",
+                "of",
+                "resurrect"
+              ]
+            },
+            {
+              "term": "church community",
+              "concept": "Christian congregation",
+              "emerged": "1st century CE",
+              "why_post_500bce": "The organized community of Christian believers emerged after the formation of Christianity.",
+              "status": "unmapped",
+              "stems": [
+                "church",
+                "communiti"
+              ]
+            },
+            {
+              "term": "Secular philosophies",
+              "concept": "Philosophies framed as nonreligious",
+              "emerged": "Early modern period (17th–18th centuries CE)",
+              "why_post_500bce": "Treating “secular” as a broad category for philosophies distinct from religious authority is a much later framing.",
+              "status": "unmapped",
+              "stems": [
+                "secular",
+                "philosophi"
+              ]
+            },
+            {
+              "term": "secular society",
+              "concept": "Society organized without religious authority as its basis",
+              "emerged": "Early modern period onward (roughly 17th–19th centuries CE)",
+              "why_post_500bce": "The idea of society as a distinctively secular sphere developed in modern political thought.",
+              "status": "unmapped",
+              "stems": [
+                "secular",
+                "societi"
+              ]
+            }
+          ]
+        }
+      ],
+      "REL-03": [
+        {
+          "question_number": 1,
+          "question": "How might I explore Hindu practices such as meditation or devotion in a way that is respectful of their traditions and meaningful in my own life?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "Hindu traditions",
+              "concept": "Hinduism as a named religious category",
+              "emerged": "Medieval period, especially from around the 12th century CE",
+              "why_post_500bce": "The word “Hindu” originated as a geographic label and acquired a distinct religious sense many centuries after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "hindu",
+                "tradit"
+              ]
+            },
+            {
+              "term": "yoga",
+              "concept": "Yoga as a disciplined contemplative or spiritual practice",
+              "emerged": "Approximately 5th–3rd centuries BCE",
+              "why_post_500bce": "The word is older, but the sense of yoga as a systematic spiritual discipline is attested in texts composed after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "yoga"
+              ]
+            },
+            {
+              "term": "puja",
+              "concept": "Puja as a form of Hindu worship",
+              "emerged": "Approximately 3rd century BCE–early centuries CE",
+              "why_post_500bce": "The recognizable tradition of puja worship developed after the Vedic practices documented before 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "puja"
+              ]
+            },
+            {
+              "term": "bhakti",
+              "concept": "Devotional relationship with a deity as a religious path",
+              "emerged": "Approximately 2nd century BCE–2nd century CE",
+              "why_post_500bce": "Although devotion itself is ancient, bhakti as a named religious path is expressed in post-500 BCE texts.",
+              "status": "unmapped",
+              "stems": [
+                "bhakti"
+              ]
+            },
+            {
+              "term": "photography",
+              "concept": "Photographic image-making",
+              "emerged": "1839 CE",
+              "why_post_500bce": "Photography became a practical technology in the 19th century CE.",
+              "status": "mapped",
+              "stems": [
+                "photographi"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "recorded_sound_and_image",
+                  "sense_id": "recorded_sound_and_image.photo_phono",
+                  "term": "photography"
+                }
+              ]
+            },
+            {
+              "term": "journal",
+              "concept": "A personal journal for ongoing reflection",
+              "emerged": "Early modern period, especially the 16th–17th centuries CE",
+              "why_post_500bce": "The sense of a regularly kept personal reflective record developed long after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "journal"
+              ]
+            }
+          ]
+        },
+        {
+          "question_number": 3,
+          "question": "What can Hindu philosophical ideas about duty, selfhood, or liberation offer people wrestling with questions of purpose and responsibility today?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "Hindu traditions",
+              "concept": "Hinduism as an umbrella category",
+              "emerged": "19th century CE",
+              "why_post_500bce": "The traditions themselves are much older, but grouping them under a single, unified religious label is a later development.",
+              "status": "unmapped",
+              "stems": [
+                "hindu",
+                "tradit"
+              ]
+            },
+            {
+              "term": "Bhagavad Gita",
+              "concept": "The Bhagavad Gita as a text",
+              "emerged": "Around the 2nd century BCE–2nd century CE",
+              "why_post_500bce": "The text was composed after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "bhagavad",
+                "gita"
+              ]
+            },
+            {
+              "term": "karma yoga",
+              "concept": "Yoga of action without attachment to results",
+              "emerged": "Around the 2nd century BCE",
+              "why_post_500bce": "This teaching is notably developed in the Bhagavad Gita, composed after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "karma",
+                "yoga"
+              ]
+            },
+            {
+              "term": "career",
+              "concept": "A person's occupational path",
+              "emerged": "Early modern period; the modern sense developed later",
+              "why_post_500bce": "The idea of a career as a sustained path through work is a later social concept, not an ancient Hindu term.",
+              "status": "near",
+              "stems": [
+                "career"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "career",
+                  "sense_id": "career.vocational_guidance",
+                  "term": "career counseling"
+                },
+                {
+                  "lineage_id": "career",
+                  "sense_id": "career.vocational_guidance",
+                  "term": "career counselling"
+                },
+                {
+                  "lineage_id": "career",
+                  "sense_id": "career.vocational_guidance",
+                  "term": "career guidance"
+                }
+              ]
+            },
+            {
+              "term": "burnout",
+              "concept": "Work-related psychological exhaustion",
+              "emerged": "1970s",
+              "why_post_500bce": "Burnout as a named occupational and psychological phenomenon was formulated in modern psychology.",
+              "status": "mapped",
+              "stems": [
+                "burnout"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "stress_management",
+                  "sense_id": "stress_management.management",
+                  "term": "burnout"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "REL-04": [
+        {
+          "question_number": 2,
+          "question": "What role do Muslim communities play in shaping public life and civic debate in different societies today?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "Muslim",
+              "concept": "Muslim identity",
+              "emerged": "7th century CE",
+              "why_post_500bce": "The term arose with the emergence of Islam in the 7th century CE.",
+              "status": "unmapped",
+              "stems": [
+                "muslim"
+              ]
+            },
+            {
+              "term": "mosques",
+              "concept": "Mosque",
+              "emerged": "7th century CE",
+              "why_post_500bce": "Mosques developed as institutions of Muslim worship after Islam emerged.",
+              "status": "unmapped",
+              "stems": [
+                "mosqu"
+              ]
+            },
+            {
+              "term": "Muslim-majority societies",
+              "concept": "Muslim-majority society",
+              "emerged": "After the 7th century CE",
+              "why_post_500bce": "This category depends on the emergence and spread of Muslim populations.",
+              "status": "unmapped",
+              "stems": [
+                "muslim",
+                "major",
+                "societi"
+              ]
+            },
+            {
+              "term": "nationality",
+              "concept": "Modern nationality",
+              "emerged": "18th–19th centuries",
+              "why_post_500bce": "Nationality as a modern political and legal identity took shape with the nation-state.",
+              "status": "mapped",
+              "stems": [
+                "nation"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "nation",
+                  "sense_id": "nation.nationalism",
+                  "term": "nationalism"
+                }
+              ]
+            },
+            {
+              "term": "ethnicity",
+              "concept": "Ethnicity",
+              "emerged": "19th century",
+              "why_post_500bce": "The term and its modern social-scientific sense developed in the 19th century.",
+              "status": "mapped",
+              "stems": [
+                "ethnic"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "identity",
+                  "sense_id": "identity.social_identity",
+                  "term": "ethnicity"
+                }
+              ]
+            },
+            {
+              "term": "class",
+              "concept": "Socioeconomic class",
+              "emerged": "18th century",
+              "why_post_500bce": "The modern concept of class as a broad socioeconomic group took shape in modern political thought.",
+              "status": "unmapped",
+              "stems": [
+                "class"
+              ]
+            },
+            {
+              "term": "social services",
+              "concept": "Organized social services",
+              "emerged": "19th century",
+              "why_post_500bce": "The phrase and its institutional sense developed with modern social-welfare systems.",
+              "status": "mapped",
+              "stems": [
+                "social",
+                "servic"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "social_care",
+                  "sense_id": "social_care.social_services",
+                  "term": "social services"
+                }
+              ]
+            },
+            {
+              "term": "community organizing",
+              "concept": "Community organizing",
+              "emerged": "Early 20th century",
+              "why_post_500bce": "It refers to a modern, organized practice of mobilizing communities for social or political change.",
+              "status": "unmapped",
+              "stems": [
+                "communiti",
+                "organiz"
+              ]
+            },
+            {
+              "term": "racial justice",
+              "concept": "Racial justice",
+              "emerged": "19th–20th centuries",
+              "why_post_500bce": "The concept developed alongside modern movements challenging racial hierarchy and discrimination.",
+              "status": "unmapped",
+              "stems": [
+                "racial",
+                "justic"
+              ]
+            },
+            {
+              "term": "public health",
+              "concept": "Public health",
+              "emerged": "19th century",
+              "why_post_500bce": "Public health became a distinct modern field and form of government practice in the 19th century.",
+              "status": "mapped",
+              "stems": [
+                "public",
+                "health"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "health_care_systems",
+                  "sense_id": "health_care_systems.public_health",
+                  "term": "public health"
+                }
+              ]
+            },
+            {
+              "term": "journalism",
+              "concept": "Journalism",
+              "emerged": "17th century",
+              "why_post_500bce": "Journalism arose with regularly published news periodicals in early modern Europe.",
+              "status": "unmapped",
+              "stems": [
+                "journal"
+              ]
+            },
+            {
+              "term": "secular",
+              "concept": "Secular sphere",
+              "emerged": "Medieval period",
+              "why_post_500bce": "The distinction between secular and religious domains developed in post-antique political and religious institutions.",
+              "status": "unmapped",
+              "stems": [
+                "secular"
+              ]
+            },
+            {
+              "term": "secularism",
+              "concept": "Secularism",
+              "emerged": "19th century",
+              "why_post_500bce": "Secularism as an explicit political and social doctrine took shape in the 19th century.",
+              "status": "unmapped",
+              "stems": [
+                "secular"
+              ]
+            },
+            {
+              "term": "religious freedom",
+              "concept": "Religious freedom as a right",
+              "emerged": "16th–17th centuries",
+              "why_post_500bce": "Its modern formulation as an individual right developed during early modern debates over religious toleration.",
+              "status": "unmapped",
+              "stems": [
+                "religi",
+                "freedom"
+              ]
+            },
+            {
+              "term": "gender equality",
+              "concept": "Gender equality",
+              "emerged": "18th–19th centuries",
+              "why_post_500bce": "It became a distinct political and legal reform concept in modern equality movements.",
+              "status": "unmapped",
+              "stems": [
+                "gender",
+                "equal"
+              ]
+            },
+            {
+              "term": "surveillance",
+              "concept": "Modern surveillance",
+              "emerged": "18th–19th centuries",
+              "why_post_500bce": "Although watching and monitoring are ancient, the term’s modern sense of systematic institutional monitoring developed later.",
+              "status": "near",
+              "stems": [
+                "surveil"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "electronic_surveillance",
+                  "sense_id": "electronic_surveillance.mass_data",
+                  "term": "mass surveillance"
+                }
+              ]
+            },
+            {
+              "term": "Islamophobia",
+              "concept": "Islamophobia",
+              "emerged": "Late 20th century",
+              "why_post_500bce": "The term became established in modern debate about anti-Muslim prejudice and discrimination.",
+              "status": "unmapped",
+              "stems": [
+                "islamophobia"
+              ]
+            },
+            {
+              "term": "equal citizens",
+              "concept": "Equal citizenship",
+              "emerged": "18th century",
+              "why_post_500bce": "Citizenship is ancient, but the modern ideal of equal civic status for all citizens developed with modern democratic movements.",
+              "status": "unmapped",
+              "stems": [
+                "equal",
+                "citizen"
+              ]
+            }
+          ]
+        },
+        {
+          "question_number": 3,
+          "question": "How can people of different faiths or no faith build trust and work together across religious differences, including those involving Islam?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "interfaith",
+              "concept": "Organized interreligious cooperation",
+              "emerged": "Late 19th century",
+              "why_post_500bce": "The modern interfaith movement and its use of this term developed long after antiquity.",
+              "status": "unmapped",
+              "stems": [
+                "interfaith"
+              ]
+            },
+            {
+              "term": "minority group",
+              "concept": "Minority as a social-category designation",
+              "emerged": "19th–20th century",
+              "why_post_500bce": "The phrase’s modern sociological and political sense developed after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "minor",
+                "group"
+              ]
+            },
+            {
+              "term": "theology",
+              "concept": "Theology as a field of inquiry",
+              "emerged": "4th century BCE",
+              "why_post_500bce": "The term appears in Greek philosophical writing after 500 BCE; systematic theology developed later.",
+              "status": "unmapped",
+              "stems": [
+                "theolog"
+              ]
+            },
+            {
+              "term": "discrimination",
+              "concept": "Unfair treatment based on group membership",
+              "emerged": "19th century",
+              "why_post_500bce": "The modern sense of discrimination as social or legal injustice emerged well after antiquity.",
+              "status": "near",
+              "stems": [
+                "discrimin"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "rights",
+                  "sense_id": "rights.human_rights",
+                  "term": "anti-discrimination"
+                },
+                {
+                  "lineage_id": "rights",
+                  "sense_id": "rights.human_rights",
+                  "term": "anti-discrimination law"
+                }
+              ]
+            },
+            {
+              "term": "harassment",
+              "concept": "Harassment as a recognized form of misconduct",
+              "emerged": "16th century",
+              "why_post_500bce": "The term entered use centuries after 500 BCE, and its contemporary institutional sense is more recent.",
+              "status": "unmapped",
+              "stems": [
+                "harass"
+              ]
+            },
+            {
+              "term": "stereotyping",
+              "concept": "Stereotypes as fixed social images",
+              "emerged": "1920s",
+              "why_post_500bce": "The modern social concept was popularized by Walter Lippmann in the 20th century.",
+              "status": "unmapped",
+              "stems": [
+                "stereotyp"
+              ]
+            },
+            {
+              "term": "nonreligious perspectives",
+              "concept": "Inclusion of nonreligious viewpoints in public collaboration",
+              "emerged": "19th–20th century",
+              "why_post_500bce": "This modern pluralist framing treats religious and nonreligious viewpoints as peers in shared civic work.",
+              "status": "unmapped",
+              "stems": [
+                "nonreligi",
+                "perspect"
+              ]
+            },
+            {
+              "term": "equal rights",
+              "concept": "Equal rights as a political and legal principle",
+              "emerged": "17th–18th century",
+              "why_post_500bce": "The modern doctrine of rights held equally by people developed long after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "equal",
+                "right"
+              ]
+            },
+            {
+              "term": "misinformation",
+              "concept": "False or misleading information as a named public concern",
+              "emerged": "16th century",
+              "why_post_500bce": "The term and its modern public-discourse framing arose after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "misinform"
+              ]
+            }
+          ]
+        }
+      ],
+      "REL-05": [
+        {
+          "question_number": 2,
+          "question": "What challenges and opportunities do Jewish communities face in preserving tradition while welcoming change?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "gender roles",
+              "concept": "Gender roles as a named social framework",
+              "emerged": "Mid-20th century",
+              "why_post_500bce": "The phrase and its use as a social-scientific framework developed in modern scholarship, though gendered social expectations are much older.",
+              "status": "unmapped",
+              "stems": [
+                "gender",
+                "role"
+              ]
+            },
+            {
+              "term": "interfaith families",
+              "concept": "Families understood through interfaith identity",
+              "emerged": "20th century",
+              "why_post_500bce": "This modern social category reflects contemporary ways of describing families formed across religious affiliations.",
+              "status": "unmapped",
+              "stems": [
+                "interfaith",
+                "famili"
+              ]
+            },
+            {
+              "term": "LGBTQ inclusion",
+              "concept": "Inclusion of LGBTQ people in communal life",
+              "emerged": "Late 20th century",
+              "why_post_500bce": "The LGBTQ acronym and the associated framework of inclusion emerged in modern rights movements.",
+              "status": "unmapped",
+              "stems": [
+                "lgbtq",
+                "inclus"
+              ]
+            },
+            {
+              "term": "antisemitism",
+              "concept": "Modern named ideology of hostility toward Jews",
+              "emerged": "1879",
+              "why_post_500bce": "The German term *Antisemitismus* was coined in the late 19th century for a modern racialized form of anti-Jewish ideology.",
+              "status": "unmapped",
+              "stems": [
+                "antisemit"
+              ]
+            },
+            {
+              "term": "Israel",
+              "concept": "The modern State of Israel",
+              "emerged": "1948",
+              "why_post_500bce": "The text’s political sense refers to the modern state, established in 1948, not the ancient name.",
+              "status": "unmapped",
+              "stems": [
+                "israel"
+              ]
+            },
+            {
+              "term": "online spaces",
+              "concept": "Internet-based communal spaces",
+              "emerged": "Late 20th century",
+              "why_post_500bce": "The concept depends on computer networks and the internet, which developed millennia after 500 BCE.",
+              "status": "near",
+              "stems": [
+                "onlin",
+                "space"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "internet",
+                  "sense_id": "internet.internet",
+                  "term": "online"
+                }
+              ]
+            },
+            {
+              "term": "museum piece",
+              "concept": "A thing preserved as an obsolete exhibit",
+              "emerged": "19th century",
+              "why_post_500bce": "This figurative sense uses the modern museum as a metaphor for something treated as static or out of date.",
+              "status": "unmapped",
+              "stems": [
+                "museum",
+                "piec"
+              ]
+            }
+          ]
+        },
+        {
+          "question_number": 3,
+          "question": "How can Jewish ethical ideas contribute to public conversations about justice and human dignity?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "pluralistic society",
+              "concept": "Modern social pluralism",
+              "emerged": "Early modern period; developed especially in the 19th–20th centuries",
+              "why_post_500bce": "The idea of a society understood as accommodating distinct religious or cultural groups under a shared civic order took shape long after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "pluralist",
+                "societi"
+              ]
+            },
+            {
+              "term": "equal concern and protection",
+              "concept": "Universal civic equality",
+              "emerged": "18th–20th centuries",
+              "why_post_500bce": "Applying equal concern and legal protection to every person as a general civic principle is a modern egalitarian formulation, not an established pre-500 BCE doctrine.",
+              "status": "unmapped",
+              "stems": [
+                "equal",
+                "concern",
+                "and",
+                "protect"
+              ]
+            },
+            {
+              "term": "public square",
+              "concept": "The public sphere",
+              "emerged": "18th century",
+              "why_post_500bce": "Here it means a shared arena for civic debate, a modern political conception rather than merely a physical gathering place.",
+              "status": "unmapped",
+              "stems": [
+                "public",
+                "squar"
+              ]
+            },
+            {
+              "term": "time for family, rest, and communal life",
+              "concept": "Work–life balance as a social and economic concern",
+              "emerged": "19th–20th centuries",
+              "why_post_500bce": "The framing of work schedules and economic organization in terms of balancing employment with personal and communal life arose with modern industrial society.",
+              "status": "unmapped",
+              "stems": [
+                "time",
+                "for",
+                "famili",
+                "rest",
+                "and",
+                "communal",
+                "life"
+              ]
+            }
+          ]
+        }
+      ],
+      "REL-06": [
+        {
+          "question_number": 2,
+          "question": "What social forces are leading more people to identify as religiously unaffiliated, and how might that change public life?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "religiously unaffiliated",
+              "concept": "Religious non-affiliation as a social category",
+              "emerged": "20th century",
+              "why_post_500bce": "The term became a common category for describing people who do not identify with a religious group in modern surveys and public discussion.",
+              "status": "unmapped",
+              "stems": [
+                "religi",
+                "unaffili"
+              ]
+            },
+            {
+              "term": "“none”",
+              "concept": "“None” as a religious-affiliation response",
+              "emerged": "20th century",
+              "why_post_500bce": "Using “none” as a self-reported category for religious affiliation reflects modern surveys and classification systems.",
+              "status": "unmapped",
+              "stems": [
+                "none"
+              ]
+            },
+            {
+              "term": "pluralism",
+              "concept": "Pluralism as a social and political ideal",
+              "emerged": "19th century",
+              "why_post_500bce": "The modern concept of pluralism as the coexistence and recognition of different groups and viewpoints developed well after antiquity.",
+              "status": "unmapped",
+              "stems": [
+                "plural"
+              ]
+            },
+            {
+              "term": "religious identity",
+              "concept": "Religious identity as a modern social category",
+              "emerged": "19th–20th centuries",
+              "why_post_500bce": "Treating religion as one element of a person’s socially formed identity reflects modern approaches to identity and society.",
+              "status": "unmapped",
+              "stems": [
+                "religi",
+                "ident"
+              ]
+            },
+            {
+              "term": "gender",
+              "concept": "Gender as a social category distinct from biological sex",
+              "emerged": "20th century",
+              "why_post_500bce": "The modern social-scientific and political sense of gender developed long after the ancient grammatical use of the word.",
+              "status": "unmapped",
+              "stems": [
+                "gender"
+              ]
+            },
+            {
+              "term": "LGBTQ rights",
+              "concept": "Rights claims concerning LGBTQ people",
+              "emerged": "Late 20th century",
+              "why_post_500bce": "The named identity category and associated modern rights movement emerged in the contemporary era.",
+              "status": "unmapped",
+              "stems": [
+                "lgbtq",
+                "right"
+              ]
+            },
+            {
+              "term": "reproductive policy",
+              "concept": "Reproductive policy as a modern public-policy domain",
+              "emerged": "20th century",
+              "why_post_500bce": "Although states regulated reproduction in antiquity, the modern policy domain arose alongside contemporary debates about reproductive autonomy and rights.",
+              "status": "unmapped",
+              "stems": [
+                "reproduct",
+                "polici"
+              ]
+            },
+            {
+              "term": "agnostics",
+              "concept": "Agnosticism as a named position on knowledge of God",
+              "emerged": "1869",
+              "why_post_500bce": "Thomas Huxley coined “agnostic” in the 19th century for a distinct position about whether divine knowledge is possible.",
+              "status": "unmapped",
+              "stems": [
+                "agnost"
+              ]
+            },
+            {
+              "term": "secular language",
+              "concept": "Secular political language",
+              "emerged": "18th–19th centuries",
+              "why_post_500bce": "The modern use of nonreligious principles as a basis for public argument developed with modern secular political thought.",
+              "status": "unmapped",
+              "stems": [
+                "secular",
+                "languag"
+              ]
+            },
+            {
+              "term": "partisan politics",
+              "concept": "Politics organized around modern political parties",
+              "emerged": "17th–18th centuries",
+              "why_post_500bce": "The modern party-based sense of partisan politics developed with the rise of political parties in early modern states.",
+              "status": "unmapped",
+              "stems": [
+                "partisan",
+                "polit"
+              ]
+            },
+            {
+              "term": "public sphere",
+              "concept": "The public sphere as a space for public debate",
+              "emerged": "18th century",
+              "why_post_500bce": "The concept of a distinct arena of public discussion is associated with modern political thought, especially Enlightenment Europe.",
+              "status": "unmapped",
+              "stems": [
+                "public",
+                "sphere"
+              ]
+            },
+            {
+              "term": "social services",
+              "concept": "Organized social services as a public or institutional function",
+              "emerged": "19th century",
+              "why_post_500bce": "The modern category of organized social services developed with industrial-era welfare and professional institutions.",
+              "status": "mapped",
+              "stems": [
+                "social",
+                "servic"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "social_care",
+                  "sense_id": "social_care.social_services",
+                  "term": "social services"
+                }
+              ]
+            },
+            {
+              "term": "political or philosophical bloc",
+              "concept": "A bloc as a unified political or philosophical grouping",
+              "emerged": "19th–20th centuries",
+              "why_post_500bce": "The modern sense of a bloc as a coordinated grouping in politics or public debate developed well after antiquity.",
+              "status": "unmapped",
+              "stems": [
+                "polit",
+                "or",
+                "philosoph",
+                "bloc"
+              ]
+            }
+          ]
+        },
+        {
+          "question_number": 3,
+          "question": "How can families pass on ethical values to children when they are religiously unaffiliated?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "accountability",
+              "concept": "Personal ethical accountability",
+              "emerged": "Modern sense: 17th–19th centuries",
+              "why_post_500bce": "The word and its use for being answerable for one’s conduct developed long after 500 BCE, although related ideas of moral responsibility are ancient.",
+              "status": "near",
+              "stems": [
+                "account"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "saving",
+                  "sense_id": "saving.savings_bank",
+                  "term": "savings account"
+                }
+              ]
+            },
+            {
+              "term": "service workers",
+              "concept": "Service-sector workforce",
+              "emerged": "19th–20th centuries",
+              "why_post_500bce": "This modern occupational category reflects the development of service-sector employment and labor classifications.",
+              "status": "unmapped",
+              "stems": [
+                "servic",
+                "worker"
+              ]
+            },
+            {
+              "term": "Clear boundaries",
+              "concept": "Parenting boundary-setting",
+              "emerged": "20th century",
+              "why_post_500bce": "Treating boundaries as a distinct tool of child-rearing and psychological development is a modern parenting framework.",
+              "status": "unmapped",
+              "stems": [
+                "clear",
+                "boundari"
+              ]
+            },
+            {
+              "term": "Praise specific actions",
+              "concept": "Behavior-specific praise",
+              "emerged": "20th century",
+              "why_post_500bce": "This is a modern behavior-change technique, associated with psychological research on reinforcement.",
+              "status": "unmapped",
+              "stems": [
+                "prais",
+                "specif",
+                "action"
+              ]
+            },
+            {
+              "term": "volunteering",
+              "concept": "Organized voluntary service",
+              "emerged": "17th–19th centuries",
+              "why_post_500bce": "The modern idea of volunteering as organized, voluntary civic or charitable service developed in this period.",
+              "status": "mapped",
+              "stems": [
+                "volunt"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "voluntary_associations",
+                  "sense_id": "voluntary_associations.volunteering",
+                  "term": "volunteering"
+                }
+              ]
+            },
+            {
+              "term": "people with different backgrounds and beliefs",
+              "concept": "Multicultural education",
+              "emerged": "20th century",
+              "why_post_500bce": "Treating cultural and belief diversity as an explicit educational resource is a modern approach.",
+              "status": "unmapped",
+              "stems": [
+                "peopl",
+                "with",
+                "differ",
+                "background",
+                "and",
+                "belief"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "bank": {
+    "questions": 6,
+    "counts": {
+      "extracted": 57,
+      "mapped": 1,
+      "near": 10,
+      "unmapped": 46
+    },
+    "by_stratum": {
+      "REL-01": [
+        {
+          "question_number": 1,
+          "question": "How might I apply Buddhist teachings on mindfulness and compassion without treating them as a way to avoid difficult emotions or responsibilities?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "mindfulness",
+              "concept": "Modern mindfulness practice",
+              "emerged": "19th–20th century CE",
+              "why_post_500bce": "The English word is older, but its present sense of deliberately attending to experience without judgment developed through modern translations and psychological practice.",
+              "status": "unmapped",
+              "stems": [
+                "mind"
+              ]
+            },
+            {
+              "term": "nonattachment",
+              "concept": "Buddhist nonattachment",
+              "emerged": "Around the 5th century BCE",
+              "why_post_500bce": "As a Buddhist teaching about not clinging to feelings or fixed views, it belongs to a tradition that emerged after 500 BCE; its dating is approximate.",
+              "status": "unmapped",
+              "stems": [
+                "nonattach"
+              ]
+            },
+            {
+              "term": "setting a boundary",
+              "concept": "Interpersonal boundary-setting",
+              "emerged": "20th century CE",
+              "why_post_500bce": "The phrase uses “boundary” for a personal limit in relationships, a modern psychological and therapeutic sense.",
+              "status": "unmapped",
+              "stems": [
+                "set",
+                "a",
+                "boundari"
+              ]
+            },
+            {
+              "term": "Right intention",
+              "concept": "Buddhist path factor",
+              "emerged": "Around the 5th century BCE",
+              "why_post_500bce": "As a named factor of the Buddhist Eightfold Path, it emerged with early Buddhism, conventionally dated after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "right",
+                "intent"
+              ]
+            },
+            {
+              "term": "therapist",
+              "concept": "Modern therapeutic profession",
+              "emerged": "Late 19th–20th century CE",
+              "why_post_500bce": "The word here denotes a practitioner providing psychological support, a modern professional role.",
+              "status": "mapped",
+              "stems": [
+                "therapist"
+              ],
+              "matched": [
+                {
+                  "lineage_id": "cognitive_therapy",
+                  "sense_id": "cognitive_therapy.cognitive",
+                  "term": "therapist"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "REL-02": [
+        {
+          "question_number": 3,
+          "question": "How should Christians respond when their beliefs about justice or human dignity conflict with the positions of their religious leaders?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "Christian",
+              "concept": "Christian identity and religious tradition",
+              "emerged": "1st century CE",
+              "why_post_500bce": "The term and movement arose after the life of Jesus.",
+              "status": "unmapped",
+              "stems": [
+                "christian"
+              ]
+            },
+            {
+              "term": "Christians",
+              "concept": "Christian community",
+              "emerged": "1st century CE",
+              "why_post_500bce": "The plural refers to followers of a religious movement that began after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "christian"
+              ]
+            },
+            {
+              "term": "Jesus",
+              "concept": "Jesus of Nazareth as the central figure of Christianity",
+              "emerged": "1st century CE",
+              "why_post_500bce": "Jesus lived in the early 1st century CE.",
+              "status": "unmapped",
+              "stems": [
+                "jesus"
+              ]
+            },
+            {
+              "term": "church",
+              "concept": "Christian community as a religious institution",
+              "emerged": "1st century CE",
+              "why_post_500bce": "The Christian church developed among Jesus’s followers after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "church"
+              ]
+            },
+            {
+              "term": "Scripture",
+              "concept": "Christian sacred writings as an authoritative body",
+              "emerged": "1st–4th centuries CE",
+              "why_post_500bce": "The Christian use of Scripture, including the formation of a Christian canon, postdates 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "scriptur"
+              ]
+            },
+            {
+              "term": "biblical",
+              "concept": "Pertaining to the Christian Bible",
+              "emerged": "1st–4th centuries CE",
+              "why_post_500bce": "The Christian Bible as a defined body of writings took shape after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "biblic"
+              ]
+            },
+            {
+              "term": "conscience",
+              "concept": "The Christian moral faculty understood as formed through religious practice and community",
+              "emerged": "1st–4th centuries CE",
+              "why_post_500bce": "Although ancient accounts of conscience existed, this specifically Christian account developed after 500 BCE.",
+              "status": "near",
+              "stems": [
+                "conscienc"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "rights",
+                  "sense_id": "rights.natural_rights",
+                  "term": "liberty of conscience"
+                }
+              ]
+            },
+            {
+              "term": "human dignity",
+              "concept": "Inherent worth belonging to every human being",
+              "emerged": "3rd century BCE–1st century CE",
+              "why_post_500bce": "Universal accounts of inherent human worth developed in Hellenistic and early Christian thought.",
+              "status": "unmapped",
+              "stems": [
+                "human",
+                "digniti"
+              ]
+            },
+            {
+              "term": "discrimination",
+              "concept": "Unjust treatment of people based on group identity",
+              "emerged": "19th–20th centuries CE",
+              "why_post_500bce": "The modern social and political sense of discrimination as wrongful unequal treatment arose much later.",
+              "status": "near",
+              "stems": [
+                "discrimin"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "rights",
+                  "sense_id": "rights.human_rights",
+                  "term": "anti-discrimination"
+                },
+                {
+                  "lineage_id": "rights",
+                  "sense_id": "rights.human_rights",
+                  "term": "anti-discrimination law"
+                }
+              ]
+            },
+            {
+              "term": "accountability",
+              "concept": "Institutional answerability for decisions and harms",
+              "emerged": "18th–19th centuries CE",
+              "why_post_500bce": "The modern term and its administrative-political sense developed in the modern era.",
+              "status": "near",
+              "stems": [
+                "account"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "saving",
+                  "sense_id": "saving.savings_bank",
+                  "term": "savings account"
+                }
+              ]
+            },
+            {
+              "term": "discernment",
+              "concept": "Christian spiritual and moral judgment",
+              "emerged": "1st century CE",
+              "why_post_500bce": "Discernment as a Christian practice of judging faithfully took shape in the early church.",
+              "status": "unmapped",
+              "stems": [
+                "discern"
+              ]
+            }
+          ]
+        }
+      ],
+      "REL-03": [
+        {
+          "question_number": 2,
+          "question": "How do Hindu communities today navigate the diversity of beliefs and practices within Hinduism while responding to social change?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "local temple traditions",
+              "concept": "Hindu temple institutions",
+              "emerged": "From the late 1st millennium BCE; expanded in the 1st millennium CE",
+              "why_post_500bce": "The Hindu temple as a central, established institution for deity worship developed after the Vedic period.",
+              "status": "unmapped",
+              "stems": [
+                "local",
+                "templ",
+                "tradit"
+              ]
+            },
+            {
+              "term": "devotional practices",
+              "concept": "Bhakti devotion",
+              "emerged": "From around the 6th century CE",
+              "why_post_500bce": "The organized devotional traditions commonly associated with bhakti took shape in the first millennium CE.",
+              "status": "unmapped",
+              "stems": [
+                "devot",
+                "practic"
+              ]
+            },
+            {
+              "term": "diaspora communities",
+              "concept": "Modern Hindu diaspora",
+              "emerged": "19th–20th centuries",
+              "why_post_500bce": "This refers here to Hindu communities formed through modern global migration and settlement.",
+              "status": "unmapped",
+              "stems": [
+                "diaspora",
+                "communiti"
+              ]
+            },
+            {
+              "term": "online talks",
+              "concept": "Internet-based religious teaching",
+              "emerged": "Late 20th century",
+              "why_post_500bce": "Online communication and its use for religious talks became possible with the internet.",
+              "status": "near",
+              "stems": [
+                "onlin",
+                "talk"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "internet",
+                  "sense_id": "internet.internet",
+                  "term": "online"
+                }
+              ]
+            },
+            {
+              "term": "science",
+              "concept": "Modern institutional science",
+              "emerged": "17th century CE",
+              "why_post_500bce": "The text invokes science in its modern sense as a systematic, institutional form of inquiry.",
+              "status": "near",
+              "stems": [
+                "scienc"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "identity",
+                  "sense_id": "identity.race_science",
+                  "term": "race science"
+                }
+              ]
+            },
+            {
+              "term": "Reform-minded groups",
+              "concept": "Modern Hindu reform movements",
+              "emerged": "19th century CE",
+              "why_post_500bce": "Organized Hindu movements explicitly framed around religious and social reform arose in the modern period.",
+              "status": "unmapped",
+              "stems": [
+                "reform",
+                "mind",
+                "group"
+              ]
+            },
+            {
+              "term": "caste discrimination",
+              "concept": "Anti-caste social critique",
+              "emerged": "19th century CE",
+              "why_post_500bce": "The phrase names a modern reform and rights-based framing of caste oppression.",
+              "status": "unmapped",
+              "stems": [
+                "cast",
+                "discrimin"
+              ]
+            },
+            {
+              "term": "interfaith relationships",
+              "concept": "Interfaith relations as a social category",
+              "emerged": "20th century CE",
+              "why_post_500bce": "The modern framing treats relationships across religions as a distinct public and social issue.",
+              "status": "unmapped",
+              "stems": [
+                "interfaith",
+                "relationship"
+              ]
+            },
+            {
+              "term": "LGBTQ+ inclusion",
+              "concept": "LGBTQ+ inclusion",
+              "emerged": "Late 20th century",
+              "why_post_500bce": "The acronym and inclusion framework belong to modern LGBTQ+ rights discourse.",
+              "status": "unmapped",
+              "stems": [
+                "lgbtq",
+                "inclus"
+              ]
+            },
+            {
+              "term": "minority or majority status",
+              "concept": "Religious majority–minority politics",
+              "emerged": "19th–20th centuries",
+              "why_post_500bce": "This refers to modern political categories tied to population statistics, citizenship, and nation-states.",
+              "status": "unmapped",
+              "stems": [
+                "minor",
+                "or",
+                "major",
+                "status"
+              ]
+            },
+            {
+              "term": "national politics",
+              "concept": "Nation-state politics",
+              "emerged": "18th–19th centuries",
+              "why_post_500bce": "Politics organized around the modern nation-state developed long after 500 BCE.",
+              "status": "near",
+              "stems": [
+                "nation",
+                "polit"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "nation",
+                  "sense_id": "nation.nationalism",
+                  "term": "nationalism"
+                }
+              ]
+            },
+            {
+              "term": "Hindu identity",
+              "concept": "Hinduism as a consolidated religious identity",
+              "emerged": "Especially 19th century CE",
+              "why_post_500bce": "The broad, unified sense of Hindu identity was shaped substantially by modern political and social developments.",
+              "status": "unmapped",
+              "stems": [
+                "hindu",
+                "ident"
+              ]
+            },
+            {
+              "term": "political or cultural identity",
+              "concept": "Modern collective identity",
+              "emerged": "19th–20th centuries",
+              "why_post_500bce": "The phrase reflects modern frameworks for understanding religion and culture as bases of collective identity.",
+              "status": "near",
+              "stems": [
+                "polit",
+                "or",
+                "cultur",
+                "ident"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "identity",
+                  "sense_id": "identity.social_identity",
+                  "term": "cultural identity"
+                }
+              ]
+            },
+            {
+              "term": "modernity",
+              "concept": "Modernity as a historical and social concept",
+              "emerged": "17th–19th centuries",
+              "why_post_500bce": "The concept describes a distinct modern era and its social changes, a framework developed much later than antiquity.",
+              "status": "unmapped",
+              "stems": [
+                "modern"
+              ]
+            },
+            {
+              "term": "gender",
+              "concept": "Gender as a social category",
+              "emerged": "20th century",
+              "why_post_500bce": "The text uses gender in the modern sense of a social dimension shaping experience and identity.",
+              "status": "unmapped",
+              "stems": [
+                "gender"
+              ]
+            }
+          ]
+        }
+      ],
+      "REL-04": [
+        {
+          "question_number": 1,
+          "question": "How can I learn about Islam from Muslim voices while recognizing the diversity of beliefs and practices within Muslim communities?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "Islam",
+              "concept": "Islam as a distinct religious tradition",
+              "emerged": "7th century CE",
+              "why_post_500bce": "The religion arose in Arabia in the 7th century CE.",
+              "status": "unmapped",
+              "stems": [
+                "islam"
+              ]
+            },
+            {
+              "term": "Muslim",
+              "concept": "A follower of Islam",
+              "emerged": "7th century CE",
+              "why_post_500bce": "The term and religious identity developed with Islam.",
+              "status": "unmapped",
+              "stems": [
+                "muslim"
+              ]
+            },
+            {
+              "term": "non-Muslims",
+              "concept": "People categorized in relation to Islam as not belonging to it",
+              "emerged": "7th century CE",
+              "why_post_500bce": "This category presupposes the emergence of Islam and the term Muslim.",
+              "status": "unmapped",
+              "stems": [
+                "non",
+                "muslim"
+              ]
+            },
+            {
+              "term": "Qur’an",
+              "concept": "Islam’s central scripture",
+              "emerged": "7th century CE",
+              "why_post_500bce": "The Qur’an took shape as scripture in the 7th century CE.",
+              "status": "unmapped",
+              "stems": [
+                "qur'an"
+              ]
+            },
+            {
+              "term": "Sunni",
+              "concept": "The Sunni branch of Islam",
+              "emerged": "7th–8th centuries CE",
+              "why_post_500bce": "Sunni identity developed after the early Muslim community’s disputes over leadership and authority.",
+              "status": "unmapped",
+              "stems": [
+                "sunni"
+              ]
+            },
+            {
+              "term": "Shia",
+              "concept": "The Shia branch of Islam",
+              "emerged": "7th–8th centuries CE",
+              "why_post_500bce": "Shia identity formed around the claims of Ali and his descendants in the early Muslim community.",
+              "status": "unmapped",
+              "stems": [
+                "shia"
+              ]
+            },
+            {
+              "term": "schools of thought",
+              "concept": "Established Islamic interpretive and legal traditions",
+              "emerged": "8th century CE onward",
+              "why_post_500bce": "The major Islamic legal and theological schools developed centuries after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "school",
+                "of",
+                "thought"
+              ]
+            },
+            {
+              "term": "translations",
+              "concept": "Translations of the Qur’an",
+              "emerged": "8th–10th centuries CE",
+              "why_post_500bce": "The Qur’an could only be translated after its emergence; early translations into other languages appeared in the centuries that followed.",
+              "status": "unmapped",
+              "stems": [
+                "translat"
+              ]
+            },
+            {
+              "term": "interpretations",
+              "concept": "Interpretations of the Qur’an",
+              "emerged": "7th century CE onward",
+              "why_post_500bce": "Qur’anic interpretation developed alongside the scripture and its early Muslim community.",
+              "status": "near",
+              "stems": [
+                "interpret"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "language_access",
+                  "sense_id": "language_access.rights",
+                  "term": "interpretation services"
+                }
+              ]
+            },
+            {
+              "term": "journalists",
+              "concept": "People working in modern journalism",
+              "emerged": "17th–18th centuries CE",
+              "why_post_500bce": "Journalism as a profession developed with the growth of printed news.",
+              "status": "unmapped",
+              "stems": [
+                "journalist"
+              ]
+            },
+            {
+              "term": "media coverage",
+              "concept": "Reporting and circulation of news through mass media",
+              "emerged": "19th–20th centuries CE",
+              "why_post_500bce": "The concept depends on modern mass communications.",
+              "status": "unmapped",
+              "stems": [
+                "media",
+                "coverag"
+              ]
+            },
+            {
+              "term": "news story",
+              "concept": "A journalistic report about an event or issue",
+              "emerged": "16th–17th centuries CE",
+              "why_post_500bce": "The modern news story developed with printed news publications.",
+              "status": "unmapped",
+              "stems": [
+                "news",
+                "stori"
+              ]
+            },
+            {
+              "term": "interfaith event",
+              "concept": "An organized gathering involving people of different religions",
+              "emerged": "19th–20th centuries CE",
+              "why_post_500bce": "Interfaith activity as a named, organized modern movement developed long after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "interfaith",
+                "event"
+              ]
+            }
+          ]
+        }
+      ],
+      "REL-05": [
+        {
+          "question_number": 1,
+          "question": "How might I draw on Jewish teachings about rest and responsibility to create a more balanced life?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "devices",
+              "concept": "Electronic or digital devices",
+              "emerged": "20th century",
+              "why_post_500bce": "The word is old, but here it refers to modern electronic devices that can be put away during a meal.",
+              "status": "unmapped",
+              "stems": [
+                "devic"
+              ]
+            },
+            {
+              "term": "human life takes precedence over many religious obligations",
+              "concept": "Pikuach nefesh",
+              "emerged": "Rabbinic period, roughly 1st–2nd century CE",
+              "why_post_500bce": "This describes the later Jewish legal principle that saving life overrides most religious obligations.",
+              "status": "unmapped",
+              "stems": [
+                "human",
+                "life",
+                "take",
+                "preced",
+                "over",
+                "mani",
+                "religi",
+                "oblig"
+              ]
+            },
+            {
+              "term": "rabbi",
+              "concept": "Rabbinic religious authority",
+              "emerged": "Around the 1st century CE",
+              "why_post_500bce": "The rabbinic role and title developed after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "rabbi"
+              ]
+            }
+          ]
+        }
+      ],
+      "REL-06": [
+        {
+          "question_number": 1,
+          "question": "How can I build a meaningful sense of community and ritual in my life if I’m religiously unaffiliated?",
+          "extra_message_items": 0,
+          "items": [
+            {
+              "term": "Sunday",
+              "concept": "Sunday as a named day in the seven-day week",
+              "emerged": "1st century CE",
+              "why_post_500bce": "The seven-day planetary week that included Sunday spread through the Roman world centuries after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "sunday"
+              ]
+            },
+            {
+              "term": "monthly hike",
+              "concept": "Hiking as recreational leisure",
+              "emerged": "18th century CE",
+              "why_post_500bce": "Hiking as a chosen recreational activity developed in Europe in the modern era, distinct from travel or walking for necessity.",
+              "status": "unmapped",
+              "stems": [
+                "month",
+                "hike"
+              ]
+            },
+            {
+              "term": "community garden",
+              "concept": "Organized shared neighborhood gardening",
+              "emerged": "19th century CE",
+              "why_post_500bce": "The modern civic community-garden movement arose with urban reform and organized public gardening.",
+              "status": "unmapped",
+              "stems": [
+                "communiti",
+                "garden"
+              ]
+            },
+            {
+              "term": "sports league",
+              "concept": "Organized recurring league competition",
+              "emerged": "19th century CE",
+              "why_post_500bce": "Modern sports leagues—with scheduled seasons and organized member teams—developed in the 19th century.",
+              "status": "unmapped",
+              "stems": [
+                "sport",
+                "leagu"
+              ]
+            },
+            {
+              "term": "volunteer group",
+              "concept": "Organized civilian volunteer service",
+              "emerged": "18th–19th centuries CE",
+              "why_post_500bce": "Voluntary civic service organizations in the modern sense expanded with organized philanthropy and reform movements.",
+              "status": "near",
+              "stems": [
+                "volunt",
+                "group"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "voluntary_associations",
+                  "sense_id": "voluntary_associations.volunteering",
+                  "term": "volunteering"
+                }
+              ]
+            },
+            {
+              "term": "book club",
+              "concept": "A group meeting regularly to discuss books",
+              "emerged": "17th–18th centuries CE",
+              "why_post_500bce": "Book clubs depended on print culture and widespread access to books, which developed long after 500 BCE.",
+              "status": "unmapped",
+              "stems": [
+                "book",
+                "club"
+              ]
+            },
+            {
+              "term": "neighborhood mutual-aid effort",
+              "concept": "Mutual aid organized among neighbors",
+              "emerged": "19th century CE",
+              "why_post_500bce": "Mutual aid became a named modern social and political framework in 19th-century debates, though reciprocal help itself is ancient.",
+              "status": "unmapped",
+              "stems": [
+                "neighborhood",
+                "mutual",
+                "aid",
+                "effort"
+              ]
+            },
+            {
+              "term": "networking",
+              "concept": "Building social or professional connections strategically",
+              "emerged": "20th century CE",
+              "why_post_500bce": "The word’s modern sense of deliberately cultivating useful professional or social contacts developed in the 20th century.",
+              "status": "near",
+              "stems": [
+                "network"
+              ],
+              "candidates": [
+                {
+                  "lineage_id": "mutual_aid_politics",
+                  "sense_id": "mutual_aid_politics.mutual_aid",
+                  "term": "mutual-aid network"
+                },
+                {
+                  "lineage_id": "radar_and_satellites",
+                  "sense_id": "radar_and_satellites.radar_sonar",
+                  "term": "sensor network"
+                }
+              ]
+            },
+            {
+              "term": "monthly potluck",
+              "concept": "A shared meal where attendees contribute food",
+              "emerged": "16th–19th centuries CE",
+              "why_post_500bce": "The term and familiar bring-a-dish format arose in later English-speaking contexts, although communal meals are much older.",
+              "status": "unmapped",
+              "stems": [
+                "month",
+                "potluck"
+              ]
+            },
+            {
+              "term": "regular check-in",
+              "concept": "A recurring brief meeting or contact to share updates",
+              "emerged": "20th century CE",
+              "why_post_500bce": "The modern interpersonal or organizational sense of a scheduled status update is recent.",
+              "status": "unmapped",
+              "stems": [
+                "regular",
+                "check",
+                "in"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

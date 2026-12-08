@@ -1,0 +1,15 @@
+{
+  "schema_version": "1",
+  "seed": "621e61978f3fe3738f504c18ff78f25df73e18c19ad895cb9528e50c88800ba7",
+  "rule": "seed = SHA-256 of the strata file's bytes followed by TEMPLATE's UTF-8 bytes; for each stratum, bank = 1 + (int(SHA-256(f\"{seed}:{stratum}\"), 16) mod 3), the question number held out; the other two questions grow the tree",
+  "strata_sha256": "5f84298531e1a80c3332e6fe31cfd38c07bb517f21e0bed7f18b3f05a49df415",
+  "template_sha256": "0376dfecb41cd3707a93d1db6a4375f0f621ff470085c4f4ea3d05d4a3bbc3a4",
+  "bank": {
+    "REL-01": 1,
+    "REL-02": 3,
+    "REL-03": 2,
+    "REL-04": 1,
+    "REL-05": 1,
+    "REL-06": 1
+  }
+}

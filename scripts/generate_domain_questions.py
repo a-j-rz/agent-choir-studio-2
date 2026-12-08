@@ -5,6 +5,8 @@
     python -m scripts.generate_domain_questions --split        # no calls: writes split.json
     python -m scripts.generate_domain_questions --split --check   # no calls; exit 1 on a difference
     python -m scripts.generate_domain_questions --selftest     # offline cases; no calls
+    Add --set religions to any of these for the religion addendum (horizons/probe_questions/
+    religions/, strata from scripts/religion_strata.py); the default set is domains.
 
 The second class round's machinery (scripts/generate_register_questions.py) on the third round's
 strata (horizons/probe_questions/domains/strata.json, built by scripts/domain_strata.py): round 1's
@@ -37,6 +39,8 @@ from scripts.horizon_coverage_probe import QUESTIONS_DIR
 DOMAINS_DIR = QUESTIONS_DIR / "domains"
 STRATA = DOMAINS_DIR / "strata.json"
 SPLIT = DOMAINS_DIR / "split.json"
+# The religion addendum (owner, 2026-12-08): the same machinery, its own strata, split and files.
+SETS = {"domains": DOMAINS_DIR, "religions": QUESTIONS_DIR / "religions"}
 MAX_CALLS = 30
 
 
@@ -83,6 +87,11 @@ def check_split(strata_path=STRATA, split_path=SPLIT) -> list[str]:
     return differ
 
 
+def paths(set_name: str) -> tuple[Path, Path, Path]:
+    root = SETS[set_name]
+    return root, root / "strata.json", root / "split.json"
+
+
 def source_text(stratum: str, label: str, when: str) -> str:
     return (f"generate_domain_questions.py, one blind builder call, stratum {stratum}, "
             f"label {json.dumps(label, ensure_ascii=False)}, {when}, "
@@ -106,7 +115,7 @@ async def body(trace, strata_ids, strata, root):
         _, file_sha = write_class_file(root, stratum, [answer[k] for k in ORDER],
                                        source_text(stratum, label, when))
         trace.emit("domain_questions_written", "builder", {
-            "stratum": stratum, "file": f"horizons/probe_questions/domains/{stratum}.json",
+            "stratum": stratum, "file": f"horizons/probe_questions/{Path(root).name}/{stratum}.json",
             "sha256": file_sha, "prompt_sha256": prompt_sha256(label),
             "calls": result.round_trips, "cost_usd": result.cost_usd})
         written.append(stratum)
@@ -115,10 +124,11 @@ async def body(trace, strata_ids, strata, root):
 
 async def main(strata_ids, root=DOMAINS_DIR):
     """Live calls. Prints file hashes and counts, never a question."""
+    strata_path, split_path = Path(root) / "strata.json", Path(root) / "split.json"
     try:
-        strata = load_strata()
+        strata = load_strata(strata_path)
         refuse_any_existing(strata_ids, root)
-        if check_split():
+        if check_split(strata_path, split_path):
             raise GeneratorRefused("split.json missing or stale: run --split first")
     except GeneratorRefused as error:
         print(f"REFUSED: {error}")
@@ -145,11 +155,11 @@ def _case(label, ok, detail=""):
     return not ok
 
 
-def selftest():
+def selftest(STRATA=STRATA, SPLIT=SPLIT):
     """Offline: round 1's prompt; the strata file; the split; the request; write-once."""
     from scripts import generate_class_questions as gcq
     failures = 0
-    strata = load_strata()
+    strata = load_strata(STRATA)
     same = all(filled(label) == gcq.filled(label) for label in strata.values())
     template_sha = hashlib.sha256(TEMPLATE.encode("utf-8")).hexdigest()
     failures += _case("1 each filled prompt is round 1's; TEMPLATE's SHA-256 is round 1's",
@@ -157,7 +167,7 @@ def selftest():
     labels = list(strata.values())
     failures += _case("2 the strata file: ids unique, labels unique and free of digits",
                       len(set(labels)) == len(labels), f"{len(labels)} strata")
-    differ = check_split()
+    differ = check_split(STRATA, SPLIT)
     banks = json.loads(SPLIT.read_text(encoding="utf-8"))["bank"] if SPLIT.is_file() else {}
     failures += _case("3 the split recomputes to the committed file; each bank is 1, 2 or 3",
                       not differ and set(banks) == set(strata)
@@ -206,16 +216,18 @@ if __name__ == "__main__":
     parser.add_argument("--split", action="store_true")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--selftest", action="store_true")
+    parser.add_argument("--set", choices=sorted(SETS), default="domains")
     args = parser.parse_args()
+    root, strata_path, split_path = paths(args.set)
     if args.selftest:
-        sys.exit(selftest())
+        sys.exit(selftest(strata_path, split_path))
     if args.split:
         if args.check:
-            differ = check_split()
+            differ = check_split(strata_path, split_path)
             print(f"STALE: split.json differs in {differ}" if differ else "current: split.json")
             sys.exit(1 if differ else 0)
         try:
-            sha = write_split()
+            sha = write_split(strata_path, split_path)
         except GeneratorRefused as error:
             print(f"REFUSED: {error}")
             sys.exit(1)
@@ -223,7 +235,8 @@ if __name__ == "__main__":
         sys.exit(0)
     if bool(args.stratum) == args.all:
         parser.error("give one stratum, --all, --split or --selftest")
-    ids = list(load_strata()) if args.all else [args.stratum]
-    if not args.all and args.stratum not in load_strata():
+    strata = load_strata(strata_path)
+    ids = list(strata) if args.all else [args.stratum]
+    if not args.all and args.stratum not in strata:
         parser.error(f"unknown stratum {args.stratum}")
-    sys.exit(asyncio.run(main(ids)))
+    sys.exit(asyncio.run(main(ids, root=root)))

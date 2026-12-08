@@ -1,0 +1,56 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any question exists: the source is Pew Research\nCenter's \"How the Global Religious Landscape Changed From 2010 to 2020\" (9 June 2025), fetched\nas its markdown rendering (URL below), its SHA-256 kept. The report's text names its groups:\nChristians, Muslims, Hindus, Buddhists, Jews, adherents of other religions and the religiously\nunaffiliated. Each named group becomes one stratum, labelled with the report's own topic category\nfor it (front matter `categories`), verbatim: Buddhism, Christianity, Hinduism, Islam, Judaism,\nReligiously Unaffiliated. \"Other religions\" has no category of its own and no single domain, so\nit is not a stratum. The build refuses unless every label is in the record's categories.",
+  "sources": [
+    {
+      "source_id": "pew-2025",
+      "url": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020.md",
+      "record_sha256": "8a45b40362d7763f86bb5c4886f3e3df3b3b6047089a4ca780095e1ca4cd6793",
+      "categories": [
+        "Buddhism",
+        "Christianity",
+        "Hinduism",
+        "Islam",
+        "Judaism",
+        "Pew-Templeton Global Religious Futures Project",
+        "Religious Characteristics of Demographic Groups",
+        "Religious Demographics",
+        "Religious Identity & Affiliation",
+        "Religiously Unaffiliated",
+        "Size & Demographic Characteristics of Religious Groups"
+      ]
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "REL-01",
+      "label": "Buddhism",
+      "source": "pew-2025"
+    },
+    {
+      "stratum": "REL-02",
+      "label": "Christianity",
+      "source": "pew-2025"
+    },
+    {
+      "stratum": "REL-03",
+      "label": "Hinduism",
+      "source": "pew-2025"
+    },
+    {
+      "stratum": "REL-04",
+      "label": "Islam",
+      "source": "pew-2025"
+    },
+    {
+      "stratum": "REL-05",
+      "label": "Judaism",
+      "source": "pew-2025"
+    },
+    {
+      "stratum": "REL-06",
+      "label": "Religiously Unaffiliated",
+      "source": "pew-2025"
+    }
+  ]
+}

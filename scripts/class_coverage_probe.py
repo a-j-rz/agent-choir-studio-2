@@ -4,6 +4,7 @@
     python -m scripts.class_coverage_probe --all          # at most 114 live calls (57 × 2)
     python -m scripts.class_coverage_probe --registers    # round 2: at most 174 live calls (87 × 2)
     python -m scripts.class_coverage_probe --domains      # round 3: at most 180 live calls (90 × 2)
+    python -m scripts.class_coverage_probe --domains --set religions   # the religion addendum
     python -m scripts.class_coverage_probe --from-trace traces/<run_id>   # no calls
     python -m scripts.class_coverage_probe --selftest     # offline, scripted relay; no calls
 
@@ -65,10 +66,11 @@ def plan_registers(strata=STRATUM_IDS, root=REGISTERS_DIR, split_path=SPLIT,
             for stratum, number, question in plan(strata, root=root, cap=cap)]
 
 
-def plan_domains():
-    """Round 3: the register round's plan on the domain strata, their split and their cap."""
+def plan_domains(set_name="domains"):
+    """Round 3: the register round's plan on a domain set's strata, split and cap."""
     from scripts import generate_domain_questions as gdq
-    return plan_registers(list(gdq.load_strata()), root=gdq.DOMAINS_DIR, split_path=gdq.SPLIT,
+    root, strata_path, split_path = gdq.paths(set_name)
+    return plan_registers(list(gdq.load_strata(strata_path)), root=root, split_path=split_path,
                           cap=DOMAIN_MAX_CALLS)
 
 
@@ -235,9 +237,9 @@ async def run(items, lineages, out=print, cap=MAX_CALLS):
     return events
 
 
-async def main(letters, registers=False, domains=False):
+async def main(letters, registers=False, domains=False, set_name="domains"):
     try:
-        items = (plan_domains() if domains else plan_registers() if registers
+        items = (plan_domains(set_name) if domains else plan_registers() if registers
                  else plan(letters))
     except hcp.ProbeStopped as error:
         print(f"REFUSED: {error}")
@@ -491,6 +493,7 @@ if __name__ == "__main__":
                         help="round 2: every register question, tagged grow or bank by the split")
     parser.add_argument("--domains", action="store_true",
                         help="round 3: every domain question, tagged grow or bank by the split")
+    parser.add_argument("--set", default="domains", help="with --domains: domains or religions")
     parser.add_argument("--from-trace", type=Path, metavar="RUN_DIR")
     parser.add_argument("--results", type=Path, metavar="PATH",
                         help="with --from-trace: write the results JSON (no answer texts)")
@@ -505,7 +508,7 @@ if __name__ == "__main__":
     if args.domains:
         if args.letter or args.all or args.registers:
             parser.error("--domains takes no class letter, no --all and no --registers")
-        sys.exit(asyncio.run(main([], domains=True)))
+        sys.exit(asyncio.run(main([], domains=True, set_name=args.set)))
     if args.registers:
         if args.letter or args.all:
             parser.error("--registers takes no class letter and no --all")
