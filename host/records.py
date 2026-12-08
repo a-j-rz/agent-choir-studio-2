@@ -8,6 +8,7 @@ ChoirInput is what crosses to the Choir. HostDecisionRecord is what the Host dec
 the trace and the user only.
 """
 
+import copy
 import hashlib
 from typing import Literal
 
@@ -283,8 +284,8 @@ def _judged_schema(ratings: list[str]) -> dict:
             "required": ["reason", "rating"], "additionalProperties": False}
 
 
-# Hand-written so it can be read. figure_id is a plain string, not an enum of the roster: which
-# ids are allowed is checked in code, so the schema does not change when the roster does.
+# Hand-written so it can be read. Here figure_id is a plain string; each call uses
+# cast_text_format(roster ids), which makes every figure_id an enum of the roster (below).
 CAST_TEXT_FORMAT = {
     "type": "json_schema",
     "name": "host_cast",
@@ -340,6 +341,23 @@ for _name, _cls in (("archetype_relevance", Judged), ("question_fit", Judged),
     assert _j["properties"]["rating"]["enum"] == list(_cls.model_fields["rating"].annotation.__args__)
 _near = _cast["properties"]["near_misses"]["items"]
 assert list(_near["properties"]) == _near["required"] == list(NearMiss.model_fields)
+
+
+def cast_text_format(figure_ids: list[str]) -> dict:
+    """CAST_TEXT_FORMAT with every figure id (assessed, selected, near miss) an enum of the
+    roster's ids, so a strict-schema call cannot name a figure the roster lacks. Built per call
+    from the roster, so it still needs no edit when the roster changes. Phase 9 step 4: a live
+    cast selected "shakespeare" for william_shakespeare (20261208T110655Z-7666); code's id check
+    stays as a second guard. Never repairs an id (H4)."""
+    if not figure_ids or len(set(figure_ids)) != len(figure_ids):
+        raise ValueError(f"cast_text_format needs distinct figure ids, got {figure_ids}")
+    fmt = copy.deepcopy(CAST_TEXT_FORMAT)
+    props = fmt["schema"]["properties"]
+    ids = {"type": "string", "enum": list(figure_ids)}
+    props["candidate_assessments"]["items"]["properties"]["figure_id"] = dict(ids)
+    props["selected"]["items"] = dict(ids)
+    props["near_misses"]["items"]["properties"]["figure_id"] = dict(ids)
+    return fmt
 
 
 class CastRecord(BaseModel):

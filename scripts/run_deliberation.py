@@ -4,6 +4,8 @@
     python -m scripts.run_deliberation --check            # no model calls: would a run load every figure?
     python -m scripts.run_deliberation "<question>"       # live: --check, then one deliberation run
     python -m scripts.run_deliberation --auto "<question>"   # live, unattended: no pause
+    python -m scripts.run_deliberation --scripted-answers "<text>" "<question>"
+                                                          # live, every pause answered by a fixed protocol
     … [--run-cap USD] [--role-timeout ROLE=SECONDS …]       # 8b: run-scoped fault flags
 
 8b (§4): --run-cap sets this run's spend cap (D1) and --role-timeout one role's request timeout,
@@ -39,6 +41,7 @@ from core.events import Event
 from core.runner import relay
 from core.trace import TRACES_DIR
 from host.cast import load_roster, roster_input
+from host.records import cast_text_format
 from retrieval import hybrid, vectors
 from retrieval.tools import my_works
 
@@ -99,7 +102,7 @@ def prepare() -> int:
 
 def check() -> int:
     """Would a run load every figure? The Horizon pre-flight, each lane's load, what list_my_works
-    reads from each Manifest, and the cast call's roster input. No model calls."""
+    reads from each Manifest, and the cast call's roster input and schema. No model calls."""
     problems = []
     try:
         horizon_preflight()
@@ -120,7 +123,9 @@ def check() -> int:
             problems.append(f"{figure_id}: list_my_works: {type(error).__name__}: {error}")
         print(f"{figure_id:<20} {len(figure['chunks']):>5} chunks · cache {figure['cache']['status']}")
     try:
-        roster_input(load_roster())  # what the Host's cast call (call 3) is given about the roster
+        roster = load_roster()
+        roster_input(roster)  # what the Host's cast call (call 3) is given about the roster
+        cast_text_format([f.figure_id for f in roster])  # and the schema it must answer in
     except Exception as error:  # noqa: BLE001
         problems.append(f"cast input: {type(error).__name__}: {error}")
     for problem in problems:
@@ -174,6 +179,28 @@ async def read_answer(kind: str, asked: dict) -> object:
             print("  not sent. Enter accepts the question; or type a correction.")
 
 
+def scripted_answer(kind: str, clarify_text: str) -> object:
+    """The fixed protocol --scripted-answers stands in for: a clarify gets `clarify_text`, the
+    correction boundary is accepted, the view question is skipped. Never a correction."""
+    if kind == "clarify":
+        return clarify_text
+    if kind == "correction":
+        return {"accept": True}
+    if kind == "view":
+        return ""
+    raise ValueError(f"unknown pause kind {kind!r}")
+
+
+async def scripted_pause(event: Event, clarify_text: str) -> None:
+    """Answer a pause by the fixed protocol, show it as the terminal would, and record it
+    via="scripted", so the trace never presents a scripted answer as a person's."""
+    kind = event.payload["kind"]
+    show(event.payload["asked"], kind)
+    answer = scripted_answer(kind, clarify_text)
+    print(f"scripted answer: {json.dumps(answer, ensure_ascii=False)}", flush=True)
+    pause.respond(event.run_id, kind, answer, via="scripted")
+
+
 async def answer_pause(event: Event) -> None:
     """Read the asker's answer from the terminal, then respond(via="terminal")."""
     answer = await read_answer(event.payload["kind"], event.payload["asked"])
@@ -216,8 +243,10 @@ def parse_role_timeouts(values: list[str] | None) -> dict[str, float]:
     return out
 
 
-async def live(question: str, interactive: bool = True, configure=None) -> int:
-    """--check, then exactly one deliberation run. Never a retry."""
+async def live(question: str, interactive: bool = True, configure=None,
+               scripted: str | None = None) -> int:
+    """--check, then exactly one deliberation run. Never a retry. `scripted`: the clarify text
+    for --scripted-answers (every pause answered by scripted_answer), or None (the terminal)."""
     if check() != 0:
         print("no run started: --check failed (0 model calls)")
         return 1
@@ -230,7 +259,10 @@ async def live(question: str, interactive: bool = True, configure=None) -> int:
             print(line(event), flush=True)
             events.append(event)
             if event.type == "awaiting_user":
-                await answer_pause(event)
+                if scripted is not None:
+                    await scripted_pause(event, scripted)
+                else:
+                    await answer_pause(event)
     except Exception as exc:  # the run failed; it is in the trace as run_failed
         error = repr(exc)
     if not events:
@@ -300,6 +332,9 @@ def main():
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--auto", action="store_true", help="unattended: no pause (Decisions K8)")
+    parser.add_argument("--scripted-answers", metavar="CLARIFY_TEXT",
+                        help="answer every pause by a fixed protocol: a clarify with CLARIFY_TEXT, "
+                             "the boundary accepted, the view skipped; recorded via 'scripted'")
     parser.add_argument("--run-cap", type=float, metavar="USD",
                         help="8b: this run's spend cap (default: core.config CALLS.run_cap_usd)")
     parser.add_argument("--role-timeout", action="append", metavar="ROLE=SECONDS",
@@ -319,8 +354,14 @@ def main():
         sys.exit(check())
     if args.auto and args.question is None:
         parser.error("--auto goes with a question")
+    if args.scripted_answers is not None:
+        if args.auto or args.question is None:
+            parser.error("--scripted-answers goes with a question, and not with --auto")
+        if not args.scripted_answers.strip():
+            parser.error("--scripted-answers needs a non-empty clarify answer")
     configure = fault_configure(args.run_cap, role_timeouts)
-    sys.exit(asyncio.run(live(args.question, interactive=not args.auto, configure=configure)))
+    sys.exit(asyncio.run(live(args.question, interactive=not args.auto, configure=configure,
+                              scripted=args.scripted_answers)))
 
 
 if __name__ == "__main__":

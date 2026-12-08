@@ -30,7 +30,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from core.config import role_config
 from core.llm import call_model
 from core.trace import RunTrace
-from host.records import CAST_TEXT_FORMAT, CastOutput, CastRecord
+from host.records import CastOutput, CastRecord, cast_text_format
 from host.triage import DIMENSIONS, normalise
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -216,11 +216,13 @@ async def select_cast(trace: RunTrace, canonical_question: str, primary_archetyp
     roster = load_roster()
     input_items = build_input(canonical_question, primary_archetype, secondary_archetypes,
                               roster_input(roster))
+    text_format = cast_text_format([f.figure_id for f in roster])
     trace.annotate("host_cast_prompt_sha256", sha)
     trace.emit("host_cast_bound", "host", {
         "prompt_file": str(PROMPT.relative_to(ROOT)), "prompt_sha256": sha,
         "role_config": role_config("host").model_dump(), "max_round_trips": MAX_ROUND_TRIPS,
-        "input_items": input_items})
+        "input_items": input_items,
+        "figure_id_enum": text_format["schema"]["properties"]["selected"]["items"]["enum"]})
 
     result = await call_model(
         role="host",
@@ -230,7 +232,7 @@ async def select_cast(trace: RunTrace, canonical_question: str, primary_archetyp
         handlers={},
         trace=trace,
         max_round_trips=MAX_ROUND_TRIPS,
-        text_format=CAST_TEXT_FORMAT,
+        text_format=text_format,
     )
 
     try:

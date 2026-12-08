@@ -447,6 +447,16 @@ def check_cast_request(c, events, run_dir) -> list[str]:
         misses.append("call 3 input contains the original wording")
     if request["instructions"] != host_cast.PROMPT.read_text(encoding="utf-8"):
         misses.append("call 3 instructions are not prompts/host_cast.md")
+    # Phase 9 step 4: every figure id in call 3's schema is an enum of exactly the roster's ids
+    ids = [f.figure_id for f in host_cast.load_roster()]
+    props = request["text"]["format"]["schema"]["properties"]
+    for where, node in (("assessed", props["candidate_assessments"]["items"]["properties"]["figure_id"]),
+                        ("selected", props["selected"]["items"]),
+                        ("near miss", props["near_misses"]["items"]["properties"]["figure_id"])):
+        if node.get("enum") != ids:
+            misses.append(f"call 3 schema: {where} figure_id enum is {node.get('enum')}, not {ids}")
+    if bound.payload.get("figure_id_enum") != ids:
+        misses.append("host_cast_bound does not record the roster's ids as the enum")
     return misses
 
 

@@ -360,6 +360,27 @@ async def case_11():
     return None, misses
 
 
+async def case_12():
+    """--scripted-answers (Phase 9 step 4): every pause answered by the fixed protocol through
+    scripts.run_deliberation.scripted_pause, recorded via "scripted"; never a correction."""
+    import scripts.run_deliberation as cli
+    text = "it's hypothetical, answer the general case"
+    with contextlib.redirect_stdout(io.StringIO()):
+        events, error, run_dir, summary = await run(
+            [triage("clarify"), triage()], on_pause=partial(cli.scripted_pause, clarify_text=text))
+    misses = []
+    responses = {e.payload["kind"]: e.payload for e in of(events, "user_response")}
+    want = {"clarify": text, "correction": {"accept": True}, "view": ""}
+    check("clarify" in responses and "correction" in responses,
+          f"responses {sorted(responses)}", misses)
+    for kind, payload in responses.items():
+        check(payload["answer"] == want[kind], f"{kind} answered {payload['answer']!r}", misses)
+        check(payload["via"] == "scripted", f"{kind} via {payload['via']!r}", misses)
+    check(not of(events, "decision_delta"), "a correction was made", misses)
+    check(summary["status"] == "complete" and not error, f"status {summary['status']} {error}", misses)
+    return run_dir, misses
+
+
 CASES = [("1  clarify answered → proceed", case_1),
          ("2  clarify twice → clarification_unresolved †", case_2),
          ("3  boundary accepted → lanes", case_3),
@@ -369,7 +390,8 @@ CASES = [("1  clarify answered → proceed", case_1),
          ("7  --auto: auto_accepted; clarify ends; no view", case_7),
          ("8  endpoint: 404, 409, 409, resumes", case_8),
          ("10 J4 tripwire: asker's words pass, Host phrase trips", case_10),
-         ("11 terminal boundary: correction only after y", case_11)]
+         ("11 terminal boundary: correction only after y", case_11),
+         ("12 --scripted-answers: the protocol, via scripted", case_12)]
 
 
 async def offline() -> int:

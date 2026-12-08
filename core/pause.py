@@ -2,7 +2,8 @@
 
     run_work opens the run here at start and closes it at finish, so nothing outlives a run.
     ask_user(trace, kind, payload)  → awaiting_user … (the answer) … user_response → the answer
-    respond(run_id, kind, answer, via) → the one way to answer: the terminal, HTTP, or a probe
+    respond(run_id, kind, answer, via) → the one way to answer: the terminal, HTTP, a fixed
+    script (--scripted-answers), or a probe
 
 A live run holds at most one open slot: what was asked (`clarify`, `correction` or `view`) and a
 future for the answer. The slot is cleared in every outcome: answered, timed out, cancelled or
@@ -19,7 +20,7 @@ from core.config import PAUSE
 from core.trace import RunTrace
 
 Kind = Literal["clarify", "correction", "view"]
-Via = Literal["terminal", "http", "auto"]
+Via = Literal["terminal", "http", "auto", "scripted"]  # scripted: run_deliberation --scripted-answers
 
 
 class RunAborted(Exception):
