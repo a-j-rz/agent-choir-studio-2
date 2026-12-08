@@ -1761,6 +1761,39 @@ async def case_l2():
     return "sun_tzu, condition A", misses
 
 
+# The name stems each built figure's real Manifest gives (Phase 9 step 4): Sun Tzu's from his
+# names only; the other seven as before the change.
+IDENTITY_STEMS = {
+    "aristotle": {"aristotl"}, "carl_jung": {"carl", "jung"}, "charles_darwin": {"charl", "darwin"},
+    "frederick_douglass": {"douglass", "frederick"}, "marcus_aurelius": {"aurelius", "marcus"},
+    "plato": {"plato"}, "sun_tzu": {"sun", "sunzi", "tzu"},
+    "william_shakespeare": {"shakespear", "william"},
+}
+
+
+async def case_l3():
+    """Identity stems come from names only, and an Oracle request composed for a cast of every
+    built figure passes the guard. The live failure (20261208T120254Z-9fed): Sun Tzu's author
+    field put "the", "is" and "to" among the name stems, so the guard raised on every request.
+    Real Manifests and Marcus's real context; no model call."""
+    misses = []
+    built = sorted(IDENTITY_STEMS)
+    for fid in built:
+        got = oracle.identity_stems(oracle.load_manifest(fid), fid)
+        check(got == IDENTITY_STEMS[fid], f"{fid}: name stems {sorted(got)}", misses)
+    ctx = {**_real_load_context("marcus_aurelius"), "name_stems": oracle.cast_name_stems(built)}
+    try:
+        prepared = oracle.prepare("artificial intelligence",
+                                  "Douglass and Sun Tzu speak of the text of a machine that is "
+                                  "said to think.", ctx)
+        sent = prepared["composed"]["input"][0]["content"] + prepared["composed"]["instructions"]
+        check("[name]" in sent, "the cast's names were not redacted", misses)
+        check("the text" in sent, "an ordinary word was redacted as a name", misses)
+    except RuntimeError as error:
+        misses.append(f"the guard raised: {error}")
+    return f"{len(built)} figures", misses
+
+
 def replay_backends():
     """7b.1: search results and pages from RESEARCH_RUN, never the network."""
     from research.fetch import ReplayFetch
@@ -1861,6 +1894,7 @@ async def offline() -> int:
         await run("R11 R10 on a token-ring round 2 turn", case_r11())
         await run("L1 dated figures: filled prompts as before the slot", case_l1())
         await run("L2 undated figure: the undated line, no placeholder", case_l2())
+        await run("L3 name stems: names only; a full cast passes", case_l3())
     finally:
         restore()
         if saved_terms is None:

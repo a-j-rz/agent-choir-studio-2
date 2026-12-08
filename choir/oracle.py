@@ -156,9 +156,13 @@ def lookup(concept, compiled, senses):
 
 
 def identity_stems(manifest, figure_id) -> set[str]:
-    """Stems of the figure's name: the Manifest author and the parts of figure_id."""
-    words = f"{manifest['author']} {figure_id.replace('_', ' ')}"
-    return {stem for _, stem in analyse(words)}
+    """Stems of the figure's name: the capitalised words of the Manifest author, and the parts
+    of figure_id. Only capitalised words, because an author field may describe as well as name:
+    Sun Tzu's is "Sun Tzu (Sunzi), to whom the text is attributed", and its "the", "is" and "to"
+    made every Oracle request in a cast with him fail the guard below (Phase 9 step 4,
+    20261208T120254Z-9fed). For the seven other built figures the stems are unchanged."""
+    names = " ".join(w for w in _WORD.findall(manifest["author"]) if w[:1].isupper())
+    return {stem for _, stem in analyse(f"{names} {figure_id.replace('_', ' ')}")}
 
 
 def load_manifest(figure_id):
