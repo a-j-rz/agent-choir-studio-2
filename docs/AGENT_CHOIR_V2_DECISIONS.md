@@ -2873,6 +2873,30 @@ clones.
   is as good as one search. Nothing changed for it on one instance; if it recurs, the levers are
   more passages or a second query, not a return to the Manifest. The live test is on fresh held-out
   questions written after this freeze.
+- **O41 — The cast search, live (O40's test).** **RECORDED 2026-12-08.** Eight questions from a
+  fresh Gemini chat with no project context, told to avoid the themes already run, sealed by the
+  owner (`96d928f7…`), each run once by Claude Code with `--scripted-answers` at `4616b76`:
+  `20261208T140741Z-5da6`, `…141625Z-26d3`, `…142312Z-5f99`, `…143032Z-1332`, `…143900Z-d2a4`,
+  `…144700Z-81fd`, `…145420Z-70d0`, `…150050Z-a90f`; all complete, all token-ring, $0.320. Claude's
+  predictions sealed before the questions existed (`285f0446…`, salt
+  `a43c69b5c4d0ebcab50140c01de113ad`): 10 of 11 held; missed: Aristotle cast in at most 6 of 8 (he
+  was cast in 8, rated strong 5 times and adequate 3, never weak). *The cast moved with the
+  question:* Darwin was cast 3 times, rated strong each time on the passages returned (marriage,
+  partner choice, children's welfare), against never in O39's six runs; 7 of the 8 figures were cast
+  at least once; Sun Tzu was rated weak in all 8, none of the questions bearing on strategy or
+  conflict, so his name-stem fix (O38) is still unseen live. *The rating predicted round 1:* figures
+  rated strong grounded 19 of 19 round-1 turns, adequate 12 of 13 (one decline, Douglass on the
+  hospitality question), against O2's baseline under the Manifest-only rating (adequate 32 of 43,
+  strong 17 of 17, weak 23 of 53). No weak-rated figure was cast, so whether "weak" predicts a
+  decline is still not measured. Every cast search covered all eight figures with three passages.
+  *The limit, again (O40):* on the marriage question Plato was rated weak because his three passages
+  did not bear on it, though the reason itself names his dialogue on love; a rating grounded in one
+  search is as good as that search. *The scripted clarify answer was used once* (run 2, a request
+  for the asker's finances): the Host proceeded with the general case, as designed (K8). *The
+  Detective:* one hard finding, "volunteering" (Jung, run 4, `voluntary_associations`), not yet read
+  against the tree; three soft findings in run 5, Aristotle, Darwin and Shakespeare each calling the
+  marriage dilemma "modern", which the question never said. A figure inferring that its asker lives
+  after it may or may not be a leak; carried to the Detective's next revision with M9's list.
 
 ---
 

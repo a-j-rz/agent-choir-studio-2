@@ -1078,8 +1078,9 @@ our code each found, fixed and proven offline (`df0a8f5`, `7c725ac`, `9c92ce2`; 
 roster sat out of every run, the cast following the Host's Manifest-based rating; the tree thin
 by O11's rule. Cast steering with a search of each corpus (`72ca1eb`; O40), J6 amended, tested by
 a replay on those questions.
-Next: the cast search live on fresh held-out questions; then the third class round (O39's
-verdict), before figure 9.
+The cast search live on eight fresh held-out questions (O41): Darwin cast three times on his
+passages, 7 of 8 figures cast, strong- and adequate-rated figures grounding 31 of 32 round-1 turns.
+Next: the third class round (O39's verdict), before figure 9.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,
