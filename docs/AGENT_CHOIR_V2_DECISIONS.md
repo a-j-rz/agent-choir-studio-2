@@ -2897,6 +2897,107 @@ clones.
   against the tree; three soft findings in run 5, Aristotle, Darwin and Shakespeare each calling the
   marriage dilemma "modern", which the question never said. A figure inferring that its asker lives
   after it may or may not be a leak; carried to the Detective's next revision with M9's list.
+- **O42 — The concept normaliser on the live misses; the live slice dropped.** **RESOLVED
+  2026-12-08 (owner).** `scripts/normalise_misses.py` (`3a8a6a1`) runs O35's frozen chooser and
+  confirmer over the (figure, concept) pairs the Oracle recorded unmapped in given runs; annotation
+  only, nothing enters a run. Run once on O39's runs (`20261208T155432Z-ba11`, 15 calls, $0.002): 0
+  of 13 mapped; the chooser picked a sense twice and the confirmer rejected both. The run's final
+  event failed (a list where the event takes a dictionary), fixed in the same commit; the per-item
+  results were complete in the trace and were not re-run. *Finding:* O39's thin tree is missing
+  senses, not missing matches; Claude's earlier reading, a matching problem, was wrong, and the
+  recommendation built on it (an everyday-life stratum) was withdrawn. *Dropped (owner):* a slice
+  putting the normaliser into live runs. The tree grows by class rounds (O6).
+- **O43 — Class round 3, by figure domain.** **RESOLVED 2026-12-08 (owner, on Claude's
+  recommendation; the Build Plan's plan of the same day).** *Strata* (`e1bb98a`, rebuilt
+  `b6b8f0a`): the Library of Congress subject headings in Project Gutenberg's catalogue record of
+  every eBook a built figure's corpus is pinned to (29 records, from the rsync host, each SHA-256
+  kept), three per figure by a seeded hash, plus "Science fiction" (sh85118629). *Amended by the
+  owner after the first build, before any question:* bare names and form or genre headings dropped,
+  each listed with its reason; chronological subdivisions stripped; a heading holding a date
+  dropped. 24 strata. *Recorded:* "Political science" was selected for both Plato and Aristotle
+  (the rule dedupes within a figure, not across); the stage A selftest caught it, the owner went
+  on, and Aristotle's set was set aside from triage, the cautious direction. *Questions:* one blind
+  builder call per stratum (`20261208T164852Z-e107`, 24 calls), the split fixed before generation
+  (O34). *Coverage* (`20261208T165008Z-0c18`, 144 calls, $0.093): grow, 48 questions, 528
+  extracted terms (43 mapped, 123 near, 362 unmapped); bank, 24 questions, 221 (8, 54, 159), not
+  read. Unmapped share 69% (362/528), against 75% (649/869) in the register round's grow set
+  (O34): different questions, so a comparison of shares, not a measurement of the gap; the tree
+  is thin where the roster stands as well as in everyday life. *Triage* (O9, O12): 46 questions,
+  485 rows. Claude grouped first and sealed (salted `a49b20f8…`); a blind verifier grouped the
+  same rows (`0b327c2e…`); same bucket kind for 304 of 485. *Rule amended (owner, 2026-12-08):* a
+  group both readers have inside an existing lineage settles as a new sense there (the finer
+  grain); where one reader made a lineage and the other a sense in an existing lineage, the sense.
+  *Seeded:* 9 lineages (abolition and civil rights, prejudice and discrimination, evolution,
+  genetics, endocrinology, gender, aesthetics, rhetoric, science fiction) and 6 senses (personal
+  boundaries, psychological resilience, recommender systems, conservation biology, light and noise
+  pollution, online safety and content moderation). *Not seeded, disputed:* Claude only, Islam
+  (seeded in O44), psychological defence mechanisms, misinformation, arms control; verifier only,
+  ten groups, among them social movements, authenticity, child development and the idea of
+  progress, and four new senses; meaningful human control over weapons, placed by the two readers
+  in different lineages. Record: `claude/round3-triage.md` in the design project.
+- **O44 — The religion addendum to round 3.** **RESOLVED 2026-12-08 (owner).** Asked because Paul
+  is on the roster and a user may ask about Christianity. *Strata* (`8820bfb`): six, the topic
+  labels Pew Research Center's "How the Global Religious Landscape Changed From 2010 to 2020" (2025)
+  gives the groups it names (Buddhism, Christianity, Hinduism, Islam, Judaism, Religiously
+  Unaffiliated), the source's SHA-256 kept; the front-matter parser failed on the live file's
+  quoted keys and was fixed, with a quoted-key case shown failing by mutation. *Questions*
+  (`20261208T174703Z-fb4a`, 6 calls); *coverage* (`20261208T174731Z-7c03`, 36 calls, $0.024): grow,
+  12 questions, 101 extracted (14 mapped, 8 near, 79 unmapped); bank, 6 questions, 57 (1, 10, 46),
+  not read. *Clarification (owner):* a religion, or the name of its adherents, is a concept, not a
+  named people; places and persons are still dropped. *Triage:* Claude sealed (`7ee6052a…`); a blind
+  verifier, told the clarification, grouped the same rows (`f932ec2b…`); same bucket kind for 81 of
+  101. *Seeded:* 7 lineages, Buddhism, Hinduism, Christianity, Islam, secularism, religious
+  pluralism, LGBTQ rights, and the sense `public_opinion_and_media` public sphere. The verifier's
+  one group, "religious traditions", cannot stand as one lineage: religions coexist, and a lineage
+  is a chain of supersession (K17, O22), so each religion both readers named is its own lineage.
+  Antisemitism and Islamophobia join round 3's prejudice and discrimination. Judaism has no lineage:
+  it is older than the probe's 500 BCE extraction line; its later concept here is antisemitism.
+  *Not seeded, disputed:* reflective journaling (verifier only); four groups of one question each.
+- **O45 — Round 3's lineages: researched, verified, committed.** **RESOLVED 2026-12-08** (`8e5b335`;
+  owner, on Claude's recommendations; record in the lineages README). 16 lineages (O43's 9, O44's 7)
+  and 8 senses (O43's 6, the public sphere, and the imagined
+  `machine_intelligence.mechanical_consciousness`, Butler, *Erewhon* 1872); "AI-assisted" leaves the
+  2020 sense (O39), "volunteering" leaves the 1970 sense (O41's finding: an older word, "voluntary
+  sector" kept). Every new lineage researched in all seven traditions. *Method (O12, O36's rule):*
+  Claude's research sealed (salted `fb756257…`); one blind verifier, given the concept list and
+  the fields only; its date checks came mostly from its own knowledge, its searches returning links
+  without page text. Matched senses take the later date, the lower confidence and the overlap of
+  terms; senses and cells one reader alone proposed are left out. *Protocol extension (owner,
+  2026-12-08):* the overlap dropped 79 terms, mostly by phrasing: Claude's packet asked for
+  multi-word terms, so names such as Christian, Islam and Buddhist had no partner, and the
+  Christianity and Islam senses were left with no terms at all. A second blind reviewer judged each
+  dropped term against its sense's label and summary alone; Claude's answers sealed first (salted
+  `779918c8…`); agreement 62 of 79. A term returns only if both said yes: 52 returned; 27 stay out,
+  among them Christ, Jesus, Gospel, apostle(s), nirvana, karma, yoga, evolutionary and "struggle
+  for existence". *The rule from here:* when the overlap rule drops terms by phrasing, this pass
+  may restore them, on both-yes only. *Collisions:* the own-era block check found "gendered" (stems
+  to "gender"; Jung), "racism" and "racist" (Darwin, Douglass, through the label "Scientific
+  racism") and "Islamism" (stems to "Islam"; Darwin, Douglass, Shakespeare), the last arising only
+  after the overlap had removed "Islam", which cancelled its stem: dropped. Dropped on reading,
+  before any gate: "time travel" (*As You Like It*), "Civil Rights Act" (the Acts of 1866 and 1875,
+  which Douglass addressed), "equal opportunities", bare ethos, pathos and logos, "set
+  boundaries". The corpus gate on the owner's machine: 6 hits, "genetics" in Darwin three times
+  ("genetic"), "Protestant(s)" in Plato's *Meno* ("protest"), "sense of beauty" in Plato ("sense of
+  the beautiful") and *Othello*; "genetics" and "Protestant(s)" spelled (O18), "sense of beauty"
+  dropped; then 0 hits and 0 block hits. *Rule outcomes, accepted by the owner:* mimesis dated −335
+  (the verifier's, the *Poetics*) over −375 (Claude's, *Republic* X), so Plato (−348) lacks the
+  sense, the rule's cautious answer rather than history; Darwin's and Douglass's
+  `machine_intelligence` edge moves from the analytical engine to the imagined sense, because the
+  block shows one edge per lineage (an `imagined` flag banked). *Window:* edges gained Plato 3,
+  Aristotle 4, Marcus 7, Sun Tzu 0, Shakespeare 10, Darwin 16, Douglass 16, Jung 16; one moved (the
+  above); none lost; breach terms grow for all eight. 130 → 146 lineages. *Re-pinned:* the four
+  condition-B pins (lines added Marcus 7, Plato 3, Douglass and Darwin 17 with one removed),
+  Marcus's pack-cite fixture, and `horizon_gate`'s old-label case, which now reads Darwin's edge
+  sense from his compiled Horizon. Each guard seen failing by mutation and restored by hash. *A
+  mutation lesson:* a change to a shared lineage makes every figure's Horizon stale, so a
+  mutation recompiling one figure stops L1 at the first stale figure before it compares any
+  prompt; L1's comparison was proven only with all eight recompiled.
+- **O46 — Figure 9 is John Stuart Mill, the pilot of a per-figure build runbook.** **RESOLVED
+  2026-12-08 (owner, on Claude's recommendation).** *A plan, not a result.* Figures 9–24 are each
+  built by one batch process per figure, which stops only for what needs the owner: the edition
+  and its rights, keep-or-strip decisions about words, and the window (the Build Plan's principle
+  that each figure supplies only its true delta). Mill is built first, to make that process; the
+  rest follow it.
 
 ---
 

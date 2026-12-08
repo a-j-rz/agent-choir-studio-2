@@ -702,6 +702,18 @@ timeout that token-ring's larger inputs will press.
   on existing lineages go into the same sealed, verified batch, one sourced and widely read work
   per sense, dated by publication, labelled as imagined so the Oracle never reads it as realised.
   *Also for that tree pass:* "AI-assisted" leaves the 2020 sense (O39).
+  *Done 2026-12-08 (Decisions O43–O45; `8e5b335`),* with a religion addendum (O44) and Butler's
+  imagined sense; Verne and Wells reached the tree as science fiction's own senses, dated by the
+  blind settlement (scientific romance, 1886).
+- **An `imagined` flag on senses** (owner, 2026-12-08; Decisions O45). The own-era block shows one
+  edge per lineage, so an imagined sense can displace a realised one: Darwin's and Douglass's
+  `machine_intelligence` edge is Butler's satire, not Babbage's engine. A flag would let the block
+  prefer the latest realised sense and show the imagined one beside it. Today "imagined" lives in
+  the label alone.
+- **Round 3's one-sided senses** (Decisions O45), for the next class round: Claude only, racism
+  named (1938), stereotype (1922), sexual selection (1871), the genome (2001), Christendom,
+  mindfulness (1979); verifier only, among them human rights (1948), eugenics (1883), the sublime,
+  robots (1920), Frankenstein (1818), Sufism, sodomy laws and religious freedom as a right (1786).
 - **A late-horizon figure, as a boundary experiment** (owner, 2026-12-07), after the eight. Does a
   figure whose horizon sits inside the model's dense knowledge (death around 1970, say) leak what
   came just after it (the internet, 1969)? The hardest leakage test, because the model knows a
@@ -1080,7 +1092,12 @@ by O11's rule. Cast steering with a search of each corpus (`72ca1eb`; O40), J6 a
 a replay on those questions.
 The cast search live on eight fresh held-out questions (O41): Darwin cast three times on his
 passages, 7 of 8 figures cast, strong- and adequate-rated figures grounding 31 of 32 round-1 turns.
-Next: the third class round (O39's verdict), before figure 9.
+The third class round, by figure domain, with a religion addendum (O42–O45): the normaliser
+mapped none of the live misses, so the tree grows by class rounds (O42); 24 strata from the
+Library of Congress headings of the figures' works and six from Pew's religion report; 16
+lineages and 8 senses researched and blindly verified (`8e5b335`), 130 → 146 lineages, the corpus
+gate clean on all eight figures.
+Next: figure 9, John Stuart Mill, the pilot of a per-figure build runbook for figures 9–24 (O46).
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

@@ -347,3 +347,52 @@ Whole-tradition inheritance would have moved 18 edges across Shakespeare, Darwin
 at least 13 of them to senses those figures never held. Real transmissions are carried sense by
 sense as latin-medieval entries dated by their Latin reception (the algorism pattern); today that
 changes nothing, since algorism (1202) and the commenda (1073) are already latin-medieval senses.
+
+## Class round 3 and the religion addendum (Decisions O43–O45)
+
+**16 lineages** from round 3's grow set by figure domain (`domains/round3_results.json`) and its
+religion addendum (`religions/round3r_results.json`), triage settled 2026-12-08 by O9 with a blind
+verifier: abolition_and_civil_rights, prejudice_and_discrimination, evolution, genetics,
+endocrinology, gender, aesthetics, rhetoric, science_fiction; christianity, islam, buddhism,
+hinduism, secularism, religious_pluralism, lgbtq_rights. Each is researched in all seven
+traditions. **New senses:** `psychological_self.boundaries` (1986), `stress.resilience` (1982),
+`algorithmic_decisions.recommender_systems` (1992), `environmental_protection.conservation_biology`
+(1980) and `.light_and_noise_pollution` (1973), `internet.content_moderation` (1996),
+`public_opinion_and_media.public_sphere` (1962), and the imagined
+`machine_intelligence.mechanical_consciousness` (Butler, *Erewhon*, 1872). **Term fixes:**
+"AI-assisted" out of `machine_intelligence.large_language_models`; "volunteering" out of
+`voluntary_associations.volunteering`.
+
+**Imagined senses** carry "(imagined)" in their label: science fiction's fantastic voyage (Lucian,
+c. 160), scientific dream (Kepler, 1634), scientific romance (1886), and Butler's machines. They
+reach a figure's window like any sense; the label tells the Oracle and the reader they were never
+realised.
+
+**Method (O12, O36's rule, one extension).** Claude's research sealed (salted `fb756257…`); one
+blind verifier, given the concept list and the fields only. Matched senses take the later date, the
+lower confidence and the overlap of terms; senses and cells one reader alone proposed are left out.
+The overlap dropped 79 terms, mostly by phrasing (the packet asked for multi-word terms); a second
+blind reviewer judged each against its sense's label and summary, Claude sealed first
+(`779918c8…`): 52 returned on both-yes, 27 stay out (O45).
+
+**Left out (one reader only):** Claude: racism named (1938), stereotype (1922), sexual selection
+(1871), the genome (2001), Christendom, mindfulness (1979). Verifier: human rights (1948), the
+barbarian and the civilised, religious anti-Judaism, prejudice as an error of judgement, eugenics
+(1883), humoral regulation, de Beauvoir's womanhood (1949), gender performativity, the sublime, the
+medieval arts of letter-writing and preaching, automata, Frankenstein (1818), robots (1920), creedal
+orthodoxy, missionary and ecumenical Christianity, Islamic jurisprudence, Sufism, Buddhist
+modernism, Hindu reform, religious scepticism, religious freedom as a right (1786), same-sex love,
+sodomy laws.
+
+**Rule outcomes worth knowing.** Mimesis is dated −335 (the *Poetics*), the later of the two
+readers' dates, so Plato (−348) lacks it. Darwin's and Douglass's `machine_intelligence` edge is
+Butler's imagined sense, not the analytical engine (one edge per lineage). Christianity is dated
+50, Islam's islamic-golden-age entry 750 (the tradition's start). Bare "racism", "gendered" and
+"Islamism" are not terms: each collided with a figure's own-era block ("Scientific racism";
+"gender"; "Islam").
+
+**The gate** (all eight corpora, on the owner's machine): 6 hits. Spelled (O18): "genetics"
+(Darwin's "genetic", three hits), "Protestant" and "Protestants" (Plato's "protest"). Dropped:
+"sense of beauty" (Plato's "sense of the beautiful"; *Othello*). Dropped on reading, before the
+gate: "time travel" (*As You Like It*), "Civil Rights Act" (the Acts of 1866 and 1875), "equal
+opportunities", bare ethos, pathos and logos, "set boundaries". Then 0 hits and 0 block hits.
