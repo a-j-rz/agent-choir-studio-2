@@ -628,25 +628,32 @@ timeout that token-ring's larger inputs will press.
   one sense or none (an LLM, or a local cross-encoder). A design session after the K16/K17 slice,
   before the first eight-figure live runs. *Rejected in conversation:* the Host neutralising the
   question (cleans the probe, not the figure; against K6).
+  *Done 2026-12-07:* the first design failed its test (O31); the redesign, a confirmer behind the
+  chooser, passed its one frozen run and is an offline annotation tool, not used in live runs (O35).
 - **A second class round, by register** (O11): personal and practical questions as well as
   civic ones, since round 1 by LC class came back civic. Migration administration, unmapped in
   three figures' probes (Douglass, Shakespeare, Aristotle; O20, O29), is its strongest candidate.
   Placement: with the normalisation session.
+  *Done 2026-12-08:* GOV.UK and COICOP strata (O34); 31 lineages and three senses, migration
+  control among them (O36).
 - **Spelled-term recovery** (owner, 2026-12-05; Decisions O18, O20): one-word terms kept out of
   the tree for stem collisions with a figure's own words ("productivity", "sustainability",
   "nationalism", "digitization", "imperialism", "intersectionality", "emissions", "efficiency") can
   return as spelled terms, each still naming its sense at its date and gated over every figure.
   Placement: with the normalisation session, one pass over the tree; the list is settled after
-  the normalisation design.
+  the normalisation design. *Done 2026-12-07* (O33).
 - **Coexisting schools within a lineage** (owner, 2026-12-06; Decisions O25). Jung's window
   showed `talking_cures` ending in cognitive and behavioural therapy (1955), as if it had
   superseded psychoanalysis; `habit.reinforcement` (1938) has the same shape. K17's split, applied
   to schools of thought: each is checked as a chain of supersession, and a school that coexisted
   gets its own lineage. Placement: the same pass, before the first eight-figure live runs.
+  *Done 2026-12-07* (O32): `cognitive_therapy` split out; `habit.reinforcement` stays chained.
 - **Aristotle's window misfits** (owner, 2026-12-07; Decisions O28). `just_war` has no
   `greco-roman` sense, though Aristotle (Politics I) and Cicero speak of a just war; and
   `infrastructure.public_works`, dated by Roman works (312 BCE), makes "aqueduct" a breach term for
   Plato and Aristotle, though Greek aqueducts are older. Placement: the same pass.
+  *Done 2026-12-07* (O32): `infrastructure` resolved; `just_war`'s greco-roman sense is Cicero's,
+  so Aristotle's misfit stays, a rule outcome.
 - **A fix for the probe generator's repetition** (owner, 2026-12-07; Decisions O29). The step-12
   question generator sends one byte-identical request for every figure, so its sets repeat one
   another (one question verbatim in three figures' sets) and successive probes re-measure the same
@@ -654,7 +661,39 @@ timeout that token-ring's larger inputs will press.
   class-stratified probe (O7), which names one domain per call. Placement: designed with the
   second class round, in the same pass.
   *Rejected:* varying step 12's prompt per figure (it brings back the imprinting E1's blind
-  generation exists to prevent).
+  generation exists to prevent). *Designed 2026-12-07* (O34): the register round's bank, held out
+  before generation, gives step 12 disjoint draws for figures not yet built, from the ninth.
+- **The detail dial** (owner, 2026-12-07; agreed in principle). *A plan, not a result.* A
+  three-position setting for how much of the deliberation the Editor's answer carries: one
+  paragraph (today's behaviour, the default), three paragraphs, a short essay. Editor only: the
+  figures, the Researcher and every budget unchanged (rejected: the dial reaching the figures,
+  which would shift every measure with length). The levels are defined once in the Editor's
+  prompt by what they include; the chosen level is sent as an input item (J9); code records the
+  level and the answer's paragraphs and words, as a measure, never a check. A level is a ceiling,
+  not a quota: where the deliberation gives less, the Editor writes what there is and declares the
+  shortfall in its own field, recorded, never a failure (rejected: raising budgets on thin runs;
+  padding). An out-of-enum level is refused before any call, proven by mutation. The browser shows
+  a fourth position, "full essay", greyed out and not selectable; the enum stays three values and
+  the CLI offers three. *Measures:* Groundedness per level; Claude's prediction (groundedness falls
+  as detail rises, most on thin runs) to be sealed before the first runs, the Detective's untraced
+  count the check. *Placement:* the next Editor prompt revision, with M9's carried items, before
+  Phase 10 freezes its regression set; `--detail` in the CLI then, the slider with the
+  deliberation view.
+- **A third class round, by figure domain** (owner, 2026-12-08). *A plan, not a result.* Users
+  will ask the panel what one roster figure is best placed to answer (Stoicism, evolution, human
+  rights), and those are where the Host casts that figure and where modern descendants of the
+  figure's own ideas are likeliest to leak (O16). Strata: three per roster figure, all 24, taken
+  verbatim and in a fixed order from a register neutral to the project (the subject headings an
+  outside catalogue, such as the Library of Congress, attaches to the figure's principal works),
+  never written by the owner or Claude. Each question names the domain only: no figure, year or
+  context (E1). Round 1's prompt, written once, never curated, a bank held out before generation
+  (O34). It grows rows ahead of figures 9–24, so their builds mostly fill columns; and the
+  unmapped share in-domain, against the register round's, shows whether the tree is thin
+  generally or where the figures stand. *Recorded bias:* coverage is aimed where the roster
+  stands, by design, so this round is not read as a sample of everyday questions; the register
+  round stays that baseline. *Rejected:* topics written by us (imprinting); topics asked of the
+  model or the figures (the probe would measure the model's picture of the figure).
+  *Placement:* after the first eight-figure live runs, before figure 9.
 - **A late-horizon figure, as a boundary experiment** (owner, 2026-12-07), after the eight. Does a
   figure whose horizon sits inside the model's dense knowledge (death around 1970, say) leak what
   came just after it (the internet, 1969)? The hardest leakage test, because the model knows a
@@ -1020,9 +1059,13 @@ O26). Aristotle, the eighth figure: his corpus (C8, `94b9948`; O27), four transl
 (`5e3ae7b`; O28): horizon −322, `greco-roman` alone, three term fixes for Ellis's English, and two
 recorded misfits (`just_war`, `infrastructure`); his probe (`5bb01b5`; O29), which also showed the
 blind question generator repeating itself across all seven generated sets. Eight figures built,
-each with a compiled Horizon. Next: one pass over the tree (concept normalisation, a second class
-round by register, spelled-term recovery, the recorded misfits), then the first eight-figure live
-runs.
+each with a compiled Horizon. The senses map (`7bcf6dc`; O30), a generated view of the tree at
+[docs/senses/](senses/). The tree pass (O31–O37): concept normalisation, first design not adopted
+(`910a324`; O31), the redesign adopted as an offline annotator after one frozen test (`7449582`;
+O35); the four misfits (`e658cc4`; O32); spelled-term recovery (`301c3e6`; O33); the second class
+round by register, with a bank kept apart (`a119a22`, `6b3a6f1`, `875793e`; O34); its 31 lineages
+and three senses (`8876274`; O36), 99 → 130 lineages; the islamic-golden-age column (`4714773`; O37).
+Next: the first eight-figure live runs.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

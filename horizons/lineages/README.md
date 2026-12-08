@@ -34,6 +34,7 @@ administration (temporary and humanitarian visas, labour and family pathways, re
 agreements, planned relocation). Several extracted terms are old words given modern senses by
 the extractor (output, deployment, bias, privacy; privacy as "the right to be let alone" dates
 from 1890). Refuge and displacement, the gap in the climate question, was seeded as `refuge`.
+Migration administration was seeded by class round 2 as `migration_control` (Decisions O36).
 
 **Tea's date:** `stimulant_drinks.tea` is dated 1658 (an English source) in
 `european-early-modern`, and listed before coffee (1650). To be fixed against a source in a
@@ -223,6 +224,24 @@ non-refoulement only as a concept label, its term in plain words. Near through h
 figures (O29), so this gap partly recurs because the question does. They feed the next class
 round, by register (O11).
 
+## The tree pass: misfits and spelled terms (Decisions O32, O33)
+
+**B1, the four misfits** (`e658cc4`; Claude by O12, blind verifier, windows confirmed by the
+owner). `talking_cures`: cognitive therapy split into `cognitive_therapy`, a coexisting school, with
+no prerequisite across the cut. `habit.reinforcement` re-dated 1957 (Ferster and Skinner's
+schedules); Claude read it as superseding, the verifier as coexisting, so it stays chained (O22:
+split only where both say coexists). `just_war`: a greco-roman sense, Cicero (De officiis
+I.34–38, −44), carries "just war"; both readers found one, Claude at −330 (Aristotle, Politics I.8),
+and the rule took the later date and the narrower content, so Aristotle's misfit stays and Marcus
+gains the sense. `infrastructure.public_works`: c. −530 (Herodotus III.60, Eupalinos's tunnel and
+the Samos mole), "Aqueducts and harbours", roads dropped; Plato and Aristotle lose "aqueduct" as a
+breach term and gain an edge.
+
+**B2, spelled-term recovery** (`301c3e6`): eleven spelled terms for five senses, each matching only
+as written: nationalism; sustainability; intersectionality; digitization, digitisation; six
+tranquilliser spellings. Left out, the same word in an older sense: productivity, emissions,
+efficiency, inflation, elasticity, reinforcement; imperialism (a concept Darwin had).
+
 ## Coexisting kinds split (K16/K17 slice; Decisions O21–O22)
 
 **Inheritance.** `traditions.json` declares each tradition's parents (O21); a figure's traditions
@@ -252,7 +271,7 @@ interest-on-loans edge is the prohibition); the just price → quantity against 
 Smithian market. The audit's items and both readers' verdicts are in the design chat's workspace,
 not the repository.
 
-## Class round 2 (tree pass; Decisions O34)
+## Class round 2 (tree pass; Decisions O34, O36)
 
 **31 lineages** from the register round's grow set (`registers/round2_results.json`, triage settled
 2026-12-07 by O9 with a blind verifier): addiction, career, childcare, commuting, criminal_justice,
@@ -300,7 +319,7 @@ by the own-era block check). Dropped: "council housing" and "council houses" (Sh
 "council house"), "public housing" (Douglass's "public house"), "child-care" (Douglass's "child
 cared for"), "community organisations" (Jung's own "communities organise").
 
-## The islamic-golden-age column, level 1
+## The islamic-golden-age column, level 1 (Decisions O37)
 
 Every lineage (130) is researched in `islamic-golden-age` (Arabic-language scholarship, c. 750–1300;
 inherits greco-roman). The 99 lineages that predate class round 2 were settled on 2026-12-07 by O12

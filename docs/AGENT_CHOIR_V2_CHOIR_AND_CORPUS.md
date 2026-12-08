@@ -231,6 +231,10 @@ flowchart LR
     H --> R["Leakage reconciliation"]
 ```
 
+The whole tree can be browsed in the [senses map](senses/) (Decisions O30), generated from
+`horizons/` at every tree commit: each lineage a row against time, each sense a dot coloured by
+tradition, and any built figure's edge, beyond and unreached drawn on choice.
+
 The Horizon describes what the figure could *understand*; the corpus decides what it *thinks*. It
 maps borders, not everything the figure knew: only concepts with a modern counterpart need a
 lineage, and the tree is seeded from evidence (a coverage probe on the questions in hand) and

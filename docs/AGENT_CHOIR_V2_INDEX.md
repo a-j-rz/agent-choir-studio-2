@@ -120,7 +120,7 @@ flowchart TD
 
 ## Status
 
-*As of 2026-12-04, after Phase 8.* V2 started greenfield. **Phase 0 is complete:** the repository
+*As of 2026-12-08, during Phase 9.* V2 started greenfield. **Phase 0 is complete:** the repository
 stands up with identity hygiene verified before commit one, a FastAPI skeleton streams
 events to a vanilla page, and a live spike has proven the model → tool → model loop on
 `gpt-6-luna` through the Responses API. Its findings are recorded in the Build Plan.
@@ -153,7 +153,10 @@ spend cap stops a run without counting as a figure's failure; and four failures 
 each ending as the rules require (Decisions N1–N8).
 **Phase 9 is in progress:** cast steering handles a roster larger than four; Sun Tzu,
 Shakespeare, Jung and Aristotle are the fifth to eighth figures built, each with a compiled
-Horizon (Decisions O1–O29). Next: one pass over the tree, then the first eight-figure live runs.
+Horizon (Decisions O1–O29); one pass over the tree followed, which grew it from 98 to 130 lineages
+(O30–O37). The tree can be browsed in the [senses map](senses/): every lineage against time, each
+sense coloured by tradition, any figure's horizon drawn on choice. Next: the first eight-figure
+live runs.
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

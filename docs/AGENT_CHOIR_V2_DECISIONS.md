@@ -2654,6 +2654,132 @@ clones.
   diversity. Nothing changed; a fix is banked (owner, 2026-12-07; Build Plan). Recorded, not seeded
   (lineages README).
 
+- **O30 — The senses map.** **BUILT 2026-12-07** (`7bcf6dc`; heading fix `e658cc4`). A generated,
+  read-only view of the lineage tree at `docs/senses/`, served by GitHub Pages from `main` `/docs`
+  (live 2026-12-07; the owner confirmed it renders): every lineage as a row against time, each
+  sense a dot coloured by tradition, and a figure's horizon (edge, beyond, unreached) drawn on
+  choice. `scripts/senses_map.py` writes `docs/senses/data.json` from `horizons/` only,
+  deterministically; `--check` names a stale input or a generator change; `--selftest` checks
+  structure, never counts, and (case g, from `e658cc4`) that the page's heading and description
+  carry no hard-coded count: the heading is filled from the data at load. Mutations M1–M3 and (g)
+  each shown failing, restored by hash. Every tree commit since has regenerated `data.json`
+  (`e658cc4`, `301c3e6`, `8876274`, `4714773`). *Cost noted:* Pages serves all of `/docs`, the pack
+  included; revisit if the repo goes private.
+- **O31 — Concept normalisation, first design: not adopted.** **RECORDED 2026-12-07** (stage 1
+  `fc8c648`, stage 2 `910a324`). *Design (owner):* an offline annotation tool; bge-small
+  shortlists 8 senses; Luna (`normaliser`) chooses one or none under a strict schema, candidates
+  sorted by id with no scores; code places the choice; the model never sees figure or date.
+  *Test:* 120 held-out items (the Sun Tzu, Shakespeare, Jung and Aristotle probes and the unmapped
+  Oracle lookups; class round 1 and the earlier probes excluded because they grew the tree),
+  seeded from the prompt's hash, stratified by stem status. Key: Claude sealed (`d010fb14…`), a
+  blind verifier (`62c3c461…`), 118 of 120 agreed; the owner settled both disputes toward a sense;
+  final key `fb15ca9a…`, 20 senses and 100 none. Pass rule: precision ≥ 0.9 and none rate ≥ 0.9.
+  *Result:* shortlist recall 20 of 20; never a wrong sense where the key had one. Low effort:
+  precision 0.354 (17/48), none rate 0.690 (69/100). Medium, one variable: 0.450 (18/40), 0.780
+  (78/100). Fails both. Every miss is over-matching: of low's 31, 8 parts mapped to climate policy,
+  12 a part or instance mapped to its whole, 3 a cause to its effect, 7 the same topic, 1 clear and
+  2 marginal cases of a strict key. The near stratum (a shared stem) picked 21 at both efforts.
+  Config back at low; the 120 became a development set. *Lesson:* given a menu of plausible
+  senses, the model matches by relation, not identity; a rule it can state is not a rule it applies.
+- **O32 — The tree pass's misfits (B1).** **RESOLVED 2026-12-07** (`e658cc4`; Claude by O12,
+  sealed `85702153…`, blind verifier; windows confirmed by the owner). `talking_cures`: cognitive
+  therapy split into `cognitive_therapy` (a coexisting school; O25), no prerequisite across the
+  cut; `talking_cures` researched in `global-modern`, empty. `habit.reinforcement` dated 1957
+  (Ferster and Skinner; Claude supersedes, verifier coexists, so it stays chained by O22).
+  `just_war`: a greco-roman sense `just_war.roman` (Cicero, De officiis I.34–38, −44) carries "just
+  war"; Augustine's sense chained after it; Aristotle's "naturally just" war judged a narrower
+  content, so his misfit stays. `infrastructure.public_works`: c. −530 (Herodotus III.60),
+  "Aqueducts and harbours", roads dropped. Breach terms: Plato 630→628, Aristotle 629→627, Marcus
+  608→607; edges gained by Plato, Aristotle, Marcus and Jung; `horizon_gate --all` 0 and 0.
+  *Caught by Claude Code, missed by the brief:* a Horizon change moves `choir_probe`'s
+  filled-prompt pins as well as the pack-cite fixture (Marcus B and Plato B re-pinned).
+- **O33 — Spelled-term recovery (B2).** **RESOLVED 2026-12-07** (`301c3e6`). Eleven spelled terms
+  (O18) for five senses: nationalism; sustainability; intersectionality; digitization,
+  digitisation; six tranquilliser spellings. Gains only, no edge changes: the ancient figures and
+  Shakespeare +11, Darwin and Douglass +10, Jung +2; gate 0 and 0. *Shown:* without the spellings,
+  Marcus's "tranquillity" gives 18 gate hits (a mutation in a temporary copy through the gate's
+  `compiled=` override). *Left out:* the same word in an older sense (productivity, emissions,
+  efficiency, inflation, elasticity, reinforcement); imperialism (a concept Darwin had).
+- **O34 — The second class round, by register.** **RESOLVED 2026-12-07 (owner, on Claude's
+  recommendation).** Strata: GOV.UK's 16 browse categories and COICOP 2018's household divisions
+  01–13, verbatim from the pages (`a119a22`; page hashes recorded). Round 1's prompt unchanged,
+  three questions per stratum; one held out per stratum for a bank by a split fixed before
+  generation (seed from the strata file and the prompt; 14/4/11 hold out q1/q2/q3). The bank never
+  grows the tree: it was the redesigned normaliser's test set (O35), and is to give step 12's
+  draws for figures not yet built, the fix for the generator's repetition (O29; a plan, from the
+  ninth figure). Questions generated (`6b3a6f1`, run `20261207T174859Z-6641`). *Bug, recorded:*
+  the run body counted calls against round 1's cap, so the first coverage run stopped at 114 of
+  174 (none of its content read); fixed with case (9), re-run in full. *Claude's brief tested the
+  plan's cap, not the run's.* *Coverage* (`875793e`, run `20261207T201811Z-663d`, 174 calls,
+  $0.123): grow, 58 questions, 869 extracted terms (52 mapped, 168 near, 649 unmapped); bank, 29
+  questions, 432 (28, 81, 323). *Triage of the grow set (O9):* Claude grouped first and sealed
+  (`f76531a7…`); a blind verifier grouped the same 869 rows (`ffd1e2b1…`); same bucket kind (drop,
+  existing lineage, new concept) for 644. Settled by rule (a winner seeded only when both readers
+  have it; the coarser grain where groups nest): 31 new lineages, 3 new senses in existing
+  lineages, 4 near matches as terms. Not seeded, disputed: Claude only, sport, mortgages,
+  household technology, social services as its own lineage, online news; verifier only, 20
+  groups, among them consumer protection, media literacy, taxation, logistics and legal aid.
+  Migration administration, unmapped in three figures' probes (O20, O29), is now
+  `migration_control` (O36).
+- **O35 — Concept normalisation, redesign: frozen, then tested once.** **RECORDED 2026-12-07**
+  (`7449582`). Chooser unchanged at medium; a confirmer (`normaliser_confirm`, prompt
+  `8e3967ee…`) sees the item and the one chosen sense alone and answers yes or no; only yes is
+  accepted. Frozen before its test data existed; test on the bank only; one run; reported beside
+  the rule: the chooser's own measures and placement agreement over every compiled figure.
+  **Result** (run `20261207T211440Z-d664`, 160 calls, $0.0188; from the run's report as the owner
+  pasted it: the trace is gitignored and no results file was committed): **passes.** Bank sample
+  of 120 (seed from both prompts; key: Claude sealed `0d548591…`, blind verifier `f0fc48e9…`, 116
+  of 120 agreed, the owner settled all four disputes toward a sense; final key `ade9b0d1…`, 22
+  senses, 98 none). Accepted picks: precision 1.000 (11/11), none rate 1.000 (98/98). Beside the
+  rule: the chooser alone 0.525 (21/40) and 0.806 (79/98); shortlist recall 22/22; lineage
+  agreement 11/11; placement agreement 0.500 (88/176, every rejected true match disagreeing under
+  all eight figures). The confirmer said no to all 19 of the chooser's over-matches and to 10 of
+  its 21 right picks: recall 11 of 22. *Findings:* the menu was the cause of stage 2's
+  over-matching (shown, no longer inferred); a single-candidate check with a cautious instruction
+  trades recall for precision. *Adopted* by the frozen rule as an offline annotation tool (a named
+  sense is trusted, none is uninformative); not in live runs. n = 11 accepted picks: the precision
+  is a modest-confidence estimate. *Owner as reference:* settled all six disputes across both keys
+  toward a sense.
+- **O36 — Class round 2's lineages: researched, verified, committed.** **RESOLVED 2026-12-08**
+  (`8876274`; method O12; record in the lineages README). Each of the 31 lineages researched in
+  the six traditions the built figures carry (chinese to 400 BCE on secure sources; global-modern
+  fully to 1961, later where the rows show the modern concept). Claude's research sealed (salted
+  `5f6d0952…`, matched on reveal); one blind verifier (the settled groups and their rows, the tree,
+  the rules; not Claude's files). Agreement on sense against empty: 159 of 186 cells (74 both
+  empty, 85 both a sense); the 27 one-sided cells (verifier 24, Claude 3) left empty. Where both
+  found a sense: the later date, the narrower content, the lower confidence, terms the overlap
+  (the islamic-golden-age column's precedent, O37). 103 senses kept; new senses
+  `internet.platforms` (1995), `accessibility_and_inclusion.independent_living` (1972),
+  `energy_supply.clean_efficient` (1975); near terms on four senses ("public transport" at 1825:
+  the concept is Darwin's and Douglass's). *The gate, a read-only dry run over all eight corpora*
+  (with O37's terms): 44 hits on six terms, every one an older meaning ("repairability" 37 across
+  six figures, as "repair to"); fixed by spelling ("repairability", "homelessness", "policing";
+  "wellness" and "volunteering" earlier, from the own-era block check run locally) or by dropping
+  ("council housing" and "council houses", "public housing", "child-care", "community
+  organisations"). Each fix shown load-bearing by mutation in a temporary copy through
+  `compiled=` (twelve checks). *Window:* no edge moved or lost; edges gained Plato 12, Aristotle
+  15, Marcus 20, Sun Tzu 2, Shakespeare 21, Darwin 27, Douglass 28, Jung 29; breach terms grow for
+  all eight, none lost; `horizon_gate --all` 0 and 0. The four condition-B filled-prompt pins and
+  Marcus's pack-cite fixture re-pinned. *Rule outcomes recorded:* `migration_control.immigration_law`
+  (1882) reaches Darwin, who died that April (whole-year dates); `occupational_safety` took
+  Ramazzini (1700) over Agricola (1556), so Shakespeare has no early-modern edge there.
+- **O37 — The islamic-golden-age column.** **RESOLVED 2026-12-08** (`4714773`). *Level 1:* every
+  lineage (130) researched in `islamic-golden-age` (inherits greco-roman). The 99 older lineages
+  by O12 on 2026-12-07 (Claude sealed `6fed1397…`, one blind verifier given only the lineage files
+  and the traditions; 93 of 99 agreed on sense against empty; 6 one-sided left empty): nine new
+  senses (mudaraba, frequency analysis, mazalim, bimaristan, isnad, riba, jihad, tas'ir, tajassus)
+  and `computing.algorism` extended (953). The 31 of O36, in the same blind pass as their other
+  traditions: `drug_control.intoxicant_ban` (846), `mental_health_care.bimaristan_wards` (1184);
+  three one-sided cells left empty. No built figure carries the tradition: no edge moves, twelve
+  breach terms for each figure, none lost, no gate hit. *Level 2, decided (owner, 2026-12-07, on
+  Claude's recommendation):* no `latin-medieval ← islamic-golden-age` in `traditions.json`.
+  Whole-tradition inheritance would move 18 edges across Shakespeare, Darwin, Douglass and Jung, at
+  least 13 to senses they never held (riba, tas'ir, jihad, mazalim, isnad). Real transmissions are
+  carried sense by sense as latin-medieval entries dated by their Latin reception (the algorism
+  pattern); today that changes nothing (algorism 1202 and the commenda 1073 are latin-medieval
+  already). *Rejected:* whole-tradition inheritance (O22's coexisting-kinds problem one level up,
+  across traditions).
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)

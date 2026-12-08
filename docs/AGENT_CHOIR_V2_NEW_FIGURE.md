@@ -90,6 +90,16 @@ flowchart TD
   term collides with a word in another sense (a re-term). Where the term is one word the
   Detective needs and the collision is a different word that shares its stem or differs only in
   case, spell it rather than remove it (Decisions O18): Shakespeare's "statists" and French "ai".
+- **A Horizon change moves two kinds of pin** (Decisions O32): the pack-cite fixture's
+  `horizon_sources_sha256` and `choir_probe`'s filled-prompt pins (`FILLED_BEFORE_SLOT`; the B
+  prompts carry the own-era block). Re-pin both in the same patch; a B prompt that gains edges
+  should only gain lines.
+- **Prove each gate fix by mutation in a temporary copy,** through the gate's own `compiled=`
+  override (Decisions O33, O36): undo the fix there, recompile, and the hits must return; the
+  repository is hashed before and after.
+- **New lineages get the same dry run** (Decisions O36): a class round's terms are gated over every
+  built figure's text, read-only, before the patch; a stem as common as `repair` or `well` fires
+  in every corpus.
 - **The gate reads our own text too** (Decisions O15): the own-era block, built from labels and
   summaries written in the design chat, must carry no breach term of the figure it is shown to.
 - **Nothing compiled is committed until the gate passes** (Decisions K12): the pre-flight guard

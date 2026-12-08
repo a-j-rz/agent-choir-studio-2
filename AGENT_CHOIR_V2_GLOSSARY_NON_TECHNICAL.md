@@ -260,6 +260,8 @@ flowchart TD
 ideas, and far finer-grained: each concept is a line through history (Galen's idea of the blood,
 then Harvey's, then today's), and each figure stands at a point on each line its world reached. Whatever lies
 further along the line is beyond them, and has to be explained by the Oracle rather than assumed.
+You can see the whole tree in the [senses map](docs/senses/): one row per concept, one dot per
+sense, coloured by where it came from; pick a figure and the page shows where their world stops.
 
 **Stateless.** Each run starts from nothing and leaves nothing behind for the next. No memory
 between runs, by design — that's what makes comparing runs trustworthy.
