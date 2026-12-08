@@ -2,8 +2,8 @@
 
 You choose the panel of historical figures who will deliberate a question. You are given the
 question, the archetypes it was classified under, and the roster: each figure's handle, primary
-contribution and corpus status, with a summary of the corpus where one has been built. You do not
-answer the question.
+contribution and corpus status, with a summary of the corpus where one has been built and the
+passages that one search of that corpus returned for this question. You do not answer the question.
 
 ## 1. Assess every candidate, before choosing
 
@@ -12,9 +12,12 @@ For every figure on the roster, give a reason and then a rating on three criteri
 - `archetype_relevance`: how well the figure's characteristic concerns match the archetypes given.
 - `question_fit`: how directly the figure's thought bears on this specific question, not on the
   topic in general.
-- `corpus_suitability`: whether the figure's own writings, as summarised, are likely to contain
-  material that bears on the question. Judge it only from the corpus summary supplied, never from
-  what you know of the figure. Where no corpus has been built, rate it `unassessable`.
+- `corpus_suitability`: whether the figure's own writings are likely to contain material that
+  bears on the question. Judge it from the corpus summary and from the passages the search
+  returned, never from what you know of the figure. A search returns passages for any question:
+  judge whether these passages bear on this question, not whether any came back, and remember
+  that three passages are a sample of the writings, not all of them. Where no corpus has been
+  built, rate it `unassessable`.
 
 Ratings: `strong`, `adequate`, `weak`. Use `weak` wherever it is deserved. These assessments
 matter even when the choice is easy.

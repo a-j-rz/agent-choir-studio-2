@@ -1,7 +1,8 @@
 """Host call 3: cast assessment and selection (Topology & Steering §7; Choir & Corpus §1–2, §5).
 
 The model sees exactly three things: the canonical question, the archetypes from call 2, and the
-roster metadata (with a manifest summary where a corpus is built). Never the scores, the topology,
+roster metadata (with a manifest summary where a corpus is built, and the passages one search of
+that corpus returned for the question: J6 amended, Phase 9 step 4). Never the scores, the topology,
 the original wording or call 1's reasoning. It assesses every candidate before it selects.
 
     load prompt (forbidden terms) → load roster (built ⇔ manifest) → build input → call
@@ -23,15 +24,17 @@ from collections import Counter
 from pathlib import Path
 import hashlib
 import json
+import time
 from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from core.config import role_config
+from core.config import RETRIEVAL, role_config
 from core.llm import call_model
 from core.trace import RunTrace
 from host.records import CastOutput, CastRecord, cast_text_format
 from host.triage import DIMENSIONS, normalise
+from retrieval import hybrid, vectors
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "prompts" / "host_cast.md"
@@ -48,6 +51,9 @@ GATE_OVERRIDDEN = "host overrode the gate"  # 9S (R2): a better-rated figure was
 VIABLE = ("strong", "adequate")  # corpus_suitability ratings that count toward a viable panel
 NEAR_MISS_NOTE = "roster of four; none to miss"
 MANIFEST_FIELDS = ["included_works", "period", "genre", "audience_context"]
+# Phase 9 step 4 (J6 amended): the cast call sees, for each built figure, the top passages one
+# search of its corpus returns for the canonical question: the figures' own retrieval, no model call.
+SEARCH_PASSAGES = 3
 
 
 class HostCastInvalid(Exception):
@@ -93,8 +99,11 @@ def load_roster(path: Path = ROSTER, corpora: Path = CORPORA) -> list[RosterEntr
     return roster
 
 
-def roster_input(roster: list[RosterEntry], corpora: Path = CORPORA) -> list[dict]:
-    """What the model is told about each figure: roster fields, plus a manifest summary if built."""
+def roster_input(roster: list[RosterEntry], corpora: Path = CORPORA,
+                 search: dict | None = None) -> list[dict]:
+    """What the model is told about each figure: roster fields, plus a manifest summary if built,
+    and, given `search` (search_corpora's result), the passages a search of its corpus returned
+    for this question: locator and preview only, never an id or a rank."""
     out = []
     for f in roster:
         manifest = None
@@ -102,8 +111,38 @@ def roster_input(roster: list[RosterEntry], corpora: Path = CORPORA) -> list[dic
             m = json.loads((corpora / f.figure_id / "manifest.json").read_text(encoding="utf-8"))
             manifest = {k: m[k] for k in MANIFEST_FIELDS}
             manifest["translation_edition"] = {"translator": m["translation_edition"]["translator"]}
-        out.append({**f.model_dump(), "manifest": manifest})
+        entry = {**f.model_dump(), "manifest": manifest}
+        if search is not None and f.corpus == "built":
+            entry["passages_found_for_this_question"] = [
+                {"locator": p["locator"], "preview": p["preview"]}
+                for p in search[f.figure_id]["passages"]]
+        out.append(entry)
     return out
+
+
+def _search_all(question: str, figure_ids: list[str]) -> dict:
+    """On the embedding model's owner thread (K9): load each figure as a lane would, and run one
+    hybrid search for the question. The top SEARCH_PASSAGES merged passages, with previews."""
+    model = vectors.get_model()
+    out = {}
+    for figure_id in figure_ids:
+        started = time.perf_counter()
+        figure = hybrid.load_figure(figure_id, model, allow_build=False)
+        result = hybrid.search(figure, model, question)
+        text = {c["chunk_id"]: c["text"] for c in figure["chunks"]}
+        out[figure_id] = {
+            "ms": round((time.perf_counter() - started) * 1000, 1),
+            "passages": [{"passage_id": m["passage_id"], "locator": m["locator"],
+                          "source": m["source"],
+                          "preview": text[m["passage_id"]][:RETRIEVAL.preview_chars]}
+                         for m in result["merged"][:SEARCH_PASSAGES]]}
+    return out
+
+
+async def search_corpora(question: str, roster: list[RosterEntry]) -> dict:
+    """One search per built figure for the canonical question, before call 3. No model call."""
+    built = [f.figure_id for f in roster if f.corpus == "built"]
+    return await vectors.on_model(_search_all, question, built)
 
 
 def build_input(canonical_question: str, primary: str, secondaries: list[str],
@@ -214,8 +253,11 @@ async def select_cast(trace: RunTrace, canonical_question: str, primary_archetyp
     """Call 3. Raises (run failed) on invalid output."""
     prompt, sha = load_prompt()
     roster = load_roster()
+    search = await search_corpora(canonical_question, roster)
+    trace.emit("cast_corpus_search", "host", {
+        "query": canonical_question, "passages_per_figure": SEARCH_PASSAGES, "figures": search})
     input_items = build_input(canonical_question, primary_archetype, secondary_archetypes,
-                              roster_input(roster))
+                              roster_input(roster, search=search))
     text_format = cast_text_format([f.figure_id for f in roster])
     trace.annotate("host_cast_prompt_sha256", sha)
     trace.emit("host_cast_bound", "host", {

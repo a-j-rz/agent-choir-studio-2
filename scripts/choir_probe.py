@@ -1668,12 +1668,14 @@ PROMPTS_7B2 = {
     "editor_ring.md": "f73b1ac20f3c9350c22b0eb6011c4566b5fc3771a15def7ba8a36c62328b3a5a",
     "detective.md": "747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c",
     "host_intervention.md": "ced3812d8d0dbbb6b9b091616057d9af7b19a6d8cfe27e14a01185e0920198ae",
+    # Phase 9 step 4 (J6 amended): corpus suitability judged with one search's passages
+    "host_cast.md": "2562d255ca7700476e544614dcf53a6b90cac62a633a25f1b5ec91fef9471f10",
 }
 
 
 async def case_r9():
-    """No prompt file changed but 7b.2's five and 7c's new one: every other prompts/*.md hashes
-    as at HEAD, and those six hash as PROMPTS_7B2 pins them."""
+    """No prompt file changed but 7b.2's five, 7c's new one and Phase 9's cast prompt: every
+    other prompts/*.md hashes as at HEAD, and those seven hash as PROMPTS_7B2 pins them."""
     import subprocess
     misses, root = [], Path(__file__).resolve().parent.parent
     files = sorted((root / "prompts").glob("*.md"))
@@ -1801,6 +1803,15 @@ def replay_backends():
     return ReplaySearch(RESEARCH_RUN), ReplayFetch(RESEARCH_RUN)
 
 
+async def fake_search_corpora(question, roster):
+    """Phase 9 step 4: the cast call's corpus search, kept off the fake figures (whose loads
+    other cases count). One deterministic passage set per built figure."""
+    return {f.figure_id: {"ms": 0.0, "passages": [
+        {"passage_id": f"{f.figure_id}-p{n}", "locator": f"probe locator {n}", "source": "both",
+         "preview": f"probe passage {n}"} for n in range(1, host_cast.SEARCH_PASSAGES + 1)]}
+        for f in roster if f.corpus == "built"}
+
+
 def install_fakes():
     """Patch in the fake client, figures, Oracle context and model. Returns a restore function."""
     patches = [(llm, "_client", FAKE_CLIENT), (hybrid, "load_figure", fake_load_figure),
@@ -1811,6 +1822,7 @@ def install_fakes():
                (vectors, "get_model", lambda: MODEL),
                # C5: call 3's checks and the Horizon pre-flight read the derived four
                (host_cast, "load_roster", lambda *_, **__: list(MACHINE_FOUR)),
+               (host_cast, "search_corpora", fake_search_corpora),
                (deliberation, "load_roster", lambda *_, **__: list(MACHINE_FOUR))]
     saved = [(obj, name, getattr(obj, name)) for obj, name, _ in patches]
     for obj, name, value in patches:

@@ -102,9 +102,9 @@ def machine_four_roster(*_, **__):
     return list(MACHINE_FOUR)
 
 
-def machine_four_input(roster, real=host_cast.roster_input):
+def machine_four_input(roster, real=host_cast.roster_input, **kwargs):
     """Stands in for host_cast.roster_input with it: the real output, for MACHINE_FOUR only."""
-    return real([f for f in roster if f.figure_id in ROSTER_IDS])
+    return real([f for f in roster if f.figure_id in ROSTER_IDS], **kwargs)
 
 
 def roster_rating(figure_id):
@@ -140,6 +140,16 @@ def roster_with_unbuilt(*_, **__):
     """MACHINE_FOUR with UNBUILT marked not_built."""
     return [f.model_copy(update={"corpus": "not_built"}) if f.figure_id == UNBUILT else f
             for f in MACHINE_FOUR]
+
+
+async def fake_search_corpora(question, roster):
+    """Phase 9 step 4: the cast call's corpus search, offline. Deterministic passages per built
+    figure, worded to carry none of CAST_INPUT_FORBIDDEN."""
+    return {f.figure_id: {"ms": 0.0, "passages": [
+        {"passage_id": f"{f.figure_id}-p{n}", "locator": f"{f.figure_id} locator {n}",
+         "source": "both", "preview": f"probe passage {n} from the writings of {f.figure_id}"}
+        for n in range(1, host_cast.SEARCH_PASSAGES + 1)]}
+        for f in roster if f.corpus == "built"}
 
 
 def fake_call_model(texts: list[str], calls: list):
@@ -365,11 +375,15 @@ def roster_with_five(*_, **__):
     return [*MACHINE_FOUR, FIVE_ENTRY]
 
 
-def roster_input_with_five(roster, real=host_cast.roster_input):
+def roster_input_with_five(roster, real=host_cast.roster_input, search=None):
     """The real roster_input for the real figures; figure_five's manifest summary, which has no
-    file on disk, from FIVE_MANIFEST."""
-    real_part = real([f for f in roster if f.figure_id != FIVE])
+    file on disk, from FIVE_MANIFEST (and its searched passages, as roster_input shows them)."""
+    real_part = real([f for f in roster if f.figure_id != FIVE], search=search)
     five = [{**f.model_dump(), "manifest": FIVE_MANIFEST} for f in roster if f.figure_id == FIVE]
+    if search is not None:
+        five = [{**entry, "passages_found_for_this_question": [
+            {"locator": p["locator"], "preview": p["preview"]}
+            for p in search[FIVE]["passages"]]} for entry in five]
     return real_part + five
 
 
@@ -433,11 +447,31 @@ def check_cast_request(c, events, run_dir) -> list[str]:
     triage = next(e.payload["triage"] for e in events if e.type == "host_triage")
     classification = next(e.payload["classification"] for e in events
                           if e.type == "host_classification")
+    searched = [e for e in events if e.type == "cast_corpus_search"]
+    roster = host_cast.load_roster()
+    built = [f.figure_id for f in roster if f.corpus == "built"]
+    if len(searched) != 1 or types.index("cast_corpus_search") > types.index("host_cast_bound"):
+        return misses + [f"{len(searched)} cast_corpus_search event(s), or not before call 3"]
+    search = searched[0].payload["figures"]
+    if sorted(search) != sorted(built):
+        misses.append(f"corpus searched for {sorted(search)}, built {sorted(built)}")
+    if searched[0].payload["query"] != triage["canonical_question"]:
+        misses.append("the corpus search's query is not the canonical question")
     expected = host_cast.build_input(
         triage["canonical_question"], classification["primary_archetype"],
-        classification["secondary_archetypes"], host_cast.roster_input(host_cast.load_roster()))
+        classification["secondary_archetypes"], host_cast.roster_input(roster, search=search))
     if request["input"] != expected:
-        misses.append("call 3 input is not exactly question + archetypes + roster")
+        misses.append("call 3 input is not exactly question + archetypes + roster + passages")
+    sent = json.loads(request["input"][1]["content"])
+    for entry in sent:
+        if entry["corpus"] == "built":
+            shown = entry.get("passages_found_for_this_question")
+            want = [{"locator": p["locator"], "preview": p["preview"]}
+                    for p in search[entry["figure_id"]]["passages"]]
+            if shown != want or len(want) != host_cast.SEARCH_PASSAGES:
+                misses.append(f"{entry['figure_id']}: passages shown {shown}")
+        elif "passages_found_for_this_question" in entry:
+            misses.append(f"{entry['figure_id']}: passages shown for a corpus not built")
     text = normalise(json.dumps(request["input"], ensure_ascii=False))
     canonical = normalise(triage["canonical_question"])  # its own words are allowed through
     hits = [w for w in CAST_INPUT_FORBIDDEN if normalise(w) in text and normalise(w) not in canonical]
@@ -580,6 +614,8 @@ async def offline() -> int:
             host_run_module.research = canned_research  # 7b.1: never the live Researcher here
             host_run_module.research_backends = lambda: (None, None)
             real_roster, real_roster_input = host_cast.load_roster, host_cast.roster_input
+            real_search = host_cast.search_corpora
+            host_cast.search_corpora = fake_search_corpora
             # through the checks: they rebuild call 3's input. roster=None: the derived four (C5).
             host_cast.load_roster = c["roster"] or machine_four_roster
             host_cast.roster_input = c["roster_input"] or (
@@ -598,6 +634,7 @@ async def offline() -> int:
                 misses = check_case(c, events, summary, calls, TRACES_DIR / run_id)
             finally:
                 host_cast.load_roster, host_cast.roster_input = real_roster, real_roster_input
+                host_cast.search_corpora = real_search
             if error:
                 print(f"run failed: {error}")
             ann = summary["annotations"]

@@ -40,7 +40,8 @@ from core import pause
 from core.events import Event
 from core.runner import relay
 from core.trace import TRACES_DIR
-from host.cast import load_roster, roster_input
+from host.cast import SEARCH_PASSAGES, load_roster, roster_input
+from host.cast import _search_all as cast_search_all
 from host.records import cast_text_format
 from retrieval import hybrid, vectors
 from retrieval.tools import my_works
@@ -68,6 +69,9 @@ def line(event: Event) -> str:
     else:
         d = json.dumps(p, ensure_ascii=False)[:200]
     return f"#{event.seq:<3} {event.type:<22} {event.role:<7} {d}"
+
+
+CHECK_QUERY = "What makes a life go well?"  # --check's corpus search; any question will do
 
 
 def built_figures() -> list[str]:
@@ -102,7 +106,8 @@ def prepare() -> int:
 
 def check() -> int:
     """Would a run load every figure? The Horizon pre-flight, each lane's load, what list_my_works
-    reads from each Manifest, and the cast call's roster input and schema. No model calls."""
+    reads from each Manifest, and the cast call's roster input, schema and corpus search. No
+    model calls."""
     problems = []
     try:
         horizon_preflight()
@@ -126,6 +131,12 @@ def check() -> int:
         roster = load_roster()
         roster_input(roster)  # what the Host's cast call (call 3) is given about the roster
         cast_text_format([f.figure_id for f in roster])  # and the schema it must answer in
+        # and the corpus search it makes first (Phase 9 step 4), on the real corpora
+        found = cast_search_all(CHECK_QUERY, [f.figure_id for f in roster if f.corpus == "built"])
+        short = [fid for fid, r in found.items()
+                 if len(r["passages"]) != SEARCH_PASSAGES or not all(p["preview"] for p in r["passages"])]
+        if short:
+            problems.append(f"cast corpus search: too few passages for {short}")
     except Exception as error:  # noqa: BLE001
         problems.append(f"cast input: {type(error).__name__}: {error}")
     for problem in problems:
