@@ -9,7 +9,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "chinese"
+    "chinese",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -49,6 +50,11 @@
           "tradition": "latin-medieval",
           "from": 1202,
           "precision": "exact"
+        },
+        {
+          "tradition": "islamic-golden-age",
+          "from": 953,
+          "precision": "exact"
         }
       ],
       "prerequisites": [
@@ -66,6 +72,10 @@
         {
           "citation": "Leonardo of Pisa, Liber Abaci (1202)",
           "note": "Hindu-Arabic numerals and algorism in Latin Europe."
+        },
+        {
+          "citation": "al-Uqlidisi, Kitab al-Fusul fi al-Hisab al-Hindi (Damascus, 341 AH / 952–3); tr. A. S. Saidan, The Arithmetic of al-Uqlidisi (1978)",
+          "note": "Earliest extant Arabic arithmetic; Part IV adapts Indian reckoning from the dust board to ink and paper."
         }
       ],
       "confidence": "high"

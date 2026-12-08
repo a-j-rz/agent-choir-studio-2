@@ -8322,6 +8322,17 @@
     },
     {
       "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "bimaristan"
+      ],
+      "terms": [
+        "bimaristan"
+      ]
+    },
+    {
+      "lineages": [
         "internet"
       ],
       "stems": [
@@ -9456,6 +9467,18 @@
     },
     {
       "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "frequenc",
+        "analysi"
+      ],
+      "terms": [
+        "frequency analysis"
+      ]
+    },
+    {
+      "lineages": [
         "privacy"
       ],
       "stems": [
@@ -9860,6 +9883,28 @@
     },
     {
       "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "isnad"
+      ],
+      "terms": [
+        "isnad"
+      ]
+    },
+    {
+      "lineages": [
+        "just_war"
+      ],
+      "stems": [
+        "jihad"
+      ],
+      "terms": [
+        "jihad"
+      ]
+    },
+    {
+      "lineages": [
         "hiring"
       ],
       "stems": [
@@ -10066,6 +10111,17 @@
     },
     {
       "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "maristan"
+      ],
+      "terms": [
+        "maristan"
+      ]
+    },
+    {
+      "lineages": [
         "electronic_surveillance"
       ],
       "stems": [
@@ -10074,6 +10130,17 @@
       ],
       "terms": [
         "mass surveillance"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "mazalim"
+      ],
+      "terms": [
+        "mazalim"
       ]
     },
     {
@@ -10183,6 +10250,28 @@
       ],
       "terms": [
         "mobile phone"
+      ]
+    },
+    {
+      "lineages": [
+        "business_duties"
+      ],
+      "stems": [
+        "mudaraba"
+      ],
+      "terms": [
+        "mudaraba"
+      ]
+    },
+    {
+      "lineages": [
+        "business_duties"
+      ],
+      "stems": [
+        "mudarabah"
+      ],
+      "terms": [
+        "mudarabah"
       ]
     },
     {
@@ -10640,6 +10729,17 @@
     },
     {
       "lineages": [
+        "business_duties"
+      ],
+      "stems": [
+        "qirad"
+      ],
+      "terms": [
+        "qirad"
+      ]
+    },
+    {
+      "lineages": [
         "accessibility_and_inclusion"
       ],
       "stems": [
@@ -10878,6 +10978,17 @@
       ],
       "terms": [
         "retirement security"
+      ]
+    },
+    {
+      "lineages": [
+        "interest_on_loans"
+      ],
+      "stems": [
+        "riba"
+      ],
+      "terms": [
+        "riba"
       ]
     },
     {
@@ -11342,6 +11453,17 @@
     },
     {
       "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "tajassus"
+      ],
+      "terms": [
+        "tajassus"
+      ]
+    },
+    {
+      "lineages": [
         "hiring"
       ],
       "stems": [
@@ -11350,6 +11472,17 @@
       ],
       "terms": [
         "targeted outreach"
+      ]
+    },
+    {
+      "lineages": [
+        "price_controls"
+      ],
+      "stems": [
+        "tas'ir"
+      ],
+      "terms": [
+        "tas'ir"
       ]
     },
     {
@@ -11887,6 +12020,7 @@
     "bike rentals",
     "bike-share",
     "bill assistance",
+    "bimaristan",
     "broadband",
     "brownfield",
     "brownfield land",
@@ -11990,6 +12124,7 @@
     "food security",
     "food waste",
     "freedom of information act",
+    "frequency analysis",
     "gdpr",
     "generative ai",
     "gig economy",
@@ -12028,6 +12163,8 @@
     "internet",
     "interpretation services",
     "intersectionality",
+    "isnad",
+    "jihad",
     "job-related criteria",
     "language access",
     "language barrier",
@@ -12046,7 +12183,9 @@
     "llms",
     "loss and damage",
     "malware",
+    "maristan",
     "mass surveillance",
+    "mazalim",
     "mental health condition",
     "mental health professional",
     "meta-analysis",
@@ -12056,6 +12195,8 @@
     "minimally processed",
     "minimum payments",
     "mobile phone",
+    "mudaraba",
+    "mudarabah",
     "multitasking",
     "naloxone",
     "needle exchange",
@@ -12095,6 +12236,7 @@
     "prozac",
     "ptsd",
     "push notification",
+    "qirad",
     "reasonable accommodation",
     "recognition of prior learning",
     "recommendation algorithm",
@@ -12116,6 +12258,7 @@
     "retirement saving",
     "retirement savings",
     "retirement security",
+    "riba",
     "ride-hailing",
     "rideshare",
     "right to be forgotten",
@@ -12155,7 +12298,9 @@
     "sustainable tourism",
     "syringe services",
     "systematic review",
+    "tajassus",
     "targeted outreach",
+    "tas'ir",
     "tech companies",
     "technology assessment",
     "telecommuting",
@@ -12456,11 +12601,28 @@
         "via": "tradition"
       },
       "beyond": [],
-      "breach_markers": [],
+      "breach_markers": [
+        "the investor bears loss of capital; the agent bears loss of labour",
+        "profit is divided by an agreed share, never a fixed sum"
+      ],
       "label": "The duties of a business",
       "lcc_class": "H",
       "lineage_id": "business_duties",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Mudaraba: capital entrusted to a trading agent",
+          "markers": [
+            "the investor bears loss of capital; the agent bears loss of labour",
+            "profit is divided by an agreed share, never a fixed sum"
+          ],
+          "sense_id": "business_duties.mudaraba",
+          "terms": [
+            "mudaraba",
+            "mudarabah",
+            "qirad"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -12832,6 +12994,7 @@
         }
       ],
       "breach_markers": [
+        "counting letters breaks a substitution cipher",
         "someone can break into a computer from outside",
         "software itself can be the attacker",
         "war can be waged through networks"
@@ -12839,7 +13002,18 @@
       "label": "Securing information",
       "lcc_class": "U",
       "lineage_id": "cyber_security",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Breaking ciphers by letter frequency",
+          "markers": [
+            "counting letters breaks a substitution cipher"
+          ],
+          "sense_id": "cyber_security.frequency_analysis",
+          "terms": [
+            "frequency analysis"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -13054,6 +13228,7 @@
       ],
       "breach_markers": [
         "the ruler controls who may drink, and when",
+        "whatever intoxicates is forbidden",
         "cigarette packets carry warnings by law",
         "the aim is fewer deaths, not fewer users"
       ],
@@ -13067,6 +13242,14 @@
             "the ruler controls who may drink, and when"
           ],
           "sense_id": "drug_control.drinking_ban",
+          "terms": []
+        },
+        {
+          "label": "Every intoxicant forbidden",
+          "markers": [
+            "whatever intoxicates is forbidden"
+          ],
+          "sense_id": "drug_control.intoxicant_ban",
           "terms": []
         }
       ],
@@ -13484,12 +13667,24 @@
         }
       ],
       "breach_markers": [
+        "anyone may complain against an official to the ruler's tribunal",
         "openness is the default; oversight is independent"
       ],
       "label": "Holding power to account",
       "lcc_class": "J",
       "lineage_id": "government_accountability",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "The court of grievances (mazalim)",
+          "markers": [
+            "anyone may complain against an official to the ruler's tribunal"
+          ],
+          "sense_id": "government_accountability.mazalim",
+          "terms": [
+            "mazalim"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -13513,11 +13708,25 @@
         "via": "tradition"
       },
       "beyond": [],
-      "breach_markers": [],
+      "breach_markers": [
+        "physicians, not only carers, staff the house"
+      ],
       "label": "Organised health care",
       "lcc_class": "R",
       "lineage_id": "health_care_systems",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "The bimaristan: a hospital of physicians",
+          "markers": [
+            "physicians, not only carers, staff the house"
+          ],
+          "sense_id": "health_care_systems.bimaristan",
+          "terms": [
+            "bimaristan",
+            "maristan"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -13593,11 +13802,24 @@
         "via": "tradition"
       },
       "beyond": [],
-      "breach_markers": [],
+      "breach_markers": [
+        "a report is only as good as the men who carried it"
+      ],
       "label": "Historical method",
       "lcc_class": "D",
       "lineage_id": "historical_method",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Judging reports by their chain of transmitters",
+          "markers": [
+            "a report is only as good as the men who carried it"
+          ],
+          "sense_id": "historical_method.isnad",
+          "terms": [
+            "isnad"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -13741,11 +13963,24 @@
         "via": "tradition"
       },
       "beyond": [],
-      "breach_markers": [],
+      "breach_markers": [
+        "any stipulated increase on a loan is forbidden to all believers"
+      ],
       "label": "Interest on loans",
       "lcc_class": "H",
       "lineage_id": "interest_on_loans",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Riba: any increase on a loan forbidden",
+          "markers": [
+            "any stipulated increase on a loan is forbidden to all believers"
+          ],
+          "sense_id": "interest_on_loans.riba",
+          "terms": [
+            "riba"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -13834,11 +14069,26 @@
         "via": "tradition"
       },
       "beyond": [],
-      "breach_markers": [],
+      "breach_markers": [
+        "the enemy must first be invited",
+        "war is waged under the imam's authority"
+      ],
       "label": "Just war",
       "lcc_class": "U",
       "lineage_id": "just_war",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Jihad as the jurists' lawful war",
+          "markers": [
+            "the enemy must first be invited",
+            "war is waged under the imam's authority"
+          ],
+          "sense_id": "just_war.jihad",
+          "terms": [
+            "jihad"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -14010,11 +14260,22 @@
         "via": "tradition"
       },
       "beyond": [],
-      "breach_markers": [],
+      "breach_markers": [
+        "the mad have a ward in the hospital"
+      ],
       "label": "Mental health care",
       "lcc_class": "R",
       "lineage_id": "mental_health_care",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Hospital wards for the insane",
+          "markers": [
+            "the mad have a ward in the hospital"
+          ],
+          "sense_id": "mental_health_care.bimaristan_wards",
+          "terms": []
+        }
+      ],
       "wikidata": null
     },
     {
@@ -14332,11 +14593,24 @@
         "via": "tradition"
       },
       "beyond": [],
-      "breach_markers": [],
+      "breach_markers": [
+        "prices are not the ruler's to set"
+      ],
       "label": "Price controls",
       "lcc_class": "H",
       "lineage_id": "price_controls",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "No fixing of prices",
+          "markers": [
+            "prices are not the ruler's to set"
+          ],
+          "sense_id": "price_controls.tasir",
+          "terms": [
+            "tas'ir"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -14376,13 +14650,25 @@
         }
       ],
       "breach_markers": [
+        "only a manifest wrong may be corrected; hidden ones are left alone",
         "organisations must protect the personal data they hold",
         "a person can demand to see and erase the data held on them"
       ],
       "label": "Privacy",
       "lcc_class": "J",
       "lineage_id": "privacy",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "No spying into the house",
+          "markers": [
+            "only a manifest wrong may be corrected; hidden ones are left alone"
+          ],
+          "sense_id": "privacy.tajassus",
+          "terms": [
+            "tajassus"
+          ]
+        }
+      ],
       "wikidata": null
     },
     {
@@ -15339,5 +15625,5 @@
   ],
   "oracle_epoch": "An educated person in Switzerland around 1961.",
   "schema_version": "3",
-  "sources_sha256": "4f2972747b522ecdbcb5b3dedb6133c851b2eb850b2cc125c8cc3bd60af8b29d"
+  "sources_sha256": "6b7580e21d5482e6a9c5adfbf77535417ce41c8db8a1d64af9d3fdb483089a6d"
 }

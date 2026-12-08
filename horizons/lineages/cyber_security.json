@@ -9,7 +9,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "chinese"
+    "chinese",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -39,6 +40,41 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "available_in": [
+        {
+          "from": 870,
+          "precision": "circa",
+          "tradition": "islamic-golden-age"
+        }
+      ],
+      "confidence": "high",
+      "hazards": [
+        "'Cryptanalysis' as a field name is modern; do not extend this sense to machine or mathematical codebreaking."
+      ],
+      "label": "Breaking ciphers by letter frequency",
+      "markers": [
+        "counting letters breaks a substitution cipher"
+      ],
+      "prerequisites": [
+        "cyber_security.cipher"
+      ],
+      "sense_id": "cyber_security.frequency_analysis",
+      "sources": [
+        {
+          "citation": "al-Kindi (d. c. 873), Risala fi Istikhraj al-Mu'amma, MS Süleymaniye; ed. and tr. Mrayati, Meer Alam and al-Tayyan, Arabic Origins of Cryptology vol. 1 (2003)",
+          "note": "Counts letters over a sample text and sets out frequency-based decipherment."
+        },
+        {
+          "citation": "Ibn 'Adlan (1187–1268), al-Mu'allaf lil-Malik al-Ashraf",
+          "note": "Later development within the tradition: frequency classes, digrams."
+        }
+      ],
+      "summary": "A secret message can be read without its key by counting how often each sign occurs and matching the commonest signs to the commonest letters of the language.",
+      "terms": [
+        "frequency analysis"
+      ]
     },
     {
       "sense_id": "cyber_security.computer_security",

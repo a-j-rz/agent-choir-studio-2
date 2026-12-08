@@ -9,7 +9,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "chinese"
+    "chinese",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -74,6 +75,36 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "available_in": [
+        {
+          "from": 805,
+          "precision": "circa",
+          "tradition": "islamic-golden-age"
+        }
+      ],
+      "confidence": "medium",
+      "hazards": [
+        "The jurists' law of war, not later or modern uses of the word."
+      ],
+      "label": "Jihad as the jurists' lawful war",
+      "markers": [
+        "the enemy must first be invited",
+        "war is waged under the imam's authority"
+      ],
+      "prerequisites": [],
+      "sense_id": "just_war.jihad",
+      "sources": [
+        {
+          "citation": "al-Shaybani (d. 805), al-Siyar (in Kitab al-Asl); tr. M. Khadduri, The Islamic Law of Nations: Shaybani's Siyar (1966)",
+          "note": "Conditions of lawful war, the invitation, and the imam's authority."
+        }
+      ],
+      "summary": "War against unbelievers is lawful, and a duty on the community, when led by the imam after the enemy has been invited to accept Islam or to pay tribute and has refused.",
+      "terms": [
+        "jihad"
+      ]
     },
     {
       "sense_id": "just_war.charter",

@@ -2297,6 +2297,17 @@
     },
     {
       "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "bimaristan"
+      ],
+      "terms": [
+        "bimaristan"
+      ]
+    },
+    {
+      "lineages": [
         "ecology"
       ],
       "stems": [
@@ -4819,6 +4830,18 @@
     },
     {
       "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "frequenc",
+        "analysi"
+      ],
+      "terms": [
+        "frequency analysis"
+      ]
+    },
+    {
+      "lineages": [
         "mutual_aid"
       ],
       "stems": [
@@ -5953,6 +5976,17 @@
     },
     {
       "lineages": [
+        "historical_method"
+      ],
+      "stems": [
+        "isnad"
+      ],
+      "terms": [
+        "isnad"
+      ]
+    },
+    {
+      "lineages": [
         "rights"
       ],
       "stems": [
@@ -5961,6 +5995,17 @@
       ],
       "terms": [
         "ius naturale"
+      ]
+    },
+    {
+      "lineages": [
+        "just_war"
+      ],
+      "stems": [
+        "jihad"
+      ],
+      "terms": [
+        "jihad"
       ]
     },
     {
@@ -6544,6 +6589,17 @@
     },
     {
       "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "maristan"
+      ],
+      "terms": [
+        "maristan"
+      ]
+    },
+    {
+      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -6637,6 +6693,17 @@
       ],
       "terms": [
         "maximum prices"
+      ]
+    },
+    {
+      "lineages": [
+        "government_accountability"
+      ],
+      "stems": [
+        "mazalim"
+      ],
+      "terms": [
+        "mazalim"
       ]
     },
     {
@@ -6976,6 +7043,28 @@
       "terms": [
         "motorist",
         "motorists"
+      ]
+    },
+    {
+      "lineages": [
+        "business_duties"
+      ],
+      "stems": [
+        "mudaraba"
+      ],
+      "terms": [
+        "mudaraba"
+      ]
+    },
+    {
+      "lineages": [
+        "business_duties"
+      ],
+      "stems": [
+        "mudarabah"
+      ],
+      "terms": [
+        "mudarabah"
       ]
     },
     {
@@ -8691,6 +8780,17 @@
     },
     {
       "lineages": [
+        "business_duties"
+      ],
+      "stems": [
+        "qirad"
+      ],
+      "terms": [
+        "qirad"
+      ]
+    },
+    {
+      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -9199,6 +9299,17 @@
       ],
       "terms": [
         "reward schedule"
+      ]
+    },
+    {
+      "lineages": [
+        "interest_on_loans"
+      ],
+      "stems": [
+        "riba"
+      ],
+      "terms": [
+        "riba"
       ]
     },
     {
@@ -10625,6 +10736,17 @@
     },
     {
       "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "tajassus"
+      ],
+      "terms": [
+        "tajassus"
+      ]
+    },
+    {
+      "lineages": [
         "talking_cures"
       ],
       "stems": [
@@ -10645,6 +10767,17 @@
       ],
       "terms": [
         "targeted outreach"
+      ]
+    },
+    {
+      "lineages": [
+        "price_controls"
+      ],
+      "stems": [
+        "tas'ir"
+      ],
+      "terms": [
+        "tas'ir"
       ]
     },
     {
@@ -11943,6 +12076,7 @@
     "bill assistance",
     "bill of rights",
     "bills of mortality",
+    "bimaristan",
     "biodiversity",
     "border control",
     "broadband",
@@ -12172,6 +12306,7 @@
     "freedom of information",
     "freedom of information act",
     "freedom of the press",
+    "frequency analysis",
     "friendly society",
     "friendly visiting",
     "friendly visitor",
@@ -12275,7 +12410,9 @@
     "interpretation services",
     "intersectionality",
     "investor",
+    "isnad",
     "ius naturale",
+    "jihad",
     "job design",
     "job market",
     "job-related criteria",
@@ -12328,6 +12465,7 @@
     "malware",
     "manhood suffrage",
     "marginal utility",
+    "maristan",
     "market power",
     "mass media",
     "mass surveillance",
@@ -12336,6 +12474,7 @@
     "mass-energy equivalence",
     "master craftsman",
     "maximum prices",
+    "mazalim",
     "means-tested",
     "media framing",
     "media literacy",
@@ -12367,6 +12506,8 @@
     "motorcar",
     "motorist",
     "motorists",
+    "mudaraba",
+    "mudarabah",
     "multitasking",
     "mutual-aid network",
     "mutually assured destruction",
@@ -12519,6 +12660,7 @@
     "punch card",
     "punched card",
     "push notification",
+    "qirad",
     "quantity and vent",
     "race science",
     "races of mankind",
@@ -12565,6 +12707,7 @@
     "retirement savings",
     "retirement security",
     "reward schedule",
+    "riba",
     "ride-hailing",
     "rideshare",
     "right to be forgotten",
@@ -12691,8 +12834,10 @@
     "systematic review",
     "tableau économique",
     "tabulating machine",
+    "tajassus",
     "talking cure",
     "targeted outreach",
+    "tas'ir",
     "tax credit",
     "taxi",
     "taxicab",
@@ -13274,6 +13419,20 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Mudaraba: capital entrusted to a trading agent",
+          "markers": [
+            "the investor bears loss of capital; the agent bears loss of labour",
+            "profit is divided by an agreed share, never a fixed sum"
+          ],
+          "sense_id": "business_duties.mudaraba",
+          "terms": [
+            "mudaraba",
+            "mudarabah",
+            "qirad"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "The commenda: a sleeping partner's limited stake",
           "markers": [
             "an investor risks only what he puts into the venture",
@@ -13286,7 +13445,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "The limited-liability company",
           "markers": [
             "a company is a legal person whose owners' liability is limited"
@@ -13298,7 +13457,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Corporate social responsibility",
           "markers": [
             "a company owes duties to workers, customers and the community beyond its owners"
@@ -13312,6 +13471,8 @@
         }
       ],
       "breach_markers": [
+        "the investor bears loss of capital; the agent bears loss of labour",
+        "profit is divided by an agreed share, never a fixed sum",
         "an investor risks only what he puts into the venture",
         "the travelling partner manages; profits are split by agreed shares",
         "a company is a legal person whose owners' liability is limited",
@@ -13954,6 +14115,17 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Breaking ciphers by letter frequency",
+          "markers": [
+            "counting letters breaks a substitution cipher"
+          ],
+          "sense_id": "cyber_security.frequency_analysis",
+          "terms": [
+            "frequency analysis"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "Computer security",
           "markers": [
             "someone can break into a computer from outside"
@@ -13966,7 +14138,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Malicious software",
           "markers": [
             "software itself can be the attacker"
@@ -13979,7 +14151,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Cyber conflict",
           "markers": [
             "war can be waged through networks"
@@ -13996,6 +14168,7 @@
         }
       ],
       "breach_markers": [
+        "counting letters breaks a substitution cipher",
         "someone can break into a computer from outside",
         "software itself can be the attacker",
         "war can be waged through networks"
@@ -14240,6 +14413,15 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Every intoxicant forbidden",
+          "markers": [
+            "whatever intoxicates is forbidden"
+          ],
+          "sense_id": "drug_control.intoxicant_ban",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Tobacco condemned and taxed",
           "markers": [
             "the state taxes a drug to discourage it"
@@ -14250,7 +14432,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Poisons and opium sold only by pharmacists",
           "markers": [
             "dangerous drugs are sold only by licensed hands"
@@ -14261,7 +14443,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "International control of narcotics",
           "markers": [
             "some drugs are legal only on prescription; the rest are contraband"
@@ -14276,7 +14458,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "Tobacco control",
           "markers": [
             "cigarette packets carry warnings by law"
@@ -14290,7 +14472,7 @@
           ]
         },
         {
-          "bridge_distance": 5,
+          "bridge_distance": 6,
           "label": "Harm reduction",
           "markers": [
             "the aim is fewer deaths, not fewer users"
@@ -14310,6 +14492,7 @@
       ],
       "breach_markers": [
         "the ruler controls who may drink, and when",
+        "whatever intoxicates is forbidden",
         "the state taxes a drug to discourage it",
         "dangerous drugs are sold only by licensed hands",
         "some drugs are legal only on prescription; the rest are contraband",
@@ -15015,6 +15198,17 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The court of grievances (mazalim)",
+          "markers": [
+            "anyone may complain against an official to the ruler's tribunal"
+          ],
+          "sense_id": "government_accountability.mazalim",
+          "terms": [
+            "mazalim"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "Open records and the ombudsman",
           "markers": [
             "the people may see what government does"
@@ -15026,7 +15220,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Transparency and independent oversight",
           "markers": [
             "openness is the default; oversight is independent"
@@ -15043,6 +15237,7 @@
         }
       ],
       "breach_markers": [
+        "anyone may complain against an official to the ruler's tribunal",
         "the people may see what government does",
         "openness is the default; oversight is independent"
       ],
@@ -15132,6 +15327,18 @@
         },
         {
           "bridge_distance": 2,
+          "label": "The bimaristan: a hospital of physicians",
+          "markers": [
+            "physicians, not only carers, staff the house"
+          ],
+          "sense_id": "health_care_systems.bimaristan",
+          "terms": [
+            "bimaristan",
+            "maristan"
+          ]
+        },
+        {
+          "bridge_distance": 3,
           "label": "Public health",
           "markers": [
             "health is a matter for government"
@@ -15144,7 +15351,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Health systems for all",
           "markers": [
             "everyone is entitled to health care"
@@ -15161,6 +15368,7 @@
       ],
       "breach_markers": [
         "the sick are cared for in an institution",
+        "physicians, not only carers, staff the house",
         "health is a matter for government",
         "everyone is entitled to health care"
       ],
@@ -15299,6 +15507,17 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Judging reports by their chain of transmitters",
+          "markers": [
+            "a report is only as good as the men who carried it"
+          ],
+          "sense_id": "historical_method.isnad",
+          "terms": [
+            "isnad"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "Criticism of documents",
           "markers": [
             "a charter's script and form reveal forgery"
@@ -15311,7 +15530,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Source-critical history and archaeology",
           "markers": [
             "history rests on primary sources and material evidence"
@@ -15325,7 +15544,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Oral and social history",
           "markers": [
             "ordinary voices are historical evidence"
@@ -15339,6 +15558,7 @@
         }
       ],
       "breach_markers": [
+        "a report is only as good as the men who carried it",
         "a charter's script and form reveal forgery",
         "history rests on primary sources and material evidence",
         "ordinary voices are historical evidence"
@@ -15680,10 +15900,22 @@
           "terms": [
             "sin of usury"
           ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Riba: any increase on a loan forbidden",
+          "markers": [
+            "any stipulated increase on a loan is forbidden to all believers"
+          ],
+          "sense_id": "interest_on_loans.riba",
+          "terms": [
+            "riba"
+          ]
         }
       ],
       "breach_markers": [
-        "lending at interest is a sin"
+        "lending at interest is a sin",
+        "any stipulated increase on a loan is forbidden to all believers"
       ],
       "label": "Interest on loans",
       "lcc_class": "H",
@@ -15788,6 +16020,18 @@
         },
         {
           "bridge_distance": 2,
+          "label": "Jihad as the jurists' lawful war",
+          "markers": [
+            "the enemy must first be invited",
+            "war is waged under the imam's authority"
+          ],
+          "sense_id": "just_war.jihad",
+          "terms": [
+            "jihad"
+          ]
+        },
+        {
+          "bridge_distance": 3,
           "label": "War outlawed save in self-defence",
           "markers": [
             "the use of force between states is unlawful except in self-defence"
@@ -15802,6 +16046,8 @@
       ],
       "breach_markers": [
         "war needs a just cause",
+        "the enemy must first be invited",
+        "war is waged under the imam's authority",
         "the use of force between states is unlawful except in self-defence"
       ],
       "label": "Just war",
@@ -16142,6 +16388,15 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Hospital wards for the insane",
+          "markers": [
+            "the mad have a ward in the hospital"
+          ],
+          "sense_id": "mental_health_care.bimaristan_wards",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Hospitals for the insane",
           "markers": [
             "the mad are housed in a place of their own"
@@ -16153,7 +16408,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "The asylum and moral treatment",
           "markers": [
             "the insane can be calmed by humane regime"
@@ -16166,7 +16421,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Mental health services in the community",
           "markers": [
             "patients can be treated without being committed"
@@ -16180,6 +16435,7 @@
         }
       ],
       "breach_markers": [
+        "the mad have a ward in the hospital",
         "the mad are housed in a place of their own",
         "the insane can be calmed by humane regime",
         "patients can be treated without being committed"
@@ -16810,10 +17066,22 @@
             "maximum prices",
             "price edict"
           ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "No fixing of prices",
+          "markers": [
+            "prices are not the ruler's to set"
+          ],
+          "sense_id": "price_controls.tasir",
+          "terms": [
+            "tas'ir"
+          ]
         }
       ],
       "breach_markers": [
-        "an empire-wide decree fixes the price of goods"
+        "an empire-wide decree fixes the price of goods",
+        "prices are not the ruler's to set"
       ],
       "label": "Price controls",
       "lcc_class": "H",
@@ -16830,6 +17098,17 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "No spying into the house",
+          "markers": [
+            "only a manifest wrong may be corrected; hidden ones are left alone"
+          ],
+          "sense_id": "privacy.tajassus",
+          "terms": [
+            "tajassus"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "The home protected from intrusion",
           "markers": [
             "the law protects a man's house against the state"
@@ -16840,7 +17119,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "A right to privacy",
           "markers": [
             "privacy is a right the courts should protect"
@@ -16852,7 +17131,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Data protection",
           "markers": [
             "organisations must protect the personal data they hold"
@@ -16865,7 +17144,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "Consent and data rights",
           "markers": [
             "a person can demand to see and erase the data held on them"
@@ -16881,6 +17160,7 @@
         }
       ],
       "breach_markers": [
+        "only a manifest wrong may be corrected; hidden ones are left alone",
         "the law protects a man's house against the state",
         "privacy is a right the courts should protect",
         "organisations must protect the personal data they hold",
@@ -18896,5 +19176,5 @@
   ],
   "oracle_epoch": "An educated person of the Roman world in the late second century CE.",
   "schema_version": "3",
-  "sources_sha256": "f6052931bba9850cb11be157ce59db0068994f7beead9d368c985f351d4ab067"
+  "sources_sha256": "d81e9ccac9a63a10cca4d2a1c83d7ae00eb89ad4e3ccfebe1575b3cf684499ab"
 }

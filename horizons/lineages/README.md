@@ -299,3 +299,32 @@ markets, police"); "wellness" and "volunteering" spelled before the run (`well`,
 by the own-era block check). Dropped: "council housing" and "council houses" (Shakespeare's
 "council house"), "public housing" (Douglass's "public house"), "child-care" (Douglass's "child
 cared for"), "community organisations" (Jung's own "communities organise").
+
+## The islamic-golden-age column, level 1
+
+Every lineage (130) is researched in `islamic-golden-age` (Arabic-language scholarship, c. 750–1300;
+inherits greco-roman). The 99 lineages that predate class round 2 were settled on 2026-12-07 by O12
+(Claude sealed `6fed1397…`, one blind verifier, given only the lineage files and the traditions;
+agreement on sense against empty 93 of 99; one-sided cells left empty). **Nine new senses:**
+`business_duties.mudaraba` (795), `cyber_security.frequency_analysis` (870),
+`government_accountability.mazalim` (1050), `health_care_systems.bimaristan` (982),
+`historical_method.isnad` (875), `interest_on_loans.riba` (795), `just_war.jihad` (805),
+`price_controls.tasir` (1050), `privacy.tajassus` (1100); **one extension:** `computing.algorism`
+gains an islamic-golden-age entry (953, al-Uqlidisi). The 31 lineages of class round 2 had their
+cell researched in the same blind pass as their other traditions: **two senses**,
+`drug_control.intoxicant_ban` (846, every intoxicant forbidden by analogy with wine; the verifier's
+content, its later date) and `mental_health_care.bimaristan_wards` (1184, Ibn Jubayr); one-sided and
+left empty: the ijaza as a qualification (verifier), the shurta as police and the foreigner's aman
+(Claude). Each sense is placed in date order; prerequisites stay within the lineage.
+
+**No built figure carries this tradition**, so no edge moves; its terms become breach terms
+(unreached) for all eight, twelve each: bimaristan, maristan, frequency analysis, isnad, jihad,
+mazalim, mudaraba, mudarabah, qirad, riba, tajassus, tas'ir. Gated with class round 2's dry run over
+all eight corpora: no hits. `tas'ir` stems with its apostrophe; the spelling `tasir` would not
+match it (a gap, left by the overlap rule).
+
+**Level 2, decided (owner, 2026-12-07):** no `latin-medieval ← islamic-golden-age` inheritance.
+Whole-tradition inheritance would have moved 18 edges across Shakespeare, Darwin, Douglass and Jung,
+at least 13 of them to senses those figures never held. Real transmissions are carried sense by
+sense as latin-medieval entries dated by their Latin reception (the algorism pattern); today that
+changes nothing, since algorism (1202) and the commenda (1073) are already latin-medieval senses.

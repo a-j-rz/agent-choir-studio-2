@@ -9,7 +9,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "chinese"
+    "chinese",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -39,6 +40,41 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "available_in": [
+        {
+          "from": 1050,
+          "precision": "circa",
+          "tradition": "islamic-golden-age"
+        }
+      ],
+      "confidence": "medium",
+      "hazards": [
+        "Not an independent check: the tribunal is the ruler's own power exercised over his agents."
+      ],
+      "label": "The court of grievances (mazalim)",
+      "markers": [
+        "anyone may complain against an official to the ruler's tribunal"
+      ],
+      "prerequisites": [
+        "government_accountability.audit"
+      ],
+      "sense_id": "government_accountability.mazalim",
+      "sources": [
+        {
+          "citation": "al-Mawardi (d. 1058), al-Ahkam al-Sultaniyya, ch. 7, on the investigation of grievances (al-nazar fi al-mazalim); tr. W. Wahba (1996)",
+          "note": "Sets out the jurisdiction and the ten kinds of case, beginning with officials' wrongs against subjects."
+        },
+        {
+          "citation": "H. F. Amedroz, 'The Mazalim Jurisdiction in the Ahkam Sultaniyya of Mawardi', JRAS (1911)",
+          "note": "translation and analysis."
+        }
+      ],
+      "summary": "The ruler, or a judge he appoints, sits to hear complaints from any subject against wrongs done by governors, tax collectors and other officials, and redresses them.",
+      "terms": [
+        "mazalim"
+      ]
     },
     {
       "sense_id": "government_accountability.ombudsman",

@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "global-modern"
+    "global-modern",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -40,6 +41,39 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "price_controls.tasir",
+      "label": "No fixing of prices",
+      "summary": "The ruler should not fix prices, for prices rise and fall by God's decree and fixing them wrongs the seller; he acts against hoarding and fraud instead.",
+      "available_in": [
+        {
+          "tradition": "islamic-golden-age",
+          "from": 1050,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "tas'ir"
+      ],
+      "markers": [
+        "prices are not the ruler's to set"
+      ],
+      "hazards": [
+        "Jurists allow exceptions (hoarding, collusion); the refusal is the rule, not an absolute."
+      ],
+      "sources": [
+        {
+          "citation": "Abu Dawud (d. 889), Sunan, Kitab al-Ijara, bab fi al-tas'ir (nos. 3450-3451)",
+          "note": "the Prophet refuses to fix prices: 'God is the one who fixes prices.'"
+        },
+        {
+          "citation": "al-Mawardi (d. 1058), al-Ahkam al-Sultaniyya, ch. 20, on hisba",
+          "note": "The office's duties in the market."
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

@@ -10,7 +10,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "global-modern"
+    "global-modern",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -36,6 +37,37 @@
         {
           "citation": "Shangshu, 'Jiu gao' (Announcement about Drink), a Western Zhou chapter",
           "note": "The Shang fell through drink; Zhou people who drink in groups are to be seized and sent to the capital to be put to death."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "drug_control.intoxicant_ban",
+      "label": "Every intoxicant forbidden",
+      "summary": "Jurists extend the ban on wine to every intoxicating substance by analogy, and market inspectors enforce it.",
+      "available_in": [
+        {
+          "tradition": "islamic-golden-age",
+          "from": 846,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "whatever intoxicates is forbidden"
+      ],
+      "hazards": [
+        "The Qur'anic ban on khamr (5:90) predates 750; the tradition's new content is the jurists' extension to all intoxicants and its enforcement."
+      ],
+      "sources": [
+        {
+          "citation": "al-Bukhari, al-Jami' al-sahih, Kitab al-ashriba (c. 846)",
+          "note": "'Every intoxicant is khamr and every khamr is forbidden'."
+        },
+        {
+          "citation": "al-Shayzari, Nihayat al-rutba fi talab al-hisba (c. 1180)",
+          "note": "Market inspector's duties against intoxicants."
         }
       ],
       "confidence": "medium"

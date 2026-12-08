@@ -9,7 +9,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "chinese"
+    "chinese",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -43,6 +44,44 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "available_in": [
+        {
+          "from": 795,
+          "precision": "circa",
+          "tradition": "islamic-golden-age"
+        }
+      ],
+      "confidence": "high",
+      "hazards": [
+        "Not a company: the contract ends with the venture and creates no legal person."
+      ],
+      "label": "Mudaraba: capital entrusted to a trading agent",
+      "markers": [
+        "the investor bears loss of capital; the agent bears loss of labour",
+        "profit is divided by an agreed share, never a fixed sum"
+      ],
+      "prerequisites": [
+        "business_duties.partnership"
+      ],
+      "sense_id": "business_duties.mudaraba",
+      "sources": [
+        {
+          "citation": "Malik ibn Anas (d. 795), al-Muwatta', Kitab al-Qirad",
+          "note": "The earliest securely dated juristic treatment: rules of qirad, the agent's share and the investor's liability."
+        },
+        {
+          "citation": "al-Shaybani (d. 805), Kitab al-Asl, Kitab al-Mudaraba; A. L. Udovitch, Partnership and Profit in Medieval Islam (1970)",
+          "note": "The Hanafi systematisation; Udovitch reconstructs the contract from it."
+        }
+      ],
+      "summary": "One party entrusts capital to a merchant who trades with it; profit is shared at an agreed ratio, loss of capital falls on the investor alone, and the agent loses only his labour.",
+      "terms": [
+        "mudaraba",
+        "mudarabah",
+        "qirad"
+      ]
     },
     {
       "sense_id": "business_duties.commenda",

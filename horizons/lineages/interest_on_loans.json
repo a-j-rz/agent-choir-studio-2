@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "global-modern"
+    "global-modern",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -78,6 +79,41 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "available_in": [
+        {
+          "from": 795,
+          "precision": "circa",
+          "tradition": "islamic-golden-age"
+        }
+      ],
+      "confidence": "high",
+      "hazards": [
+        "Wider than interest: riba also covers unequal or deferred exchange of like goods (gold for gold, wheat for wheat)."
+      ],
+      "label": "Riba: any increase on a loan forbidden",
+      "markers": [
+        "any stipulated increase on a loan is forbidden to all believers"
+      ],
+      "prerequisites": [
+        "interest_on_loans.lending"
+      ],
+      "sense_id": "interest_on_loans.riba",
+      "sources": [
+        {
+          "citation": "Malik ibn Anas (d. 795), al-Muwatta', Kitab al-Buyu', chapters on riba",
+          "note": "The prohibition as law, with the six commodities."
+        },
+        {
+          "citation": "Qur'an 2:275–279",
+          "note": "The text the jurists interpret; earlier than the tradition's span."
+        }
+      ],
+      "summary": "Any increase stipulated on a loan is forbidden to every believer by God's law, as is the unequal exchange of like goods, such as gold for more gold or wheat for more wheat.",
+      "terms": [
+        "riba"
+      ]
     }
   ]
 }

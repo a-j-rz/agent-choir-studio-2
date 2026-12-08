@@ -9,7 +9,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "chinese"
+    "chinese",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -38,6 +39,41 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "available_in": [
+        {
+          "from": 1100,
+          "precision": "circa",
+          "tradition": "islamic-golden-age"
+        }
+      ],
+      "confidence": "medium",
+      "hazards": [
+        "No general concept of privacy: a cluster of rules against spying and entry (Cook)."
+      ],
+      "label": "No spying into the house",
+      "markers": [
+        "only a manifest wrong may be corrected; hidden ones are left alone"
+      ],
+      "prerequisites": [
+        "privacy.household"
+      ],
+      "sense_id": "privacy.tajassus",
+      "sources": [
+        {
+          "citation": "al-Ghazali (d. 1111), Ihya' 'Ulum al-Din, Kitab al-Amr bi'l-Ma'ruf, the conditions of hisba",
+          "note": "The wrong must be manifest without spying (tajassus)."
+        },
+        {
+          "citation": "M. Cook, Commanding Right and Forbidding Wrong in Islamic Thought (2000), ch. 'What about privacy?'",
+          "note": "Survey of the scholars' rules on spying, entry and the home."
+        }
+      ],
+      "summary": "Those who forbid wrong may act only on wrongdoing that is openly visible; they may not spy, eavesdrop or enter a house to find what is hidden.",
+      "terms": [
+        "tajassus"
+      ]
     },
     {
       "sense_id": "privacy.home_castle",

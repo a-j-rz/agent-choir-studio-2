@@ -9,7 +9,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "chinese"
+    "chinese",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -68,6 +69,43 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "available_in": [
+        {
+          "from": 982,
+          "precision": "exact",
+          "tradition": "islamic-golden-age"
+        }
+      ],
+      "confidence": "medium",
+      "hazards": [
+        "Not the Latin hospital of charity: its point is medical treatment by physicians.",
+        "Earlier foundations (Baghdad c. 805; Fustat 872) rest on later sources."
+      ],
+      "label": "The bimaristan: a hospital of physicians",
+      "markers": [
+        "physicians, not only carers, staff the house"
+      ],
+      "prerequisites": [
+        "health_care_systems.public_physician"
+      ],
+      "sense_id": "health_care_systems.bimaristan",
+      "sources": [
+        {
+          "citation": "Ibn Abi Usaybi'a (d. 1270), 'Uyun al-Anba' fi Tabaqat al-Atibba', on the 'Adudi bimaristan, Baghdad (founded 372 AH / 982)",
+          "note": "Its staff of physicians by speciality."
+        },
+        {
+          "citation": "M. W. Dols, 'The origins of the Islamic hospital: myth and reality', Bulletin of the History of Medicine 61 (1987)",
+          "note": "Weighs the earlier attributions; the 'Adudi is the first well-documented case."
+        }
+      ],
+      "summary": "An endowed house where physicians treat the sick free of charge.",
+      "terms": [
+        "bimaristan",
+        "maristan"
+      ]
     },
     {
       "sense_id": "health_care_systems.public_health",

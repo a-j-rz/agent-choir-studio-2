@@ -9,7 +9,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "chinese"
+    "chinese",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -38,6 +39,41 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "available_in": [
+        {
+          "tradition": "islamic-golden-age",
+          "from": 875,
+          "precision": "circa"
+        }
+      ],
+      "confidence": "medium",
+      "hazards": [
+        "The method judges transmitters, not documents or material remains."
+      ],
+      "label": "Judging reports by their chain of transmitters",
+      "markers": [
+        "a report is only as good as the men who carried it"
+      ],
+      "prerequisites": [
+        "historical_method.inquiry"
+      ],
+      "sense_id": "historical_method.isnad",
+      "sources": [
+        {
+          "citation": "Muslim ibn al-Hajjaj (d. 875), Sahih, Introduction (Muqaddima)",
+          "note": "States the rules for accepting reports by the reliability and continuity of transmitters."
+        },
+        {
+          "citation": "al-Shafi'i (d. 820), al-Risala",
+          "note": "conditions for accepting a single-transmitter report: each transmitter trustworthy and the chain connected."
+        }
+      ],
+      "summary": "A report of past words or deeds is accepted only if it comes through an unbroken chain of named transmitters, each judged honest and accurate from what is known of his life.",
+      "terms": [
+        "isnad"
+      ]
     },
     {
       "sense_id": "historical_method.diplomatics",

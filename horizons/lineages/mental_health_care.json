@@ -10,7 +10,8 @@
     "latin-medieval",
     "european-early-modern",
     "european-modern",
-    "global-modern"
+    "global-modern",
+    "islamic-golden-age"
   ],
   "senses": [
     {
@@ -40,6 +41,33 @@
         {
           "citation": "Celsus, De medicina III.18 (c. 30 CE)",
           "note": "Physicians' management of the insane."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "mental_health_care.bimaristan_wards",
+      "label": "Hospital wards for the insane",
+      "summary": "Endowed hospitals keep separate wards where the insane are confined and treated by physicians.",
+      "available_in": [
+        {
+          "tradition": "islamic-golden-age",
+          "from": 1184,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "mental_health_care.custody"
+      ],
+      "terms": [],
+      "markers": [
+        "the mad have a ward in the hospital"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ibn Jubayr, Rihla (1184), on the hospitals of Cairo and Damascus",
+          "note": "Wards for the insane, with physicians."
         }
       ],
       "confidence": "medium"
