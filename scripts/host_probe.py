@@ -599,8 +599,50 @@ async def offline() -> int:
         print(f"{'PASS' if not misses else 'FAIL'}  {group}  {name:<48} traces/{run_id}  "
               f"{status:<8} {outcome or '-':<22} {topology or '-':<13} call2×{n2} call3×{n3}"
               + (f"  {misses}" if misses else ""))
-    print(f"\n{len(rows)} runs · all checks {'passed' if ok else 'FAILED'}")
+    manifest_ok = check_built_manifests()
+    ok = ok and manifest_ok
+    print(f"\n{len(rows)} runs + built-manifest check · all checks {'passed' if ok else 'FAILED'}")
     return 0 if ok else 1
+
+
+def check_built_manifests() -> bool:
+    """Phase 9 step 4: every built figure's real Manifest gives the cast call's roster input and
+    list_my_works' fields, read by the real functions (two Manifests lacked a translator, and every
+    live run with eight built figures failed at the cast call). Figure-agnostic; the negative half,
+    on a temporary copy, shows the check can fail."""
+    import shutil
+    from retrieval.tools import my_works
+    misses = []
+    roster = host_cast.load_roster()
+    built = [f.figure_id for f in roster if f.corpus == "built"]
+    try:
+        host_cast.roster_input(roster)
+    except Exception as error:  # noqa: BLE001
+        misses.append(f"roster_input on the real roster: {error!r}")
+    for fid in built:
+        manifest = json.loads((host_cast.CORPORA / fid / "manifest.json").read_text(encoding="utf-8"))
+        try:
+            my_works(manifest)
+        except Exception as error:  # noqa: BLE001
+            misses.append(f"my_works({fid}): {error!r}")
+    with tempfile.TemporaryDirectory() as tmp:  # negative: the first built figure loses its translator
+        for fid in built:
+            (Path(tmp) / fid).mkdir()
+            shutil.copy(host_cast.CORPORA / fid / "manifest.json", Path(tmp) / fid / "manifest.json")
+        path = Path(tmp) / built[0] / "manifest.json"
+        broken = json.loads(path.read_text(encoding="utf-8"))
+        del broken["translation_edition"]["translator"]
+        path.write_text(json.dumps(broken), encoding="utf-8")
+        for label, call in (("roster_input", lambda: host_cast.roster_input(roster, corpora=Path(tmp))),
+                            ("my_works", lambda: my_works(broken))):
+            try:
+                call()
+                misses.append(f"{label} accepted a Manifest with no translator")
+            except KeyError:
+                pass
+    print(f"{'PASS' if not misses else 'FAIL'}  built-manifest check: {len(built)} built figures"
+          + (f"  {misses}" if misses else ""))
+    return not misses
 
 
 # ---------------------------------------------------------------- live

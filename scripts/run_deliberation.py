@@ -38,8 +38,9 @@ from core import pause
 from core.events import Event
 from core.runner import relay
 from core.trace import TRACES_DIR
-from host.cast import load_roster
+from host.cast import load_roster, roster_input
 from retrieval import hybrid, vectors
+from retrieval.tools import my_works
 
 
 def line(event: Event) -> str:
@@ -97,7 +98,8 @@ def prepare() -> int:
 
 
 def check() -> int:
-    """Would a run load every figure? The Horizon pre-flight, then each lane's load. No model calls."""
+    """Would a run load every figure? The Horizon pre-flight, each lane's load, what list_my_works
+    reads from each Manifest, and the cast call's roster input. No model calls."""
     problems = []
     try:
         horizon_preflight()
@@ -112,7 +114,15 @@ def check() -> int:
         except Exception as error:  # noqa: BLE001 — every failure is reported, then the check fails
             problems.append(f"{figure_id}: {type(error).__name__}: {error}")
             continue
+        try:
+            my_works(figure["manifest"])  # what list_my_works reads, in every figure turn
+        except Exception as error:  # noqa: BLE001
+            problems.append(f"{figure_id}: list_my_works: {type(error).__name__}: {error}")
         print(f"{figure_id:<20} {len(figure['chunks']):>5} chunks · cache {figure['cache']['status']}")
+    try:
+        roster_input(load_roster())  # what the Host's cast call (call 3) is given about the roster
+    except Exception as error:  # noqa: BLE001
+        problems.append(f"cast input: {type(error).__name__}: {error}")
     for problem in problems:
         print(f"FAIL  {problem}")
     print("check: ok" if not problems else f"check: FAILED ({len(problems)})")

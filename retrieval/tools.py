@@ -88,6 +88,14 @@ TOOL_SCHEMAS = [
 ROLE = "figure"  # the seat; which figure is the lane's to say (Decisions K9)
 
 
+def my_works(manifest):
+    """What list_my_works returns: four fields of the figure's Manifest. Module level so that
+    run_deliberation --check reads every built Manifest exactly as a figure's turn will."""
+    return {"author": manifest["author"], "included_works": manifest["included_works"],
+            "translator": manifest["translation_edition"]["translator"],
+            "period": manifest["period"]}
+
+
 def bind_corpus_tools(figure, model, lane):
     """(tool_schemas, handlers, turn_state) for one figure's turn, recorded in its lane.
 
@@ -190,10 +198,7 @@ def bind_corpus_tools(figure, model, lane):
                 "opens_left": RETRIEVAL.opens_per_turn - state["opens_used"]}
 
     def list_my_works():
-        manifest = figure["manifest"]
-        return {"author": manifest["author"], "included_works": manifest["included_works"],
-                "translator": manifest["translation_edition"]["translator"],
-                "period": manifest["period"]}
+        return my_works(figure["manifest"])
 
     def turn_state():
         return {"searches": copy.deepcopy(state["searches"]),
