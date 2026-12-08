@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-marcus_aurelius-2, label \"Life\", 2026-12-08T16:48:56.391Z, prompt sha256 a0b699d0ce6df7ad8c6160cb33f7c7314afe15bacb20f98b9d2ce877578e2585",
+  "questions": [
+    "How can I build a meaningful life when work, family, and personal ambitions all demand more than I can give?",
+    "What helps people stay connected and compassionate in a world increasingly shaped by technology and division?",
+    "How should I think about success as I grow older and my priorities change?"
+  ]
+}

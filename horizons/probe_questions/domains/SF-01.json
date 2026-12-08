@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum SF-01, label \"Science fiction\", 2026-12-08T16:49:48.535Z, prompt sha256 b2486456a6d20941fa61fc49da0d094b99382e6cb391f86d237eb57b067e25c2",
+  "questions": [
+    "How can science fiction help me make wiser choices about emerging technologies that may reshape my work and relationships?",
+    "What does the popularity of dystopian science fiction reveal about our hopes and fears for the future?",
+    "How can science fiction imagine a future that is technologically advanced without deepening today’s inequalities?"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-charles_darwin-2, label \"Sexual dimorphism (Animals)\", 2026-12-08T16:49:19.002Z, prompt sha256 2a07d64fcd6ec5f3d94fe31e6f4ba11cc6f391b5ef47df432f3c0e4870d81335",
+  "questions": [
+    "How can I distinguish genuine sexual dimorphism in an animal species from differences caused by age, season, or environment?",
+    "How might climate change alter the size or appearance differences between males and females in animal populations?",
+    "When conservation programs focus on protecting one sex, how can they avoid disrupting a species’ breeding balance or social structure?"
+  ]
+}

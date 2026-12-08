@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-sun_tzu-1, label \"Military art and science\", 2026-12-08T16:49:24.748Z, prompt sha256 e1470a9c5f64911ebfb41ef57f8bbb559a8390ec96405a01e06d9b6ede9c0bce",
+  "questions": [
+    "How should I weigh the security benefits of military innovation against its risks to civilians and democratic oversight?",
+    "What lessons from military strategy can help societies prevent conflicts before they become wars?",
+    "How are technologies such as drones and artificial intelligence changing the meaning of courage, responsibility, and accountability in combat?"
+  ]
+}

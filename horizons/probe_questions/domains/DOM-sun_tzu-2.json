@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-sun_tzu-2, label \"War\", 2026-12-08T16:49:26.868Z, prompt sha256 502958ac95e5a7e3047b7e8ecfb0d022dfab892e387bd88d25599f5033557e92",
+  "questions": [
+    "How can I stay informed about war without becoming numb to the suffering it causes?",
+    "What responsibilities do people in peaceful countries have toward civilians displaced by war?",
+    "How might emerging technologies change the way wars begin, spread, and end?"
+  ]
+}

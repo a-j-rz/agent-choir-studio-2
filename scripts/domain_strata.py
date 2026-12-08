@@ -15,8 +15,13 @@ The rule, fixed (owner, 2026-12-08) before any record was fetched:
   3. Drop a heading that names a person or a character: its main term (before the first " -- ")
      holds a date (a three- or four-digit number, or "B.C."), or a parenthetical "... character)",
      or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the
-     records were read, by this clause and no other.
+     records were read, by this clause and no other. A main term holding a date is dropped
+     whatever it names (a period too): no question may carry a year (E1).
   4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.
+     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing
+     chronological subdivisions too (a subdivision holding a digit, or naming a century), for
+     the same reason and E1's; and drop a heading whose main term names the literary form or
+     genre of the record's own book (FORM_HEADINGS, each listed with its reason).
   5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the
      SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and
      record the shortfall.
@@ -48,8 +53,24 @@ SF_ID, SF_LABEL = "sh85118629", "Science fiction"
 FORM_SUBDIVISIONS = ("Early works to 1800", "Early works to 1900", "Drama", "Poetry", "Fiction",
                      "Juvenile literature", "Juvenile fiction", "Correspondence", "Biography",
                      "Translations into English", "Sources", "Quotations", "Anecdotes")
-# Clause 3's personal names without dates, filled after the records were read: heading -> reason.
-NAME_HEADINGS: dict[str, str] = {}
+# Clause 3's personal names without dates, filled after the first build: main term -> reason.
+NAME_HEADINGS: dict[str, str] = {
+    "Caesar, Julius": "Julius Caesar (Shakespeare, Julius Caesar)",
+    "Lysias": "the Athenian orator (Plato, Phaedrus)",
+    "Macbeth, King of Scotland, active 11th century": "the Scottish king (Shakespeare, Macbeth)",
+}
+# Clause 4's form and genre headings, filled after the first build: main term -> reason.
+FORM_HEADINGS: dict[str, str] = {
+    "Classical literature": "the form of Plato's own books",
+    "Comedy plays": "the genre of Shakespeare's own plays",
+    "Dialogues, Greek": "the form of Plato's own books",
+    "English poetry": "the form of Shakespeare's Sonnets",
+    "Essays": "the form of Douglass's Collected Articles",
+    "Historical drama": "the genre of Shakespeare's own plays",
+    "Sonnets, English": "the form of Shakespeare's Sonnets",
+    "Tragedies (Drama)": "the genre of Shakespeare's own plays",
+    "Tragicomedy": "the genre of Shakespeare's own plays",
+}
 NS = {"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "dcterms": "http://purl.org/dc/terms/",
       "dcam": "http://purl.org/dc/dcam/"}
 LCSH = "http://purl.org/dc/terms/LCSH"
@@ -86,17 +107,23 @@ def lcsh_subjects(data: bytes) -> list[str]:
 def dropped_reason(heading: str) -> str | None:
     main = heading.split(" -- ")[0]
     if re.search(r"\b\d{3,4}\b|B\.C\.", main):
-        return "a name with dates"
+        return "holds a date (a name with dates, or a period)"
     if re.search(r"character\)", main):
         return "a character"
     if main in NAME_HEADINGS:
         return f"a personal name: {NAME_HEADINGS[main]}"
+    if main in FORM_HEADINGS:
+        return f"a form or genre: {FORM_HEADINGS[main]}"
     return None
+
+
+def chronological(subdivision: str) -> bool:
+    return bool(re.search(r"\d|\bcentury\b", subdivision, flags=re.I))
 
 
 def strip_form(heading: str) -> str:
     parts = heading.split(" -- ")
-    while len(parts) > 1 and parts[-1] in FORM_SUBDIVISIONS:
+    while len(parts) > 1 and (parts[-1] in FORM_SUBDIVISIONS or chronological(parts[-1])):
         parts.pop()
     return " -- ".join(parts)
 
@@ -209,6 +236,15 @@ def selftest() -> int:
     case("three picked, independent of input order", len(a) == 3 and a == pick("toy", sorted(many))[0])
     case("the pick depends on the candidates", pick("toy", many[:6])[1] != pick("toy", many)[1])
     case("form stripping stops at a topic", strip_form("War -- History -- Drama") == "War -- History")
+    case("chronological subdivisions stripped",
+         strip_form("Plantation life -- Maryland -- History -- 19th century")
+         == "Plantation life -- Maryland -- History"
+         and strip_form("Rome -- History -- Civil War, 43-31 B.C.") == "Rome -- History")
+    case("a period with dates dropped", dropped_reason("Reconstruction (U.S. history, 1865-1877)")
+         is not None)
+    case("listed names and forms dropped", all(dropped_reason(h) for h in
+         ("Caesar, Julius -- Assassination", "Lysias", "Dialogues, Greek", "Essays")))
+    case("a topic kept", dropped_reason("Poetry") is None and dropped_reason("Revenge") is None)
     with tempfile.TemporaryDirectory() as tmp:
         good, bad = Path(tmp) / "g.json", Path(tmp) / "b.json"
         good.write_text(f'[{{"@id": "http://id.loc.gov/authorities/subjects/{SF_ID}", '

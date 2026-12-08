@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-charles_darwin-1, label \"Sex differences\", 2026-12-08T16:49:16.752Z, prompt sha256 356a994984ba271b9942ee0ac20a03652b87c2cdf80b33ec7db5c0bbc5ae9894",
+  "questions": [
+    "How can I distinguish genuine sex-related differences in health risks from assumptions that may affect the care I receive?",
+    "What do the best available studies tell us about how much observed differences in behavior between women and men reflect biology, social experience, or their interaction?",
+    "How should workplaces account for sex differences without reinforcing stereotypes or treating individuals as representatives of a group?"
+  ]
+}

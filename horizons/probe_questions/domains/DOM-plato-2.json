@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-plato-2, label \"Political science\", 2026-12-08T16:49:03.854Z, prompt sha256 0971719e494793f05caeef7e9a2037a43f60774174923675f67861651a142f02",
+  "questions": [
+    "How can I tell whether the political news I follow is informing me or deepening my biases?",
+    "What can ordinary citizens do to make their governments more accountable and responsive?",
+    "How should societies balance public safety with individual rights during times of crisis?"
+  ]
+}

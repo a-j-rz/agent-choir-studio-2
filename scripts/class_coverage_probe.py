@@ -3,6 +3,7 @@
     python -m scripts.class_coverage_probe <letter>       # 6 live calls for a 3-question class
     python -m scripts.class_coverage_probe --all          # at most 114 live calls (57 × 2)
     python -m scripts.class_coverage_probe --registers    # round 2: at most 174 live calls (87 × 2)
+    python -m scripts.class_coverage_probe --domains      # round 3: at most 180 live calls (90 × 2)
     python -m scripts.class_coverage_probe --from-trace traces/<run_id>   # no calls
     python -m scripts.class_coverage_probe --selftest     # offline, scripted relay; no calls
 
@@ -35,6 +36,7 @@ from scripts.generate_register_questions import REGISTERS_DIR, SPLIT, STRATUM_ID
 EXTRACT_YEAR = -500
 MAX_CALLS = 114  # 19 classes × 3 questions × (answer + extraction)
 REGISTER_MAX_CALLS = 174  # round 2: 29 strata × 3 questions × (answer + extraction)
+DOMAIN_MAX_CALLS = 180  # round 3: at most 30 strata × 3 questions × (answer + extraction)
 STATUSES = ("mapped", "near", "unmapped")
 SETS = ("grow", "bank")
 
@@ -54,12 +56,20 @@ def plan(letters, root=CLASSES_DIR, cap=MAX_CALLS):
     return items
 
 
-def plan_registers(strata=STRATUM_IDS, root=REGISTERS_DIR, split_path=SPLIT):
+def plan_registers(strata=STRATUM_IDS, root=REGISTERS_DIR, split_path=SPLIT,
+                   cap=REGISTER_MAX_CALLS):
     """Round 2: [(stratum, question_number, question, set)], set "bank" for the question the
-    split holds out and "grow" for the others; refuses more than REGISTER_MAX_CALLS calls."""
+    split holds out and "grow" for the others; refuses more than `cap` calls."""
     banks = json.loads(Path(split_path).read_text(encoding="utf-8"))["bank"]
     return [(stratum, number, question, "bank" if banks[stratum] == number else "grow")
-            for stratum, number, question in plan(strata, root=root, cap=REGISTER_MAX_CALLS)]
+            for stratum, number, question in plan(strata, root=root, cap=cap)]
+
+
+def plan_domains():
+    """Round 3: the register round's plan on the domain strata, their split and their cap."""
+    from scripts import generate_domain_questions as gdq
+    return plan_registers(list(gdq.load_strata()), root=gdq.DOMAINS_DIR, split_path=gdq.SPLIT,
+                          cap=DOMAIN_MAX_CALLS)
 
 
 def classified(items, index):
@@ -225,16 +235,18 @@ async def run(items, lineages, out=print, cap=MAX_CALLS):
     return events
 
 
-async def main(letters, registers=False):
+async def main(letters, registers=False, domains=False):
     try:
-        items = plan_registers() if registers else plan(letters)
+        items = (plan_domains() if domains else plan_registers() if registers
+                 else plan(letters))
     except hcp.ProbeStopped as error:
         print(f"REFUSED: {error}")
         return 1
     events = []
     try:
         events = await run(items, tree_lineages(),
-                           cap=REGISTER_MAX_CALLS if registers else MAX_CALLS)
+                           cap=(DOMAIN_MAX_CALLS if domains else REGISTER_MAX_CALLS if registers
+                                else MAX_CALLS))
     except Exception as error:
         print(f"RUN FAILED: {error!r}")
     if not events:
@@ -477,6 +489,8 @@ if __name__ == "__main__":
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--registers", action="store_true",
                         help="round 2: every register question, tagged grow or bank by the split")
+    parser.add_argument("--domains", action="store_true",
+                        help="round 3: every domain question, tagged grow or bank by the split")
     parser.add_argument("--from-trace", type=Path, metavar="RUN_DIR")
     parser.add_argument("--results", type=Path, metavar="PATH",
                         help="with --from-trace: write the results JSON (no answer texts)")
@@ -488,6 +502,10 @@ if __name__ == "__main__":
         parser.error("--results needs --from-trace")
     if args.from_trace:
         sys.exit(0 if from_trace(args.from_trace, results_path=args.results) is not None else 1)
+    if args.domains:
+        if args.letter or args.all or args.registers:
+            parser.error("--domains takes no class letter, no --all and no --registers")
+        sys.exit(asyncio.run(main([], domains=True)))
     if args.registers:
         if args.letter or args.all:
             parser.error("--registers takes no class letter and no --all")

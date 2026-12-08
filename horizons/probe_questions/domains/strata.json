@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other.\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other. A main term holding a date is dropped\n     whatever it names (a period too): no question may carry a year (E1).\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing\n     chronological subdivisions too (a subdivision holding a digit, or naming a century), for\n     the same reason and E1's; and drop a heading whose main term names the literary form or\n     genre of the record's own book (FORM_HEADINGS, each listed with its reason).\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.",
   "per_figure": [
     {
       "figure": "marcus_aurelius",
@@ -19,7 +19,7 @@
       "dropped": [
         {
           "heading": "Marcus Aurelius, Emperor of Rome, 121-180",
-          "reason": "a name with dates"
+          "reason": "holds a date (a name with dates, or a period)"
         }
       ],
       "candidates": [
@@ -27,7 +27,7 @@
         "Life",
         "Stoics"
       ],
-      "seed": "04d3e30d4ae9746cc23b512b386bbc13f470deecb66b58e835e4a7aa68b2ff78",
+      "seed": "49fcfe01f678ffc4504966f464584426fb382f1b50b21f2399d4f9ce8aaef68a",
       "selected": [
         "Ethics",
         "Life",
@@ -75,20 +75,33 @@
       ],
       "dropped": [
         {
-          "heading": "Socrates, 470 BC-399 BC",
-          "reason": "a name with dates"
+          "heading": "Dialogues, Greek -- Translations into English",
+          "reason": "a form or genre: the form of Plato's own books"
+        },
+        {
+          "heading": "Classical literature",
+          "reason": "a form or genre: the form of Plato's own books"
         },
         {
           "heading": "Socrates, 470 BC-399 BC",
-          "reason": "a name with dates"
+          "reason": "holds a date (a name with dates, or a period)"
+        },
+        {
+          "heading": "Classical literature",
+          "reason": "a form or genre: the form of Plato's own books"
+        },
+        {
+          "heading": "Socrates, 470 BC-399 BC",
+          "reason": "holds a date (a name with dates, or a period)"
+        },
+        {
+          "heading": "Lysias",
+          "reason": "a personal name: the Athenian orator (Plato, Phaedrus)"
         }
       ],
       "candidates": [
-        "Classical literature",
-        "Dialogues, Greek",
         "Justice",
         "Love",
-        "Lysias",
         "Philosophy, Ancient",
         "Political science",
         "Rhetoric",
@@ -96,11 +109,11 @@
         "Soul",
         "Utopias"
       ],
-      "seed": "449f5314b68f7aa05465013146178d4c9b3bd0f9978fc79a768b8af38197313d",
+      "seed": "0dded7cbde2b470df1641f4a84fc47838f573e86f4dcd6bd60c62071d1722a96",
       "selected": [
-        "Dialogues, Greek",
-        "Rhetoric",
-        "Soul"
+        "Love",
+        "Political science",
+        "Rhetoric, Ancient"
       ],
       "shortfall": 0
     },
@@ -139,34 +152,37 @@
       "dropped": [
         {
           "heading": "Douglass, Frederick, 1818-1895",
-          "reason": "a name with dates"
+          "reason": "holds a date (a name with dates, or a period)"
         },
         {
           "heading": "Douglass, Frederick, 1818-1895",
-          "reason": "a name with dates"
+          "reason": "holds a date (a name with dates, or a period)"
+        },
+        {
+          "heading": "Essays",
+          "reason": "a form or genre: the form of Douglass's Collected Articles"
         },
         {
           "heading": "Reconstruction (U.S. history, 1865-1877)",
-          "reason": "a name with dates"
+          "reason": "holds a date (a name with dates, or a period)"
         }
       ],
       "candidates": [
         "Abolitionists -- United States",
         "African American abolitionists",
         "African Americans -- Civil rights",
-        "Antislavery movements -- United States -- History -- 19th century",
-        "Enslaved persons -- Maryland -- Social conditions -- 19th century",
-        "Essays",
+        "Antislavery movements -- United States -- History",
+        "Enslaved persons -- Maryland -- Social conditions",
         "Fugitive slaves -- Maryland",
-        "Plantation life -- Maryland -- History -- 19th century",
+        "Plantation life -- Maryland -- History",
         "Slavery",
         "United States -- Race relations"
       ],
-      "seed": "4dee0e8a1a8618a5307900d87e6b61f17db517b44ea76c3c53f90d5ed044eca6",
+      "seed": "6473d56a6799652bbe815d63fd67e30813ed32d74d856e92818e711ceabcdfcf",
       "selected": [
-        "Antislavery movements -- United States -- History -- 19th century",
-        "Plantation life -- Maryland -- History -- 19th century",
-        "Slavery"
+        "African American abolitionists",
+        "African Americans -- Civil rights",
+        "Fugitive slaves -- Maryland"
       ],
       "shortfall": 0
     },
@@ -200,11 +216,11 @@
         "Sexual dimorphism (Animals)",
         "Sexual selection in animals"
       ],
-      "seed": "0126db38f7441f7a8f26ddeb5789edbbc55de5e5163ab23d27652549cb4bb1fa",
+      "seed": "c0a878b6edf32afb9673c5194f3e7877ac85b1af89ed450bcf588984d3498b35",
       "selected": [
-        "Evolution (Biology)",
-        "Human beings -- Origin",
-        "Sexual dimorphism (Animals)"
+        "Sex differences",
+        "Sexual dimorphism (Animals)",
+        "Sexual selection in animals"
       ],
       "shortfall": 0
     },
@@ -225,7 +241,7 @@
         "Military art and science",
         "War"
       ],
-      "seed": "5d1ad8b60ae6f17210b4a48983d8ea61ce45ec4b5d32e46d7bab0dcd3025daf8",
+      "seed": "659da6c858ccccce8d60bacd27b01bb1c5322feca0a54fa493357670e5b95fc7",
       "selected": [
         "Military art and science",
         "War"
@@ -344,8 +360,24 @@
       ],
       "dropped": [
         {
+          "heading": "English poetry",
+          "reason": "a form or genre: the form of Shakespeare's Sonnets"
+        },
+        {
+          "heading": "Sonnets, English",
+          "reason": "a form or genre: the form of Shakespeare's Sonnets"
+        },
+        {
           "heading": "Richard III, King of England, 1452-1485 -- Drama",
-          "reason": "a name with dates"
+          "reason": "holds a date (a name with dates, or a period)"
+        },
+        {
+          "heading": "Tragedies (Drama)",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
+        },
+        {
+          "heading": "Historical drama",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
         },
         {
           "heading": "Juliet (Fictitious character) -- Drama",
@@ -356,50 +388,88 @@
           "reason": "a character"
         },
         {
+          "heading": "Tragedies (Drama)",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
+        },
+        {
           "heading": "Henry V, King of England, 1387-1422 -- Drama",
-          "reason": "a name with dates"
+          "reason": "holds a date (a name with dates, or a period)"
+        },
+        {
+          "heading": "Historical drama",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
+        },
+        {
+          "heading": "Tragedies (Drama)",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
         },
         {
           "heading": "Brutus, Marcus Junius, 85 B.C.?-42 B.C. -- Drama",
-          "reason": "a name with dates"
+          "reason": "holds a date (a name with dates, or a period)"
+        },
+        {
+          "heading": "Caesar, Julius -- Assassination -- Drama",
+          "reason": "a personal name: Julius Caesar (Shakespeare, Julius Caesar)"
+        },
+        {
+          "heading": "Tragedies (Drama)",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
         },
         {
           "heading": "Hamlet (Legendary character) -- Drama",
           "reason": "a character"
         },
         {
+          "heading": "Comedy plays",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
+        },
+        {
+          "heading": "Tragedies (Drama)",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
+        },
+        {
           "heading": "Othello (Fictitious character) -- Drama",
           "reason": "a character"
         },
         {
+          "heading": "Tragedies (Drama)",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
+        },
+        {
           "heading": "Lear, King (Legendary character) -- Drama",
           "reason": "a character"
+        },
+        {
+          "heading": "Tragedies (Drama)",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
+        },
+        {
+          "heading": "Macbeth, King of Scotland, active 11th century -- Drama",
+          "reason": "a personal name: the Scottish king (Shakespeare, Macbeth)"
+        },
+        {
+          "heading": "Tragicomedy",
+          "reason": "a form or genre: the genre of Shakespeare's own plays"
         }
       ],
       "candidates": [
         "Aging parents",
         "Assassins",
         "Britons",
-        "Caesar, Julius -- Assassination",
         "Chastity",
-        "Comedy plays",
         "Conflict of generations",
         "Conspiracies",
         "Denmark",
-        "English poetry",
         "Fathers -- Death",
         "Fathers and daughters",
-        "Great Britain -- History -- Henry V, 1413-1422",
-        "Great Britain -- History -- Richard III, 1483-1485",
+        "Great Britain -- History",
         "Great Britain -- Kings and rulers",
-        "Historical drama",
         "Inheritance and succession",
         "Interracial marriage",
         "Islands",
         "Jealousy",
         "Kings and rulers",
         "Kings and rulers -- Succession",
-        "Macbeth, King of Scotland, active 11th century",
         "Magicians",
         "Murder victims' families",
         "Muslims",
@@ -407,25 +477,22 @@
         "Princes",
         "Regicides",
         "Revenge",
-        "Rome -- History -- Civil War, 43-31 B.C.",
+        "Rome -- History",
         "Scotland -- Kings and rulers",
         "Shipwreck victims",
         "Siblings",
-        "Sonnets, English",
         "Spirits",
-        "Tragedies (Drama)",
-        "Tragicomedy",
         "Vendetta",
         "Venice (Italy)",
         "Verona (Italy)",
         "Vienna (Austria)",
         "Youth"
       ],
-      "seed": "86007dc254e2bcaaee59adb8f7c092ff73c5dffee21f88bda988d0f4be5fdee8",
+      "seed": "6d71e612a77329c8ce38e4cd56cd7c081af68bc98e5157db91e47830d3bc6231",
       "selected": [
-        "Muslims",
-        "Revenge",
-        "Spirits"
+        "Fathers and daughters",
+        "Islands",
+        "Muslims"
       ],
       "shortfall": 0
     },
@@ -468,10 +535,10 @@
         "Subconsciousness",
         "Symbolism (Psychology)"
       ],
-      "seed": "0db82ee4cbedaef83745a6cb7e9edc499c15c0d96b52c3127fc64e8d8843aced",
+      "seed": "0ae95ba19e13abd115f5e46b5074fe64d573634ebf6840b7527c5fe62047167e",
       "selected": [
-        "Libido (Psychology)",
-        "Mother and child",
+        "Psychoanalysis",
+        "Sex",
         "Subconsciousness"
       ],
       "shortfall": 0
@@ -513,11 +580,11 @@
         "Political science",
         "Zoology -- Pre-Linnaean works"
       ],
-      "seed": "a7d1f857e861f616ab2bdf5d7cbd52bf4ed30399c1a64674ec2b723fda4c25cf",
+      "seed": "30526f8ce031efeeb00b325763ea3e4362d84e828d1b8bc6cac56d61582b9c7e",
       "selected": [
         "Aesthetics",
-        "Poetry",
-        "Zoology -- Pre-Linnaean works"
+        "Music -- Philosophy and aesthetics",
+        "Political science"
       ],
       "shortfall": 0
     }
@@ -540,47 +607,47 @@
     },
     {
       "stratum": "DOM-plato-1",
-      "label": "Dialogues, Greek",
+      "label": "Love",
       "source": "Project Gutenberg catalogue, LCSH, plato"
     },
     {
       "stratum": "DOM-plato-2",
-      "label": "Rhetoric",
+      "label": "Political science",
       "source": "Project Gutenberg catalogue, LCSH, plato"
     },
     {
       "stratum": "DOM-plato-3",
-      "label": "Soul",
+      "label": "Rhetoric, Ancient",
       "source": "Project Gutenberg catalogue, LCSH, plato"
     },
     {
       "stratum": "DOM-frederick_douglass-1",
-      "label": "Antislavery movements -- United States -- History -- 19th century",
+      "label": "African American abolitionists",
       "source": "Project Gutenberg catalogue, LCSH, frederick_douglass"
     },
     {
       "stratum": "DOM-frederick_douglass-2",
-      "label": "Plantation life -- Maryland -- History -- 19th century",
+      "label": "African Americans -- Civil rights",
       "source": "Project Gutenberg catalogue, LCSH, frederick_douglass"
     },
     {
       "stratum": "DOM-frederick_douglass-3",
-      "label": "Slavery",
+      "label": "Fugitive slaves -- Maryland",
       "source": "Project Gutenberg catalogue, LCSH, frederick_douglass"
     },
     {
       "stratum": "DOM-charles_darwin-1",
-      "label": "Evolution (Biology)",
+      "label": "Sex differences",
       "source": "Project Gutenberg catalogue, LCSH, charles_darwin"
     },
     {
       "stratum": "DOM-charles_darwin-2",
-      "label": "Human beings -- Origin",
+      "label": "Sexual dimorphism (Animals)",
       "source": "Project Gutenberg catalogue, LCSH, charles_darwin"
     },
     {
       "stratum": "DOM-charles_darwin-3",
-      "label": "Sexual dimorphism (Animals)",
+      "label": "Sexual selection in animals",
       "source": "Project Gutenberg catalogue, LCSH, charles_darwin"
     },
     {
@@ -595,27 +662,27 @@
     },
     {
       "stratum": "DOM-william_shakespeare-1",
-      "label": "Muslims",
+      "label": "Fathers and daughters",
       "source": "Project Gutenberg catalogue, LCSH, william_shakespeare"
     },
     {
       "stratum": "DOM-william_shakespeare-2",
-      "label": "Revenge",
+      "label": "Islands",
       "source": "Project Gutenberg catalogue, LCSH, william_shakespeare"
     },
     {
       "stratum": "DOM-william_shakespeare-3",
-      "label": "Spirits",
+      "label": "Muslims",
       "source": "Project Gutenberg catalogue, LCSH, william_shakespeare"
     },
     {
       "stratum": "DOM-carl_jung-1",
-      "label": "Libido (Psychology)",
+      "label": "Psychoanalysis",
       "source": "Project Gutenberg catalogue, LCSH, carl_jung"
     },
     {
       "stratum": "DOM-carl_jung-2",
-      "label": "Mother and child",
+      "label": "Sex",
       "source": "Project Gutenberg catalogue, LCSH, carl_jung"
     },
     {
@@ -630,12 +697,12 @@
     },
     {
       "stratum": "DOM-aristotle-2",
-      "label": "Poetry",
+      "label": "Music -- Philosophy and aesthetics",
       "source": "Project Gutenberg catalogue, LCSH, aristotle"
     },
     {
       "stratum": "DOM-aristotle-3",
-      "label": "Zoology -- Pre-Linnaean works",
+      "label": "Political science",
       "source": "Project Gutenberg catalogue, LCSH, aristotle"
     },
     {

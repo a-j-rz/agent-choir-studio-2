@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-marcus_aurelius-3, label \"Stoics\", 2026-12-08T16:48:58.787Z, prompt sha256 873812ee3160a93a7b0475d2fe84485476841909908da32bf19d85e592b2d6bd",
+  "questions": [
+    "How can I apply Stoic ideas about focusing on what I can control without becoming passive about problems in my family or community?",
+    "What might the Stoics teach us about handling constant news and social media without becoming indifferent to other people’s suffering?",
+    "Do Stoic practices such as self-discipline and emotional restraint help people thrive at work, or can they sometimes reinforce unhealthy expectations? "
+  ]
+}

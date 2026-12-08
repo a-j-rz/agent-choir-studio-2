@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-aristotle-3, label \"Political science\", 2026-12-08T16:49:46.247Z, prompt sha256 0971719e494793f05caeef7e9a2037a43f60774174923675f67861651a142f02",
+  "questions": [
+    "How can I tell whether my political beliefs reflect my own reasoning or the influence of the media and communities around me?",
+    "What reforms could make democratic institutions more responsive to ordinary people without weakening checks on power?",
+    "How should governments balance national security with citizens’ privacy in an age of widespread digital surveillance?"
+  ]
+}

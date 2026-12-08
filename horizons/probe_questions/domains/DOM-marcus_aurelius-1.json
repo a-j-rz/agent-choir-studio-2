@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-marcus_aurelius-1, label \"Ethics\", 2026-12-08T16:48:52.842Z, prompt sha256 001026697a7c070669c4dab5b66e456abca10f71c82ce5fd2e6ee3044d0a5cb2",
+  "questions": [
+    "How can I balance my responsibilities to family and community with the need to protect my own well-being?",
+    "What ethical obligations do companies have to workers whose jobs may be changed or eliminated by artificial intelligence?",
+    "When, if ever, is it right to break a law in order to resist an unjust policy?"
+  ]
+}

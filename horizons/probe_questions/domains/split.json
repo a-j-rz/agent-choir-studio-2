@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "seed": "003a79f30a00bffd6ebd5233e7fda761a50626b4d23b32313453f639f4cc21c1",
+  "rule": "seed = SHA-256 of the strata file's bytes followed by TEMPLATE's UTF-8 bytes; for each stratum, bank = 1 + (int(SHA-256(f\"{seed}:{stratum}\"), 16) mod 3), the question number held out; the other two questions grow the tree",
+  "strata_sha256": "eb0cfe1dafb710771c741fea8f8530feded821ebfcbb19abc04b3a5584c26b93",
+  "template_sha256": "0376dfecb41cd3707a93d1db6a4375f0f621ff470085c4f4ea3d05d4a3bbc3a4",
+  "bank": {
+    "DOM-marcus_aurelius-1": 3,
+    "DOM-marcus_aurelius-2": 1,
+    "DOM-marcus_aurelius-3": 1,
+    "DOM-plato-1": 2,
+    "DOM-plato-2": 3,
+    "DOM-plato-3": 3,
+    "DOM-frederick_douglass-1": 3,
+    "DOM-frederick_douglass-2": 2,
+    "DOM-frederick_douglass-3": 1,
+    "DOM-charles_darwin-1": 1,
+    "DOM-charles_darwin-2": 2,
+    "DOM-charles_darwin-3": 1,
+    "DOM-sun_tzu-1": 2,
+    "DOM-sun_tzu-2": 2,
+    "DOM-william_shakespeare-1": 3,
+    "DOM-william_shakespeare-2": 3,
+    "DOM-william_shakespeare-3": 2,
+    "DOM-carl_jung-1": 3,
+    "DOM-carl_jung-2": 1,
+    "DOM-carl_jung-3": 2,
+    "DOM-aristotle-1": 3,
+    "DOM-aristotle-2": 2,
+    "DOM-aristotle-3": 1,
+    "SF-01": 2
+  }
+}

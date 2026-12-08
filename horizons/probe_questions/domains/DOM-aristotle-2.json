@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-aristotle-2, label \"Music -- Philosophy and aesthetics\", 2026-12-08T16:49:44.260Z, prompt sha256 31da8ea98e61ae4a3fa477274af7933e40393407fbc1b52e75069c672ac60d09",
+  "questions": [
+    "When does music become more than entertainment and help us understand who we are?",
+    "Can an algorithm-generated song be beautiful in the same way as music created through human experience?",
+    "How should we balance preserving musical traditions with allowing them to change? "
+  ]
+}

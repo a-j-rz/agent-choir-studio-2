@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-aristotle-1, label \"Aesthetics\", 2026-12-08T16:49:41.942Z, prompt sha256 f0cdb07e10625f825315887700a33316cd7a73ccdd29ae6072e96cd4779953e1",
+  "questions": [
+    "How can I make room for beauty in my daily life without turning every experience into something to curate or display?",
+    "What do we lose when algorithms increasingly shape the images, music, and designs we encounter?",
+    "How should cities balance visual beauty with affordability, accessibility, and the needs of the people who live there?"
+  ]
+}

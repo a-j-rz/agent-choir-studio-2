@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum DOM-carl_jung-1, label \"Psychoanalysis\", 2026-12-08T16:49:35.615Z, prompt sha256 16f49bdc6b8fa36cab0658bde5f8b3b7a1bbff36fe3d95355ab9b2c3345cce57",
+  "questions": [
+    "How can psychoanalysis help me distinguish between desires that feel genuinely mine and patterns I inherited from my family?",
+    "What can psychoanalysis explain about why people repeat harmful political or social behaviors even when they know the consequences?",
+    "How might psychoanalytic ideas about the unconscious change the way I understand conflict in my closest relationships?"
+  ]
+}
