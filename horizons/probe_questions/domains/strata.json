@@ -1,0 +1,648 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other.\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.",
+  "per_figure": [
+    {
+      "figure": "marcus_aurelius",
+      "sources": [
+        {
+          "ebook": 15877,
+          "rdf_sha256": "2987a8dd0e07cd1dad7df35e8173467050f6caf52cfda7c9c6f5478c6fdbff88"
+        }
+      ],
+      "lcsh": [
+        "Stoics",
+        "Ethics",
+        "Marcus Aurelius, Emperor of Rome, 121-180",
+        "Life"
+      ],
+      "dropped": [
+        {
+          "heading": "Marcus Aurelius, Emperor of Rome, 121-180",
+          "reason": "a name with dates"
+        }
+      ],
+      "candidates": [
+        "Ethics",
+        "Life",
+        "Stoics"
+      ],
+      "seed": "04d3e30d4ae9746cc23b512b386bbc13f470deecb66b58e835e4a7aa68b2ff78",
+      "selected": [
+        "Ethics",
+        "Life",
+        "Stoics"
+      ],
+      "shortfall": 0
+    },
+    {
+      "figure": "plato",
+      "sources": [
+        {
+          "ebook": 55201,
+          "rdf_sha256": "126df77dfb74c3c8e749a83ac1f8a3b2915df562cdd1578a9b7b1c70092a136d"
+        },
+        {
+          "ebook": 76464,
+          "rdf_sha256": "a10edb9a34a00f58596ed465ee47ff43b9f3a64f2b34976fe954ef3e158e1f12"
+        },
+        {
+          "ebook": 1600,
+          "rdf_sha256": "3a779f2929b046e15738485a4cc7f2994be6e9708b4ac338fd69b669fbfcfd08"
+        },
+        {
+          "ebook": 1636,
+          "rdf_sha256": "487e8c23c8d1dc4b319774e95f20b3f8abef1b4b3eefe372b9ccb5119a02dc8b"
+        }
+      ],
+      "lcsh": [
+        "Political science -- Early works to 1800",
+        "Utopias -- Early works to 1800",
+        "Justice -- Early works to 1800",
+        "Philosophy, Ancient",
+        "Dialogues, Greek -- Translations into English",
+        "Classical literature",
+        "Socrates, 470 BC-399 BC",
+        "Philosophy, Ancient",
+        "Love -- Early works to 1800",
+        "Classical literature",
+        "Socrates, 470 BC-399 BC",
+        "Rhetoric -- Early works to 1800",
+        "Love -- Early works to 1800",
+        "Rhetoric, Ancient",
+        "Soul -- Early works to 1800",
+        "Lysias"
+      ],
+      "dropped": [
+        {
+          "heading": "Socrates, 470 BC-399 BC",
+          "reason": "a name with dates"
+        },
+        {
+          "heading": "Socrates, 470 BC-399 BC",
+          "reason": "a name with dates"
+        }
+      ],
+      "candidates": [
+        "Classical literature",
+        "Dialogues, Greek",
+        "Justice",
+        "Love",
+        "Lysias",
+        "Philosophy, Ancient",
+        "Political science",
+        "Rhetoric",
+        "Rhetoric, Ancient",
+        "Soul",
+        "Utopias"
+      ],
+      "seed": "449f5314b68f7aa05465013146178d4c9b3bd0f9978fc79a768b8af38197313d",
+      "selected": [
+        "Dialogues, Greek",
+        "Rhetoric",
+        "Soul"
+      ],
+      "shortfall": 0
+    },
+    {
+      "figure": "frederick_douglass",
+      "sources": [
+        {
+          "ebook": 202,
+          "rdf_sha256": "5adaf7fd612714b04f5ea854211b318f3e4d25be56f6edbdefa60013718a7e49"
+        },
+        {
+          "ebook": 67919,
+          "rdf_sha256": "1233bc92b8c79c0d7d15602fd90a6837cb66d36c551df872785b6f87b1fb2be4"
+        },
+        {
+          "ebook": 99,
+          "rdf_sha256": "775a312f4fd0e2403bdb4407ce7fb406cfe56f3bffe9f82752d46d376ec33561"
+        }
+      ],
+      "lcsh": [
+        "Douglass, Frederick, 1818-1895",
+        "Enslaved persons -- Maryland -- Social conditions -- 19th century",
+        "African American abolitionists -- Biography",
+        "Abolitionists -- United States -- Biography",
+        "Antislavery movements -- United States -- History -- 19th century",
+        "Fugitive slaves -- Maryland -- Biography",
+        "Plantation life -- Maryland -- History -- 19th century",
+        "African Americans -- Civil rights",
+        "United States -- Race relations",
+        "Douglass, Frederick, 1818-1895",
+        "Slavery",
+        "African American abolitionists",
+        "Essays",
+        "Reconstruction (U.S. history, 1865-1877)"
+      ],
+      "dropped": [
+        {
+          "heading": "Douglass, Frederick, 1818-1895",
+          "reason": "a name with dates"
+        },
+        {
+          "heading": "Douglass, Frederick, 1818-1895",
+          "reason": "a name with dates"
+        },
+        {
+          "heading": "Reconstruction (U.S. history, 1865-1877)",
+          "reason": "a name with dates"
+        }
+      ],
+      "candidates": [
+        "Abolitionists -- United States",
+        "African American abolitionists",
+        "African Americans -- Civil rights",
+        "Antislavery movements -- United States -- History -- 19th century",
+        "Enslaved persons -- Maryland -- Social conditions -- 19th century",
+        "Essays",
+        "Fugitive slaves -- Maryland",
+        "Plantation life -- Maryland -- History -- 19th century",
+        "Slavery",
+        "United States -- Race relations"
+      ],
+      "seed": "4dee0e8a1a8618a5307900d87e6b61f17db517b44ea76c3c53f90d5ed044eca6",
+      "selected": [
+        "Antislavery movements -- United States -- History -- 19th century",
+        "Plantation life -- Maryland -- History -- 19th century",
+        "Slavery"
+      ],
+      "shortfall": 0
+    },
+    {
+      "figure": "charles_darwin",
+      "sources": [
+        {
+          "ebook": 2009,
+          "rdf_sha256": "4bebed13e7bb729ecf9878b3912bed37dab023ddd7bb125b173dd7d2a476ce18"
+        },
+        {
+          "ebook": 2300,
+          "rdf_sha256": "3dd50bcd4ff9d96a6f2c5c977f648aebb9a9d7060393c45c87de0595f368a01d"
+        }
+      ],
+      "lcsh": [
+        "Evolution (Biology)",
+        "Natural selection",
+        "Evolution (Biology)",
+        "Human beings -- Origin",
+        "Sexual selection in animals",
+        "Sexual dimorphism (Animals)",
+        "Sex differences"
+      ],
+      "dropped": [],
+      "candidates": [
+        "Evolution (Biology)",
+        "Human beings -- Origin",
+        "Natural selection",
+        "Sex differences",
+        "Sexual dimorphism (Animals)",
+        "Sexual selection in animals"
+      ],
+      "seed": "0126db38f7441f7a8f26ddeb5789edbbc55de5e5163ab23d27652549cb4bb1fa",
+      "selected": [
+        "Evolution (Biology)",
+        "Human beings -- Origin",
+        "Sexual dimorphism (Animals)"
+      ],
+      "shortfall": 0
+    },
+    {
+      "figure": "sun_tzu",
+      "sources": [
+        {
+          "ebook": 66706,
+          "rdf_sha256": "d818b4f7bec610759ed6a1da72d319f053b75218bef1fc0e9f68a288a8a9d60b"
+        }
+      ],
+      "lcsh": [
+        "Military art and science -- Early works to 1800",
+        "War -- Early works to 1800"
+      ],
+      "dropped": [],
+      "candidates": [
+        "Military art and science",
+        "War"
+      ],
+      "seed": "5d1ad8b60ae6f17210b4a48983d8ea61ce45ec4b5d32e46d7bab0dcd3025daf8",
+      "selected": [
+        "Military art and science",
+        "War"
+      ],
+      "shortfall": 1
+    },
+    {
+      "figure": "william_shakespeare",
+      "sources": [
+        {
+          "ebook": 1041,
+          "rdf_sha256": "46e7c76c2ea063209cbc558641264eb2b8c922e3fc1ac95de5cf73939d66f4a5"
+        },
+        {
+          "ebook": 1503,
+          "rdf_sha256": "e6e6722d12d375d43444e4fa783fd5aee4505dcf623bae977cac19ff7d2601a3"
+        },
+        {
+          "ebook": 1513,
+          "rdf_sha256": "5577a40e02764a5b6a5151bfdb724b472fb313130abef341169e8d025ee66184"
+        },
+        {
+          "ebook": 1521,
+          "rdf_sha256": "4ef701342d8943eb750050cecfb8afae76c0d936bbf23ee084a012d0d3f55072"
+        },
+        {
+          "ebook": 1522,
+          "rdf_sha256": "3413f804a8229a70d6f4ac390b6ce68b06c6b6e918ae77b69e0bfe11436b46c1"
+        },
+        {
+          "ebook": 1524,
+          "rdf_sha256": "bd0266d96391a746e581de842a24222bae4325194e08040c5afa9c5256096314"
+        },
+        {
+          "ebook": 1530,
+          "rdf_sha256": "670ae84004ba3bd97f01ee87462f8595fb98e473c27b48ce622d2991a6917cc3"
+        },
+        {
+          "ebook": 1531,
+          "rdf_sha256": "75ae6395261dbfb0b9c4b6ae604798df122503487acf0498a4a583ca08b4c5cf"
+        },
+        {
+          "ebook": 1532,
+          "rdf_sha256": "e99ef8f478f9a7289ed11aed2218e0a80391c61adbe81e18104001ecf4c18d34"
+        },
+        {
+          "ebook": 1533,
+          "rdf_sha256": "3c53211bbc01e5a0a45add64a4cb38a130ec0d3fa6ae03ef10bf9700ccd0684b"
+        },
+        {
+          "ebook": 1540,
+          "rdf_sha256": "dbe5089070c93ff1535be87ad90ea919772c1de1c0fb18b9046f07d6049cc1dd"
+        }
+      ],
+      "lcsh": [
+        "English poetry",
+        "Sonnets, English",
+        "Great Britain -- Kings and rulers -- Drama",
+        "Richard III, King of England, 1452-1485 -- Drama",
+        "Tragedies (Drama)",
+        "Historical drama",
+        "Great Britain -- History -- Richard III, 1483-1485 -- Drama",
+        "Vendetta -- Drama",
+        "Youth -- Drama",
+        "Verona (Italy) -- Drama",
+        "Juliet (Fictitious character) -- Drama",
+        "Romeo (Fictitious character) -- Drama",
+        "Conflict of generations -- Drama",
+        "Tragedies (Drama)",
+        "Henry V, King of England, 1387-1422 -- Drama",
+        "Great Britain -- Kings and rulers -- Drama",
+        "Great Britain -- History -- Henry V, 1413-1422 -- Drama",
+        "Historical drama",
+        "Tragedies (Drama)",
+        "Conspiracies -- Drama",
+        "Brutus, Marcus Junius, 85 B.C.?-42 B.C. -- Drama",
+        "Caesar, Julius -- Assassination -- Drama",
+        "Assassins -- Drama",
+        "Rome -- History -- Civil War, 43-31 B.C. -- Drama",
+        "Tragedies (Drama)",
+        "Hamlet (Legendary character) -- Drama",
+        "Kings and rulers -- Succession -- Drama",
+        "Murder victims' families -- Drama",
+        "Fathers -- Death -- Drama",
+        "Revenge -- Drama",
+        "Princes -- Drama",
+        "Denmark -- Drama",
+        "Comedy plays",
+        "Siblings -- Drama",
+        "Chastity -- Drama",
+        "Vienna (Austria) -- Drama",
+        "Tragedies (Drama)",
+        "Othello (Fictitious character) -- Drama",
+        "Jealousy -- Drama",
+        "Interracial marriage -- Drama",
+        "Venice (Italy) -- Drama",
+        "Muslims -- Drama",
+        "Tragedies (Drama)",
+        "Fathers and daughters -- Drama",
+        "Inheritance and succession -- Drama",
+        "Lear, King (Legendary character) -- Drama",
+        "Britons -- Drama",
+        "Kings and rulers -- Drama",
+        "Aging parents -- Drama",
+        "Tragedies (Drama)",
+        "Regicides -- Drama",
+        "Macbeth, King of Scotland, active 11th century -- Drama",
+        "Scotland -- Kings and rulers -- Drama",
+        "Shipwreck victims -- Drama",
+        "Fathers and daughters -- Drama",
+        "Magicians -- Drama",
+        "Political refugees -- Drama",
+        "Islands -- Drama",
+        "Spirits -- Drama",
+        "Tragicomedy"
+      ],
+      "dropped": [
+        {
+          "heading": "Richard III, King of England, 1452-1485 -- Drama",
+          "reason": "a name with dates"
+        },
+        {
+          "heading": "Juliet (Fictitious character) -- Drama",
+          "reason": "a character"
+        },
+        {
+          "heading": "Romeo (Fictitious character) -- Drama",
+          "reason": "a character"
+        },
+        {
+          "heading": "Henry V, King of England, 1387-1422 -- Drama",
+          "reason": "a name with dates"
+        },
+        {
+          "heading": "Brutus, Marcus Junius, 85 B.C.?-42 B.C. -- Drama",
+          "reason": "a name with dates"
+        },
+        {
+          "heading": "Hamlet (Legendary character) -- Drama",
+          "reason": "a character"
+        },
+        {
+          "heading": "Othello (Fictitious character) -- Drama",
+          "reason": "a character"
+        },
+        {
+          "heading": "Lear, King (Legendary character) -- Drama",
+          "reason": "a character"
+        }
+      ],
+      "candidates": [
+        "Aging parents",
+        "Assassins",
+        "Britons",
+        "Caesar, Julius -- Assassination",
+        "Chastity",
+        "Comedy plays",
+        "Conflict of generations",
+        "Conspiracies",
+        "Denmark",
+        "English poetry",
+        "Fathers -- Death",
+        "Fathers and daughters",
+        "Great Britain -- History -- Henry V, 1413-1422",
+        "Great Britain -- History -- Richard III, 1483-1485",
+        "Great Britain -- Kings and rulers",
+        "Historical drama",
+        "Inheritance and succession",
+        "Interracial marriage",
+        "Islands",
+        "Jealousy",
+        "Kings and rulers",
+        "Kings and rulers -- Succession",
+        "Macbeth, King of Scotland, active 11th century",
+        "Magicians",
+        "Murder victims' families",
+        "Muslims",
+        "Political refugees",
+        "Princes",
+        "Regicides",
+        "Revenge",
+        "Rome -- History -- Civil War, 43-31 B.C.",
+        "Scotland -- Kings and rulers",
+        "Shipwreck victims",
+        "Siblings",
+        "Sonnets, English",
+        "Spirits",
+        "Tragedies (Drama)",
+        "Tragicomedy",
+        "Vendetta",
+        "Venice (Italy)",
+        "Verona (Italy)",
+        "Vienna (Austria)",
+        "Youth"
+      ],
+      "seed": "86007dc254e2bcaaee59adb8f7c092ff73c5dffee21f88bda988d0f4be5fdee8",
+      "selected": [
+        "Muslims",
+        "Revenge",
+        "Spirits"
+      ],
+      "shortfall": 0
+    },
+    {
+      "figure": "carl_jung",
+      "sources": [
+        {
+          "ebook": 48225,
+          "rdf_sha256": "4d5cba7339f089d4c929a017f5b098df468e4d503d2beb3bf38250e6e4b5110e"
+        },
+        {
+          "ebook": 65903,
+          "rdf_sha256": "6bc256c5e27fc3d68d5536141d179c1de6d531347ef30a7ab460afc36d12aa2f"
+        },
+        {
+          "ebook": 66041,
+          "rdf_sha256": "611180020edfca60ea781a285ead89648e5ac6d75443710c3addae7c38abe962"
+        }
+      ],
+      "lcsh": [
+        "Psychoanalysis",
+        "Subconsciousness",
+        "Psychoanalysis",
+        "Symbolism (Psychology)",
+        "Libido (Psychology)",
+        "Mother and child",
+        "Psychology, Pathological",
+        "Sex",
+        "Psychoanalysis",
+        "Neuroses"
+      ],
+      "dropped": [],
+      "candidates": [
+        "Libido (Psychology)",
+        "Mother and child",
+        "Neuroses",
+        "Psychoanalysis",
+        "Psychology, Pathological",
+        "Sex",
+        "Subconsciousness",
+        "Symbolism (Psychology)"
+      ],
+      "seed": "0db82ee4cbedaef83745a6cb7e9edc499c15c0d96b52c3127fc64e8d8843aced",
+      "selected": [
+        "Libido (Psychology)",
+        "Mother and child",
+        "Subconsciousness"
+      ],
+      "shortfall": 0
+    },
+    {
+      "figure": "aristotle",
+      "sources": [
+        {
+          "ebook": 6762,
+          "rdf_sha256": "480e11f5315ef5f22bbe9bd932e204c85eb234c59a41472541b11f3e1bafddfa"
+        },
+        {
+          "ebook": 6763,
+          "rdf_sha256": "0e3caf71936b5c3ee19912b627fe555337f76e384d17cd4e15c797e26505567e"
+        },
+        {
+          "ebook": 8438,
+          "rdf_sha256": "d23d5838fb700b4e5d5226b5795582a838883dd64be74ab0cea2bff8d62e8b6c"
+        },
+        {
+          "ebook": 59058,
+          "rdf_sha256": "939ea2e714e979806ce594af8b151663373dfbc8be49a7f5550ae3b764fa43e0"
+        }
+      ],
+      "lcsh": [
+        "Political science -- Early works to 1800",
+        "Poetry -- Early works to 1800",
+        "Aesthetics -- Early works to 1800",
+        "Music -- Philosophy and aesthetics",
+        "Ethics",
+        "Zoology -- Pre-Linnaean works"
+      ],
+      "dropped": [],
+      "candidates": [
+        "Aesthetics",
+        "Ethics",
+        "Music -- Philosophy and aesthetics",
+        "Poetry",
+        "Political science",
+        "Zoology -- Pre-Linnaean works"
+      ],
+      "seed": "a7d1f857e861f616ab2bdf5d7cbd52bf4ed30399c1a64674ec2b723fda4c25cf",
+      "selected": [
+        "Aesthetics",
+        "Poetry",
+        "Zoology -- Pre-Linnaean works"
+      ],
+      "shortfall": 0
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "DOM-marcus_aurelius-1",
+      "label": "Ethics",
+      "source": "Project Gutenberg catalogue, LCSH, marcus_aurelius"
+    },
+    {
+      "stratum": "DOM-marcus_aurelius-2",
+      "label": "Life",
+      "source": "Project Gutenberg catalogue, LCSH, marcus_aurelius"
+    },
+    {
+      "stratum": "DOM-marcus_aurelius-3",
+      "label": "Stoics",
+      "source": "Project Gutenberg catalogue, LCSH, marcus_aurelius"
+    },
+    {
+      "stratum": "DOM-plato-1",
+      "label": "Dialogues, Greek",
+      "source": "Project Gutenberg catalogue, LCSH, plato"
+    },
+    {
+      "stratum": "DOM-plato-2",
+      "label": "Rhetoric",
+      "source": "Project Gutenberg catalogue, LCSH, plato"
+    },
+    {
+      "stratum": "DOM-plato-3",
+      "label": "Soul",
+      "source": "Project Gutenberg catalogue, LCSH, plato"
+    },
+    {
+      "stratum": "DOM-frederick_douglass-1",
+      "label": "Antislavery movements -- United States -- History -- 19th century",
+      "source": "Project Gutenberg catalogue, LCSH, frederick_douglass"
+    },
+    {
+      "stratum": "DOM-frederick_douglass-2",
+      "label": "Plantation life -- Maryland -- History -- 19th century",
+      "source": "Project Gutenberg catalogue, LCSH, frederick_douglass"
+    },
+    {
+      "stratum": "DOM-frederick_douglass-3",
+      "label": "Slavery",
+      "source": "Project Gutenberg catalogue, LCSH, frederick_douglass"
+    },
+    {
+      "stratum": "DOM-charles_darwin-1",
+      "label": "Evolution (Biology)",
+      "source": "Project Gutenberg catalogue, LCSH, charles_darwin"
+    },
+    {
+      "stratum": "DOM-charles_darwin-2",
+      "label": "Human beings -- Origin",
+      "source": "Project Gutenberg catalogue, LCSH, charles_darwin"
+    },
+    {
+      "stratum": "DOM-charles_darwin-3",
+      "label": "Sexual dimorphism (Animals)",
+      "source": "Project Gutenberg catalogue, LCSH, charles_darwin"
+    },
+    {
+      "stratum": "DOM-sun_tzu-1",
+      "label": "Military art and science",
+      "source": "Project Gutenberg catalogue, LCSH, sun_tzu"
+    },
+    {
+      "stratum": "DOM-sun_tzu-2",
+      "label": "War",
+      "source": "Project Gutenberg catalogue, LCSH, sun_tzu"
+    },
+    {
+      "stratum": "DOM-william_shakespeare-1",
+      "label": "Muslims",
+      "source": "Project Gutenberg catalogue, LCSH, william_shakespeare"
+    },
+    {
+      "stratum": "DOM-william_shakespeare-2",
+      "label": "Revenge",
+      "source": "Project Gutenberg catalogue, LCSH, william_shakespeare"
+    },
+    {
+      "stratum": "DOM-william_shakespeare-3",
+      "label": "Spirits",
+      "source": "Project Gutenberg catalogue, LCSH, william_shakespeare"
+    },
+    {
+      "stratum": "DOM-carl_jung-1",
+      "label": "Libido (Psychology)",
+      "source": "Project Gutenberg catalogue, LCSH, carl_jung"
+    },
+    {
+      "stratum": "DOM-carl_jung-2",
+      "label": "Mother and child",
+      "source": "Project Gutenberg catalogue, LCSH, carl_jung"
+    },
+    {
+      "stratum": "DOM-carl_jung-3",
+      "label": "Subconsciousness",
+      "source": "Project Gutenberg catalogue, LCSH, carl_jung"
+    },
+    {
+      "stratum": "DOM-aristotle-1",
+      "label": "Aesthetics",
+      "source": "Project Gutenberg catalogue, LCSH, aristotle"
+    },
+    {
+      "stratum": "DOM-aristotle-2",
+      "label": "Poetry",
+      "source": "Project Gutenberg catalogue, LCSH, aristotle"
+    },
+    {
+      "stratum": "DOM-aristotle-3",
+      "label": "Zoology -- Pre-Linnaean works",
+      "source": "Project Gutenberg catalogue, LCSH, aristotle"
+    },
+    {
+      "stratum": "SF-01",
+      "label": "Science fiction",
+      "source": "LCSH sh85118629",
+      "record_sha256": "e2eafb831451cd9b8475cb18e4ed76e3d10dc99e8fe76bcc7276a984df16850a"
+    }
+  ]
+}
