@@ -14,7 +14,8 @@ Shape (compact JSON):
      k: confidence}, all in stored order
   T  traditions.json's traditions list, unchanged
   F  one per profile, by horizon_year then figure_id: {id, n: display name, h: horizon_year,
-     t: profile tradition ids, x: exceptions as stored, bt: len(breach_terms),
+     t: profile tradition ids, ti: traditions carried by inheritance (K16) that t does not name,
+     in horizon.carried order, x: exceptions as stored, bt: len(breach_terms),
      lin: {lineage_id: [edge sense or null, edge via or null, {beyond id: bridge_distance},
      [unreached ids]]}}, from the compiled Horizon
   sources_sha256  over every input: repo-relative path, NUL, bytes, NUL, in sorted path order
@@ -25,6 +26,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+
+from epistemic import horizon
 
 REPO = Path(__file__).resolve().parent.parent
 HORIZONS = REPO / "horizons"
@@ -70,9 +73,12 @@ def build(horizons=HORIZONS) -> dict:
                  "a": [[a["tradition"], a["from"], a["precision"]] for a in s["available_in"]],
                  "p": s["prerequisites"], "k": s["confidence"]} for s in lin["senses"]]}
          for lin in lineages]
+    traditions = horizon.TraditionList.model_validate(load(horizons / "traditions.json"))
     F = []
     for path in sorted((horizons / "profiles").glob("*.json")):
         profile = load(path)
+        own = [t["tradition"] for t in profile["traditions"]]
+        carried = horizon.carried(traditions, horizon.Profile.model_validate(profile))
         compiled = load(horizons / "compiled" / f"{profile['figure_id']}.json")
         lin = {}
         for rec in compiled["lineages"]:
@@ -83,7 +89,7 @@ def build(horizons=HORIZONS) -> dict:
                 [_id(u) for u in rec["unreached"]]]
         F.append({"id": profile["figure_id"], "n": display_name(profile["figure_id"]),
                   "h": profile["horizon_year"],
-                  "t": [t["tradition"] for t in profile["traditions"]],
+                  "t": own, "ti": [t for t in carried if t not in own],
                   "x": profile["exceptions"], "bt": len(compiled["breach_terms"]), "lin": lin})
     F.sort(key=lambda f: (f["h"], f["id"]))
     return {"L": L, "T": load(horizons / "traditions.json")["traditions"], "F": F,
@@ -128,6 +134,22 @@ def page_counts_free(page=OUT.parent / "index.html"):
             f"{len(spots)} spots read; {len(stale)} with digits" if stale or not spots else "")
 
 
+def page_draws_inherited(page=OUT.parent / "index.html"):
+    """A text check on the page, not a rendering check: the figure-table row and the figure
+    summary each read f.ti, and the stylesheet defines the inherited swatch class. (ok, detail)"""
+    import re
+    html = page.read_text(encoding="utf-8")
+    lines = html.splitlines()
+    table = [ln for ln in lines if "$('#ftab tbody').innerHTML=" in ln]
+    summary = [ln for ln in lines if "$('#figsum').innerHTML=" in ln]
+    missing = [name for name, ok in (
+        ("table reads f.ti", any("f.ti" in ln for ln in table)),
+        ("summary reads f.ti", any("f.ti" in ln for ln in summary)),
+        (".inh style", bool(re.search(r"\.inh\s*\{", html))))
+        if not ok]
+    return not missing, f"missing: {missing}" if missing else ""
+
+
 def _case(label, ok, detail=""):
     print(f"  {label:<66} {'PASS' if ok else 'FAIL'}{'  ' + detail if detail else ''}")
     return not ok
@@ -169,6 +191,19 @@ def selftest(horizons=HORIZONS) -> int:
                       render(data) == render(build(horizons)))
     failures += _case("(g) the page hard-codes no count in its heading or description",
                       *page_counts_free())
+    traditions = horizon.TraditionList.model_validate(load(horizons / "traditions.json"))
+    known = {t["tradition_id"] for t in data["T"]}
+    off = []
+    for f in data["F"]:
+        profile = horizon.Profile.model_validate(load(horizons / "profiles" / f"{f['id']}.json"))
+        want = [t for t in horizon.carried(traditions, profile) if t not in f["t"]]
+        if (f["ti"] != want or set(f["t"]) & set(f["ti"])
+                or not set(f["t"]) | set(f["ti"]) <= known):
+            off.append(f["id"])
+    failures += _case("(h) ti is carried minus t, in carried order; t, ti disjoint, in T",
+                      not off, f"{off}" if off else "")
+    failures += _case("(i) the page reads f.ti in table and summary; defines .inh",
+                      *page_draws_inherited())
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
 

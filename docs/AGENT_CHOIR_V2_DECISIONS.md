@@ -2998,6 +2998,28 @@ clones.
   and its rights, keep-or-strip decisions about words, and the window (the Build Plan's principle
   that each figure supplies only its true delta). Mill is built first, to make that process; the
   rest follow it.
+- **O47 — One tradition convention for every profile; the senses map shows inheritance.**
+  **RESOLVED 2026-12-08 (owner: "as long as we're consistent"); built 2026-12-09.** A profile
+  names its root tradition, plus only the traditions its inheritance chain (K16) does not
+  carry, such as `chinese` or `islamic-golden-age`. Darwin, Douglass and Shakespeare, written
+  before K16, listed inherited traditions explicitly; each is trimmed to its root, and the
+  dropped entries' reasons move into the root's basis, Darwin's and Douglass's latin-medieval
+  reasons keeping their medium confidence in words. *Shown:* their compiled Horizons differ
+  from the previous commit in `sources_sha256` only; the other five are byte-identical.
+  Compile's Darwin window case, whose filter the trim made empty, now checks the real
+  profile names its root alone. The senses map gains `ti`, each figure's inherited traditions
+  from `horizon.carried`, drawn as rings beside the filled dots of its own. *Mutations:* M1,
+  `inherits` removed in a temporary copy and the trimmed Darwin compiled there: differs from the
+  previous commit in `lineages`, `breach_terms`, `breach_stems` and `available_stems` as well
+  as `sources_sha256` (breach terms 694 → 983; 97 of 146 lineages changed), so the identity
+  rests on inheritance; M2, `latin-medieval` restored to Darwin's real profile: compile's
+  selftest fails "Darwin's profile lists european-modern alone (O47)" (with two further
+  failures: the no-inheritance case, since the direct entry keeps the senses available, and
+  the currency case, Darwin's compiled file stale); M3, `ti` empty for every figure: senses
+  map selftest (h) fails, naming Shakespeare, Darwin, Douglass and Jung; M4, the table's `ti`
+  swatches dropped from the page: (i) fails, "table reads f.ti" missing; M5, one character of
+  Shakespeare's basis changed: `senses_map --check` STALE, `sources_sha256` differs. Each
+  restored by hash. Selftest (i) is a text check on the page, not a rendering check.
 
 ---
 

@@ -310,15 +310,14 @@ def window_selftest():
     check("tea.tea is unreached, with the traditions that have it",
           tea is not None and bool(tea["available_in"]), f"{tea}")
 
-    print("\nWINDOW: temporary tree, latin-medieval dropped from Darwin's profile, then inheritance")
+    print("\nWINDOW: Darwin's profile names its root alone (O47), then inheritance removed")
+    own = json.loads((real / "profiles" / "charles_darwin.json").read_text(encoding="utf-8"))
+    ids = [t["tradition"] for t in own["traditions"]]
+    check("Darwin's profile lists european-modern alone (O47)", ids == ["european-modern"],
+          f"{ids}")
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "horizons"
         shutil.copytree(real, copy)
-        path = copy / "profiles" / "charles_darwin.json"
-        profile = json.loads(path.read_text(encoding="utf-8"))
-        profile["traditions"] = [t for t in profile["traditions"]
-                                 if t["tradition"] != "latin-medieval"]
-        path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         kept = {r["lineage_id"]: r for r in window_data(copy, "charles_darwin")["lineages"]}
         check("still available: european-early-modern carries latin-medieval (K16)",
               all(_find(kept[lin], "available", sid) is not None for lin, sid in both))

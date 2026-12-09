@@ -11,23 +11,8 @@
   "traditions": [
     {
       "tradition": "european-modern",
-      "basis": "Lived 1809–1882 in England; the science, institutions and public life of his era.",
+      "basis": "Lived 1809–1882 in England; the science, institutions and public life of his era. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, on which his natural history and science rest (Linnaean classification, Newtonian physics, the naturalists of the seventeenth and eighteenth centuries); latin-medieval, through a Cambridge BA (1828–31) read intending to take holy orders, whose course required Paley and Christian theology, which rests on the medieval Christian tradition (medium confidence); and greco-roman, through a classical education at Shrewsbury School and Cambridge, centred on Latin and Greek.",
       "confidence": "high"
-    },
-    {
-      "tradition": "european-early-modern",
-      "basis": "His natural history and science rest on it: Linnaean classification, Newtonian physics, the naturalists of the seventeenth and eighteenth centuries.",
-      "confidence": "high"
-    },
-    {
-      "tradition": "greco-roman",
-      "basis": "A classical education at Shrewsbury School and Cambridge, centred on Latin and Greek.",
-      "confidence": "high"
-    },
-    {
-      "tradition": "latin-medieval",
-      "basis": "Read for a Cambridge BA (1828–31) intending to take holy orders; the course required Paley and Christian theology, which rests on the medieval Christian tradition.",
-      "confidence": "medium"
     }
   ],
   "exceptions": [],

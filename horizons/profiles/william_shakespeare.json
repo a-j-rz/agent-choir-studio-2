@@ -11,17 +11,7 @@
   "traditions": [
     {
       "tradition": "european-early-modern",
-      "basis": "Lived 1564–1616 in England; the theatre, print, law, commerce, church and court of Elizabethan and Jacobean London and Stratford.",
-      "confidence": "high"
-    },
-    {
-      "tradition": "greco-roman",
-      "basis": "A grammar-school education in Latin authors; his plays and poems draw directly on Ovid, Seneca and Plutarch, and four of the corpus plays and poems are set in or take their matter from the ancient world. The tree records ancient roots under greco-roman alone, so this tradition is his route to them, as for any figure of his era.",
-      "confidence": "high"
-    },
-    {
-      "tradition": "latin-medieval",
-      "basis": "The Church of England, its liturgy and theology, rests on the medieval Christian tradition; so do the English common law, the chronicles behind his histories, and the medical and natural philosophy of his day (humours, the four elements, the ordered cosmos).",
+      "basis": "Lived 1564–1616 in England; the theatre, print, law, commerce, church and court of Elizabethan and Jacobean London and Stratford. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: latin-medieval, because the Church of England, its liturgy and theology, rests on the medieval Christian tradition, as do the English common law, the chronicles behind his histories, and the medical and natural philosophy of his day (humours, the four elements, the ordered cosmos); and greco-roman, through a grammar-school education in Latin authors, his plays and poems drawing directly on Ovid, Seneca and Plutarch, and four of the corpus plays and poems set in or taking their matter from the ancient world. The tree records ancient roots under greco-roman alone, so this is his route to them, as for any figure of his era.",
       "confidence": "high"
     }
   ],

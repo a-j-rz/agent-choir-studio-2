@@ -11,23 +11,8 @@
   "traditions": [
     {
       "tradition": "european-modern",
-      "basis": "Lived 1818–1895 in the United States, with long stays in Britain and Ireland; the politics, law, press and reform movements of the Atlantic world of his era.",
+      "basis": "Lived 1818–1895 in the United States, with long stays in Britain and Ireland; the politics, law, press and reform movements of the Atlantic world of his era. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, on which his self-education rested (the English Bible of 1611, and American law and institutions inherited from early-modern England); latin-medieval, as a licensed Methodist preacher (AME Zion, 1839), Protestant Christianity resting on the medieval Christian tradition (medium confidence); and greco-roman, the ancient concepts the nineteenth-century Atlantic world carried in its language, law, religion and commerce, which the tree records under greco-roman alone, so this is his route to them, as for any figure of his era.",
       "confidence": "high"
-    },
-    {
-      "tradition": "european-early-modern",
-      "basis": "His self-education rested on it: the English Bible of 1611, and American law and institutions inherited from early-modern England.",
-      "confidence": "high"
-    },
-    {
-      "tradition": "greco-roman",
-      "basis": "The ancient concepts the nineteenth-century Atlantic world carried in its language, law, religion and commerce; the tree records these roots under greco-roman alone, so this tradition is his route to them, as for any figure of his era.",
-      "confidence": "high"
-    },
-    {
-      "tradition": "latin-medieval",
-      "basis": "A licensed Methodist preacher (AME Zion, 1839); Protestant Christianity rests on the medieval Christian tradition.",
-      "confidence": "medium"
     }
   ],
   "exceptions": [],

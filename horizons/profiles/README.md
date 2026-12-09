@@ -9,4 +9,8 @@ A profile says where one figure stood. Schema: `Profile` in `epistemic/horizon.p
 date-and-tradition rule, with basis and confidence), and `oracle_epoch` — an epoch-only
 description for the Oracle.
 
+A profile names its root tradition, plus only the traditions its inheritance chain in
+`../traditions.json` does not carry (Decisions O47). The compiler follows the chain; the basis
+of the root says why each inherited link matters for this figure.
+
 Reviewed by a human before it is compiled.

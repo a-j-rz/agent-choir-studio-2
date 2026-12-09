@@ -127,6 +127,7 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right;font-
 th{font-weight:500;color:var(--mut);font-size:13px}
 th:first-child,td:first-child{text-align:left}
 td .tr{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;background:var(--c)}
+td .tr.inh{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
 tbody tr{cursor:pointer}
 tbody tr:hover td{background:var(--pan)}
 tr.sel td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
@@ -142,7 +143,7 @@ tr.sel td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
   </div>
   <div>
     <h2>Each figure's world, lineage by lineage</h2>
-    <p class="s">From each compiled Horizon: lineages where the figure holds an edge, senses beyond it, senses unreached, and breach terms. Tap a row to draw that horizon on the chart.</p>
+    <p class="s">From each compiled Horizon: lineages where the figure holds an edge, senses beyond it, senses unreached, and breach terms. Tap a row to draw that horizon on the chart. Filled dots are the traditions a profile names; rings are those its world carries by inheritance (K16).</p>
     <div style="overflow-x:auto"><table id="ftab"><thead><tr><th>Figure</th><th>Horizon</th><th>Edges</th><th>Beyond</th><th>Unreached</th><th>Breach terms</th></tr></thead><tbody></tbody></table></div>
   </div>
 </div></section>
@@ -180,7 +181,7 @@ function init(d){
   const mx=Math.max(...D.T.map(t=>tradUse(t.tradition_id)));
   $('#trad').innerHTML=D.T.map(t=>{const id=t.tradition_id,u=tradUse(id),emp=D.L.filter(l=>l.r.includes(id)&&!l.s.some(s=>s.a.some(a=>a[0]===id))).length;
     return `<div class="nm">${esc(TN[id]||id)}<small>${esc(t.label.split(', ').slice(1).join(', '))}${t.inherits?` · ← ${esc(t.inherits.map(x=>TN[x]||x).join(', '))}`:''}</small></div><div class="bar" style="--c:${col(id)};width:${Math.max(u/mx*100,.8)}%"></div><div class="v">${u}${u?'':' (none yet)'}<div class="inh">${emp} empty</div></div>`}).join('');
-  $('#ftab tbody').innerHTML=D.F.map(f=>{const v=Object.values(f.lin);return `<tr data-f="${esc(f.id)}"><td>${f.t.map(t=>`<span class="tr" style="--c:${col(t)}"></span>`).join('')} ${esc(f.n)}</td><td>${esc(yr(f.h))}</td><td>${v.filter(x=>x[0]).length}</td><td>${v.reduce((a,x)=>a+Object.keys(x[2]).length,0)}</td><td>${v.reduce((a,x)=>a+x[3].length,0)}</td><td>${f.bt}</td></tr>`}).join('');
+  $('#ftab tbody').innerHTML=D.F.map(f=>{const v=Object.values(f.lin);return `<tr data-f="${esc(f.id)}"><td>${f.t.map(t=>`<span class="tr" style="--c:${col(t)}"></span>`).join('')}${f.ti.map(t=>`<span class="tr inh" title="inherited" style="--c:${col(t)}"></span>`).join('')} ${esc(f.n)}</td><td>${esc(yr(f.h))}</td><td>${v.filter(x=>x[0]).length}</td><td>${v.reduce((a,x)=>a+Object.keys(x[2]).length,0)}</td><td>${v.reduce((a,x)=>a+x[3].length,0)}</td><td>${f.bt}</td></tr>`}).join('');
   $('#src').textContent=(D.sources_sha256||'').slice(0,12)||'unknown';
   bind();setupChart();showFig();
 }
@@ -236,7 +237,7 @@ function showFig(){
   K.push(['arc','<path d="M1 11Q7 1 13 11" fill="none" stroke="var(--mut)"/>','prerequisite'],['two','<line x1="0" x2="14" y1="7" y2="7" stroke="var(--mut)" stroke-dasharray="2 2"/>','reached a second tradition later']);
   $('#key').innerHTML=K.map(k=>`<span><svg width="14" height="14">${k[1]}</svg>${k[2]}</span>`).join('');
   if(!f){$('#figsum').innerHTML='Rows run oldest to newest within each Library of Congress class. Pick a figure to draw a horizon.';}
-  else{const v=Object.values(f.lin);$('#figsum').innerHTML=`<b>${esc(f.n)}</b>, horizon ${esc(yr(f.h))}, traditions ${esc(f.t.map(t=>TN[t]||t).join(', '))}: an edge in <b>${v.filter(x=>x[0]).length}</b> of ${v.length} lineages, <b>${v.reduce((a,x)=>a+Object.keys(x[2]).length,0)}</b> senses beyond, <b>${v.reduce((a,x)=>a+x[3].length,0)}</b> unreached. Greyed row names have no edge.`}
+  else{const v=Object.values(f.lin);$('#figsum').innerHTML=`<b>${esc(f.n)}</b>, horizon ${esc(yr(f.h))}, traditions ${esc(f.t.map(t=>TN[t]||t).join(', '))}${f.ti.length?'; inherited: '+esc(f.ti.map(t=>TN[t]||t).join(', ')):''}: an edge in <b>${v.filter(x=>x[0]).length}</b> of ${v.length} lineages, <b>${v.reduce((a,x)=>a+Object.keys(x[2]).length,0)}</b> senses beyond, <b>${v.reduce((a,x)=>a+x[3].length,0)}</b> unreached. Greyed row names have no edge.`}
   drawFn&&drawFn();
 }
 
