@@ -1104,8 +1104,12 @@ two rewordings so his surname no longer appears in sense text the Oracle's guard
 name-stem check added to the runbook; L3 made to read the roster; the window confirmed, with the
 date rule's publication-not-circulation misfits recorded. Mill's probe drawn from his own domains
 (O50): one missing lineage (reproductive health and rights) and eight re-term candidates, recorded
-for the next class round; biography headings dropped from figure 10 on. Next: figure 10, through
-the runbook.
+for the next class round; biography headings dropped from figure 10 on.
+Figures 10 and 11 through the runbook (O51, O52): Wollstonecraft (1,164 chunks; one sense redated
+to 1792; the gate's five hits settled) and Austen (2,147 chunks at 310 words, the token gate's
+ceiling; one re-term), each to its window and its probe; the probes measured two missing
+lineages, women's rights and social class. Recipes now written by Claude Code and verified by a
+second tab. Next: figure 12.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

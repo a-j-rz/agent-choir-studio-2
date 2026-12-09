@@ -436,3 +436,60 @@ The runbook gate found 4 hits and 1 block hit in her text; each settled by the O
   she uses, not distinctive of the 1840 sense.
 - `algorithmic_decisions.actuarial` relabelled "Decisions by actuarial table": its label's
   "statistical" is a breach term in her own-era block.
+
+## Austen's gate (figure 11)
+
+The runbook gate found 1 hit in her text, settled by the re-term precedent (Shakespeare's
+"invisible hand"):
+
+- "portfolio" in Emma, Vol. I, Ch. VI (Emma's folder of drawings): an eighteenth-century word,
+  not distinctive of the 1920 sense. `trading_shares.modern_markets` re-termed "investment
+  portfolio", "share portfolio", "stock portfolio".
+
+## Wollstonecraft's window and probe (figure 10; Decisions O51): recorded, not seeded
+
+**Window misfits** (the owner confirmed the window with these recorded): five senses dated after
+something she lived through. `evolution.transmutation` 1809 (Lamarck), though Erasmus Darwin's
+*Zoonomia* (1794) came from her own publisher; `abolition_and_civil_rights.emancipation` 1833,
+though France abolished colonial slavery in 1794; `democratic_representation.suffrage` 1848,
+though the 1792 Convention was elected by universal male suffrage;
+`constitutional_government.written` 1803, which bundles the written constitution (US 1787,
+France 1791) with judicial review (Marbury); `addiction.disease` 1804 (Trotter), though Rush
+argued it in 1784.
+
+**Probe** (`traces/20261209T212948Z-ce88`; questions `traces/20261209T212925Z-879e`): headings
+Scandinavia -- Description and travel, Women -- Education -- Great Britain, Women -- History;
+73 terms: 46 unmapped, 18 near, 9 mapped beyond, none her own.
+
+- **A missing lineage, women's rights:** about twenty unmapped terms are one subject (gender
+  stereotypes, gender inequality, sexual harassment, sexual violence, underrepresentation, care
+  work, domestic labour, bodily autonomy). With Mill's reproductive-rights gap, the strongest
+  lineage candidate for the next class round. The tree has only `gender`.
+- **Re-term candidates:** "care work" and "caring responsibilities" (`social_care.carers`);
+  "permafrost" and "carbon offsets" (`climate_policy.policy`).
+- **Near matches that are only stems:** "Industrialization" to the hospitality industry;
+  "climate change" to `climate.regional`.
+
+## Austen's window and probe (figure 11; Decisions O52): recorded, not seeded
+
+**Window misfits**, more of the publication-not-circulation class (Mill's Mendel, O49): the
+bicycle 1817 (Drais rode in June; she died in July); Hinduism as a named religion 1816
+(Rammohun Roy, Calcutta); transmutation 1809; energy as a physical quantity 1807 (Young); synthetic
+drugs 1805 (morphine). Wollstonecraft's misfits ran the other way, senses dated too late: together
+they bracket the "circulated from" candidate.
+
+**Probe** (`traces/20261209T221524Z-e332`; questions `traces/20261209T221505Z-b98f`): headings
+First loves, Rejection (Psychology), Social classes; 34 terms: 26 unmapped, 4 near, 4 mapped
+beyond, none her own.
+
+- **A missing lineage, social class:** the tree has none, and it is one of her own domains. The
+  class question's unmapped terms are that subject: class and socioeconomic background, legacy
+  admissions, need-based and financial aid, unpaid internships and placements, skills-based
+  hiring, professional networks.
+- **Re-term candidates:** exposure, graded exposure, avoidance, prediction testing
+  (`cognitive_therapy.cognitive`); structured and transparent hiring criteria
+  (`hiring.fair_recruitment`).
+- **A thin question:** "First loves" gave one or two terms a sample. A timeless heading yields a
+  question with no period vocabulary to catch: a cost of the method, as the Locke question was of
+  Mill's biography heading.
+- **A near match that is only a stem:** "professionalism" to continuing professional development.

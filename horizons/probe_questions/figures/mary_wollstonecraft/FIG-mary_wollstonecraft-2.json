@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-mary_wollstonecraft-2, label \"Women -- Education -- Great Britain\", 2026-12-09T21:29:30.044Z, prompt sha256 b28fa17fc2201ff30e3c6d1d2485dbc90f9b8f5a5b2286a389b0fcf5e1ca2dad",
+  "questions": [
+    "How can I support my daughter in choosing an educational path free from outdated expectations about women’s roles in Great Britain?",
+    "What changes would most effectively close gender gaps in access, funding, and leadership across British schools and universities?",
+    "How should Great Britain teach the history of women’s education so that students understand both the progress made and the barriers that remain?"
+  ]
+}

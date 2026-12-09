@@ -73,12 +73,20 @@ NAME_HEADINGS: dict[str, str] = {
 }
 # Clause 4's form and genre headings, filled after the first build: main term -> reason.
 FORM_HEADINGS: dict[str, str] = {
+    "Bildungsromans": "the genre of Austen's own novels",
     "Classical literature": "the form of Plato's own books",
     "Comedy plays": "the genre of Shakespeare's own plays",
     "Dialogues, Greek": "the form of Plato's own books",
+    "Domestic fiction": "the genre of Austen's own novels",
     "English poetry": "the form of Shakespeare's Sonnets",
     "Essays": "the form of Douglass's Collected Articles",
+    "Gothic fiction": "the genre of Austen's own novels",
     "Historical drama": "the genre of Shakespeare's own plays",
+    "Humorous stories": "the genre of Austen's own novels",
+    "Love stories": "the genre of Austen's own novels",
+    "Psychological fiction": "the genre of Austen's own novels",
+    "Regency fiction": "the genre of Austen's own novels",
+    "Satire": "the genre of Austen's own novels",
     "Sonnets, English": "the form of Shakespeare's Sonnets",
     "Tragedies (Drama)": "the genre of Shakespeare's own plays",
     "Tragicomedy": "the genre of Shakespeare's own plays",

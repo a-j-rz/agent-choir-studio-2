@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-mary_wollstonecraft-3, label \"Women -- History\", 2026-12-09T21:29:33.717Z, prompt sha256 2835dbfc0ccd56dd79718cc921010205d825fcffe66577e797579ff1aa506ba0",
+  "questions": [
+    "How can I learn from the women whose contributions were left out of the history I was taught?",
+    "What can the history of women’s movements teach us about building coalitions across generations and differences?",
+    "How might our understanding of today’s world change if we viewed major historical events through women’s experiences?"
+  ]
+}

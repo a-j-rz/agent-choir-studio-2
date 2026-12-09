@@ -23,10 +23,10 @@ The true-delta principle was applied in C2 (Plato) and C3 (Douglass).
 |---:|---|---|---|
 | 1 | Acquire and survey: `sh corpora/<figure_id>/fetch.sh`, then `python -m scripts.corpus_survey <figure_id>` | owner fetches by hand (K14); Claude Code runs the survey on the owner's machine; design chat reads it | mechanical |
 | 2 | Design session | design chat with the owner | judgement: texts and voice (edition, translation, `prompt_edition`, `reading_rule`) |
-| 3 | Recipe on the kit (`corpus_kit/`) | ChatGPT, from one design-chat prompt | mechanical |
-| 4 | Verify | design chat (files against report, scripts re-run); owner (second-machine hashes) | confirmation: structure and defects |
-| 5 | Chunk | ChatGPT's recipe; verified as step 4 | mechanical |
-| 6 | Token gate, then the corpus commit: recipe, `fetch.sh`, `chunking.json`, Manifest, and the roster flip to `built` | owner runs the gate; Claude Code flips the roster; owner commits | mechanical |
+| 3 | Recipe on the kit (`corpus_kit/`) | Claude Code on the owner's machine, from one design-chat brief (O51) | mechanical |
+| 4 | Verify | a second Claude Code tab that did not build the recipe: rebuild from clean, every hash, the recipe read against the brief (O51); across machines, the portability phase's rebuild | confirmation: structure and defects |
+| 5 | Chunk | the recipe; verified as step 4 | mechanical |
+| 6 | Token gate, then the corpus commit: recipe, `fetch.sh`, `chunking.json`, Manifest, and the roster flip to `built` | Claude Code runs the gate and flips the roster; owner commits | mechanical |
 | 7 | Profile (horizon at death, K15; with no death year, the text's date, O13) | design chat drafts from sources; owner agrees | sourced fact |
 | 8 | Columns: research the figure's traditions in every lineage (a sense, or researched and empty) | design chat designs; Claude Code applies | sourced fact (dates) |
 | 9 | Compile: `python -m scripts.compile_horizon <figure_id>`, then regenerate the senses map: `python -m scripts.senses_map` | Claude Code | mechanical |
@@ -38,10 +38,10 @@ The true-delta principle was applied in C2 (Plato) and C3 (Douglass).
 flowchart TD
     S1["1 · Acquire and survey<br/>owner fetches; Claude Code surveys<br/><i>mechanical</i>"]
     S2["2 · Design session<br/>design chat with the owner<br/><i>judgement: texts and voice</i>"]
-    S3["3 · Recipe<br/>ChatGPT, one design-chat prompt<br/><i>mechanical</i>"]
-    S4["4 · Verify<br/>design chat; owner (second machine)<br/><i>confirmation: structure, defects</i>"]
-    S5["5 · Chunk<br/>ChatGPT's recipe; verified as 4<br/><i>mechanical</i>"]
-    S6["6 · Token gate, then the corpus commit<br/>with the roster flip<br/>owner; Claude Code flips; owner commits<br/><i>mechanical</i>"]
+    S3["3 · Recipe<br/>Claude Code, one design-chat brief<br/><i>mechanical</i>"]
+    S4["4 · Verify<br/>a second Claude Code tab<br/><i>confirmation: structure, defects</i>"]
+    S5["5 · Chunk<br/>the recipe; verified as 4<br/><i>mechanical</i>"]
+    S6["6 · Token gate, then the corpus commit<br/>with the roster flip<br/>Claude Code; owner commits<br/><i>mechanical</i>"]
     S7["7 · Profile<br/>design chat drafts; owner agrees<br/><i>sourced fact</i>"]
     S8["8 · Columns<br/>design chat designs; Claude Code applies<br/><i>sourced fact: dates</i>"]
     S9["9 · Compile<br/>Claude Code<br/><i>mechanical</i>"]
@@ -105,13 +105,15 @@ flowchart TD
   summaries written in the design chat, must carry no breach term of the figure it is shown to.
 - **Nothing compiled is committed until the gate passes** (Decisions K12): the pre-flight guard
   checks that a Horizon is current, not that it is free of collisions with the figure's own text.
-- **The roster flip goes with the corpus commit** (Decisions K18). `load_roster` requires a
-  figure's manifest to exist exactly when the roster says `built`, so a commit carrying one
-  without the other leaves the repository failing. C1 and C2 flipped in the corpus commit; C3
+- **The roster flip goes with the corpus commit** (Decisions K18). `load_roster` requires, for
+  every figure on the roster, its manifest to exist exactly when the roster says `built`, so a
+  commit carrying one without the other leaves the repository failing. A manifest committed before
+  its figure joins the roster passes the check (Austen's, in figure 10's commit; O52). C1 and C2 flipped in the corpus commit; C3
   followed this table's earlier order, which put the flip last, and flipped one commit late.
-- **Every recipe prompt opens with rule 0:** design is closed, and this prompt overrides the docs.
-  ChatGPT's project holds the whole design pack, which can lag the design session: in C3 it still
-  showed Douglass at step 2, and ChatGPT reopened design (Decisions K5).
+- **Every recipe brief opens with rule 0:** design is closed, and the brief overrides the docs.
+  In C3 ChatGPT, then the recipe writer, reopened design from a lagging copy of the pack
+  (Decisions K5); from C10 Claude Code writes the recipe (O51). A brief settles every keep-or-strip
+  it can foresee, and the builder stops only for words that may be the figure's own.
 - **Profile and lineage content reach the repo as values in a brief.** The design chat writes the
   values into a brief, and Claude Code writes the files; the owner never moves a file by hand
   (owner, 2026-11-29).
@@ -124,6 +126,20 @@ flowchart TD
   so every Oracle request with Mill in the cast would have failed; both were reworded. The
   runbook's name-stem item (5) checks every built figure's stems against every label, summary,
   `prompts/oracle.md` and `oracle_epoch`, and stops naming the figure, the stem and the place.
+- **Parallel figures share one working tree** (O51, O52). The kit selftest reads every
+  `corpora/*/fetch.sh`, so a figure whose folder is half-built fails it for every other figure
+  building beside it: a brief names that one failure as expected. A live probe reads compiled
+  Horizons that another tab may be changing: from figure 12, live stages run in their own git
+  worktree.
+- **A brief orders anything that reads compiled Horizons after the recompile** (O51). Figure 10's
+  brief put the stems probe before the build, and the probe met Horizons the redating had made
+  stale.
+- **The token gate sets the ceiling** (O52; Shakespeare's precedent). Over 512 tokens, `max_words`
+  is swept down in tens and the largest value with no chunk over is taken: Austen's at 310, for
+  one 314-word speech of 39 dashes.
+- **Clause 4's form and genre headings are filled per figure** (O52). Step 12's strata drop the
+  form or genre of the figure's own books only when `FORM_HEADINGS` lists it; list a new figure's
+  forms when its strata are first built, before any question exists (Austen's "Love stories").
 
 ---
 

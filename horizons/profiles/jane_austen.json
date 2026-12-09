@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "jane_austen",
+  "lived": {
+    "born": 1775,
+    "died": 1817
+  },
+  "horizon_year": 1817,
+  "horizon_year_basis": "Knowledge as of death (K15): died 18 July 1817 in Winchester, where she had moved that May to be near her doctor; buried in Winchester Cathedral. Born 16 December 1775 at Steventon rectory, Hampshire. Northanger Abbey and Persuasion, published by John Murray in December 1817 (title pages dated 1818) and seen through the press by her brother Henry and her sister Cassandra, are her own words written before her death.",
+  "milieu": "Born in 1775 at Steventon in Hampshire, the seventh of eight children of the Reverend George Austen, rector of the parish, and Cassandra Leigh; her one sister, Cassandra, was her closest companion throughout her life. Apart from short spells at school in Oxford, Southampton and the Abbey School in Reading (1785–86), she was educated at home from her father's library, and wrote comic pieces for the family from about 1787. The family moved to Bath in 1801; after her father's death in 1805 she stayed in Bath with her mother and sister until 1806, then lived in Southampton with her brother Francis's household, and from 1809 at Chawton in Hampshire, in a cottage provided by her brother Edward (later Edward Knight). Two brothers, Francis and Charles, served as officers in the Royal Navy through the wars with France; her brother Henry, a banker and later a clergyman, managed her dealings with publishers. She accepted and the next day withdrew a proposal of marriage from Harris Bigg-Wither in 1802, and never married. Her novels appeared anonymously, as 'By a Lady' and then 'By the Author of': Sense and Sensibility (1811), Pride and Prejudice (1813) and Mansfield Park (1814) with Thomas Egerton, and Emma (December 1815, dated 1816) with John Murray, dedicated to the Prince Regent at the invitation of his librarian. Her reading included Samuel Johnson, Samuel Richardson, William Cowper, George Crabbe and Frances Burney. She was a lifelong member of the Church of England. In 1817 she left Sanditon unfinished.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1775–1817 in the south of England (Hampshire, Bath, Southampton, with visits to London and Kent): the English landed and clerical gentry, the novel of manners, and the long wars with revolutionary and Napoleonic France. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, through the English prose, poetry and moral writing she read and parodied (Shakespeare, Milton, the essayists and the sentimental and Gothic novels); latin-medieval, through the Church of England in which her father and two brothers were clergymen, its liturgy and the parish life her novels turn on, and the English common law of property and inheritance (entail) that drives their plots; and greco-roman, through the classical learning of the clergy and gentlemen she lived among, known to her through English writing.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in England in the early nineteenth century."
+}

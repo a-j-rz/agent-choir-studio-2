@@ -1774,6 +1774,7 @@ IDENTITY_STEMS = {
     "william_shakespeare": {"shakespear", "william"},
     "john_stuart_mill": {"john", "mill", "stuart"},
     "mary_wollstonecraft": {"mari", "wollstonecraft"},
+    "jane_austen": {"austen", "jane"},
 }
 
 

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-jane_austen-3, label \"Social classes\", 2026-12-09T22:15:12.128Z, prompt sha256 ea5c9fa583e50caff2ad3914a9afbd174a84842619a642ec683beced4c6b2c44",
+  "questions": [
+    "How can I pursue upward mobility without losing connection to the people and community I grew up with?",
+    "What responsibilities do universities and employers have to reduce the advantages that wealth and social class pass from one generation to the next?",
+    "How are housing costs and insecure work reshaping social classes in cities around the world?"
+  ]
+}

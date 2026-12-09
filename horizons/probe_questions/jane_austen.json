@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-jane_austen-1.json sha256 39ca5308c504284b0579cbf5ed8c8f273e069faa9a646c70230fd07de9d46c3b; FIG-jane_austen-2.json sha256 0dc6bb736ddd4bf5086b39057ebeb77ae2b54d37a5f7eaea6798c64739145943; FIG-jane_austen-3.json sha256 50153d8b58f2425737af8af2b82315575deea92ec8bcaf25c256b423455a7faa; split.json sha256 077bf6dc57b774d9bfc023ccb340da110228f7ef4f73590e04f79745054a4474",
+  "questions": [
+    "Why do first loves so often become touchstones for how people understand intimacy, even when those relationships were brief or painful?",
+    "How can I tell whether my fear of rejection is protecting me from genuine harm or keeping me from pursuing relationships and opportunities I value?",
+    "What responsibilities do universities and employers have to reduce the advantages that wealth and social class pass from one generation to the next?"
+  ]
+}

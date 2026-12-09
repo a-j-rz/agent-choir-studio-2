@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-mary_wollstonecraft-1.json sha256 037017d54b87ec5ed8760a9f8ad2e5cf8414677ab21613a019f355846abbf51f; FIG-mary_wollstonecraft-2.json sha256 1cf96403ae93b109c43a27fca467944056fb4576b923cc94b068d0cc3fab7f96; FIG-mary_wollstonecraft-3.json sha256 e95b43be218e0c771bccf9bf616d422767379072120266414d1c89865b76db74; split.json sha256 052a6c4a0e6c4bdfa8c25d766601f7be5a4ebcb1822f7c3414eba04015e6a4bc",
+  "questions": [
+    "As climate change reshapes the Arctic and northern landscapes, how might travel to Scandinavia change—and what responsibilities do travelers have?",
+    "What changes would most effectively close gender gaps in access, funding, and leadership across British schools and universities?",
+    "How might our understanding of today’s world change if we viewed major historical events through women’s experiences?"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-jane_austen-2, label \"Rejection (Psychology)\", 2026-12-09T22:15:09.081Z, prompt sha256 dd24397a9cb51c683e7409c36382214d0e969da275fab4c140f377e1dd6da438",
+  "questions": [
+    "How can I tell whether my fear of rejection is protecting me from genuine harm or keeping me from pursuing relationships and opportunities I value?",
+    "What can I do to recover from repeated rejection at work without letting it define my sense of competence?",
+    "How do social media and other public forms of feedback shape people’s experience of rejection and their willingness to speak up?"
+  ]
+}

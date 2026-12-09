@@ -3916,6 +3916,18 @@
         "trading_shares"
       ],
       "stems": [
+        "invest",
+        "portfolio"
+      ],
+      "terms": [
+        "investment portfolio"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
         "investor"
       ],
       "terms": [
@@ -5999,17 +6011,6 @@
     },
     {
       "lineages": [
-        "trading_shares"
-      ],
-      "stems": [
-        "portfolio"
-      ],
-      "terms": [
-        "portfolio"
-      ]
-    },
-    {
-      "lineages": [
         "habit"
       ],
       "stems": [
@@ -7448,6 +7449,18 @@
         "trading_shares"
       ],
       "stems": [
+        "share",
+        "portfolio"
+      ],
+      "terms": [
+        "share portfolio"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
         "sharehold"
       ],
       "terms": [
@@ -7855,6 +7868,18 @@
       ],
       "terms": [
         "stock market"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "stock",
+        "portfolio"
+      ],
+      "terms": [
+        "stock portfolio"
       ]
     },
     {
@@ -17450,5 +17475,5 @@
   ],
   "oracle_epoch": "An educated person in Switzerland around 1961.",
   "schema_version": "3",
-  "sources_sha256": "165b09ccfbfe2fffbe1bee2504cab8db73b0fdc9494455a72d394f31d395748d"
+  "sources_sha256": "bfc98032c9d21fafeb9f189c176c12fbc4d4722f1c1fead36ad77df3b5ddf3d7"
 }

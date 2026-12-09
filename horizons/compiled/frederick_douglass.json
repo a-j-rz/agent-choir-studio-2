@@ -9349,6 +9349,18 @@
         "trading_shares"
       ],
       "stems": [
+        "invest",
+        "portfolio"
+      ],
+      "terms": [
+        "investment portfolio"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
         "investor"
       ],
       "terms": [
@@ -10789,17 +10801,6 @@
     },
     {
       "lineages": [
-        "trading_shares"
-      ],
-      "stems": [
-        "portfolio"
-      ],
-      "terms": [
-        "portfolio"
-      ]
-    },
-    {
-      "lineages": [
         "habit"
       ],
       "stems": [
@@ -11925,6 +11926,18 @@
     },
     {
       "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "share",
+        "portfolio"
+      ],
+      "terms": [
+        "share portfolio"
+      ]
+    },
+    {
+      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -12265,6 +12278,18 @@
       ],
       "terms": [
         "stock market"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "stock",
+        "portfolio"
+      ],
+      "terms": [
+        "stock portfolio"
       ]
     },
     {
@@ -13649,6 +13674,7 @@
     "interpersonal boundaries",
     "interpretation services",
     "intersectionality",
+    "investment portfolio",
     "investor",
     "islamist",
     "islamists",
@@ -13776,7 +13802,6 @@
     "podcast",
     "polluter pays",
     "portable benefits",
-    "portfolio",
     "positive reinforcement",
     "post-traumatic stress disorder",
     "postcolonial",
@@ -13876,6 +13901,7 @@
     "serotonin",
     "servomechanism",
     "settler colonialism",
+    "share portfolio",
     "side effects",
     "signals intelligence",
     "smart growth",
@@ -13905,6 +13931,7 @@
     "statutory employment rights",
     "step-free",
     "stock market",
+    "stock portfolio",
     "stress hormone",
     "stress management",
     "stress response",
@@ -18482,7 +18509,9 @@
           "terms": [
             "stock market",
             "investor",
-            "portfolio",
+            "investment portfolio",
+            "share portfolio",
+            "stock portfolio",
             "hedge fund"
           ]
         }
@@ -18884,5 +18913,5 @@
   ],
   "oracle_epoch": "An educated person in the United States in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "4cd2016a4c76955c2ac735524c268d676568db94f2507b7d3e583a1fb5d0c5d7"
+  "sources_sha256": "af53e593e82f2883b45671dfc895c76029e5c21902578eee955011bd260878e2"
 }

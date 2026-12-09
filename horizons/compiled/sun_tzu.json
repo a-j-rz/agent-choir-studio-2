@@ -5946,6 +5946,18 @@
         "trading_shares"
       ],
       "stems": [
+        "invest",
+        "portfolio"
+      ],
+      "terms": [
+        "investment portfolio"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
         "investor"
       ],
       "terms": [
@@ -8878,17 +8890,6 @@
     },
     {
       "lineages": [
-        "trading_shares"
-      ],
-      "stems": [
-        "portfolio"
-      ],
-      "terms": [
-        "portfolio"
-      ]
-    },
-    {
-      "lineages": [
         "habit"
       ],
       "stems": [
@@ -10920,6 +10921,18 @@
         "trading_shares"
       ],
       "stems": [
+        "share",
+        "portfolio"
+      ],
+      "terms": [
+        "share portfolio"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
         "sharehold"
       ],
       "terms": [
@@ -11493,6 +11506,18 @@
       ],
       "terms": [
         "stock market"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "stock",
+        "portfolio"
+      ],
+      "terms": [
+        "stock portfolio"
       ]
     },
     {
@@ -13888,6 +13913,7 @@
     "interpretation services",
     "interreligious",
     "intersectionality",
+    "investment portfolio",
     "investor",
     "islam",
     "islamic",
@@ -14153,7 +14179,6 @@
     "poor law",
     "poor rate",
     "portable benefits",
-    "portfolio",
     "positive reinforcement",
     "post-traumatic stress disorder",
     "postcolonial",
@@ -14338,6 +14363,7 @@
     "servomechanism",
     "settlement house",
     "settler colonialism",
+    "share portfolio",
     "shareholder",
     "shares",
     "sickness insurance",
@@ -14389,6 +14415,7 @@
     "stepped reckoner",
     "stock exchange",
     "stock market",
+    "stock portfolio",
     "stocking frame",
     "stoic therapy",
     "stress hormone",
@@ -21764,7 +21791,9 @@
           "terms": [
             "stock market",
             "investor",
-            "portfolio",
+            "investment portfolio",
+            "share portfolio",
+            "stock portfolio",
             "hedge fund"
           ]
         }
@@ -22340,5 +22369,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 400 BCE.",
   "schema_version": "3",
-  "sources_sha256": "98cb48fbbbca75a35992bff70eb65f08c59c4235878f67b7e7f79c14cbf72822"
+  "sources_sha256": "1ec3d2a518f9694a8deb2af99c044f1c7bbd4d2a593907da2c9113c0f875de4f"
 }

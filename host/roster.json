@@ -70,6 +70,13 @@
       "handle": "Inclusion",
       "primary_contribution": "Test claimed universals against exclusion",
       "corpus": "built"
+    },
+    {
+      "figure_id": "jane_austen",
+      "name": "Jane Austen",
+      "handle": "Character",
+      "primary_contribution": "Social perception, status, self-deception, relationships",
+      "corpus": "built"
     }
   ]
 }

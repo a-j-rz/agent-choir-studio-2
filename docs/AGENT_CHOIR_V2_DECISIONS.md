@@ -3202,6 +3202,100 @@ clones.
   put back: case 9 fails, printing `horizons/probe_questions/toy/FIG-toy-1.json`. Each restored by
   hash.
 
+- **O51 — Figure 10, Mary Wollstonecraft; recipes by Claude Code; a second tab verifies.**
+  **RESOLVED 2026-12-09 (owner; the design chat's recommendations unless marked).** *Choice:* the
+  owner's, from the roster (Choir & Corpus, 13: Inclusion). *Corpus (C10):* five lifetime works
+  (*Rights of Men* 1790, 2nd ed.; *Rights of Woman* 1792, edition not stated in the file; *French
+  Revolution* 1794, Vol. I, all published; *Education of Daughters* 1787; *Short Residence* 1796,
+  Cassell 1889); fiction out (*Maria* is Godwin's assembly); the posthumous works rejected (Godwin's
+  apparatus; half fiction, half private letters); a corpus below the chunk band accepted by the
+  owner (no more lifetime argument on Gutenberg). Stripped as the edition's: the unsigned life
+  sketch, "H. M."'s introduction, J. Johnson's catalogue, transcriber's notes, the producers' credit
+  lines (with e-mail addresses) and seven `>From` escapes; her footnotes by the owner's standing
+  rule; headings carried as titles. Kept as hers: dedications, prefaces, advertisements, the
+  *Short Residence* Appendix, "DOVER." (a dateline inside Letter XXV) and her signatures. PENDING,
+  characters kept: two unmatched brackets and one note body without a marker. 85 units, 1,164
+  chunks at 340 words (24/229/312/340); token gate max 485 of 512. One cost seen in the sample:
+  "I shall quote his pertinent remarks" now quotes nothing, the quotation having been her
+  footnote. *Profile:* horizon 1797 (death, K15), `european-modern`; blind-verified, 31 claims
+  with one sealed, salted plant ("married Godwin in Paris"), caught; four corrections folded in.
+  *Tree:* `gender.artificial_nature` redated 1869 → 1792, sourced to *Rights of Woman* ch. II,
+  Mill kept second: the 1869 date would have flagged her own argument as beyond her horizon.
+  *Gate:* four hits and one block hit in her text, settled by O14/O18: "superannuation" and
+  "commuter(s)" spelled; "common school" removed (an eighteenth-century phrase, not distinctive of
+  the 1840 sense); the actuarial label's "statistical" reworded. Gate 0 hits on all ten. Re-pins:
+  Douglass's and Darwin's B prompts (one line each, the label) and the pack-cite fixture.
+  *Window:* confirmed by the owner, with recorded misfits for the next class round: five senses
+  dated after something she lived through (transmutation 1809, though Erasmus Darwin's
+  *Zoonomia*, 1794, was her own publisher's; emancipation 1833, though France abolished colonial
+  slavery in 1794; suffrage 1848, though the 1792 Convention was elected by universal male
+  suffrage; the written constitution bundled with judicial review, 1803; addiction as disease
+  1804, though Rush argued it in 1784), and no women's-rights lineage. *Probe (O50):* strata
+  Scandinavia -- Description and travel, Women -- Education -- Great Britain, Women -- History;
+  15 calls, $0.0083 (`traces/20261209T212925Z-879e`, `…212948Z-ce88`); 73 terms: 9 mapped
+  beyond, 18 near, 46 unmapped, none her own. About twenty unmapped terms are one missing
+  subject (stereotypes, inequality, harassment, sexual violence, care work, domestic labour,
+  bodily autonomy): the women's-rights lineage, now measured (`horizons/lineages/README.md`).
+  *A gap in O43's date filter:* a period inside a middle subdivision ("France -- History --
+  Revolution, 1789-1799 -- Causes") survives clause 3; not selected here; banked, in the cautious
+  direction (drop a heading with a date anywhere). *Recipe builder (owner, 2026-12-09):* ChatGPT
+  stopped four times at preflight under rule 0 and produced an inventory but no recipe; from
+  figure 10 on, Claude Code writes the recipe on the owner's machine from one design-chat brief,
+  and ChatGPT leaves the corpus pipeline. *Verification (owner):* a second Claude Code tab that
+  did not build the recipe rebuilds it from clean, checks every hash and reads the recipe against
+  the brief; C10's passed, identical bytes, no departures. Cross-machine agreement moves to the
+  portability phase's rebuild of every corpus. *Rejected:* uploading each figure's raw texts for
+  the design chat to re-run (an upload per figure, against a small risk for stdlib-only recipes).
+  *Two faults of process, both ours:* the kit selftest reads every `corpora/*/fetch.sh`, so
+  figure 11's half-built folder failed it for figure 10; and the brief ran the stems probe
+  before the recompile, against stale Horizons. *Mutations:* M1 (a pin digit: "Manifest pins
+  differ from recipe"), M2 (the "H. M." strip removed: "Whole-source complement mismatch"), M3
+  (a BOOK heading strip removed: "independent chapter heading detection"), and L3 without her
+  stems pin; each failed as predicted, restored by hash. Commit `f50a2a7`.
+
+- **O52 — Figure 11, Jane Austen.** **RESOLVED 2026-12-09 (owner; the design chat's
+  recommendations).** *Choice:* the owner's (Choir & Corpus, 21: Character), to test speed with
+  parallel sessions. *Corpus (C11):* four novels spanning her career: *Pride and Prejudice*
+  (42671, a reprint of the 1813 Egerton first edition), *Northanger Abbey* (121, the Signet text,
+  spelling and punctuation modernised, the only text edition), *Emma* (158) and *Persuasion*
+  (105). *Rejected:* the three lifetime novels (cleaner provenance, no late voice); the letters (a
+  second-hand selection with its own apparatus and letters by others). *Reading rule (owner):*
+  "Your writings are novels. Their characters speak for themselves, not for you, and your
+  narrator often tells a scene in a character's own mind and words, so a sentence of narrative may
+  carry that character's view rather than yours. …" — free indirect style would otherwise let a
+  character's misjudgement pass as hers. *Rejected:* the narrator as Austen. *Dating:* first
+  publication, the posthumous two with their writing dates in the locator (Mill's precedent).
+  Stripped: title pages, plates, running heads, the Signet note, her one footnote,
+  "(End of volume one.)", headings carried as titles; kept: her characters' letters, salutations
+  and signatures, and six separator rows. 172 units, PENDING 0. *The token gate set the ceiling:*
+  at 340 one chunk (a Miss Bates speech, 39 dashes in 314 words) ran to 513 tokens; at 330 and 320
+  the same paragraph stayed whole; 310 is the largest value with none over 512 (max 451). 2,147
+  chunks (2/205/279/310), above the 1,800 band (the same words in shorter chunks); recorded, the
+  owner not objecting. Token gate (build tab) max 451 of 512. *Profile:* horizon
+  1817, `european-modern`; blind-verified, 31 claims with one sealed, salted plant ("Pride and
+  Prejudice published by John Murray"; Egerton), caught; its corrections folded in. *Gate:* one
+  hit, Emma's "portfolio" (a folder of drawings): `trading_shares.modern_markets` re-termed
+  "investment portfolio", "share portfolio", "stock portfolio"; gate 0 hits on all eleven;
+  pack-cite fixture re-pinned. *Strata:* clause 4's FORM_HEADINGS, filled per figure, had none
+  of her genres, so "Love stories" was selected; her eight genres added with their reason, her
+  untracked strata rebuilt before any question; round 3, Mill and Wollstonecraft check identical.
+  *Window:* confirmed by the owner; five more instances of the publication-not-circulation class
+  (the bicycle, 1817, a month before her death; Hinduism, 1816; transmutation, 1809; energy as a
+  quantity, 1807; synthetic drugs, 1805). Wollstonecraft's misfits ran the other way; the two
+  bracket the "circulated from" candidate (O49). *Verification:* the second tab passed, identical
+  bytes. *A deviation from K18:* her recipe files went into figure 10's
+  commit, before her roster flip. `load_roster` checks only figures on the roster, so the
+  repository did not fail; New Figure's statement is corrected. *Isolation:* a live probe reads
+  compiled Horizons another tab may be changing; figure 10's ran before figure 11 changed the tree
+  (its traces at 21:29, the re-term after 21:48); from figure 12, live stages run in their own git
+  worktree. *Probe:* strata First loves, Rejection (Psychology), Social classes; 15 calls,
+  $0.0056 (`traces/20261209T221505Z-b98f`, `…221524Z-e332`); 34 terms: 4 mapped beyond, 4 near,
+  26 unmapped, none her own. The tree has no lineage for social class, one of her own domains: the
+  class question's unmapped terms are that subject (socioeconomic background, legacy admissions,
+  need-based aid, unpaid internships, skills-based hiring). The "First loves" question measured one
+  or two terms a sample: a timeless heading gives a question with no period vocabulary to catch.
+  Recorded, not seeded (`horizons/lineages/README.md`).
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)
