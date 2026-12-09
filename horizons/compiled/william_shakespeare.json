@@ -4133,18 +4133,6 @@
     },
     {
       "lineages": [
-        "public_education"
-      ],
-      "stems": [
-        "common",
-        "school"
-      ],
-      "terms": [
-        "common school"
-      ]
-    },
-    {
-      "lineages": [
         "tourism"
       ],
       "stems": [
@@ -4159,6 +4147,10 @@
     {
       "lineages": [
         "commuting"
+      ],
+      "spellings": [
+        "commuter",
+        "commuters"
       ],
       "stems": [
         "commut"
@@ -11931,6 +11923,9 @@
       "lineages": [
         "retirement"
       ],
+      "spellings": [
+        "superannuation"
+      ],
       "stems": [
         "superannu"
       ],
@@ -13503,7 +13498,6 @@
     "cognitive distortion",
     "collaborative filtering",
     "collective bargaining",
-    "common school",
     "community-based tourism",
     "commuter",
     "commuters",
@@ -14641,7 +14635,7 @@
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "Decisions by statistical table",
+          "label": "Decisions by actuarial table",
           "markers": [
             "a person is judged by the statistics of people like him"
           ],
@@ -19037,7 +19031,6 @@
           "sense_id": "public_education.public_system",
           "terms": [
             "kindergarten",
-            "common school",
             "elementary education act"
           ]
         },
@@ -20906,5 +20899,5 @@
   ],
   "oracle_epoch": "An educated person in England in the early seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "f1230e0d05e25037029497255a2c6a9e8921fff34d65ffe9f1ceedc6d405ca91"
+  "sources_sha256": "6e37d721122b5489b752af8bf5412224371cb4d025c041f10e424d191cf5777f"
 }

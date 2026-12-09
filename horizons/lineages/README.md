@@ -425,3 +425,14 @@ design chat's reading, for the next class round:
 The breach scan caught "childcare" (twice) and "health systems", which the extractor did not
 list: the two mechanisms cover each other. The Locke question measured one term: the biography
 heading's cost, amended for later figures (O50).
+
+## Wollstonecraft's gate (figure 10)
+
+The runbook gate found 4 hits and 1 block hit in her text; each settled by the O14/O18 precedents:
+
+- "superannuation" spelled on `retirement.occupational_pension` (her "superannuated").
+- "commuter" and "commuters" spelled on `commuting.commuter` (her "commutation").
+- "common school" removed from `public_education.public_system`: an eighteenth-century phrase
+  she uses, not distinctive of the 1840 sense.
+- `algorithmic_decisions.actuarial` relabelled "Decisions by actuarial table": its label's
+  "statistical" is a breach term in her own-era block.

@@ -78,7 +78,10 @@
           "note": "First private employer pension in the US."
         }
       ],
-      "confidence": "medium"
+      "confidence": "medium",
+      "spelled_terms": [
+        "superannuation"
+      ]
     },
     {
       "sense_id": "retirement.saving_accounts",

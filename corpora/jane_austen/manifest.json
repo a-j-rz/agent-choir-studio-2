@@ -1,0 +1,1298 @@
+{
+  "schema_version": 1,
+  "figure_id": "jane_austen",
+  "author": "Jane Austen",
+  "included_works": [
+    "Pride and Prejudice",
+    "Northanger Abbey",
+    "Emma",
+    "Persuasion"
+  ],
+  "period": "Novels of 1813–1817, two published posthumously (December 1817, title pages 1818)",
+  "genre": "Novels",
+  "audience_context": "Novels for a general reading public, published anonymously in her lifetime.",
+  "authorship_status": "Austen's own English. The characters' speech and letters are her characters'. Quotations embedded in her text are retained. Her one footnote (Northanger Abbey) is excluded. The Signet \"Note on the Text\", the title pages, plates, running heads and transcriber's notes are excluded as not hers.",
+  "prompt_edition": "in the original English (Northanger Abbey with modernised spelling and punctuation)",
+  "reading_rule": "Your writings are novels. Their characters speak for themselves, not for you, and your narrator often tells a scene in a character's own mind and words, so a sentence of narrative may carry that character's view rather than yours. Reason from patterns across characters, their judgements and what becomes of them; name whose voice a passage carries when it is a character's, in speech or in narrative; and say when a reading is interpretive. Each novel carries its date.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation; Austen wrote in English."
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/105/pg105.txt",
+      "gutenberg_number": 105,
+      "edition": "not stated in the Gutenberg file",
+      "sha256": "7365e47089a3d63c64b011342bd00e2375cc51ee642dcf9af5aaba75cfd771bc",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/121/pg121.txt",
+      "gutenberg_number": 121,
+      "edition": "the Signet Classic text, following the first edition (John Murray, 1818), spelling and punctuation largely modernised to British usage, as the file's note states",
+      "sha256": "273d7d35f8cc0286812bdb26ccc17f362b4f2d0d69a2ec96ca403fac8505b709",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/158/pg158.txt",
+      "gutenberg_number": 158,
+      "edition": "not stated in the Gutenberg file",
+      "sha256": "532b122b4e6a76cc556d6fdcd729b5892f5c4ce4a1b7060b9f832adfad8680dc",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/42671/pg42671.txt",
+      "gutenberg_number": 42671,
+      "edition": "first edition, in three volumes, printed for T. Egerton, Military Library, Whitehall, 1813",
+      "sha256": "3d2d320092e4b501cd0075bbc4fccac2c322d925710a9df05172e9cef86b5863",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; Northanger Abbey and Persuasion, published posthumously, carry their writing dates in the locator note.",
+    "units": [
+      {
+        "unit_id": "persuasion-ch01",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch02",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch03",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch04",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch05",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch06",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch07",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch08",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch09",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch10",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch11",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch12",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch13",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch14",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch15",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch16",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch17",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch18",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch19",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch20",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch21",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch22",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch23",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "persuasion-ch24",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1815–16; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-advertisement",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch01",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch02",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch03",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch04",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch05",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch06",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch07",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch08",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch09",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch10",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch11",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch12",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch13",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch14",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch15",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch16",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch17",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch18",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch19",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch20",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch21",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch22",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch23",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch24",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch25",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch26",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch27",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch28",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch29",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch30",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "northanger-ch31",
+        "date": "1817",
+        "date_precision": "year",
+        "date_label": "1817",
+        "basis": "First publication, December 1817 (title page 1818), as authorised in the recipe prompt. Written 1798–99, revised 1803; posthumous publication."
+      },
+      {
+        "unit_id": "emma-v1-ch01",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch02",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch03",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch04",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch05",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch06",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch07",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch08",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch09",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch10",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch11",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch12",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch13",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch14",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch15",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch16",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch17",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v1-ch18",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch01",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch02",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch03",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch04",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch05",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch06",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch07",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch08",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch09",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch10",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch11",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch12",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch13",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch14",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch15",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch16",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch17",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v2-ch18",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch01",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch02",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch03",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch04",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch05",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch06",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch07",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch08",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch09",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch10",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch11",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch12",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch13",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch14",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch15",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch16",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch17",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch18",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "emma-v3-ch19",
+        "date": "1815",
+        "date_precision": "year",
+        "date_label": "1815 (title page 1816)",
+        "basis": "First publication, December 1815 (title page 1816), as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch01",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch02",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch03",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch04",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch05",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch06",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch07",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch08",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch09",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch10",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch11",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch12",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch13",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch14",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch15",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch16",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch17",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch18",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch19",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch20",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch21",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch22",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v1-ch23",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch01",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch02",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch03",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch04",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch05",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch06",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch07",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch08",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch09",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch10",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch11",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch12",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch13",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch14",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch15",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch16",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch17",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch18",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v2-ch19",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch01",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch02",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch03",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch04",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch05",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch06",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch07",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch08",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch09",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch10",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch11",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch12",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch13",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch14",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch15",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch16",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch17",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch18",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "pride-v3-ch19",
+        "date": "1813",
+        "date_precision": "year",
+        "date_label": "1813",
+        "basis": "First publication, 1813, as authorised in the recipe prompt."
+      }
+    ]
+  },
+  "locators": "Pride and Prejudice (1813), Vol. <ROMAN>, Ch. <ROMAN>; Northanger Abbey (1817), Advertisement or Ch. <NUMBER> (written 1798–99, revised 1803; posthumous); Emma (1815), Vol. <ROMAN>, Ch. <ROMAN> (title page 1816); Persuasion (1817), Ch. <ROMAN> (written 1815–16; posthumous).",
+  "exclusions": [
+    "persuasion: envelope: 2 spans",
+    "persuasion: front_matter: 2 spans",
+    "persuasion: chapter_heading: 24 spans",
+    "persuasion: edition_marks: 1 spans",
+    "persuasion: terminal_matter: 1 spans",
+    "northanger: envelope: 2 spans",
+    "northanger: front_matter: 2 spans",
+    "northanger: chapter_heading: 32 spans",
+    "northanger: note_marker: 1 spans",
+    "northanger: note_body: 1 spans",
+    "northanger: editor_notice: 1 spans",
+    "emma: envelope: 2 spans",
+    "emma: front_matter: 2 spans",
+    "emma: chapter_heading: 58 spans",
+    "emma: terminal_matter: 1 spans",
+    "pride: envelope: 2 spans",
+    "pride: transcriber_note: 4 spans",
+    "pride: front_matter: 10 spans",
+    "pride: chapter_heading: 61 spans",
+    "pride: terminal_matter: 2 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "Authorised exact exceptions: pg42671 END OF VOL. I. and END OF THE SECOND VOLUME., pg158 FINIS and pg105 Finis (terminal_matter); pg105 (End of volume one.) (edition_marks).",
+    "Her one footnote, in Northanger Abbey Ch. 3, is stripped marker and body each.",
+    "Printed chapter headings, the Northanger Abbey Advertisement heading and the Emma VOLUME headings are stripped as chapter_heading; unit metadata labels and locators are unchanged. Ordinary line wraps are flattened; the six rows of spaced asterisks inside Pride and Prejudice vol. III retain their printed spacing; the closing row before the transcriber's note is stripped with the note.",
+    "Kept as hers: every letter, salutation and signature in the novels, in capitals or not; CHARADE. and [_To Mrs. Weston_.] in Emma; the quoted Baronetage entry in Persuasion. Undotted titles (Mr Elliot) are left as printed.",
+    "Northanger Abbey is the Signet Classic text, spelling and punctuation largely modernised; its editorial Note on the Text is excluded.",
+    "No PENDING items."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

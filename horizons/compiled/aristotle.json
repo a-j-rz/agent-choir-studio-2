@@ -3086,18 +3086,6 @@
     },
     {
       "lineages": [
-        "public_education"
-      ],
-      "stems": [
-        "common",
-        "school"
-      ],
-      "terms": [
-        "common school"
-      ]
-    },
-    {
-      "lineages": [
         "tourism"
       ],
       "stems": [
@@ -3112,6 +3100,10 @@
     {
       "lineages": [
         "commuting"
+      ],
+      "spellings": [
+        "commuter",
+        "commuters"
       ],
       "stems": [
         "commut"
@@ -11812,6 +11804,9 @@
       "lineages": [
         "retirement"
       ],
+      "spellings": [
+        "superannuation"
+      ],
       "stems": [
         "superannu"
       ],
@@ -13528,7 +13523,6 @@
     "collegium",
     "combinatorial art",
     "commenda",
-    "common school",
     "community-based tourism",
     "commuter",
     "commuters",
@@ -14778,7 +14772,7 @@
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "Decisions by statistical table",
+          "label": "Decisions by actuarial table",
           "markers": [
             "a person is judged by the statistics of people like him"
           ],
@@ -19663,7 +19657,6 @@
           "sense_id": "public_education.public_system",
           "terms": [
             "kindergarten",
-            "common school",
             "elementary education act"
           ]
         },
@@ -21773,5 +21766,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the late fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "e160f6a9623ac341f846b8d8bf7dac584fb5612ef46988e6291378cc18d6a518"
+  "sources_sha256": "bff18de026a1cd58a694175e9398ebdcb3bb87aca4ed0c97db3e06be9726f581"
 }

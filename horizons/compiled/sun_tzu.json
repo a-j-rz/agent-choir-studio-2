@@ -2187,18 +2187,6 @@
     },
     {
       "lineages": [
-        "public_education"
-      ],
-      "stems": [
-        "common",
-        "school"
-      ],
-      "terms": [
-        "common school"
-      ]
-    },
-    {
-      "lineages": [
         "tourism"
       ],
       "stems": [
@@ -2213,6 +2201,10 @@
     {
       "lineages": [
         "commuting"
+      ],
+      "spellings": [
+        "commuter",
+        "commuters"
       ],
       "stems": [
         "commut"
@@ -11639,6 +11631,9 @@
       "lineages": [
         "retirement"
       ],
+      "spellings": [
+        "superannuation"
+      ],
       "stems": [
         "superannu"
       ],
@@ -13552,7 +13547,6 @@
     "colony",
     "combinatorial art",
     "commenda",
-    "common school",
     "community-based tourism",
     "commuter",
     "commuters",
@@ -14911,7 +14905,7 @@
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "Decisions by statistical table",
+          "label": "Decisions by actuarial table",
           "markers": [
             "a person is judged by the statistics of people like him"
           ],
@@ -20086,7 +20080,6 @@
           "sense_id": "public_education.public_system",
           "terms": [
             "kindergarten",
-            "common school",
             "elementary education act"
           ]
         },
@@ -22347,5 +22340,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 400 BCE.",
   "schema_version": "3",
-  "sources_sha256": "1dcfb3d2fe68704ab095ab758026495fa5a8955b1cfb6f63faacb05c2d26cb7e"
+  "sources_sha256": "98cb48fbbbca75a35992bff70eb65f08c59c4235878f67b7e7f79c14cbf72822"
 }

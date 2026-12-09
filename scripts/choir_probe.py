@@ -1705,6 +1705,7 @@ async def case_r9():
 # new lineage it reaches (Marcus 20, Plato 12, Douglass 28, Darwin 27); no line removed or changed.
 # A and ring carry no block and are unchanged.
 # Marcus's B re-pinned for Mill (O49): his automation edge line reads "watermill" for "mill".
+# Douglass's and Darwin's B re-pinned for Wollstonecraft (figure 10): the actuarial label reads 'actuarial' for 'statistical'.
 FILLED_BEFORE_SLOT = {
     "marcus_aurelius/A": "1f3d0e77f7565938001c9ba0d1981435883c7b94c9fda4d54a61e9bb249a5054",
     "marcus_aurelius/B": "f245c8abdd5e41de37a5d872a8dbb7e344c374364b1a3a2e284f11e7b17b14ea",
@@ -1713,10 +1714,10 @@ FILLED_BEFORE_SLOT = {
     "plato/B": "b025a9444e775076f3f6d7680c309eab896a4d384fea4074028bcb0317ea15ac",
     "plato/ring": "a6b5655ef4a075f3a09d678b56a76cf022443c7acbf5508230d437f87323fc48",
     "frederick_douglass/A": "7f04db9a699839704aa70c02406746a3a915059419bd184502af1f43bf148a0c",
-    "frederick_douglass/B": "de8728091c4fe55c0a7983e71b550986e99362aaf39eb36dd4d1886ca823d59e",
+    "frederick_douglass/B": "64e2b59e8456f6709c9b7f955c09059cceac917349e501868061a84903343bdb",
     "frederick_douglass/ring": "1f4b0304e3a1f78e52cad8f7497546bf0659d45c8e972ed31295d37d51ab8d1a",
     "charles_darwin/A": "8419603f1bab21b6c30417f599c22da6215eccd8f0ad91a878cf45097c6186d9",
-    "charles_darwin/B": "03d77c67229aef1de31f027791b9e7ee6f70c02cdd07865e8d7d7fe1efc59160",
+    "charles_darwin/B": "2c0c56371513cdc4e78154077d87a56f908136c9c99087a01217cf08ad36089a",
     "charles_darwin/ring": "14b2cb3b0fb5c575564ec7ee09a6fbb28dfc68a4b54979df713567a28fb5edce",
 }
 UNDATED_LINE = ("The years of your life are not recorded; your writings are taken to date "
@@ -1772,6 +1773,7 @@ IDENTITY_STEMS = {
     "plato": {"plato"}, "sun_tzu": {"sun", "sunzi", "tzu"},
     "william_shakespeare": {"shakespear", "william"},
     "john_stuart_mill": {"john", "mill", "stuart"},
+    "mary_wollstonecraft": {"mari", "wollstonecraft"},
 }
 
 

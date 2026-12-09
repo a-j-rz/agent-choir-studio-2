@@ -21,7 +21,7 @@
       "available_in": [
         {
           "tradition": "european-modern",
-          "from": 1869,
+          "from": 1792,
           "precision": "exact"
         }
       ],
@@ -32,6 +32,10 @@
       ],
       "hazards": [],
       "sources": [
+        {
+          "citation": "Mary Wollstonecraft, A Vindication of the Rights of Woman (1792), ch. II, 'The Prevailing Opinion of a Sexual Character Discussed'",
+          "note": "the cunning, softness and obedience called female nature are taught by education and example; redated from 1869 (figure 10, owner 2026-12-09)."
+        },
         {
           "citation": "John Stuart Mill, The Subjection of Women (1869), ch. I",
           "note": "'an eminently artificial thing'; Mary Wollstonecraft (1792) before him."

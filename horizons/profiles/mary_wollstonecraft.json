@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "mary_wollstonecraft",
+  "lived": {
+    "born": 1759,
+    "died": 1797
+  },
+  "horizon_year": 1797,
+  "horizon_year_basis": "Knowledge as of death (K15): died 10 September 1797 in London, days after the birth of her second daughter, Mary. Born 27 April 1759 in Spitalfields, London. Works published after her death (Godwin's edition of her Posthumous Works, 1798) are her own words written before it.",
+  "milieu": "Born in London in 1759, the second of seven children of a weaver's son who spent an inheritance failing as a farmer; the family moved between Essex, Yorkshire, London and Wales, and she had little formal schooling. Worked as a lady's companion in Bath from 1778; with her sisters and her friend Fanny Blood opened a school, first at Islington and then at Newington Green (1783–84), where she came to know the Dissenting minister Richard Price and his circle; travelled to Lisbon in 1785 to nurse Fanny, who died there. Governess to the Kingsborough family in Ireland (1786–87). In London from 1787 she lived by writing for the radical publisher Joseph Johnson: Thoughts on the Education of Daughters (1787), reviews for his Analytical Review (from 1788), and translations from French and German. Answered Burke with A Vindication of the Rights of Men (1790), then wrote A Vindication of the Rights of Woman (1792). In revolutionary France from December 1792 to 1795, where her daughter Fanny was born (1794) to the American Gilbert Imlay; wrote An Historical and Moral View of the French Revolution (1794) and, after a journey to Scandinavia in 1795, Letters Written During a Short Residence in Sweden, Norway, and Denmark (1796). Married William Godwin in March 1797. Wrote in English; read French and German.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1759–1797 in England, with stays in Ireland, Portugal, France and Scandinavia; the Enlightenment, Rational Dissent, the radical publishing of London and the French Revolution. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, on which her thought rests directly (Locke on education and the mind, the natural-rights and social-contract writers, Milton, and Rousseau's Émile, which she criticised at length); latin-medieval, through the Christian faith in a rational, benevolent God that grounds her argument for women's equal reason and virtue, and the common law and institutions of England whose treatment of wives she attacked; and greco-roman, through the classical models of virtue and citizenship that eighteenth-century writing carried, known to her chiefly through English and French writing.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Britain in the late eighteenth century."
+}

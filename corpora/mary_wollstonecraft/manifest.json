@@ -1,0 +1,708 @@
+{
+  "schema_version": 1,
+  "figure_id": "mary_wollstonecraft",
+  "author": "Mary Wollstonecraft",
+  "included_works": [
+    "A Vindication of the Rights of Woman",
+    "Letters Written During a Short Residence in Sweden, Norway, and Denmark",
+    "A Vindication of the Rights of Men",
+    "Thoughts on the Education of Daughters",
+    "An Historical and Moral View of the Origin and Progress of the French Revolution"
+  ],
+  "period": "Works of 1787–1796, all published in her lifetime",
+  "genre": "Political and moral philosophy; political pamphlet; conduct book; history; travel letters",
+  "audience_context": "Book-length arguments, a public letter, a conduct book, a history and published travel letters, for a general educated readership.",
+  "authorship_status": "Wollstonecraft's own English. Quotations from other writers embedded in her prose are retained. Her footnotes are excluded (owner's standing rule). The unsigned biographical sketch prefixed to A Vindication of the Rights of Woman and the introduction signed \"H. M.\" to the Letters are excluded as not hers.",
+  "prompt_edition": "in the original English",
+  "reading_rule": null,
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation; Wollstonecraft wrote in English."
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/3420/pg3420.txt",
+      "gutenberg_number": 3420,
+      "edition": "not stated in the Gutenberg file; preceded by an unsigned biographical sketch from a later reprint (excluded)",
+      "sha256": "7d79652f43541759d8ff0ce467372fa4a534d3f9dc32013e01ca99ea04b286a8",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/3529/pg3529.txt",
+      "gutenberg_number": 3529,
+      "edition": "Cassell's National Library, Cassell & Company, London, Paris, New York & Melbourne, 1889",
+      "sha256": "08b02c44465bed5b5e8b4920032486e7594da7d3dc874630b7ea7e49e3a4d49d",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/62757/pg62757.txt",
+      "gutenberg_number": 62757,
+      "edition": "The Second Edition, printed for J. Johnson, No. 72, St. Paul's Church-Yard, 1790",
+      "sha256": "a51dad8ea8392905e4abf1316fa6eb5e918b40076be71139f99f5834bb8ea7d5",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/67466/pg67466.txt",
+      "gutenberg_number": 67466,
+      "edition": "printed for J. Johnson, No. 72, St. Paul's Church-Yard, 1787",
+      "sha256": "15ea68540ce6de9e565eff6cc0cfadd550d70a4c3bb5ae75bb2e03df5afe3804",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/68724/pg68724.txt",
+      "gutenberg_number": 68724,
+      "edition": "Volume the First, printed for J. Johnson, St. Paul's Church-Yard, 1794; no more published",
+      "sha256": "fc063fcb642258c90962b51d2a1a1398b01dfc3f3f2cd011347594954b7125ab",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication.",
+    "units": [
+      {
+        "unit_id": "woman-dedication",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-introduction",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch01",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch02",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch03",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch04",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch05",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch06",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch07",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch08",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch09",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch10",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch11",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch12",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "woman-ch13",
+        "date": "1792",
+        "date_precision": "year",
+        "date_label": "1792",
+        "basis": "First publication, 1792, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l01",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l02",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l03",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l04",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l05",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l06",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l07",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l08",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l09",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l10",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l11",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l12",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l13",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l14",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l15",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l16",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l17",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l18",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l19",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l20",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l21",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l22",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l23",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l24",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-l25",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "letters-appendix",
+        "date": "1796",
+        "date_precision": "year",
+        "date_label": "1796",
+        "basis": "First publication, 1796, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "men-advertisement",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First publication, 1790, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "men-letter",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First publication, 1790, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-preface",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch01",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch02",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch03",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch04",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch05",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch06",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch07",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch08",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch09",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch10",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch11",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch12",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch13",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch14",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch15",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch16",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch17",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch18",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch19",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch20",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "daughters-ch21",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First publication, 1787, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-advertisement",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-preface",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk1-ch01",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk1-ch02",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk1-ch03",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk1-ch04",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk2-ch01",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk2-ch02",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk2-ch03",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk2-ch04",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk3-ch01",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk3-ch02",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk3-ch03",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk4-ch01",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk4-ch02",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk4-ch03",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk5-ch01",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk5-ch02",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk5-ch03",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "revolution-bk5-ch04",
+        "date": "1794",
+        "date_precision": "year",
+        "date_label": "1794",
+        "basis": "First publication, 1794, as authorised in the recipe prompt."
+      }
+    ]
+  },
+  "locators": "A Vindication of the Rights of Woman (1792), Dedication, Introduction or Ch. <ROMAN>; Letters Written During a Short Residence in Sweden, Norway, and Denmark (1796), Letter <ROMAN> or Appendix; A Vindication of the Rights of Men (1790), Advertisement or Letter; Thoughts on the Education of Daughters (1787), Preface or <printed chapter title>; An Historical and Moral View of the French Revolution (1794), Advertisement, Preface or Bk. <ROMAN>, Ch. <ROMAN>.",
+  "exclusions": [
+    "woman: envelope: 2 spans",
+    "woman: envelope_exception: 8 spans",
+    "woman: transcriber_note: 2 spans",
+    "woman: front_matter: 3 spans",
+    "woman: editor_introduction: 1 spans",
+    "woman: chapter_heading: 25 spans",
+    "woman: note_marker: 21 spans",
+    "woman: note_body: 22 spans",
+    "letters: envelope: 2 spans",
+    "letters: front_matter: 1 spans",
+    "letters: editor_introduction: 1 spans",
+    "letters: chapter_heading: 26 spans",
+    "men: envelope: 2 spans",
+    "men: front_matter: 4 spans",
+    "men: chapter_heading: 2 spans",
+    "men: note_marker: 28 spans",
+    "men: terminal_matter: 1 spans",
+    "men: note_body: 28 spans",
+    "men: transcriber_note: 1 spans",
+    "daughters: envelope: 2 spans",
+    "daughters: front_matter: 4 spans",
+    "daughters: chapter_heading: 22 spans",
+    "daughters: terminal_matter: 1 spans",
+    "daughters: transcriber_note: 1 spans",
+    "revolution: envelope: 2 spans",
+    "revolution: front_matter: 12 spans",
+    "revolution: chapter_heading: 25 spans",
+    "revolution: note_marker: 35 spans",
+    "revolution: terminal_matter: 1 spans",
+    "revolution: note_body: 35 spans",
+    "revolution: transcriber_note: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "Authorised exact exceptions: pg3420 Ver.12.12.00*END* line and seven >From transmission escapes, one character each (envelope_exception); pg3420 (Footnote. opening a note body with no marker (note_body); pg62757, pg67466 and pg68724 terminal lines (terminal_matter).",
+    "PENDING, characters preserved: pg3420 unmatched ) at LF 5901; pg3420 note body at LF 6096 has no marker; pg68724 unmatched ] at LF 9334.",
+    "Her footnotes are stripped marker and body each, independently: pg3420 21 asterisk markers and 22 parenthesised bodies; pg62757 and pg68724 numbered markers with their collected bodies.",
+    "Printed unit headings, pg3420 SECTION headings and pg68724 BOOK headings are stripped as chapter_heading; unit metadata labels and locators are unchanged. Ordinary line wraps are flattened; the two rows of spaced asterisks in pg3420 (omission marks in her quotations) retain their printed spacing.",
+    "Kept as hers: the dedication to Talleyrand and its signature M. W.; SIR, opening the letter to Burke; DOVER. and MARY ----. in Letter XXV; THOMSON. attributing a quoted verse."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

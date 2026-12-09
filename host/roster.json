@@ -63,6 +63,13 @@
       "handle": "Liberty",
       "primary_contribution": "Liberty, harm, pluralism, utility",
       "corpus": "built"
+    },
+    {
+      "figure_id": "mary_wollstonecraft",
+      "name": "Mary Wollstonecraft",
+      "handle": "Inclusion",
+      "primary_contribution": "Test claimed universals against exclusion",
+      "corpus": "built"
     }
   ]
 }

@@ -40,7 +40,11 @@
           "note": "Commuter services and reduced 'commutation' fares in the 1840s, which gave the word."
         }
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "spelled_terms": [
+        "commuter",
+        "commuters"
+      ]
     }
   ]
 }

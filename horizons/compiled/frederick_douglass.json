@@ -1174,19 +1174,11 @@
     },
     {
       "lineages": [
-        "public_education"
-      ],
-      "stems": [
-        "common",
-        "school"
-      ],
-      "terms": [
-        "common school"
-      ]
-    },
-    {
-      "lineages": [
         "commuting"
+      ],
+      "spellings": [
+        "commuter",
+        "commuters"
       ],
       "stems": [
         "commut"
@@ -5255,6 +5247,9 @@
     {
       "lineages": [
         "retirement"
+      ],
+      "spellings": [
+        "superannuation"
       ],
       "stems": [
         "superannu"
@@ -14196,7 +14191,7 @@
     },
     {
       "available_sense": {
-        "label": "Decisions by statistical table",
+        "label": "Decisions by actuarial table",
         "sense_id": "algorithmic_decisions.actuarial",
         "via": "tradition"
       },
@@ -18889,5 +18884,5 @@
   ],
   "oracle_epoch": "An educated person in the United States in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "bebcaf6a723c35c28f16734d368a3673a3ae28771a4ab07ff9075c1adbebf35d"
+  "sources_sha256": "4cd2016a4c76955c2ac735524c268d676568db94f2507b7d3e583a1fb5d0c5d7"
 }

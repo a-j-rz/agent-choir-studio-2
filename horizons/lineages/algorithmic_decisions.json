@@ -15,7 +15,7 @@
   "senses": [
     {
       "sense_id": "algorithmic_decisions.actuarial",
-      "label": "Decisions by statistical table",
+      "label": "Decisions by actuarial table",
       "summary": "Risk and price are set from tables of past cases rather than judgement of the person.",
       "available_in": [
         {
