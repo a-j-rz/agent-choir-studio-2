@@ -1097,7 +1097,13 @@ mapped none of the live misses, so the tree grows by class rounds (O42); 24 stra
 Library of Congress headings of the figures' works and six from Pew's religion report; 16
 lineages and 8 senses researched and blindly verified (`8e5b335`), 130 → 146 lineages, the corpus
 gate clean on all eight figures.
-Next: figure 9, John Stuart Mill, the pilot of a per-figure build runbook for figures 9–24 (O46).
+The tradition convention (O47). The runbook skeleton for steps 9–12 (O48). Mill, the ninth
+figure, the runbook's pilot (O49): six works, 1,360 chunks at 340 words, the corpus rebuilt
+identically on three machines; horizon 1873; the gate clean on all nine after three term fixes;
+two rewordings so his surname no longer appears in sense text the Oracle's guard reads, and a
+name-stem check added to the runbook; L3 made to read the roster; the window confirmed, with the
+date rule's publication-not-circulation misfits recorded. Next: Mill's probe (step 12), whose
+question source is open (O29).
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

@@ -4588,6 +4588,9 @@
       "lineages": [
         "energy_supply"
       ],
+      "spellings": [
+        "electricity"
+      ],
       "stems": [
         "electr"
       ],
@@ -9627,6 +9630,9 @@
       "lineages": [
         "computing"
       ],
+      "spellings": [
+        "programmer"
+      ],
       "stems": [
         "programm"
       ],
@@ -12292,18 +12298,6 @@
     },
     {
       "lineages": [
-        "talking_cures"
-      ],
-      "stems": [
-        "the",
-        "unconsci"
-      ],
-      "terms": [
-        "the unconscious"
-      ]
-    },
-    {
-      "lineages": [
         "cognitive_therapy"
       ],
       "stems": [
@@ -14337,7 +14331,6 @@
     "terra nullius",
     "text message",
     "the invisible hand",
-    "the unconscious",
     "therapist",
     "thinking machine",
     "three-age system",
@@ -14935,7 +14928,7 @@
     },
     {
       "available_sense": {
-        "label": "The mill that frees the grinder",
+        "label": "The watermill that frees the grinder",
         "sense_id": "automation.water_mill",
         "via": "tradition"
       },
@@ -20664,8 +20657,7 @@
           "sense_id": "talking_cures.psychoanalysis",
           "terms": [
             "psychoanalysis",
-            "talking cure",
-            "the unconscious"
+            "talking cure"
           ]
         }
       ],
@@ -21000,7 +20992,7 @@
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "Transferable shares in a mill company",
+          "label": "Transferable shares in a watermill company",
           "markers": [
             "shares in a lasting company are sold to strangers without the partners' consent"
           ],
@@ -21554,5 +21546,5 @@
   ],
   "oracle_epoch": "An educated person of the Roman world in the late second century CE.",
   "schema_version": "3",
-  "sources_sha256": "fe167b976d83700bccb442e1fb5a8483fa4e5a677a57af11b55b7f1f7809fc45"
+  "sources_sha256": "505ad7a4637504e86e08f872c0473009235d694552bb97f704b72281d32bb184"
 }

@@ -42,7 +42,10 @@
           "note": "First commercial central power station."
         }
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "spelled_terms": [
+        "electricity"
+      ]
     },
     {
       "sense_id": "energy_supply.grid",

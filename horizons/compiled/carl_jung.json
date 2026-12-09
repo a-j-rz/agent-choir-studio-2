@@ -2414,6 +2414,9 @@
       "lineages": [
         "energy_supply"
       ],
+      "spellings": [
+        "electricity"
+      ],
       "stems": [
         "electr"
       ],
@@ -6280,6 +6283,9 @@
       "lineages": [
         "computing"
       ],
+      "spellings": [
+        "programmer"
+      ],
       "stems": [
         "programm"
       ],
@@ -8244,18 +8250,6 @@
       ],
       "terms": [
         "the invisible hand"
-      ]
-    },
-    {
-      "lineages": [
-        "talking_cures"
-      ],
-      "stems": [
-        "the",
-        "unconsci"
-      ],
-      "terms": [
-        "the unconscious"
       ]
     },
     {
@@ -17461,5 +17455,5 @@
   ],
   "oracle_epoch": "An educated person in Switzerland around 1961.",
   "schema_version": "3",
-  "sources_sha256": "514cf3937963600e0e332bf9001e1f203b8dcf6febef56e909fb03a80d200664"
+  "sources_sha256": "84a5a51910b3a04535051c06ad3afa3de7511139bc6cbefe187865d887bbe613"
 }

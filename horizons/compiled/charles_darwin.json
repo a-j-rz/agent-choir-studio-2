@@ -1552,6 +1552,9 @@
       "lineages": [
         "energy_supply"
       ],
+      "spellings": [
+        "electricity"
+      ],
       "stems": [
         "electr"
       ],
@@ -10885,6 +10888,9 @@
       "lineages": [
         "computing"
       ],
+      "spellings": [
+        "programmer"
+      ],
       "stems": [
         "programm"
       ],
@@ -12592,18 +12598,6 @@
     },
     {
       "lineages": [
-        "talking_cures"
-      ],
-      "stems": [
-        "the",
-        "unconsci"
-      ],
-      "terms": [
-        "the unconscious"
-      ]
-    },
-    {
-      "lineages": [
         "cognitive_therapy"
       ],
       "stems": [
@@ -13978,7 +13972,6 @@
     "telemedicine",
     "terra nullius",
     "text message",
-    "the unconscious",
     "therapist",
     "thinking machine",
     "tobacco control",
@@ -18481,8 +18474,7 @@
           "sense_id": "talking_cures.psychoanalysis",
           "terms": [
             "psychoanalysis",
-            "talking cure",
-            "the unconscious"
+            "talking cure"
           ]
         }
       ],
@@ -19109,5 +19101,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "13d95b8739d2521046603c1e628cc751044b4523a17a9924d5cb85a390159d34"
+  "sources_sha256": "5d6a3c17296f5c8228a9a0cbee2da402f21479e48fa4f5086c6609af6f3ccb54"
 }

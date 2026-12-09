@@ -141,7 +141,10 @@
           "note": "first stored-program run; the word."
         }
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "spelled_terms": [
+        "programmer"
+      ]
     }
   ]
 }

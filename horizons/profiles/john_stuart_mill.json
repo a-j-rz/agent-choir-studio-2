@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "john_stuart_mill",
+  "lived": {
+    "born": 1806,
+    "died": 1873
+  },
+  "horizon_year": 1873,
+  "horizon_year_basis": "Knowledge as of death (K15): died 7 May 1873 at Avignon (the Avignon civil register; some sources give 8 May; the year is not in doubt). Born 20 May 1806 at Pentonville, London. Works published after his death (the Autobiography, 1873; Chapters on Socialism, 1879) are his own words written before it.",
+  "milieu": "Born in London in 1806, eldest son of James Mill, the utilitarian historian of British India and political economist, who educated him at home: Greek from the age of three, Latin from eight, logic and then political economy, Ricardo's, by thirteen; Jeremy Bentham was a family friend. Spent 1820–21 in France with Bentham's brother Samuel's family, attending lectures at Montpellier. Read Bentham's Traité de législation in the winter of 1821–22 and formed the Utilitarian Society in the winter of 1822–23. Joined the East India Company's Examiner's Office in 1823 and worked there until the Company's rule ended in 1858, heading the office from 1856. A mental crisis of 1826–27 turned him to Wordsworth's poetry and to Coleridge, Carlyle, the Saint-Simonians and Comte. Met Harriet Taylor in 1830; married her in 1851; she died at Avignon in 1858, where he afterwards lived for part of each year with her daughter Helen Taylor. Edited the London and Westminster Review (1836–40); reviewed Tocqueville's Democracy in America (1835, 1840). Member of Parliament for Westminster (1865–68), where he moved to give women the vote in the 1867 Reform Bill; Rector of the University of St Andrews (1865–68). Wrote in English; read French fluently.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1806–1873 in England and, from 1858, partly in France; the philosophy, political economy, politics, press and reform movements of nineteenth-century Britain and France. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, on which his thought rests directly (Locke, Hume and Hartley's associationism, Bacon and Newton on method, Smith's political economy); latin-medieval, the Christian tradition that his education deliberately omitted and that his Three Essays on Religion argue with, and the common law and institutions of England; and greco-roman, through his father's classical education of him, with Plato's dialogues read in Greek in boyhood and the Socratic method he credited as formative.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Britain in the later nineteenth century."
+}

@@ -3049,6 +3049,93 @@ clones.
   item 3 reporting ok without compiling: (b) fails in both its cases, and (c); (a) passes, its
   copy already current. Each restored by hash. *Not yet shown:* a run on a new figure (Mill is
   the first).
+- **O49 — Figure 9, John Stuart Mill: corpus, profile and Horizon.** **RESOLVED 2026-12-09
+  (owner and design chat; built by Claude Code).** *Texts:* six works in Mill's own English,
+  from Project Gutenberg (34901, 11224, 27083, 5669, 10378, 38138): *On Liberty* (1859, the
+  Walter Scott edition with a 1901 introduction), *Utilitarianism* (1861; seventh edition,
+  1879), *The Subjection of Women* (1869), *Considerations on Representative Government* (1861),
+  the *Autobiography* (1873) and *Chapters on Socialism* (1879); W. L. Courtney's introduction
+  and Helen Taylor's preliminary notice excluded as theirs. *Strip list,* as the Manifest
+  records it: 203 spans in fourteen classes (note markers and bodies 46 each, chapter headings
+  45, edition marks 22, envelope 12, front matter 11, and smaller classes), with authorised
+  exact exceptions for one legacy footer, two note-heading aliases and four terminal headings;
+  printed unit headings stripped as `chapter_heading` (the owner's authorisation). The rejection
+  of the *Logic*, the strip list's precedents, the heading revision and the profile's
+  verification (a sealed plant caught) were design-chat work, not observed in this build.
+  *Corpus:* 46 units, 1360 chunks, words min/median/p90/max 26/222/312/340; token gate
+  33/270/375/452 model tokens, none over 512. *Both machines:* `chunks.jsonl` `5f4ce695…`, the
+  six clean texts (`30384f8b…`, `a69788d7…`, `0e0bec66…`, `d40269c2…`, `7c1aca76…`,
+  `cbf2fa96…`), `strip_report.json` `e40f74e0…` and `chunk_report.json` `9a12164d…` matched
+  ChatGPT's report byte for byte. `corpus_kit.selftest` covers his `fetch.sh` against his
+  Manifest (six numbers). *Profile:* horizon 1873 (death, K15), `european-modern` alone (O47);
+  step 8 empty, every lineage already researched in `european-modern`, as compile's guard showed.
+  *The "mill" stem:* Mill's name gives the identity stems john, mill and stuart; two sense texts
+  carried "mill" (`automation.water_mill`, `trading_shares.mill_shares`), sent to the Oracle
+  unredacted, so every Oracle request in a cast with Mill would have failed the identity guard,
+  as Sun Tzu's author field did in O39's run `9fed`. Both reworded to "watermill" (labels and
+  summaries only). *Term fixes* from the design chat's gate dry run: `the unconscious` removed
+  from `talking_cures.psychoanalysis`; `programmer` and `electricity` spelled (O18).
+  *The runbook's new item* (a delta to O48): item 5, name stems, checks every built figure's
+  identity stems against every sense label and summary, `prompts/oracle.md` and every profile's
+  `oracle_epoch` (892 texts), and stops naming the figure, the stem and where it occurs;
+  selftest case (g) restores the old label in a copy and sees it stop. *Build:* first pass, items
+  1–7 ok, gate 0 hits and 0 block hits on all nine, then pins stopped at `choir_probe` L1
+  (Marcus B). Every Horizon recompiled with content changes, each traced to the lineage edits:
+  `the unconscious` left six figures' breach terms, `available_stems` moved for Darwin, Douglass
+  and Jung, and the reworded labels show in the four ancients' lineage records. Mill: 146
+  lineages, 116 edges, 713 breach terms. *Pins moved* (O32): Marcus's condition-B filled prompt
+  (`bc1e03c9…` → `f245c8ab…`, one line: the automation edge now reads "watermill"), and the
+  pack-cite fixture's `horizon_sources_sha256` (`fe167b97…` → `505ad7a4…`). Second pass, items
+  1–9 ok. `run_deliberation --prepare` built his vector cache; `--check` loads all nine. *A
+  finding:* L3 checked its own list, `IDENTITY_STEMS`, rather than the roster, so a ninth figure
+  passed unpinned; found because the brief foresaw an L3 failure that did not come. L3 now takes
+  its figures from the roster and records "no pinned name stems" for a built figure missing from
+  the list. *Mutations:* M1, the old `water_mill` label: the runbook stops at item 5, "stem
+  'mill' in automation.water_mill label"; M2, the brief's `"planned"` is not a valid roster value
+  (`RosterEntry.corpus` is `built` or `not_built`), so the first attempt failed schema validation
+  before the manifest rule: the design chat's error, caught by the stop rule; with `not_built`,
+  `load_roster` raises "roster says john_stuart_mill corpus is not_built, but its manifest
+  exists"; M3, Mill dropped from `IDENTITY_STEMS`: L3 fails, "john_stuart_mill: no pinned name
+  stems"; M4, one byte of his profile: `compile_horizon --check` and `senses_map --check` STALE
+  on `sources_sha256`; M5, `electricity` unspelled in a temporary copy, all nine recompiled and
+  gated through `compiled=`: Mill's "electric" hit (*On Liberty* IV) and both block hits
+  ("electric", "electrical", from the electric telegraph's label and summary) return, the other
+  eight still 0; M6, L3 back on `IDENTITY_STEMS`'s keys with Mill's entry removed: L3 passes on
+  eight figures, the old blind spot. Each restored by hash.
+
+  *The design record (design chat, not observed by this run):* edition chosen by the owner
+  2026-12-09 from a survey of Mill's works on gutenberg.org: six works, about 315k words, by his
+  roster role (liberty, harm, pluralism, utility). *Rejected:* *A System of Logic* (7th ed.
+  Vol. I, #35420: about 205k words of method, off-role, and 40% of the corpus); Laughlin's 1885
+  abridgment of the *Principles of Political Economy* (#30107: the editor's text is set off from
+  Mill's only by type size, lost in plain text). *Three Essays on Religion*, *Dissertations and
+  Discussions* and the Hamilton *Examination* are not on Gutenberg. *Strip precedents:* every
+  footnote, Mill's own included (K3, K5); `[Greek: …]` glosses kept verbatim (Jung); the
+  *Autobiography*'s eleven variant passages kept, their 22 bracket characters (the edition's)
+  stripped; chapter headings stripped as `chapter_heading` after the first build left nine
+  heading-only chunks (Douglass's precedent; the recipe prompt's strip list had omitted them).
+  The recipe's outputs were rebuilt byte-identically on three machines (ChatGPT's, the design
+  chat's, the owner's). *Profile:* drafted by the design chat and sealed (`86d8b97e…`) before a
+  blind verifier checked 38 claims, one of them a planted error sealed with salt (`602af2fb…`);
+  the plant was caught, 36 true, 1 uncertain (the Utilitarian Society's year, now "the winter of
+  1822–23"), and three corrections folded in before the owner agreed the profile (`945e68da…`).
+  *The "mill" stem:* found by reading `oracle.prepare` before the build: the guard checks sense
+  text that redaction never touches, so with Mill in a token-ring cast Marcus's automation
+  requests would have raised, as Sun Tzu's author field made run `9fed` fail (O38).
+
+  *Window (step 11), confirmed by the owner 2026-12-09* (`window.txt` `816d0ec4…`, identical to the
+  design chat's from the same sources). Recorded, not excepted: (1) `gender.artificial_nature`
+  (1869), sourced to Mill's own *Subjection*, appears as an ordinary edge via european-modern: the
+  window cannot show authorship; the sense's source is the record. (2) *Misfits of the date rule,
+  which reads first publication, not circulation:* Mendel's laws (1866, unread until 1900; Darwin
+  holds it too), Kertbeny's "homosexuality" (1869, a German pamphlet) and Beard's neurasthenia
+  (1869, a Boston journal) are available to Mill though he almost certainly never met them. A
+  property of the rule, not of the figure, so no exception; *banked* for a class round: a
+  "circulated from" date where uptake lagged. (3) Haeckel's ecology (1866) and Huxley's
+  agnosticism (1869) are plausible within his reading. (4) Dropping `the unconscious` (above)
+  leaves the Detective blind to the noun before 1895: the fix's cost. *Rejected:* exceptions in
+  Mill's profile (a rule's property recorded as one figure's fact, repeated for every later
+  figure); re-dating senses outside a class round.
 
 ---
 

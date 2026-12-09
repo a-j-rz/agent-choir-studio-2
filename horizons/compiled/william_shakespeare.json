@@ -5340,6 +5340,9 @@
       "lineages": [
         "energy_supply"
       ],
+      "spellings": [
+        "electricity"
+      ],
       "stems": [
         "electr"
       ],
@@ -9856,6 +9859,9 @@
       "lineages": [
         "computing"
       ],
+      "spellings": [
+        "programmer"
+      ],
       "stems": [
         "programm"
       ],
@@ -12363,18 +12369,6 @@
     },
     {
       "lineages": [
-        "talking_cures"
-      ],
-      "stems": [
-        "the",
-        "unconsci"
-      ],
-      "terms": [
-        "the unconscious"
-      ]
-    },
-    {
-      "lineages": [
         "cognitive_therapy"
       ],
       "stems": [
@@ -14250,7 +14244,6 @@
     "terra nullius",
     "text message",
     "the invisible hand",
-    "the unconscious",
     "therapist",
     "thinking machine",
     "three-age system",
@@ -20114,8 +20107,7 @@
           "sense_id": "talking_cures.psychoanalysis",
           "terms": [
             "psychoanalysis",
-            "talking cure",
-            "the unconscious"
+            "talking cure"
           ]
         }
       ],
@@ -20914,5 +20906,5 @@
   ],
   "oracle_epoch": "An educated person in England in the early seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "913f9eb5c1ce2433752e56c839e9eabd37dfb8973b1717e4d6b949e27b69b424"
+  "sources_sha256": "f1230e0d05e25037029497255a2c6a9e8921fff34d65ffe9f1ceedc6d405ca91"
 }

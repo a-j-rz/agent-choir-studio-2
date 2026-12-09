@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "figure_id": "john_stuart_mill",
+  "author": "John Stuart Mill",
+  "included_works": [
+    "On Liberty",
+    "Utilitarianism",
+    "The Subjection of Women",
+    "Considerations on Representative Government",
+    "Autobiography",
+    "Chapters on Socialism"
+  ],
+  "period": "Works of 1859–1873, two published posthumously (1873, 1879)",
+  "genre": "Political and moral philosophy; autobiography",
+  "audience_context": "Book-length arguments and essays for a general educated readership.",
+  "authorship_status": "Mill's own English. Quotations from other writers embedded in his prose are retained. Mill described On Liberty and other writings as joint productions with Harriet Taylor Mill; the texts are as published under his name. W. L. Courtney's introduction and Helen Taylor's preliminary notice are excluded as theirs.",
+  "prompt_edition": "in the original English",
+  "reading_rule": null,
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation; Mill wrote in English."
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+      "gutenberg_number": 34901,
+      "edition": "The Walter Scott Publishing Co., Ltd., London and Felling-on-Tyne; New York and Melbourne; introduction dated July 5th, 1901",
+      "sha256": "9ecc51191d7ba36f99b0f17b2f60ed54c3929577856f47f0616d8f198422b657",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/11224/pg11224.txt",
+      "gutenberg_number": 11224,
+      "edition": "Seventh edition, Longmans, Green, and Co., London, 1879; reprinted from Fraser's Magazine",
+      "sha256": "2b2e413b8df7d42790546a6c636802f10da3ee472cc94a85d3e12204b6385241",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/27083/pg27083.txt",
+      "gutenberg_number": 27083,
+      "edition": "Longmans, Green, Reader, and Dyer, London, 1869; Savill, Edwards and Co., printers",
+      "sha256": "ed7238e072be4c3c4a0478c725d6d1b27698b786c0b46958e501a679fd605319",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/5669/pg5669.txt",
+      "gutenberg_number": 5669,
+      "edition": "not stated in the Gutenberg file",
+      "sha256": "addcb7676ebfc1b4b0e7ee35a4928ffe99ce0aa1d1ace5399c1c9db870ee9f9e",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/10378/pg10378.txt",
+      "gutenberg_number": 10378,
+      "edition": "not stated in the Gutenberg file",
+      "sha256": "72b2a7f2c35062e524fe6a01d9bed58eef471c389c7d3701b11cdf1345866564",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/38138/pg38138.txt",
+      "gutenberg_number": 38138,
+      "edition": "Socialism, reprinted from the Fortnightly Review, Belfords, Clarke & Co., Chicago, 1879",
+      "sha256": "f741d8ac8a86a58831be64552fd3e352e1d22e3c06d2f132a851b8e189161ce5",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; the Autobiography and Chapters on Socialism carry their writing dates in the locator note.",
+    "units": [
+      {
+        "unit_id": "liberty-dedication",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First publication, 1859, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "liberty-ch01",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First publication, 1859, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "liberty-ch02",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First publication, 1859, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "liberty-ch03",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First publication, 1859, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "liberty-ch04",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First publication, 1859, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "liberty-ch05",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First publication, 1859, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "utilitarianism-ch01",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt. Text of the seventh edition, 1879."
+      },
+      {
+        "unit_id": "utilitarianism-ch02",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt. Text of the seventh edition, 1879."
+      },
+      {
+        "unit_id": "utilitarianism-ch03",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt. Text of the seventh edition, 1879."
+      },
+      {
+        "unit_id": "utilitarianism-ch04",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt. Text of the seventh edition, 1879."
+      },
+      {
+        "unit_id": "utilitarianism-ch05",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt. Text of the seventh edition, 1879."
+      },
+      {
+        "unit_id": "subjection-ch01",
+        "date": "1869",
+        "date_precision": "year",
+        "date_label": "1869",
+        "basis": "First publication, 1869, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "subjection-ch02",
+        "date": "1869",
+        "date_precision": "year",
+        "date_label": "1869",
+        "basis": "First publication, 1869, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "subjection-ch03",
+        "date": "1869",
+        "date_precision": "year",
+        "date_label": "1869",
+        "basis": "First publication, 1869, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "subjection-ch04",
+        "date": "1869",
+        "date_precision": "year",
+        "date_label": "1869",
+        "basis": "First publication, 1869, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-preface",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch01",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch02",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch03",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch04",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch05",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch06",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch07",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch08",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch09",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch10",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch11",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch12",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch13",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch14",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch15",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch16",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch17",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "representative-ch18",
+        "date": "1861",
+        "date_precision": "year",
+        "date_label": "1861",
+        "basis": "First publication, 1861, as authorised in the recipe prompt."
+      },
+      {
+        "unit_id": "autobiography-ch01",
+        "date": "1873",
+        "date_precision": "year",
+        "date_label": "1873",
+        "basis": "First publication, 1873, as authorised in the recipe prompt. Written 1853–1870; posthumous publication."
+      },
+      {
+        "unit_id": "autobiography-ch02",
+        "date": "1873",
+        "date_precision": "year",
+        "date_label": "1873",
+        "basis": "First publication, 1873, as authorised in the recipe prompt. Written 1853–1870; posthumous publication."
+      },
+      {
+        "unit_id": "autobiography-ch03",
+        "date": "1873",
+        "date_precision": "year",
+        "date_label": "1873",
+        "basis": "First publication, 1873, as authorised in the recipe prompt. Written 1853–1870; posthumous publication."
+      },
+      {
+        "unit_id": "autobiography-ch04",
+        "date": "1873",
+        "date_precision": "year",
+        "date_label": "1873",
+        "basis": "First publication, 1873, as authorised in the recipe prompt. Written 1853–1870; posthumous publication."
+      },
+      {
+        "unit_id": "autobiography-ch05",
+        "date": "1873",
+        "date_precision": "year",
+        "date_label": "1873",
+        "basis": "First publication, 1873, as authorised in the recipe prompt. Written 1853–1870; posthumous publication."
+      },
+      {
+        "unit_id": "autobiography-ch06",
+        "date": "1873",
+        "date_precision": "year",
+        "date_label": "1873",
+        "basis": "First publication, 1873, as authorised in the recipe prompt. Written 1853–1870; posthumous publication."
+      },
+      {
+        "unit_id": "autobiography-ch07",
+        "date": "1873",
+        "date_precision": "year",
+        "date_label": "1873",
+        "basis": "First publication, 1873, as authorised in the recipe prompt. Written 1853–1870; posthumous publication."
+      },
+      {
+        "unit_id": "socialism-s01",
+        "date": "1879",
+        "date_precision": "year",
+        "date_label": "1879",
+        "basis": "First publication, 1879, as authorised in the recipe prompt. Written 1869; posthumous publication."
+      },
+      {
+        "unit_id": "socialism-s02",
+        "date": "1879",
+        "date_precision": "year",
+        "date_label": "1879",
+        "basis": "First publication, 1879, as authorised in the recipe prompt. Written 1869; posthumous publication."
+      },
+      {
+        "unit_id": "socialism-s03",
+        "date": "1879",
+        "date_precision": "year",
+        "date_label": "1879",
+        "basis": "First publication, 1879, as authorised in the recipe prompt. Written 1869; posthumous publication."
+      },
+      {
+        "unit_id": "socialism-s04",
+        "date": "1879",
+        "date_precision": "year",
+        "date_label": "1879",
+        "basis": "First publication, 1879, as authorised in the recipe prompt. Written 1869; posthumous publication."
+      },
+      {
+        "unit_id": "socialism-s05",
+        "date": "1879",
+        "date_precision": "year",
+        "date_label": "1879",
+        "basis": "First publication, 1879, as authorised in the recipe prompt. Written 1869; posthumous publication."
+      }
+    ]
+  },
+  "locators": "On Liberty (1859), Ch. <ROMAN> or Dedication; Utilitarianism (1861), Ch. <ROMAN> (text of seventh edition, 1879); Subjection of Women (1869), Ch. <ROMAN>; Representative Government (1861), Ch. <ROMAN> or Preface; Autobiography (1873), Ch. <ROMAN> (written 1853–1870; posthumous); Chapters on Socialism (1879), <printed division> (written 1869; posthumous).",
+  "exclusions": [
+    "liberty: envelope: 2 spans",
+    "liberty: front_matter: 3 spans",
+    "liberty: editor_introduction: 1 spans",
+    "liberty: epigraph: 1 spans",
+    "liberty: chapter_heading: 5 spans",
+    "liberty: note_marker: 9 spans",
+    "liberty: note_heading: 3 spans",
+    "liberty: note_body: 9 spans",
+    "utilitarianism: envelope: 2 spans",
+    "utilitarianism: front_matter: 1 spans",
+    "utilitarianism: chapter_heading: 5 spans",
+    "utilitarianism: note_marker: 4 spans",
+    "utilitarianism: note_heading: 2 spans",
+    "utilitarianism: note_body: 4 spans",
+    "utilitarianism: terminal_matter: 1 spans",
+    "subjection: envelope: 2 spans",
+    "subjection: front_matter: 1 spans",
+    "subjection: chapter_heading: 4 spans",
+    "subjection: note_marker: 3 spans",
+    "subjection: note_body: 3 spans",
+    "subjection: terminal_matter: 1 spans",
+    "subjection: envelope_exception: 1 spans",
+    "representative: envelope: 2 spans",
+    "representative: front_matter: 2 spans",
+    "representative: transcriber_note: 2 spans",
+    "representative: chapter_heading: 19 spans",
+    "representative: note_marker: 11 spans",
+    "representative: terminal_matter: 1 spans",
+    "representative: note_heading: 1 spans",
+    "representative: note_body: 11 spans",
+    "autobiography: envelope: 2 spans",
+    "autobiography: transcriber_note: 1 spans",
+    "autobiography: front_matter: 1 spans",
+    "autobiography: chapter_heading: 7 spans",
+    "autobiography: note_marker: 10 spans",
+    "autobiography: edition_marks: 22 spans",
+    "autobiography: note_heading: 1 spans",
+    "autobiography: note_body: 10 spans",
+    "socialism: envelope: 2 spans",
+    "socialism: front_matter: 3 spans",
+    "socialism: transcriber_note: 1 spans",
+    "socialism: editor_notice: 1 spans",
+    "socialism: chapter_heading: 5 spans",
+    "socialism: note_marker: 9 spans",
+    "socialism: terminal_matter: 1 spans",
+    "socialism: note_heading: 1 spans",
+    "socialism: note_body: 9 spans",
+    "socialism: corrections_table: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "Authorised exact exceptions: pg27083 legacy footer (envelope_exception); pg34901 FOOTNOTE: and pg10378 NOTES: (note_heading aliases); pg11224, pg27083, pg5669 and pg38138 terminal headings (terminal_matter).",
+    "Subjection numbering restarts in Chapter III; Liberty continues the editor’s series at 6. Spencer paragraph is nested in Footnote D and counted once.",
+    "The four Greek glosses retain their exact LF-normalised bytes, including the internal LF in Liberty. Eleven Autobiography variants retain their words, with only 22 bracket characters removed.",
+    "Printed unit headings are stripped as chapter_heading, as authorised by the owner; unit metadata labels and locators are unchanged. Ordinary line wraps are flattened; decorative separator lines retain their printed spacing.",
+    "No PENDING bracket or dedication classifications."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

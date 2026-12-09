@@ -75,8 +75,8 @@
     },
     {
       "sense_id": "trading_shares.mill_shares",
-      "label": "Transferable shares in a mill company",
-      "summary": "Townspeople hold shares in a mill company, sell them freely, and take dividends from its profits.",
+      "label": "Transferable shares in a watermill company",
+      "summary": "Townspeople hold shares in a company owning watermills, sell them freely, and take dividends from its profits.",
       "available_in": [
         {
           "tradition": "latin-medieval",

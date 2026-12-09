@@ -15,8 +15,8 @@
   "senses": [
     {
       "sense_id": "automation.water_mill",
-      "label": "The mill that frees the grinder",
-      "summary": "A water-driven mill does work that slaves once did by hand.",
+      "label": "The watermill that frees the grinder",
+      "summary": "A watermill does work that slaves once did by hand.",
       "available_in": [
         {
           "tradition": "greco-roman",

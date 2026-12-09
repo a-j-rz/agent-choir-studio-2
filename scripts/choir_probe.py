@@ -1704,9 +1704,10 @@ async def case_r9():
 # All four B re-pinned for class round 2's 31 new lineages (2026-12-07): each gains one edge line per
 # new lineage it reaches (Marcus 20, Plato 12, Douglass 28, Darwin 27); no line removed or changed.
 # A and ring carry no block and are unchanged.
+# Marcus's B re-pinned for Mill (O49): his automation edge line reads "watermill" for "mill".
 FILLED_BEFORE_SLOT = {
     "marcus_aurelius/A": "1f3d0e77f7565938001c9ba0d1981435883c7b94c9fda4d54a61e9bb249a5054",
-    "marcus_aurelius/B": "bc1e03c9592f0436a1cdc026e9cc74e3bebd8778d236b4220b611cceb90dd6b7",
+    "marcus_aurelius/B": "f245c8abdd5e41de37a5d872a8dbb7e344c374364b1a3a2e284f11e7b17b14ea",
     "marcus_aurelius/ring": "82fc9305dda8acd9b946096e206c0b3b6ac22dd840cc695613e385799a1da9af",
     "plato/A": "06c9b7f2462a0be9739faa419b3c2018737dd7a59d497fdc8cc36635bd7d2bd2",
     "plato/B": "b025a9444e775076f3f6d7680c309eab896a4d384fea4074028bcb0317ea15ac",
@@ -1770,6 +1771,7 @@ IDENTITY_STEMS = {
     "frederick_douglass": {"douglass", "frederick"}, "marcus_aurelius": {"aurelius", "marcus"},
     "plato": {"plato"}, "sun_tzu": {"sun", "sunzi", "tzu"},
     "william_shakespeare": {"shakespear", "william"},
+    "john_stuart_mill": {"john", "mill", "stuart"},
 }
 
 
@@ -1777,10 +1779,14 @@ async def case_l3():
     """Identity stems come from names only, and an Oracle request composed for a cast of every
     built figure passes the guard. The live failure (20261208T120254Z-9fed): Sun Tzu's author
     field put "the", "is" and "to" among the name stems, so the guard raised on every request.
-    Real Manifests and Marcus's real context; no model call."""
+    Real Manifests and Marcus's real context; no model call. The figures come from the roster,
+    not from IDENTITY_STEMS, so a new built figure cannot pass unpinned."""
     misses = []
-    built = sorted(IDENTITY_STEMS)
+    built = sorted(f.figure_id for f in load_roster() if f.corpus == "built")
     for fid in built:
+        if fid not in IDENTITY_STEMS:
+            misses.append(f"{fid}: no pinned name stems")
+            continue
         got = oracle.identity_stems(oracle.load_manifest(fid), fid)
         check(got == IDENTITY_STEMS[fid], f"{fid}: name stems {sorted(got)}", misses)
     ctx = {**_real_load_context("marcus_aurelius"), "name_stems": oracle.cast_name_stems(built)}

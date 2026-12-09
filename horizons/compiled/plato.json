@@ -4351,6 +4351,9 @@
       "lineages": [
         "energy_supply"
       ],
+      "spellings": [
+        "electricity"
+      ],
       "stems": [
         "electr"
       ],
@@ -9528,6 +9531,9 @@
       "lineages": [
         "computing"
       ],
+      "spellings": [
+        "programmer"
+      ],
       "stems": [
         "programm"
       ],
@@ -12241,18 +12247,6 @@
     },
     {
       "lineages": [
-        "talking_cures"
-      ],
-      "stems": [
-        "the",
-        "unconsci"
-      ],
-      "terms": [
-        "the unconscious"
-      ]
-    },
-    {
-      "lineages": [
         "cognitive_therapy"
       ],
       "stems": [
@@ -14367,7 +14361,6 @@
     "terra nullius",
     "text message",
     "the invisible hand",
-    "the unconscious",
     "therapist",
     "theriac",
     "thinking machine",
@@ -14999,7 +14992,7 @@
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "The mill that frees the grinder",
+          "label": "The watermill that frees the grinder",
           "markers": [
             "a machine can lift labour from people"
           ],
@@ -20911,8 +20904,7 @@
           "sense_id": "talking_cures.psychoanalysis",
           "terms": [
             "psychoanalysis",
-            "talking cure",
-            "the unconscious"
+            "talking cure"
           ]
         }
       ],
@@ -21267,7 +21259,7 @@
         },
         {
           "bridge_distance": 2,
-          "label": "Transferable shares in a mill company",
+          "label": "Transferable shares in a watermill company",
           "markers": [
             "shares in a lasting company are sold to strangers without the partners' consent"
           ],
@@ -21837,5 +21829,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the mid-fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "6bc62e50f3228f6bfc33bf9d30f850141a0f322489959e1013eb2052aeed43de"
+  "sources_sha256": "0811900b90ad98bc413197452d8560795195a2d1f7d1c659774d08ca2082564d"
 }

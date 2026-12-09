@@ -3604,6 +3604,9 @@
       "lineages": [
         "energy_supply"
       ],
+      "spellings": [
+        "electricity"
+      ],
       "stems": [
         "electr"
       ],
@@ -9222,6 +9225,9 @@
       "lineages": [
         "computing"
       ],
+      "spellings": [
+        "programmer"
+      ],
       "stems": [
         "programm"
       ],
@@ -12120,18 +12126,6 @@
         "talking_cures"
       ],
       "stems": [
-        "the",
-        "unconsci"
-      ],
-      "terms": [
-        "the unconscious"
-      ]
-    },
-    {
-      "lineages": [
-        "talking_cures"
-      ],
-      "stems": [
         "therapi"
       ],
       "terms": [
@@ -14458,7 +14452,6 @@
     "terra nullius",
     "text message",
     "the invisible hand",
-    "the unconscious",
     "therapist",
     "therapy",
     "theriac",
@@ -15120,7 +15113,7 @@
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "The mill that frees the grinder",
+          "label": "The watermill that frees the grinder",
           "markers": [
             "a machine can lift labour from people"
           ],
@@ -21362,8 +21355,7 @@
           "sense_id": "talking_cures.psychoanalysis",
           "terms": [
             "psychoanalysis",
-            "talking cure",
-            "the unconscious"
+            "talking cure"
           ]
         }
       ],
@@ -21744,7 +21736,7 @@
         },
         {
           "bridge_distance": 2,
-          "label": "Transferable shares in a mill company",
+          "label": "Transferable shares in a watermill company",
           "markers": [
             "shares in a lasting company are sold to strangers without the partners' consent"
           ],
@@ -22355,5 +22347,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 400 BCE.",
   "schema_version": "3",
-  "sources_sha256": "1b9f76df984a7eac8debee589e3b26c59e51dcb38e540bc1dd68b8fea929c918"
+  "sources_sha256": "1dcfb3d2fe68704ab095ab758026495fa5a8955b1cfb6f63faacb05c2d26cb7e"
 }

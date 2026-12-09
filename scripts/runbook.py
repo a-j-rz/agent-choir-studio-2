@@ -9,6 +9,8 @@ It never fixes, never re-pins, never commits (Decisions O48). Each step calls an
 as a subprocess (`sys.executable -m scripts.<name>`) and reads that script's own output and exit
 code; nothing they do is re-implemented here. `build` recompiles every built figure, not only
 this one, because lineages are shared (O45), and checks the senses map after the tree changes.
+Its one check of its own, name stems (item 5), has no script: it calls the Oracle's
+identity_stems and the BM25 analyser directly.
 
 Exit code: 0 when a stage ends as designed (`window`'s STOP for the owner included), 1 on any
 STOP or refusal.
@@ -16,7 +18,7 @@ STOP or refusal.
 TEST-ONLY switches, set only in the selftest's subprocess environment, never in a real run;
 `build` prints a loud line if either is set:
     RUNBOOK_COMPILE_ONLY=<id>   item 3 compiles only <id> (shows why compile-all exists)
-    RUNBOOK_SKIP_MAP=1          item 5 skips regenerating the senses map
+    RUNBOOK_SKIP_MAP=1          item 6 skips regenerating the senses map
 """
 
 import argparse
@@ -30,7 +32,9 @@ import subprocess
 import sys
 import tempfile
 
+from choir.oracle import identity_stems, load_manifest
 from host.cast import load_roster
+from retrieval.bm25 import analyse
 
 REPO = Path(__file__).resolve().parent.parent
 HORIZONS = REPO / "horizons"
@@ -125,8 +129,37 @@ def check_current(figures) -> str:
     return f"{len(figures)} current"
 
 
+def name_texts():
+    """(where, text) for everything the Oracle is sent unredacted: every sense label and summary
+    in horizons/lineages/, prompts/oracle.md, and every profile's oracle_epoch."""
+    for path in sorted((HORIZONS / "lineages").glob("*.json")):
+        for sense in json.loads(path.read_text(encoding="utf-8"))["senses"]:
+            yield f"{sense['sense_id']} label", sense["label"]
+            yield f"{sense['sense_id']} summary", sense["summary"]
+    yield "prompts/oracle.md", (REPO / "prompts" / "oracle.md").read_text(encoding="utf-8")
+    for path in sorted((HORIZONS / "profiles").glob("*.json")):
+        yield (f"horizons/profiles/{path.name} oracle_epoch",
+               json.loads(path.read_text(encoding="utf-8"))["oracle_epoch"])
+
+
+def check_name_stems() -> str:
+    """Item 5: no built figure's name stem (choir.oracle.identity_stems, by the BM25 analyser)
+    occurs in any text the Oracle is sent unredacted. oracle.prepare redacts the cast's names from
+    what a figure writes, then raises if a name stem survives; sense text is not redacted, so a
+    surname that is also a word would make every such request fail (O39's run 9fed; O49)."""
+    built = [f.figure_id for f in load_roster(ROSTER, CORPORA) if f.corpus == "built"]
+    stems = {fid: identity_stems(load_manifest(fid), fid) for fid in built}
+    texts = [(where, {stem for _, stem in analyse(text)}) for where, text in name_texts()]
+    hits = [f"{fid}: stem '{stem}' in {where}" for fid in built for where, found in texts
+            for stem in sorted(stems[fid] & found)]
+    if hits:
+        raise Stop("a figure's name stem in text the Oracle is sent unredacted:\n"
+                   + "\n".join(hits))
+    return f"{len(built)} figures' name stems in none of {len(texts)} texts"
+
+
 def senses_map() -> str:
-    """Item 5: regenerate the senses map, then --check (current) and --selftest (PASSED)."""
+    """Item 6: regenerate the senses map, then --check (current) and --selftest (PASSED)."""
     if not os.environ.get("RUNBOOK_SKIP_MAP"):
         proc = run("senses_map")
         if proc.returncode != 0:
@@ -141,7 +174,7 @@ def senses_map() -> str:
 
 
 def gate() -> str:
-    """Item 6: horizon_gate --all, 0 hits and 0 block hits; hits printed as the gate gives them.
+    """Item 7: horizon_gate --all, 0 hits and 0 block hits; hits printed as the gate gives them.
     Hits are design-chat work (a sense, a re-term, a spelling; O14, O18), never fixed here."""
     proc = run("horizon_gate", "--all")
     if proc.returncode != 0:
@@ -151,7 +184,7 @@ def gate() -> str:
 
 
 def pins() -> str:
-    """Item 7: choir_probe --offline and pack_cite_probe --offline pass; a failure names O32."""
+    """Item 8: choir_probe --offline and pack_cite_probe --offline pass; a failure names O32."""
     for module in ("choir_probe", "pack_cite_probe"):
         proc = run(module, "--offline")
         if proc.returncode != 0:
@@ -176,7 +209,7 @@ def compare_head(figure_id) -> str:
 
 
 def summary(figure_id, figures) -> str:
-    """Item 8: each compiled file against git HEAD; the figure's lineages, edges, breach terms."""
+    """Item 9: each compiled file against git HEAD; the figure's lineages, edges, breach terms."""
     against = "".join(f"\n    {f}: {compare_head(f)}" for f in figures)
     compiled = json.loads((HORIZONS / "compiled" / f"{figure_id}.json").read_text(encoding="utf-8"))
     edges = sum(1 for rec in compiled["lineages"] if rec["available_sense"])
@@ -187,7 +220,7 @@ def summary(figure_id, figures) -> str:
 # ---- stages -----------------------------------------------------------------------------------
 
 def build(figure_id) -> int:
-    """Items 1–8 (steps 9–10), stopping at the first failure."""
+    """Items 1–9 (steps 9–10), stopping at the first failure."""
     for switch in ("RUNBOOK_COMPILE_ONLY", "RUNBOOK_SKIP_MAP"):
         if os.environ.get(switch):
             print(f"!!! TEST-ONLY SWITCH SET: {switch}={os.environ[switch]} — not a real build",
@@ -198,10 +231,11 @@ def build(figure_id) -> int:
         figures = built_figures()
         item(3, "compile all", compile_all, figures)
         item(4, "current", check_current, figures)
-        item(5, "senses map", senses_map)
-        item(6, "gate", gate)
-        item(7, "pins", pins)
-        item(8, "summary", summary, figure_id, figures)
+        item(5, "name stems", check_name_stems)
+        item(6, "senses map", senses_map)
+        item(7, "gate", gate)
+        item(8, "pins", pins)
+        item(9, "summary", summary, figure_id, figures)
     except Stop:
         return 1
     return 0
@@ -314,7 +348,7 @@ def selftest() -> int:
         copy = _copy(tmp)
         before = _tracked(copy)
         code, lines = _stage(copy, ["aristotle", "build"], unset)
-        oks = [_line(lines, n) for n in range(1, 9)]
+        oks = [_line(lines, n) for n in range(1, 10)]
         failures += _case("every item ok", code == 0 and all(": ok" in ln for ln in oks), lines)
         after = _tracked(copy)
         changed = sorted(f for f in before if before[f] != after.get(f))
@@ -346,11 +380,11 @@ def selftest() -> int:
         profile["traditions"][0]["basis"] += " (selftest)"
         path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         code, lines = _stage(copy, ["aristotle", "build"], {**unset, "RUNBOOK_SKIP_MAP": "1"},
-                             until=5)
-        five = _line(lines, 5)
-        failures += _case("item 5 STOPs, --check STALE (test switch, loud line)",
-                          bool(_loud(lines)) and "STOP" in five and "STALE" in five,
-                          [_loud(lines), five])
+                             until=6)
+        six = _line(lines, 6)
+        failures += _case("item 6 STOPs, --check STALE (test switch, loud line)",
+                          bool(_loud(lines)) and "STOP" in six and "STALE" in six,
+                          [_loud(lines), six])
 
     print("(d) OPENAI_BASE_URL unset", flush=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -381,6 +415,20 @@ def selftest() -> int:
         code, lines = _stage(copy, ["aristotle", "probe"], unset)
         failures += _case("refuses, naming E1", present and code == 1
                           and any("REFUSED" in ln and "(E1)" in ln for ln in lines), lines)
+
+    print("(g) the old water_mill label restored", flush=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = _copy(tmp)
+        path = copy / "horizons" / "lineages" / "automation.json"
+        lineage = json.loads(path.read_text(encoding="utf-8"))
+        sense = next(s for s in lineage["senses"] if s["sense_id"] == "automation.water_mill")
+        sense["label"] = "The mill that frees the grinder"
+        path.write_text(json.dumps(lineage, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        code, lines = _stage(copy, ["aristotle", "build"], unset)
+        hit = "john_stuart_mill: stem 'mill' in automation.water_mill label"
+        failures += _case("item 5 STOPs naming john_stuart_mill, mill, automation.water_mill",
+                          "STOP" in _line(lines, 5) and hit in lines,
+                          [ln for ln in lines if ln.startswith("5 ") or "stem '" in ln])
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1

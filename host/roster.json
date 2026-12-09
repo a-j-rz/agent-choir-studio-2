@@ -56,6 +56,13 @@
       "handle": "Judgement",
       "primary_contribution": "Practical judgement, causation, categories, virtue",
       "corpus": "built"
+    },
+    {
+      "figure_id": "john_stuart_mill",
+      "name": "John Stuart Mill",
+      "handle": "Liberty",
+      "primary_contribution": "Liberty, harm, pluralism, utility",
+      "corpus": "built"
     }
   ]
 }
