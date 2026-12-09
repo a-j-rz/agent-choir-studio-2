@@ -114,6 +114,9 @@ flowchart TD
 - **Profile and lineage content reach the repo as values in a brief.** The design chat writes the
   values into a brief, and Claude Code writes the files; the owner never moves a file by hand
   (owner, 2026-11-29).
+- Steps 9–12 run through `scripts/runbook.py` (O48): it recompiles every built figure, checks
+  the senses map, gates, checks the pins, and stops for the window; step 12's live calls stay on
+  the owner's go.
 
 ---
 

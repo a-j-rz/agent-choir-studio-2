@@ -3020,6 +3020,35 @@ clones.
   swatches dropped from the page: (i) fails, "table reads f.ti" missing; M5, one character of
   Shakespeare's basis changed: `senses_map --check` STALE, `sources_sha256` differs. Each
   restored by hash. Selftest (i) is a text check on the page, not a rendering check.
+- **O48 — The runbook skeleton for steps 9–12.** **RESOLVED 2026-12-09 (owner, the Mill parallel
+  plan; design chat's recommendation).** `scripts/runbook.py <figure_id> build` runs New Figure's
+  steps 9–10 in a fixed order and stops at the first failure, naming it: the guard sourced; the
+  figure built (`load_roster`'s rule) with a profile, else step 6 or 7; compile every built figure
+  with a profile, in roster order; `--check` all current; the senses map regenerated, `--check`
+  and `--selftest`; `horizon_gate --all`, hits printed and left to the design chat (O14, O18);
+  `choir_probe` and `pack_cite_probe` offline, a failure naming O32; then each compiled file
+  against `HEAD` and the figure's lineages, edges and breach terms. Each step is the existing
+  script as a subprocess. `window` checks the guard and currency, writes the window to
+  `corpora/<id>/data/window.txt` and stops for the owner; `probe` prints step 12's plan (13 calls
+  at most, run unguarded on the owner's go; the question source open, O29) and calls nothing,
+  refusing if the questions file exists (E1) or a key is set. It never fixes, re-pins or commits.
+  *Compile-all* over detecting a shared change; *rejected:* a git-diff detector, a check that
+  could itself be wrong, to save a compile that is deterministic and cheap. *Shown:* on the real
+  tree, `aristotle build` every item ok, all eight compiled files unchanged against `HEAD`, the
+  working tree unchanged; `aristotle probe` refuses naming E1. The selftest, each case on a
+  temporary copy of the working tree (`.venv` and `traces/` left out, but for the one trace
+  `pack_cite_probe` reads): (a) `aristotle build` every item ok, tracked files byte-identical
+  after; (b) a term added to a shared lineage: with the test-only `RUNBOOK_COMPILE_ONLY` item 4
+  stops naming the other figures stale, with compile-all it passes; (c) a profile's basis changed
+  under the test-only `RUNBOOK_SKIP_MAP`: item 5 stops, `--check` STALE; (d) `OPENAI_BASE_URL`
+  unset: item 1 stops; (e) a figure not built: item 2 stops naming step 6; (f) `probe` with a
+  questions file: refuses naming E1. *Mutations:* M1, compile-all compiling only the named
+  figure: (b)'s compile-all case fails, item 4 STALE (and (c), which stops at item 4 before
+  item 5); M2, item 5's `--check` removed: (c) fails, item 5 ok; M3, item 1 always passing: (d)
+  fails, the build runs on; M4, `probe`'s refusal skipped: (f) fails, the plan printed; M5,
+  item 3 reporting ok without compiling: (b) fails in both its cases, and (c); (a) passes, its
+  copy already current. Each restored by hash. *Not yet shown:* a run on a new figure (Mill is
+  the first).
 
 ---
 
