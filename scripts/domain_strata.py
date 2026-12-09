@@ -34,8 +34,9 @@ The rule, fixed (owner, 2026-12-08) before any record was fetched:
 Writes horizons/probe_questions/domains/strata.json, for ROUND3_FIGURES only: round 3 was built
 from those eight, so a figure built later never changes it. --figure applies the same rule to one
 built figure and writes horizons/probe_questions/figures/<id>/strata.json, its step-12 probe
-strata (Decisions O50). Records are read from corpora/<figure>/data/rdf/ (gitignored, like the
-texts). No question is generated here.
+strata (Decisions O50), under BIOGRAPHY_AMENDMENT for every figure not in PRE_BIOGRAPHY_AMENDMENT,
+its text appended to the rule its strata.json records. Records are read from
+corpora/<figure>/data/rdf/ (gitignored, like the texts). No question is generated here.
 """
 
 import argparse
@@ -86,6 +87,14 @@ NS = {"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "dcterms": "http://p
       "dcam": "http://purl.org/dc/dcam/"}
 LCSH = "http://purl.org/dc/terms/LCSH"
 RULE = __doc__[__doc__.index("The rule"):__doc__.index("Writes horizons")]
+# The figures set only (O50): round 3 never reads these. Mill's strata were built before the
+# amendment and keep the rule he was built under, so they --check identical.
+BIOGRAPHY_REASON = "a biography: names the author, not a domain"
+BIOGRAPHY_AMENDMENT = (
+    "  7. Amended (owner, 2026-12-09), the figures set only, from figure 10 on: drop a heading\n"
+    '     whose last subdivision, before form stripping, is "Biography" (a biography: names the\n'
+    "     author, not a domain).")
+PRE_BIOGRAPHY_AMENDMENT = ("john_stuart_mill",)
 
 
 class Refused(Exception):
@@ -132,6 +141,18 @@ def dropped_reason(heading: str) -> str | None:
     return None
 
 
+def biography(heading: str) -> bool:
+    parts = heading.split(" -- ")
+    return len(parts) > 1 and parts[-1] == "Biography"
+
+
+def figure_rule(figure_id: str) -> tuple[str, bool]:
+    """The rule a --figure build runs under, and whether the biography amendment applies."""
+    if figure_id in PRE_BIOGRAPHY_AMENDMENT:
+        return RULE, False
+    return RULE.rstrip() + "\n" + BIOGRAPHY_AMENDMENT + "\n", True
+
+
 def chronological(subdivision: str) -> bool:
     return bool(re.search(r"\d|\bcentury\b", subdivision, flags=re.I))
 
@@ -143,8 +164,8 @@ def strip_form(heading: str) -> str:
     return " -- ".join(parts)
 
 
-def pick(figure_id: str, candidates: list[str]) -> tuple[list[str], str]:
-    seed = hashlib.sha256((RULE + "\n" + "\n".join(candidates)).encode("utf-8")).hexdigest()
+def pick(figure_id: str, candidates: list[str], rule: str = RULE) -> tuple[list[str], str]:
+    seed = hashlib.sha256((rule + "\n" + "\n".join(candidates)).encode("utf-8")).hexdigest()
     if len(candidates) <= PER_FIGURE:
         return list(candidates), seed
     ranked = sorted(candidates, key=lambda h: hashlib.sha256(
@@ -152,7 +173,8 @@ def pick(figure_id: str, candidates: list[str]) -> tuple[list[str], str]:
     return sorted(ranked[:PER_FIGURE]), seed
 
 
-def figure_strata(figure_id: str, records: dict[int, bytes]) -> dict:
+def figure_strata(figure_id: str, records: dict[int, bytes], rule: str = RULE,
+                  drop_biography: bool = False) -> dict:
     raw, dropped, sources = [], [], []
     for n, data in records.items():
         sources.append({"ebook": n, "rdf_sha256": hashlib.sha256(data).hexdigest()})
@@ -160,6 +182,8 @@ def figure_strata(figure_id: str, records: dict[int, bytes]) -> dict:
     candidates = []
     for heading in raw:
         reason = dropped_reason(heading)
+        if reason is None and drop_biography and biography(heading):
+            reason = BIOGRAPHY_REASON
         if reason:
             dropped.append({"heading": heading, "reason": reason})
             continue
@@ -167,7 +191,7 @@ def figure_strata(figure_id: str, records: dict[int, bytes]) -> dict:
         if stripped not in candidates:
             candidates.append(stripped)
     candidates.sort()
-    chosen, seed = pick(figure_id, candidates)
+    chosen, seed = pick(figure_id, candidates, rule)
     return {"figure": figure_id, "sources": sources, "lcsh": raw, "dropped": dropped,
             "candidates": candidates, "seed": seed, "selected": chosen,
             "shortfall": max(0, PER_FIGURE - len(chosen))}
@@ -210,12 +234,13 @@ def build(sf_json: Path, figures: list[str] | None = None) -> dict:
 
 def figure_doc(figure_id: str, records: dict[int, bytes]) -> dict:
     """One figure's own strata (O50): figure_strata unchanged, stratum ids FIG-<id>-1..3, no SF
-    stratum; round 3's shape."""
-    result = figure_strata(figure_id, records)
+    stratum; round 3's shape. The rule is figure_rule's: amended unless PRE_BIOGRAPHY_AMENDMENT."""
+    rule, amended = figure_rule(figure_id)
+    result = figure_strata(figure_id, records, rule, amended)
     strata = [{"stratum": f"FIG-{figure_id}-{i}", "label": label,
                "source": f"Project Gutenberg catalogue, LCSH, {figure_id}"}
               for i, label in enumerate(result["selected"], 1)]
-    return {"schema_version": "1", "rule": RULE.strip(), "per_figure": [result], "strata": strata}
+    return {"schema_version": "1", "rule": rule.strip(), "per_figure": [result], "strata": strata}
 
 
 def figure_out(figure_id: str, root: Path = FIGURES_DIR) -> Path:
@@ -337,6 +362,22 @@ def selftest() -> int:
         finally:
             module.load_roster, module.records_for = saved
         case("round 3's build ignores a ninth built figure", got == list(ROUND3_FIGURES))
+    bio = {1: record((LCSH, "X -- Biography"), (LCSH, "Y"))}
+    after = figure_doc("toy", bio)["per_figure"][0]
+    case("--figure drops a biography heading, keeps the rest; the amendment in its rule",
+         after["dropped"] == [{"heading": "X -- Biography", "reason": BIOGRAPHY_REASON}]
+         and after["candidates"] == ["Y"]
+         and figure_doc("toy", bio)["rule"].endswith(BIOGRAPHY_AMENDMENT.strip()))
+    module = sys.modules[__name__]
+    saved_pre = module.PRE_BIOGRAPHY_AMENDMENT
+    module.PRE_BIOGRAPHY_AMENDMENT = (*saved_pre, "toy_pre")
+    try:
+        pre = figure_doc("toy_pre", bio)
+    finally:
+        module.PRE_BIOGRAPHY_AMENDMENT = saved_pre
+    case("a figure in PRE_BIOGRAPHY_AMENDMENT keeps X, under the unamended rule",
+         pre["per_figure"][0]["candidates"] == ["X", "Y"] and not pre["per_figure"][0]["dropped"]
+         and pre["rule"] == RULE.strip())
     print(f"{len(fails)} failed" if fails else "selftest: all passed")
     return 1 if fails else 0
 

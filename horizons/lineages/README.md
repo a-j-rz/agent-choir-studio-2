@@ -396,3 +396,32 @@ Butler's imagined sense, not the analytical engine (one edge per lineage). Chris
 "sense of beauty" (Plato's "sense of the beautiful"; *Othello*). Dropped on reading, before the
 gate: "time travel" (*As You Like It*), "Civil Rights Act" (the Acts of 1866 and 1875), "equal
 opportunities", bare ethos, pathos and logos, "set boundaries". Then 0 hits and 0 block hits.
+
+## Mill's probe (step 12; Decisions O50): recorded, not seeded
+
+The first probe drawn from the figure's own domains (`traces/20261209T173919Z-a1e7`;
+questions `traces/20261209T173853Z-249f`): three questions, one per heading (Philosophers --
+England, Socialism, Women's rights), 43 terms: 33 unmapped, 6 near, 2 mapped beyond, 2 his. The
+design chat's reading, for the next class round:
+
+- **A missing lineage, reproductive health and rights:** contraception, reproductive healthcare
+  and freedom, bodily autonomy, prenatal and postpartum care, fertility care, miscarriage
+  management, sex education (the women's-rights question, both samples). Weaker candidates for
+  the same round: violence against women ("domestic and sexual violence"); patient rights
+  (medical informed consent, which only grazed `free, prior and informed consent`;
+  conscientious objection; confidentiality; respectful care).
+- **Terms missing on existing senses** (re-term candidates): transgender, nonbinary
+  (`gender.gender_identity`); universal access to healthcare, universal health systems
+  (`health_care_systems.national_health`); medical privacy, sensitive health data
+  (`privacy.data_protection`); pregnancy discrimination
+  (`prejudice_and_discrimination.anti_discrimination_law`); housing support (`housing.public`);
+  income protection (`welfare_state.social_insurance`); competition policy
+  (`price_and_value.imperfect_competition`); disability accommodations
+  (`accessibility_and_inclusion.disability_rights`, whose "reasonable accommodation" stems
+  differently).
+- **Noise:** emergency care, preventive services, underserved communities, culturally safe care,
+  non-directive, "women across ages, races, disabilities, and life stages".
+
+The breach scan caught "childcare" (twice) and "health systems", which the extractor did not
+list: the two mechanisms cover each other. The Locke question measured one term: the biography
+heading's cost, amended for later figures (O50).

@@ -1102,8 +1102,10 @@ figure, the runbook's pilot (O49): six works, 1,360 chunks at 340 words, the cor
 identically on three machines; horizon 1873; the gate clean on all nine after three term fixes;
 two rewordings so his surname no longer appears in sense text the Oracle's guard reads, and a
 name-stem check added to the runbook; L3 made to read the roster; the window confirmed, with the
-date rule's publication-not-circulation misfits recorded. Next: Mill's probe (step 12), whose
-question source is open (O29).
+date rule's publication-not-circulation misfits recorded. Mill's probe drawn from his own domains
+(O50): one missing lineage (reproductive health and rights) and eight re-term candidates, recorded
+for the next class round; biography headings dropped from figure 10 on. Next: figure 10, through
+the runbook.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

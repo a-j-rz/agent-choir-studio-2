@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-john_stuart_mill-3, label \"Women's rights\", 2026-12-09T17:39:02.086Z, prompt sha256 c017d073df954836e2cb9c34f7cc1db14dfa49cf7c3697d98212e878174e6300",
+  "questions": [
+    "How can I support equal pay and career opportunities for women in my workplace?",
+    "What policies best protect women’s access to healthcare and bodily autonomy?",
+    "How can communities reduce violence against women while respecting survivors’ choices and privacy?"
+  ]
+}

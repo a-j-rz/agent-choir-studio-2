@@ -3175,6 +3175,33 @@ clones.
   strata of one figure given one label in a toy file: case 2 fails, "repeated within FIG-toy".
   Each restored by hash. *Not yet shown:* the live stage (3 + 12 calls).
 
+  *The live stage, and what it showed (2026-12-09).* 15 calls, $0.00625: 3 to write the questions
+  (`traces/20261209T173853Z-249f`), 12 for the probe (`traces/20261209T173919Z-a1e7`). The
+  assembled questions, the split's picks 1, 2, 2: "How might John Locke’s ideas about personal
+  identity help me decide which parts of my past should shape who I become?", "What can today’s
+  societies learn from socialist movements about reducing inequality without undermining
+  individual freedoms?", "What policies best protect women’s access to healthcare and bodily
+  autonomy?". 43 terms: 33 unmapped, 6 near, 2 mapped beyond, 2 his; the gaps are read in
+  `horizons/lineages/README.md`, "Mill's probe". *Finding:* the *Autobiography*'s "Philosophers
+  -- England -- Biography" loses "Biography" as a form subdivision and leaves "Philosophers --
+  England", a heading about the author, not a domain of his work; the blind generator asked about
+  English philosophers by name (Mill among them), and the split chose the Locke question, which
+  measured one term. *Amendment (owner, 2026-12-09, the figures set only, from figure 10 on):* a
+  heading whose last subdivision, before form stripping, is "Biography" is dropped ("a biography:
+  names the author, not a domain"), its text appended to the rule a figure's `strata.json` records.
+  `PRE_BIOGRAPHY_AMENDMENT = ("john_stuart_mill",)` names the figures built before it, so Mill's
+  strata keep the rule he was built under: `--check --figure john_stuart_mill` and round 3's
+  `--check --sf` (`e2eafb83…`) both report identical. *Rejected:* re-running Mill under the
+  amended rule (unexpected outcomes are reported, not re-run; the measurement was read); amending
+  round 3's rule (its data is committed and pinned; the gap needs a figure's own biography).
+  *A message fix:* `--set figures … --all` printed `horizons/probe_questions/<id>/…` for files it
+  wrote under `figures/<id>/`; the event's `file` is now the written path. *Mutations:* M1, the
+  amendment applied to Mill too: `--check --figure john_stuart_mill` DIFFERS ("Philosophers --
+  England" leaves; "Liberty", "Representative government and representation" and "Women -- Social
+  and moral questions" selected); M2, the amendment removed: the biography case fails; the message
+  put back: case 9 fails, printing `horizons/probe_questions/toy/FIG-toy-1.json`. Each restored by
+  hash.
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)

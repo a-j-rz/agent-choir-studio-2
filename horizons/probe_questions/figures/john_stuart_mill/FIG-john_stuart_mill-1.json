@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-john_stuart_mill-1, label \"Philosophers -- England\", 2026-12-09T17:38:53.479Z, prompt sha256 e5dc3e95e9030c778766b520b6e4499bd51ebb81e0d2e52ba14160364e9a609d",
+  "questions": [
+    "How might John Locke’s ideas about personal identity help me decide which parts of my past should shape who I become?",
+    "What can John Stuart Mill’s defense of free speech teach us about handling harmful or misleading claims online?",
+    "Would Thomas Hobbes see today’s growing reliance on digital surveillance as a fair trade for greater public safety?"
+  ]
+}

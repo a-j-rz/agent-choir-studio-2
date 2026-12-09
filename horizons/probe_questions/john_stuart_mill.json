@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-john_stuart_mill-1.json sha256 c474dccc44ade314ea9e0d36f7e7cafde3e3b35ab4308e62133cd0f3b612c46d; FIG-john_stuart_mill-2.json sha256 975ca3869a395d97d7aca0a85190a2feebaec38abc468d617ca763f1a743dcbd; FIG-john_stuart_mill-3.json sha256 69f57f69c717d0e78a069aa5fb28dbf35c0bcb0c54c32f7d4ad23ed6e2930e52; split.json sha256 416f0ae7ba57017d1df1fccaddcb734e475eb2bb6847b833ac19b8ffd41f23e7",
+  "questions": [
+    "How might John Locke’s ideas about personal identity help me decide which parts of my past should shape who I become?",
+    "What can today’s societies learn from socialist movements about reducing inequality without undermining individual freedoms?",
+    "What policies best protect women’s access to healthcare and bodily autonomy?"
+  ]
+}

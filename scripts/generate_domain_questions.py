@@ -134,6 +134,20 @@ def assemble(root, out) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def shown_path(root, stratum: str) -> str:
+    """The stratum file's path as written, from the repository root when it lies inside it."""
+    path = Path(root).resolve() / f"{stratum}.json"
+    root_dir = Path(__file__).resolve().parent.parent
+    return path.relative_to(root_dir).as_posix() if path.is_relative_to(root_dir) else str(path)
+
+
+def written_payload(root, stratum: str, label: str, file_sha: str, result) -> dict:
+    """The domain_questions_written event; main prints its "file", the path written."""
+    return {"stratum": stratum, "file": shown_path(root, stratum),
+            "sha256": file_sha, "prompt_sha256": prompt_sha256(label),
+            "calls": result.round_trips, "cost_usd": result.cost_usd}
+
+
 def source_text(stratum: str, label: str, when: str) -> str:
     return (f"generate_domain_questions.py, one blind builder call, stratum {stratum}, "
             f"label {json.dumps(label, ensure_ascii=False)}, {when}, "
@@ -156,10 +170,8 @@ async def body(trace, strata_ids, strata, root):
         answer = json.loads(result.message_texts[0])
         _, file_sha = write_class_file(root, stratum, [answer[k] for k in ORDER],
                                        source_text(stratum, label, when))
-        trace.emit("domain_questions_written", "builder", {
-            "stratum": stratum, "file": f"horizons/probe_questions/{Path(root).name}/{stratum}.json",
-            "sha256": file_sha, "prompt_sha256": prompt_sha256(label),
-            "calls": result.round_trips, "cost_usd": result.cost_usd})
+        trace.emit("domain_questions_written", "builder",
+                   written_payload(root, stratum, label, file_sha, result))
         written.append(stratum)
     return {"written": written}
 
@@ -289,6 +301,14 @@ def selftest(STRATA=STRATA, SPLIT=SPLIT):
         except GeneratorRefused as error:
             gap = "FIG-toy-2.json" in str(error) and not (Path(tmp) / "toy2.json").exists()
         failures += _case("8 --assemble refuses a missing stratum file", gap)
+    fake = type("R", (), {"round_trips": 1, "cost_usd": 0.0})()
+    shown = written_payload(SETS["figures"] / "toy", "FIG-toy-1", "Liberty", "0", fake)["file"]
+    with tempfile.TemporaryDirectory() as tmp:
+        write_class_file(tmp, "FIG-toy-1", ["a?", "b?", "c?"], "toy")
+        written = Path(written_payload(tmp, "FIG-toy-1", "Liberty", "0", fake)["file"]).is_file()
+    failures += _case("9 the printed path is the written path (figures/<id>/ included)",
+                      shown == "horizons/probe_questions/figures/toy/FIG-toy-1.json" and written,
+                      shown)
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
 
