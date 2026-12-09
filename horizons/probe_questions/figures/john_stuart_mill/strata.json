@@ -1,0 +1,85 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other. A main term holding a date is dropped\n     whatever it names (a period too): no question may carry a year (E1).\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing\n     chronological subdivisions too (a subdivision holding a digit, or naming a century), for\n     the same reason and E1's; and drop a heading whose main term names the literary form or\n     genre of the record's own book (FORM_HEADINGS, each listed with its reason).\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.",
+  "per_figure": [
+    {
+      "figure": "john_stuart_mill",
+      "sources": [
+        {
+          "ebook": 5669,
+          "rdf_sha256": "57fc91d5424b85d2fb98065b69b83daf97fd450938058c5986eb0b59516ae968"
+        },
+        {
+          "ebook": 10378,
+          "rdf_sha256": "6322a72739b4fc2c91e7e6b1916f6bf9f3b0456841ef72e58a0757315e194b88"
+        },
+        {
+          "ebook": 11224,
+          "rdf_sha256": "de53c5b3bcd29d924b406a2a2e699506f7cb687b81cbfa99bea8d3defcdf2119"
+        },
+        {
+          "ebook": 27083,
+          "rdf_sha256": "e060fe27e7dba414f865dc19b759e43246896da4c8b0e6b11f8014c59d4f9cec"
+        },
+        {
+          "ebook": 34901,
+          "rdf_sha256": "178e961fc194f931b17e7798c37d6435930bf8a2b80b3f868c11f764d71734ab"
+        },
+        {
+          "ebook": 38138,
+          "rdf_sha256": "b52342f31a3e49827b3d04142bc9270663db4d01a20624c61cd14bc6ef8f9d43"
+        }
+      ],
+      "lcsh": [
+        "Representative government and representation",
+        "Mill, John Stuart, 1806-1873",
+        "Philosophers -- England -- Biography",
+        "Utilitarianism",
+        "Women -- Social and moral questions",
+        "Women's rights",
+        "Liberty",
+        "Socialism",
+        "Utilitarianism"
+      ],
+      "dropped": [
+        {
+          "heading": "Mill, John Stuart, 1806-1873",
+          "reason": "holds a date (a name with dates, or a period)"
+        }
+      ],
+      "candidates": [
+        "Liberty",
+        "Philosophers -- England",
+        "Representative government and representation",
+        "Socialism",
+        "Utilitarianism",
+        "Women -- Social and moral questions",
+        "Women's rights"
+      ],
+      "seed": "2262c2192a392e0012517ea58a26e2f4144841b88ba4a95cb18ac177689571fc",
+      "selected": [
+        "Philosophers -- England",
+        "Socialism",
+        "Women's rights"
+      ],
+      "shortfall": 0
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "FIG-john_stuart_mill-1",
+      "label": "Philosophers -- England",
+      "source": "Project Gutenberg catalogue, LCSH, john_stuart_mill"
+    },
+    {
+      "stratum": "FIG-john_stuart_mill-2",
+      "label": "Socialism",
+      "source": "Project Gutenberg catalogue, LCSH, john_stuart_mill"
+    },
+    {
+      "stratum": "FIG-john_stuart_mill-3",
+      "label": "Women's rights",
+      "source": "Project Gutenberg catalogue, LCSH, john_stuart_mill"
+    }
+  ]
+}

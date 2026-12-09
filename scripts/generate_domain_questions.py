@@ -7,6 +7,11 @@
     python -m scripts.generate_domain_questions --selftest     # offline cases; no calls
     Add --set religions to any of these for the religion addendum (horizons/probe_questions/
     religions/, strata from scripts/religion_strata.py); the default set is domains.
+    --set figures --figure <id> works on one figure's step-12 strata (horizons/probe_questions/
+    figures/<id>/, from scripts/domain_strata.py --build --figure; Decisions O50), and adds:
+    python -m scripts.generate_domain_questions --set figures --figure <id> --assemble
+        # no calls: from each stratum the question the split names, in stratum order, written
+        # once to horizons/probe_questions/<id>.json, the file the coverage probe reads
 
 The second class round's machinery (scripts/generate_register_questions.py) on the third round's
 strata (horizons/probe_questions/domains/strata.json, built by scripts/domain_strata.py): round 1's
@@ -34,13 +39,16 @@ from scripts.generate_class_questions import (TEMPLATE, filled, prompt_sha256, r
 from scripts.generate_probe_questions import ORDER, TEXT_FORMAT, GeneratorRefused
 from scripts.generate_register_questions import (SPLIT_RULE, TEMPLATE_SHA256, bank_number,
                                                  render_split, split_seed)
-from scripts.horizon_coverage_probe import QUESTIONS_DIR
+from scripts.horizon_coverage_probe import QUESTIONS_DIR, QuestionsFile
 
 DOMAINS_DIR = QUESTIONS_DIR / "domains"
 STRATA = DOMAINS_DIR / "strata.json"
 SPLIT = DOMAINS_DIR / "split.json"
 # The religion addendum (owner, 2026-12-08): the same machinery, its own strata, split and files.
-SETS = {"domains": DOMAINS_DIR, "religions": QUESTIONS_DIR / "religions"}
+SETS = {"domains": DOMAINS_DIR, "religions": QUESTIONS_DIR / "religions",
+        "figures": QUESTIONS_DIR / "figures"}  # figures: one directory per figure (O50)
+ASSEMBLE_RULE = ("one question per stratum: the question whose number split.json's bank names "
+                 "for that stratum (the seeded split rule), in stratum order, verbatim (O50)")
 MAX_CALLS = 30
 
 
@@ -87,9 +95,43 @@ def check_split(strata_path=STRATA, split_path=SPLIT) -> list[str]:
     return differ
 
 
-def paths(set_name: str) -> tuple[Path, Path, Path]:
-    root = SETS[set_name]
+def paths(set_name: str, figure: str | None = None) -> tuple[Path, Path, Path]:
+    root = SETS[set_name] / figure if set_name == "figures" else SETS[set_name]
     return root, root / "strata.json", root / "split.json"
+
+
+def assemble(root, out) -> str:
+    """No calls. From each stratum file the question split.json's bank names, in stratum order,
+    verbatim, written once to `out` as a QuestionsFile. Refuses an existing `out`, a missing
+    stratum file, or a split that does not check. Returns the written file's SHA-256."""
+    root, out = Path(root), Path(out)
+    if out.exists():
+        raise GeneratorRefused(f"{out.name} already exists; probe questions are written once (E1)")
+    strata_path, split_path = root / "strata.json", root / "split.json"
+    strata = load_strata(strata_path)
+    missing = [f"{sid}.json" for sid in strata if not (root / f"{sid}.json").is_file()]
+    if missing:
+        raise GeneratorRefused(f"missing stratum file(s): {', '.join(missing)}")
+    differ = check_split(strata_path, split_path)
+    if differ:
+        raise GeneratorRefused(f"split.json missing or stale: {differ}")
+    bank = json.loads(split_path.read_text(encoding="utf-8"))["bank"]
+    questions, named = [], []
+    for sid in strata:
+        data = (root / f"{sid}.json").read_bytes()
+        stratum_questions = QuestionsFile.model_validate_json(data).questions
+        if len(stratum_questions) != 3:
+            raise GeneratorRefused(f"{sid}.json holds {len(stratum_questions)} questions, not 3")
+        questions.append(stratum_questions[bank[sid] - 1])
+        named.append(f"{sid}.json sha256 {hashlib.sha256(data).hexdigest()}")
+    split_sha = hashlib.sha256(split_path.read_bytes()).hexdigest()
+    source = (f"generate_domain_questions.py --assemble, no calls; {ASSEMBLE_RULE}; "
+              f"{'; '.join(named)}; split.json sha256 {split_sha}")
+    text = json.dumps(QuestionsFile(schema_version="1", source=source,
+                                    questions=questions).model_dump(),
+                      indent=2, ensure_ascii=False) + "\n"
+    out.write_text(text, encoding="utf-8")
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def source_text(stratum: str, label: str, when: str) -> str:
@@ -164,9 +206,19 @@ def selftest(STRATA=STRATA, SPLIT=SPLIT):
     template_sha = hashlib.sha256(TEMPLATE.encode("utf-8")).hexdigest()
     failures += _case("1 each filled prompt is round 1's; TEMPLATE's SHA-256 is round 1's",
                       same and template_sha == TEMPLATE_SHA256, template_sha[:16] + "…")
-    labels = list(strata.values())
-    failures += _case("2 the strata file: ids unique, labels unique and free of digits",
-                      len(set(labels)) == len(labels), f"{len(labels)} strata")
+    # The rule dedupes within a figure only (O43): a label may repeat across figures, as round 3's
+    # "Political science" does (Plato, Aristotle), never within one figure's strata or the SF
+    # stratum. The group is the stratum id without its trailing number (O50).
+    ids = [s["stratum"] for s in json.loads(Path(STRATA).read_text(encoding="utf-8"))["strata"]]
+    groups = {}
+    for stratum, label in strata.items():
+        groups.setdefault(re.sub(r"-\d+$", "", stratum), []).append(label)
+    repeated = {g: sorted({x for x in ls if ls.count(x) > 1}) for g, ls in groups.items()
+                if len(set(ls)) != len(ls)}
+    digits = [label for label in strata.values() if re.search(r"\d", label)]
+    failures += _case("2 the strata file: ids unique; labels unique within each figure; no digits",
+                      len(set(ids)) == len(ids) and not repeated and not digits,
+                      f"repeated within {repeated}" if repeated else f"{len(ids)} strata")
     differ = check_split(STRATA, SPLIT)
     banks = json.loads(SPLIT.read_text(encoding="utf-8"))["bank"] if SPLIT.is_file() else {}
     failures += _case("3 the split recomputes to the committed file; each bank is 1, 2 or 3",
@@ -205,6 +257,38 @@ def selftest(STRATA=STRATA, SPLIT=SPLIT):
             split_refused = True
     failures += _case("5 write-once: a question file and the split each refuse an existing file",
                       refused and kept and split_refused)
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp) / "figures" / "toy"
+        root.mkdir(parents=True)
+        labels = ["Liberty", "Ethics", "Revenge"]
+        (root / "strata.json").write_text(json.dumps({"strata": [
+            {"stratum": f"FIG-toy-{i}", "label": lab} for i, lab in enumerate(labels, 1)]}),
+            encoding="utf-8")
+        write_split(root / "strata.json", root / "split.json")
+        bank = json.loads((root / "split.json").read_text(encoding="utf-8"))["bank"]
+        for sid in bank:
+            write_class_file(root, sid, [f"{sid} q{n}?" for n in (1, 2, 3)], "toy")
+        out = Path(tmp) / "toy.json"
+        assemble(root, out)
+        got = json.loads(out.read_text(encoding="utf-8"))["questions"]
+        want = [f"{sid} q{bank[sid]}?" for sid in bank]
+        failures += _case("6 --assemble picks exactly the split's numbers, in stratum order",
+                          got == want and any(v != 1 for v in bank.values()), f"bank {bank}")
+        before = out.read_bytes()
+        try:
+            assemble(root, out)
+            again = False
+        except GeneratorRefused:
+            again = True
+        failures += _case("7 --assemble refuses an existing target", again
+                          and out.read_bytes() == before)
+        (root / "FIG-toy-2.json").unlink()
+        try:
+            assemble(root, Path(tmp) / "toy2.json")
+            gap = False
+        except GeneratorRefused as error:
+            gap = "FIG-toy-2.json" in str(error) and not (Path(tmp) / "toy2.json").exists()
+        failures += _case("8 --assemble refuses a missing stratum file", gap)
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
 
@@ -217,10 +301,25 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--selftest", action="store_true")
     parser.add_argument("--set", choices=sorted(SETS), default="domains")
+    parser.add_argument("--figure", help="with --set figures: the figure whose strata to use")
+    parser.add_argument("--assemble", action="store_true")
     args = parser.parse_args()
-    root, strata_path, split_path = paths(args.set)
+    if (args.set == "figures") != bool(args.figure):
+        parser.error("--set figures needs --figure <id>, and --figure only goes with it")
+    if args.assemble and args.set != "figures":
+        parser.error("--assemble goes with --set figures --figure <id>")
+    root, strata_path, split_path = paths(args.set, args.figure)
     if args.selftest:
         sys.exit(selftest(strata_path, split_path))
+    if args.assemble:
+        out = QUESTIONS_DIR / f"{args.figure}.json"
+        try:
+            sha = assemble(root, out)
+        except GeneratorRefused as error:
+            print(f"REFUSED: {error}")
+            sys.exit(1)
+        print(f"wrote horizons/probe_questions/{out.name} · sha256 {sha}")
+        sys.exit(0)
     if args.split:
         if args.check:
             differ = check_split(strata_path, split_path)

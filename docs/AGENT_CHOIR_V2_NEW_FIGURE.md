@@ -32,7 +32,7 @@ The true-delta principle was applied in C2 (Plato) and C3 (Douglass).
 | 9 | Compile: `python -m scripts.compile_horizon <figure_id>`, then regenerate the senses map: `python -m scripts.senses_map` | Claude Code | mechanical |
 | 10 | Gate: `python -m scripts.horizon_gate --all` (each figure's chunks and its own-era block, O15) | Claude Code | mechanical |
 | 11 | Window confirmation: `python -m scripts.compile_horizon <figure_id> --window` | design chat with the owner | confirmation: window |
-| 12 | Probe (a measurement): blind probe-question generation, then the coverage probe | Claude Code; live calls only on the owner's go | mechanical |
+| 12 | Probe (a measurement): one blind question per heading from the figure's own LCSH domains (O50), then the coverage probe | Claude Code; live calls only on the owner's go | mechanical |
 
 ```mermaid
 flowchart TD
@@ -77,7 +77,8 @@ flowchart TD
   for a human to confirm. It shows; it does not judge.
 - **Probe questions are generated blind,** written once and never curated (Decisions E1). The
   request is the same for every figure, so the sets repeat one another (one question verbatim in
-  three figures' sets; Decisions O29): a probe re-measures the same few gaps, and is read as that.
+  three figures' sets; Decisions O29). The eight figures before Mill used that repeated request;
+  Mill onwards draw one question per heading from their own LCSH domains (Decisions O50).
 - **A figure fills columns, never rows** (Decisions O6, O10). New lineages come only from a class
   round. Step 8 researches each of the figure's traditions in every lineage: either a sense
   (new, or an existing sense's `available_in` extended) or the tradition added to `researched`

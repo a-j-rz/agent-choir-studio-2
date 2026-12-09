@@ -35,6 +35,7 @@ import tempfile
 from choir.oracle import identity_stems, load_manifest
 from host.cast import load_roster
 from retrieval.bm25 import analyse
+from scripts.domain_strata import ebooks, rdf_path
 
 REPO = Path(__file__).resolve().parent.parent
 HORIZONS = REPO / "horizons"
@@ -264,8 +265,9 @@ def window(figure_id) -> int:
 
 
 def probe(figure_id) -> int:
-    """Step 12's plan, printed; calls nothing. Refuses if the figure's questions file exists
-    (E1: generated once, never curated) or if OPENAI_API_KEY is set."""
+    """Step 12's plan, printed; calls nothing: questions from the figure's own LCSH domains (O50).
+    Refuses if the figure's questions file exists (E1: generated once, never curated) or if
+    OPENAI_API_KEY is set."""
     questions = HORIZONS / "probe_questions" / f"{figure_id}.json"
     refusals = []
     if questions.exists():
@@ -277,12 +279,24 @@ def probe(figure_id) -> int:
         for reason in refusals:
             print(f"REFUSED: {reason}")
         return 1
-    print(f"plan for step 12, {figure_id} (nothing called):\n"
-          f"  python -m scripts.generate_probe_questions {figure_id}   # 1 live call\n"
-          f"  python -m scripts.horizon_coverage_probe {figure_id}     # at most 12 live calls\n"
-          "  total call cap: 13\n"
-          "  run unguarded, in a fresh shell, on the owner's go\n"
-          "  open: question source (O29)")
+    numbers = ebooks(figure_id)
+    present = sum(rdf_path(figure_id, n).is_file() for n in numbers)
+    own = HORIZONS / "probe_questions" / "figures" / figure_id
+    gdq = f"python -m scripts.generate_domain_questions --set figures --figure {figure_id}"
+
+    def offline(path):
+        return "done" if path.is_file() else "absent: run it now"
+    print(f"plan for step 12, {figure_id}: questions from the figure's own domains (O50); "
+          "nothing called\n"
+          f"  catalogue records present: {present} of {len(numbers)}\n"
+          f"  python -m scripts.domain_strata --build --figure {figure_id}   "
+          f"# offline; {offline(own / 'strata.json')}\n"
+          f"  {gdq} --split   # offline; {offline(own / 'split.json')}\n"
+          f"  {gdq} --all   # 3 live calls, one per stratum\n"
+          f"  {gdq} --assemble   # offline: one question per stratum\n"
+          f"  python -m scripts.horizon_coverage_probe {figure_id}   # 12 live calls\n"
+          "  total live calls: 15\n"
+          "  run unguarded, in a fresh shell, on the owner's go")
     return 0
 
 
@@ -429,6 +443,20 @@ def selftest() -> int:
         failures += _case("item 5 STOPs naming john_stuart_mill, mill, automation.water_mill",
                           "STOP" in _line(lines, 5) and hit in lines,
                           [ln for ln in lines if ln.startswith("5 ") or "stem '" in ln])
+
+    print("(h) probe with no questions file: the plan", flush=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = _copy(tmp)
+        (copy / "horizons" / "probe_questions" / "aristotle.json").unlink()
+        code, lines = _stage(copy, ["aristotle", "probe"], unset)
+        commands = ("generate_domain_questions --set figures --figure aristotle --all",
+                    "generate_domain_questions --set figures --figure aristotle --assemble",
+                    "horizon_coverage_probe aristotle")
+        failures += _case("prints 15 live calls and the three commands", code == 0
+                          and "  total live calls: 15" in lines
+                          and all(any(c in ln for ln in lines) for c in commands)
+                          and not any("open: question source" in ln for ln in lines),
+                          [ln for ln in lines if "Redirects" not in ln])
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1

@@ -3136,6 +3136,44 @@ clones.
   leaves the Detective blind to the noun before 1895: the fix's cost. *Rejected:* exceptions in
   Mill's profile (a rule's property recorded as one figure's fact, repeated for every later
   figure); re-dating senses outside a class round.
+- **O50 — Step 12's questions from the figure's own domains.** **RESOLVED 2026-12-09 (owner, on
+  the design chat's recommendation).** Step 12's blind generator sends the same request for every
+  figure, so its sets repeat (O29). From Mill on, a figure's probe draws its questions from its
+  own domains with round 3's machinery: the LCSH headings in Gutenberg's catalogue records of its
+  pinned eBooks (O43's rule, unchanged), three picked by the rule's seeded hash, one blind
+  builder call per heading (round 1's prompt, unchanged, three questions each), and one question
+  per heading into the probe, the one the seeded split rule (`bank_number`) names; the split's
+  "held out" number is, for a figure, the probe's question. So the probe keeps the earlier
+  figures' shape: three questions, 12 coverage calls. *Rejected:* the generator (repeats itself,
+  O29); the round 2 and round 3 banks (the only held-out test of whether class rounds
+  generalise, O34); all nine questions (triples calls and cost, and breaks comparability with
+  the eight earlier probes). *Code:* `domain_strata --build|--check --figure <id>` writes
+  `horizons/probe_questions/figures/<id>/strata.json` once (stratum ids `FIG-<id>-1..3`, no SF
+  stratum); `generate_domain_questions --set figures --figure <id>` splits and generates there,
+  and `--assemble` (no calls) writes `<id>.json` once from the three stratum files and the split;
+  the runbook's `probe` stage prints that plan, 3 + 12 = 15 live calls. *A latent fault Mill's
+  commit left:* round 3's `domain_strata.build()` took every built figure from the roster, so with
+  Mill built its `--check` reported DIFFERS (seen before the fix) and `--fetch` would have fetched
+  Mill's records under round 3's name. Fixed with `ROUND3_FIGURES`, the eight ids in its
+  `strata.json`'s order, used by round 3's fetch, build and check; `--check --sf` with the SF
+  record round 3 used (`e2eafb83…`, found on the machine) reports identical. *A second, found on
+  the way:* `generate_domain_questions` selftest case 2 required every label in a strata file to
+  be unique, and had been red against committed data since `8820bfb`: round 3's "Political
+  science" (Plato, Aristotle), O43's known duplicate across figures. Narrowed to what the rule
+  guarantees (ids unique; labels unique within each figure's strata and within the SF stratum; no
+  digits), so the selftest is green and a duplicate within one figure still fails. *Shown
+  offline (Mill):* six catalogue records present; 9 LCSH headings, one dropped ("Mill, John
+  Stuart, 1806-1873", a date), 7 candidates, none an undated personal name; selected
+  "Philosophers -- England", "Socialism" and "Women's rights" (strata `e80ea68b…`); split
+  `416f0ae7…`, banks 1, 2, 2. Selftests green: `domain_strata` (one figure's strata written once;
+  round 3's build ignores a ninth built figure), `generate_domain_questions` (`--assemble` picks
+  the split's numbers in stratum order, refuses an existing target and a missing stratum file),
+  `runbook` (h, `probe` prints 15 calls and the three commands). *Mutations:* M1, round 3's build
+  back to the roster: `--check` DIFFERS and the ninth-figure case fails; M2, question 1 from every
+  stratum: the assemble case fails; M3, `--assemble` overwriting: the refusal case fails; M4, the
+  SF stratum added to `--figure`: the figure case fails and `--check --figure` DIFFERS; M5, two
+  strata of one figure given one label in a toy file: case 2 fails, "repeated within FIG-toy".
+  Each restored by hash. *Not yet shown:* the live stage (3 + 12 calls).
 
 ---
 

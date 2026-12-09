@@ -6,6 +6,9 @@ Gutenberg's own catalogue records of each built figure's pinned eBooks.
     python -m scripts.domain_strata --build --sf <id.loc.gov JSON for sh85118629>
                                                     # no network, no model: writes strata.json
     python -m scripts.domain_strata --check --sf <same file>   # rebuild in memory; exit 1 on a diff
+    python -m scripts.domain_strata --build --figure <id>   # one figure's own strata (O50);
+                                                    # write-once, no SF stratum
+    python -m scripts.domain_strata --check --figure <id>   # rebuild in memory; exit 1 on a diff
     python -m scripts.domain_strata --selftest      # offline cases on toy records
 
 The rule, fixed (owner, 2026-12-08) before any record was fetched:
@@ -28,8 +31,11 @@ The rule, fixed (owner, 2026-12-08) before any record was fetched:
   6. One stratum that is no figure's: the LCSH heading "Science fiction" (sh85118629), its label
      checked against the authority record given with --sf, whose SHA-256 is kept.
 
-Writes horizons/probe_questions/domains/strata.json. Records are read from
-corpora/<figure>/data/rdf/ (gitignored, like the texts). No question is generated here.
+Writes horizons/probe_questions/domains/strata.json, for ROUND3_FIGURES only: round 3 was built
+from those eight, so a figure built later never changes it. --figure applies the same rule to one
+built figure and writes horizons/probe_questions/figures/<id>/strata.json, its step-12 probe
+strata (Decisions O50). Records are read from corpora/<figure>/data/rdf/ (gitignored, like the
+texts). No question is generated here.
 """
 
 import argparse
@@ -47,6 +53,11 @@ from host.cast import load_roster
 ROOT = Path(__file__).resolve().parent.parent
 CORPORA = ROOT / "corpora"
 OUT = ROOT / "horizons" / "probe_questions" / "domains" / "strata.json"
+FIGURES_DIR = ROOT / "horizons" / "probe_questions" / "figures"
+# Round 3's figures, in its strata.json's order: its fetch, build and check read these, never the
+# roster, so a ninth built figure cannot change round 3 (O50).
+ROUND3_FIGURES = ("marcus_aurelius", "plato", "frederick_douglass", "charles_darwin", "sun_tzu",
+                  "william_shakespeare", "carl_jung", "aristotle")
 HOST = "gutenberg.pglaf.org::gutenberg-epub"
 PER_FIGURE = 3
 SF_ID, SF_LABEL = "sh85118629", "Science fiction"
@@ -75,6 +86,10 @@ NS = {"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "dcterms": "http://p
       "dcam": "http://purl.org/dc/dcam/"}
 LCSH = "http://purl.org/dc/terms/LCSH"
 RULE = __doc__[__doc__.index("The rule"):__doc__.index("Writes horizons")]
+
+
+class Refused(Exception):
+    pass
 
 
 def ebooks(figure_id: str) -> list[int]:
@@ -167,17 +182,23 @@ def sf_stratum(sf_json: Path) -> dict:
             "record_sha256": hashlib.sha256(data).hexdigest()}
 
 
+def records_for(figure_id: str) -> dict[int, bytes]:
+    """The figure's catalogue records, {eBook number: bytes}, in fetch.sh order."""
+    records = {}
+    for n in ebooks(figure_id):
+        path = rdf_path(figure_id, n)
+        if not path.exists():
+            raise FileNotFoundError(f"{path}: fetch the catalogue record first (K14)")
+        records[n] = path.read_bytes()
+    return records
+
+
 def build(sf_json: Path, figures: list[str] | None = None) -> dict:
-    figures = figures or [f.figure_id for f in load_roster() if f.corpus == "built"]
+    """Round 3's strata: ROUND3_FIGURES unless a list is given, never the roster."""
+    figures = figures or list(ROUND3_FIGURES)
     per_figure, strata = [], []
     for figure_id in figures:
-        records = {}
-        for n in ebooks(figure_id):
-            path = rdf_path(figure_id, n)
-            if not path.exists():
-                raise FileNotFoundError(f"{path}: run --fetch first")
-            records[n] = path.read_bytes()
-        result = figure_strata(figure_id, records)
+        result = figure_strata(figure_id, records_for(figure_id))
         per_figure.append(result)
         for i, label in enumerate(result["selected"], 1):
             strata.append({"stratum": f"DOM-{figure_id}-{i}", "label": label,
@@ -187,12 +208,42 @@ def build(sf_json: Path, figures: list[str] | None = None) -> dict:
             "strata": strata}
 
 
+def figure_doc(figure_id: str, records: dict[int, bytes]) -> dict:
+    """One figure's own strata (O50): figure_strata unchanged, stratum ids FIG-<id>-1..3, no SF
+    stratum; round 3's shape."""
+    result = figure_strata(figure_id, records)
+    strata = [{"stratum": f"FIG-{figure_id}-{i}", "label": label,
+               "source": f"Project Gutenberg catalogue, LCSH, {figure_id}"}
+              for i, label in enumerate(result["selected"], 1)]
+    return {"schema_version": "1", "rule": RULE.strip(), "per_figure": [result], "strata": strata}
+
+
+def figure_out(figure_id: str, root: Path = FIGURES_DIR) -> Path:
+    return Path(root) / figure_id / "strata.json"
+
+
+def write_figure(doc: dict, path: Path) -> bytes:
+    """Write once: refuse an existing file."""
+    if Path(path).exists():
+        raise Refused(f"{path.name} for {doc['per_figure'][0]['figure']} already exists; "
+                      "figure strata are write-once (use --check)")
+    data = dump(doc)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_bytes(data)
+    return data
+
+
+def built_figure(figure_id: str):
+    if figure_id not in [f.figure_id for f in load_roster() if f.corpus == "built"]:
+        raise Refused(f"{figure_id} is not a built figure in host/roster.json")
+
+
 def dump(doc: dict) -> bytes:
     return (json.dumps(doc, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
 def fetch() -> int:
-    for figure in [f.figure_id for f in load_roster() if f.corpus == "built"]:
+    for figure in ROUND3_FIGURES:
         for n in ebooks(figure):
             path = rdf_path(figure, n)
             if path.exists():
@@ -256,6 +307,36 @@ def selftest() -> int:
             case("a wrong SF record refused", False)
         except ValueError:
             case("a wrong SF record refused", True)
+    toy = {1: record((LCSH, "Ethics"), (LCSH, "Revenge"), (LCSH, "Justice"), (LCSH, "Courage"))}
+    with tempfile.TemporaryDirectory() as tmp:
+        doc = figure_doc("toy", toy)
+        path = figure_out("toy", Path(tmp))
+        write_figure(doc, path)
+        written = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            write_figure(figure_doc("toy", toy), path)
+            refused = False
+        except Refused:
+            refused = True
+        case("--figure: one figure's strata, FIG ids, no SF; a second write refused",
+             [f["figure"] for f in written["per_figure"]] == ["toy"]
+             and [s["stratum"] for s in written["strata"]] == ["FIG-toy-1", "FIG-toy-2", "FIG-toy-3"]
+             and set(written) == {"schema_version", "rule", "per_figure", "strata"}
+             and refused and path.read_bytes() == dump(doc))
+        good = Path(tmp) / "sf.json"
+        good.write_text(f'[{{"@id": "http://id.loc.gov/authorities/subjects/{SF_ID}", '
+                        f'"prefLabel": "{SF_LABEL}"}}]')
+        module = sys.modules[__name__]
+        saved = module.load_roster, module.records_for
+        ninth = [type("F", (), {"figure_id": f, "corpus": "built"})()
+                 for f in (*ROUND3_FIGURES, "ninth_figure")]
+        module.load_roster = lambda *_, **__: ninth
+        module.records_for = lambda figure_id: toy
+        try:
+            got = [f["figure"] for f in build(good)["per_figure"]]
+        finally:
+            module.load_roster, module.records_for = saved
+        case("round 3's build ignores a ninth built figure", got == list(ROUND3_FIGURES))
     print(f"{len(fails)} failed" if fails else "selftest: all passed")
     return 1 if fails else 0
 
@@ -266,11 +347,30 @@ def main():
     for flag in ("--fetch", "--build", "--check", "--selftest"):
         mode.add_argument(flag, action="store_true")
     parser.add_argument("--sf", type=Path)
+    parser.add_argument("--figure", help="one built figure's own strata (O50); with --build or "
+                                         "--check, without --sf")
     args = parser.parse_args()
     if args.fetch:
         sys.exit(fetch())
     if args.selftest:
         sys.exit(selftest())
+    if args.figure:
+        if args.sf is not None or not (args.build or args.check):
+            parser.error("--figure goes with --build or --check, and takes no --sf")
+        try:
+            built_figure(args.figure)
+            fig_doc = figure_doc(args.figure, records_for(args.figure))
+            path = figure_out(args.figure)
+            if args.check:
+                same = path.exists() and path.read_bytes() == dump(fig_doc)
+                print("check: identical" if same else "check: DIFFERS")
+                sys.exit(0 if same else 1)
+            doc = write_figure(fig_doc, path)
+        except Refused as error:
+            print(f"REFUSED: {error}")
+            sys.exit(1)
+        report(json.loads(doc), path, doc)
+        sys.exit(0)
     if args.sf is None:
         parser.error("--build and --check need --sf")
     doc = dump(build(args.sf))
@@ -280,17 +380,21 @@ def main():
         sys.exit(0 if same else 1)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_bytes(doc)
-    built = json.loads(doc)
+    report(json.loads(doc), OUT, doc)
+    sys.exit(0)
+
+
+def report(built: dict, path: Path, doc: bytes):
     for f in built["per_figure"]:
         print(f"{f['figure']:<20} {len(f['lcsh'])} LCSH · {len(f['dropped'])} dropped · "
               f"{len(f['candidates'])} candidates · selected {f['selected']}"
               + (f" · shortfall {f['shortfall']}" if f["shortfall"] else ""))
+        print(f"    lcsh {f['lcsh']}")
         for d in f["dropped"]:
             print(f"    dropped {d['heading']!r}: {d['reason']}")
         print(f"    candidates {f['candidates']}")
-    print(f"strata {len(built['strata'])} · {OUT.relative_to(ROOT)} "
+    print(f"strata {len(built['strata'])} · {path.relative_to(ROOT)} "
           f"sha256 {hashlib.sha256(doc).hexdigest()}")
-    sys.exit(0)
 
 
 if __name__ == "__main__":

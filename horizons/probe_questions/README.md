@@ -18,5 +18,13 @@ lineages they test.
 Write-once: the generator refuses to overwrite an existing file. Never edited, never curated, and
 never reused as test questions.
 
+From Mill on (Decisions O50), a figure's questions come from its own domains instead:
+`figures/<figure_id>/` holds its `strata.json` (three LCSH headings from the catalogue records of
+its pinned eBooks, by round 3's rule, `scripts/domain_strata.py --build --figure`), its
+`split.json`, and one file of three blind questions per stratum
+(`scripts/generate_domain_questions.py --set figures --figure <figure_id>`). `--assemble`, with
+no calls, takes from each stratum the question the split names and writes `<figure_id>.json`
+here, once, its `source` naming the stratum files and the split by SHA-256.
+
 `marcus_aurelius.json` is historical: the Phase 3 questions in hand, chosen by the owner, moved
 here verbatim. It predates the generator.
