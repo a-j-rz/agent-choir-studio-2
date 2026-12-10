@@ -1775,6 +1775,7 @@ IDENTITY_STEMS = {
     "john_stuart_mill": {"john", "mill", "stuart"},
     "mary_wollstonecraft": {"mari", "wollstonecraft"},
     "jane_austen": {"austen", "jane"},
+    "david_hume": {"david", "hume"},
 }
 
 

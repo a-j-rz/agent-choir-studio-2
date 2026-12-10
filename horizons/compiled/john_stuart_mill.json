@@ -942,6 +942,18 @@
     },
     {
       "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "civic",
+        "associ"
+      ],
+      "terms": [
+        "civic associations"
+      ]
+    },
+    {
+      "lineages": [
         "rights"
       ],
       "stems": [
@@ -3242,17 +3254,6 @@
     },
     {
       "lineages": [
-        "infrastructure"
-      ],
-      "stems": [
-        "omnibus"
-      ],
-      "terms": [
-        "omnibus"
-      ]
-    },
-    {
-      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -5258,11 +5259,22 @@
       ],
       "stems": [
         "voluntari",
-        "associ"
+        "organis"
       ],
       "terms": [
-        "voluntary association",
-        "voluntary associations"
+        "voluntary organisations"
+      ]
+    },
+    {
+      "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "voluntari",
+        "organiz"
+      ],
+      "terms": [
+        "voluntary organizations"
       ]
     },
     {
@@ -7460,14 +7472,12 @@
       "lineages": [
         "energy_supply"
       ],
-      "spellings": [
-        "electricity"
-      ],
       "stems": [
-        "electr"
+        "electr",
+        "suppli"
       ],
       "terms": [
-        "electricity"
+        "electricity supply"
       ]
     },
     {
@@ -9486,6 +9496,18 @@
       ],
       "terms": [
         "macroeconomics"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "main",
+        "electr"
+      ],
+      "terms": [
+        "mains electricity"
       ]
     },
     {
@@ -13557,7 +13579,7 @@
     "ecumenical movement",
     "elasticity of demand",
     "electric-vehicle charging",
-    "electricity",
+    "electricity supply",
     "email",
     "emergency fund",
     "emergency management",
@@ -13740,6 +13762,7 @@
     "loss and damage",
     "machine learning",
     "macroeconomics",
+    "mains electricity",
     "malware",
     "maristan",
     "market power",
@@ -15715,7 +15738,8 @@
           ],
           "sense_id": "energy_supply.utility",
           "terms": [
-            "electricity",
+            "electricity supply",
+            "mains electricity",
             "energy bill",
             "energy prices",
             "fossil fuels"
@@ -19244,5 +19268,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "406b71a988eb4ed6dc8bf15925d7b061055353e900a686cf9b2266ba0cfe7d21"
+  "sources_sha256": "504f99aaec6b2031f495cebb028799a55e1f4962c39d1f9cc509b37fd83dc36f"
 }

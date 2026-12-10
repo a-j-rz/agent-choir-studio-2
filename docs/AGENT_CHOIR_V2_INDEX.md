@@ -120,7 +120,7 @@ flowchart TD
 
 ## Status
 
-*As of 2026-12-08, during Phase 9.* V2 started greenfield. **Phase 0 is complete:** the repository
+*As of 2026-12-10, during Phase 9.* V2 started greenfield. **Phase 0 is complete:** the repository
 stands up with identity hygiene verified before commit one, a FastAPI skeleton streams
 events to a vanilla page, and a live spike has proven the model → tool → model loop on
 `gpt-6-luna` through the Responses API. Its findings are recorded in the Build Plan.
@@ -159,8 +159,8 @@ sense coloured by tradition, any figure's horizon drawn on choice. The first eig
 found three faults in our code, each fixed, a cast that followed the Host's rating of each
 figure's Manifest, and a tree still thin on everyday life (O38–O39); the cast call now sees what
 one search of each corpus returns for the question (O40). A third class round, by the figures'
-own domains, with a religion addendum, grew the tree to 146 lineages (O42–O45); figure 9, John
-Stuart Mill, is next, built as the pilot of a per-figure runbook (O46).
+own domains, with a religion addendum, grew the tree to 146 lineages (O42–O45); figures 9 to 12
+(Mill, Wollstonecraft, Austen and Hume) followed, through a per-figure runbook (O46–O54).
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

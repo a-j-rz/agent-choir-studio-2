@@ -78,6 +78,11 @@
       "summary": "Public opinion, formed in a free press, is a power governments must answer to.",
       "available_in": [
         {
+          "tradition": "european-early-modern",
+          "from": 1741,
+          "precision": "exact"
+        },
+        {
           "tradition": "european-modern",
           "from": 1784,
           "precision": "exact"
@@ -95,6 +100,10 @@
       ],
       "hazards": [],
       "sources": [
+        {
+          "citation": "David Hume, Essays, Moral and Political (1741), 'Of the Liberty of the Press' and 'Of the First Principles of Government'",
+          "note": "public opinion as a check on government, and a free press as its instrument, argued in 1741; dated from Hume (figure 12, owner 2026-12-10); Necker kept for the european-modern date."
+        },
         {
           "citation": "Necker, De l'administration des finances de la France (1784); Macaulay on the 'fourth estate' (1828)",
           "note": "public opinion; the press."

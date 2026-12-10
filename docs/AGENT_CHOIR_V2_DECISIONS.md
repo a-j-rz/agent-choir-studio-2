@@ -3308,6 +3308,64 @@ clones.
   block, each tagged `KIND_TARGET_PHASE_STAGE_notes`, one string used as heading, first line and
   filename (owner, 2026-12-10: the tag must work as a filename). Recorded in New Figure §3 and
   `CLAUDE.md`.
+- **O54 — Figure 12, David Hume.** **RESOLVED 2026-12-10 (owner; the design chat's
+  recommendations unless noted).** *Choice:* the design chat's (Choir & Corpus, 10: Evidence):
+  English, clean Gutenberg editions, and a figure whose own work dates senses in the tree
+  (`habit.custom`, 1739, his *Treatise*). The first figure built under the working protocol
+  (O53). *Corpus (C12):* the *Treatise* (4705, with his Appendix; no Abstract), both
+  *Enquiries* (9662, Selby-Bigge's second edition, 1902; 4320, a 1912 reprint of 1777, which
+  lacks "A Dialogue" and prints his italics as capitals, kept as printed, PENDING), the
+  *Dialogues* (4583) and the *Political Discourses* (59792, the Scott Library, ed. W. B.
+  Robertson). *Rejected:* adding the *Essays* selection (36120; two essays duplicate 59792);
+  trimming the *Treatise*; dropping 59792. *After the inventory (owner):* *My Own Life* (1776)
+  kept as his, from inside Robertson's introduction; Robertson's introduction and Adam Smith's
+  letter stripped; "Of Political Society" in 59792 stripped as a duplicate of the second
+  *Enquiry*'s Section IV (word-sequence ratio 0.9856). *Reading rule (owner):* "Your writings
+  span 1739 to 1776, … Words you quote from others are not your view": the *Dialogues*' three
+  speakers, and his 1777 Advertisement asking that the *Enquiries* alone be taken as his
+  philosophical sentiments. *Rejected:* the *Dialogues* clause only; no rule. Stop 1 had asked
+  no reading-rule question; New Figure now asks it more widely. *Mid-build (owner, in Tab
+  BUILD):* three bracketed translations after Latin verse in the *Treatise* stripped as
+  `editor_insertion`; an unbracketed inline note in the *Dialogues* ("Dr. Clarke") stripped;
+  the editor's dateline and `⁂` paragraph go with his introduction; inside notes, the notes
+  rule wins. Every note stripped (owner's rule); Selby-Bigge's paragraph numbers (1–132) and
+  index stripped. 163 units, PENDING 19, all mechanical; 1,882 chunks at 340 words (16/221/
+  311/340); token gate max 474 of 512, no sweep; 422,465 words. Unit dates are first
+  publication; the posthumous pieces carry their writing dates. *Verification (Tab VERIFY,
+  three passes):* the first failed one item, six words of a note ("form the coherence of our
+  perceptions.]") that the transcriber printed inside his sentence, which the brief had called
+  a mechanical bracket defect to keep; stripped (owner). The second ran the old and new recipes
+  side by side (only those words changed) and found the new caveat's section wrong (Sect. II;
+  it is Sect. V), carried from the first report; corrected. The third passed. *Profile:*
+  horizon 1776, `european-modern`; blind-verified, 31 claims with one sealed, salted plant
+  ("professor of moral philosophy at Glasgow from 1752"), caught; its corrections folded in.
+  *Tree:* `public_opinion_and_media.public_opinion` gains `european-early-modern` from 1741 (his
+  *Essays, Moral and Political*: "Of the Liberty of the Press", "Of the First Principles of
+  Government"), Necker kept for 1784; proved by mutation (reverted, it reads beyond). *Gate:*
+  four hits in his text, settled (owner): "omnibus" (Latin) removed from
+  `infrastructure.railway`; `energy_supply.utility` re-termed from "electricity" (Philo's
+  phenomenon) to "electricity supply", "mains electricity";
+  `voluntary_associations.civil_associations` re-termed from "voluntary association(s)" (his
+  1748 social-contract phrase); "deflation", a transcriber's error for "definition" in his
+  text, which is never edited: **a gate exception**. `horizons/gate_exceptions.json` names one
+  figure, chunk, matched surface, terms and reason per entry; the gate reports the hit
+  `excepted`; the term stays a breach term for every figure; block hits are never excepted; a
+  stale or ambiguous entry fails the gate (selftest section 7; three mutations by the builder,
+  one by the verifier). *Rejected:* re-terming "deflation" to phrases (bare "deflation" would
+  go undetected for every figure); stripping the word. Gate 0 hits on all twelve, one
+  excepted. *Pins:* his `IDENTITY_STEMS` entry; the pack-cite fixture; no B prompt moved.
+  *Window:* confirmed by the owner; five misfits recorded for class round 4,
+  `interest_on_loans`' missing lawful-interest sense first (`horizons/lineages/README.md`).
+  *Probe:* strata Conduct of life; Knowledge, Theory of; Political science (`FORM_HEADINGS`
+  unchanged: his headings name no form or genre of his books); 15 calls, $0.0076
+  (`traces/20261210T161526Z-7089`, `…161552Z-5bff`); 45 terms: 7 mapped beyond, 14 near, 24
+  unmapped, none his own. Both theory-of-knowledge answers had no breach hit and every term
+  unmapped: the tree has no lineage for the testing of knowledge, his own domain. *Found and
+  banked:* the horizon_gate selftest's Darwin "programmable" case has failed since `9a92f09`
+  (a spelled term); duplicate exception entries would overstate the excepted count; the
+  runbook's gate line shows no excepted count. *Process:* the probe's split was written by Tab
+  BUILD while Tab VERIFY ran (caught by the verifier from timestamps; its content current):
+  blocks now name the step they wait for.
 
 ---
 

@@ -16,6 +16,14 @@ The own-era block (Phase 9): condition B hands the figure a block built from its
 then horizon_block) and runs the same matcher on it; a hit there is a `block` hit, reported apart
 from the chunk hits, with the sense whose label or summary carries it. Without this, a bad label
 is found only when a condition-B turn refuses to start.
+
+Exceptions (figure 12, owner 2026-12-10 (Decisions O54)): horizons/gate_exceptions.json lists known
+self-collisions the author's text cannot lose, such as a transcriber's error never edited out. Each
+entry names one figure, one chunk, one matched surface (compared case-insensitively), the hit's
+terms and a reason; the hit it names is reported as `excepted`, not counted. Nothing else is hidden:
+the term stays a breach term for every figure, block hits are never excepted, and an entry that
+matches no hit (stale) or more than one (ambiguous) fails its figure, as does, under --all, an entry
+for a figure that is not built. An absent file means no exceptions; a malformed one fails the gate.
 """
 
 import argparse
@@ -23,12 +31,15 @@ import copy
 import json
 from pathlib import Path
 import sys
+import tempfile
 
 from choir import figure_turn, oracle
 from epistemic import horizon
 from host.cast import load_roster
 
 ROOT = horizon.HORIZONS_DIR.parent
+EXCEPTIONS = horizon.HORIZONS_DIR / "gate_exceptions.json"
+EXCEPTION_KEYS = {"figure_id", "chunk_id", "matched_surface", "terms", "reason", "decided"}
 
 
 # The label that slipped past every build-time check (Phase 9): "programmable" shares the stem
@@ -39,6 +50,10 @@ OLD_ENGINE_LABEL = "A programmable calculating engine"
 # "invisible hand", Hamlet's "statists". Spelled terms and a re-term cleared them (O18).
 SHAKESPEARE_BEFORE = [("ws-hamlet-020-002", "statists"), ("ws-king_henry_v-013-002", "ai"),
                       ("ws-macbeth-013-002", "invisible hand")]
+
+
+# Hume's one excepted hit (Decisions O54): a transcriber's "deflation" for "definition".
+HUME_DEFLATION = "dh-treatise-b1-p2-s04-017"
 
 
 class GateError(Exception):
@@ -77,6 +92,45 @@ def find_hits(chunks, compiled) -> list[dict]:
     return sorted(hits, key=lambda h: (h["chunk_id"], h["start_token"]))
 
 
+def load_exceptions(path: Path = EXCEPTIONS) -> list[dict]:
+    """The committed gate exceptions, validated; [] if the file is absent."""
+    if not path.is_file():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise GateError(f"{path.name} is not valid JSON: {error}")
+    if not isinstance(data, dict) or data.get("schema_version") != "1" \
+            or not isinstance(data.get("exceptions"), list):
+        raise GateError(f"{path.name} needs schema_version \"1\" and an exceptions list")
+    roster = {f.figure_id for f in load_roster()}
+    for i, entry in enumerate(data["exceptions"]):
+        keys = set(entry) if isinstance(entry, dict) else set()
+        if keys != EXCEPTION_KEYS:
+            raise GateError(f"{path.name} entry {i}: keys must be exactly {sorted(EXCEPTION_KEYS)}, "
+                            f"got {sorted(keys)}")
+        if entry["figure_id"] not in roster:
+            raise GateError(f"{path.name} entry {i}: {entry['figure_id']!r} is not a roster figure")
+    return data["exceptions"]
+
+
+def partition(figure_id, hits, exceptions) -> tuple[list, list, list]:
+    """(hits, excepted, problems): each of the figure's entries must except exactly one hit, the
+    one with its chunk_id, its surface (case-insensitively) and its terms."""
+    excepted, problems = [], []
+    for entry in (e for e in exceptions if e["figure_id"] == figure_id):
+        matched = [h for h in hits if h["chunk_id"] == entry["chunk_id"]
+                   and h["matched_surface"].lower() == entry["matched_surface"].lower()
+                   and h["terms"] == entry["terms"]]
+        if len(matched) == 1:
+            excepted.append((matched[0], entry))
+        else:
+            kind = "stale: it matches no hit" if not matched else f"ambiguous: it matches {len(matched)} hits"
+            problems.append(f"gate exception {entry['chunk_id']} {entry['matched_surface']!r} is {kind}")
+    rest = [h for h in hits if not any(h is m for m, _ in excepted)]
+    return rest, excepted, problems
+
+
 def find_block_hits(figure_id, compiled) -> list[dict]:
     """Every breach in the figure's condition-B block, built as fill_prompt builds it. Each hit
     names the available senses whose label or summary carries its stems on its own
@@ -108,9 +162,22 @@ def gate(figure_id, compiled=None, path=None) -> dict:
             "block_hits": find_block_hits(figure_id, compiled)}
 
 
-def run(figure_ids, paths=None) -> int:
-    """Gate each figure in sorted order and print the result; 1 if any figure failed or hit."""
+def run(figure_ids, paths=None, exceptions=None, every=False) -> int:
+    """Gate each figure in sorted order and print the result; 1 if any figure failed or hit.
+    exceptions overrides the committed file (selftest only); every is --all: then an entry for a
+    figure that is not built fails too."""
+    try:
+        exceptions = load_exceptions() if exceptions is None else exceptions
+    except GateError as error:
+        print(f"gate_exceptions: FAILED — {error}")
+        return 1
     failed = False
+    if every:
+        for entry in exceptions:
+            if entry["figure_id"] not in figure_ids:
+                print(f"{entry['figure_id']}: FAILED — gate exception {entry['chunk_id']} "
+                      f"{entry['matched_surface']!r} names a figure that is not built")
+                failed = True
     for figure_id in sorted(figure_ids):
         try:
             result = gate(figure_id, path=(paths or {}).get(figure_id))
@@ -118,16 +185,23 @@ def run(figure_ids, paths=None) -> int:
             print(f"{figure_id}: FAILED — {error}")
             failed = True
             continue
+        hits, excepted, problems = partition(figure_id, result["hits"], exceptions)
         print(f"{figure_id}: {result['chunks']} chunks, {result['breach_sequences']} breach stem "
-              f"sequences, {len(result['hits'])} hits, {len(result['block_hits'])} block hits")
-        for h in result["hits"]:
+              f"sequences, {len(hits)} hits, {len(result['block_hits'])} block hits, "
+              f"{len(excepted)} excepted")
+        for h in hits:
             print(f"  {h['chunk_id']}  {h['matched_surface']!r}  stems {'+'.join(h['stems'])}  "
                   f"terms {h['terms']}  lineages {h['lineages']}")
+        for h, entry in excepted:
+            print(f"  excepted  {h['chunk_id']}  {h['matched_surface']!r}  terms {h['terms']}  "
+                  f"— {entry['reason']}")
+        for problem in problems:
+            print(f"  FAILED — {problem}")
         for h in result["block_hits"]:
             carried = ", ".join(f"{s} ({f})" for s, f in h["carried_by"]) or "spans two lines"
             print(f"  block  {h['matched_surface']!r}  stems {'+'.join(h['stems'])}  "
                   f"terms {h['terms']}  lineages {h['lineages']}  in {carried}")
-        failed = failed or bool(result["hits"]) or bool(result["block_hits"])
+        failed = failed or bool(hits) or bool(result["block_hits"]) or bool(problems)
     return 1 if failed else 0
 
 
@@ -224,6 +298,50 @@ def selftest() -> int:
     got = gate("william_shakespeare")["hits"]
     check("as committed: 0 hits", got == [], f"{len(got)} hits")
 
+    print("\n7 · gate exceptions (Decisions O54), on synthetic overrides of the committed file")
+    hume = load_compiled("david_hume")
+    raw = gate("david_hume", compiled=hume)["hits"]
+    committed = load_exceptions()
+    hits, excepted, problems = partition("david_hume", raw, committed)
+    check("(a) david_hume as committed: 0 hits, 1 excepted, the deflation entry",
+          hits == [] and problems == [] and [(h["chunk_id"], h["matched_surface"]) for h, _ in excepted]
+          == [(HUME_DEFLATION, "deflation")], f"{len(hits)} hits, {len(excepted)} excepted, {problems}")
+    check("(a) run exits 0", run(["david_hume"]) == 0)
+    hits, excepted, _ = partition("david_hume", raw, [])
+    check("(b) with no exceptions: exactly one hit, the deflation one",
+          [(h["chunk_id"], h["matched_surface"]) for h in hits] == [(HUME_DEFLATION, "deflation")],
+          f"{[(h['chunk_id'], h['matched_surface']) for h in hits]}")
+    check("(b) run exits 1", run(["david_hume"], exceptions=[]) == 1)
+    stale = [dict(committed[0], chunk_id="dh-treatise-b1-p2-s04-016")]
+    hits, excepted, problems = partition("david_hume", raw, stale)
+    check("(c) a wrong chunk_id: stale, and the real hit counts",
+          len(problems) == 1 and "stale" in problems[0] and excepted == []
+          and [h["chunk_id"] for h in hits] == [HUME_DEFLATION], f"{problems}")
+    check("(c) run exits 1", run(["david_hume"], exceptions=stale) == 1)
+    # (d) Inject a breach term 'right line', which the deflation chunk prints more than once, and
+    # an entry for it in that chunk: one entry, several hits, so ambiguous.
+    injected = copy.deepcopy(hume)
+    injected["breach_stems"].append({"stems": list(horizon.term_stems("right line")),
+                                     "terms": ["right line"], "lineages": ["test"]})
+    raw_d = gate("david_hume", compiled=injected)["hits"]
+    in_chunk = [h for h in raw_d if h["chunk_id"] == HUME_DEFLATION and h["terms"] == ["right line"]]
+    entry = dict(committed[0], matched_surface="right line", terms=["right line"])
+    _, excepted, problems = partition("david_hume", raw_d, [entry])
+    check("(d) a term with several hits in one chunk: ambiguous",
+          len(in_chunk) >= 2 and len(problems) == 1 and "ambiguous" in problems[0] and excepted == [],
+          f"{len(in_chunk)} hits of 'right line' in {HUME_DEFLATION}; {problems}")
+    with tempfile.TemporaryDirectory() as tmp:
+        bad = Path(tmp) / "gate_exceptions.json"
+        bad.write_text(json.dumps({"schema_version": "1",
+                                   "exceptions": [dict(committed[0], note="extra")]}), encoding="utf-8")
+        try:
+            load_exceptions(bad)
+            error = None
+        except GateError as e:
+            error = str(e)
+        check("(e) an entry with an extra key fails validation", error is not None and "keys" in error,
+              f"{error}")
+
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({len(failures)})")
     return 0 if not failures else 1
 
@@ -237,7 +355,7 @@ def main():
     if args.selftest:
         sys.exit(selftest())
     if args.all:
-        sys.exit(run(built_figures()))
+        sys.exit(run(built_figures(), every=True))
     if not args.figure_id:
         parser.error("give a figure_id, --all or --selftest")
     sys.exit(run([args.figure_id]))

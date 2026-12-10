@@ -1,0 +1,1262 @@
+{
+  "schema_version": 1,
+  "figure_id": "david_hume",
+  "author": "David Hume",
+  "included_works": [
+    "An Enquiry concerning the Principles of Morals",
+    "Dialogues concerning Natural Religion",
+    "A Treatise of Human Nature",
+    "An Enquiry concerning Human Understanding",
+    "Political Discourses (Scott Library, ed. W. B. Robertson): eighteen essays and My Own Life"
+  ],
+  "period": "Works of 1739–1776; the Dialogues and My Own Life published posthumously (1779, 1777)",
+  "genre": "Philosophy: a treatise, two enquiries, dialogues and essays; a short autobiography",
+  "audience_context": "Philosophical treatises and essays for an educated general readership; the Dialogues written for posthumous publication.",
+  "authorship_status": "His own English. Quotations embedded in his prose are retained. Every note is excluded, his and the editors'. Robertson's introduction, Adam Smith's letter, Selby-Bigge's paragraph numbers and index, the Scott Library's list of authorities and advertisements, and the transcribers' notes are excluded as not his. My Own Life is kept as his.",
+  "prompt_edition": "in the original English",
+  "reading_rule": "Your writings span 1739 to 1776, and each passage carries its date. You recast the Treatise in the two Enquiries and, in your last Advertisement, asked that the later pieces alone be taken as your philosophical sentiments: where the Treatise and an Enquiry differ, say so and name each. The Dialogues are a conversation among Cleanthes, Philo and Demea, and no speaker simply speaks for you: name who speaks any line you draw on, and say when a reading is interpretive. Words you quote from others are not your view.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation; Hume wrote in English."
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/4320/pg4320.txt",
+      "gutenberg_number": 4320,
+      "edition": "a 1912 reprint of the edition of 1777, as the file states it",
+      "sha256": "646232ad2733b7fa7d7aa282cd7fc46fc3e83ff4e662ffcfa42cd71ab8b25c46",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/4583/pg4583.txt",
+      "gutenberg_number": 4583,
+      "edition": "not stated in the Gutenberg file",
+      "sha256": "a6e4592ad61467f6e2722207bb07450aca8e81835e67d07401ac47026f36af42",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/4705/pg4705.txt",
+      "gutenberg_number": 4705,
+      "edition": "not stated in the Gutenberg file",
+      "sha256": "9ff6a457b5b72d6e32e6159c2a6b2bf830efa914b213630fac2bbaaaf045b979",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/9662/pg9662.txt",
+      "gutenberg_number": 9662,
+      "edition": "ed. L. A. Selby-Bigge, second edition, 1902, reprinted from the posthumous edition of 1777, as the file states it",
+      "sha256": "647459bc720d0fe09f85ac17b8d7edc2557ff89ba4467151407a4d48228be2cb",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/59792/pg59792.txt",
+      "gutenberg_number": 59792,
+      "edition": "The Scott Library, ed. William Bell Robertson (Walter Scott Publishing Co.); the file states no year of publication, and dates the editor's introduction May 1906",
+      "sha256": "8566dfd8643b6fea046ea7a431273d5f02d74bcb5c89be12dabcd75016c349aa",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; the posthumous pieces (the 1777 Advertisement, My Own Life, the Dialogues) carry their writing dates in the locator note.",
+    "units": [
+      {
+        "unit_id": "morals-advertisement",
+        "date": "1777",
+        "date_precision": "year",
+        "date_label": "1777",
+        "basis": "First published 1777, posthumously; written 1775."
+      },
+      {
+        "unit_id": "morals-s01",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s02-p1",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s02-p2",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s03-p1",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s03-p2",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s04",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s05-p1",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s05-p2",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s06-p1",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s06-p2",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s07",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s08",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s09-p1",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-s09-p2",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-app1",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-app2",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-app3",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "morals-app4",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "First publication, 1751; this text the edition of 1777."
+      },
+      {
+        "unit_id": "dialogues-pamphilus",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt01",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt02",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt03",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt04",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt05",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt06",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt07",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt08",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt09",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt10",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt11",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "dialogues-pt12",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Published posthumously, 1779; written from about 1751, revised 1776."
+      },
+      {
+        "unit_id": "treatise-advertisement",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-introduction",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p1-s01",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p1-s02",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p1-s03",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p1-s04",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p1-s05",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p1-s06",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p1-s07",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p2-s01",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p2-s02",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p2-s03",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p2-s04",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p2-s05",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p2-s06",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s01",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s02",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s03",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s04",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s05",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s06",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s07",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s08",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s09",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s10",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s11",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s12",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s13",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s14",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s15",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p3-s16",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p4-s01",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p4-s02",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p4-s03",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p4-s04",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p4-s05",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p4-s06",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b1-p4-s07",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s01",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s02",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s03",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s04",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s05",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s06",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s07",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s08",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s09",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s10",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s11",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p1-s12",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s01",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s02",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s03",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s04",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s05",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s06",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s07",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s08",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s09",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s10",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s11",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p2-s12",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p3-s01",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p3-s02",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p3-s03",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p3-s04",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p3-s05",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p3-s06",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p3-s07",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p3-s08",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p3-s09",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b2-p3-s10",
+        "date": "1739",
+        "date_precision": "year",
+        "date_label": "1739",
+        "basis": "First publication, January 1739 (Books I and II)."
+      },
+      {
+        "unit_id": "treatise-b3-p1-s01",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p1-s02",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s01",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s02",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s03",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s04",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s05",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s06",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s07",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s08",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s09",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s10",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s11",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p2-s12",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p3-s01",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p3-s02",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p3-s03",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p3-s04",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p3-s05",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-b3-p3-s06",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "treatise-appendix",
+        "date": "1740",
+        "date_precision": "year",
+        "date_label": "1740",
+        "basis": "First publication, November 1740 (Book III, with the Appendix)."
+      },
+      {
+        "unit_id": "understanding-s01",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s02",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s03",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s04-p1",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s04-p2",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s05-p1",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s05-p2",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s06",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s07-p1",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s07-p2",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s08-p1",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s08-p2",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s09",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s10-p1",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s10-p2",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s11",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s12-p1",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s12-p2",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "understanding-s12-p3",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First published 1748 as Philosophical Essays concerning Human Understanding; this text the edition of 1777."
+      },
+      {
+        "unit_id": "discourses-my-own-life",
+        "date": "1777",
+        "date_precision": "year",
+        "date_label": "1777",
+        "basis": "Published 1777, posthumously; written April 1776."
+      },
+      {
+        "unit_id": "discourses-commerce",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-refinement",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752), as \"Of Luxury\"; retitled 1760."
+      },
+      {
+        "unit_id": "discourses-money",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-interest",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-balance-of-trade",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-jealousy-of-trade",
+        "date": "1758",
+        "date_precision": "year",
+        "date_label": "1758",
+        "basis": "First publication in Essays and Treatises on Several Subjects (1758)."
+      },
+      {
+        "unit_id": "discourses-balance-of-power",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-taxes",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-public-credit",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-remarkable-customs",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-populousness",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-original-contract",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First publication in Three Essays, Moral and Political (1748)."
+      },
+      {
+        "unit_id": "discourses-passive-obedience",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "First publication in Three Essays, Moral and Political (1748)."
+      },
+      {
+        "unit_id": "discourses-coalition-of-parties",
+        "date": "1758",
+        "date_precision": "year",
+        "date_label": "1758",
+        "basis": "First publication in Essays and Treatises on Several Subjects (1758)."
+      },
+      {
+        "unit_id": "discourses-protestant-succession",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-perfect-commonwealth",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "First publication in Political Discourses (1752)."
+      },
+      {
+        "unit_id": "discourses-politics-a-science",
+        "date": "1741",
+        "date_precision": "year",
+        "date_label": "1741",
+        "basis": "First publication in Essays, Moral and Political (1741)."
+      },
+      {
+        "unit_id": "discourses-first-principles",
+        "date": "1741",
+        "date_precision": "year",
+        "date_label": "1741",
+        "basis": "First publication in Essays, Moral and Political (1741)."
+      }
+    ]
+  },
+  "locators": "A Treatise of Human Nature (1739–40), Bk. <ROMAN>, Pt. <ROMAN>, Sect. <ROMAN>, or Advertisement, Introduction, Appendix; An Enquiry concerning Human Understanding (1748), Sect. <ROMAN> or Sect. <ROMAN>, Pt. <ROMAN>; An Enquiry concerning the Principles of Morals (1751), Sect. <ROMAN>, Sect. <ROMAN>, Pt. <ROMAN> or App. <ROMAN>, and Advertisement (1777) (written 1775; posthumous); Dialogues concerning Natural Religion (1779), Pamphilus to Hermippus or Pt. <n> (written from about 1751, revised 1776; posthumous); <essay title> (<year of first publication>), e.g. Of Money (1752); My Own Life (1777) (written April 1776; posthumous).",
+  "exclusions": [
+    "morals: envelope: 2 spans",
+    "morals: transcriber_note: 2 spans",
+    "morals: front_matter: 4 spans",
+    "morals: chapter_heading: 27 spans",
+    "morals: note_body: 78 spans",
+    "dialogues: envelope: 2 spans",
+    "dialogues: front_matter: 1 spans",
+    "dialogues: chapter_heading: 13 spans",
+    "dialogues: note_body: 11 spans",
+    "dialogues: note_marker: 1 spans",
+    "treatise: envelope: 2 spans",
+    "treatise: front_matter: 1 spans",
+    "treatise: chapter_heading: 106 spans",
+    "treatise: note_marker: 85 spans",
+    "treatise: note_body: 87 spans",
+    "treatise: editor_insertion: 3 spans",
+    "understanding: envelope: 2 spans",
+    "understanding: front_matter: 2 spans",
+    "understanding: chapter_heading: 37 spans",
+    "understanding: edition_numbering: 132 spans",
+    "understanding: note_marker: 33 spans",
+    "understanding: note_body: 34 spans",
+    "discourses: envelope: 2 spans",
+    "discourses: transcriber_note: 4 spans",
+    "discourses: front_matter: 3 spans",
+    "discourses: editor_introduction: 2 spans",
+    "discourses: chapter_heading: 19 spans",
+    "discourses: note_heading: 16 spans",
+    "discourses: note_body: 117 spans",
+    "discourses: note_marker: 108 spans",
+    "discourses: duplicate: 1 spans",
+    "discourses: terminal_matter: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "4320 lacks 'A Dialogue', which the edition of 1777 prints after the second Enquiry; the Gutenberg file's contents list only the four Appendices.",
+    "4320 prints his italics as CAPITALS (the transcriber's rendering); kept as printed, PENDING.",
+    "4705's Appendix is short (about 2,700 words), and the file has no Abstract. Whether the file prints the Appendix whole or has placed some of its insertions in the text is UNCONFIRMED.",
+    "59792's 'Of Political Society' is Section IV of the second Enquiry; held once, in 4320 (difflib ratio 0.9856 on normalised words, notes and markers removed).",
+    "Every note is excluded, marker and body, his and the editors': in 4705 and 9662 numbered markers with indented bodies (labels restart in each Part of the Treatise); in 4320 and 4583 notes printed inline as bracketed spans; in 59792 endnotes 1–117 with their NOTES/NOTE headings, each marker preceded by a zero-width space that goes with it. Lines inside notes go with them, including \"PHILOSOPHICAL RHAPSODY.\" and the Latin quotations in capitals in 4705's notes (owner, 2026-12-10).",
+    "Notes the source prints irregularly: in 4705 the note to \"mistake the one for the other\" (Bk. I, Pt. IV, Sect. II) has no label and is stripped as found by shape; body [2] of Bk. III, Pt. I has no marker in the source and prints its first paragraph twice (PENDING); in 4320 the note opening \"[Footnote: The only solution, which Plato\" is never closed and ends with its paragraph (PENDING), a boundary the duplicate copy in 59792 confirms; in 4583 the note \"Dr. Clarke\" is printed inline after an empty marker [] (both stripped, PENDING).",
+    "Editorial insertions stripped (owner, 2026-12-10): in 4705 the three bracketed English translations after Latin verse in his text (the Latin stays); in 59792 the introduction's dateline \"May 1906\" and the editor's ⁂ paragraph after Smith's letter, with the editor_introduction.",
+    "In 4705, Bk. I, Pt. IV, Sect. V, the transcriber printed the tail of note [11] ('form the coherence of our perceptions.]') inside his sentence; stripped as note_body (owner, 2026-12-10).",
+    "In 59792 the transcriber records inserting two quotation marks in Of the Populousness of Ancient Nations to balance quotations; kept as printed.",
+    "In 4320 two notes printed as their own paragraph in mid-sentence leave a paragraph break inside the sentence (the Author's Advertisement, and App. IV); the words are unchanged.",
+    "Section, Part, Book and essay headings are stripped as chapter_heading and carried in unit titles and locators; Selby-Bigge's paragraph numbers 1–132 are stripped (edition_numbering); the paragraphs stay.",
+    "Authorised exact exceptions: pg4320 [Footnote: The only solution, which Plato gives to all the -> note_body; pg4583 []Dr. Clarke -> note_marker; pg4583 Dr. Clarke, \"may be conceived -> note_body; pg4705     This reasoning, it must be confest, is somewhat abstruse -> note_body; pg4705 [2] One might think it were entirely superfluous to prove this -> note_body; pg4705 form the\ncoherence of our perceptions.] -> note_body; pg4705 [And, among the tamer beasts, -> editor_insertion; pg4705 [Spurns the dank -> editor_insertion; pg4705 [As a bird, watching over her fledgelings -> editor_insertion; pg59792 OF POLITICAL SOCIETY.\n\n\nHad every man -> duplicate; pg59792 _May_ 1906. -> editor_introduction; pg59792 ⁂ “It is a usual fallacy,” says Hume -> editor_introduction."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

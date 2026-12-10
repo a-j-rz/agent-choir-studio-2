@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-david_hume-1.json sha256 a1fe5c8ae8fdb741994fb76105b9c5b0c1e48ee086674ac5933b7a5f1c127855; FIG-david_hume-2.json sha256 f381a50dbd3f4ab740ea607b92a9fbc79a6124bdca1f9eb4828e5528bceeadf1; FIG-david_hume-3.json sha256 1531018cd2c396e0636cf1bbff31d878bd35c94bdc5818cc9cdf2c7e8ff5c26f; split.json sha256 f26950f0d46fcbb35e8329097284ac9e1f7de4f0049512d7283eeb976c7b2a36",
+  "questions": [
+    "What responsibilities do ordinary people have when the technologies they rely on can harm others or deepen inequality?",
+    "How can I tell whether a deeply held belief is knowledge rather than a convincing story I tell myself?",
+    "What reforms could make democratic institutions more responsive to people who feel excluded from political decision-making?"
+  ]
+}

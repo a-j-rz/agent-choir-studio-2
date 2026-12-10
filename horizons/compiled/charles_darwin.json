@@ -967,6 +967,18 @@
     },
     {
       "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "civic",
+        "associ"
+      ],
+      "terms": [
+        "civic associations"
+      ]
+    },
+    {
+      "lineages": [
         "rights"
       ],
       "stems": [
@@ -1544,14 +1556,12 @@
       "lineages": [
         "energy_supply"
       ],
-      "spellings": [
-        "electricity"
-      ],
       "stems": [
-        "electr"
+        "electr",
+        "suppli"
       ],
       "terms": [
-        "electricity"
+        "electricity supply"
       ]
     },
     {
@@ -2839,6 +2849,18 @@
     },
     {
       "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "main",
+        "electr"
+      ],
+      "terms": [
+        "mains electricity"
+      ]
+    },
+    {
+      "lineages": [
         "democratic_representation"
       ],
       "stems": [
@@ -3385,17 +3407,6 @@
       ],
       "terms": [
         "ombudsman"
-      ]
-    },
-    {
-      "lineages": [
-        "infrastructure"
-      ],
-      "stems": [
-        "omnibus"
-      ],
-      "terms": [
-        "omnibus"
       ]
     },
     {
@@ -5462,11 +5473,22 @@
       ],
       "stems": [
         "voluntari",
-        "associ"
+        "organis"
       ],
       "terms": [
-        "voluntary association",
-        "voluntary associations"
+        "voluntary organisations"
+      ]
+    },
+    {
+      "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "voluntari",
+        "organiz"
+      ],
+      "terms": [
+        "voluntary organizations"
       ]
     },
     {
@@ -19125,5 +19147,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "c48fb84100f7eed980a53c109fa7cb3b8d9d324f8e3c5681aaafb5fa95ddabd2"
+  "sources_sha256": "c1a6f1700dbcd0682cbc3fbb71de5d9503c192ababf95419abba78fff662bf4a"
 }

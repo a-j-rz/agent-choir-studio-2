@@ -26,7 +26,8 @@
       ],
       "prerequisites": [],
       "terms": [
-        "electricity",
+        "electricity supply",
+        "mains electricity",
         "energy bill",
         "energy prices",
         "fossil fuels"
@@ -42,10 +43,7 @@
           "note": "First commercial central power station."
         }
       ],
-      "confidence": "high",
-      "spelled_terms": [
-        "electricity"
-      ]
+      "confidence": "high"
     },
     {
       "sense_id": "energy_supply.grid",

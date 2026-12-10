@@ -1330,6 +1330,18 @@
     },
     {
       "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "civic",
+        "associ"
+      ],
+      "terms": [
+        "civic associations"
+      ]
+    },
+    {
+      "lineages": [
         "rights"
       ],
       "stems": [
@@ -2406,14 +2418,12 @@
       "lineages": [
         "energy_supply"
       ],
-      "spellings": [
-        "electricity"
-      ],
       "stems": [
-        "electr"
+        "electr",
+        "suppli"
       ],
       "terms": [
-        "electricity"
+        "electricity supply"
       ]
     },
     {
@@ -4480,6 +4490,18 @@
     },
     {
       "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "main",
+        "electr"
+      ],
+      "terms": [
+        "mains electricity"
+      ]
+    },
+    {
+      "lineages": [
         "democratic_representation"
       ],
       "stems": [
@@ -5383,17 +5405,6 @@
       ],
       "terms": [
         "ombudsman"
-      ]
-    },
-    {
-      "lineages": [
-        "infrastructure"
-      ],
-      "stems": [
-        "omnibus"
-      ],
-      "terms": [
-        "omnibus"
       ]
     },
     {
@@ -8837,11 +8848,22 @@
       ],
       "stems": [
         "voluntari",
-        "associ"
+        "organis"
       ],
       "terms": [
-        "voluntary association",
-        "voluntary associations"
+        "voluntary organisations"
+      ]
+    },
+    {
+      "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "voluntari",
+        "organiz"
+      ],
+      "terms": [
+        "voluntary organizations"
       ]
     },
     {
@@ -17475,5 +17497,5 @@
   ],
   "oracle_epoch": "An educated person in Switzerland around 1961.",
   "schema_version": "3",
-  "sources_sha256": "bfc98032c9d21fafeb9f189c176c12fbc4d4722f1c1fead36ad77df3b5ddf3d7"
+  "sources_sha256": "797e1564826cf5135165a4bcaf4e25651b9fa4a39273655dacb5799b407b4ad7"
 }

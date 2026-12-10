@@ -4825,6 +4825,18 @@
     },
     {
       "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "civic",
+        "associ"
+      ],
+      "terms": [
+        "civic associations"
+      ]
+    },
+    {
+      "lineages": [
         "rights"
       ],
       "stems": [
@@ -6137,14 +6149,12 @@
       "lineages": [
         "energy_supply"
       ],
-      "spellings": [
-        "electricity"
-      ],
       "stems": [
-        "electr"
+        "electr",
+        "suppli"
       ],
       "terms": [
-        "electricity"
+        "electricity supply"
       ]
     },
     {
@@ -8542,6 +8552,18 @@
     },
     {
       "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "main",
+        "electr"
+      ],
+      "terms": [
+        "mains electricity"
+      ]
+    },
+    {
+      "lineages": [
         "cyber_security"
       ],
       "stems": [
@@ -9381,17 +9403,6 @@
       ],
       "terms": [
         "old-age pension"
-      ]
-    },
-    {
-      "lineages": [
-        "infrastructure"
-      ],
-      "stems": [
-        "omnibus"
-      ],
-      "terms": [
-        "omnibus"
       ]
     },
     {
@@ -13011,11 +13022,22 @@
       ],
       "stems": [
         "voluntari",
-        "associ"
+        "organis"
       ],
       "terms": [
-        "voluntary association",
-        "voluntary associations"
+        "voluntary organisations"
+      ]
+    },
+    {
+      "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "voluntari",
+        "organiz"
+      ],
+      "terms": [
+        "voluntary organizations"
       ]
     },
     {
@@ -13478,6 +13500,7 @@
     "chromosome theory",
     "circular economy",
     "citizens' assembly",
+    "civic associations",
     "civil rights act",
     "civil rights movement",
     "clean energy",
@@ -13596,7 +13619,7 @@
     "ecumenical movement",
     "elasticity of demand",
     "electric-vehicle charging",
-    "electricity",
+    "electricity supply",
     "elementary education act",
     "email",
     "emancipation of the slaves",
@@ -13814,6 +13837,7 @@
     "machine learning",
     "machinery question",
     "macroeconomics",
+    "mains electricity",
     "malware",
     "manhood suffrage",
     "marginal utility",
@@ -13887,7 +13911,6 @@
     "nutrition benefits",
     "occupational safety",
     "old-age pension",
-    "omnibus",
     "online",
     "online harms",
     "online marketplace",
@@ -14219,8 +14242,8 @@
     "vitamin",
     "vitamins",
     "vocational guidance",
-    "voluntary association",
-    "voluntary associations",
+    "voluntary organisations",
+    "voluntary organizations",
     "voluntary sector",
     "wage insurance",
     "walkability",
@@ -16145,7 +16168,8 @@
           ],
           "sense_id": "energy_supply.utility",
           "terms": [
-            "electricity",
+            "electricity supply",
+            "mains electricity",
             "energy bill",
             "energy prices",
             "fossil fuels"
@@ -17078,7 +17102,6 @@
           "terms": [
             "railway",
             "railways",
-            "omnibus",
             "public transport",
             "public transportation"
           ]
@@ -19882,8 +19905,9 @@
           ],
           "sense_id": "voluntary_associations.civil_associations",
           "terms": [
-            "voluntary association",
-            "voluntary associations"
+            "voluntary organisations",
+            "voluntary organizations",
+            "civic associations"
           ]
         },
         {
@@ -20210,5 +20234,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the late eighteenth century.",
   "schema_version": "3",
-  "sources_sha256": "2ff2bc77515512bcb12fabd8d573026fa38986f01bf4529bc29150d967de482b"
+  "sources_sha256": "6434bab07fa110609c8bed7d8f59d5405f146ab7be2ea43950d606595724d2e3"
 }

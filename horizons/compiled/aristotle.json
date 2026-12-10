@@ -2811,6 +2811,18 @@
     },
     {
       "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "civic",
+        "associ"
+      ],
+      "terms": [
+        "civic associations"
+      ]
+    },
+    {
+      "lineages": [
         "rights"
       ],
       "stems": [
@@ -4380,14 +4392,12 @@
       "lineages": [
         "energy_supply"
       ],
-      "spellings": [
-        "electricity"
-      ],
       "stems": [
-        "electr"
+        "electr",
+        "suppli"
       ],
       "terms": [
-        "electricity"
+        "electricity supply"
       ]
     },
     {
@@ -7327,6 +7337,18 @@
     },
     {
       "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "main",
+        "electr"
+      ],
+      "terms": [
+        "mains electricity"
+      ]
+    },
+    {
+      "lineages": [
         "cyber_security"
       ],
       "stems": [
@@ -8364,17 +8386,6 @@
       ],
       "terms": [
         "ombudsman"
-      ]
-    },
-    {
-      "lineages": [
-        "infrastructure"
-      ],
-      "stems": [
-        "omnibus"
-      ],
-      "terms": [
-        "omnibus"
       ]
     },
     {
@@ -12972,11 +12983,22 @@
       ],
       "stems": [
         "voluntari",
-        "associ"
+        "organis"
       ],
       "terms": [
-        "voluntary association",
-        "voluntary associations"
+        "voluntary organisations"
+      ]
+    },
+    {
+      "lineages": [
+        "voluntary_associations"
+      ],
+      "stems": [
+        "voluntari",
+        "organiz"
+      ],
+      "terms": [
+        "voluntary organizations"
       ]
     },
     {
@@ -13524,6 +13546,7 @@
     "circular economy",
     "circular flow",
     "citizens' assembly",
+    "civic associations",
     "civil liberties",
     "civil rights act",
     "civil rights movement",
@@ -13665,7 +13688,7 @@
     "edict of milan",
     "elasticity of demand",
     "electric-vehicle charging",
-    "electricity",
+    "electricity supply",
     "elementary education act",
     "email",
     "emancipation of the slaves",
@@ -13933,6 +13956,7 @@
     "madhouse",
     "magna carta",
     "mahometan",
+    "mains electricity",
     "malware",
     "manhood suffrage",
     "marginal utility",
@@ -14026,7 +14050,6 @@
     "occupational safety",
     "old-age pension",
     "ombudsman",
-    "omnibus",
     "online",
     "online harms",
     "online marketplace",
@@ -14446,8 +14469,8 @@
     "vitamin",
     "vitamins",
     "vocational guidance",
-    "voluntary association",
-    "voluntary associations",
+    "voluntary organisations",
+    "voluntary organizations",
     "voluntary sector",
     "voyage to the moon",
     "wage insurance",
@@ -16761,7 +16784,8 @@
           ],
           "sense_id": "energy_supply.utility",
           "terms": [
-            "electricity",
+            "electricity supply",
+            "mains electricity",
             "energy bill",
             "energy prices",
             "fossil fuels"
@@ -17854,7 +17878,6 @@
           "terms": [
             "railway",
             "railways",
-            "omnibus",
             "public transport",
             "public transportation"
           ]
@@ -21432,8 +21455,9 @@
           ],
           "sense_id": "voluntary_associations.civil_associations",
           "terms": [
-            "voluntary association",
-            "voluntary associations"
+            "voluntary organisations",
+            "voluntary organizations",
+            "civic associations"
           ]
         },
         {
@@ -21795,5 +21819,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the late fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "32afdb745224c95b8a95d3de8086c6a244055e091b9c6cfaf7c7b78e3556f6b2"
+  "sources_sha256": "8e1c76b06fd81f5411a5d02f09679ef8253521f1604cf44cf1068ccb8b867e7d"
 }

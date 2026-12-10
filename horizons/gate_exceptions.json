@@ -1,0 +1,15 @@
+{
+  "schema_version": "1",
+  "exceptions": [
+    {
+      "figure_id": "david_hume",
+      "chunk_id": "dh-treatise-b1-p2-s04-017",
+      "matched_surface": "deflation",
+      "terms": [
+        "deflation"
+      ],
+      "reason": "A transcriber's error for 'definition' in the Treatise, Bk. I, Pt. II, Sect. IV ('than a just deflation of it'); the same file prints 'definition' elsewhere. The author's text is never edited, so the word stays in his corpus.",
+      "decided": "owner, 2026-12-10 (figure 12)"
+    }
+  ]
+}

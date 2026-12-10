@@ -1110,7 +1110,10 @@ to 1792; the gate's five hits settled) and Austen (2,147 chunks at 310 words, th
 ceiling; one re-term), each to its window and its probe; the probes measured two missing
 lineages, women's rights and social class. Recipes now written by Claude Code and verified by a
 second tab. The working protocol (O53): named tabs, one `_tmp/` folder, explicit-path commit
-scripts and tagged instructions. Next: figure 12, David Hume.
+scripts and tagged instructions. Figure 12, David Hume, the first built under it (O54): 1,882
+chunks; one sense redated to 1741 from his own essays, three re-terms and the first gate
+exception; his probe found no lineage for the testing of knowledge, his own domain. Next: class
+round 4, then the remaining twelve figures in pairs, Confucius and Saint Paul first.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

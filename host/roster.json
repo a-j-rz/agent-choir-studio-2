@@ -77,6 +77,13 @@
       "handle": "Character",
       "primary_contribution": "Social perception, status, self-deception, relationships",
       "corpus": "built"
+    },
+    {
+      "figure_id": "david_hume",
+      "name": "David Hume",
+      "handle": "Evidence",
+      "primary_contribution": "Evidence, causation, scepticism, human nature",
+      "corpus": "built"
     }
   ]
 }

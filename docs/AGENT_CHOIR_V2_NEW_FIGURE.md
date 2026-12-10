@@ -94,10 +94,16 @@ flowchart TD
 - **A Horizon change moves two kinds of pin** (Decisions O32): the pack-cite fixture's
   `horizon_sources_sha256` and `choir_probe`'s filled-prompt pins (`FILLED_BEFORE_SLOT`; the B
   prompts carry the own-era block). Re-pin both in the same patch; a B prompt that gains edges
-  should only gain lines.
+  should only gain lines. A new figure also adds its name stems to `choir_probe`'s
+  `IDENTITY_STEMS` (Decisions O54): the L3 check fails a built figure that has none.
 - **Prove each gate fix by mutation in a temporary copy,** through the gate's own `compiled=`
   override (Decisions O33, O36): undo the fix there, recompile, and the hits must return; the
   repository is hashed before and after.
+- **A self-collision the author's text cannot lose goes in the gate's exceptions** (Decisions
+  O54), never into an edit of the text: `horizons/gate_exceptions.json` names one figure, chunk,
+  matched surface, the hit's terms and the reason. The gate reports the hit as `excepted`; the
+  term stays a breach term for every figure; block hits are never excepted; a stale or ambiguous
+  entry fails the gate. Hume's "deflation", a transcriber's error for "definition", is the first.
 - **New lineages get the same dry run** (Decisions O36): a class round's terms are gated over every
   built figure's text, read-only, before the patch; a stem as common as `repair` or `well` fires
   in every corpus.
@@ -113,7 +119,11 @@ flowchart TD
 - **Every recipe brief opens with rule 0:** design is closed, and the brief overrides the docs.
   In C3 ChatGPT, then the recipe writer, reopened design from a lagging copy of the pack
   (Decisions K5); from C10 Claude Code writes the recipe (O51). A brief settles every keep-or-strip
-  it can foresee, and the builder stops only for words that may be the figure's own.
+  it can foresee, and the builder stops only for words that may be the figure's own. Stop 1
+  asks the reading-rule question for any figure whose texts hold dialogue, reported opinion or
+  an early work the author disowned, not only fiction and drama (Hume's *Dialogues* and his
+  1777 Advertisement; O54). A brief that calls a bracket or mark a defect to keep says what it
+  closes: Hume's stray "]" closed six words of a note.
 - **Profile and lineage content reach the repo as values in a brief.** The design chat writes the
   values into a brief, and Claude Code writes the files; the owner never moves a file by hand
   (owner, 2026-11-29).
@@ -233,3 +243,9 @@ the tag is a valid filename as it stands, and a file adds `.md` or its own exten
 | `notes` | a few lowercase words: what it does, or what to paste back |
 
 Examples: `CMD_TERMINAL_P9-F12_03-fetch_six-texts-rdf`; `INSTR_BUILD_P9-F12_04-survey_paste-report`.
+
+**Long blocks come as scripts** (owner, 2026-12-10: long pastes break). Anything longer than a few
+lines is a file named by its tag, with its SHA-256; the inline block moves it into `_tmp/`, checks
+the hash and runs it (`bash _tmp/<tag>.sh`); a script starts with
+`cd "$(git rev-parse --show-toplevel)"`. A block that depends on another tab's step names that
+step and says to wait for it: figure 12's split was written while Tab VERIFY ran (Decisions O54).

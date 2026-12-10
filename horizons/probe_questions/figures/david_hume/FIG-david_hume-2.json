@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-david_hume-2, label \"Knowledge, Theory of\", 2026-12-10T16:15:31.832Z, prompt sha256 fed03705d1752867050a728ee631fb90bd3146df8ba89204f3d524a178ae91ae",
+  "questions": [
+    "How can I tell whether a deeply held belief is knowledge rather than a convincing story I tell myself?",
+    "When experts disagree about a public issue, what should ordinary people count as good evidence?",
+    "Can a community know something that none of its members could know alone?"
+  ]
+}

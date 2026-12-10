@@ -493,3 +493,58 @@ beyond, none her own.
   question with no period vocabulary to catch: a cost of the method, as the Locke question was of
   Mill's biography heading.
 - **A near match that is only a stem:** "professionalism" to continuing professional development.
+
+## Hume's gate (figure 12; Decisions O54)
+
+The runbook gate found 4 hits in his text, each settled by the owner (2026-12-10):
+
+- "Omnibus" in the *Dialogues*, Pt. 5: Latin ("for all") in a quotation of Lucretius. "omnibus"
+  removed from `infrastructure.railway`, which keeps "railway(s)" and "public transport(ation)".
+- "electricity" in the *Dialogues*, Pt. 8 (Philo): the physical phenomenon, a word of the 1640s.
+  `energy_supply.utility` (electricity as a supplied commodity, 1882) re-termed "electricity
+  supply", "mains electricity"; its spelling of "electricity" dropped.
+- "voluntary association" in "Of the Original Contract" (1748): the social contract ("mutual
+  agreement or voluntary association"). `voluntary_associations.civil_associations` (Tocqueville,
+  1840) re-termed "voluntary organisations", "voluntary organizations", "civic associations".
+- "deflation" in the *Treatise*, Bk. I, Pt. II, Sect. IV: a transcriber's error for "definition"
+  ("than a just deflation of it"; the file prints "definition" elsewhere). The author's text is
+  never edited, so the hit is listed in `horizons/gate_exceptions.json`: the gate reports it as
+  excepted, the term stays a breach term for every figure, and a stale or ambiguous entry fails
+  the gate.
+
+## Hume's window and probe (figure 12; Decisions O54): recorded, not seeded
+
+**Window** (confirmed by the owner with these recorded, for class round 4; the dates below are
+the design chat's, to be researched in the round):
+
+- **A missing sense:** `interest_on_loans` has none in `european-early-modern`. Lending at a
+  lawful rate (England from 1571; Locke, 1692; his own "Of Interest", 1752, in his corpus) is
+  absent, so for every `european-early-modern` and `european-modern` figure the edge is "Usury as
+  sin" (`latin-medieval`).
+- **Four senses dated after something he lived through:** `automation.factory` 1811, though
+  Arkwright's Cromford mill opened in 1771; `hospitality.restaurant_hotel` 1782, though Paris
+  restaurants date from the mid-1760s, when he lived there; `mutual_aid.friendly_society` 1793,
+  though friendly societies long predate that year's Act; `abolition_and_civil_rights.antislavery`
+  1787, though Quaker campaigning dates from the 1750s and the Somerset case from 1772.
+
+**Probe** (`traces/20261210T161552Z-5bff`; questions `traces/20261210T161526Z-7089`): headings
+Conduct of life; Knowledge, Theory of; Political science; 45 terms: 24 unmapped, 14 near, 7
+mapped beyond, none his own.
+
+- **A missing lineage in his own domain, the testing of knowledge:** both answers to the
+  theory-of-knowledge question had no breach hit and every term unmapped (falsifiability, risky
+  prediction, confirmation bias). The tree has `statistical_evidence` and `historical_method`
+  but nothing for induction, falsification or cognitive bias. With social class (Austen) and
+  women's rights (Wollstonecraft), a lineage candidate for class round 4.
+- **Electoral and civic machinery:** the democracy question's unmapped terms (proportional
+  representation, independent districting, voter suppression, public campaign finance, voter
+  registration, public consultation, devolution, advocacy organisations, independent complaint
+  and oversight bodies) sit beside `democratic_representation` and `deliberative_democracy`
+  with no sense for them.
+- **Re-term candidates:** "privacy settings" (`privacy.data_protection`); "meaningful human
+  appeal" (`algorithmic_decisions.automated`); "disability access"
+  (`accessibility_and_inclusion.disability_rights`); "healthcare"
+  (`health_care_systems.national_health`); "marginalized groups" and "economic insecurity" have
+  no home.
+- **A near match that is only a stem:** "public-interest groups" to a term of one of his
+  available senses ("interest").

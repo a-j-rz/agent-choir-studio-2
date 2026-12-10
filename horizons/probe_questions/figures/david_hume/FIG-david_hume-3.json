@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-david_hume-3, label \"Political science\", 2026-12-10T16:15:36.281Z, prompt sha256 0971719e494793f05caeef7e9a2037a43f60774174923675f67861651a142f02",
+  "questions": [
+    "How can I evaluate political candidates when their promises conflict with the interests of the communities they claim to represent?",
+    "What reforms could make democratic institutions more responsive to people who feel excluded from political decision-making?",
+    "How should governments balance national security with citizens’ privacy and civil liberties?"
+  ]
+}

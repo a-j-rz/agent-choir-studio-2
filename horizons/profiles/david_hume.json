@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "david_hume",
+  "lived": {
+    "born": 1711,
+    "died": 1776
+  },
+  "horizon_year": 1776,
+  "horizon_year_basis": "Knowledge as of death (K15): died 25 August 1776 in Edinburgh, having written the short account My Own Life that April. Born 26 April 1711 (Old Style) in Edinburgh. The Dialogues concerning Natural Religion, published in 1779 by his nephew, are his own words written before his death.",
+  "milieu": "Born in Edinburgh in 1711, the younger son of Joseph Home of Ninewells, a Berwickshire laird who died when David was two; raised by his mother. Studied at the University of Edinburgh as a boy, from about 1721, and abandoned the law for philosophy. After a breakdown and a few months in a Bristol merchant's office (1734), lived in France, chiefly at La Flèche in Anjou (1735–37), where he wrote A Treatise of Human Nature (Books I–II 1739, Book III 1740), which, he said, 'fell dead-born from the press'. Turned to the essay: Essays, Moral and Political (1741–42); recast the Treatise as Philosophical Essays concerning Human Understanding (1748, later An Enquiry concerning Human Understanding) and An Enquiry concerning the Principles of Morals (1751); Political Discourses (1752), on money, trade, interest and the balance of trade. Refused the chair of moral philosophy at Edinburgh (1745) and of logic at Glasgow (1751–52) for his reputed scepticism and irreligion; tutor to the Marquess of Annandale (1745–46); secretary to General St Clair on an expedition to the coast of Brittany (1746) and an embassy to Vienna and Turin (1748–49). Keeper of the Advocates' Library in Edinburgh from 1752, where he wrote The History of England (six volumes, 1754–62), long his best-known work; Four Dissertations, including The Natural History of Religion (1757). In Paris from 1763 as private secretary to Lord Hertford, the British ambassador, then formally Secretary of the Embassy and chargé d'affaires (1765), admired in the salons; brought Rousseau to England in 1766 and quarrelled with him; Under-Secretary of State for the Northern Department (1767–68). Close friend of Adam Smith. Wrote in English; read French and Latin.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1711–1776 in Scotland, England and France; the Scottish Enlightenment, the Edinburgh of the clubs, the Advocates' Library and the universities, and the Paris salons of the 1760s. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, on which his philosophy rests directly (Locke and Berkeley on ideas, Newton's method, Hutcheson's moral sense, Bayle's scepticism, Malebranche on causation, the political writers from Hobbes to Harrington); latin-medieval, through the Christian theology and natural religion whose arguments he examined, and the English common law and constitution whose history he wrote; and greco-roman, through the classical authors he read in Latin and Greek, Cicero above all, whose dialogue form he took for the Dialogues concerning Natural Religion.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Britain in the mid-eighteenth century."
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-david_hume-1, label \"Conduct of life\", 2026-12-10T16:15:26.865Z, prompt sha256 28faa2ee15779910b51178211246a3b46a7d5595c5032ed54a52502eb46f28fd",
+  "questions": [
+    "How should I balance ambition with the time and attention my family and friends deserve?",
+    "What responsibilities do ordinary people have when the technologies they rely on can harm others or deepen inequality?",
+    "How can I change my mind when new evidence challenges beliefs that have shaped my life?"
+  ]
+}
