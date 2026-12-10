@@ -25,6 +25,19 @@ evidence-bounded historical agents, topology effects and epistemic leakage. Not 
   anything in the brief you didn't do.
 - **"Done" means the trace shows it**, not that the code runs.
 
+## Tabs, scratch files and tags
+
+The owner runs named tabs (New Figure §3; Decisions O53). A prompt's first line is its tag,
+`KIND_TARGET_PHASE_STAGE_notes`; `TARGET` is the tab it is for.
+
+- **`BUILD`** writes only the files its brief names (one figure's), plus scratch.
+  **`VERIFY`** writes nothing tracked: only gitignored `data/` and `_tmp/`. **`LIVE`** makes the
+  live calls its brief allows and writes only its own outputs.
+- **Every scratch file goes in `_tmp/`** at the repository root (gitignored), named
+  `_tmp/<figure>-<purpose>.<ext>`: helper scripts, backups, logs, reports. Nowhere else.
+  Briefs arrive there, named by their tag.
+- **Never stage anything.** Commits are the owner's, from an explicit-path script.
+
 ## Hard constraints
 
 - **No agent frameworks** (LangChain, OpenAI Agents SDK, CrewAI, …), **no MCP for corpus

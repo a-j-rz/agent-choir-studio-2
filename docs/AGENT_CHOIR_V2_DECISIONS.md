@@ -3295,6 +3295,19 @@ clones.
   need-based aid, unpaid internships, skills-based hiring). The "First loves" question measured one
   or two terms a sample: a timeless heading gives a question with no period vocabulary to catch.
   Recorded, not seeded (`horizons/lineages/README.md`).
+- **O53 — The working protocol.** **RESOLVED 2026-12-09 (owner, 22:56); naming 2026-12-10
+  (owner).** Figures 10 and 11 went from choice to window fast, but most of their stops came
+  from shared tabs, loose files and unclear instructions. *Tabs:* three named Claude Code tabs,
+  BUILD, VERIFY and LIVE, and the owner's terminal, each with one job and its own write limits;
+  while LIVE runs, no other tab changes tracked files. *Rejected:* a git worktree for live
+  stages (no `.env`, none of the uncommitted strata and question files); this supersedes O52's
+  "from figure 12, live stages run in their own git worktree". *Files:* every temporary file in
+  a gitignored `_tmp/` at the repository root (`a58f82d`), cleared after every closing commit.
+  *Commits:* never `git add -A`; an explicit-path script from the design chat, run inside
+  `( … )`, that checks the identity and refuses anything unlisted. *Instructions:* one action per
+  block, each tagged `KIND_TARGET_PHASE_STAGE_notes`, one string used as heading, first line and
+  filename (owner, 2026-12-10: the tag must work as a filename). Recorded in New Figure §3 and
+  `CLAUDE.md`.
 
 ---
 

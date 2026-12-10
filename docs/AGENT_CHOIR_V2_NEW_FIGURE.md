@@ -1,7 +1,7 @@
 # Agent Choir Studio V2 — New Figure
 
-*How a figure goes from chosen to `built`: the procedure, in order, and the standard every corpus
-recipe meets. The corpus standard itself (what may enter a corpus) is Choir & Corpus §4; the
+*How a figure goes from chosen to `built`: the procedure, in order, the standard every corpus
+recipe meets, and the working protocol every step runs under (§3). The corpus standard itself (what may enter a corpus) is Choir & Corpus §4; the
 decisions behind the tools are Decisions K11.*
 
 ---
@@ -21,10 +21,10 @@ The true-delta principle was applied in C2 (Plato) and C3 (Douglass).
 
 | # | Step | Who | Kind |
 |---:|---|---|---|
-| 1 | Acquire and survey: `sh corpora/<figure_id>/fetch.sh`, then `python -m scripts.corpus_survey <figure_id>` | owner fetches by hand (K14); Claude Code runs the survey on the owner's machine; design chat reads it | mechanical |
+| 1 | Acquire and survey: `sh corpora/<figure_id>/fetch.sh`, then `python -m scripts.corpus_survey <figure_id>` | owner fetches by hand (K14); Tab BUILD runs the survey and an apparatus inventory on the owner's machine; design chat reads them | mechanical |
 | 2 | Design session | design chat with the owner | judgement: texts and voice (edition, translation, `prompt_edition`, `reading_rule`) |
-| 3 | Recipe on the kit (`corpus_kit/`) | Claude Code on the owner's machine, from one design-chat brief (O51) | mechanical |
-| 4 | Verify | a second Claude Code tab that did not build the recipe: rebuild from clean, every hash, the recipe read against the brief (O51); across machines, the portability phase's rebuild | confirmation: structure and defects |
+| 3 | Recipe on the kit (`corpus_kit/`) | Tab BUILD on the owner's machine, from one design-chat brief (O51) | mechanical |
+| 4 | Verify | Tab VERIFY, which did not build the recipe: rebuild from clean, every hash, the recipe read against the brief (O51); across machines, the portability phase's rebuild | confirmation: structure and defects |
 | 5 | Chunk | the recipe; verified as step 4 | mechanical |
 | 6 | Token gate, then the corpus commit: recipe, `fetch.sh`, `chunking.json`, Manifest, and the roster flip to `built` | Claude Code runs the gate and flips the roster; owner commits | mechanical |
 | 7 | Profile (horizon at death, K15; with no death year, the text's date, O13) | design chat drafts from sources; owner agrees | sourced fact |
@@ -32,7 +32,7 @@ The true-delta principle was applied in C2 (Plato) and C3 (Douglass).
 | 9 | Compile: `python -m scripts.compile_horizon <figure_id>`, then regenerate the senses map: `python -m scripts.senses_map` | Claude Code | mechanical |
 | 10 | Gate: `python -m scripts.horizon_gate --all` (each figure's chunks and its own-era block, O15) | Claude Code | mechanical |
 | 11 | Window confirmation: `python -m scripts.compile_horizon <figure_id> --window` | design chat with the owner | confirmation: window |
-| 12 | Probe (a measurement): one blind question per heading from the figure's own LCSH domains (O50), then the coverage probe | Claude Code; live calls only on the owner's go | mechanical |
+| 12 | Probe (a measurement): one blind question per heading from the figure's own LCSH domains (O50), then the coverage probe | Tab LIVE, with the tree quiet; live calls only on the owner's go | mechanical |
 
 ```mermaid
 flowchart TD
@@ -170,3 +170,66 @@ part covers recipe mechanics only.
 **One exception: Marcus.** His recipe predates the ledger and the conservation check and was not
 retrofitted, because doing so would be a corpus change. He uses the kit for the source and the
 chunker only, with no exclusions.
+
+---
+
+## 3. The working protocol
+
+**How work moves between the design chat, the owner and Claude Code** (Decisions O53). Figures
+10 and 11 were fast, but most of their stops came from shared tabs, loose files and unclear
+instructions.
+
+**Tabs.** Three named Claude Code tabs and the owner's terminal, each with one job:
+
+| Tab | Job | May write |
+|---|---|---|
+| **BUILD** | a figure's survey and inventory, its recipe (brief part A), then its Horizon (part B) | that figure's files; scratch in `_tmp/` |
+| **VERIFY** | independent checks, never by the tab that built what it checks | nothing tracked; gitignored `data/` and `_tmp/` only |
+| **LIVE** | live calls only | its own outputs only |
+| **Terminal** (the owner's) | fetching, moving files, commits | as each block says |
+
+- **While Tab LIVE runs, no other tab changes tracked files.** A recipe (part A, its own
+  `corpora/<figure_id>/` only) may run beside it; Horizon steps wait.
+- **Rejected: a git worktree for LIVE.** A worktree holds only committed files, so it has no
+  `.env` and none of the uncommitted strata or question files the live stage reads and writes.
+- A second figure in parallel gets its own BUILD tab and runs only part A beside the first.
+
+**Temporary files.** Every temporary file lives in `_tmp/` at the repository root, which is
+gitignored, and nowhere else: briefs, delivered files, Claude Code's helper scripts, backups and
+logs. Claude Code can't read `~/Downloads`, so every prompt names `_tmp/` for its scratch work.
+A file delivered from the design chat is named by its tag (below), e.g.
+`_tmp/BRIEF_BUILD_P9-F12_06-recipe_part-a.md`; Claude Code's own scratch files are
+`_tmp/<figure>-<purpose>.<ext>`, e.g. `_tmp/f12-inventory.py`. Every closing commit script
+clears it after the push: `rm -rf _tmp && mkdir _tmp`.
+
+**Commits.** Never `git add -A`. Every commit is a script from the design chat that:
+
+- runs inside `( … )`: a bare `set -e` pasted into an interactive shell closes the terminal at
+  the first error;
+- refuses to start unless the git identity is the noreply address and nothing is staged;
+- stages an explicit list of paths and prints what is staged;
+- refuses to commit if anything outside the list is staged, or anything under `_tmp/` or named
+  like a brief.
+
+A heredoc's terminator must stand alone at the start of its line: the stray "EOF" at the end of
+`abb3ded`'s message came from one that didn't register.
+
+**Instructions.** Each block is one action, followed by what to paste back; nothing important is
+left only in the prose around the blocks. Every block carries a tag, one string used as its
+heading, as its first line inside (a `#` comment in a command; the first line of a prompt or a
+brief) and, for a file, as its name:
+
+`KIND_TARGET_PHASE_STAGE_notes`
+
+Fields are joined by `_` and words inside a field by `-`; only letters, digits, `_` and `-`, so
+the tag is a valid filename as it stands, and a file adds `.md` or its own extension.
+
+| Field | Values |
+|---|---|
+| `KIND` | `CMD`, shell run in the owner's terminal · `BRIEF`, a file saved into `_tmp/` and read by a tab · `INSTR`, a prompt pasted into a Claude Code tab |
+| `TARGET` | `TERMINAL` · `BUILD` · `VERIFY` · `LIVE`; a brief's target is the tab that reads it |
+| `PHASE` | the phase and the work item: `P9-F12` (figure 12), `P9-R4` (class round 4) |
+| `STAGE` | a two-digit number, unique within the work item and never reused, then the stage: `setup`, `fetch`, `survey`, `recipe`, `verify`, `horizon`, `window`, `probe`, `close`, `docs`, `fix` |
+| `notes` | a few lowercase words: what it does, or what to paste back |
+
+Examples: `CMD_TERMINAL_P9-F12_03-fetch_six-texts-rdf`; `INSTR_BUILD_P9-F12_04-survey_paste-report`.

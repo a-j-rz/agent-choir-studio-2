@@ -1109,7 +1109,8 @@ Figures 10 and 11 through the runbook (O51, O52): Wollstonecraft (1,164 chunks; 
 to 1792; the gate's five hits settled) and Austen (2,147 chunks at 310 words, the token gate's
 ceiling; one re-term), each to its window and its probe; the probes measured two missing
 lineages, women's rights and social class. Recipes now written by Claude Code and verified by a
-second tab. Next: figure 12.
+second tab. The working protocol (O53): named tabs, one `_tmp/` folder, explicit-path commit
+scripts and tagged instructions. Next: figure 12, David Hume.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,
