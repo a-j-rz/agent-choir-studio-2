@@ -1,0 +1,88 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other. A main term holding a date is dropped\n     whatever it names (a period too): no question may carry a year (E1).\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing\n     chronological subdivisions too (a subdivision holding a digit, or naming a century), for\n     the same reason and E1's; and drop a heading whose main term names the literary form or\n     genre of the record's own book (FORM_HEADINGS, each listed with its reason).\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.\n  7. Amended (owner, 2026-12-09), the figures set only, from figure 10 on: drop a heading\n     whose last subdivision, before form stripping, is \"Biography\" (a biography: names the\n     author, not a domain).\n  8. Amended (owner, 2026-12-10; Decisions O51's banked gap), the figures set only, from\n     figure 13 on: after form stripping, drop a heading that still holds a date in any\n     subdivision (a digit, a century, or \"B.C.\"): no question may carry a year (E1).\n  9. Amended (owner, 2026-12-10), the figures set only, from figure 14 on: drop a heading\n     whose main term is a uniform title of the figure's own work (OWN_WORK_HEADINGS, each\n     listed with its reason): a question on it would name the figure's work (E1).",
+  "per_figure": [
+    {
+      "figure": "saint_paul",
+      "sources": [
+        {
+          "ebook": 8045,
+          "rdf_sha256": "0c386c65d4b1cbbf526011841fe73f5da80485bf2788e17e7ed5816da633d6f3"
+        },
+        {
+          "ebook": 8046,
+          "rdf_sha256": "99678db4bd19b93f98c5d200d33949fbcbd9c50837d38ece9f2079c51e1dc93e"
+        },
+        {
+          "ebook": 8047,
+          "rdf_sha256": "7fadf7cce7c070dfd49352709006b5a41eb55a67c2320d20bb48235053cc9879"
+        },
+        {
+          "ebook": 8048,
+          "rdf_sha256": "fd787e274d8147196ca05862595a3dcefab3913dd9f88c4b1e68180f04ad1ace"
+        },
+        {
+          "ebook": 8050,
+          "rdf_sha256": "a9b8b78708462bc1a7ec9ad45911cf6ecb89451bb83952477236c31bd0b42675"
+        },
+        {
+          "ebook": 8052,
+          "rdf_sha256": "5d6bdfc790bd8fb4f39ca60660ec25c044ac079532607981a369510c4956cb6c"
+        },
+        {
+          "ebook": 8057,
+          "rdf_sha256": "9de430c9cd084087863ae41d3625c8659bd3a6921328f18a570d52928a211136"
+        }
+      ],
+      "lcsh": [
+        "Bible. Romans",
+        "Bible. Corinthians, 1st",
+        "Bible. Corinthians, 2nd",
+        "Bible. Galatians",
+        "Bible. Philippians",
+        "Bible. Thessalonians, 1st",
+        "Bible. Epistles of Paul",
+        "Bible. Philemon"
+      ],
+      "dropped": [
+        {
+          "heading": "Bible. Romans",
+          "reason": "own work: Paul's own letter (Romans)"
+        },
+        {
+          "heading": "Bible. Corinthians, 1st",
+          "reason": "own work: Paul's own letter (1 Corinthians)"
+        },
+        {
+          "heading": "Bible. Corinthians, 2nd",
+          "reason": "own work: Paul's own letter (2 Corinthians)"
+        },
+        {
+          "heading": "Bible. Galatians",
+          "reason": "own work: Paul's own letter (Galatians)"
+        },
+        {
+          "heading": "Bible. Philippians",
+          "reason": "own work: Paul's own letter (Philippians)"
+        },
+        {
+          "heading": "Bible. Thessalonians, 1st",
+          "reason": "own work: Paul's own letter (1 Thessalonians)"
+        },
+        {
+          "heading": "Bible. Epistles of Paul",
+          "reason": "own work: Paul's own letters, as a set"
+        },
+        {
+          "heading": "Bible. Philemon",
+          "reason": "own work: Paul's own letter (Philemon)"
+        }
+      ],
+      "candidates": [],
+      "seed": "9f07450f4cab004b9c7cac589301f4e86cfbe0493555b0b94f03a6af164e0d30",
+      "selected": [],
+      "shortfall": 3
+    }
+  ],
+  "strata": []
+}

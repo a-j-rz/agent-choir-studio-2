@@ -1780,6 +1780,7 @@ IDENTITY_STEMS = {
     "jane_austen": {"austen", "jane"},
     "david_hume": {"david", "hume"},
     "confucius": {"confucius", "kong", "qiu"},
+    "saint_paul": {"apostl", "paul", "saint"},
 }
 
 

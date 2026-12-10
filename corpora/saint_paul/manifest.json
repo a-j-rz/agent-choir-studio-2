@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "figure_id": "saint_paul",
+  "author": "Paul the Apostle",
+  "included_works": [
+    "Romans",
+    "1 Corinthians",
+    "2 Corinthians",
+    "Galatians",
+    "Philippians",
+    "1 Thessalonians",
+    "Philemon"
+  ],
+  "period": "Letters written about 50–57 CE to communities in the Greek-speaking eastern Roman Empire; the order and dates of individual letters are disputed.",
+  "genre": "Letters",
+  "audience_context": "Letters to communities he founded or meant to visit, and one to the head of a household (Philemon), written to be read aloud in their gatherings.",
+  "authorship_status": "The seven letters accepted by modern scholarship as his own (Choir & Corpus §8), in the King James Version. Several name co-senders (Sosthenes, Timothy or Timotheus, Silvanus), and Romans names its scribe, Tertius; all are kept as the letters' own text. Excluded: Gutenberg's producer credits, the per-book heading line, and the verse references, which are kept as locators. The disputed letters, the Pastoral letters, Hebrews and Acts are not included.",
+  "prompt_edition": "in the English of the King James Version",
+  "reading_rule": "Your letters were written between about 50 and 57 CE, each to a particular community, and each passage carries its letter. Some were sent in your companions' names as well, and you quote the scriptures often: where you quote scripture or others, say so; name the letter of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": "The translators of the King James Version (1611)",
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 8045,
+        "edition": "King James Version, Romans; the file does not name its base printing (modern standard spelling, not the 1611 orthography)"
+      },
+      {
+        "gutenberg_number": 8046,
+        "edition": "King James Version, 1 Corinthians; the file does not name its base printing (modern standard spelling, not the 1611 orthography)"
+      },
+      {
+        "gutenberg_number": 8047,
+        "edition": "King James Version, 2 Corinthians; the file does not name its base printing (modern standard spelling, not the 1611 orthography)"
+      },
+      {
+        "gutenberg_number": 8048,
+        "edition": "King James Version, Galatians; the file does not name its base printing (modern standard spelling, not the 1611 orthography)"
+      },
+      {
+        "gutenberg_number": 8050,
+        "edition": "King James Version, Philippians; the file does not name its base printing (modern standard spelling, not the 1611 orthography)"
+      },
+      {
+        "gutenberg_number": 8052,
+        "edition": "King James Version, 1 Thessalonians; the file does not name its base printing (modern standard spelling, not the 1611 orthography)"
+      },
+      {
+        "gutenberg_number": 8057,
+        "edition": "King James Version, Philemon; the file does not name its base printing (modern standard spelling, not the 1611 orthography)"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/8045/pg8045.txt",
+      "gutenberg_number": 8045,
+      "sha256": "bdedb137872a6c32462da06abd6e7133cc2f3ee0c9ca808a3196e399db0508cc",
+      "retrieval_date": "2026-12-10",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/saint_paul/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/8046/pg8046.txt",
+      "gutenberg_number": 8046,
+      "sha256": "68a8c1665fa4922537bdf993644ffa8dda587c21cda325319db4c57eab047c80",
+      "retrieval_date": "2026-12-10",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/saint_paul/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/8047/pg8047.txt",
+      "gutenberg_number": 8047,
+      "sha256": "9e38955f7198d8b96d3cc4a87ea786cfd2568dd3d126692414b7bb2b9a4ff1ac",
+      "retrieval_date": "2026-12-10",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/saint_paul/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/8048/pg8048.txt",
+      "gutenberg_number": 8048,
+      "sha256": "3cb4626c5f8e49d1a7491b76f7552512aded97299f76d917cc2746f44ab065d2",
+      "retrieval_date": "2026-12-10",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/saint_paul/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/8050/pg8050.txt",
+      "gutenberg_number": 8050,
+      "sha256": "8daac39e542afd606b88133bf764cd23fde0103a4e15ab1cc2697cae14b8ae7a",
+      "retrieval_date": "2026-12-10",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/saint_paul/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/8052/pg8052.txt",
+      "gutenberg_number": 8052,
+      "sha256": "d2f41b6efda13477a16767b93397e26bd46b61ad39c1d7e951667ebdb0d0084f",
+      "retrieval_date": "2026-12-10",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/saint_paul/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/8057/pg8057.txt",
+      "gutenberg_number": 8057,
+      "sha256": "63946bf3e13156366bc1797f0633bf20e8d9cbca2e93ab032a95f43062d5c998",
+      "retrieval_date": "2026-12-10",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/saint_paul/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "work_order": "The New Testament's order. Individual composition dates are disputed and not assigned; the set is dated about 50–57 CE (Romans, c. 57, the latest, sets the horizon)."
+  },
+  "locators": "<Letter> <chapter>:<verse>, <chapter>:<a>–<b>, or <c1>:<v1>–<c2>:<v2>; Philemon by verse alone. Chapter and verse as printed in the King James Version: the edition's divisions, not Paul's. Never inferred.",
+  "exclusions": [
+    "pg8045: envelope: 2 spans",
+    "pg8045: blank_front_back: 4 spans",
+    "pg8045: producer_credit: 3 spans",
+    "pg8045: book_line: 1 spans",
+    "pg8045: verse_reference: 433 spans",
+    "pg8046: envelope: 2 spans",
+    "pg8046: blank_front_back: 4 spans",
+    "pg8046: producer_credit: 3 spans",
+    "pg8046: book_line: 1 spans",
+    "pg8046: verse_reference: 437 spans",
+    "pg8047: envelope: 2 spans",
+    "pg8047: blank_front_back: 4 spans",
+    "pg8047: producer_credit: 3 spans",
+    "pg8047: book_line: 1 spans",
+    "pg8047: verse_reference: 257 spans",
+    "pg8048: envelope: 2 spans",
+    "pg8048: blank_front_back: 4 spans",
+    "pg8048: producer_credit: 3 spans",
+    "pg8048: book_line: 1 spans",
+    "pg8048: verse_reference: 149 spans",
+    "pg8050: envelope: 2 spans",
+    "pg8050: blank_front_back: 4 spans",
+    "pg8050: producer_credit: 3 spans",
+    "pg8050: book_line: 1 spans",
+    "pg8050: verse_reference: 104 spans",
+    "pg8052: envelope: 2 spans",
+    "pg8052: blank_front_back: 4 spans",
+    "pg8052: producer_credit: 3 spans",
+    "pg8052: book_line: 1 spans",
+    "pg8052: verse_reference: 89 spans",
+    "pg8057: envelope: 2 spans",
+    "pg8057: blank_front_back: 4 spans",
+    "pg8057: producer_credit: 3 spans",
+    "pg8057: book_line: 1 spans",
+    "pg8057: verse_reference: 25 spans"
+  ],
+  "caveats": [
+    "1 Cor 14:34–35 and 1 Thess 2:13–16, held by some scholars to be later additions, are kept as transmitted.",
+    "Four parentheses run across verse boundaries; kept as printed.",
+    "The words the KJV translators supplied, printed in italics in the KJV, are unmarked in this file and cannot be told apart.",
+    "Paul's quotations of the scriptures are kept as his text.",
+    "The Gutenberg text derives from Derek Andrew's 1992 text and Bryan Taylor's 2002 work, produced by David Widger."
+  ],
+  "rights_status": "The King James Version is public domain in the United States. In the United Kingdom it is subject to the Crown's perpetual rights, administered by Cambridge University Press. Local experiment only, on the same basis as Giles's Sun Tzu; no rights clearance asserted. Corpus text and generated data are excluded from the public repository."
+}

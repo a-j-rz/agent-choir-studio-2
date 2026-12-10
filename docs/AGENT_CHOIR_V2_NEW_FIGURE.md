@@ -151,6 +151,8 @@ flowchart TD
 - **Clause 4's form and genre headings are filled per figure** (O52). Step 12's strata drop the
   form or genre of the figure's own books only when `FORM_HEADINGS` lists it; list a new figure's
   forms when its strata are first built, before any question exists (Austen's "Love stories").
+  Clause 9 (O57) does the same for a uniform title of the figure's own work (`OWN_WORK_HEADINGS`):
+  Paul's headings were all his letters' titles, so he has no strata and his probe was not run.
 
 ---
 

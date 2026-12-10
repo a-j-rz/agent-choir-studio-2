@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "saint_paul",
+  "lived": {
+    "born": null,
+    "died": null
+  },
+  "horizon_year": 57,
+  "horizon_year_basis": "No death year is recorded, so the horizon is the date of his received text (O13): the earliest date mainstream modern scholarship gives his last undisputed letter, Romans, written from Corinth about 57 CE, with Philippians and Philemon placed in an Ephesian imprisonment of the mid-50s (other scholars place them in Rome, about 60–62). The New Testament does not record his death; 1 Clement (c. 96) tells of his witness to the end without a date, and later tradition puts his execution in Rome under Nero, which modern scholarship dates about 62–64 or the mid-60s. His birth is unrecorded (Britannica: 4 BCE?).",
+  "milieu": "A Jew of the diaspora who wrote in Greek. By his own account of the people of Israel, of the tribe of Benjamin, a Hebrew born of Hebrews, as to the law a Pharisee (Philippians 3:5), zealous for the traditions of his fathers, and a persecutor of the church (Galatians 1:13–14). Acts, written later by another hand, adds that he was born at Tarsus in Cilicia, held Roman citizenship, was taught at Jerusalem by Gamaliel, and worked as a tentmaker. Called, as he understood it, by a revelation of the risen Jesus to preach him among the Gentiles; went into Arabia and returned to Damascus, then after three years went up to Jerusalem to see Cephas (Peter) and James (Galatians 1:15–19); fourteen years later went up again with Barnabas and Titus and agreed with the Jerusalem leaders that Gentile converts need not be circumcised (Galatians 2). Travelled in the 40s and 50s through Syria and Cilicia, Galatia, Macedonia, Achaia and Asia, founding communities at Philippi, Thessalonica and Corinth and staying long at Ephesus, supporting himself by the work of his own hands; gathered a collection from his churches for the poor in Jerusalem. His letters, about 50–57 CE, were dictated to scribes and sent to his communities; seven are accepted by modern scholarship as his own. Read the Jewish scriptures in Greek, chiefly the Septuagint, and argued from them; at home in the Greek-speaking cities of the eastern Roman Empire, with their synagogues, households and assemblies. Acts ends with him under guard in Rome about 60–62; tradition records his death there under Nero.",
+  "traditions": [
+    {
+      "tradition": "greco-roman",
+      "basis": "Lived in the Greek-speaking eastern Roman Empire of the first century CE and wrote in Koine Greek; travelled its roads and sea routes and wrote to communities in Roman colonies and Greek cities. His Jewish inheritance (the scriptures in Greek, the Law, the synagogue) belongs to that world's Hellenistic Judaism and has no tradition of its own in the tree (owner, 2026-12-10).",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person of the eastern Roman Empire in the mid-first century CE."
+}

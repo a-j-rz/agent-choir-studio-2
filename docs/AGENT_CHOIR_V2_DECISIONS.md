@@ -3470,6 +3470,42 @@ clones.
   *Found in method, banked:* the runbook's probe plan prints fixed call counts (3 strata, 15 calls)
   whatever the number of strata; the runbook needs `guard.sh` sourced, which the brief did not say.
   *Name stems:* `confucius`, `kong`, `qiu`.
+- **O57 — Figure 14, Saint Paul.** **RESOLVED 2026-12-10 (owner; the design chat's recommendations
+  unless noted).** Pair 1 with Confucius (O56). *Corpus (C14):* the seven undisputed letters (Choir
+  & Corpus §8) in the King James Version, Gutenberg's per-book files (8045–8048, 8050, 8052, 8057).
+  The files name no base printing, and their spelling is the later standard, not 1611's, though a
+  survey summariser called it 1611. *Rejected:* the disputed and Pastoral letters, Acts, Hebrews,
+  and the whole Bible in one file (10). Kept as transmitted: 1 Cor 14:34–35 and 1 Thess 2:13–16,
+  held by some scholars to be later additions (selection inside a work on scholarly opinion is not
+  ours: Hume's precedent). Stripped: producer credits, the per-book line, and the 1,494 verse
+  references, carried as locators. One unit per letter, verses as paragraphs, split at 340 words, so
+  every cut falls at a verse end; KJV chapters and verses are the edition's divisions, locators not
+  boundaries. 130 chunks; token gate max 436 of 512. `end_check` runs on sentence and semicolon cuts
+  only (Hume's pattern); Paul has none, and on every cut it would misread "I." in 2 Cor 11:22 as an
+  initial. In the United Kingdom the KJV is under the Crown's perpetual rights: local use only,
+  stated in the Manifest. *Verification:* VERIFY's own parser matched all 1,494 verses and 130
+  locators; its mutation (the producer-credit strip removed) was caught by conservation, not
+  contamination, because the verse parser never reads the front matter. *Profile:* no death year is
+  recorded (Britannica: c. 62–64), so the date of his text (O13): horizon 57, Romans, his last
+  undisputed letter; lived unrecorded; `greco-roman`, his Jewish inheritance in milieu and basis,
+  with no tradition of its own. *Rejected:* 62, the early end of the death range. His prompt's life
+  line reads "your writings are taken to date from about 57 CE", and the reading rule (owner)
+  carries the span: "Your letters were written between about 50 and 57 CE, each to a particular
+  community, and each passage carries its letter. …" Name stems `paul`, `saint` and `apostl` (from
+  the id and the author line), accepted as Sun Tzu's `sun` is. *Gate:* 0 hits and 0 own-era block
+  hits on his text; shown able to fire: with his horizon at 40 in a temporary copy,
+  `christianity.the_way` falls beyond him and 63 hits on "gospel" appear. *Window (owner):* 81
+  senses in 78 lineages, all `greco-roman`; his edge in `christianity` is `the_way` (c. 50, dated by
+  his letters); Galenic remedies (c. 60) and Nero's debasement (64) just beyond; no misfit in his
+  own words. A note for a future Jewish column: "Usury as sin" is dated 325, though the Torah
+  forbade interest earlier; his letters do not raise it. *Probe: not run (owner).* All eight LCSH
+  headings in his catalogue records are uniform titles of his own letters, and a question on them
+  would name his work (E1). Strata clause 9, from figure 14: drop a heading listed in
+  `OWN_WORK_HEADINGS` as a title of the figure's own work; the five figures with strata keep theirs
+  (`--check` identical); his `strata.json` records all eight dropped, a shortfall of 3. *Rejected:*
+  probing on the titles; designing a substitute source now. *Banked, for class round 5:* a domain
+  source for figures whose catalogue headings name only their own works (for example the Library of
+  Congress class above them, here "Christianity").
 
 ---
 

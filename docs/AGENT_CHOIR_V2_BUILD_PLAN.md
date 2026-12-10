@@ -1119,7 +1119,10 @@ and nine window misfits as splits, 146 → 152 lineages; the corpus gate's "hote
 sense at 1782. Figure 13, Confucius (O56): Legge's Analects, 124 chunks by book; horizon −479;
 54 gate hits settled by rule, with one split (prices in cowries, −900) and one exception; three
 of his own doctrines recorded as window misfits, because the Analects is dated after 400 BCE.
-Next: Saint Paul, then the remaining ten figures in pairs.
+Figure 14, Saint Paul (O57): the seven undisputed letters in the King James Version, 130
+chunks by letter; horizon 57, his last letter (O13); 0 gate hits; his probe not run, because his
+catalogue headings are his letters' own titles (strata clause 9). Next: the remaining ten
+figures in pairs, Adam Smith and Karl Marx first.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

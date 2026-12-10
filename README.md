@@ -11,7 +11,7 @@ from where it shouldn't have.
 
 **Not a product.** The trace is the point; the final answer is a by-product.
 
-> **Status:** Phases 0–8 done; Phase 9 in progress: thirteen figures built. See [Build status](#build-status).
+> **Status:** Phases 0–8 done; Phase 9 in progress: fourteen figures built. See [Build status](#build-status).
 
 ---
 

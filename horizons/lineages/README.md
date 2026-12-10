@@ -606,6 +606,22 @@ Ethics -- China; Philosophy, Chinese (two strata: a shortfall of one); 32 terms:
 - **"value" and "valuing"** matched the term of the Greek theory of value in modern prose: the
   term doing its job broadly, not a stemming error.
 
+## Saint Paul's gate and window (figure 14; Decisions O57)
+
+**Gate:** 0 hits and 0 own-era block hits on his 130 chunks (the seven letters, KJV). His
+tradition, `greco-roman`, holds the senses whose terms tripped Legge's English for Confucius.
+Shown able to fire: with his horizon set to 40 in a temporary copy, `christianity.the_way`
+(c. 50, dated by his letters) falls beyond him and the gate reports hits on "gospel".
+
+**Window** (confirmed by the owner, 2026-12-10): 81 senses available in 78 lineages, all via
+`greco-roman`; the edge in `christianity` is `the_way`, dated by his own letters; just beyond
+57 are Galenic remedies (c. 60) and Nero's debasement (64). No misfit in his own words.
+
+- **A note for a future Jewish column, not a misfit:** `interest_on_loans.prohibition` ("Usury
+  as sin") is dated 325 (Nicaea), though the Torah forbade interest between Israelites centuries
+  earlier. His letters do not raise it. The tree has no Jewish tradition; his Jewish inheritance
+  is in his profile's milieu and basis (owner, 2026-12-10).
+
 ## Class round 4 (Decisions O55)
 
 Five lineages for the missing subjects the probes of figures 9–12 measured (`testing_claims`,

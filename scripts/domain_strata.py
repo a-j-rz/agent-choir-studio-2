@@ -35,9 +35,10 @@ Writes horizons/probe_questions/domains/strata.json, for ROUND3_FIGURES only: ro
 from those eight, so a figure built later never changes it. --figure applies the same rule to one
 built figure and writes horizons/probe_questions/figures/<id>/strata.json, its step-12 probe
 strata (Decisions O50), under BIOGRAPHY_AMENDMENT for every figure not in PRE_BIOGRAPHY_AMENDMENT
-and DATE_AMENDMENT for every figure not in PRE_DATE_AMENDMENT, each text appended to the rule its
-strata.json records. Records are read from
-corpora/<figure>/data/rdf/ (gitignored, like the texts). No question is generated here.
+and DATE_AMENDMENT for every figure not in PRE_DATE_AMENDMENT, and OWN_WORK_AMENDMENT for every
+figure not in PRE_OWN_WORK_AMENDMENT, each text appended to the rule its strata.json records.
+Records are read from corpora/<figure>/data/rdf/ (gitignored, like the texts). No question is
+generated here.
 """
 
 import argparse
@@ -92,6 +93,17 @@ FORM_HEADINGS: dict[str, str] = {
     "Tragedies (Drama)": "the genre of Shakespeare's own plays",
     "Tragicomedy": "the genre of Shakespeare's own plays",
 }
+# Clause 9's uniform titles of a figure's own work, filled per figure: main term -> reason.
+OWN_WORK_HEADINGS: dict[str, str] = {
+    "Bible. Romans": "Paul's own letter (Romans)",
+    "Bible. Corinthians, 1st": "Paul's own letter (1 Corinthians)",
+    "Bible. Corinthians, 2nd": "Paul's own letter (2 Corinthians)",
+    "Bible. Galatians": "Paul's own letter (Galatians)",
+    "Bible. Philippians": "Paul's own letter (Philippians)",
+    "Bible. Thessalonians, 1st": "Paul's own letter (1 Thessalonians)",
+    "Bible. Philemon": "Paul's own letter (Philemon)",
+    "Bible. Epistles of Paul": "Paul's own letters, as a set",
+}
 NS = {"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "dcterms": "http://purl.org/dc/terms/",
       "dcam": "http://purl.org/dc/dcam/"}
 LCSH = "http://purl.org/dc/terms/LCSH"
@@ -112,6 +124,14 @@ DATE_AMENDMENT = (
     "     figure 13 on: after form stripping, drop a heading that still holds a date in any\n"
     '     subdivision (a digit, a century, or "B.C."): no question may carry a year (E1).')
 PRE_DATE_AMENDMENT = ("john_stuart_mill", "mary_wollstonecraft", "jane_austen", "david_hume")
+# The figures set only (O50): round 3 never reads these. The five figures with strata were built
+# before the amendment and keep the rule they were built under, so they --check identical.
+OWN_WORK_AMENDMENT = (
+    "  9. Amended (owner, 2026-12-10), the figures set only, from figure 14 on: drop a heading\n"
+    "     whose main term is a uniform title of the figure's own work (OWN_WORK_HEADINGS, each\n"
+    "     listed with its reason): a question on it would name the figure's work (E1).")
+PRE_OWN_WORK_AMENDMENT = ("john_stuart_mill", "mary_wollstonecraft", "jane_austen", "david_hume",
+                          "confucius")
 
 
 class Refused(Exception):
@@ -163,16 +183,20 @@ def biography(heading: str) -> bool:
     return len(parts) > 1 and parts[-1] == "Biography"
 
 
-def figure_rule(figure_id: str) -> tuple[str, bool, bool]:
-    """The rule a --figure build runs under, and whether the biography and date amendments apply."""
+def figure_rule(figure_id: str) -> tuple[str, bool, bool, bool]:
+    """The rule a --figure build runs under, and whether the biography, date and own-work
+    amendments apply."""
     rule = RULE
     biography_amended = figure_id not in PRE_BIOGRAPHY_AMENDMENT
     date_amended = figure_id not in PRE_DATE_AMENDMENT
+    own_work_amended = figure_id not in PRE_OWN_WORK_AMENDMENT
     if biography_amended:
         rule = rule.rstrip() + "\n" + BIOGRAPHY_AMENDMENT + "\n"
     if date_amended:
         rule = rule.rstrip() + "\n" + DATE_AMENDMENT + "\n"
-    return rule, biography_amended, date_amended
+    if own_work_amended:
+        rule = rule.rstrip() + "\n" + OWN_WORK_AMENDMENT + "\n"
+    return rule, biography_amended, date_amended, own_work_amended
 
 
 def chronological(subdivision: str) -> bool:
@@ -201,7 +225,8 @@ def pick(figure_id: str, candidates: list[str], rule: str = RULE) -> tuple[list[
 
 
 def figure_strata(figure_id: str, records: dict[int, bytes], rule: str = RULE,
-                  drop_biography: bool = False, drop_dated: bool = False) -> dict:
+                  drop_biography: bool = False, drop_dated: bool = False,
+                  drop_own_work: bool = False) -> dict:
     raw, dropped, sources = [], [], []
     for n, data in records.items():
         sources.append({"ebook": n, "rdf_sha256": hashlib.sha256(data).hexdigest()})
@@ -209,6 +234,9 @@ def figure_strata(figure_id: str, records: dict[int, bytes], rule: str = RULE,
     candidates = []
     for heading in raw:
         reason = dropped_reason(heading)
+        main = heading.split(" -- ")[0]
+        if reason is None and drop_own_work and main in OWN_WORK_HEADINGS:
+            reason = f"own work: {OWN_WORK_HEADINGS[main]}"
         if reason is None and drop_biography and biography(heading):
             reason = BIOGRAPHY_REASON
         if reason:
@@ -265,9 +293,10 @@ def build(sf_json: Path, figures: list[str] | None = None) -> dict:
 def figure_doc(figure_id: str, records: dict[int, bytes]) -> dict:
     """One figure's own strata (O50): figure_strata unchanged, stratum ids FIG-<id>-1..3, no SF
     stratum; round 3's shape. The rule is figure_rule's: amended unless PRE_BIOGRAPHY_AMENDMENT,
-    and again unless PRE_DATE_AMENDMENT."""
-    rule, biography_amended, date_amended = figure_rule(figure_id)
-    result = figure_strata(figure_id, records, rule, biography_amended, date_amended)
+    again unless PRE_DATE_AMENDMENT, and again unless PRE_OWN_WORK_AMENDMENT."""
+    rule, biography_amended, date_amended, own_work_amended = figure_rule(figure_id)
+    result = figure_strata(figure_id, records, rule, biography_amended, date_amended,
+                           own_work_amended)
     strata = [{"stratum": f"FIG-{figure_id}-{i}", "label": label,
                "source": f"Project Gutenberg catalogue, LCSH, {figure_id}"}
               for i, label in enumerate(result["selected"], 1)]
@@ -398,16 +427,20 @@ def selftest() -> int:
     case("--figure drops a biography heading, keeps the rest; the amendment in its rule",
          after["dropped"] == [{"heading": "X -- Biography", "reason": BIOGRAPHY_REASON}]
          and after["candidates"] == ["Y"]
-         and figure_doc("toy", bio)["rule"].endswith(BIOGRAPHY_AMENDMENT + "\n" + DATE_AMENDMENT))
+         and figure_doc("toy", bio)["rule"].endswith(BIOGRAPHY_AMENDMENT + "\n" + DATE_AMENDMENT
+                                                     + "\n" + OWN_WORK_AMENDMENT))
     module = sys.modules[__name__]
-    saved_pre = module.PRE_BIOGRAPHY_AMENDMENT, module.PRE_DATE_AMENDMENT
-    # Like Mill, a figure built before both amendments.
+    saved_pre = (module.PRE_BIOGRAPHY_AMENDMENT, module.PRE_DATE_AMENDMENT,
+                 module.PRE_OWN_WORK_AMENDMENT)
+    # Like Mill, a figure built before every amendment.
     module.PRE_BIOGRAPHY_AMENDMENT = (*saved_pre[0], "toy_pre")
     module.PRE_DATE_AMENDMENT = (*saved_pre[1], "toy_pre")
+    module.PRE_OWN_WORK_AMENDMENT = (*saved_pre[2], "toy_pre")
     try:
         pre = figure_doc("toy_pre", bio)
     finally:
-        module.PRE_BIOGRAPHY_AMENDMENT, module.PRE_DATE_AMENDMENT = saved_pre
+        (module.PRE_BIOGRAPHY_AMENDMENT, module.PRE_DATE_AMENDMENT,
+         module.PRE_OWN_WORK_AMENDMENT) = saved_pre
     case("a figure in PRE_BIOGRAPHY_AMENDMENT keeps X, under the unamended rule",
          pre["per_figure"][0]["candidates"] == ["X", "Y"] and not pre["per_figure"][0]["dropped"]
          and pre["rule"] == RULE.strip())
@@ -432,8 +465,33 @@ def selftest() -> int:
     case("(c) a figure in PRE_DATE_AMENDMENT: the middle-date heading survives as before",
          revolution in old["per_figure"][0]["candidates"] and not old["per_figure"][0]["dropped"])
     case("(d) a new figure's rule ends with clause 8; a PRE figure's does not",
-         new["rule"].endswith(DATE_AMENDMENT) and "  8. Amended" not in old["rule"]
+         new["rule"].endswith(DATE_AMENDMENT + "\n" + OWN_WORK_AMENDMENT)
+         and "  8. Amended" not in old["rule"]
          and "  8. Amended" not in figure_rule("mary_wollstonecraft")[0])
+    # Clause 9 (owner, 2026-12-10): a uniform title of the figure's own work.
+    own = {1: record((LCSH, "Bible. Romans"), (LCSH, "Ethics"))}
+    fresh = figure_doc("toy", own)
+    case("clause 9 (a) a new figure: \"Bible. Romans\" dropped, with its reason",
+         {"heading": "Bible. Romans", "reason": "own work: Paul's own letter (Romans)"}
+         in fresh["per_figure"][0]["dropped"]
+         and "Bible. Romans" not in fresh["per_figure"][0]["candidates"])
+    case("clause 9 (b) a new figure: an unlisted heading (\"Ethics\") kept",
+         "Ethics" in fresh["per_figure"][0]["candidates"]
+         and "Ethics" not in [d["heading"] for d in fresh["per_figure"][0]["dropped"]])
+    saved_own = module.PRE_OWN_WORK_AMENDMENT
+    module.PRE_OWN_WORK_AMENDMENT = (*saved_own, "toy_pre_own")
+    try:
+        before = figure_doc("toy_pre_own", own)
+    finally:
+        module.PRE_OWN_WORK_AMENDMENT = saved_own
+    case("clause 9 (c) a figure in PRE_OWN_WORK_AMENDMENT: \"Bible. Romans\" survives",
+         before["per_figure"][0]["candidates"] == ["Bible. Romans", "Ethics"]
+         and not before["per_figure"][0]["dropped"])
+    case("clause 9 (d) a new figure's rule ends with clause 9, after 7 and 8; a PRE figure's does not",
+         fresh["rule"].endswith(BIOGRAPHY_AMENDMENT + "\n" + DATE_AMENDMENT + "\n"
+                                + OWN_WORK_AMENDMENT)
+         and "  9. Amended" not in before["rule"]
+         and "  9. Amended" not in figure_rule("confucius")[0])
     print(f"{len(fails)} failed" if fails else "selftest: all passed")
     return 1 if fails else 0
 

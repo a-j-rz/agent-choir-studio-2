@@ -91,6 +91,13 @@
       "handle": "Harmony",
       "primary_contribution": "Relationships, obligation, social order",
       "corpus": "built"
+    },
+    {
+      "figure_id": "saint_paul",
+      "name": "Saint Paul",
+      "handle": "Transformation",
+      "primary_contribution": "Conscience, transformation, community, grace, law and spirit",
+      "corpus": "built"
     }
   ]
 }
