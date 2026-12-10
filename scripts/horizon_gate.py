@@ -23,7 +23,8 @@ entry names one figure, one chunk, one matched surface (compared case-insensitiv
 terms and a reason; the hit it names is reported as `excepted`, not counted. Nothing else is hidden:
 the term stays a breach term for every figure, block hits are never excepted, and an entry that
 matches no hit (stale) or more than one (ambiguous) fails its figure, as does, under --all, an entry
-for a figure that is not built. An absent file means no exceptions; a malformed one fails the gate.
+for a figure that is not built. An absent file means no exceptions; a malformed one, or one with
+two entries for the same hit (a duplicate), fails the gate.
 """
 
 import argparse
@@ -42,9 +43,16 @@ EXCEPTIONS = horizon.HORIZONS_DIR / "gate_exceptions.json"
 EXCEPTION_KEYS = {"figure_id", "chunk_id", "matched_surface", "terms", "reason", "decided"}
 
 
-# The label that slipped past every build-time check (Phase 9): "programmable" shares the stem
-# programm with "programmer", a term of the later computing.stored_program.
+# The label that slipped past every build-time check (Phase 9): "programmable" shared the stem
+# programm with "programmer", a term of the later computing.stored_program. Since Mill's build
+# (9a92f09) "programmer" is a spelled term (O18), matched by spelling, so it no longer collides.
 OLD_ENGINE_LABEL = "A programmable calculating engine"
+
+# A label that still collides (class round 4), chosen once from Darwin's compiled breach_stems by
+# this rule: entries with no `spellings`, one stem, one term, that term one word; sorted by term;
+# the first whose plural (term + "s") is a different surface with the same horizon.term_stems.
+# It chose "agroforestry" (stem agroforestri, lineage agricultural_science): plural "agroforestrys".
+INJECTED_LABEL = "A agroforestrys calculating engine"
 
 # The read-only dry run before his step 8 (Phase 9): French "ai" (Henry V), Macbeth's
 # "invisible hand", Hamlet's "statists". Spelled terms and a re-term cleared them (O18).
@@ -111,6 +119,15 @@ def load_exceptions(path: Path = EXCEPTIONS) -> list[dict]:
                             f"got {sorted(keys)}")
         if entry["figure_id"] not in roster:
             raise GateError(f"{path.name} entry {i}: {entry['figure_id']!r} is not a roster figure")
+    # Two identical entries would each except the same hit, so one hit would count as 2 excepted.
+    seen = {}
+    for i, entry in enumerate(data["exceptions"]):
+        key = (entry["figure_id"], entry["chunk_id"], entry["matched_surface"].lower(),
+               json.dumps(entry["terms"]))
+        if key in seen:
+            raise GateError(f"{path.name} entries {seen[key]} and {i} are a duplicate: same "
+                            f"figure_id, chunk_id, matched_surface and terms")
+        seen[key] = i
     return data["exceptions"]
 
 
@@ -273,16 +290,24 @@ def selftest() -> int:
         got = gate(figure_id)["block_hits"]
         check(f"{figure_id}: 0 block hits", got == [],
               ", ".join(f"{h['matched_surface']!r} in {h['carried_by']}" for h in got))
-    injected = copy.deepcopy(darwin)
-    record = next(r for r in injected["lineages"] if r["lineage_id"] == "machine_intelligence")
-    record["available_sense"]["label"] = OLD_ENGINE_LABEL
-    got = gate("charles_darwin", compiled=injected)["block_hits"]
+    def with_label(label):
+        injected = copy.deepcopy(darwin)
+        record = next(r for r in injected["lineages"] if r["lineage_id"] == "machine_intelligence")
+        record["available_sense"]["label"] = label
+        return record["available_sense"]["sense_id"], gate("charles_darwin", compiled=injected)["block_hits"]
+
+    def shown(got):
+        return ", ".join(f"{h['matched_surface']!r} terms {h['terms']} in {h['carried_by']}" for h in got)
+
+    _, got = with_label(OLD_ENGINE_LABEL)
+    check(f"Darwin with the old label {OLD_ENGINE_LABEL!r}: 0 block hits — spelled 'programmer' "
+          f"no longer catches 'programmable' (O18, 9a92f09)", got == [], shown(got))
     # The hit sits in whichever sense is Darwin's edge in this lineage: analytical_engine until
     # round 3 added the imagined mechanical_consciousness (1872), which now carries the label.
-    want = [("programmable", [(record["available_sense"]["sense_id"], "label")])]
-    check(f"Darwin with the old label {OLD_ENGINE_LABEL!r}: one block hit, in that label",
-          [(h["matched_surface"].lower(), h["carried_by"]) for h in got] == want,
-          ", ".join(f"{h['matched_surface']!r} terms {h['terms']} in {h['carried_by']}" for h in got))
+    sense_id, got = with_label(INJECTED_LABEL)
+    want = [("agroforestrys", [(sense_id, "label")])]
+    check(f"Darwin with the label {INJECTED_LABEL!r}: one block hit, on 'agroforestrys', in that label",
+          [(h["matched_surface"].lower(), h["carried_by"]) for h in got] == want, shown(got))
 
     print("\n6 · Shakespeare's three collisions (Decisions O18), on his own chunks")
     shakespeare = load_compiled("william_shakespeare")
@@ -341,6 +366,15 @@ def selftest() -> int:
             error = str(e)
         check("(e) an entry with an extra key fails validation", error is not None and "keys" in error,
               f"{error}")
+        bad.write_text(json.dumps({"schema_version": "1",
+                                   "exceptions": [committed[0], dict(committed[0])]}), encoding="utf-8")
+        try:
+            load_exceptions(bad)
+            error = None
+        except GateError as e:
+            error = str(e)
+        check("(f) the committed entry twice fails validation as a duplicate",
+              error is not None and "duplicate" in error, f"{error}")
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({len(failures)})")
     return 0 if not failures else 1

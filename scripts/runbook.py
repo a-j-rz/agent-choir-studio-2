@@ -26,6 +26,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -176,12 +177,15 @@ def senses_map() -> str:
 
 def gate() -> str:
     """Item 7: horizon_gate --all, 0 hits and 0 block hits; hits printed as the gate gives them.
-    Hits are design-chat work (a sense, a re-term, a spelling; O14, O18), never fixed here."""
+    Hits are design-chat work (a sense, a re-term, a spelling; O14, O18), never fixed here.
+    The line also sums the gate's per-figure `, N excepted` counts (O54), so an exception shows."""
     proc = run("horizon_gate", "--all")
     if proc.returncode != 0:
         raise Stop("horizon_gate --all — design-chat work (O14, O18), never fixed here:\n"
                    + output(proc))
-    return f"{proc.stdout.count(' block hits')} figures, 0 hits, 0 block hits"
+    figures = proc.stdout.count(" block hits")
+    excepted = sum(int(n) for n in re.findall(r", (\d+) excepted$", proc.stdout, re.MULTILINE))
+    return f"{figures} figures, 0 hits, 0 block hits, {excepted} excepted"
 
 
 def pins() -> str:
@@ -364,6 +368,8 @@ def selftest() -> int:
         code, lines = _stage(copy, ["aristotle", "build"], unset)
         oks = [_line(lines, n) for n in range(1, 10)]
         failures += _case("every item ok", code == 0 and all(": ok" in ln for ln in oks), lines)
+        failures += _case("item 7 shows 1 excepted (Hume's deflation, O54)",
+                          "1 excepted" in _line(lines, 7), [_line(lines, 7)])
         after = _tracked(copy)
         changed = sorted(f for f in before if before[f] != after.get(f))
         failures += _case("tracked files byte-identical afterwards (idempotent)", not changed,
