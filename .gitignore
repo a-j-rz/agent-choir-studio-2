@@ -18,3 +18,6 @@ __pycache__/
 
 # editor settings (per-machine)
 .vscode/
+
+# temporary: briefs, delivered files, scratch (clear with: rm -rf _tmp && mkdir _tmp)
+_tmp/

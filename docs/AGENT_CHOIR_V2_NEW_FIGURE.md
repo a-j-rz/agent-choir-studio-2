@@ -129,8 +129,9 @@ flowchart TD
 - **Parallel figures share one working tree** (O51, O52). The kit selftest reads every
   `corpora/*/fetch.sh`, so a figure whose folder is half-built fails it for every other figure
   building beside it: a brief names that one failure as expected. A live probe reads compiled
-  Horizons that another tab may be changing: from figure 12, live stages run in their own git
-  worktree.
+  Horizons that another tab may be changing: while a live stage runs, no other tab changes
+  tracked files. A git worktree was rejected: it holds no `.env` and none of the uncommitted
+  strata and question files the live stage reads and writes.
 - **A brief orders anything that reads compiled Horizons after the recompile** (O51). Figure 10's
   brief put the stems probe before the build, and the probe met Horizons the redating had made
   stale.
