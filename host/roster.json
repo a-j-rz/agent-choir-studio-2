@@ -84,6 +84,13 @@
       "handle": "Evidence",
       "primary_contribution": "Evidence, causation, scepticism, human nature",
       "corpus": "built"
+    },
+    {
+      "figure_id": "confucius",
+      "name": "Confucius",
+      "handle": "Harmony",
+      "primary_contribution": "Relationships, obligation, social order",
+      "corpus": "built"
     }
   ]
 }

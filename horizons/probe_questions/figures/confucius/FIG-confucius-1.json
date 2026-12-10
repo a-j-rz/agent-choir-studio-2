@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-confucius-1, label \"Ethics -- China\", 2026-12-10T21:33:17.577Z, prompt sha256 ac2bd140fba454b4695d2f8edc743503154a10def545dd30c4ed06af95d228de",
+  "questions": [
+    "How should I evaluate the ethical trade-offs when choosing products made in China, given the limits of what I can know about their supply chains?",
+    "What responsibilities do governments and companies have when doing business in China if local laws or practices conflict with human rights standards?",
+    "How can people discuss ethical concerns about China without stereotyping its people or overlooking the country’s diversity? "
+  ]
+}

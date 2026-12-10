@@ -314,17 +314,6 @@
     },
     {
       "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
-        "anxieti"
-      ],
-      "terms": [
-        "anxiety"
-      ]
-    },
-    {
-      "lineages": [
         "career"
       ],
       "stems": [
@@ -432,6 +421,9 @@
     {
       "lineages": [
         "democratic_representation"
+      ],
+      "spellings": [
+        "assembly"
       ],
       "stems": [
         "assembl"
@@ -903,17 +895,6 @@
       ],
       "terms": [
         "central bank"
-      ]
-    },
-    {
-      "lineages": [
-        "habit"
-      ],
-      "stems": [
-        "charact"
-      ],
-      "terms": [
-        "character"
       ]
     },
     {
@@ -2161,17 +2142,6 @@
     },
     {
       "lineages": [
-        "habit"
-      ],
-      "stems": [
-        "habit"
-      ],
-      "terms": [
-        "habit"
-      ]
-    },
-    {
-      "lineages": [
         "addiction"
       ],
       "stems": [
@@ -2380,17 +2350,6 @@
       ],
       "terms": [
         "humours"
-      ]
-    },
-    {
-      "lineages": [
-        "agricultural_science"
-      ],
-      "stems": [
-        "husbandri"
-      ],
-      "terms": [
-        "husbandry"
       ]
     },
     {
@@ -2879,6 +2838,9 @@
       "lineages": [
         "messages_at_distance"
       ],
+      "spellings": [
+        "letter"
+      ],
       "stems": [
         "letter"
       ],
@@ -3122,17 +3084,6 @@
       ],
       "terms": [
         "maritime loan"
-      ]
-    },
-    {
-      "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "market"
-      ],
-      "terms": [
-        "market"
       ]
     },
     {
@@ -3798,17 +3749,6 @@
       ],
       "terms": [
         "pascaline"
-      ]
-    },
-    {
-      "lineages": [
-        "talking_cures"
-      ],
-      "stems": [
-        "passion"
-      ],
-      "terms": [
-        "passions"
       ]
     },
     {
@@ -4990,6 +4930,9 @@
       "lineages": [
         "trading_shares"
       ],
+      "spellings": [
+        "shares"
+      ],
       "stems": [
         "share"
       ],
@@ -5070,17 +5013,6 @@
       ],
       "terms": [
         "smith's invisible hand"
-      ]
-    },
-    {
-      "lineages": [
-        "psychology"
-      ],
-      "stems": [
-        "soul"
-      ],
-      "terms": [
-        "soul"
       ]
     },
     {
@@ -5806,17 +5738,6 @@
         "energy"
       ],
       "stems": [
-        "vigour"
-      ],
-      "terms": [
-        "vigour"
-      ]
-    },
-    {
-      "lineages": [
-        "energy"
-      ],
-      "stems": [
         "vis",
         "viva"
       ],
@@ -6043,17 +5964,6 @@
       ],
       "terms": [
         "works sick fund"
-      ]
-    },
-    {
-      "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "worth"
-      ],
-      "terms": [
-        "worth"
       ]
     },
     {
@@ -18955,6 +18865,14 @@
       "lineage_id": "price_and_value",
       "unreached": [
         {
+          "label": "Prices in cowries",
+          "markers": [],
+          "sense_id": "price_and_value.cowries",
+          "terms": [
+            "price"
+          ]
+        },
+        {
           "label": "Prices in cowries and metal",
           "markers": [
             "scarcity raises the price"
@@ -20542,7 +20460,8 @@
           ],
           "sense_id": "war_and_security.covenants",
           "terms": [
-            "truce"
+            "truce",
+            "messenger"
           ]
         }
       ],
@@ -20775,7 +20694,9 @@
             "drink brewed from grain belongs to rite and feast"
           ],
           "sense_id": "wine_and_liquor.jiu",
-          "terms": []
+          "terms": [
+            "wine"
+          ]
         }
       ],
       "wikidata": null
@@ -20818,5 +20739,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "fcb49951308fc05968245482149be455bb8da0094656b9ac2a415bd06691b3d0"
+  "sources_sha256": "150198958edb4cc9fcef1d307aded1b0cd0113dc839422ce1d1ec804a0c5ce53"
 }

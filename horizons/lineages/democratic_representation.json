@@ -41,7 +41,10 @@
           "note": "the Athenian assembly and elections."
         }
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "spelled_terms": [
+        "assembly"
+      ]
     },
     {
       "sense_id": "democratic_representation.parliament",

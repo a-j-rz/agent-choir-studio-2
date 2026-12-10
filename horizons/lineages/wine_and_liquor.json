@@ -54,7 +54,9 @@
         }
       ],
       "prerequisites": [],
-      "terms": [],
+      "terms": [
+        "wine"
+      ],
       "markers": [
         "drink brewed from grain belongs to rite and feast"
       ],

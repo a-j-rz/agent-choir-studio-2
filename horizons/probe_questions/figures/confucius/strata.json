@@ -1,0 +1,42 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other. A main term holding a date is dropped\n     whatever it names (a period too): no question may carry a year (E1).\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing\n     chronological subdivisions too (a subdivision holding a digit, or naming a century), for\n     the same reason and E1's; and drop a heading whose main term names the literary form or\n     genre of the record's own book (FORM_HEADINGS, each listed with its reason).\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.\n  7. Amended (owner, 2026-12-09), the figures set only, from figure 10 on: drop a heading\n     whose last subdivision, before form stripping, is \"Biography\" (a biography: names the\n     author, not a domain).\n  8. Amended (owner, 2026-12-10; Decisions O51's banked gap), the figures set only, from\n     figure 13 on: after form stripping, drop a heading that still holds a date in any\n     subdivision (a digit, a century, or \"B.C.\"): no question may carry a year (E1).",
+  "per_figure": [
+    {
+      "figure": "confucius",
+      "sources": [
+        {
+          "ebook": 3330,
+          "rdf_sha256": "71ca7535b57e7c6e2106ea2b28a406e0d9f8caf439ae409840d24de08214ba0b"
+        }
+      ],
+      "lcsh": [
+        "Ethics -- China",
+        "Philosophy, Chinese"
+      ],
+      "dropped": [],
+      "candidates": [
+        "Ethics -- China",
+        "Philosophy, Chinese"
+      ],
+      "seed": "13cd1e5785e853b6e51625003918c0f2230122633aa01b5ff2ec44d8f3a8c11e",
+      "selected": [
+        "Ethics -- China",
+        "Philosophy, Chinese"
+      ],
+      "shortfall": 1
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "FIG-confucius-1",
+      "label": "Ethics -- China",
+      "source": "Project Gutenberg catalogue, LCSH, confucius"
+    },
+    {
+      "stratum": "FIG-confucius-2",
+      "label": "Philosophy, Chinese",
+      "source": "Project Gutenberg catalogue, LCSH, confucius"
+    }
+  ]
+}

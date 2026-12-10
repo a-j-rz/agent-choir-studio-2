@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "unit": "book",
+  "max_words": 340,
+  "max_words_rationale": "Book-level units split at 340 words (Sun Tzu's precedent), chosen by the owner over one chunk per saying because very short passages embed weakly (Phase 2). Splits fall between chapters except inside a chapter over 340 words.",
+  "word_count": "Whitespace-delimited tokens, including punctuation-only tokens.",
+  "split_strategy": "Recursively choose the paragraph boundary closest to half the words; if none, the nearest sentence boundary; if none, the nearest point just after a semicolon followed by whitespace. Preserve order and paragraph breaks. Fail if a span with no paragraph, sentence or semicolon boundary exceeds max_words. No overlap. A sentence boundary following a listed abbreviation ending in a full stop is excluded (case-sensitive). A sentence boundary after a token consisting of one or more uppercase initials, each followed by a full stop, is excluded.",
+  "abbreviations": [
+    "Mr",
+    "Mrs",
+    "Dr",
+    "Prof",
+    "Rev",
+    "St",
+    "Capt",
+    "Hon",
+    "etc",
+    "vol",
+    "p",
+    "pp",
+    "viz",
+    "cf",
+    "i.e",
+    "e.g"
+  ],
+  "initials": true
+}

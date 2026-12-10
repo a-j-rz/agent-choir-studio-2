@@ -40,7 +40,10 @@
           "note": "Agyrrhius bought the two-per-cent harbour tax for thirty talents, and his associates took shares with him."
         }
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "spelled_terms": [
+        "shares"
+      ]
     },
     {
       "sense_id": "trading_shares.publicani",

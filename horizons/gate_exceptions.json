@@ -10,6 +10,16 @@
       ],
       "reason": "A transcriber's error for 'definition' in the Treatise, Bk. I, Pt. II, Sect. IV ('than a just deflation of it'); the same file prints 'definition' elsewhere. The author's text is never edited, so the word stays in his corpus.",
       "decided": "owner, 2026-12-10 (figure 12)"
+    },
+    {
+      "figure_id": "confucius",
+      "chunk_id": "cf-b11-005",
+      "matched_surface": "energy",
+      "terms": [
+        "energy"
+      ],
+      "reason": "Legge's 'Yu has more than his own share of energy' (Analects XI.21): a person's vigour, not the force of position (shi) or Aristotle's energeia. 'energy' stays a breach term for the Detective (an old word in a new sense), so this one hit is excepted.",
+      "decided": "design chat, 2026-12-10 (figure 13), on O54's rule"
     }
   ]
 }

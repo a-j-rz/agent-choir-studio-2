@@ -3421,6 +3421,55 @@ clones.
   question", "hospitality industry", "anti-slavery society", "Emancipation Proclamation", "dipsomania", "risky
   prediction", "campaign finance"); Mill's methods (1843); the verifier's medieval election procedures. Record:
   `horizons/lineages/README.md`, "Class round 4".
+- **O56 — Figure 13, Confucius.** **RESOLVED 2026-12-10 (owner; the design chat's recommendations
+  unless noted).** *Pair 1 with Saint Paul* (figures 13–14): surveys, profiles and one stop 1 for
+  both; part A in two tabs (BUILD-C, BUILD-P), each checked by Tab VERIFY; Horizon, window and probe
+  one figure at a time. *Tooling first (`3454577`):* strata clause 8 (from figure 13, a heading
+  still holding a date in any subdivision after form stripping is dropped; the four figures with
+  strata keep theirs); a selftest case for the case-insensitive duplicate exception; the coverage
+  report shows MAPPED_OWN (display only; the key stays `mapped_his`). *Corpus (C13):* Legge's
+  Analects, English only (3330; the file does not say whether the 1861 or the 1893 edition).
+  *Rejected:* 4094 (the same translation with the Chinese interleaved); Lyall (24055; over 130 notes
+  and an index); L. Giles (46389; a selection re-sorted by topic); Jennings (only inside
+  compilations). Stripped: the digitizer's note, the title page, book and chapter headings, Legge's
+  paragraph numbers and a transcription artefact; kept: his 13 parenthesised supplied words and the
+  narration's "Confucius", "K'ung" and "Chung-ni". Chapters are numbered by position, because the
+  printed numerals slip in Books II, III, V, IX and XIV (499 chapters); 56 page breaks joined; 12
+  words broken across a line rejoined by a rule (the hyphen kept unless the text prints the word
+  whole elsewhere), with one exception, "administrative" (the design chat's predicted outcome for it
+  was wrong). *Chunking (owner):* one unit per book, split at 340 words, so splits fall between
+  sayings except inside the three chapters over 340 words. *Rejected:* one saying per chunk
+  (Marcus's precedent; 161 chapters are under 30 words, and short passages embed weakly, Phase 2).
+  124 chunks; token gate max 496 of 512. *Verification:* VERIFY's own parser matched all 499
+  chapters and 124 locators; it failed one brief item, unit ids (`analects-b01`…), which no code
+  reads, and the item was withdrawn (the recipe follows Sun Tzu's undated units). *Profile:* horizon
+  −479, his death (K15; the Zuo zhuan records it); born −551; `chinese`. *Rejected:* the Analects'
+  date (O13 covers only a figure with no recorded death year, and it would hand him Sun Tzu's
+  senses). Blind-verified with Paul's profile: 38 claims with two sealed, salted plants, both
+  caught. *Reading rule (owner):* "Your sayings were remembered by your disciples and set down after
+  your death by their followers: the Analects is their record of you, not your own writing. …"
+  *Gate:* 54 hits on his text, settled by rule. Legge's "wine" and "messenger" given to his own
+  senses (`jiu`; `covenants`, "envoys"); "letter", "shares" and "assembly" spelled; nine ordinary
+  words (character, habit, worth, market, anxiety, soul, passions, vigour, husbandry) removed from
+  Greek senses where Legge's English means something else (O14), so the Detective no longer flags
+  them for the two Chinese figures; "energy" (XI.21, a person's vigour) **a gate exception**;
+  "price" by a split, `price_and_value.cowries` (`chinese`, −900 circa, the Qiu Wei he), sealed by
+  the design chat and confirmed by a blind verifier, with payment in metal (disputed) left to the
+  −400 sense; this resolves O14's recorded dispute. Breach terms fall by 12 for him and 11 for Sun
+  Tzu, no other figure's. The design chat's first summary for the split ("valued … value") failed
+  his own-era block gate (O15's lesson) and was reworded. One pin moved: the pack-cite fixture's
+  sources hash. *Window (owner):* 10 lineages available, all `chinese`. Recorded misfits: education
+  without distinction of class (`paideia`), punishment that reforms (`correction`) and character by
+  practice (`hexis`) are his own doctrines beyond him, because their only source, the Analects, is
+  dated after 400 BCE (O14). *Rejected:* the Analects as a dating source (the compilers' later
+  layers would date senses to him). *Probe (a measurement):* headings Ethics -- China and
+  Philosophy, Chinese (a shortfall of one); 10 live calls, $0.0055 (`traces/20261210T213317Z-0f93`,
+  `…213335Z-e61f`); 32 terms: 2 mapped beyond ("ethnicity"), 0 own, 10 near, 20 unmapped, about a
+  dozen gaps, mostly modern state forms. The heading "Ethics -- China" produced a question about
+  modern China, not his domain. Claude's prediction, sealed and salted (`14def8f6…`): 3 of 5 held.
+  *Found in method, banked:* the runbook's probe plan prints fixed call counts (3 strata, 15 calls)
+  whatever the number of strata; the runbook needs `guard.sh` sourced, which the brief did not say.
+  *Name stems:* `confucius`, `kong`, `qiu`.
 
 ---
 

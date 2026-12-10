@@ -1779,6 +1779,7 @@ IDENTITY_STEMS = {
     "mary_wollstonecraft": {"mari", "wollstonecraft"},
     "jane_austen": {"austen", "jane"},
     "david_hume": {"david", "hume"},
+    "confucius": {"confucius", "kong", "qiu"},
 }
 
 

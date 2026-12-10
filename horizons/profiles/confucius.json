@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "confucius",
+  "lived": {
+    "born": -551,
+    "died": -479
+  },
+  "horizon_year": -479,
+  "horizon_year_basis": "Knowledge as of death (K15): died in 479 BCE in Lu, the year the Zuo zhuan records. Born in 551 BCE by the Shiji's reckoning; the Gongyang and Guliang commentaries give 552. His corpus, the Analects, was compiled after his death by his disciples and their followers, in layers through the Warring States period; it reports his sayings and is not his writing, so it does not date his horizon (O13's text-date rule is for a figure with no recorded death year).",
+  "milieu": "Born Kong Qiu, styled Zhongni, in 551 BCE near Qufu in the state of Lu, late in the Spring and Autumn period, when the Zhou kings reigned in name and power lay with the regional states and, within Lu, with three ministerial families. His father, Shuliang He, an elderly officer of the Lu garrison, died when he was about three; raised by his mother in modest circumstances. As a young man held minor posts, among them keeper of stores and of livestock (Mencius). Taught disciples of every rank, refusing no one who brought the smallest fee, a bundle of dried meat (Analects VII.7): the rites, music, the Odes and the Documents, and conduct in office; Yan Hui, Zilu, Zigong, Zixia and Zengzi were among them. Tradition says he served Lu as minister of crime (sikou) around 500 BCE. Left Lu about 497 BCE and travelled for some thirteen years among the states of Wei, Song, Chen, Cai and Chu, seeking a ruler who would employ him; returned to Lu in 484 BCE and taught there until his death in 479 BCE. Held up the founders of the Zhou and the Duke of Zhou as models. Wrote no surviving book: later tradition credited him with editing the Odes, the Documents and the Spring and Autumn Annals, a claim modern scholarship doubts. The Analects, which records his sayings and some of his disciples', was compiled after his death by later generations of the school.",
+  "traditions": [
+    {
+      "tradition": "chinese",
+      "basis": "Lived 551–479 BCE in Lu and the neighbouring Zhou states of the late Spring and Autumn period; his learning was the Zhou inheritance of rites, music, the Odes and the Documents; no contact with any other tradition is recorded.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person of the Chinese world around 500 BCE."
+}

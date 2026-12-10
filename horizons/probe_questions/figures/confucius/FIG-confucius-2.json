@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-confucius-2, label \"Philosophy, Chinese\", 2026-12-10T21:33:22.416Z, prompt sha256 092157eef963100063b4d6d5b12cc9f7382ba61f6db4deb19ac19d1ede6223e9",
+  "questions": [
+    "How might Confucian ideas about duty and family help me care for aging parents without losing sight of my own needs?",
+    "What can Daoist ideas about simplicity and non-forcing teach us about responding to climate change without becoming overwhelmed?",
+    "How could the Confucian ideal of humane leadership shape the way we judge political leaders today?"
+  ]
+}

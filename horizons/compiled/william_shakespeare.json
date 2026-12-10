@@ -74,17 +74,6 @@
     },
     {
       "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
-        "anxieti"
-      ],
-      "terms": [
-        "anxiety"
-      ]
-    },
-    {
-      "lineages": [
         "career"
       ],
       "stems": [
@@ -145,6 +134,9 @@
     {
       "lineages": [
         "democratic_representation"
+      ],
+      "spellings": [
+        "assembly"
       ],
       "stems": [
         "assembl"
@@ -396,17 +388,6 @@
       ],
       "terms": [
         "calvinist"
-      ]
-    },
-    {
-      "lineages": [
-        "habit"
-      ],
-      "stems": [
-        "charact"
-      ],
-      "terms": [
-        "character"
       ]
     },
     {
@@ -871,17 +852,6 @@
     },
     {
       "lineages": [
-        "habit"
-      ],
-      "stems": [
-        "habit"
-      ],
-      "terms": [
-        "habit"
-      ]
-    },
-    {
-      "lineages": [
         "addiction"
       ],
       "stems": [
@@ -972,17 +942,6 @@
       ],
       "terms": [
         "humours"
-      ]
-    },
-    {
-      "lineages": [
-        "agricultural_science"
-      ],
-      "stems": [
-        "husbandri"
-      ],
-      "terms": [
-        "husbandry"
       ]
     },
     {
@@ -1257,6 +1216,9 @@
       "lineages": [
         "messages_at_distance"
       ],
+      "spellings": [
+        "letter"
+      ],
       "stems": [
         "letter"
       ],
@@ -1354,17 +1316,6 @@
       ],
       "terms": [
         "maritime loan"
-      ]
-    },
-    {
-      "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "market"
-      ],
-      "terms": [
-        "market"
       ]
     },
     {
@@ -1677,17 +1628,6 @@
       ],
       "terms": [
         "partnership"
-      ]
-    },
-    {
-      "lineages": [
-        "talking_cures"
-      ],
-      "stems": [
-        "passion"
-      ],
-      "terms": [
-        "passions"
       ]
     },
     {
@@ -2097,6 +2037,9 @@
       "lineages": [
         "trading_shares"
       ],
+      "spellings": [
+        "shares"
+      ],
       "stems": [
         "share"
       ],
@@ -2126,17 +2069,6 @@
       ],
       "terms": [
         "sin of usury"
-      ]
-    },
-    {
-      "lineages": [
-        "psychology"
-      ],
-      "stems": [
-        "soul"
-      ],
-      "terms": [
-        "soul"
       ]
     },
     {
@@ -2442,17 +2374,6 @@
     },
     {
       "lineages": [
-        "energy"
-      ],
-      "stems": [
-        "vigour"
-      ],
-      "terms": [
-        "vigour"
-      ]
-    },
-    {
-      "lineages": [
         "democratic_representation"
       ],
       "stems": [
@@ -2510,17 +2431,6 @@
       ],
       "terms": [
         "wine"
-      ]
-    },
-    {
-      "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "worth"
-      ],
-      "terms": [
-        "worth"
       ]
     },
     {
@@ -20391,6 +20301,14 @@
       "lineage_id": "price_and_value",
       "unreached": [
         {
+          "label": "Prices in cowries",
+          "markers": [],
+          "sense_id": "price_and_value.cowries",
+          "terms": [
+            "price"
+          ]
+        },
+        {
           "label": "Prices in cowries and metal",
           "markers": [
             "scarcity raises the price"
@@ -22573,7 +22491,8 @@
           ],
           "sense_id": "war_and_security.covenants",
           "terms": [
-            "truce"
+            "truce",
+            "messenger"
           ]
         }
       ],
@@ -22833,7 +22752,9 @@
             "drink brewed from grain belongs to rite and feast"
           ],
           "sense_id": "wine_and_liquor.jiu",
-          "terms": []
+          "terms": [
+            "wine"
+          ]
         }
       ],
       "wikidata": null
@@ -22917,5 +22838,5 @@
   ],
   "oracle_epoch": "An educated person in England in the early seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "562e9774e9a61ccc701cca9ed03f72aa7b80e8d2d9cee61f0a21907e34861edc"
+  "sources_sha256": "7a3e5d2fc866bc3f718936bc1a8a566ae4d55e55b6a8788132d8e9432e0795bd"
 }

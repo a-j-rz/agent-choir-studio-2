@@ -13,17 +13,6 @@
     },
     {
       "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
-        "anxieti"
-      ],
-      "terms": [
-        "anxiety"
-      ]
-    },
-    {
-      "lineages": [
         "career"
       ],
       "stems": [
@@ -48,6 +37,9 @@
     {
       "lineages": [
         "democratic_representation"
+      ],
+      "spellings": [
+        "assembly"
       ],
       "stems": [
         "assembl"
@@ -179,17 +171,6 @@
       ],
       "terms": [
         "by lot"
-      ]
-    },
-    {
-      "lineages": [
-        "habit"
-      ],
-      "stems": [
-        "charact"
-      ],
-      "terms": [
-        "character"
       ]
     },
     {
@@ -407,17 +388,6 @@
     },
     {
       "lineages": [
-        "habit"
-      ],
-      "stems": [
-        "habit"
-      ],
-      "terms": [
-        "habit"
-      ]
-    },
-    {
-      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -470,17 +440,6 @@
       ],
       "terms": [
         "humours"
-      ]
-    },
-    {
-      "lineages": [
-        "agricultural_science"
-      ],
-      "stems": [
-        "husbandri"
-      ],
-      "terms": [
-        "husbandry"
       ]
     },
     {
@@ -578,6 +537,9 @@
       "lineages": [
         "messages_at_distance"
       ],
+      "spellings": [
+        "letter"
+      ],
       "stems": [
         "letter"
       ],
@@ -606,17 +568,6 @@
       ],
       "terms": [
         "maritime loan"
-      ]
-    },
-    {
-      "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "market"
-      ],
-      "terms": [
-        "market"
       ]
     },
     {
@@ -766,17 +717,6 @@
       ],
       "terms": [
         "partnership"
-      ]
-    },
-    {
-      "lineages": [
-        "talking_cures"
-      ],
-      "stems": [
-        "passion"
-      ],
-      "terms": [
-        "passions"
       ]
     },
     {
@@ -942,22 +882,14 @@
       "lineages": [
         "trading_shares"
       ],
+      "spellings": [
+        "shares"
+      ],
       "stems": [
         "share"
       ],
       "terms": [
         "shares"
-      ]
-    },
-    {
-      "lineages": [
-        "psychology"
-      ],
-      "stems": [
-        "soul"
-      ],
-      "terms": [
-        "soul"
       ]
     },
     {
@@ -1074,17 +1006,6 @@
     },
     {
       "lineages": [
-        "energy"
-      ],
-      "stems": [
-        "vigour"
-      ],
-      "terms": [
-        "vigour"
-      ]
-    },
-    {
-      "lineages": [
         "democratic_representation"
       ],
       "stems": [
@@ -1116,17 +1037,6 @@
       ],
       "terms": [
         "wine"
-      ]
-    },
-    {
-      "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "worth"
-      ],
-      "terms": [
-        "worth"
       ]
     },
     {
@@ -21034,6 +20944,14 @@
       "lineage_id": "price_and_value",
       "unreached": [
         {
+          "label": "Prices in cowries",
+          "markers": [],
+          "sense_id": "price_and_value.cowries",
+          "terms": [
+            "price"
+          ]
+        },
+        {
           "label": "Prices in cowries and metal",
           "markers": [
             "scarcity raises the price"
@@ -23524,7 +23442,8 @@
           ],
           "sense_id": "war_and_security.covenants",
           "terms": [
-            "truce"
+            "truce",
+            "messenger"
           ]
         }
       ],
@@ -23813,7 +23732,9 @@
             "drink brewed from grain belongs to rite and feast"
           ],
           "sense_id": "wine_and_liquor.jiu",
-          "terms": []
+          "terms": [
+            "wine"
+          ]
         }
       ],
       "wikidata": null
@@ -23903,5 +23824,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the mid-fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "454dfad19ce3ae0156d63b9e9e726d8c3c0b0b9a82e1bd4aa852199836fc540c"
+  "sources_sha256": "5e259be6ca1a3817cda48175a432bf3e5fbf546d07184efb55c20ef41c65c710"
 }

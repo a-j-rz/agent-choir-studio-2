@@ -28,10 +28,8 @@
       "terms": [
         "price",
         "value",
-        "worth",
         "buyer",
         "seller",
-        "market",
         "money"
       ],
       "markers": [
@@ -50,6 +48,33 @@
         {
           "citation": "Publilius Syrus, Sententiae (1st c. BCE)",
           "note": "Attributed maxim: a thing is worth what its buyer will pay."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "price_and_value.cowries",
+      "label": "Prices in cowries",
+      "summary": "Goods and land are priced in strings of cowries and exchanged at that price.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -900,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "price"
+      ],
+      "markers": [],
+      "hazards": [
+        "Payment in metal by weight (Hu ding, c. 900 BCE) is attested but disputed: lüe is a unit of weight and the material is often unnamed. Left to price_and_value.cowries_and_metal (cautious rule)."
+      ],
+      "sources": [
+        {
+          "citation": "Qiu Wei he inscription (King Gong, year 3; c. 920 BCE)",
+          "note": "Jade insignia valued at eighty strings of cowries, exchanged for ten fields."
         }
       ],
       "confidence": "medium"
@@ -74,13 +99,9 @@
         "scarcity raises the price"
       ],
       "hazards": [
-        "Dated −400 by the cautious rule; the verifier dated it −900 on the Qiu Wei he. A recorded dispute (lineages README)."
+        "The earlier, narrower form, prices in cowries on the Qiu Wei he, is split out as price_and_value.cowries (−900, circa; figure 13, 2026-12-10). This sense keeps the scarcity marker and metal, dated by the Sunzi."
       ],
       "sources": [
-        {
-          "citation": "Qiu Wei he inscription (King Gong)",
-          "note": "A jade tablet priced at eighty strings of cowries, exchanged for land."
-        },
         {
           "citation": "Sunzi bingfa, ch. II, §12–13",
           "note": "The presence of an army causes prices to go up."

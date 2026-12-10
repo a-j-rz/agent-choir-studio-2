@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "figure_id": "confucius",
+  "author": "Confucius (Kong Qiu), as his disciples and their followers recorded him",
+  "included_works": [
+    "The Analects (Lunyu), Books I–XX"
+  ],
+  "period": "Sayings of Confucius (551–479 BCE) and of some of his disciples, compiled after his death by later generations of his school, in layers through the Warring States period.",
+  "genre": "Recorded sayings and conversations",
+  "audience_context": "Short sayings and exchanges with disciples, rulers and officials, kept by his school as teaching.",
+  "authorship_status": "James Legge's English translation of the twenty books. Not Confucius's own writing: his sayings as his disciples and their followers remembered them, with some sayings of disciples and some descriptions of him. Excluded: the digitizer's note, Legge's title page, book and chapter headings, and Legge's paragraph numbers. The Chinese text, Legge's notes and his prolegomena are not in this file.",
+  "prompt_edition": "in James Legge's English translation",
+  "reading_rule": "Your sayings were remembered by your disciples and set down after your death by their followers: the Analects is their record of you, not your own writing. Some passages give a disciple's words, and some describe you: name who speaks any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": "James Legge",
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 3330,
+        "edition": "The Chinese Classics, vol. I, Confucian Analects (English translation portion); the file does not state whether the 1861 edition or the revised edition of 1893"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "gutenberg_number": 3330,
+      "sha256": "a42433a069290280b52f13cd5832a74aa6ecd6cd4e881fa572ccb34e92e5807a",
+      "retrieval_date": "2026-12-10",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/confucius/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "work_order": "Books I–XX in the received order; no composition chronology inferred."
+  },
+  "locators": "Analects <ROMAN>.<n> or <ROMAN>.<a>–<b>: book, then chapter by position in the book (Legge's count). A range is a chunk spanning several chapters; '(part i of n)' a chapter split across chunks. Printed chapter numerals that slip are not used. Never inferred.",
+  "exclusions": [
+    "pg3330: envelope: 2 spans",
+    "pg3330: transcriber_artefact: 1 spans",
+    "pg3330: digitizer_note: 1 spans",
+    "pg3330: title_page: 2 spans",
+    "pg3330: book_heading: 20 spans",
+    "pg3330: chapter_heading: 499 spans",
+    "pg3330: paragraph_number: 537 spans",
+    "pg3330: line_end_hyphen: 1 spans"
+  ],
+  "caveats": [
+    "Chapter numerals misprinted in Books II (two XVII, no XVIII), III (two XVII, no XVIII; XXXII where XXIII belongs), V (two VII, no VIII), IX (XXII, XXV, XXIV, XXV) and XIV (two XLVI); chapters are located by position (PENDING).",
+    "Paragraph-number slips in XIII.20 ([1, 3, 3, 4]) and XVII.5 (starts at 2), moot once the numbers are stripped (PENDING).",
+    "The digitizer's page breaks are joined.",
+    "Legge's parenthesised supplied words (13) are kept as printed.",
+    "The narration names him as \"Confucius\", \"K'ung\" and \"Chung-ni\"; kept as the text's own.",
+    "The line `Ver.12.12.00*END*` inside the envelope is a transcription artefact, stripped.",
+    "Twelve words broken across a printed line are rejoined: a hyphen kept where the text hyphenates the word elsewhere, removed where it prints the word whole elsewhere, kept otherwise, except 'administrative' (Book XI), joined by exception."
+  ],
+  "rights_status": "James Legge (1815–1897): public domain in the United States and the United Kingdom. Corpus text and generated data are excluded from the public repository."
+}

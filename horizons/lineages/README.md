@@ -552,6 +552,60 @@ mapped beyond, none his own.
 - **A near match that is only a stem:** "public-interest groups" to a term of one of his
   available senses ("interest").
 
+## Confucius's gate (figure 13)
+
+The runbook gate found 54 hits in Legge's Analects, each settled by the design chat (2026-12-10)
+by one of four rules: give the word to a sense he has; spell a term (O18); remove a term where
+Legge's ordinary English means something else (O14's re-term); split a sense on a securely dated
+source (round 4's split, O14's source rule).
+
+- **The split:** `price_and_value.cowries` ("Prices in cowries", `chinese`, −900 circa), on the
+  Qiu Wei he inscription (King Gong, year 3; c. 920 BCE): jade insignia valued at eighty strings
+  of cowries, exchanged for ten fields. Two readers agreed, the design chat and a blind verifier.
+  Payment in metal by weight (Hu ding, c. 900 BCE) is disputed and left to
+  `price_and_value.cowries_and_metal` (−400, the Sunzi), which keeps the scarcity marker and
+  metal. Sun Tzu's edge for prices stays the −400 sense. (2 `price` hits.)
+- **Words given to senses he has:** "wine" to `wine_and_liquor.jiu` (Legge's word for jiu; 4
+  hits); "messenger" to `war_and_security.covenants` (the envoys of its label; 5 hits).
+- **Spelled terms:** "letter" in `messages_at_distance.courier_and_signal` ("letters" here means
+  learning; 2 hits); "shares" in `trading_shares.tax_farming` (2 hits); "assembly" in
+  `democratic_representation.assembly` (1 hit, "assembled").
+- **Re-terms** (Legge's ordinary English): "worth" and "market" out of
+  `price_and_value.classical` (merit; a marketplace; 9 hits); "habit" and "character" out of
+  `habit.hexis`, which now has no terms (13 hits); "anxiety" out of `mental_disorder.humoral`
+  (worry; 7 hits); "vigour" out of `energy.energeia` (2 hits; "energy" stays); "soul" out of
+  `psychology.psyche` (2 hits); "passions" out of `talking_cures.speech_as_drug` (1 hit);
+  "husbandry" out of `agricultural_science.husbandry` (farming; 3 hits; "fallow" stays).
+- **The one exception:** "energy" in Analects XI.21 (`cf-b11-005`, "Yu has more than his own
+  share of energy"): a person's vigour, not the force of position (shi) or Aristotle's energeia.
+  "energy" stays a breach term for the Detective (an old word in a new sense), so this one hit is
+  listed in `horizons/gate_exceptions.json` (O54's rule).
+
+The Detective no longer flags character, habit, worth, market, anxiety, soul, passions, vigour or
+husbandry for the two Chinese figures; they were ordinary English in every period. Confucius's
+breach terms fall by 12 (price as well), Sun Tzu's by 11; every other figure's are unchanged.
+
+Found in method: the design chat's first summary for the split ('valued … value') used a term of
+the Greek sense and failed Confucius's own-era block gate (2 block hits); reworded with the
+sense's own term. O15's lesson: our own text is gated too.
+
+Window confirmed (owner, 2026-12-10). Recorded misfits, the rule's outcome: public_education.paideia (450 BCE; Analects XV.38), criminal_justice.correction (390 BCE; II.3) and habit.hexis (400 BCE; XVII.2) are his own doctrines but beyond him, because their only source is the Analects, which O14 dates after 400 BCE. Rejected: the Analects as a dating source (the compilers' later layers would date senses to him).
+
+## Confucius's probe (figure 13; Decisions O56): recorded, not seeded
+
+**Probe** (`traces/20261210T213335Z-e61f`; questions `traces/20261210T213317Z-0f93`): headings
+Ethics -- China; Philosophy, Chinese (two strata: a shortfall of one); 32 terms: 20 unmapped,
+10 near, 2 mapped beyond ("ethnicity", the 1950 sense), none his own.
+
+- **Modern state forms, unmapped:** the communist party, the modern state and its agencies,
+  citizenship in a nation-state, liberal, representative and participatory democracy, democratic
+  accountability, paternalism as a doctrine, diaspora, the modern company and macroeconomic
+  growth. Several are one gap under two names.
+- **A heading that names a country asked about the country:** "Ethics -- China" produced a
+  question about modern China, not his domain. Recorded for the strata rule.
+- **"value" and "valuing"** matched the term of the Greek theory of value in modern prose: the
+  term doing its job broadly, not a stemming error.
+
 ## Class round 4 (Decisions O55)
 
 Five lineages for the missing subjects the probes of figures 9–12 measured (`testing_claims`,

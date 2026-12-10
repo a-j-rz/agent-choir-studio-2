@@ -1116,7 +1116,10 @@ exception; his probe found no lineage for the testing of knowledge, his own doma
 (O55): five lineages for the probes' missing subjects (testing a claim, cognitive bias, women's
 rights, social class, reproductive health), electoral machinery as its own lineage, lawful interest
 and nine window misfits as splits, 146 → 152 lineages; the corpus gate's "hotel" hits kept that
-sense at 1782. Next: the remaining twelve figures in pairs, Confucius and Saint Paul first.
+sense at 1782. Figure 13, Confucius (O56): Legge's Analects, 124 chunks by book; horizon −479;
+54 gate hits settled by rule, with one split (prices in cowries, −900) and one exception; three
+of his own doctrines recorded as window misfits, because the Analects is dated after 400 BCE.
+Next: Saint Paul, then the remaining ten figures in pairs.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

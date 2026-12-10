@@ -1,0 +1,8 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-confucius-1.json sha256 54617703bedf2730e233510f74023f69408cfdb471ed7641c26594e9b0fcd137; FIG-confucius-2.json sha256 e433241f76b911c85cc9c79689fcd13c86e95a7dbab12586331de6f461b41ba2; split.json sha256 02c5b39abe19aeddd365ab1ec06e6a2c177715f4cbdf6ed3771717635bddf346",
+  "questions": [
+    "How can people discuss ethical concerns about China without stereotyping its people or overlooking the country’s diversity? ",
+    "How could the Confucian ideal of humane leadership shape the way we judge political leaders today?"
+  ]
+}

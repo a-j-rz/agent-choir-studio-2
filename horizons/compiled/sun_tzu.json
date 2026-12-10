@@ -13,6 +13,17 @@
     },
     {
       "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "messeng"
+      ],
+      "terms": [
+        "messenger"
+      ]
+    },
+    {
+      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -53,6 +64,17 @@
       ],
       "terms": [
         "truce"
+      ]
+    },
+    {
+      "lineages": [
+        "wine_and_liquor"
+      ],
+      "stems": [
+        "wine"
+      ],
+      "terms": [
+        "wine"
       ]
     }
   ],
@@ -571,17 +593,6 @@
         "mental_disorder"
       ],
       "stems": [
-        "anxieti"
-      ],
-      "terms": [
-        "anxiety"
-      ]
-    },
-    {
-      "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
         "anxieti",
         "attack"
       ],
@@ -807,6 +818,9 @@
     {
       "lineages": [
         "democratic_representation"
+      ],
+      "spellings": [
+        "assembly"
       ],
       "stems": [
         "assembl"
@@ -1876,17 +1890,6 @@
       ],
       "terms": [
         "central bank"
-      ]
-    },
-    {
-      "lineages": [
-        "habit"
-      ],
-      "stems": [
-        "charact"
-      ],
-      "terms": [
-        "character"
       ]
     },
     {
@@ -5359,17 +5362,6 @@
     },
     {
       "lineages": [
-        "habit"
-      ],
-      "stems": [
-        "habit"
-      ],
-      "terms": [
-        "habit"
-      ]
-    },
-    {
-      "lineages": [
         "ecology"
       ],
       "stems": [
@@ -5937,17 +5929,6 @@
       ],
       "terms": [
         "humours"
-      ]
-    },
-    {
-      "lineages": [
-        "agricultural_science"
-      ],
-      "stems": [
-        "husbandri"
-      ],
-      "terms": [
-        "husbandry"
       ]
     },
     {
@@ -7161,6 +7142,9 @@
       "lineages": [
         "messages_at_distance"
       ],
+      "spellings": [
+        "letter"
+      ],
       "stems": [
         "letter"
       ],
@@ -7592,17 +7576,6 @@
         "price_and_value"
       ],
       "stems": [
-        "market"
-      ],
-      "terms": [
-        "market"
-      ]
-    },
-    {
-      "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
         "market",
         "power"
       ],
@@ -7921,17 +7894,6 @@
       ],
       "terms": [
         "meritocratic"
-      ]
-    },
-    {
-      "lineages": [
-        "messages_at_distance"
-      ],
-      "stems": [
-        "messeng"
-      ],
-      "terms": [
-        "messenger"
       ]
     },
     {
@@ -9201,17 +9163,6 @@
       ],
       "terms": [
         "pascaline"
-      ]
-    },
-    {
-      "lineages": [
-        "talking_cures"
-      ],
-      "stems": [
-        "passion"
-      ],
-      "terms": [
-        "passions"
       ]
     },
     {
@@ -12006,6 +11957,9 @@
       "lineages": [
         "trading_shares"
       ],
+      "spellings": [
+        "shares"
+      ],
       "stems": [
         "share"
       ],
@@ -12348,17 +12302,6 @@
       ],
       "terms": [
         "sonar"
-      ]
-    },
-    {
-      "lineages": [
-        "psychology"
-      ],
-      "stems": [
-        "soul"
-      ],
-      "terms": [
-        "soul"
       ]
     },
     {
@@ -14038,17 +13981,6 @@
     },
     {
       "lineages": [
-        "energy"
-      ],
-      "stems": [
-        "vigour"
-      ],
-      "terms": [
-        "vigour"
-      ]
-    },
-    {
-      "lineages": [
         "criminal_justice"
       ],
       "stems": [
@@ -14499,17 +14431,6 @@
     },
     {
       "lineages": [
-        "wine_and_liquor"
-      ],
-      "stems": [
-        "wine"
-      ],
-      "terms": [
-        "wine"
-      ]
-    },
-    {
-      "lineages": [
         "electronic_surveillance"
       ],
       "stems": [
@@ -14634,17 +14555,6 @@
     },
     {
       "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "worth"
-      ],
-      "terms": [
-        "worth"
-      ]
-    },
-    {
-      "lineages": [
         "constitutional_government"
       ],
       "stems": [
@@ -14728,7 +14638,6 @@
     "antisemitic",
     "antisemitism",
     "antislavery society",
-    "anxiety",
     "anxiety attack",
     "anxiety disorder",
     "anxiety neurosis",
@@ -14852,7 +14761,6 @@
     "cedaw",
     "cell phone",
     "central bank",
-    "character",
     "charging station",
     "charging stations",
     "checks and balances",
@@ -15162,7 +15070,6 @@
     "greenhouse gas emissions",
     "gross domestic product",
     "gymnosophists",
-    "habit",
     "habitat loss",
     "habitual drunkenness",
     "hacker",
@@ -15215,7 +15122,6 @@
     "human rights law",
     "human-caused climate change",
     "humours",
-    "husbandry",
     "hybrid working",
     "hydrophone",
     "hyperlink",
@@ -15366,7 +15272,6 @@
     "marginal utility",
     "maristan",
     "maritime loan",
-    "market",
     "market power",
     "mass media",
     "mass surveillance",
@@ -15395,7 +15300,6 @@
     "merit system",
     "meritocracy",
     "meritocratic",
-    "messenger",
     "meta-analysis",
     "metadata collection",
     "methadone",
@@ -15512,7 +15416,6 @@
     "partners",
     "partnership",
     "pascaline",
-    "passions",
     "passport",
     "passports",
     "peer review",
@@ -15795,7 +15698,6 @@
     "social services",
     "software",
     "sonar",
-    "soul",
     "source criticism",
     "sovereign state",
     "spagyric",
@@ -15951,7 +15853,6 @@
     "velocipede",
     "video call",
     "video chat",
-    "vigour",
     "violence interrupters",
     "violence interruption",
     "vis viva",
@@ -15995,7 +15896,6 @@
     "whitehead torpedo",
     "wifi",
     "wildlife translocation",
-    "wine",
     "wiretap",
     "wiretapping",
     "woman suffrage",
@@ -16007,7 +15907,6 @@
     "workplace safety",
     "works sick fund",
     "world wide web",
-    "worth",
     "written constitution",
     "written word",
     "zero waste"
@@ -16374,7 +16273,6 @@
           ],
           "sense_id": "agricultural_science.husbandry",
           "terms": [
-            "husbandry",
             "fallow"
           ]
         }
@@ -18544,8 +18442,7 @@
           ],
           "sense_id": "energy.energeia",
           "terms": [
-            "energy",
-            "vigour"
+            "energy"
           ]
         },
         {
@@ -19226,10 +19123,7 @@
             "habit is a moral achievement or failure"
           ],
           "sense_id": "habit.hexis",
-          "terms": [
-            "habit",
-            "character"
-          ]
+          "terms": []
         }
       ],
       "wikidata": null
@@ -20608,8 +20502,7 @@
             "melancholy",
             "melancholia",
             "black bile",
-            "humours",
-            "anxiety"
+            "humours"
           ]
         }
       ],
@@ -21407,10 +21300,8 @@
           "terms": [
             "price",
             "value",
-            "worth",
             "buyer",
             "seller",
-            "market",
             "money"
           ]
         }
@@ -21696,7 +21587,6 @@
           ],
           "sense_id": "psychology.psyche",
           "terms": [
-            "soul",
             "know thyself"
           ]
         }
@@ -23281,7 +23171,6 @@
           ],
           "sense_id": "talking_cures.speech_as_drug",
           "terms": [
-            "passions",
             "judgement",
             "therapy"
           ]
@@ -24421,5 +24310,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 400 BCE.",
   "schema_version": "3",
-  "sources_sha256": "00708972baf2e384377d8fae12639af4361f1efaf255c9f291b9fc69f4ee148c"
+  "sources_sha256": "1c076b719b893367c6f67669afbd1445438bd56a1e27fadb5910427abf796d3c"
 }

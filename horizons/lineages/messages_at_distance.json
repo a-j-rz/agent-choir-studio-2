@@ -51,7 +51,10 @@
           "note": "Augustus establishes relays of couriers and vehicles: the imperial post."
         }
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "spelled_terms": [
+        "letter"
+      ]
     },
     {
       "sense_id": "messages_at_distance.envoys_and_signals",
