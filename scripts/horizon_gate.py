@@ -375,6 +375,15 @@ def selftest() -> int:
             error = str(e)
         check("(f) the committed entry twice fails validation as a duplicate",
               error is not None and "duplicate" in error, f"{error}")
+        bad.write_text(json.dumps({"schema_version": "1", "exceptions": [
+            committed[0], dict(committed[0], matched_surface="Deflation")]}), encoding="utf-8")
+        try:
+            load_exceptions(bad)
+            error = None
+        except GateError as e:
+            error = str(e)
+        check("(g) a copy differing only in the surface's case fails validation as a duplicate",
+              error is not None and "duplicate" in error, f"{error}")
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({len(failures)})")
     return 0 if not failures else 1

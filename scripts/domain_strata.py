@@ -34,8 +34,9 @@ The rule, fixed (owner, 2026-12-08) before any record was fetched:
 Writes horizons/probe_questions/domains/strata.json, for ROUND3_FIGURES only: round 3 was built
 from those eight, so a figure built later never changes it. --figure applies the same rule to one
 built figure and writes horizons/probe_questions/figures/<id>/strata.json, its step-12 probe
-strata (Decisions O50), under BIOGRAPHY_AMENDMENT for every figure not in PRE_BIOGRAPHY_AMENDMENT,
-its text appended to the rule its strata.json records. Records are read from
+strata (Decisions O50), under BIOGRAPHY_AMENDMENT for every figure not in PRE_BIOGRAPHY_AMENDMENT
+and DATE_AMENDMENT for every figure not in PRE_DATE_AMENDMENT, each text appended to the rule its
+strata.json records. Records are read from
 corpora/<figure>/data/rdf/ (gitignored, like the texts). No question is generated here.
 """
 
@@ -103,6 +104,14 @@ BIOGRAPHY_AMENDMENT = (
     '     whose last subdivision, before form stripping, is "Biography" (a biography: names the\n'
     "     author, not a domain).")
 PRE_BIOGRAPHY_AMENDMENT = ("john_stuart_mill",)
+# The figures set only (O50): round 3 never reads these. The four figures with strata were built
+# before the amendment and keep the rule they were built under, so they --check identical.
+DATE_REASON = "a date in a subdivision (E1)"
+DATE_AMENDMENT = (
+    "  8. Amended (owner, 2026-12-10; Decisions O51's banked gap), the figures set only, from\n"
+    "     figure 13 on: after form stripping, drop a heading that still holds a date in any\n"
+    '     subdivision (a digit, a century, or "B.C."): no question may carry a year (E1).')
+PRE_DATE_AMENDMENT = ("john_stuart_mill", "mary_wollstonecraft", "jane_austen", "david_hume")
 
 
 class Refused(Exception):
@@ -154,15 +163,25 @@ def biography(heading: str) -> bool:
     return len(parts) > 1 and parts[-1] == "Biography"
 
 
-def figure_rule(figure_id: str) -> tuple[str, bool]:
-    """The rule a --figure build runs under, and whether the biography amendment applies."""
-    if figure_id in PRE_BIOGRAPHY_AMENDMENT:
-        return RULE, False
-    return RULE.rstrip() + "\n" + BIOGRAPHY_AMENDMENT + "\n", True
+def figure_rule(figure_id: str) -> tuple[str, bool, bool]:
+    """The rule a --figure build runs under, and whether the biography and date amendments apply."""
+    rule = RULE
+    biography_amended = figure_id not in PRE_BIOGRAPHY_AMENDMENT
+    date_amended = figure_id not in PRE_DATE_AMENDMENT
+    if biography_amended:
+        rule = rule.rstrip() + "\n" + BIOGRAPHY_AMENDMENT + "\n"
+    if date_amended:
+        rule = rule.rstrip() + "\n" + DATE_AMENDMENT + "\n"
+    return rule, biography_amended, date_amended
 
 
 def chronological(subdivision: str) -> bool:
     return bool(re.search(r"\d|\bcentury\b", subdivision, flags=re.I))
+
+
+def dated_subdivision(heading: str) -> bool:
+    """Clause 8: a subdivision after the main term holds a date (chronological, or "B.C.")."""
+    return any(chronological(s) or "B.C." in s for s in heading.split(" -- ")[1:])
 
 
 def strip_form(heading: str) -> str:
@@ -182,7 +201,7 @@ def pick(figure_id: str, candidates: list[str], rule: str = RULE) -> tuple[list[
 
 
 def figure_strata(figure_id: str, records: dict[int, bytes], rule: str = RULE,
-                  drop_biography: bool = False) -> dict:
+                  drop_biography: bool = False, drop_dated: bool = False) -> dict:
     raw, dropped, sources = [], [], []
     for n, data in records.items():
         sources.append({"ebook": n, "rdf_sha256": hashlib.sha256(data).hexdigest()})
@@ -196,6 +215,9 @@ def figure_strata(figure_id: str, records: dict[int, bytes], rule: str = RULE,
             dropped.append({"heading": heading, "reason": reason})
             continue
         stripped = strip_form(heading)
+        if drop_dated and dated_subdivision(stripped):
+            dropped.append({"heading": heading, "reason": DATE_REASON})
+            continue
         if stripped not in candidates:
             candidates.append(stripped)
     candidates.sort()
@@ -242,9 +264,10 @@ def build(sf_json: Path, figures: list[str] | None = None) -> dict:
 
 def figure_doc(figure_id: str, records: dict[int, bytes]) -> dict:
     """One figure's own strata (O50): figure_strata unchanged, stratum ids FIG-<id>-1..3, no SF
-    stratum; round 3's shape. The rule is figure_rule's: amended unless PRE_BIOGRAPHY_AMENDMENT."""
-    rule, amended = figure_rule(figure_id)
-    result = figure_strata(figure_id, records, rule, amended)
+    stratum; round 3's shape. The rule is figure_rule's: amended unless PRE_BIOGRAPHY_AMENDMENT,
+    and again unless PRE_DATE_AMENDMENT."""
+    rule, biography_amended, date_amended = figure_rule(figure_id)
+    result = figure_strata(figure_id, records, rule, biography_amended, date_amended)
     strata = [{"stratum": f"FIG-{figure_id}-{i}", "label": label,
                "source": f"Project Gutenberg catalogue, LCSH, {figure_id}"}
               for i, label in enumerate(result["selected"], 1)]
@@ -375,17 +398,42 @@ def selftest() -> int:
     case("--figure drops a biography heading, keeps the rest; the amendment in its rule",
          after["dropped"] == [{"heading": "X -- Biography", "reason": BIOGRAPHY_REASON}]
          and after["candidates"] == ["Y"]
-         and figure_doc("toy", bio)["rule"].endswith(BIOGRAPHY_AMENDMENT.strip()))
+         and figure_doc("toy", bio)["rule"].endswith(BIOGRAPHY_AMENDMENT + "\n" + DATE_AMENDMENT))
     module = sys.modules[__name__]
-    saved_pre = module.PRE_BIOGRAPHY_AMENDMENT
-    module.PRE_BIOGRAPHY_AMENDMENT = (*saved_pre, "toy_pre")
+    saved_pre = module.PRE_BIOGRAPHY_AMENDMENT, module.PRE_DATE_AMENDMENT
+    # Like Mill, a figure built before both amendments.
+    module.PRE_BIOGRAPHY_AMENDMENT = (*saved_pre[0], "toy_pre")
+    module.PRE_DATE_AMENDMENT = (*saved_pre[1], "toy_pre")
     try:
         pre = figure_doc("toy_pre", bio)
     finally:
-        module.PRE_BIOGRAPHY_AMENDMENT = saved_pre
+        module.PRE_BIOGRAPHY_AMENDMENT, module.PRE_DATE_AMENDMENT = saved_pre
     case("a figure in PRE_BIOGRAPHY_AMENDMENT keeps X, under the unamended rule",
          pre["per_figure"][0]["candidates"] == ["X", "Y"] and not pre["per_figure"][0]["dropped"]
          and pre["rule"] == RULE.strip())
+    # Clause 8 (O51's banked gap): a date in a middle subdivision, which clauses 3 and 4 miss.
+    revolution = "France -- History -- Revolution, 1789-1799 -- Causes"
+    politics = "Great Britain -- Politics and government -- 1760-1820"
+    dated = {1: record((LCSH, revolution), (LCSH, politics))}
+    new = figure_doc("toy", dated)
+    case("(a) a new figure: a date in a middle subdivision dropped, with its reason",
+         {"heading": revolution, "reason": DATE_REASON} in new["per_figure"][0]["dropped"]
+         and not any(c.startswith("France") for c in new["per_figure"][0]["candidates"]))
+    case("(b) a new figure: a trailing period still stripped, the heading kept",
+         "Great Britain -- Politics and government" in new["per_figure"][0]["candidates"]
+         and politics not in new["per_figure"][0]["candidates"]
+         and politics not in [d["heading"] for d in new["per_figure"][0]["dropped"]])
+    saved_date = module.PRE_DATE_AMENDMENT
+    module.PRE_DATE_AMENDMENT = (*saved_date, "toy_pre_date")
+    try:
+        old = figure_doc("toy_pre_date", dated)
+    finally:
+        module.PRE_DATE_AMENDMENT = saved_date
+    case("(c) a figure in PRE_DATE_AMENDMENT: the middle-date heading survives as before",
+         revolution in old["per_figure"][0]["candidates"] and not old["per_figure"][0]["dropped"])
+    case("(d) a new figure's rule ends with clause 8; a PRE figure's does not",
+         new["rule"].endswith(DATE_AMENDMENT) and "  8. Amended" not in old["rule"]
+         and "  8. Amended" not in figure_rule("mary_wollstonecraft")[0])
     print(f"{len(fails)} failed" if fails else "selftest: all passed")
     return 1 if fails else 0
 

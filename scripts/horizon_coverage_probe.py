@@ -342,12 +342,12 @@ def render(answers, report, show_answers=True):
     for g in report["unmapped_by_concept"]:
         out.append(f"  {g['answers_using']}/{report['answers']}  {g['concept']}  "
                    f"— terms: {', '.join(g['terms'])} — emerged: {', '.join(g['emerged'])}")
-    out += ["", "=== MAPPED_HIS (matched a term of one of his available senses)"]
+    out += ["", "=== MAPPED_OWN (matched a term of one of the figure's own available senses)"]
     out += [f"  Q{m['question_number']}s{m['sample']}  {m['term']}  ({m['concept']})"
             for m in report["mapped_his"]] or ["  none"]
     c = report["counts"]
     out += ["", f"counts: extracted {c['extracted']} · mapped_beyond {c['mapped_beyond']} · "
-            f"mapped_his {c['mapped_his']} · near {c['near']} · unmapped {c['unmapped']}",
+            f"mapped_own {c['mapped_his']} · near {c['near']} · unmapped {c['unmapped']}",
             f"calls: {report['calls']} · estimated cost: ${report['cost_usd']:.8f}"]
     return "\n".join(out)
 
@@ -439,6 +439,14 @@ def selftest():
             failures += _case("(e) refuses a figure with no questions file", False, "NOT REFUSED")
         except ProbeStopped as error:
             failures += _case("(e) refuses a figure with no questions file", True, str(error))
+    # Display only: the data key stays mapped_his (earlier traces hold it); the report reads "own".
+    toy = {"answers": 1, "unmapped_by_concept": [], "calls": 0, "cost_usd": 0.0,
+           "mapped_his": [{"question_number": 1, "sample": 1, "term": "t", "concept": "c"}],
+           "counts": {"extracted": 1, "mapped_beyond": 0, "mapped_his": 1, "near": 0, "unmapped": 0}}
+    shown = render([], toy)
+    failures += _case("(g) the report says MAPPED_OWN / mapped_own, never MAPPED_HIS or 'his'",
+                      "=== MAPPED_OWN" in shown and "mapped_own 1" in shown
+                      and "MAPPED_HIS" not in shown and "his available" not in shown)
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
 
