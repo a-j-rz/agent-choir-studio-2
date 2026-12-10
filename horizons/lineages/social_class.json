@@ -1,0 +1,204 @@
+{
+  "schema_version": "1",
+  "lineage_id": "social_class",
+  "label": "Social class",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "social_class.rich_poor_middle",
+      "label": "The rich, the poor and the middle",
+      "summary": "A city is divided into the wealthy, the poor and those between, whose balance shapes its constitution.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -330,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "rich, poor and a middle part"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, Politics IV.11, 1295b",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "social_class.three_orders",
+      "label": "Those who pray, fight and work",
+      "summary": "Society is made of three orders, each with its function: clergy, warriors and labourers.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1025,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "social_class.rich_poor_middle"
+      ],
+      "terms": [],
+      "markers": [
+        "clergy, warriors and labourers as orders"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Adalbero of Laon, Carmen ad Rotbertum regem (c. 1025)",
+          "note": "Alfred's Boethius (c. 895) noted."
+        },
+        {
+          "citation": "Georges Duby, The Three Orders (1978)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "social_class.income_classes",
+      "label": "Classes by source of income",
+      "summary": "Society is divided into those who live by rent, by wages and by profit, each with its own interest.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1776,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "social_class.three_orders"
+      ],
+      "terms": [],
+      "markers": [
+        "rent, wages and profit as classes"
+      ],
+      "hazards": [
+        "Dated by a roster figure's own work (pair 2)."
+      ],
+      "sources": [
+        {
+          "citation": "Adam Smith, An Inquiry into the Nature and Causes of the Wealth of Nations (1776), I.xi, conclusion",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "social_class.class_struggle",
+      "label": "Class struggle",
+      "summary": "History is driven by conflict between classes defined by their relation to the means of production.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1848,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "social_class.income_classes"
+      ],
+      "terms": [
+        "class struggle",
+        "proletariat",
+        "class consciousness",
+        "class war",
+        "class warfare"
+      ],
+      "markers": [
+        "conflict of classes as history's motor"
+      ],
+      "hazards": [
+        "Dated by a roster figure's own work (pair 2). 'bourgeoisie' left out: an older word."
+      ],
+      "sources": [
+        {
+          "citation": "K. Marx and F. Engels, Manifest der Kommunistischen Partei (1848)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "social_class.social_mobility",
+      "label": "Social mobility",
+      "summary": "People's movement up or down between classes, and how far origin fixes destination, is measured and becomes a policy goal.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1927,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "social_class.class_struggle"
+      ],
+      "terms": [
+        "social mobility",
+        "intergenerational mobility",
+        "upward mobility",
+        "downward mobility"
+      ],
+      "markers": [
+        "movement between classes, measured"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Pitirim Sorokin, Social Mobility (1927)",
+          "note": ""
+        },
+        {
+          "citation": "D. V. Glass (ed.), Social Mobility in Britain (1954)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "social_class.meritocracy",
+      "label": "Meritocracy",
+      "summary": "Positions are to go to those with tested ability and effort rather than birth, an ideal its namer meant as a warning.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1958,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "social_class.social_mobility"
+      ],
+      "terms": [
+        "meritocracy",
+        "meritocratic"
+      ],
+      "markers": [
+        "position by tested merit, not birth"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Michael Young, The Rise of the Meritocracy (1958)",
+          "note": "Alan Fox (1956) first used the word."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

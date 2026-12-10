@@ -526,6 +526,18 @@
     },
     {
       "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "australian",
+        "ballot"
+      ],
+      "terms": [
+        "australian ballot"
+      ]
+    },
+    {
+      "lineages": [
         "automata"
       ],
       "stems": [
@@ -544,6 +556,18 @@
       ],
       "terms": [
         "automaton"
+      ]
+    },
+    {
+      "lineages": [
+        "testing_claims"
+      ],
+      "stems": [
+        "baconian",
+        "method"
+      ],
+      "terms": [
+        "baconian method"
       ]
     },
     {
@@ -991,6 +1015,54 @@
     },
     {
       "lineages": [
+        "social_class"
+      ],
+      "stems": [
+        "class",
+        "conscious"
+      ],
+      "terms": [
+        "class consciousness"
+      ]
+    },
+    {
+      "lineages": [
+        "social_class"
+      ],
+      "stems": [
+        "class",
+        "struggl"
+      ],
+      "terms": [
+        "class struggle"
+      ]
+    },
+    {
+      "lineages": [
+        "social_class"
+      ],
+      "stems": [
+        "class",
+        "war"
+      ],
+      "terms": [
+        "class war"
+      ]
+    },
+    {
+      "lineages": [
+        "social_class"
+      ],
+      "stems": [
+        "class",
+        "warfar"
+      ],
+      "terms": [
+        "class warfare"
+      ]
+    },
+    {
+      "lineages": [
         "climate"
       ],
       "stems": [
@@ -1378,6 +1450,35 @@
     },
     {
       "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "declar",
+        "of",
+        "sentiment"
+      ],
+      "terms": [
+        "declaration of sentiments"
+      ]
+    },
+    {
+      "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "declar",
+        "of",
+        "the",
+        "right",
+        "of",
+        "woman"
+      ],
+      "terms": [
+        "declaration of the rights of woman"
+      ]
+    },
+    {
+      "lineages": [
         "rising_prices"
       ],
       "stems": [
@@ -1550,6 +1651,30 @@
       ],
       "terms": [
         "election"
+      ]
+    },
+    {
+      "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "elector",
+        "regist"
+      ],
+      "terms": [
+        "electoral register"
+      ]
+    },
+    {
+      "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "elector",
+        "roll"
+      ],
+      "terms": [
+        "electoral roll"
       ]
     },
     {
@@ -1770,6 +1895,18 @@
     },
     {
       "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "famili",
+        "limit"
+      ],
+      "terms": [
+        "family limitation"
+      ]
+    },
+    {
+      "lineages": [
         "occupational_safety"
       ],
       "stems": [
@@ -1950,6 +2087,18 @@
       ],
       "terms": [
         "gospels"
+      ]
+    },
+    {
+      "lineages": [
+        "abolition_and_civil_rights"
+      ],
+      "stems": [
+        "gradual",
+        "abolit"
+      ],
+      "terms": [
+        "gradual abolition"
       ]
     },
     {
@@ -2257,6 +2406,62 @@
     },
     {
       "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "idol",
+        "of",
+        "the",
+        "cave"
+      ],
+      "terms": [
+        "idols of the cave"
+      ]
+    },
+    {
+      "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "idol",
+        "of",
+        "the",
+        "marketplac"
+      ],
+      "terms": [
+        "idols of the marketplace"
+      ]
+    },
+    {
+      "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "idol",
+        "of",
+        "the",
+        "theatr"
+      ],
+      "terms": [
+        "idols of the theatre"
+      ]
+    },
+    {
+      "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "idol",
+        "of",
+        "the",
+        "tribe"
+      ],
+      "terms": [
+        "idols of the tribe"
+      ]
+    },
+    {
+      "lineages": [
         "migration_control"
       ],
       "stems": [
@@ -2350,6 +2555,18 @@
       ],
       "terms": [
         "inspection house"
+      ]
+    },
+    {
+      "lineages": [
+        "testing_claims"
+      ],
+      "stems": [
+        "instantia",
+        "cruci"
+      ],
+      "terms": [
+        "instantia crucis"
       ]
     },
     {
@@ -2861,6 +3078,18 @@
     },
     {
       "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "malthusian",
+        "leagu"
+      ],
+      "terms": [
+        "malthusian league"
+      ]
+    },
+    {
+      "lineages": [
         "democratic_representation"
       ],
       "stems": [
@@ -3315,6 +3544,19 @@
       ],
       "terms": [
         "natural selection"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "neo",
+        "malthusian"
+      ],
+      "terms": [
+        "neo-malthusian",
+        "neo-malthusianism"
       ]
     },
     {
@@ -3940,6 +4182,19 @@
     },
     {
       "lineages": [
+        "testing_claims"
+      ],
+      "stems": [
+        "problem",
+        "of",
+        "induct"
+      ],
+      "terms": [
+        "problem of induction"
+      ]
+    },
+    {
+      "lineages": [
         "productivity"
       ],
       "stems": [
@@ -3964,7 +4219,32 @@
     },
     {
       "lineages": [
-        "democratic_representation"
+        "social_class"
+      ],
+      "stems": [
+        "proletariat"
+      ],
+      "terms": [
+        "proletariat"
+      ]
+    },
+    {
+      "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "proport",
+        "elector",
+        "system"
+      ],
+      "terms": [
+        "proportional electoral system",
+        "proportional electoral systems"
+      ]
+    },
+    {
+      "lineages": [
+        "electoral_machinery"
       ],
       "stems": [
         "proport",
@@ -4222,7 +4502,7 @@
     },
     {
       "lineages": [
-        "democratic_representation"
+        "electoral_machinery"
       ],
       "stems": [
         "rank",
@@ -4267,6 +4547,31 @@
       ],
       "terms": [
         "refuse collection"
+      ]
+    },
+    {
+      "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "regist",
+        "of",
+        "elector"
+      ],
+      "terms": [
+        "register of electors"
+      ]
+    },
+    {
+      "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "regist",
+        "voter"
+      ],
+      "terms": [
+        "registered voters"
       ]
     },
     {
@@ -4364,6 +4669,19 @@
       ],
       "terms": [
         "rights of man"
+      ]
+    },
+    {
+      "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "right",
+        "of",
+        "woman"
+      ],
+      "terms": [
+        "rights of woman"
       ]
     },
     {
@@ -4488,6 +4806,18 @@
     },
     {
       "lineages": [
+        "testing_claims"
+      ],
+      "stems": [
+        "scientia",
+        "experimentali"
+      ],
+      "terms": [
+        "scientia experimentalis"
+      ]
+    },
+    {
+      "lineages": [
         "scientific_disciplines"
       ],
       "stems": [
@@ -4523,7 +4853,7 @@
     },
     {
       "lineages": [
-        "democratic_representation"
+        "electoral_machinery"
       ],
       "stems": [
         "secret",
@@ -4689,6 +5019,19 @@
       ],
       "terms": [
         "sin of usury"
+      ]
+    },
+    {
+      "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "singl",
+        "transfer",
+        "vote"
+      ],
+      "terms": [
+        "single transferable vote"
       ]
     },
     {
@@ -4934,6 +5277,18 @@
       ],
       "terms": [
         "submersible"
+      ]
+    },
+    {
+      "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "suffragist"
+      ],
+      "terms": [
+        "suffragist",
+        "suffragists"
       ]
     },
     {
@@ -5354,17 +5709,6 @@
     },
     {
       "lineages": [
-        "constitutional_government"
-      ],
-      "stems": [
-        "unconstitut"
-      ],
-      "terms": [
-        "unconstitutional"
-      ]
-    },
-    {
-      "lineages": [
         "insurance"
       ],
       "stems": [
@@ -5373,6 +5717,19 @@
       "terms": [
         "underwriter",
         "underwriters"
+      ]
+    },
+    {
+      "lineages": [
+        "democratic_representation"
+      ],
+      "stems": [
+        "universal",
+        "manhood",
+        "suffrag"
+      ],
+      "terms": [
+        "universal manhood suffrage"
       ]
     },
     {
@@ -5504,6 +5861,31 @@
     },
     {
       "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "vote",
+        "for",
+        "women"
+      ],
+      "terms": [
+        "votes for women"
+      ]
+    },
+    {
+      "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "voter",
+        "registr"
+      ],
+      "terms": [
+        "voter registration"
+      ]
+    },
+    {
+      "lineages": [
         "science_fiction"
       ],
       "stems": [
@@ -5539,6 +5921,18 @@
       ],
       "terms": [
         "water filtration"
+      ]
+    },
+    {
+      "lineages": [
+        "automation"
+      ],
+      "stems": [
+        "water",
+        "frame"
+      ],
+      "terms": [
+        "water frame"
       ]
     },
     {
@@ -5603,6 +5997,43 @@
     },
     {
       "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "woman",
+        "suffrag"
+      ],
+      "terms": [
+        "woman suffrage"
+      ]
+    },
+    {
+      "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "women",
+        "right",
+        "convent"
+      ],
+      "terms": [
+        "women's rights convention"
+      ]
+    },
+    {
+      "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "women",
+        "suffrag"
+      ],
+      "terms": [
+        "women's suffrage"
+      ]
+    },
+    {
+      "lineages": [
         "employee_benefits"
       ],
       "stems": [
@@ -5651,6 +6082,18 @@
     }
   ],
   "breach_stems": [
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "abort",
+        "right"
+      ],
+      "terms": [
+        "abortion rights"
+      ]
+    },
     {
       "lineages": [
         "statistical_evidence"
@@ -5759,6 +6202,30 @@
       ],
       "terms": [
         "algorithmic feed"
+      ]
+    },
+    {
+      "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "anchor",
+        "bias"
+      ],
+      "terms": [
+        "anchoring bias"
+      ]
+    },
+    {
+      "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "anchor",
+        "effect"
+      ],
+      "terms": [
+        "anchoring effect"
       ]
     },
     {
@@ -6104,6 +6571,18 @@
     },
     {
       "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "avail",
+        "heurist"
+      ],
+      "terms": [
+        "availability heuristic"
+      ]
+    },
+    {
+      "lineages": [
         "accessibility_and_inclusion"
       ],
       "stems": [
@@ -6234,6 +6713,31 @@
     },
     {
       "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "birth",
+        "control"
+      ],
+      "terms": [
+        "birth control"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "birth",
+        "control",
+        "clinic"
+      ],
+      "terms": [
+        "birth control clinic"
+      ]
+    },
+    {
+      "lineages": [
         "migration_control"
       ],
       "stems": [
@@ -6313,6 +6817,18 @@
     },
     {
       "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "campaign",
+        "financ"
+      ],
+      "terms": [
+        "campaign finance"
+      ]
+    },
+    {
+      "lineages": [
         "urban_planning"
       ],
       "stems": [
@@ -6367,10 +6883,47 @@
       ],
       "stems": [
         "carbon",
+        "offset"
+      ],
+      "terms": [
+        "carbon offset",
+        "carbon offsets"
+      ]
+    },
+    {
+      "lineages": [
+        "climate_policy"
+      ],
+      "stems": [
+        "carbon",
         "price"
       ],
       "terms": [
         "carbon pricing"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "care",
+        "respons"
+      ],
+      "terms": [
+        "caring responsibilities"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "care",
+        "work"
+      ],
+      "terms": [
+        "care work"
       ]
     },
     {
@@ -6420,6 +6973,17 @@
       ],
       "terms": [
         "cbt"
+      ]
+    },
+    {
+      "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "cedaw"
+      ],
+      "terms": [
+        "cedaw"
       ]
     },
     {
@@ -6657,6 +7221,18 @@
     },
     {
       "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "cognit",
+        "bias"
+      ],
+      "terms": [
+        "cognitive bias"
+      ]
+    },
+    {
+      "lineages": [
         "cognitive_therapy"
       ],
       "stems": [
@@ -6694,6 +7270,18 @@
     },
     {
       "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "competit",
+        "polici"
+      ],
+      "terms": [
+        "competition policy"
+      ]
+    },
+    {
+      "lineages": [
         "computing"
       ],
       "stems": [
@@ -6726,6 +7314,18 @@
       ],
       "terms": [
         "computer virus"
+      ]
+    },
+    {
+      "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "confirm",
+        "bias"
+      ],
+      "terms": [
+        "confirmation bias"
       ]
     },
     {
@@ -6790,6 +7390,18 @@
       ],
       "terms": [
         "continuing professional development"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "contracept",
+        "pill"
+      ],
+      "terms": [
+        "contraceptive pill"
       ]
     },
     {
@@ -7406,6 +8018,30 @@
       ],
       "stems": [
         "disabl",
+        "access"
+      ],
+      "terms": [
+        "disability access"
+      ]
+    },
+    {
+      "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "disabl",
+        "accommod"
+      ],
+      "terms": [
+        "disability accommodations"
+      ]
+    },
+    {
+      "lineages": [
+        "accessibility_and_inclusion"
+      ],
+      "stems": [
+        "disabl",
         "right"
       ],
       "terms": [
@@ -7474,6 +8110,18 @@
       ],
       "terms": [
         "double helix"
+      ]
+    },
+    {
+      "lineages": [
+        "social_class"
+      ],
+      "stems": [
+        "downward",
+        "mobil"
+      ],
+      "terms": [
+        "downward mobility"
       ]
     },
     {
@@ -7644,6 +8292,19 @@
       ],
       "terms": [
         "elasticity of demand"
+      ]
+    },
+    {
+      "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "elect",
+        "spend",
+        "limit"
+      ],
+      "terms": [
+        "election spending limits"
       ]
     },
     {
@@ -7912,6 +8573,19 @@
     },
     {
       "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "equal",
+        "right",
+        "amend"
+      ],
+      "terms": [
+        "equal rights amendment"
+      ]
+    },
+    {
+      "lineages": [
         "business_duties"
       ],
       "stems": [
@@ -7982,6 +8656,60 @@
     },
     {
       "lineages": [
+        "cognitive_therapy"
+      ],
+      "stems": [
+        "exposur",
+        "therapi"
+      ],
+      "terms": [
+        "exposure therapy"
+      ]
+    },
+    {
+      "lineages": [
+        "testing_claims"
+      ],
+      "spellings": [
+        "falsifiability",
+        "falsifiable"
+      ],
+      "stems": [
+        "falsifi"
+      ],
+      "terms": [
+        "falsifiability",
+        "falsifiable"
+      ]
+    },
+    {
+      "lineages": [
+        "testing_claims"
+      ],
+      "spellings": [
+        "falsificationism"
+      ],
+      "stems": [
+        "falsification"
+      ],
+      "terms": [
+        "falsificationism"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "famili",
+        "plan"
+      ],
+      "terms": [
+        "family planning"
+      ]
+    },
+    {
+      "lineages": [
         "migration_control"
       ],
       "stems": [
@@ -8002,6 +8730,30 @@
       ],
       "terms": [
         "feedback control"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "fertil",
+        "care"
+      ],
+      "terms": [
+        "fertility care"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "fertil",
+        "treatment"
+      ],
+      "terms": [
+        "fertility treatment"
       ]
     },
     {
@@ -8163,6 +8915,18 @@
     },
     {
       "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "frame",
+        "effect"
+      ],
+      "terms": [
+        "framing effect"
+      ]
+    },
+    {
+      "lineages": [
         "colonialism"
       ],
       "stems": [
@@ -8262,6 +9026,18 @@
     },
     {
       "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "gender",
+        "equal"
+      ],
+      "terms": [
+        "gender equality"
+      ]
+    },
+    {
+      "lineages": [
         "gender"
       ],
       "stems": [
@@ -8270,6 +9046,31 @@
       ],
       "terms": [
         "gender identity"
+      ]
+    },
+    {
+      "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "gender",
+        "inequ"
+      ],
+      "terms": [
+        "gender inequality"
+      ]
+    },
+    {
+      "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "gender",
+        "pay",
+        "gap"
+      ],
+      "terms": [
+        "gender pay gap"
       ]
     },
     {
@@ -8369,6 +9170,18 @@
       ],
       "terms": [
         "global warming"
+      ]
+    },
+    {
+      "lineages": [
+        "cognitive_therapy"
+      ],
+      "stems": [
+        "grade",
+        "exposur"
+      ],
+      "terms": [
+        "graded exposure"
       ]
     },
     {
@@ -8508,6 +9321,17 @@
     },
     {
       "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "healthcar"
+      ],
+      "terms": [
+        "healthcare"
+      ]
+    },
+    {
+      "lineages": [
         "psychological_self"
       ],
       "stems": [
@@ -8551,6 +9375,19 @@
       ],
       "terms": [
         "heritage language"
+      ]
+    },
+    {
+      "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "heurist",
+        "and",
+        "bias"
+      ],
+      "terms": [
+        "heuristics and biases"
       ]
     },
     {
@@ -8677,6 +9514,18 @@
       ],
       "terms": [
         "housing instability"
+      ]
+    },
+    {
+      "lineages": [
+        "housing"
+      ],
+      "stems": [
+        "hous",
+        "support"
+      ],
+      "terms": [
+        "housing support"
       ]
     },
     {
@@ -8877,6 +9726,32 @@
     },
     {
       "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "in",
+        "vitro",
+        "fertil"
+      ],
+      "terms": [
+        "in vitro fertilization"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "in",
+        "vitro",
+        "fertilis"
+      ],
+      "terms": [
+        "in vitro fertilisation"
+      ]
+    },
+    {
+      "lineages": [
         "email"
       ],
       "stems": [
@@ -8896,6 +9771,18 @@
       ],
       "terms": [
         "inclusive education"
+      ]
+    },
+    {
+      "lineages": [
+        "welfare_state"
+      ],
+      "stems": [
+        "incom",
+        "protect"
+      ],
+      "terms": [
+        "income protection"
       ]
     },
     {
@@ -9043,6 +9930,18 @@
       ],
       "terms": [
         "interfaith"
+      ]
+    },
+    {
+      "lineages": [
+        "social_class"
+      ],
+      "stems": [
+        "intergener",
+        "mobil"
+      ],
+      "terms": [
+        "intergenerational mobility"
       ]
     },
     {
@@ -9209,6 +10108,17 @@
       ],
       "terms": [
         "isnad"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "ivf"
+      ],
+      "terms": [
+        "ivf"
       ]
     },
     {
@@ -9664,6 +10574,19 @@
     },
     {
       "lineages": [
+        "electoral_machinery"
+      ],
+      "stems": [
+        "maximum",
+        "elect",
+        "expens"
+      ],
+      "terms": [
+        "maximum election expenses"
+      ]
+    },
+    {
+      "lineages": [
         "government_accountability"
       ],
       "stems": [
@@ -9683,6 +10606,19 @@
       ],
       "terms": [
         "means-tested"
+      ]
+    },
+    {
+      "lineages": [
+        "algorithmic_decisions"
+      ],
+      "stems": [
+        "meaning",
+        "human",
+        "appeal"
+      ],
+      "terms": [
+        "meaningful human appeal"
       ]
     },
     {
@@ -9707,6 +10643,18 @@
       ],
       "terms": [
         "media literacy"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "medic",
+        "privaci"
+      ],
+      "terms": [
+        "medical privacy"
       ]
     },
     {
@@ -9760,6 +10708,28 @@
       ],
       "terms": [
         "mental health services"
+      ]
+    },
+    {
+      "lineages": [
+        "social_class"
+      ],
+      "stems": [
+        "meritocraci"
+      ],
+      "terms": [
+        "meritocracy"
+      ]
+    },
+    {
+      "lineages": [
+        "social_class"
+      ],
+      "stems": [
+        "meritocrat"
+      ],
+      "terms": [
+        "meritocratic"
       ]
     },
     {
@@ -9990,6 +10960,18 @@
     },
     {
       "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "mysid",
+        "bias"
+      ],
+      "terms": [
+        "myside bias"
+      ]
+    },
+    {
+      "lineages": [
         "addiction"
       ],
       "stems": [
@@ -10111,6 +11093,18 @@
     },
     {
       "lineages": [
+        "gender"
+      ],
+      "stems": [
+        "non",
+        "binari"
+      ],
+      "terms": [
+        "non-binary"
+      ]
+    },
+    {
+      "lineages": [
         "refuge"
       ],
       "stems": [
@@ -10119,6 +11113,17 @@
       ],
       "terms": [
         "non-refoulement"
+      ]
+    },
+    {
+      "lineages": [
+        "gender"
+      ],
+      "stems": [
+        "nonbinari"
+      ],
+      "terms": [
+        "nonbinary"
       ]
     },
     {
@@ -10294,6 +11299,19 @@
     },
     {
       "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "oral",
+        "contracept"
+      ],
+      "terms": [
+        "oral contraceptive",
+        "oral contraceptives"
+      ]
+    },
+    {
+      "lineages": [
         "historical_method"
       ],
       "stems": [
@@ -10456,6 +11474,17 @@
       ],
       "terms": [
         "people experiencing homelessness"
+      ]
+    },
+    {
+      "lineages": [
+        "climate_policy"
+      ],
+      "stems": [
+        "permafrost"
+      ],
+      "terms": [
+        "permafrost"
       ]
     },
     {
@@ -10771,6 +11800,30 @@
     },
     {
       "lineages": [
+        "cognitive_therapy"
+      ],
+      "stems": [
+        "predict",
+        "test"
+      ],
+      "terms": [
+        "prediction testing"
+      ]
+    },
+    {
+      "lineages": [
+        "prejudice_and_discrimination"
+      ],
+      "stems": [
+        "pregnanc",
+        "discrimin"
+      ],
+      "terms": [
+        "pregnancy discrimination"
+      ]
+    },
+    {
+      "lineages": [
         "drug_control"
       ],
       "stems": [
@@ -10864,6 +11917,30 @@
       ],
       "terms": [
         "privacy policy"
+      ]
+    },
+    {
+      "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "privaci",
+        "set"
+      ],
+      "terms": [
+        "privacy settings"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "pro",
+        "choic"
+      ],
+      "terms": [
+        "pro-choice"
       ]
     },
     {
@@ -11328,6 +12405,66 @@
     },
     {
       "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "repres",
+        "heurist"
+      ],
+      "terms": [
+        "representativeness heuristic"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "reproduct",
+        "freedom"
+      ],
+      "terms": [
+        "reproductive freedom"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "reproduct",
+        "health"
+      ],
+      "terms": [
+        "reproductive health"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "reproduct",
+        "healthcar"
+      ],
+      "terms": [
+        "reproductive healthcare"
+      ]
+    },
+    {
+      "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "reproduct",
+        "right"
+      ],
+      "terms": [
+        "reproductive rights"
+      ]
+    },
+    {
+      "lineages": [
         "scientific_disciplines"
       ],
       "stems": [
@@ -11546,6 +12683,18 @@
       ],
       "terms": [
         "risk score"
+      ]
+    },
+    {
+      "lineages": [
+        "testing_claims"
+      ],
+      "stems": [
+        "riski",
+        "predict"
+      ],
+      "terms": [
+        "risky prediction"
       ]
     },
     {
@@ -11783,6 +12932,19 @@
     },
     {
       "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "second",
+        "wave",
+        "femin"
+      ],
+      "terms": [
+        "second-wave feminism"
+      ]
+    },
+    {
+      "lineages": [
         "secularism"
       ],
       "stems": [
@@ -11842,6 +13004,19 @@
     },
     {
       "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "sensit",
+        "health",
+        "data"
+      ],
+      "terms": [
+        "sensitive health data"
+      ]
+    },
+    {
+      "lineages": [
         "radar_and_satellites"
       ],
       "stems": [
@@ -11884,6 +13059,18 @@
       ],
       "terms": [
         "settler colonialism"
+      ]
+    },
+    {
+      "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "sex",
+        "discrimin"
+      ],
+      "terms": [
+        "sex discrimination"
       ]
     },
     {
@@ -12073,6 +13260,18 @@
       ],
       "terms": [
         "social media"
+      ]
+    },
+    {
+      "lineages": [
+        "social_class"
+      ],
+      "stems": [
+        "social",
+        "mobil"
+      ],
+      "terms": [
+        "social mobility"
       ]
     },
     {
@@ -12323,6 +13522,18 @@
       ],
       "terms": [
         "stressor"
+      ]
+    },
+    {
+      "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "structur",
+        "hire"
+      ],
+      "terms": [
+        "structured hiring"
       ]
     },
     {
@@ -12628,6 +13839,19 @@
     },
     {
       "lineages": [
+        "reproductive_health"
+      ],
+      "stems": [
+        "test",
+        "tube",
+        "babi"
+      ],
+      "terms": [
+        "test-tube baby"
+      ]
+    },
+    {
+      "lineages": [
         "telephone"
       ],
       "stems": [
@@ -12744,6 +13968,30 @@
       "terms": [
         "tranquilliser",
         "tranquillisers"
+      ]
+    },
+    {
+      "lineages": [
+        "gender"
+      ],
+      "stems": [
+        "transgend"
+      ],
+      "terms": [
+        "transgender"
+      ]
+    },
+    {
+      "lineages": [
+        "hiring"
+      ],
+      "stems": [
+        "transpar",
+        "hire",
+        "criteria"
+      ],
+      "terms": [
+        "transparent hiring criteria"
       ]
     },
     {
@@ -12870,6 +14118,20 @@
     },
     {
       "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "universal",
+        "access",
+        "to",
+        "healthcar"
+      ],
+      "terms": [
+        "universal access to healthcare"
+      ]
+    },
+    {
+      "lineages": [
         "rights"
       ],
       "stems": [
@@ -12897,6 +14159,7 @@
     },
     {
       "lineages": [
+        "health_care_systems",
         "welfare_state"
       ],
       "stems": [
@@ -12978,6 +14241,18 @@
       ],
       "terms": [
         "upskilling"
+      ]
+    },
+    {
+      "lineages": [
+        "social_class"
+      ],
+      "stems": [
+        "upward",
+        "mobil"
+      ],
+      "terms": [
+        "upward mobility"
       ]
     },
     {
@@ -13331,6 +14606,18 @@
     },
     {
       "lineages": [
+        "womens_rights"
+      ],
+      "stems": [
+        "women",
+        "liber"
+      ],
+      "terms": [
+        "women's liberation"
+      ]
+    },
+    {
+      "lineages": [
         "flexible_work"
       ],
       "stems": [
@@ -13393,6 +14680,7 @@
     }
   ],
   "breach_terms": [
+    "abortion rights",
     "absolute risk",
     "active travel",
     "aerobic exercise",
@@ -13403,6 +14691,8 @@
     "ais",
     "algorithmic bias",
     "algorithmic feed",
+    "anchoring bias",
+    "anchoring effect",
     "anthropogenic climate change",
     "anti-discrimination",
     "anti-discrimination law",
@@ -13434,6 +14724,7 @@
     "autonomous weapon",
     "autonomous work groups",
     "autoplay",
+    "availability heuristic",
     "barrier-free",
     "benefits package",
     "benzodiazepine",
@@ -13446,6 +14737,8 @@
     "bill assistance",
     "bimaristan",
     "biodiversity",
+    "birth control",
+    "birth control clinic",
     "border control",
     "broadband",
     "broadcasting",
@@ -13453,20 +14746,26 @@
     "brownfield land",
     "buprenorphine",
     "burnout",
+    "campaign finance",
     "car sharing",
     "car-dependent",
     "car-share",
     "car-sharing",
     "carbon emissions",
     "carbon footprint",
+    "carbon offset",
+    "carbon offsets",
     "carbon pricing",
+    "care work",
     "career counseling",
     "career counselling",
     "career guidance",
     "caregiver",
     "caregivers",
     "caregiving",
+    "caring responsibilities",
     "cbt",
+    "cedaw",
     "cell phone",
     "charging station",
     "charging stations",
@@ -13488,18 +14787,22 @@
     "climate-resilient",
     "cognitive behavioral therapy",
     "cognitive behavioural therapy",
+    "cognitive bias",
     "cognitive distortion",
     "collaborative filtering",
     "community-based tourism",
+    "competition policy",
     "computer program",
     "computer security",
     "computer virus",
+    "confirmation bias",
     "conflict-of-interest rules",
     "conservation biology",
     "constitutional court",
     "content moderation",
     "content moderator",
     "continuing professional development",
+    "contraceptive pill",
     "controlled substances",
     "coping strategies",
     "corporate social responsibility",
@@ -13552,12 +14855,15 @@
     "digitisation",
     "digitization",
     "dignity of risk",
+    "disability access",
+    "disability accommodations",
     "disability rights",
     "disaster risk reduction",
     "discrimination law",
     "diverse interview panels",
     "dna",
     "double helix",
+    "downward mobility",
     "driver's license",
     "driving licence",
     "drought planning",
@@ -13573,6 +14879,7 @@
     "ecosystems",
     "ecumenical movement",
     "elasticity of demand",
+    "election spending limits",
     "electric-vehicle charging",
     "email",
     "emergency fund",
@@ -13597,14 +14904,22 @@
     "environmental refugees",
     "environmentalism",
     "equal employment opportunity",
+    "equal rights amendment",
     "esg",
     "essential medicines",
     "ethnic identity",
     "ethnicity",
     "ev charging",
     "evidence-based",
+    "exposure therapy",
+    "falsifiability",
+    "falsifiable",
+    "falsificationism",
+    "family planning",
     "family reunification",
     "feedback control",
+    "fertility care",
+    "fertility treatment",
     "file format",
     "financial planner",
     "financial planning",
@@ -13620,6 +14935,7 @@
     "food system",
     "food systems",
     "food waste",
+    "framing effect",
     "free, prior and informed consent",
     "freedom of information act",
     "frequency analysis",
@@ -13628,7 +14944,10 @@
     "gay rights",
     "gdp",
     "gdpr",
+    "gender equality",
     "gender identity",
+    "gender inequality",
+    "gender pay gap",
     "gender role",
     "gender roles",
     "gender studies",
@@ -13639,6 +14958,7 @@
     "gig economy",
     "gig work",
     "global warming",
+    "graded exposure",
     "green belt",
     "green revolution",
     "greenhouse gas emissions",
@@ -13652,10 +14972,12 @@
     "hazard map",
     "health system",
     "health warnings",
+    "healthcare",
     "healthy boundaries",
     "hedge fund",
     "helpline",
     "heritage language",
+    "heuristics and biases",
     "high commissioner for refugees",
     "high-level wellness",
     "high-yielding varieties",
@@ -13667,6 +14989,7 @@
     "hotline",
     "housing insecurity",
     "housing instability",
+    "housing support",
     "human in the loop",
     "human resources",
     "human review",
@@ -13685,8 +15008,11 @@
     "immigration systems",
     "impaired driving",
     "imperfect competition",
+    "in vitro fertilisation",
+    "in vitro fertilization",
     "inbox",
     "inclusive education",
+    "income protection",
     "independent living",
     "independent regulator",
     "indigenous rights",
@@ -13699,6 +15025,7 @@
     "intangible heritage",
     "integrated water resources management",
     "interfaith",
+    "intergenerational mobility",
     "internal displacement",
     "internally displaced",
     "international humanitarian law",
@@ -13715,6 +15042,7 @@
     "islamophobia",
     "islamophobic",
     "isnad",
+    "ivf",
     "jihad",
     "job design",
     "job market",
@@ -13755,15 +15083,20 @@
     "mass transit",
     "mass-energy",
     "mass-energy equivalence",
+    "maximum election expenses",
     "mazalim",
+    "meaningful human appeal",
     "means-tested",
     "media framing",
     "media literacy",
+    "medical privacy",
     "mental health care",
     "mental health condition",
     "mental health professional",
     "mental health services",
     "mental-health care",
+    "meritocracy",
+    "meritocratic",
     "meta-analysis",
     "metadata collection",
     "methadone",
@@ -13785,6 +15118,7 @@
     "multitasking",
     "mutual-aid network",
     "mutually assured destruction",
+    "myside bias",
     "naloxone",
     "nansen passport",
     "national grid",
@@ -13795,7 +15129,9 @@
     "negative reinforcement",
     "net zero",
     "noise pollution",
+    "non-binary",
     "non-refoulement",
+    "nonbinary",
     "nuclear deterrence",
     "nuclear weapons",
     "number needed to treat",
@@ -13811,6 +15147,8 @@
     "operant conditioning",
     "opinion poll",
     "opioid dependence",
+    "oral contraceptive",
+    "oral contraceptives",
     "oral history",
     "organic farming",
     "osha",
@@ -13826,6 +15164,7 @@
     "peer review",
     "peer-reviewed",
     "people experiencing homelessness",
+    "permafrost",
     "personal boundaries",
     "personal data",
     "personal finance",
@@ -13851,7 +15190,9 @@
     "precarious work",
     "precision agriculture",
     "predictable scheduling",
+    "prediction testing",
     "predictive model",
+    "pregnancy discrimination",
     "prescription drugs",
     "prescription-only",
     "price elasticity",
@@ -13860,6 +15201,8 @@
     "primary health care",
     "prisoner reentry",
     "privacy policy",
+    "privacy settings",
+    "pro-choice",
     "productivity growth",
     "professional development",
     "programmer",
@@ -13901,6 +15244,11 @@
     "repair café",
     "repairability",
     "repeat offending",
+    "representativeness heuristic",
+    "reproductive freedom",
+    "reproductive health",
+    "reproductive healthcare",
+    "reproductive rights",
     "research funding",
     "resilience training",
     "reskilling",
@@ -13920,6 +15268,7 @@
     "right to explanation",
     "right to privacy",
     "risk score",
+    "risky prediction",
     "river basin authority",
     "road safety",
     "road traffic",
@@ -13942,15 +15291,18 @@
     "scramble for africa",
     "screen time",
     "scrolling",
+    "second-wave feminism",
     "secularisation",
     "self-actualisation",
     "self-actualization",
     "self-determination",
     "self-driving",
+    "sensitive health data",
     "sensor network",
     "serotonin",
     "servomechanism",
     "settler colonialism",
+    "sex discrimination",
     "share portfolio",
     "sickness insurance",
     "side effects",
@@ -13967,6 +15319,7 @@
     "social identity",
     "social insurance",
     "social media",
+    "social mobility",
     "social model of disability",
     "social security act",
     "social services",
@@ -13988,6 +15341,7 @@
     "stress management",
     "stress response",
     "stressor",
+    "structured hiring",
     "structured interview",
     "structured interviews",
     "substance use disorder",
@@ -14015,6 +15369,7 @@
     "telecommuting",
     "telemedicine",
     "terra nullius",
+    "test-tube baby",
     "text message",
     "therapist",
     "thinking machine",
@@ -14029,6 +15384,8 @@
     "tranquillisers",
     "tranquillizer",
     "tranquillizers",
+    "transgender",
+    "transparent hiring criteria",
     "turing test",
     "two-sided market",
     "ultra-processed",
@@ -14039,6 +15396,7 @@
     "unfair dismissal",
     "unhcr",
     "united nations charter",
+    "universal access to healthcare",
     "universal declaration of human rights",
     "universal design",
     "universal health coverage",
@@ -14048,6 +15406,7 @@
     "unpaid caregivers",
     "unpaid carers",
     "upskilling",
+    "upward mobility",
     "utility bills",
     "valium",
     "variable reward",
@@ -14083,6 +15442,7 @@
     "wildlife translocation",
     "wiretap",
     "wiretapping",
+    "women's liberation",
     "work visa",
     "work-life balance",
     "workplace safety",
@@ -14159,7 +15519,9 @@
             "universal design",
             "inclusive education",
             "barrier-free",
-            "step-free"
+            "step-free",
+            "disability accommodations",
+            "disability access"
           ]
         }
       ],
@@ -14306,7 +15668,8 @@
             "human in the loop",
             "automation bias",
             "right to explanation",
-            "human review"
+            "human review",
+            "meaningful human appeal"
           ]
         },
         {
@@ -14693,7 +16056,10 @@
             "carbon pricing",
             "climate action",
             "climate resilience",
-            "climate-resilient"
+            "climate-resilient",
+            "permafrost",
+            "carbon offsets",
+            "carbon offset"
           ]
         }
       ],
@@ -14721,6 +16087,53 @@
       "wikidata": null
     },
     {
+      "available_sense": {
+        "label": "Idols of the mind",
+        "sense_id": "cognitive_bias.idols",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Confirmation bias",
+          "markers": [
+            "seeking only confirming cases"
+          ],
+          "sense_id": "cognitive_bias.confirmation_bias",
+          "terms": [
+            "confirmation bias",
+            "myside bias"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Heuristics and biases",
+          "markers": [
+            "shortcuts that err predictably"
+          ],
+          "sense_id": "cognitive_bias.heuristics_and_biases",
+          "terms": [
+            "cognitive bias",
+            "heuristics and biases",
+            "availability heuristic",
+            "anchoring effect",
+            "representativeness heuristic",
+            "anchoring bias",
+            "framing effect"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "seeking only confirming cases",
+        "shortcuts that err predictably"
+      ],
+      "label": "Systematic errors of judgement",
+      "lcc_class": "B",
+      "lineage_id": "cognitive_bias",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": null,
       "beyond": [
         {
@@ -14737,7 +16150,10 @@
             "cognitive behavioral therapy",
             "CBT",
             "cognitive distortion",
-            "therapist"
+            "therapist",
+            "graded exposure",
+            "exposure therapy",
+            "prediction testing"
           ]
         }
       ],
@@ -14886,8 +16302,8 @@
     },
     {
       "available_sense": {
-        "label": "The written constitution and judicial review",
-        "sense_id": "constitutional_government.written",
+        "label": "Courts strike down unconstitutional laws",
+        "sense_id": "constitutional_government.judicial_review",
         "via": "tradition"
       },
       "beyond": [
@@ -15142,7 +16558,7 @@
     },
     {
       "available_sense": {
-        "label": "Universal suffrage and the secret ballot",
+        "label": "Universal suffrage",
         "sense_id": "democratic_representation.suffrage",
         "via": "tradition"
       },
@@ -15424,6 +16840,36 @@
       "label": "Ecology",
       "lcc_class": "Q",
       "lineage_id": "ecology",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "The secret ballot",
+        "sense_id": "electoral_machinery.secret_ballot",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Limits on election spending",
+          "markers": [
+            "a legal cap on a candidate's spending"
+          ],
+          "sense_id": "electoral_machinery.campaign_finance",
+          "terms": [
+            "campaign finance",
+            "election spending limits",
+            "maximum election expenses"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a legal cap on a candidate's spending"
+      ],
+      "label": "Electoral machinery",
+      "lcc_class": "J",
+      "lineage_id": "electoral_machinery",
       "unreached": [],
       "wikidata": null
     },
@@ -15942,7 +17388,10 @@
           "sense_id": "gender.gender_identity",
           "terms": [
             "gender identity",
-            "gender studies"
+            "gender studies",
+            "transgender",
+            "nonbinary",
+            "non-binary"
           ]
         }
       ],
@@ -16143,7 +17592,10 @@
             "primary health care",
             "essential medicines",
             "health system",
-            "telemedicine"
+            "telemedicine",
+            "universal access to healthcare",
+            "universal health coverage",
+            "healthcare"
           ]
         }
       ],
@@ -16272,7 +17724,9 @@
             "structured interviews",
             "job-related criteria",
             "diverse interview panels",
-            "targeted outreach"
+            "targeted outreach",
+            "transparent hiring criteria",
+            "structured hiring"
           ]
         }
       ],
@@ -16330,7 +17784,7 @@
     },
     {
       "available_sense": {
-        "label": "The restaurant and the hotel",
+        "label": "The hotel and the hospitality trade",
         "sense_id": "hospitality.restaurant_hotel",
         "via": "tradition"
       },
@@ -16357,7 +17811,8 @@
           ],
           "sense_id": "housing.public",
           "terms": [
-            "social housing"
+            "social housing",
+            "housing support"
           ]
         },
         {
@@ -16526,8 +17981,8 @@
     },
     {
       "available_sense": {
-        "label": "Usury as sin",
-        "sense_id": "interest_on_loans.prohibition",
+        "label": "Interest at a lawful rate",
+        "sense_id": "interest_on_loans.lawful_rate",
         "via": "tradition"
       },
       "beyond": [],
@@ -17211,7 +18666,7 @@
     },
     {
       "available_sense": {
-        "label": "Friendly societies and cooperatives",
+        "label": "Cooperative societies",
         "sense_id": "mutual_aid.friendly_society",
         "via": "tradition"
       },
@@ -17429,7 +18884,8 @@
           "terms": [
             "anti-discrimination",
             "anti-discrimination law",
-            "discrimination law"
+            "discrimination law",
+            "pregnancy discrimination"
           ]
         },
         {
@@ -17484,7 +18940,8 @@
           "sense_id": "price_and_value.imperfect_competition",
           "terms": [
             "market power",
-            "imperfect competition"
+            "imperfect competition",
+            "competition policy"
           ]
         }
       ],
@@ -17567,7 +19024,10 @@
           "terms": [
             "data protection",
             "personal data",
-            "data subject"
+            "data subject",
+            "medical privacy",
+            "sensitive health data",
+            "privacy settings"
           ]
         },
         {
@@ -18012,6 +19472,94 @@
     },
     {
       "available_sense": {
+        "label": "Advocacy of family limitation",
+        "sense_id": "reproductive_health.family_limitation",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "The birth-control movement",
+          "markers": [
+            "clinics for women's control of fertility"
+          ],
+          "sense_id": "reproductive_health.birth_control",
+          "terms": [
+            "birth control",
+            "family planning",
+            "birth control clinic"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "The contraceptive pill",
+          "markers": [
+            "a daily hormonal contraceptive"
+          ],
+          "sense_id": "reproductive_health.the_pill",
+          "terms": [
+            "oral contraceptive",
+            "oral contraceptives",
+            "contraceptive pill"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Reproductive rights",
+          "markers": [
+            "a right to decide whether and when to have children"
+          ],
+          "sense_id": "reproductive_health.reproductive_rights",
+          "terms": [
+            "reproductive rights",
+            "reproductive health",
+            "pro-choice",
+            "reproductive healthcare",
+            "reproductive freedom",
+            "abortion rights"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Assisted reproduction",
+          "markers": [
+            "conception outside the body"
+          ],
+          "sense_id": "reproductive_health.assisted_reproduction",
+          "terms": [
+            "in vitro fertilisation",
+            "in vitro fertilization",
+            "IVF",
+            "fertility treatment",
+            "fertility care",
+            "test-tube baby"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "contraception lawful with the wife's consent",
+        "clinics for women's control of fertility",
+        "a daily hormonal contraceptive",
+        "a right to decide whether and when to have children",
+        "conception outside the body"
+      ],
+      "label": "Reproductive health and rights",
+      "lcc_class": "R",
+      "lineage_id": "reproductive_health",
+      "unreached": [
+        {
+          "label": "Contraception allowed and described",
+          "markers": [
+            "contraception lawful with the wife's consent"
+          ],
+          "sense_id": "reproductive_health.permitted_withdrawal",
+          "terms": []
+        }
+      ],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Retiring on a pension",
         "sense_id": "retirement.occupational_pension",
         "via": "tradition"
@@ -18308,7 +19856,9 @@
             "caregiver",
             "caregivers",
             "caregiving",
-            "respite care"
+            "respite care",
+            "care work",
+            "caring responsibilities"
           ]
         }
       ],
@@ -18319,6 +19869,50 @@
       "label": "Social care",
       "lcc_class": "H",
       "lineage_id": "social_care",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Class struggle",
+        "sense_id": "social_class.class_struggle",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Social mobility",
+          "markers": [
+            "movement between classes, measured"
+          ],
+          "sense_id": "social_class.social_mobility",
+          "terms": [
+            "social mobility",
+            "intergenerational mobility",
+            "upward mobility",
+            "downward mobility"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Meritocracy",
+          "markers": [
+            "position by tested merit, not birth"
+          ],
+          "sense_id": "social_class.meritocracy",
+          "terms": [
+            "meritocracy",
+            "meritocratic"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "movement between classes, measured",
+        "position by tested merit, not birth"
+      ],
+      "label": "Social class",
+      "lcc_class": "H",
+      "lineage_id": "social_class",
       "unreached": [],
       "wikidata": null
     },
@@ -18646,6 +20240,47 @@
       "lcc_class": "T",
       "lineage_id": "telephone",
       "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "The problem of generalising from the past",
+        "sense_id": "testing_claims.problem_of_induction",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Falsifiability",
+          "markers": [
+            "a theory must forbid some possible observation"
+          ],
+          "sense_id": "testing_claims.falsification",
+          "terms": [
+            "falsifiability",
+            "falsificationism",
+            "falsifiable",
+            "risky prediction"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "a claim checked by a constructed, repeatable trial",
+        "a theory must forbid some possible observation"
+      ],
+      "label": "Testing a claim",
+      "lcc_class": "Q",
+      "lineage_id": "testing_claims",
+      "unreached": [
+        {
+          "label": "Testing by contrived trial",
+          "markers": [
+            "a claim checked by a constructed, repeatable trial"
+          ],
+          "sense_id": "testing_claims.itibar",
+          "terms": []
+        }
+      ],
       "wikidata": null
     },
     {
@@ -19046,7 +20681,8 @@
           "terms": [
             "social insurance",
             "old-age pension",
-            "sickness insurance"
+            "sickness insurance",
+            "income protection"
           ]
         },
         {
@@ -19143,9 +20779,44 @@
         }
       ],
       "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "The women's suffrage movement",
+        "sense_id": "womens_rights.suffrage_movement",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Women's liberation and formal equality",
+          "markers": [
+            "law and a movement against discrimination against women"
+          ],
+          "sense_id": "womens_rights.liberation_and_equality",
+          "terms": [
+            "women's liberation",
+            "second-wave feminism",
+            "gender equality",
+            "gender inequality",
+            "gender pay gap",
+            "sex discrimination",
+            "Equal Rights Amendment",
+            "CEDAW"
+          ]
+        }
+      ],
+      "breach_markers": [
+        "law and a movement against discrimination against women"
+      ],
+      "label": "Women's rights",
+      "lcc_class": "H",
+      "lineage_id": "womens_rights",
+      "unreached": [],
+      "wikidata": null
     }
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "c1a6f1700dbcd0682cbc3fbb71de5d9503c192ababf95419abba78fff662bf4a"
+  "sources_sha256": "fcb49951308fc05968245482149be455bb8da0094656b9ac2a415bd06691b3d0"
 }

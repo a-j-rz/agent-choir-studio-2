@@ -114,6 +114,39 @@
       "terms": [
         "riba"
       ]
+    },
+    {
+      "sense_id": "interest_on_loans.lawful_rate",
+      "label": "Interest at a lawful rate",
+      "summary": "Lending at interest is permitted by statute up to a fixed maximum rate; only charges above it are punished as usury.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1571,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "interest_on_loans.prohibition"
+      ],
+      "terms": [],
+      "markers": [
+        "interest lawful below a fixed maximum rate"
+      ],
+      "hazards": [
+        "No terms: 'rate of interest' and 'lawful interest' are ordinary older phrases."
+      ],
+      "sources": [
+        {
+          "citation": "13 Eliz. I c. 8 (1571), An Act against Usury",
+          "note": "Repealed the 1552 ban and revived 37 Hen. VIII c. 9 (1545), 10 per cent maximum; continuous from 1571. Earlier: Charles V's ordinance for the Netherlands (1540), 12 per cent on commercial loans."
+        },
+        {
+          "citation": "J. Munro, 'The Medieval Origins of Modern Financial Institutions', Univ. of Toronto working paper 439",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

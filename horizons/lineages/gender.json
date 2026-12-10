@@ -20,6 +20,11 @@
       "summary": "What is called the nature of women is argued to be the product of custom and education.",
       "available_in": [
         {
+          "tradition": "european-early-modern",
+          "from": 1673,
+          "precision": "exact"
+        },
+        {
           "tradition": "european-modern",
           "from": 1792,
           "precision": "exact"
@@ -32,6 +37,10 @@
       ],
       "hazards": [],
       "sources": [
+        {
+          "citation": "Francois Poullain de la Barre, De l'egalite des deux sexes (1673)",
+          "note": ""
+        },
         {
           "citation": "Mary Wollstonecraft, A Vindication of the Rights of Woman (1792), ch. II, 'The Prevailing Opinion of a Sexual Character Discussed'",
           "note": "the cunning, softness and obedience called female nature are taught by education and example; redated from 1869 (figure 10, owner 2026-12-09)."
@@ -91,7 +100,10 @@
       ],
       "terms": [
         "gender identity",
-        "gender studies"
+        "gender studies",
+        "transgender",
+        "nonbinary",
+        "non-binary"
       ],
       "markers": [
         "gender as an analytical category"

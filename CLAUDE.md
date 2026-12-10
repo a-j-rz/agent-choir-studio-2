@@ -34,7 +34,8 @@ The owner runs named tabs (New Figure §3; Decisions O53). A prompt's first line
   **`VERIFY`** writes nothing tracked: only gitignored `data/` and `_tmp/`. **`LIVE`** makes the
   live calls its brief allows and writes only its own outputs.
 - **Every scratch file goes in `_tmp/`** at the repository root (gitignored), named
-  `_tmp/<figure>-<purpose>.<ext>`: helper scripts, backups, logs, reports. Nowhere else.
+  `_tmp/<figure>-<purpose>.<ext>` (or `_tmp/<item>-…` for work with no figure, e.g. `r4-` for a
+  class round): helper scripts, backups, logs, reports. Nowhere else.
   Briefs arrive there, named by their tag.
 - **Never stage anything.** Commits are the owner's, from an explicit-path script.
 

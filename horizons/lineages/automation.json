@@ -71,6 +71,35 @@
       "confidence": "medium"
     },
     {
+      "sense_id": "automation.water_powered_factory",
+      "label": "The water-powered spinning factory",
+      "summary": "Machines driven by water power spin cotton in a purpose-built works, with hired hands working set hours under one roof.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1771,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "automation.labour_saving"
+      ],
+      "terms": [
+        "water frame"
+      ],
+      "markers": [
+        "powered machines in one works, tended by hired hands"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Richard Arkwright, water frame patent (1769); Cromford works, Derbyshire, built 1771",
+          "note": "Working from 1772."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "automation.factory",
       "label": "The self-acting factory",
       "summary": "Self-acting machinery in factories does the skilled work; men tend machines.",
@@ -82,7 +111,7 @@
         }
       ],
       "prerequisites": [
-        "automation.labour_saving"
+        "automation.water_powered_factory"
       ],
       "terms": [
         "self-acting",

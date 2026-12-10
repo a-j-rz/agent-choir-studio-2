@@ -15,6 +15,68 @@
   ],
   "senses": [
     {
+      "sense_id": "abolition_and_civil_rights.slaveholding_testimony",
+      "label": "A religious body forbids slave trading",
+      "summary": "A church binds its own members to stop buying and selling enslaved people, and later to free them, on grounds of conscience.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1758,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "a church disciplines members who trade in slaves"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Philadelphia Yearly Meeting minutes (1758); London Yearly Meeting (1758, 1761)",
+          "note": ""
+        },
+        {
+          "citation": "John Woolman, Some Considerations on the Keeping of Negroes (1754)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "abolition_and_civil_rights.abolition_by_law",
+      "label": "Slavery abolished by statute",
+      "summary": "A legislature ends slavery by law within its territory, at once or by degrees.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1780,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "abolition_and_civil_rights.slaveholding_testimony"
+      ],
+      "terms": [
+        "gradual abolition"
+      ],
+      "markers": [
+        "slavery ended by an act of the legislature"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Pennsylvania, An Act for the Gradual Abolition of Slavery (1 March 1780)",
+          "note": ""
+        },
+        {
+          "citation": "French National Convention, decree of 16 Pluviose Year II (4 February 1794)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "abolition_and_civil_rights.antislavery",
       "label": "An organised movement to abolish slavery",
       "summary": "Societies campaign, by petition and print, to end the slave trade and then slavery itself.",
@@ -25,7 +87,9 @@
           "precision": "exact"
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "abolition_and_civil_rights.abolition_by_law"
+      ],
       "terms": [
         "abolitionist",
         "abolitionists",

@@ -74,9 +74,39 @@
       "confidence": "high"
     },
     {
+      "sense_id": "democratic_representation.manhood_suffrage",
+      "label": "Votes for nearly all adult men",
+      "summary": "Almost every adult man, owning property or not, may vote for the national assembly.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1792,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "democratic_representation.parliament"
+      ],
+      "terms": [
+        "manhood suffrage",
+        "universal manhood suffrage"
+      ],
+      "markers": [
+        "the vote without a property qualification"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Elections to the French National Convention, August-September 1792",
+          "note": "Men of 21, domestic servants excluded; indirect, through electoral assemblies."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "democratic_representation.suffrage",
-      "label": "Universal suffrage and the secret ballot",
-      "summary": "Men, then all adults, elect representatives by a secret, equal vote.",
+      "label": "Universal suffrage",
+      "summary": "Men, then all adults, elect representatives by an equal vote.",
       "available_in": [
         {
           "tradition": "european-modern",
@@ -85,14 +115,10 @@
         }
       ],
       "prerequisites": [
-        "democratic_representation.parliament"
+        "democratic_representation.manhood_suffrage"
       ],
       "terms": [
-        "universal suffrage",
-        "secret ballot",
-        "proportional representation",
-        "manhood suffrage",
-        "ranked-choice voting"
+        "universal suffrage"
       ],
       "markers": [
         "every man's vote counts the same, cast in secret"

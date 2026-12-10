@@ -209,7 +209,8 @@ gitignored, and nowhere else: briefs, delivered files, Claude Code's helper scri
 logs. Claude Code can't read `~/Downloads`, so every prompt names `_tmp/` for its scratch work.
 A file delivered from the design chat is named by its tag (below), e.g.
 `_tmp/BRIEF_BUILD_P9-F12_06-recipe_part-a.md`; Claude Code's own scratch files are
-`_tmp/<figure>-<purpose>.<ext>`, e.g. `_tmp/f12-inventory.py`. Every closing commit script
+`_tmp/<figure>-<purpose>.<ext>`, e.g. `_tmp/f12-inventory.py`; work with no figure uses its item
+instead, e.g. `_tmp/r4-apply.txt` for class round 4. Every closing commit script
 clears it after the push: `rm -rf _tmp && mkdir _tmp`.
 
 **Commits.** Never `git add -A`. Every commit is a script from the design chat that:

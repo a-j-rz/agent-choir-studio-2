@@ -44,6 +44,33 @@
       "confidence": "medium"
     },
     {
+      "sense_id": "addiction.drunkenness_as_disease",
+      "label": "Drunkenness as a disease",
+      "summary": "Habitual drunkenness is a disease of body and mind, to be prevented and treated by physicians.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1788,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "addiction.chosen_vice"
+      ],
+      "terms": [],
+      "markers": [
+        "habitual drunkenness treated as a disease"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Thomas Trotter, De ebrietate (Edinburgh MD thesis, 1788)",
+          "note": "Published in English 1804. Benjamin Rush's Enquiry ([1784?]) noted; its first edition's disease language unconfirmed."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "addiction.disease",
       "label": "Habitual intoxication as a disease",
       "summary": "Habitual drunkenness, and later the craving for morphine, is a disease of body and will to be treated by physicians.",
@@ -55,7 +82,7 @@
         }
       ],
       "prerequisites": [
-        "addiction.chosen_vice"
+        "addiction.drunkenness_as_disease"
       ],
       "terms": [
         "inebriety",

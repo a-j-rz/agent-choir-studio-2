@@ -42,6 +42,33 @@
       "confidence": "medium"
     },
     {
+      "sense_id": "evolution.descent_from_filament",
+      "label": "All animals from one living filament",
+      "summary": "Every warm-blooded animal may have arisen from a single living filament, improving over ages and passing improvements to its offspring.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1794,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "evolution.survival_of_combinations"
+      ],
+      "terms": [],
+      "markers": [
+        "all animals from one living origin"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Erasmus Darwin, Zoonomia, vol. I (1794), sect. XXXIX 'Of Generation'",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "evolution.transmutation",
       "label": "Transmutation of species",
       "summary": "Species change over time into others, by use, disuse and the inheritance of what is acquired.",
@@ -53,7 +80,7 @@
         }
       ],
       "prerequisites": [
-        "evolution.survival_of_combinations"
+        "evolution.descent_from_filament"
       ],
       "terms": [
         "transmutation of species",

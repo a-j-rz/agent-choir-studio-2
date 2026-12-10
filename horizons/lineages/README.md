@@ -38,7 +38,9 @@ Migration administration was seeded by class round 2 as `migration_control` (Dec
 
 **Tea's date:** `stimulant_drinks.tea` is dated 1658 (an English source) in
 `european-early-modern`, and listed before coffee (1650). To be fixed against a source in a
-lineage pass.
+lineage pass. *Closed in class round 4 (O55):* 1658 kept, the first English advertisement; the
+verifier's c. 1610 (Dutch imports) is the earlier reader's date, and the later is kept. The order
+beside coffee is file order only.
 
 ## Backfill of the first 19 lineages (coverage slice, 2026-12-05)
 
@@ -537,10 +539,11 @@ mapped beyond, none his own.
   but nothing for induction, falsification or cognitive bias. With social class (Austen) and
   women's rights (Wollstonecraft), a lineage candidate for class round 4.
 - **Electoral and civic machinery:** the democracy question's unmapped terms (proportional
-  representation, independent districting, voter suppression, public campaign finance, voter
+  electoral systems, independent districting, voter suppression, public campaign finance, voter
   registration, public consultation, devolution, advocacy organisations, independent complaint
   and oversight bodies) sit beside `democratic_representation` and `deliberative_democracy`
-  with no sense for them.
+  with no sense for them. (Corrected in class round 4: the extracted surface was "proportional
+  electoral systems"; the concept was mapped, in the 1848 suffrage sense.)
 - **Re-term candidates:** "privacy settings" (`privacy.data_protection`); "meaningful human
   appeal" (`algorithmic_decisions.automated`); "disability access"
   (`accessibility_and_inclusion.disability_rights`); "healthcare"
@@ -548,3 +551,30 @@ mapped beyond, none his own.
   no home.
 - **A near match that is only a stem:** "public-interest groups" to a term of one of his
   available senses ("interest").
+
+## Class round 4 (Decisions O55)
+
+Five lineages for the missing subjects the probes of figures 9–12 measured (`testing_claims`,
+`cognitive_bias`, `womens_rights`, `social_class`, `reproductive_health`), and `electoral_machinery`,
+each researched in all seven traditions, blind-verified and settled by rule; the misfits of the
+windows of figures 10–12 as splits or re-dates inside existing lineages; re-terms. The hotel sense
+stays at 1782 on the corpus gate's evidence (Austen and Wollstonecraft name hotels).
+
+**Recorded, not seeded** (one reader only, or no home):
+
+- Rome's written ballot (139 BCE) as the sense for "secret ballot": the phrase stays on the 1856
+  sense, so it remains a breach term for the greco-roman figures; not seen in Marcus's text.
+- Terms later than their sense's date: "self-acting", "machinery question" (`automation.factory`);
+  "hospitality industry", "hospitality sector", "accommodation providers" (the 1782 hotel sense);
+  "anti-slavery society" (1787 sense); "Emancipation Proclamation" (1833 sense); "dipsomania" (1804
+  sense; coined 1819); "risky prediction" (a 1963 phrase on a 1934 sense); "campaign finance" (a
+  20th-century phrase on an 1883 sense). Ordinary-word risk: "inebriety".
+- One-sided senses: Mill's methods of experimental inquiry (1843) and Whewell's consilience (1840);
+  Thucydides on wishful belief; Averroes on women's capacities; Harrington's balance of property;
+  the condom; the medieval election procedures (the conclave, Llull's method); poll books; suffragettes
+  (1906), feminism (1882), sexual harassment (1975), domestic labour (1972); significance tests, the
+  randomised trial.
+- Probe terms that stay out on the restoration rule: "bodily autonomy", "socioeconomic background",
+  "underrepresentation of women" (their concepts entered; these phrasings did not).
+- No home yet: legacy admissions, need-based aid, unpaid internships, skills-based hiring,
+  "marginalized groups", "economic insecurity"; violence against women and patient rights (waiting).

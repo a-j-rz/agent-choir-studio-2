@@ -1,0 +1,199 @@
+{
+  "schema_version": "1",
+  "lineage_id": "testing_claims",
+  "label": "Testing a claim",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "testing_claims.epagoge",
+      "label": "Generalising from observed cases",
+      "summary": "A general truth is grasped by going through particular cases, and a claim is judged by whether the cases bear it out.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -335,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "a general claim reached and judged through cases"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, Posterior Analytics II.19; Topics I.12",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "testing_claims.itibar",
+      "label": "Testing by contrived trial",
+      "summary": "A claim about nature is checked by setting up a trial whose outcome could show it false, and repeating it.",
+      "available_in": [
+        {
+          "tradition": "islamic-golden-age",
+          "from": 1028,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "a claim checked by a constructed, repeatable trial"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ibn al-Haytham, Kitab al-Manazir (c. 1011-1021), I and VII",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "testing_claims.scientia_experimentalis",
+      "label": "Knowledge certified by trial",
+      "summary": "Claims reached by argument are to be certified by trial, which can also reveal what argument alone cannot.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1267,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "scientia experimentalis"
+      ],
+      "markers": [
+        "argument certified by trial"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Roger Bacon, Opus Majus (1267), part VI",
+          "note": "Grosseteste (c. 1230) a forerunner."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "testing_claims.eliminative",
+      "label": "Testing by tables and exclusions",
+      "summary": "Instances for and against are tabulated, and a general claim stands only after the contrary instances have been sought and excluded.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1620,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "testing_claims.scientia_experimentalis"
+      ],
+      "terms": [
+        "Baconian method",
+        "instantia crucis"
+      ],
+      "markers": [
+        "a general claim stands only after contrary instances are excluded"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Francis Bacon, Novum Organum (1620), I.46; II.11-20, II.36",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "testing_claims.problem_of_induction",
+      "label": "The problem of generalising from the past",
+      "summary": "No argument shows that unobserved cases will resemble observed ones; reliance on past regularities rests on custom, not reason.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1739,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "testing_claims.eliminative"
+      ],
+      "terms": [
+        "problem of induction"
+      ],
+      "markers": [
+        "the unobserved need not resemble the observed"
+      ],
+      "hazards": [
+        "Dated by a built figure's own work: his edge (as gender.artificial_nature, 1792)."
+      ],
+      "sources": [
+        {
+          "citation": "A Treatise of Human Nature (1739), I.iii.6; An Enquiry concerning Human Understanding (1748), IV",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "testing_claims.falsification",
+      "label": "Falsifiability",
+      "summary": "A claim is scientific only if some possible observation could refute it; theories are tested by risky predictions that might fail.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1934,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "testing_claims.problem_of_induction"
+      ],
+      "terms": [
+        "falsifiability",
+        "falsificationism",
+        "falsifiable",
+        "risky prediction"
+      ],
+      "spelled_terms": [
+        "falsifiability",
+        "falsificationism",
+        "falsifiable"
+      ],
+      "markers": [
+        "a theory must forbid some possible observation"
+      ],
+      "hazards": [
+        "Spelled (O18): the stem falsifi is shared with ordinary 'falsified', 'falsify'."
+      ],
+      "sources": [
+        {
+          "citation": "Karl Popper, Logik der Forschung (Vienna, 1934, imprint 1935)",
+          "note": ""
+        },
+        {
+          "citation": "Karl Popper, The Logic of Scientific Discovery (1959)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

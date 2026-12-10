@@ -1,0 +1,244 @@
+{
+  "schema_version": "1",
+  "lineage_id": "reproductive_health",
+  "label": "Reproductive health and rights",
+  "lcc_class": "R",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "reproductive_health.contraceptives",
+      "label": "Preventing conception by medicine",
+      "summary": "Physicians describe means to prevent conception and distinguish them from means to end a pregnancy.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 100,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "contraception distinguished from abortion"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Soranus of Ephesus, Gynaecology I.60-63",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "reproductive_health.permitted_withdrawal",
+      "label": "Contraception allowed and described",
+      "summary": "Jurists permit a husband to prevent conception with his wife's consent, and physicians describe the means.",
+      "available_in": [
+        {
+          "tradition": "islamic-golden-age",
+          "from": 1100,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "reproductive_health.contraceptives"
+      ],
+      "terms": [],
+      "markers": [
+        "contraception lawful with the wife's consent"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "al-Ghazali, Ihya' 'ulum al-din (c. 1100), book on marriage",
+          "note": ""
+        },
+        {
+          "citation": "B. F. Musallam, Sex and Society in Islam (1983)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "reproductive_health.family_limitation",
+      "label": "Advocacy of family limitation",
+      "summary": "Reformers publicly urge couples to limit births by contraception, for health and to relieve poverty.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1877,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "reproductive_health.permitted_withdrawal"
+      ],
+      "terms": [
+        "neo-Malthusian",
+        "neo-Malthusianism",
+        "Malthusian League",
+        "family limitation"
+      ],
+      "markers": [
+        "public advocacy of contraception"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "The Knowlton trial (Besant and Bradlaugh, 1877); the Malthusian League (1877)",
+          "note": "Francis Place's handbills (1822-23) noted; not taken (the later date)."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "reproductive_health.birth_control",
+      "label": "The birth-control movement",
+      "summary": "Women's control of their own fertility is campaigned for under a new name, with clinics to supply it.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1914,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "reproductive_health.family_limitation"
+      ],
+      "terms": [
+        "birth control",
+        "family planning",
+        "birth control clinic"
+      ],
+      "markers": [
+        "clinics for women's control of fertility"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Margaret Sanger, The Woman Rebel (1914)",
+          "note": "Coins 'birth control'; clinic 1916."
+        },
+        {
+          "citation": "Marie Stopes's clinic, London (1921)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "reproductive_health.the_pill",
+      "label": "The contraceptive pill",
+      "summary": "A daily hormonal pill prevents pregnancy reliably and is taken by millions.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1960,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "reproductive_health.birth_control"
+      ],
+      "terms": [
+        "oral contraceptive",
+        "oral contraceptives",
+        "contraceptive pill"
+      ],
+      "markers": [
+        "a daily hormonal contraceptive"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US FDA approval of Enovid as a contraceptive (1960)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "reproductive_health.reproductive_rights",
+      "label": "Reproductive rights",
+      "summary": "Deciding whether and when to have children is declared a human right, with access to the services that make it possible.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1973,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "reproductive_health.the_pill"
+      ],
+      "terms": [
+        "reproductive rights",
+        "reproductive health",
+        "pro-choice",
+        "reproductive healthcare",
+        "reproductive freedom",
+        "abortion rights"
+      ],
+      "markers": [
+        "a right to decide whether and when to have children"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Proclamation of Teheran (1968), para. 16; Roe v. Wade (1973)",
+          "note": ""
+        },
+        {
+          "citation": "ICPD Programme of Action, Cairo (1994), ch. VII",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "reproductive_health.assisted_reproduction",
+      "label": "Assisted reproduction",
+      "summary": "Conception is achieved outside the body and the embryo transferred, and fertility treatment becomes a medical speciality.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1978,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "reproductive_health.reproductive_rights"
+      ],
+      "terms": [
+        "in vitro fertilisation",
+        "in vitro fertilization",
+        "IVF",
+        "fertility treatment",
+        "fertility care",
+        "test-tube baby"
+      ],
+      "markers": [
+        "conception outside the body"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Birth of Louise Brown (25 July 1978); P. Steptoe and R. Edwards",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

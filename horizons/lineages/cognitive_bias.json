@@ -1,0 +1,115 @@
+{
+  "schema_version": "1",
+  "lineage_id": "cognitive_bias",
+  "label": "Systematic errors of judgement",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "cognitive_bias.idols",
+      "label": "Idols of the mind",
+      "summary": "The mind has built-in tendencies to error: it sees more order than there is, notices what agrees with what it already believes and passes over what does not.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1620,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "idols of the tribe",
+        "idols of the cave",
+        "idols of the marketplace",
+        "idols of the theatre"
+      ],
+      "markers": [
+        "the mind's native tendencies to error"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Francis Bacon, Novum Organum (1620), I.38-68, esp. I.46",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "cognitive_bias.confirmation_bias",
+      "label": "Confirmation bias",
+      "summary": "People test a belief by seeking cases that fit it rather than cases that could refute it.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1960,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "cognitive_bias.idols"
+      ],
+      "terms": [
+        "confirmation bias",
+        "myside bias"
+      ],
+      "markers": [
+        "seeking only confirming cases"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "P. C. Wason, 'On the failure to eliminate hypotheses in a conceptual task', Quarterly Journal of Experimental Psychology 12 (1960)",
+          "note": "The phrase is later than the experiment."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "cognitive_bias.heuristics_and_biases",
+      "label": "Heuristics and biases",
+      "summary": "Judgement under uncertainty relies on mental shortcuts that produce predictable errors, such as anchoring on a first number or judging likelihood by what comes easily to mind.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1974,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "cognitive_bias.confirmation_bias"
+      ],
+      "terms": [
+        "cognitive bias",
+        "heuristics and biases",
+        "availability heuristic",
+        "anchoring effect",
+        "representativeness heuristic",
+        "anchoring bias",
+        "framing effect"
+      ],
+      "markers": [
+        "shortcuts that err predictably"
+      ],
+      "hazards": [
+        "Never bare 'anchoring', an ordinary word."
+      ],
+      "sources": [
+        {
+          "citation": "A. Tversky and D. Kahneman, 'Judgment under uncertainty: heuristics and biases', Science 185 (1974)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

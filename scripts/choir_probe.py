@@ -1706,18 +1706,21 @@ async def case_r9():
 # A and ring carry no block and are unchanged.
 # Marcus's B re-pinned for Mill (O49): his automation edge line reads "watermill" for "mill".
 # Douglass's and Darwin's B re-pinned for Wollstonecraft (figure 10): the actuarial label reads 'actuarial' for 'statistical'.
+# Marcus's, Douglass's and Darwin's B re-pinned for class round 4 (O55): Marcus gains 4 edge lines;
+# Douglass and Darwin gain 6 and change 5 (split or relabelled senses: the written constitution,
+# suffrage, the hotel, lawful interest, cooperatives); Plato's B is unchanged.
 FILLED_BEFORE_SLOT = {
     "marcus_aurelius/A": "1f3d0e77f7565938001c9ba0d1981435883c7b94c9fda4d54a61e9bb249a5054",
-    "marcus_aurelius/B": "f245c8abdd5e41de37a5d872a8dbb7e344c374364b1a3a2e284f11e7b17b14ea",
+    "marcus_aurelius/B": "03e5c85d0f24345ef53b363d2c8576b5bc718ff00df7ea056b63aa623b790e6b",
     "marcus_aurelius/ring": "82fc9305dda8acd9b946096e206c0b3b6ac22dd840cc695613e385799a1da9af",
     "plato/A": "06c9b7f2462a0be9739faa419b3c2018737dd7a59d497fdc8cc36635bd7d2bd2",
     "plato/B": "b025a9444e775076f3f6d7680c309eab896a4d384fea4074028bcb0317ea15ac",
     "plato/ring": "a6b5655ef4a075f3a09d678b56a76cf022443c7acbf5508230d437f87323fc48",
     "frederick_douglass/A": "7f04db9a699839704aa70c02406746a3a915059419bd184502af1f43bf148a0c",
-    "frederick_douglass/B": "64e2b59e8456f6709c9b7f955c09059cceac917349e501868061a84903343bdb",
+    "frederick_douglass/B": "1d9bfcdb417bbb70fd6cfb51f2f2751ceddd9f985de294e5af61f76b48b58ab5",
     "frederick_douglass/ring": "1f4b0304e3a1f78e52cad8f7497546bf0659d45c8e972ed31295d37d51ab8d1a",
     "charles_darwin/A": "8419603f1bab21b6c30417f599c22da6215eccd8f0ad91a878cf45097c6186d9",
-    "charles_darwin/B": "2c0c56371513cdc4e78154077d87a56f908136c9c99087a01217cf08ad36089a",
+    "charles_darwin/B": "34d1ceb02e8bc21128fdd8a84f963230b10b4b6e64c75f02a747b37d1af89331",
     "charles_darwin/ring": "14b2cb3b0fb5c575564ec7ee09a6fbb28dfc68a4b54979df713567a28fb5edce",
 }
 UNDATED_LINE = ("The years of your life are not recorded; your writings are taken to date "

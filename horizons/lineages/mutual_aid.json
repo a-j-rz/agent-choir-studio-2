@@ -43,21 +43,53 @@
       "confidence": "high"
     },
     {
-      "sense_id": "mutual_aid.friendly_society",
-      "label": "Friendly societies and cooperatives",
-      "summary": "Workers insure each other through friendly societies and own cooperatives together.",
+      "sense_id": "mutual_aid.early_friendly_societies",
+      "label": "Friendly societies",
+      "summary": "Working people pay into a common box and draw from it in sickness, old age or for burial.",
       "available_in": [
         {
-          "tradition": "european-modern",
-          "from": 1793,
-          "precision": "exact"
+          "tradition": "european-early-modern",
+          "from": 1697,
+          "precision": "circa"
         }
       ],
       "prerequisites": [
         "mutual_aid.eranos"
       ],
       "terms": [
-        "friendly society",
+        "friendly society"
+      ],
+      "markers": [
+        "members' common fund for sickness and burial"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Daniel Defoe, An Essay upon Projects (1697), 'Of Friendly Societies'",
+          "note": "Describes them as already widespread."
+        },
+        {
+          "citation": "Friendly Societies Act, 33 Geo. III c. 54 (1793)",
+          "note": "Later regulation."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "mutual_aid.friendly_society",
+      "label": "Cooperative societies",
+      "summary": "Workers own a shop or enterprise together and share its surplus among the members.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1844,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "mutual_aid.early_friendly_societies"
+      ],
+      "terms": [
         "cooperative society"
       ],
       "markers": [
@@ -66,8 +98,8 @@
       "hazards": [],
       "sources": [
         {
-          "citation": "Friendly Societies Act, 33 Geo. III c. 54 (1793); Rochdale Pioneers (1844)",
-          "note": "friendly societies; cooperatives."
+          "citation": "Rochdale Society of Equitable Pioneers, founded 1844",
+          "note": ""
         }
       ],
       "confidence": "high"

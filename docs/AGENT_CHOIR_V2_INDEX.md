@@ -160,7 +160,8 @@ found three faults in our code, each fixed, a cast that followed the Host's rati
 figure's Manifest, and a tree still thin on everyday life (O38–O39); the cast call now sees what
 one search of each corpus returns for the question (O40). A third class round, by the figures'
 own domains, with a religion addendum, grew the tree to 146 lineages (O42–O45); figures 9 to 12
-(Mill, Wollstonecraft, Austen and Hume) followed, through a per-figure runbook (O46–O54).
+(Mill, Wollstonecraft, Austen and Hume) followed, through a per-figure runbook (O46–O54), and a
+fourth class round grew the tree to 152 lineages (O55).
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

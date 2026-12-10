@@ -1,0 +1,183 @@
+{
+  "schema_version": "1",
+  "lineage_id": "womens_rights",
+  "label": "Women's rights",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "womens_rights.defence_of_women",
+      "label": "The defence of women's worth",
+      "summary": "Writers answer the tradition that disparages women, arguing their virtue, reason and capacity for learning and rule.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1405,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "women defended against their disparagers"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Christine de Pizan, Le Livre de la Cite des Dames (1405)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "womens_rights.education_and_marriage",
+      "label": "Women's claim to learning and liberty",
+      "summary": "Women are owed serious education, and wives are not born subjects of their husbands.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1694,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "womens_rights.defence_of_women"
+      ],
+      "terms": [],
+      "markers": [
+        "women owed education and not born subjects"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Mary Astell, A Serious Proposal to the Ladies (1694); Some Reflections upon Marriage (1700)",
+          "note": "Marie de Gournay, Egalite des hommes et des femmes (1622), noted; not taken (the later date)."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "womens_rights.rights_of_woman",
+      "label": "The rights of woman",
+      "summary": "Women are declared to hold the same natural and civil rights as men.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1791,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "womens_rights.education_and_marriage"
+      ],
+      "terms": [
+        "rights of woman",
+        "Declaration of the Rights of Woman"
+      ],
+      "markers": [
+        "women's natural and civil rights equal to men's"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Olympe de Gouges, Declaration des droits de la femme et de la citoyenne (1791)",
+          "note": ""
+        },
+        {
+          "citation": "Mary Wollstonecraft, A Vindication of the Rights of Woman (1792)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "womens_rights.suffrage_movement",
+      "label": "The women's suffrage movement",
+      "summary": "Women organise to win the vote and equal civil standing.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1848,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "womens_rights.rights_of_woman"
+      ],
+      "terms": [
+        "women's suffrage",
+        "woman suffrage",
+        "suffragist",
+        "votes for women",
+        "suffragists",
+        "women's rights convention",
+        "Declaration of Sentiments"
+      ],
+      "markers": [
+        "women organised for the vote"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Declaration of Sentiments, Seneca Falls Convention (1848)",
+          "note": ""
+        },
+        {
+          "citation": "National Society for Women's Suffrage (UK, 1867)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "womens_rights.liberation_and_equality",
+      "label": "Women's liberation and formal equality",
+      "summary": "A second-wave movement and international law require equal pay, equal treatment and an end to discrimination against women.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1968,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "womens_rights.suffrage_movement"
+      ],
+      "terms": [
+        "women's liberation",
+        "second-wave feminism",
+        "gender equality",
+        "gender inequality",
+        "gender pay gap",
+        "sex discrimination",
+        "Equal Rights Amendment",
+        "CEDAW"
+      ],
+      "markers": [
+        "law and a movement against discrimination against women"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "The women's liberation movement and 'second wave' (1968)",
+          "note": ""
+        },
+        {
+          "citation": "US Equal Pay Act (1963); UK Sex Discrimination Act (1975); CEDAW (1979)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

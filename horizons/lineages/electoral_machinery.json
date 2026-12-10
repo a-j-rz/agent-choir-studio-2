@@ -1,0 +1,190 @@
+{
+  "schema_version": "1",
+  "lineage_id": "electoral_machinery",
+  "label": "Electoral machinery",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern"
+  ],
+  "senses": [
+    {
+      "sense_id": "electoral_machinery.written_secret_ballot",
+      "label": "Voting by secret written tablet",
+      "summary": "Citizens in the assemblies vote by marking a tablet in private instead of declaring their vote aloud.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -139,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "markers": [
+        "a vote marked in private on a tablet"
+      ],
+      "hazards": [
+        "No terms: 'secret ballot' stays on the 1856 sense (one reader proposed moving it)."
+      ],
+      "sources": [
+        {
+          "citation": "lex Gabinia tabellaria (139 BCE)",
+          "note": "Later ballot laws 137, 131 and 107 BCE."
+        },
+        {
+          "citation": "Cicero, De legibus III.33-39",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "electoral_machinery.voter_registration",
+      "label": "Registers of voters",
+      "summary": "Only those entered on an official list may vote, and getting onto it becomes a matter of law and organising.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1832,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "electoral_machinery.written_secret_ballot"
+      ],
+      "terms": [
+        "voter registration",
+        "electoral register",
+        "electoral roll",
+        "register of electors",
+        "registered voters"
+      ],
+      "markers": [
+        "an official list of electors"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Representation of the People Act 1832 (2 & 3 Will. IV c. 45)",
+          "note": "Registration of electors."
+        },
+        {
+          "citation": "Massachusetts voter-registration law (1801)",
+          "note": "An earlier instance."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "electoral_machinery.proportional",
+      "label": "Proportional representation",
+      "summary": "Seats are shared out so that each body of opinion wins roughly its share of the votes, by ranked or list voting.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1855,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "electoral_machinery.voter_registration"
+      ],
+      "terms": [
+        "proportional representation",
+        "single transferable vote",
+        "ranked-choice voting",
+        "proportional electoral system",
+        "proportional electoral systems"
+      ],
+      "markers": [
+        "seats in proportion to votes"
+      ],
+      "hazards": [
+        "'ranked-choice voting' is a late-20th-century phrase; kept here, both readers dating it no earlier than 1855."
+      ],
+      "sources": [
+        {
+          "citation": "C. G. Andrae's method, Danish election law of 1855, first used 1856",
+          "note": ""
+        },
+        {
+          "citation": "Thomas Hare, The Machinery of Representation (1857)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "electoral_machinery.secret_ballot",
+      "label": "The secret ballot",
+      "summary": "Voters mark an official paper in private, so no one can see how they voted.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1856,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "electoral_machinery.proportional"
+      ],
+      "terms": [
+        "secret ballot",
+        "Australian ballot"
+      ],
+      "markers": [
+        "an official ballot marked in private"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Victoria, Electoral Act 1856",
+          "note": ""
+        },
+        {
+          "citation": "UK Ballot Act 1872",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "electoral_machinery.campaign_finance",
+      "label": "Limits on election spending",
+      "summary": "The law caps and audits what candidates may spend to win a seat.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1883,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "electoral_machinery.secret_ballot"
+      ],
+      "terms": [
+        "campaign finance",
+        "election spending limits",
+        "maximum election expenses"
+      ],
+      "markers": [
+        "a legal cap on a candidate's spending"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Corrupt and Illegal Practices Prevention Act 1883 (46 & 47 Vict. c. 51)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

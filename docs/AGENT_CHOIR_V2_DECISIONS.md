@@ -3366,6 +3366,61 @@ clones.
   runbook's gate line shows no excepted count. *Process:* the probe's split was written by Tab
   BUILD while Tab VERIFY ran (caught by the verifier from timestamps; its content current):
   blocks now name the step they wait for.
+- **O55 — Class round 4: lineages for the probes' gaps, electoral machinery, the window misfits.**
+  **RESOLVED 2026-12-10 (owner; the design chat's recommendations).** *Triage (owner):* in, in order, a
+  precursor (the gate's own tests), Batch A (the window misfits of figures 10–12, inside existing lineages),
+  Batch B (new lineages for the probes' missing subjects), Batch C (re-terms). Waiting: the "circulated from"
+  date with the `imagined` flag (one schema slice, designed after this round, built after pair 1); round 3's
+  one-sided senses (O45); violence against women and patient rights. Spelled-term recovery retired: O33 left
+  the remainder out by rule. *Precursor (`d63a9a7`):* the gate selftest's Darwin case had failed since
+  `9a92f09` ("programmer" is spelled); the old label now checks 0 block hits and a label chosen by a fixed rule
+  ("agroforestrys") checks one; duplicate exception entries are refused; the runbook's gate line shows the
+  excepted count. Three mutations by the builder, one by the verifier; the verifier's showed that the
+  case-insensitive half of the duplicate rule has no committed case (banked). *Method (O12, O36, O45):*
+  Claude's research sealed and salted; one blind verifier (a separate agent, web search) whose packet held a
+  sealed plant ("Pennsylvania's gradual abolition act, 1770"), caught; settled by rule (one-sided cells empty;
+  matched senses the later date, the narrower content, the lower confidence, the overlap of terms); the 77
+  terms the overlap dropped by phrasing judged by a second blind reviewer against label and summary alone,
+  Claude sealed first: 45 restored on both-yes. *Found in method:* a re-date moves every term of its sense
+  with it, so most misfits became splits (the earlier form a new sense with terms of its period; the existing
+  sense keeps its date and the terms that name later things). *Batch A:* `interest_on_loans.lawful_rate`
+  (european-early-modern 1571, no terms), so no early-modern or modern figure's edge is "Usury as sin"; splits:
+  the water-powered factory 1771, the restaurant 1766, friendly societies 1697 (the existing sense becomes
+  cooperatives, 1844), a religious body forbids slave trading 1758, slavery abolished by statute 1780, common
+  descent from one filament 1794, manhood suffrage 1792, the written constitution 1787 apart from judicial
+  review 1803, drunkenness as a disease 1788 (Trotter; Rush's 1784 wording unconfirmed); `gender.artificial_nature`
+  gains european-early-modern 1673 (Poullain); tea unchanged (1658), its open gap closed. *Batch B* (27 of 35
+  cells agreed; 8 one-sided, all the verifier's): `testing_claims` (Aristotle's epagoge −335, Ibn al-Haytham
+  1028, Roger Bacon 1267, Francis Bacon 1620, the problem of induction 1739, placed in european-early-modern by
+  O54's precedent, falsifiability 1934 with spelled terms, shown necessary by mutation: without them Mill's
+  ordinary "falsified" is a hit), `cognitive_bias` (idols 1620, confirmation bias
+  1960, heuristics and biases 1974), `womens_rights` (1405, 1694, 1791, 1848, 1968), `social_class` (−330,
+  1025, 1776, 1848, 1927, 1958), `reproductive_health` (c. 100, c. 1100, 1877, 1914, 1960, 1973, 1978); every
+  `chinese` cell empty (nothing securely before 400 BCE). Four senses are dated by roster figures' own works
+  (Hume 1739; the phrase "rights of woman", 1791; Smith 1776; Marx 1848). *Electoral machinery (owner):* first
+  placed as senses in `democratic_representation`, where its coexisting mechanisms, chained by date, made
+  "Limits on election spending" Douglass's and Jung's democratic edge (K17); now its own lineage,
+  `electoral_machinery` (Rome's written secret ballot −139, registers 1832, proportional representation 1855,
+  the secret ballot 1856, spending limits 1883), its other traditions researched blind (4 of 6 cells agreed;
+  global-modern held two unmatched senses and is empty). *Rejected:* keeping the chain. `democratic_representation`
+  reads assembly, parliament, manhood suffrage (1792), universal suffrage (1848). *Batch C:* re-terms from the
+  probes of figures 9–12, and "proportional electoral system(s)", the surface Hume's probe extracted (the
+  lineages README had listed the concept's name; corrected). *The gate:* the own-era blocks 0 hits for all
+  twelve in the design chat. A read-only dry run over all twelve corpora on the owner's machine agreed with the
+  design chat on every hash (27 lineage files of that version, before the electoral move; 12 compiled
+  sources; 12 windows) and found 12 hits, all "hotel": Austen's six (the York Hotel in Bath, "the principal
+  hotels in town") and two in Wollstonecraft's Scandinavian letters are lodging; her other four, in her
+  history of the French Revolution, are the French *hôtel*, a public building (found by the verifier). The
+  hotel sense, settled at 1829 by the later-date rule, is kept at **1782** (owner) on the evidence of the
+  eight lodging hits; set back to 1829 in a scratch copy, all twelve hits return. *Rejected:* dropping "hotel" as a term
+  (a dating error treated as a wording problem). Gate 0 hits on all twelve, Hume's one excepted. *Window:* no
+  edge lost for any figure; Plato and Sun Tzu unchanged; 146 → 152 lineages. *Pins:* the B prompts of Marcus (4
+  edge lines gained), Douglass and Darwin (6 gained, 5 changed: split or relabelled senses); Plato's unchanged;
+  the pack-cite fixture. *Recorded, not applied (one reader only):* "secret ballot" for Rome's sense (a
+  false-flag risk for Marcus, not seen in his text); terms later than their sense ("self-acting", "machinery
+  question", "hospitality industry", "anti-slavery society", "Emancipation Proclamation", "dipsomania", "risky
+  prediction", "campaign finance"); Mill's methods (1843); the verifier's medieval election procedures. Record:
+  `horizons/lineages/README.md`, "Class round 4".
 
 ---
 

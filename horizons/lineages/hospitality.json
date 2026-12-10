@@ -43,13 +43,13 @@
       "confidence": "high"
     },
     {
-      "sense_id": "hospitality.restaurant_hotel",
-      "label": "The restaurant and the hotel",
-      "summary": "Diners choose from a menu at separate tables at set prices, and hotels let rooms with service as a business.",
+      "sense_id": "hospitality.restaurant",
+      "label": "The restaurant",
+      "summary": "A public eating room where diners sit at their own tables at any hour and choose dishes from a priced list.",
       "available_in": [
         {
           "tradition": "european-modern",
-          "from": 1782,
+          "from": 1766,
           "precision": "exact"
         }
       ],
@@ -58,7 +58,39 @@
       ],
       "terms": [
         "restaurant",
-        "restaurants",
+        "restaurants"
+      ],
+      "markers": [
+        "diners choose from a priced list at their own table"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Rebecca L. Spang, The Invention of the Restaurant (2000), ch. 1",
+          "note": "Mathurin Roze de Chantoiseau's restaurateur's room, Paris, 1766."
+        },
+        {
+          "citation": "Antoine Beauvilliers, La Grande Taverne de Londres, Paris (1782)",
+          "note": "A later instance."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "hospitality.restaurant_hotel",
+      "label": "The hotel and the hospitality trade",
+      "summary": "Hotels let rooms with service as a business, and lodging and catering become a trade.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1782,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "hospitality.restaurant"
+      ],
+      "terms": [
         "hotel",
         "hotels",
         "hospitality industry",
@@ -71,8 +103,8 @@
       "hazards": [],
       "sources": [
         {
-          "citation": "Antoine Beauvilliers, La Grande Taverne de Londres, Paris (1782)",
-          "note": "The first restaurant in the modern form."
+          "citation": "English commercial hotels by c. 1770 (Exeter); 'hotel' in the English sense from the 1760s",
+          "note": "Date kept at 1782 on the corpus gate's evidence: hotels in Austen (the York Hotel, Bath) and Wollstonecraft (Letters, 1796)."
         },
         {
           "citation": "Tremont House, Boston (1829)",

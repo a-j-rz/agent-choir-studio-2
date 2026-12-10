@@ -151,7 +151,10 @@
       "terms": [
         "data protection",
         "personal data",
-        "data subject"
+        "data subject",
+        "medical privacy",
+        "sensitive health data",
+        "privacy settings"
       ],
       "markers": [
         "organisations must protect the personal data they hold"

@@ -101,12 +101,12 @@
     },
     {
       "sense_id": "constitutional_government.written",
-      "label": "The written constitution and judicial review",
-      "summary": "A written constitution is supreme law; courts strike down acts that breach it.",
+      "label": "The written constitution",
+      "summary": "A single written document, adopted by the people's representatives, frames the government and stands above ordinary law.",
       "available_in": [
         {
           "tradition": "european-modern",
-          "from": 1803,
+          "from": 1787,
           "precision": "exact"
         }
       ],
@@ -114,8 +114,6 @@
         "constitutional_government.separation"
       ],
       "terms": [
-        "judicial review",
-        "unconstitutional",
         "written constitution"
       ],
       "markers": [
@@ -124,8 +122,37 @@
       "hazards": [],
       "sources": [
         {
-          "citation": "US Constitution (1787); Marbury v. Madison, 5 U.S. 137 (1803)",
-          "note": "supreme law; judicial review."
+          "citation": "Constitution of the United States (1787); French constitution of 1791",
+          "note": "Virginia's constitution (1776) and the Instrument of Government (1653) noted; not taken (the later date)."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "constitutional_government.judicial_review",
+      "label": "Courts strike down unconstitutional laws",
+      "summary": "Judges may refuse to apply an act of the legislature that breaches the written constitution.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1803,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "constitutional_government.written"
+      ],
+      "terms": [
+        "judicial review"
+      ],
+      "markers": [
+        "courts void statutes that breach the constitution"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Marbury v. Madison, 5 U.S. 137 (1803)",
+          "note": ""
         }
       ],
       "confidence": "high"
@@ -142,7 +169,7 @@
         }
       ],
       "prerequisites": [
-        "constitutional_government.written"
+        "constitutional_government.judicial_review"
       ],
       "terms": [
         "constitutional court"
