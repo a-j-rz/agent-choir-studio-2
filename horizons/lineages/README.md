@@ -622,6 +622,33 @@ Shown able to fire: with his horizon set to 40 in a temporary copy, `christianit
   earlier. His letters do not raise it. The tree has no Jewish tradition; his Jewish inheritance
   is in his profile's milieu and basis (owner, 2026-12-10).
 
+## Karl Marx's gate, window and probe (figure 16; Decisions O58)
+
+**Gate:** 4 hits on his 537 chunks, 0 own-era block hits, each settled by a gate exception (the
+terms stay for the Detective): "carefully worked" → `care work`; "stepped free" → `step-free`;
+"language barriers" (money crossing national barriers, Critique II §3c) → `language barrier(s)`;
+"minimum wage" (the classical subsistence minimum, Manifesto II) → the 1894 legal sense's only term.
+Rule: multi-word phrase collisions are excepted; re-terms are for common single words.
+
+**Window** (confirmed by the owner, 2026-12-11): 277 senses available, 125 edges, via his tradition,
+`european-modern`, and the columns it inherits; his own edge is `social_class.class_struggle`
+(1848). No misfit in his own words.
+
+- **Missing lineages, for class round 5:** capitalism, socialism, communism, surplus value,
+  exploitation, alienation, historical materialism, base and superstructure, commodity
+  fetishism. The probe cannot measure these, since they lie within his horizon; they matter for
+  figures who died before them.
+
+**Probe** (`traces/20261211T155848Z-f16e`; questions `traces/20261211T155817Z-49e5`): strata
+Communism; France -- Politics and government; Socialism; 42 terms: 29 unmapped, 5 near, 7 mapped
+beyond, 1 own ("social insurance", 1883).
+
+- **The modern welfare state, unmapped:** social programs and protections, income support, in-work
+  benefits, social and affordable housing, pension arrangements, adult retraining, job security,
+  equal-pay rules, tax expenditures, the mixed economy (two answers), central planning.
+- **Also unmapped:** externalities, antitrust enforcement, dispersed knowledge (Hayek), trade-offs,
+  independent media, nonprofits, professional management, sunset clauses, open records.
+
 ## Class round 4 (Decisions O55)
 
 Five lineages for the missing subjects the probes of figures 9–12 measured (`testing_claims`,

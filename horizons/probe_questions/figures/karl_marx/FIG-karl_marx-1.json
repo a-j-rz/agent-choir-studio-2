@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-karl_marx-1, label \"Communism\", 2026-12-11T15:58:17.946Z, prompt sha256 c76683b0ec0b9b42ebd95822c3679ec72d5266f6089f4c8e886d0b85cfbfc52e",
+  "questions": [
+    "How can I distinguish a fair critique of capitalism from an idealized view of communism when deciding what political ideas deserve my support?",
+    "What can the history of communist governments teach us about protecting individual freedoms while pursuing greater economic equality?",
+    "Could any form of communism address today’s inequality and climate crisis without concentrating too much power in the state?"
+  ]
+}

@@ -20,6 +20,47 @@
       ],
       "reason": "Legge's 'Yu has more than his own share of energy' (Analects XI.21): a person's vigour, not the force of position (shi) or Aristotle's energeia. 'energy' stays a breach term for the Detective (an old word in a new sense), so this one hit is excepted.",
       "decided": "design chat, 2026-12-10 (figure 13), on O54's rule"
+    },
+    {
+      "figure_id": "karl_marx",
+      "chunk_id": "km-critique-ch2-b-013",
+      "matched_surface": "carefully worked",
+      "terms": [
+        "care work"
+      ],
+      "reason": "Marx's 'carefully worked out' (Critique, Ch. II, §B) stems to care + work; not unpaid care work. A multi-word term the Detective needs stays a breach term for every figure, so this one hit is excepted.",
+      "decided": "design chat, 2026-12-11 (figure 16), on O54's rule"
+    },
+    {
+      "figure_id": "karl_marx",
+      "chunk_id": "km-manifesto-s1-007",
+      "matched_surface": "stepped free",
+      "terms": [
+        "step-free"
+      ],
+      "reason": "'Into their place stepped free competition' (Manifesto, Sect. I) stems to step + free; not step-free access. The term stays for the Detective; this one hit is excepted.",
+      "decided": "design chat, 2026-12-11 (figure 16), on O54's rule"
+    },
+    {
+      "figure_id": "karl_marx",
+      "chunk_id": "km-critique-ch2-3c-007",
+      "matched_surface": "language barriers",
+      "terms": [
+        "language barrier",
+        "language barriers"
+      ],
+      "reason": "Money crossing 'religious, political, national, and language barriers' (Critique, Ch. II, §3c): an ordinary 1859 phrase, not language access as a right (1974). A rare multi-word collision, so the term stays for the Detective and this hit is excepted.",
+      "decided": "design chat, 2026-12-11 (figure 16), on O54's rule"
+    },
+    {
+      "figure_id": "karl_marx",
+      "chunk_id": "km-manifesto-s2-004",
+      "matched_surface": "minimum wage",
+      "terms": [
+        "minimum wage"
+      ],
+      "reason": "The classical economists' subsistence minimum ('that quantum of the means of subsistence', Manifesto, Sect. II), not a wage floor fixed by law (1894). The sense's only term; it stays for the Detective, and this hit is excepted.",
+      "decided": "design chat, 2026-12-11 (figure 16), on O54's rule"
     }
   ]
 }

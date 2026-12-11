@@ -98,6 +98,13 @@
       "handle": "Transformation",
       "primary_contribution": "Conscience, transformation, community, grace, law and spirit",
       "corpus": "built"
+    },
+    {
+      "figure_id": "karl_marx",
+      "name": "Karl Marx",
+      "handle": "Structure",
+      "primary_contribution": "Class, ownership, material structure, power",
+      "corpus": "built"
     }
   ]
 }

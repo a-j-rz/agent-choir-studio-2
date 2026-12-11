@@ -3506,6 +3506,53 @@ clones.
   probing on the titles; designing a substitute source now. *Banked, for class round 5:* a domain
   source for figures whose catalogue headings name only their own works (for example the Library of
   Congress class above them, here "Christianity").
+- **O58 — Figure 16, Karl Marx.** **RESOLVED 2026-12-11 (owner; the design chat's recommendations
+  unless noted).** Pair 2 with Smith (O59), built first because Smith's part A was still being
+  fixed. *Corpus (C16):* Project Gutenberg has no English *Capital*; the corpus is what it has
+  (owner): the *Manifesto* (61, Samuel Moore's 1888 English, edited by Engels), *A Contribution to
+  the Critique of Political Economy* (46423, N. I. Stone, 1904) with Marx's unfinished 1857
+  Introduction, and *The Eighteenth Brumaire* (1346, Daniel De Leon, 1897). *Rejected:* amending
+  K14 to pin *Capital* I from another host; deferring Marx; *Secret Diplomatic History* (32370,
+  mostly others' documents, an attribution hazard: owner); *Revolution and Counter-Revolution*
+  (32966, Engels's, under Marx's name); 31193 (Engels's preface and notes). *Provenance (owner):*
+  the *Manifesto* kept whole as a co-signed work, its parentheses kept as the 1888 translation's
+  (Legge's precedent); the 1857 Introduction kept, dated as written and marked unpublished in his
+  life, with Kautsky's 27 bracketed insertions and 12 "(?)" kept as printed so his words stay marked
+  as his; its German duplicate (6790–6843) stripped; the notebook line "Notes on the points to be
+  mentioned here and not to be omitted:" kept as Marx's text, not a heading. Every note stripped,
+  Marx's own included (standing rule). 537 chunks in 36 units at 340 words; token gate max 474.
+  *Verification:* VERIFY's own parser matched all 36 units; its mutations (a note body, Stone's
+  preface, the German block) were each caught by the ledger or the marker check, and with those off
+  by contamination; conservation balanced in every case, since it proves accounting, not correct
+  spans. *Profile:* horizon 1883, at death (K15); born 1818; `european-modern`. Blind-verified with
+  Smith's: 55 claims, two sealed, salted plants, both caught; two real corrections folded in (he
+  resigned from the *Rheinische Zeitung* before its ban took effect; Smith's Edinburgh lectures
+  stated as rhetoric only). *Reading rule (owner):* "You wrote in German; these are English
+  translations by three hands … when a passage states a view you report or mock rather than hold,
+  say so; name the work of any passage you draw on, and say when a reading is interpretive." *Gate:*
+  4 hits on his text, each **a gate exception**, no lineage changed: "carefully worked" (`care
+  work`), "stepped free" (`step-free`), "language barriers" (Critique II §3c) and "minimum wage"
+  (Manifesto II, the classical subsistence minimum, not the 1894 legal floor). *Rule settled here
+  (design chat):* a multi-word phrase collision is excepted, so the term stays a breach term for
+  the Detective; re-terms are for common single words that collide widely (O56's ordinary words).
+  Spelled terms (O18) must be single words, so "care work" could not be spelled. Each exception
+  proven by removal in a copy. *Window (owner):* 277 senses available, 125 edges; his own edge is
+  `class_struggle` (1848); imperialism (1884), the motor car (1886), Marshall's equilibrium (1890)
+  and the legal minimum wage (1894) just beyond; no misfit in his own words. *Recorded gap, for
+  class round 5:* no lineage for capitalism, socialism, communism, surplus value, exploitation,
+  alienation, historical materialism, base and superstructure or commodity fetishism;
+  `class_struggle` is the only lineage sourced to him. The probe cannot see this gap: it extracts
+  vocabulary beyond the figure's horizon, and these concepts are within his; they matter for
+  figures who died before them. *Strata clause 10* (`da75956`), from figure 15 on: a heading whose
+  main term is an eponym of a roster figure is dropped (`EPONYM_HEADINGS`, "Marxian economics"
+  first); a main-term word beginning with a roster name word of four letters or more, or equal to a
+  shorter one, must be listed as an eponym or in `NOT_EPONYM`, or the build refuses (Snowball stems
+  "Marxian" to `marxian`, so stem equality would have missed it). *Probe (a measurement):* strata
+  Communism; France -- Politics and government; Socialism (of five candidates; "Marxian economics"
+  dropped by clause 10, Napoleon III by clause 3); 15 live calls, $0.0065
+  (`traces/20261211T155817Z-49e5`, `…155848Z-f16e`); 42 terms: 7 mapped beyond, 1 own ("social
+  insurance", 1883), 5 near, 29 unmapped, clustered on the modern welfare state. No prediction was
+  sealed before this probe (Confucius's was): a method step skipped. *Name stems:* `karl`, `marx`.
 
 ---
 

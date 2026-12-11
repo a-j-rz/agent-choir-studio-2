@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-karl_marx-2, label \"France -- Politics and government\", 2026-12-11T15:58:23.665Z, prompt sha256 5d0abfd6a93a40b6c97c616a0ccd154877124aabc1b6d2fd232d0bcd8cc3901e",
+  "questions": [
+    "How can I better understand the choices facing French voters when debates about immigration, public services, and national identity grow so polarized?",
+    "What reforms could help France address economic inequality while preserving the social protections many people rely on?",
+    "How should France balance its influence within the European Union with the priorities and concerns of its own citizens?"
+  ]
+}

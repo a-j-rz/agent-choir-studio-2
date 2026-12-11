@@ -1121,8 +1121,11 @@ sense at 1782. Figure 13, Confucius (O56): Legge's Analects, 124 chunks by book;
 of his own doctrines recorded as window misfits, because the Analects is dated after 400 BCE.
 Figure 14, Saint Paul (O57): the seven undisputed letters in the King James Version, 130
 chunks by letter; horizon 57, his last letter (O13); 0 gate hits; his probe not run, because his
-catalogue headings are his letters' own titles (strata clause 9). Next: the remaining ten
-figures in pairs, Adam Smith and Karl Marx first.
+catalogue headings are his letters' own titles (strata clause 9). Figure 16, Karl Marx (O58), built
+before Smith: Gutenberg has no English *Capital*, so the *Manifesto*, the *Critique* with its 1857
+Introduction and the *Eighteenth Brumaire*, 537 chunks; horizon 1883; 4 gate hits, each an
+exception; strata clause 10 drops eponyms ("Marxian economics"); his probe found the modern welfare
+state unmapped. Next: Adam Smith, then the remaining eight figures in pairs.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

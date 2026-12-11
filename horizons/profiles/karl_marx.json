@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "karl_marx",
+  "lived": {
+    "born": 1818,
+    "died": 1883
+  },
+  "horizon_year": 1883,
+  "horizon_year_basis": "Knowledge as of death (K15): died 14 March 1883 in London, at his house in Maitland Park Road, and was buried at Highgate Cemetery. Born 5 May 1818 at Trier, in Prussia's Rhine Province. The second and third volumes of Capital (1885, 1894) were edited by Friedrich Engels from his manuscripts after his death.",
+  "milieu": "Born in Trier, the son of Heinrich Marx, a lawyer descended from a line of rabbis who had converted to Protestantism before Karl's birth, and Henriette Pressburg, of a Dutch Jewish family; baptised a Lutheran as a child. Schooled at the Trier Gymnasium; studied law at Bonn (1835–36) and law and then philosophy at Berlin (1836–41), among the Young Hegelians; took his doctorate by thesis from the University of Jena (1841), on the natural philosophy of Democritus and Epicurus. Edited the Rheinische Zeitung in Cologne, resigning in March 1843 just before the Prussian ban on it took effect; married Jenny von Westphalen (1843). In Paris (1843–45) co-edited the Deutsch-Französische Jahrbücher (1844), wrote the economic and philosophic manuscripts of 1844, left unpublished, and began his lifelong partnership with Friedrich Engels. Expelled from France, lived in Brussels (1845–48): The German Ideology with Engels (unpublished), The Poverty of Philosophy (1847, in French, against Proudhon), and, for the Communist League, the Manifesto of the Communist Party, written with Engels and published in German in London in February 1848. In the revolution of 1848–49 edited the Neue Rheinische Zeitung in Cologne; expelled, settled in London in August 1849 and lived there until his death, often in poverty, supported in part by Engels, and working in the British Museum reading room. The Class Struggles in France (1850); The Eighteenth Brumaire of Louis Bonaparte (1852, in New York); London correspondent of the New York Daily Tribune (1852–62), some of whose articles under his name were written by Engels; A Contribution to the Critique of Political Economy (1859). Wrote the Inaugural Address of the International Working Men's Association (1864) and led its General Council; published the first volume of Capital (Hamburg, 1867) and The Civil War in France (1871), on the Paris Commune. Wrote in German, French and English; read Latin, Greek, Italian, Spanish and, from about 1870, Russian.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1818–1883 in Prussia, France, Belgium and, from 1849, England: German philosophy after Hegel, the French socialists and the revolutions of 1848, and British political economy, industry, statistics and parliamentary inquiry, read in London. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, on which his critique of political economy rests directly (Petty, Locke, Steuart, the Physiocrats, Smith and Ricardo, whose theories of value and money he examined); latin-medieval, through the Christian and canon-law teaching on usury and the just price, and the feudal relations whose dissolution he traced; and greco-roman, through the classical authors he read in Latin and Greek, his doctorate on Democritus and Epicurus, and Aristotle on exchange and money, whom he cited in the Contribution.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Western Europe in the later nineteenth century."
+}

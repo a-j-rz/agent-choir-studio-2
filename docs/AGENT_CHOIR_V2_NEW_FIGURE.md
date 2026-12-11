@@ -91,6 +91,7 @@ flowchart TD
   term collides with a word in another sense (a re-term). Where the term is one word the
   Detective needs and the collision is a different word that shares its stem or differs only in
   case, spell it rather than remove it (Decisions O18): Shakespeare's "statists" and French "ai".
+  Make the copy without `traces/`, which alone can be gigabytes (Marx's, 2026-12-11).
 - **A Horizon change moves two kinds of pin** (Decisions O32): the pack-cite fixture's
   `horizon_sources_sha256` and `choir_probe`'s filled-prompt pins (`FILLED_BEFORE_SLOT`; the B
   prompts carry the own-era block). Re-pin both in the same patch; a B prompt that gains edges
@@ -104,6 +105,9 @@ flowchart TD
   matched surface, the hit's terms and the reason. The gate reports the hit as `excepted`; the
   term stays a breach term for every figure; block hits are never excepted; a stale or ambiguous
   entry fails the gate. Hume's "deflation", a transcriber's error for "definition", is the first.
+  A multi-word phrase that collides (Marx's "minimum wage", "language barriers") is excepted, so
+  the term stays for the Detective; re-terms are for common single words (O58). Spelled terms must
+  be single words.
 - **New lineages get the same dry run** (Decisions O36): a class round's terms are gated over every
   built figure's text, read-only, before the patch; a stem as common as `repair` or `well` fires
   in every corpus.
@@ -153,6 +157,9 @@ flowchart TD
   forms when its strata are first built, before any question exists (Austen's "Love stories").
   Clause 9 (O57) does the same for a uniform title of the figure's own work (`OWN_WORK_HEADINGS`):
   Paul's headings were all his letters' titles, so he has no strata and his probe was not run.
+  Clause 10 (O58), from figure 15: a heading naming a roster figure (an eponym, "Marxian
+  economics") is dropped when listed in `EPONYM_HEADINGS`; an unlisted main-term word that begins
+  with a roster name word refuses the build until it is listed there or in `NOT_EPONYM`.
 
 ---
 

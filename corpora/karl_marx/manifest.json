@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "figure_id": "karl_marx",
+  "author": "Karl Marx",
+  "included_works": [
+    "Manifesto of the Communist Party (1848, with Friedrich Engels; English of 1888 by Samuel Moore, edited by Engels)",
+    "The Eighteenth Brumaire of Louis Bonaparte (1852; tr. Daniel De Leon)",
+    "A Contribution to the Critique of Political Economy (1859; tr. N. I. Stone), with the Introduction of 1857 (unfinished, published 1903)"
+  ],
+  "period": "Works of 1848–1859; the Introduction of 1857 left unfinished and unpublished in his life",
+  "genre": "Political economy, political history and a party manifesto",
+  "audience_context": "A manifesto for an international workers' league; a contemporary history written for a German-American weekly; a treatise on political economy for an educated readership; a notebook introduction not meant for print.",
+  "authorship_status": "English translations by three hands. The Manifesto is co-signed with Friedrich Engels and kept whole; its English of 1888 was revised by Engels, and its parentheses (among them 'as in Italy and Germany', 'as in France', 'Trades Unions', '1847' and 'see Section 1') are kept as the translation's text. Every note is excluded, Marx's own included, with every marker. In the Introduction of 1857, Kautsky's 27 bracketed insertions and 12 '(?)' marks are kept as printed and are not Marx's words. Four words in it are the edition's emendations, kept as printed: 'consumption' (the original reads 'person'), 'consumption' (the manuscript reads 'production'), 'distribution' (the manuscript reads 'production') and 'instinctively' (the German text reads 'instruktiv'). The edition's German reprint of Marx's notes to part 4 is excluded as a duplicate of the English above it. Prefaces by the translators and the publisher, title pages, contents, the index and the transcriber's note are excluded as not his. The Preface's closing signature, 'Karl Marx. London, January, 1859.', is kept (Wollstonecraft's precedent: signatures kept). In the Introduction, part 4's notebook line 'Notes on the points to be mentioned here and not to be omitted:' is kept as Marx's text (owner, 2026-12-11).",
+  "prompt_edition": "in English translation",
+  "reading_rule": "You wrote in German; these are English translations by three hands (the Manifesto by Samuel Moore, 1888, revised by Engels; the Critique by N. I. Stone, 1904; the Eighteenth Brumaire by Daniel De Leon, 1897). The Manifesto was written with Friedrich Engels and signed by you both; the Introduction of 1857 you left unfinished and unpublished. Much of your writing quotes and answers others, economists and politicians alike, often in irony: when a passage states a view you report or mock rather than hold, say so; name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": "Samuel Moore, revised by Friedrich Engels; Daniel De Leon; N. I. Stone",
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 61,
+        "work": "Manifesto of the Communist Party",
+        "edition": "The English edition of 1888, edited by Friedrich Engels, as the file states it",
+        "translator": "Samuel Moore (1888), revised by Friedrich Engels"
+      },
+      {
+        "gutenberg_number": 1346,
+        "work": "The Eighteenth Brumaire of Louis Bonaparte",
+        "edition": "Third edition, Charles H. Kerr & Company, Chicago, 1913 (publisher's note); translation first published New York, 1897",
+        "translator": "Daniel De Leon (1897)"
+      },
+      {
+        "gutenberg_number": 46423,
+        "work": "A Contribution to the Critique of Political Economy",
+        "edition": "Charles H. Kerr & Company, Chicago, 1904, translated from the second German edition, with Marx's Introduction of 1857 as an appendix",
+        "translator": "N. I. Stone (1904)"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/61/pg61.txt",
+      "gutenberg_number": 61,
+      "edition": "the English edition of 1888, edited by Friedrich Engels",
+      "sha256": "ba4623f09e411351ad4f34488289c70eceda8fb9d7977c1db64f0f01ed80cb59",
+      "retrieval_date": "2026-12-11",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/karl_marx/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1346/pg1346.txt",
+      "gutenberg_number": 1346,
+      "edition": "De Leon's translation, Kerr's third edition, 1913",
+      "sha256": "af5e849d9eb157bf437ca46808357492f837709af3a44a93cba8e64fed310f95",
+      "retrieval_date": "2026-12-11",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/karl_marx/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/46423/pg46423.txt",
+      "gutenberg_number": 46423,
+      "edition": "Stone's translation, Kerr, 1904",
+      "sha256": "d01f83d5c8d1d726406fa583d282b709402aae156c1940252e370ca856fade9c",
+      "retrieval_date": "2026-12-11",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/karl_marx/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; the Introduction of 1857 carries its writing date, being unpublished in his life. Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "manifesto-preamble",
+        "date": "1848",
+        "date_precision": "year",
+        "date_label": "1848",
+        "basis": "First published February 1848, with Engels; this English text 1888."
+      },
+      {
+        "unit_id": "manifesto-s1",
+        "date": "1848",
+        "date_precision": "year",
+        "date_label": "1848",
+        "basis": "First published February 1848, with Engels; this English text 1888."
+      },
+      {
+        "unit_id": "manifesto-s2",
+        "date": "1848",
+        "date_precision": "year",
+        "date_label": "1848",
+        "basis": "First published February 1848, with Engels; this English text 1888."
+      },
+      {
+        "unit_id": "manifesto-s3-1a",
+        "date": "1848",
+        "date_precision": "year",
+        "date_label": "1848",
+        "basis": "First published February 1848, with Engels; this English text 1888."
+      },
+      {
+        "unit_id": "manifesto-s3-1b",
+        "date": "1848",
+        "date_precision": "year",
+        "date_label": "1848",
+        "basis": "First published February 1848, with Engels; this English text 1888."
+      },
+      {
+        "unit_id": "manifesto-s3-1c",
+        "date": "1848",
+        "date_precision": "year",
+        "date_label": "1848",
+        "basis": "First published February 1848, with Engels; this English text 1888."
+      },
+      {
+        "unit_id": "manifesto-s3-2",
+        "date": "1848",
+        "date_precision": "year",
+        "date_label": "1848",
+        "basis": "First published February 1848, with Engels; this English text 1888."
+      },
+      {
+        "unit_id": "manifesto-s3-3",
+        "date": "1848",
+        "date_precision": "year",
+        "date_label": "1848",
+        "basis": "First published February 1848, with Engels; this English text 1888."
+      },
+      {
+        "unit_id": "manifesto-s4",
+        "date": "1848",
+        "date_precision": "year",
+        "date_label": "1848",
+        "basis": "First published February 1848, with Engels; this English text 1888."
+      },
+      {
+        "unit_id": "brumaire-s1",
+        "date": "1852",
+        "date_precision": "year",
+        "date_label": "1852",
+        "basis": "First published 1852; written December 1851–March 1852; tr. De Leon 1897. The edition's notes, stripped, date Sect. I's close to 'the beginning of 1852' and a passage of Sect. III to 'January, 1852'."
+      },
+      {
+        "unit_id": "brumaire-s2",
+        "date": "1852",
+        "date_precision": "year",
+        "date_label": "1852",
+        "basis": "First published 1852; written December 1851–March 1852; tr. De Leon 1897. The edition's notes, stripped, date Sect. I's close to 'the beginning of 1852' and a passage of Sect. III to 'January, 1852'."
+      },
+      {
+        "unit_id": "brumaire-s3",
+        "date": "1852",
+        "date_precision": "year",
+        "date_label": "1852",
+        "basis": "First published 1852; written December 1851–March 1852; tr. De Leon 1897. The edition's notes, stripped, date Sect. I's close to 'the beginning of 1852' and a passage of Sect. III to 'January, 1852'."
+      },
+      {
+        "unit_id": "brumaire-s4",
+        "date": "1852",
+        "date_precision": "year",
+        "date_label": "1852",
+        "basis": "First published 1852; written December 1851–March 1852; tr. De Leon 1897. The edition's notes, stripped, date Sect. I's close to 'the beginning of 1852' and a passage of Sect. III to 'January, 1852'."
+      },
+      {
+        "unit_id": "brumaire-s5",
+        "date": "1852",
+        "date_precision": "year",
+        "date_label": "1852",
+        "basis": "First published 1852; written December 1851–March 1852; tr. De Leon 1897. The edition's notes, stripped, date Sect. I's close to 'the beginning of 1852' and a passage of Sect. III to 'January, 1852'."
+      },
+      {
+        "unit_id": "brumaire-s6",
+        "date": "1852",
+        "date_precision": "year",
+        "date_label": "1852",
+        "basis": "First published 1852; written December 1851–March 1852; tr. De Leon 1897. The edition's notes, stripped, date Sect. I's close to 'the beginning of 1852' and a passage of Sect. III to 'January, 1852'."
+      },
+      {
+        "unit_id": "brumaire-s7",
+        "date": "1852",
+        "date_precision": "year",
+        "date_label": "1852",
+        "basis": "First published 1852; written December 1851–March 1852; tr. De Leon 1897. The edition's notes, stripped, date Sect. I's close to 'the beginning of 1852' and a passage of Sect. III to 'January, 1852'."
+      },
+      {
+        "unit_id": "critique-preface",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch1",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch1-a",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-1",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-b",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-2",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-2a",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-2b",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-2c",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-3",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-3a",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-3b",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-3c",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-4",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-ch2-c",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published 1859 (Zur Kritik der politischen Ökonomie); tr. Stone 1904 from Kautsky's 2nd German edition."
+      },
+      {
+        "unit_id": "critique-intro-1",
+        "date": "1857",
+        "date_precision": "year",
+        "date_label": "1857",
+        "basis": "Written 1857, unfinished, unpublished in his life; first published 1903 by Kautsky (Die Neue Zeit); tr. Stone 1904."
+      },
+      {
+        "unit_id": "critique-intro-2",
+        "date": "1857",
+        "date_precision": "year",
+        "date_label": "1857",
+        "basis": "Written 1857, unfinished, unpublished in his life; first published 1903 by Kautsky (Die Neue Zeit); tr. Stone 1904."
+      },
+      {
+        "unit_id": "critique-intro-3",
+        "date": "1857",
+        "date_precision": "year",
+        "date_label": "1857",
+        "basis": "Written 1857, unfinished, unpublished in his life; first published 1903 by Kautsky (Die Neue Zeit); tr. Stone 1904."
+      },
+      {
+        "unit_id": "critique-intro-4",
+        "date": "1857",
+        "date_precision": "year",
+        "date_label": "1857",
+        "basis": "Written 1857, unfinished, unpublished in his life; first published 1903 by Kautsky (Die Neue Zeit); tr. Stone 1904."
+      }
+    ]
+  },
+  "locators": "Manifesto of the Communist Party (1848, with Engels), Preamble | Sect. <ROMAN>[, <n>.[ <A>.]]; The Eighteenth Brumaire of Louis Bonaparte (1852), Sect. <ROMAN>; A Contribution to the Critique of Political Economy (1859), Preface | Ch. <ROMAN>[, §<n>[<a>] | §<A>]; Introduction to the Critique of Political Economy (1857; unpublished in his life), §<n>",
+  "exclusions": [
+    "manifesto: envelope: 2 spans",
+    "manifesto: front_matter: 1 spans",
+    "manifesto: chapter_heading: 10 spans",
+    "brumaire: envelope: 2 spans",
+    "brumaire: front_matter: 2 spans",
+    "brumaire: publisher_note: 1 spans",
+    "brumaire: translator_preface: 1 spans",
+    "brumaire: chapter_heading: 7 spans",
+    "brumaire: note_marker: 36 spans",
+    "brumaire: notes_heading: 1 spans",
+    "brumaire: note_body: 36 spans",
+    "critique: envelope: 2 spans",
+    "critique: transcriber_note: 1 spans",
+    "critique: front_matter: 2 spans",
+    "critique: translator_preface: 1 spans",
+    "critique: chapter_heading: 25 spans",
+    "critique: note_marker: 165 spans",
+    "critique: duplicate: 1 spans",
+    "critique: editor_closing: 1 spans",
+    "critique: notes_heading: 1 spans",
+    "critique: note_body: 169 spans",
+    "critique: index: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "There is no English Capital on Project Gutenberg; the corpus holds none of it.",
+    "Secret Diplomatic History of the Eighteenth Century is excluded: it is mostly others' documents.",
+    "Revolution and Counter-Revolution in Germany is excluded: it is Engels's.",
+    "Gutenberg #31193 (the Manifesto) is not used: it carries Engels's prefaces and notes.",
+    "Engels's notes to the English edition of 1888 are absent from pg61 as Project Gutenberg publishes it.",
+    "Every note is excluded, Marx's own included: 36 endnotes in pg1346 (the translator's), 169 footnotes in pg46423 (Marx's, Stone's and Kautsky's), with every marker; none of pg1346's markers joins two words.",
+    "In pg46423 the edition reprints Marx's notes to Introduction part 4 in German after the English; the German is excluded as a duplicate (owner, 2026-12-11), with its two markers.",
+    "In pg46423 the heading of Introduction part 4 carries a stray '(1)' with no note; it is stripped with that heading, not PENDING.",
+    "In pg46423 '(s)' inside a quotation in Ch. II, §C ('become(s) redundant') is kept as printed (PENDING).",
+    "In pg46423 Ch. II's section on coin is headed 'C.' where the contents list 'c.'; the locator follows the contents (§2c). Ch. I's 'Notes on the History of the Theory of Commodities' is 'A. … Theory of Value' in the contents; locator §A.",
+    "Three bracketed words inside quotations in pg46423 Ch. I–II ('[of the substance]', '[of commodities]', '[namely proportions of abstract value as such.]') and '(of the proportion of value)' are kept as printed; whose they are is not recorded.",
+    "Section, chapter and part headings are stripped as chapter_heading and carried in unit titles and locators."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-karl_marx-1.json sha256 bddf5e9111bc6bc4a350c4fcc4fe5fd21b90b62af88c3f0ba071370d518fa370; FIG-karl_marx-2.json sha256 a80afb4ed5ce3de77e647e893755324d2277f2846b788135182d067becce34bc; FIG-karl_marx-3.json sha256 263cc0900df286b0c230530799d16df9d4373a41950322821908db119d1bac95; split.json sha256 b59b86722ce0062b9d228cfbcf0fabcd3cc6385f60598e0125e8365b0e396095",
+  "questions": [
+    "How can I distinguish a fair critique of capitalism from an idealized view of communism when deciding what political ideas deserve my support?",
+    "What reforms could help France address economic inequality while preserving the social protections many people rely on?",
+    "How could a society expand public ownership or social programs while protecting individual freedom and political pluralism?"
+  ]
+}
