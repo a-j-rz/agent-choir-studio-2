@@ -35,8 +35,9 @@ Writes horizons/probe_questions/domains/strata.json, for ROUND3_FIGURES only: ro
 from those eight, so a figure built later never changes it. --figure applies the same rule to one
 built figure and writes horizons/probe_questions/figures/<id>/strata.json, its step-12 probe
 strata (Decisions O50), under BIOGRAPHY_AMENDMENT for every figure not in PRE_BIOGRAPHY_AMENDMENT
-and DATE_AMENDMENT for every figure not in PRE_DATE_AMENDMENT, and OWN_WORK_AMENDMENT for every
-figure not in PRE_OWN_WORK_AMENDMENT, each text appended to the rule its strata.json records.
+and DATE_AMENDMENT for every figure not in PRE_DATE_AMENDMENT, OWN_WORK_AMENDMENT for every
+figure not in PRE_OWN_WORK_AMENDMENT, and EPONYM_AMENDMENT for every figure not in
+PRE_EPONYM_AMENDMENT, each text appended to the rule its strata.json records.
 Records are read from corpora/<figure>/data/rdf/ (gitignored, like the texts). No question is
 generated here.
 """
@@ -132,6 +133,22 @@ OWN_WORK_AMENDMENT = (
     "     listed with its reason): a question on it would name the figure's work (E1).")
 PRE_OWN_WORK_AMENDMENT = ("john_stuart_mill", "mary_wollstonecraft", "jane_austen", "david_hume",
                           "confucius")
+# Clause 10's eponyms of roster figures, filled per figure: main term -> reason (dropped).
+EPONYM_HEADINGS: dict[str, str] = {
+    "Marxian economics": "names Karl Marx (Marxian): an eponymous doctrine",
+}
+# Clause 10's hits that are not eponyms, filled per figure: main term -> reason (kept).
+NOT_EPONYM: dict[str, str] = {}
+# The figures set only (O50): round 3 never reads these. The six figures with strata were built
+# before the amendment and keep the rule they were built under, so they --check identical.
+EPONYM_AMENDMENT = (
+    "  10. Amended (owner, 2026-12-11), the figures set only, from figure 15 on: drop a heading\n"
+    "     whose main term is an eponym of a roster figure (EPONYM_HEADINGS, each listed with its\n"
+    "     reason): a question on it would name the figure (E1). A main-term word that begins with a\n"
+    "     roster figure's name word of four letters or more, or equals a shorter one, must be listed\n"
+    "     in EPONYM_HEADINGS (dropped) or NOT_EPONYM (kept, with its reason), or the build refuses.")
+PRE_EPONYM_AMENDMENT = ("john_stuart_mill", "mary_wollstonecraft", "jane_austen", "david_hume",
+                        "confucius", "saint_paul")
 
 
 class Refused(Exception):
@@ -183,20 +200,45 @@ def biography(heading: str) -> bool:
     return len(parts) > 1 and parts[-1] == "Biography"
 
 
-def figure_rule(figure_id: str) -> tuple[str, bool, bool, bool]:
-    """The rule a --figure build runs under, and whether the biography, date and own-work
-    amendments apply."""
+def words(text: str) -> list[str]:
+    """Lowercased words, split on anything that is not a letter; empty pieces dropped."""
+    return [w for w in re.split(r"[^a-z]+", text.lower()) if w]
+
+
+def roster_name_words() -> list[tuple[str, str, str]]:
+    """(name word, figure id, display name) for every roster entry. Recorded, not fixed: these
+    come from the roster entries present at build time, so a figure not yet on the roster is
+    not detected."""
+    return [(w, f.figure_id, f.name) for f in load_roster() for w in words(f.name)]
+
+
+def eponym_hit(main: str, names: list[tuple[str, str, str]]) -> tuple[str, str, str] | None:
+    """Clause 10: the first main-term word that starts with a name word of four letters or more,
+    or equals a shorter one, as (word, figure id, display name); None if there is none."""
+    for w in words(main):
+        for name, figure_id, display in names:
+            if (len(name) >= 4 and w.startswith(name)) or (len(name) < 4 and w == name):
+                return w, figure_id, display
+    return None
+
+
+def figure_rule(figure_id: str) -> tuple[str, bool, bool, bool, bool]:
+    """The rule a --figure build runs under, and whether the biography, date, own-work and
+    eponym amendments apply."""
     rule = RULE
     biography_amended = figure_id not in PRE_BIOGRAPHY_AMENDMENT
     date_amended = figure_id not in PRE_DATE_AMENDMENT
     own_work_amended = figure_id not in PRE_OWN_WORK_AMENDMENT
+    eponym_amended = figure_id not in PRE_EPONYM_AMENDMENT
     if biography_amended:
         rule = rule.rstrip() + "\n" + BIOGRAPHY_AMENDMENT + "\n"
     if date_amended:
         rule = rule.rstrip() + "\n" + DATE_AMENDMENT + "\n"
     if own_work_amended:
         rule = rule.rstrip() + "\n" + OWN_WORK_AMENDMENT + "\n"
-    return rule, biography_amended, date_amended, own_work_amended
+    if eponym_amended:
+        rule = rule.rstrip() + "\n" + EPONYM_AMENDMENT + "\n"
+    return rule, biography_amended, date_amended, own_work_amended, eponym_amended
 
 
 def chronological(subdivision: str) -> bool:
@@ -226,8 +268,9 @@ def pick(figure_id: str, candidates: list[str], rule: str = RULE) -> tuple[list[
 
 def figure_strata(figure_id: str, records: dict[int, bytes], rule: str = RULE,
                   drop_biography: bool = False, drop_dated: bool = False,
-                  drop_own_work: bool = False) -> dict:
+                  drop_own_work: bool = False, drop_eponym: bool = False) -> dict:
     raw, dropped, sources = [], [], []
+    names = roster_name_words() if drop_eponym else []
     for n, data in records.items():
         sources.append({"ebook": n, "rdf_sha256": hashlib.sha256(data).hexdigest()})
         raw.extend(lcsh_subjects(data))
@@ -237,6 +280,15 @@ def figure_strata(figure_id: str, records: dict[int, bytes], rule: str = RULE,
         main = heading.split(" -- ")[0]
         if reason is None and drop_own_work and main in OWN_WORK_HEADINGS:
             reason = f"own work: {OWN_WORK_HEADINGS[main]}"
+        if reason is None and drop_eponym:
+            if main in EPONYM_HEADINGS:
+                reason = f"eponym: {EPONYM_HEADINGS[main]}"
+            elif main not in NOT_EPONYM:
+                hit = eponym_hit(main, names)
+                if hit is not None:
+                    raise Refused(f"clause 10: heading {heading!r}: main-term word {hit[0]!r} matches "
+                                  f"the name of {hit[1]} ({hit[2]}); list it in EPONYM_HEADINGS or "
+                                  f"NOT_EPONYM, with its reason")
         if reason is None and drop_biography and biography(heading):
             reason = BIOGRAPHY_REASON
         if reason:
@@ -293,10 +345,11 @@ def build(sf_json: Path, figures: list[str] | None = None) -> dict:
 def figure_doc(figure_id: str, records: dict[int, bytes]) -> dict:
     """One figure's own strata (O50): figure_strata unchanged, stratum ids FIG-<id>-1..3, no SF
     stratum; round 3's shape. The rule is figure_rule's: amended unless PRE_BIOGRAPHY_AMENDMENT,
-    again unless PRE_DATE_AMENDMENT, and again unless PRE_OWN_WORK_AMENDMENT."""
-    rule, biography_amended, date_amended, own_work_amended = figure_rule(figure_id)
+    again unless PRE_DATE_AMENDMENT, again unless PRE_OWN_WORK_AMENDMENT, and again unless
+    PRE_EPONYM_AMENDMENT."""
+    rule, biography_amended, date_amended, own_work_amended, eponym_amended = figure_rule(figure_id)
     result = figure_strata(figure_id, records, rule, biography_amended, date_amended,
-                           own_work_amended)
+                           own_work_amended, eponym_amended)
     strata = [{"stratum": f"FIG-{figure_id}-{i}", "label": label,
                "source": f"Project Gutenberg catalogue, LCSH, {figure_id}"}
               for i, label in enumerate(result["selected"], 1)]
@@ -428,19 +481,21 @@ def selftest() -> int:
          after["dropped"] == [{"heading": "X -- Biography", "reason": BIOGRAPHY_REASON}]
          and after["candidates"] == ["Y"]
          and figure_doc("toy", bio)["rule"].endswith(BIOGRAPHY_AMENDMENT + "\n" + DATE_AMENDMENT
-                                                     + "\n" + OWN_WORK_AMENDMENT))
+                                                     + "\n" + OWN_WORK_AMENDMENT + "\n"
+                                                     + EPONYM_AMENDMENT))
     module = sys.modules[__name__]
     saved_pre = (module.PRE_BIOGRAPHY_AMENDMENT, module.PRE_DATE_AMENDMENT,
-                 module.PRE_OWN_WORK_AMENDMENT)
+                 module.PRE_OWN_WORK_AMENDMENT, module.PRE_EPONYM_AMENDMENT)
     # Like Mill, a figure built before every amendment.
     module.PRE_BIOGRAPHY_AMENDMENT = (*saved_pre[0], "toy_pre")
     module.PRE_DATE_AMENDMENT = (*saved_pre[1], "toy_pre")
     module.PRE_OWN_WORK_AMENDMENT = (*saved_pre[2], "toy_pre")
+    module.PRE_EPONYM_AMENDMENT = (*saved_pre[3], "toy_pre")
     try:
         pre = figure_doc("toy_pre", bio)
     finally:
         (module.PRE_BIOGRAPHY_AMENDMENT, module.PRE_DATE_AMENDMENT,
-         module.PRE_OWN_WORK_AMENDMENT) = saved_pre
+         module.PRE_OWN_WORK_AMENDMENT, module.PRE_EPONYM_AMENDMENT) = saved_pre
     case("a figure in PRE_BIOGRAPHY_AMENDMENT keeps X, under the unamended rule",
          pre["per_figure"][0]["candidates"] == ["X", "Y"] and not pre["per_figure"][0]["dropped"]
          and pre["rule"] == RULE.strip())
@@ -465,7 +520,7 @@ def selftest() -> int:
     case("(c) a figure in PRE_DATE_AMENDMENT: the middle-date heading survives as before",
          revolution in old["per_figure"][0]["candidates"] and not old["per_figure"][0]["dropped"])
     case("(d) a new figure's rule ends with clause 8; a PRE figure's does not",
-         new["rule"].endswith(DATE_AMENDMENT + "\n" + OWN_WORK_AMENDMENT)
+         new["rule"].endswith(DATE_AMENDMENT + "\n" + OWN_WORK_AMENDMENT + "\n" + EPONYM_AMENDMENT)
          and "  8. Amended" not in old["rule"]
          and "  8. Amended" not in figure_rule("mary_wollstonecraft")[0])
     # Clause 9 (owner, 2026-12-10): a uniform title of the figure's own work.
@@ -487,11 +542,61 @@ def selftest() -> int:
     case("clause 9 (c) a figure in PRE_OWN_WORK_AMENDMENT: \"Bible. Romans\" survives",
          before["per_figure"][0]["candidates"] == ["Bible. Romans", "Ethics"]
          and not before["per_figure"][0]["dropped"])
-    case("clause 9 (d) a new figure's rule ends with clause 9, after 7 and 8; a PRE figure's does not",
+    case("clause 9 (d) a new figure's rule has clause 9, after 7 and 8; a PRE figure's does not",
          fresh["rule"].endswith(BIOGRAPHY_AMENDMENT + "\n" + DATE_AMENDMENT + "\n"
-                                + OWN_WORK_AMENDMENT)
+                                + OWN_WORK_AMENDMENT + "\n" + EPONYM_AMENDMENT)
          and "  9. Amended" not in before["rule"]
          and "  9. Amended" not in figure_rule("confucius")[0])
+    # Clause 10 (owner, 2026-12-11): an eponym of a roster figure.
+    marxian = {1: record((LCSH, "Marxian economics"), (LCSH, "Economics"))}
+    e = figure_doc("toy", marxian)["per_figure"][0]
+    case("clause 10 (a) a new figure: \"Marxian economics\" dropped, with its reason; \"Economics\" kept",
+         {"heading": "Marxian economics", "reason": f"eponym: {EPONYM_HEADINGS['Marxian economics']}"}
+         in e["dropped"] and e["candidates"] == ["Economics"])
+    smithian = {1: record((LCSH, "Smithian ethics"), (LCSH, "Economics"))}
+    saved_roster = module.load_roster
+    toy_roster = [type("F", (), {"figure_id": "toy_smith", "name": "Adam Smith", "corpus": "built"})(),
+                  type("F", (), {"figure_id": "toy_sun", "name": "Sun Tzu", "corpus": "built"})()]
+    module.load_roster = lambda *_, **__: toy_roster
+    try:
+        try:
+            figure_doc("toy", smithian)
+            message = None
+        except Refused as error:
+            message = str(error)
+        case("clause 10 (b) a new figure: an unlisted hit refuses, naming the heading, the word and "
+             "the figure", message is not None and "Smithian ethics" in message
+             and "'smithian'" in message and "toy_smith" in message)
+        module.NOT_EPONYM["Smithian ethics"] = "toy: listed as not an eponym"
+        try:
+            kept = figure_doc("toy", smithian)["per_figure"][0]
+            refused = False
+        except Refused:
+            kept, refused = None, True
+        finally:
+            del module.NOT_EPONYM["Smithian ethics"]
+        case("clause 10 (c) the same heading in NOT_EPONYM: kept, and nothing refuses",
+             not refused and "Smithian ethics" in kept["candidates"])
+        names = roster_name_words()
+        case("clause 10 (d) a short name word: \"sun\" matches the word exactly, not \"sunday\"",
+             eponym_hit("Sun worship", names) == ("sun", "toy_sun", "Sun Tzu")
+             and eponym_hit("Sunday", names) is None)
+    finally:
+        module.load_roster = saved_roster
+    saved_epo = module.PRE_EPONYM_AMENDMENT
+    module.PRE_EPONYM_AMENDMENT = (*saved_epo, "toy_pre_epo")
+    try:
+        pre_epo = figure_doc("toy_pre_epo", marxian)
+    finally:
+        module.PRE_EPONYM_AMENDMENT = saved_epo
+    case("clause 10 (e) a figure in PRE_EPONYM_AMENDMENT: \"Marxian economics\" survives as a candidate",
+         "Marxian economics" in pre_epo["per_figure"][0]["candidates"])
+    case("clause 10 (f) a new figure's rule ends with clause 10, after 7, 8 and 9; a PRE figure's does not",
+         figure_doc("toy", marxian)["rule"].endswith(
+             BIOGRAPHY_AMENDMENT + "\n" + DATE_AMENDMENT + "\n" + OWN_WORK_AMENDMENT + "\n"
+             + EPONYM_AMENDMENT)
+         and "  10. Amended" not in pre_epo["rule"]
+         and "  10. Amended" not in figure_rule("saint_paul")[0])
     print(f"{len(fails)} failed" if fails else "selftest: all passed")
     return 1 if fails else 0
 

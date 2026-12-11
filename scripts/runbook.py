@@ -37,6 +37,7 @@ from choir.oracle import identity_stems, load_manifest
 from host.cast import load_roster
 from retrieval.bm25 import analyse
 from scripts.domain_strata import ebooks, rdf_path
+from scripts.horizon_coverage_probe import COST_CAP_USD, SAMPLES
 
 REPO = Path(__file__).resolve().parent.parent
 HORIZONS = REPO / "horizons"
@@ -44,6 +45,10 @@ ROSTER = REPO / "host" / "roster.json"
 CORPORA = REPO / "corpora"
 GUARD = REPO / "guard.sh"
 PACK_CITE_TRACE = "20261202T182944Z-9624"  # the one trace pack_cite_probe --offline reads
+# horizon_coverage_probe makes two calls per sample (an answer, then its extraction), SAMPLES
+# samples per question; it caps cost (COST_CAP_USD), not the number of calls.
+COVERAGE_CALLS_PER_QUESTION = 2 * SAMPLES
+GUARD_STOP = "offline stage needs the guard sourced: `source guard.sh`, then re-run"
 
 
 class Stop(Exception):
@@ -86,7 +91,7 @@ def item(n, name, fn, *args):
 def check_guard():
     """Item 1: OPENAI_BASE_URL is guard.sh's value and OPENAI_API_KEY is empty."""
     if os.environ.get("OPENAI_BASE_URL") != guard_base_url() or os.environ.get("OPENAI_API_KEY"):
-        raise Stop("offline stage needs the guard sourced")
+        raise Stop(GUARD_STOP)
     return "OPENAI_BASE_URL is the guard's, OPENAI_API_KEY empty"
 
 
@@ -290,17 +295,32 @@ def probe(figure_id) -> int:
 
     def offline(path):
         return "done" if path.is_file() else "absent: run it now"
+    strata_path = own / "strata.json"
     print(f"plan for step 12, {figure_id}: questions from the figure's own domains (O50); "
           "nothing called\n"
           f"  catalogue records present: {present} of {len(numbers)}\n"
           f"  python -m scripts.domain_strata --build --figure {figure_id}   "
-          f"# offline; {offline(own / 'strata.json')}\n"
-          f"  {gdq} --split   # offline; {offline(own / 'split.json')}\n"
-          f"  {gdq} --all   # 3 live calls, one per stratum\n"
+          f"# offline; {offline(strata_path)}")
+    if not strata_path.is_file():
+        n = None
+    else:
+        n = len(json.loads(strata_path.read_text(encoding="utf-8"))["strata"])
+    if n == 0:
+        print("  0 strata selected: the probe is not run (as Paul's, strata clause 9); "
+              "no live calls")
+        return 0
+    generation = "?" if n is None else n
+    coverage = "?" if n is None else n * COVERAGE_CALLS_PER_QUESTION
+    print(f"  {gdq} --split   # offline; {offline(own / 'split.json')}\n"
+          f"  {gdq} --all   # {generation} live calls, one per stratum\n"
           f"  {gdq} --assemble   # offline: one question per stratum\n"
-          f"  python -m scripts.horizon_coverage_probe {figure_id}   # 12 live calls\n"
-          "  total live calls: 15\n"
-          "  run unguarded, in a fresh shell, on the owner's go")
+          f"  python -m scripts.horizon_coverage_probe {figure_id}   # {coverage} live calls: "
+          f"{SAMPLES} samples x 2 calls per question; capped at ${COST_CAP_USD}, not by count")
+    if n is None:
+        print("  strata not built: counts unknown until --build")
+    else:
+        print(f"  total live calls: {n + n * COVERAGE_CALLS_PER_QUESTION}")
+    print("  run unguarded, in a fresh shell, on the owner's go")
     return 0
 
 
@@ -356,8 +376,21 @@ def _case(label, ok, lines=()):
     return not ok
 
 
+def _expected_excepted(copy) -> int:
+    """The gate's excepted count for --all, derived rather than hard-coded: the committed
+    exceptions whose figure is built in the copy's roster (each excepts exactly one hit, or the
+    gate fails)."""
+    roster = json.loads((copy / "host" / "roster.json").read_text(encoding="utf-8"))
+    built = {f["figure_id"] for f in roster["figures"] if f["corpus"] == "built"}
+    path = copy / "horizons" / "gate_exceptions.json"
+    if not path.is_file():
+        return 0
+    entries = json.loads(path.read_text(encoding="utf-8"))["exceptions"]
+    return sum(e["figure_id"] in built for e in entries)
+
+
 def selftest() -> int:
-    """Cases (a)–(f), each on its own temporary copy, never on the repository."""
+    """Cases (a)–(h), (h2) and (h3), each on its own temporary copy, never on the repository."""
     failures = 0
     unset = {"OPENAI_API_KEY": "", "RUNBOOK_COMPILE_ONLY": None, "RUNBOOK_SKIP_MAP": None}
 
@@ -368,8 +401,9 @@ def selftest() -> int:
         code, lines = _stage(copy, ["aristotle", "build"], unset)
         oks = [_line(lines, n) for n in range(1, 10)]
         failures += _case("every item ok", code == 0 and all(": ok" in ln for ln in oks), lines)
-        failures += _case("item 7 shows 1 excepted (Hume's deflation, O54)",
-                          "1 excepted" in _line(lines, 7), [_line(lines, 7)])
+        excepted = _expected_excepted(copy)
+        failures += _case(f"item 7 shows {excepted} excepted (gate_exceptions.json, O54)",
+                          f" {excepted} excepted" in _line(lines, 7), [_line(lines, 7)])
         after = _tracked(copy)
         changed = sorted(f for f in before if before[f] != after.get(f))
         failures += _case("tracked files byte-identical afterwards (idempotent)", not changed,
@@ -410,7 +444,8 @@ def selftest() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         copy = _copy(tmp)
         code, lines = _stage(copy, ["aristotle", "build"], {**unset, "OPENAI_BASE_URL": None})
-        failures += _case("item 1 STOPs", code == 1 and "STOP" in _line(lines, 1), lines)
+        failures += _case("item 1 STOPs, saying to source guard.sh",
+                          code == 1 and _line(lines, 1) == f"1 guard: STOP: {GUARD_STOP}", lines)
 
     print("(e) a figure not built", flush=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -458,11 +493,33 @@ def selftest() -> int:
         commands = ("generate_domain_questions --set figures --figure aristotle --all",
                     "generate_domain_questions --set figures --figure aristotle --assemble",
                     "horizon_coverage_probe aristotle")
-        failures += _case("prints 15 live calls and the three commands", code == 0
-                          and "  total live calls: 15" in lines
+        failures += _case("no strata.json: counts unknown, and the three commands", code == 0
+                          and "  strata not built: counts unknown until --build" in lines
+                          and not any("total live calls" in ln for ln in lines)
                           and all(any(c in ln for ln in lines) for c in commands)
                           and not any("open: question source" in ln for ln in lines),
                           [ln for ln in lines if "Redirects" not in ln])
+
+    for label, count, expect in (("(h2) a toy strata.json with 2 strata", 2,
+                                  f"  total live calls: {2 + 2 * COVERAGE_CALLS_PER_QUESTION}"),
+                                 ("(h3) a toy strata.json with 0 strata", 0, "not run")):
+        print(label, flush=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = _copy(tmp)
+            (copy / "horizons" / "probe_questions" / "aristotle.json").unlink()
+            own = copy / "horizons" / "probe_questions" / "figures" / "aristotle"
+            own.mkdir(parents=True, exist_ok=True)
+            (own / "strata.json").write_text(json.dumps({"strata": [
+                {"stratum": f"FIG-aristotle-{i}", "label": f"Toy {i}"} for i in range(1, count + 1)]}))
+            code, lines = _stage(copy, ["aristotle", "probe"], unset)
+            shown = [ln for ln in lines if "Redirects" not in ln]
+            if count:
+                ok = (code == 0 and expect in lines
+                      and f"--all   # {count} live calls, one per stratum" in "\n".join(lines))
+            else:
+                ok = (code == 0 and any(expect in ln for ln in lines)
+                      and not any("total live calls" in ln or "--all" in ln for ln in lines))
+            failures += _case(f"prints {expect.strip()}", ok, shown)
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
