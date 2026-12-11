@@ -11692,6 +11692,10 @@
       "lineages": [
         "secularism"
       ],
+      "spellings": [
+        "secularism",
+        "secularization"
+      ],
       "stems": [
         "secular"
       ],
@@ -22466,6 +22470,17 @@
         },
         {
           "bridge_distance": 4,
+          "label": "Paper money falls below coin",
+          "markers": [
+            "paper money issued in excess falls below the value of coin"
+          ],
+          "sense_id": "rising_prices.paper_depreciation",
+          "terms": [
+            "paper currency"
+          ]
+        },
+        {
+          "bridge_distance": 5,
           "label": "Inflation of the currency",
           "markers": [
             "over-issue of paper money swells the currency and depreciates it"
@@ -22473,12 +22488,11 @@
           "sense_id": "rising_prices.currency_inflation",
           "terms": [
             "currency inflation",
-            "inflation of the currency",
-            "paper currency"
+            "inflation of the currency"
           ]
         },
         {
-          "bridge_distance": 5,
+          "bridge_distance": 6,
           "label": "Inflation as a measured rate",
           "markers": [
             "prices rise by a measured percentage each year",
@@ -22497,6 +22511,7 @@
         "coins lose value because they contain less silver",
         "the denarius loses value because it contains less silver",
         "more money in circulation raises all prices",
+        "paper money issued in excess falls below the value of coin",
         "over-issue of paper money swells the currency and depreciates it",
         "prices rise by a measured percentage each year",
         "governments aim at a target inflation rate"
@@ -24361,5 +24376,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 500 BCE.",
   "schema_version": "3",
-  "sources_sha256": "5d57b403ad616ea4571f181ec7180649d7bc76e323a5ba0acac6da23c0e12794"
+  "sources_sha256": "ee794685ede95c614a55ff20eb2860872c6396082d8815cdc5b35e7a307c1d36"
 }

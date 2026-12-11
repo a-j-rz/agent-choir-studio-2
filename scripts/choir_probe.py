@@ -1782,6 +1782,7 @@ IDENTITY_STEMS = {
     "confucius": {"confucius", "kong", "qiu"},
     "saint_paul": {"apostl", "paul", "saint"},
     "karl_marx": {"karl", "marx"},
+    "adam_smith": {"adam", "smith"},
 }
 
 

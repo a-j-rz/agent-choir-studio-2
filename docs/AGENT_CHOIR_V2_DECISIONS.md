@@ -3553,6 +3553,47 @@ clones.
   (`traces/20261211T155817Z-49e5`, `…155848Z-f16e`); 42 terms: 7 mapped beyond, 1 own ("social
   insurance", 1883), 5 near, 29 unmapped, clustered on the modern welfare state. No prediction was
   sealed before this probe (Confucius's was): a method step skipped. *Name stems:* `karl`, `marx`.
+- **O59 — Figure 15, Adam Smith.** **RESOLVED 2026-12-11 (owner; the design chat's recommendations
+  unless noted).** Pair 2 with Marx (O58), closed after him. *Corpus (C15), whole works only
+  (owner):* *The Wealth of Nations* (3300; edition unstated, a text of 1784 or later) and *The
+  Theory of Moral Sentiments* in Smith's 1790 sixth edition with his Advertisement and the
+  *Considerations concerning the First Formation of Languages*, from Murray's *Essays* (58559,
+  1872). *Rejected:* *WN* alone; adding the posthumous *Essays on Philosophical Subjects*; *TMS*
+  from 67363, whose title page says "the sixth edition" but is a Dublin reprint of 1777 with the
+  pre-1790 text (a bookseller's numbering, not Smith's). Every note stripped, his own included
+  (standing rule): *WN*'s 69 brace spans (67 of his notes, a producer's gloss, and a date inside the
+  bullion footnote), the bullion-price footnote that 3300 sets inline, and *TMS*'s ten, one of 1,554
+  words. His price and account tables stripped by the rule "when in doubt, strip" and recorded as
+  his. The Appendix to Book IV is in 3300 (the survey had read only the file's ends and called it
+  absent; the builder caught it); it and Bk. IV Ch. VIII are dated 1784, first published in the
+  third edition. 2,413 chunks in 131 units at 340 words; token gate max 469. *Verification:*
+  VERIFY's own parser found a word join ("Hamburghhas", a note stripped with the spaces before it)
+  and its mutation V3 found that a table ending one row early passed every check. Both are fixed and
+  guarded: one space where word characters meet, with a separate guard; a numeric-paragraph guard
+  (at least 3 tokens, 60% numeric or marks; Smith's highest kept share is 0.17). Each guard shown to
+  fire. *Profile:* horizon 1790, at death (K15); baptised 1723; `european-modern`. Blind-verified
+  with Marx's (O58). *Reading rule (owner):* "Your two books are your own: … Both set out other
+  men's systems in order to weigh them: when a passage states a view you report rather than hold,
+  say so; …" *Gate:* 12 hits. "Paper currency" (9) is a **split**: the 1838 sense was dated by the
+  word "inflation", but Smith states its concept in 1776, so `rising_prices.paper_depreciation`,
+  "Paper money falls below coin", `european-modern`, 1776, *WN* II.ii, takes the term;
+  `currency_inflation` keeps 1838 and its "inflation" terms (Confucius's cowries precedent; dated by
+  Smith, the cautious choice). "Secular" stems with "secularism" and "secularization": both spelled
+  (O18). "Reasonable accommodations" (*TMS* VI.ii.2) and "national security" (*WN* V.iii) are gate
+  exceptions (O54, under O58's rule for multi-word phrases). One pin moved (the pack-cite fixture's
+  sources hash). *Window (owner):* 192 senses available, 108 edges; his own edges, all 1776:
+  `paper_depreciation`, `smithian`, `productivity.labour`, `income_classes`; the panopticon,
+  separation of church and state and the rights of woman (1791) just beyond; no misfit. Hume
+  (horizon 1776), Wollstonecraft and Austen gain `paper_depreciation` as their edge: Hume read *WN*
+  (March 1776) and wrote to Smith about it before he died that August (owner). *Probe (a
+  measurement):* strata Economics and Ethics (a shortfall of one); 10 live calls, $0.0053
+  (`traces/20261211T175616Z-3e72`, `…175633Z-dddd`); 42 terms: 12 mapped beyond, 0 own, 13 near, 17
+  unmapped (14 distinct), all from the economics question: the welfare-state cluster Marx's probe
+  measured (affordable housing, retraining and income support in both), now measured by two figures,
+  and environmental policy (pollution standards, harmful subsidies, carbon-intensive industries).
+  "Productivity gains" came back unmapped though a `productivity` lineage exists: recorded for the
+  next class round. Claude sealed no prediction before this probe. *Name stems:* `adam`, `smith`; a
+  future sense text about smiths would trip them.
 
 ---
 

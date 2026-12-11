@@ -102,6 +102,37 @@
       "confidence": "high"
     },
     {
+      "sense_id": "rising_prices.paper_depreciation",
+      "label": "Paper money falls below coin",
+      "summary": "Paper money issued beyond what the trade of a country can employ falls below the value of the gold and silver coin it promises, and prices reckoned in it rise.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1776,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "rising_prices.quantity_theory"
+      ],
+      "terms": [
+        "paper currency"
+      ],
+      "markers": [
+        "paper money issued in excess falls below the value of coin"
+      ],
+      "hazards": [
+        "Dated by Smith's own text, the cautious choice: depreciating paper is older (colonial bills of credit; Law's notes, 1720), and an earlier date would hand the concept to earlier figures. 'Paper money' is not a term: it is ordinary from the seventeenth century."
+      ],
+      "sources": [
+        {
+          "citation": "Adam Smith, An Inquiry into the Nature and Causes of the Wealth of Nations (1776), Bk. II, Ch. II",
+          "note": "The paper currencies of North America and of Scotland's optional-clause notes fall below the value of gold and silver coin when issued beyond what circulation employs."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "rising_prices.currency_inflation",
       "label": "Inflation of the currency",
       "summary": "Issuing too much paper money swells the currency beyond its metal backing and raises prices.",
@@ -113,18 +144,18 @@
         }
       ],
       "prerequisites": [
-        "rising_prices.quantity_theory"
+        "rising_prices.paper_depreciation"
       ],
       "terms": [
         "currency inflation",
-        "inflation of the currency",
-        "paper currency"
+        "inflation of the currency"
       ],
       "markers": [
         "over-issue of paper money swells the currency and depreciates it"
       ],
       "hazards": [
-        "The OED's first economic 'inflation' is 1838 (an American use); a 1821 English footnote antedates it. Not yet a measured annual rate (rising_prices.inflation, 1919). Bare 'inflation' stays excluded."
+        "The OED's first economic 'inflation' is 1838 (an American use); a 1821 English footnote antedates it. Not yet a measured annual rate (rising_prices.inflation, 1919). Bare 'inflation' stays excluded.",
+        "'paper currency' moved to rising_prices.paper_depreciation (1776, Smith's text; O59)."
       ],
       "sources": [
         {

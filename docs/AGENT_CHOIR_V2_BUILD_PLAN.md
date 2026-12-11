@@ -1125,7 +1125,11 @@ catalogue headings are his letters' own titles (strata clause 9). Figure 16, Kar
 before Smith: Gutenberg has no English *Capital*, so the *Manifesto*, the *Critique* with its 1857
 Introduction and the *Eighteenth Brumaire*, 537 chunks; horizon 1883; 4 gate hits, each an
 exception; strata clause 10 drops eponyms ("Marxian economics"); his probe found the modern welfare
-state unmapped. Next: Adam Smith, then the remaining eight figures in pairs.
+state unmapped. Figure 15, Adam Smith (O59): *The Wealth of Nations* and the 1790 *Theory of Moral
+Sentiments*, 2,413 chunks; two recipe guards added after VERIFY's findings (word joins, numeric
+paragraphs); horizon 1790; one split, "paper money falls below coin" (1776), which Hume,
+Wollstonecraft and Austen inherit; pair 2 complete. Next: the remaining eight figures in pairs, John
+Locke and René Descartes first.
 
 **Phase 10 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

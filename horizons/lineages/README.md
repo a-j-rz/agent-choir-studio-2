@@ -649,6 +649,35 @@ beyond, 1 own ("social insurance", 1883).
 - **Also unmapped:** externalities, antitrust enforcement, dispersed knowledge (Hayek), trade-offs,
   independent media, nonprofits, professional management, sunset clauses, open records.
 
+## Adam Smith's gate, window and probe (figure 15; Decisions O59)
+
+**Gate:** 12 hits on his 2,413 chunks, 0 own-era block hits.
+- "paper currency" (9, *WN* II.ii and V.iii): a split. `rising_prices.paper_depreciation` ("Paper
+  money falls below coin", 1776, *WN* II.ii) takes the term; `currency_inflation` keeps 1838 and
+  its "inflation" terms.
+- "secular" (1): "secularism" and "secularization" spelled (O18).
+- "reasonable accommodations" (*TMS* VI.ii.2) and "national security" (*WN* V.iii): gate
+  exceptions; the terms stay for the Detective.
+
+**Window** (confirmed by the owner, 2026-12-11): 192 senses available, 108 edges, via his
+tradition, `european-modern`, and the columns it inherits; his own edges, all 1776, are
+`paper_depreciation`, `price_and_value.smithian`, `productivity.labour` and
+`social_class.income_classes`. No misfit. Hume, Wollstonecraft and Austen gain
+`paper_depreciation` as their `rising_prices` edge.
+
+**Probe** (`traces/20261211T175633Z-dddd`; questions `traces/20261211T175616Z-3e72`): strata
+Economics; Ethics (a shortfall of one); 42 terms: 17 unmapped (14 distinct), 13 near, 12 mapped
+beyond, none his own. The ethics question left nothing unmapped ("boundaries" came back near in both
+samples).
+
+- **The modern welfare state, unmapped again** (Marx's probe measured it too): affordable housing,
+  retraining, job placement, income support, labor protections, job quality.
+- **Environmental policy, unmapped:** pollution standards and exposure, harmful subsidies,
+  carbon-intensive industries, low-waste manufacturing.
+- **Also unmapped:** economic growth as a policy objective, progressive taxation, and
+  "productivity gains", though a `productivity` lineage exists: check its terms in the next class
+  round.
+
 ## Class round 4 (Decisions O55)
 
 Five lineages for the missing subjects the probes of figures 9–12 measured (`testing_claims`,

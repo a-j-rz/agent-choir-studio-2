@@ -71,7 +71,10 @@
           "note": ""
         }
       ],
-      "confidence": "medium"
+      "confidence": "medium",
+      "spelled_terms": [
+        "secularism"
+      ]
     },
     {
       "sense_id": "secularism.agnosticism",
@@ -133,7 +136,10 @@
           "note": ""
         }
       ],
-      "confidence": "medium"
+      "confidence": "medium",
+      "spelled_terms": [
+        "secularization"
+      ]
     }
   ]
 }

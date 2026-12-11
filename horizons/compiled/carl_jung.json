@@ -7819,6 +7819,9 @@
       "lineages": [
         "secularism"
       ],
+      "spellings": [
+        "secularism"
+      ],
       "stems": [
         "secular"
       ],
@@ -18948,5 +18951,5 @@
   ],
   "oracle_epoch": "An educated person in Switzerland around 1961.",
   "schema_version": "3",
-  "sources_sha256": "b7218dad37a6253df06e7a20e879f9ed4e1c63c56565fed510d096a13bfd428a"
+  "sources_sha256": "2c5b94c01b3ea114916ce37b8217017ae40ef574305ec9573c57c27766abb948"
 }

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-adam_smith-2, label \"Ethics\", 2026-12-11T17:56:21.344Z, prompt sha256 001026697a7c070669c4dab5b66e456abca10f71c82ce5fd2e6ee3044d0a5cb2",
+  "questions": [
+    "How should I balance my own well-being with my responsibility to care for family, friends, and strangers?",
+    "What ethical duties do companies have to workers and communities when pursuing profit?",
+    "How should societies weigh individual freedom against protecting people from preventable harm?"
+  ]
+}

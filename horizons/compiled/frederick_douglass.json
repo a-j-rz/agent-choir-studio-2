@@ -5152,6 +5152,9 @@
       "lineages": [
         "secularism"
       ],
+      "spellings": [
+        "secularism"
+      ],
       "stems": [
         "secular"
       ],
@@ -20506,5 +20509,5 @@
   ],
   "oracle_epoch": "An educated person in the United States in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "8999457431298e05f1c056c6d4be6deb2fa59624bdc0d48d7017e9fc33dece66"
+  "sources_sha256": "f50612448e6606c5f4a3214e470e8f23c78886fba4f8324c0568370cb70a22d7"
 }

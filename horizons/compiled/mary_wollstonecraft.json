@@ -2434,6 +2434,18 @@
     },
     {
       "lineages": [
+        "rising_prices"
+      ],
+      "stems": [
+        "paper",
+        "currenc"
+      ],
+      "terms": [
+        "paper currency"
+      ]
+    },
+    {
+      "lineages": [
         "democratic_representation"
       ],
       "stems": [
@@ -10410,18 +10422,6 @@
     },
     {
       "lineages": [
-        "rising_prices"
-      ],
-      "stems": [
-        "paper",
-        "currenc"
-      ],
-      "terms": [
-        "paper currency"
-      ]
-    },
-    {
-      "lineages": [
         "emergency_help"
       ],
       "stems": [
@@ -12399,6 +12399,10 @@
     {
       "lineages": [
         "secularism"
+      ],
+      "spellings": [
+        "secularism",
+        "secularization"
       ],
       "stems": [
         "secular"
@@ -15188,7 +15192,6 @@
     "overdose deaths",
     "overtourism",
     "package tour",
-    "paper currency",
     "paramedic",
     "paratransit",
     "parental leave",
@@ -20521,8 +20524,8 @@
     },
     {
       "available_sense": {
-        "label": "Quantity theory of money",
-        "sense_id": "rising_prices.quantity_theory",
+        "label": "Paper money falls below coin",
+        "sense_id": "rising_prices.paper_depreciation",
         "via": "tradition"
       },
       "beyond": [
@@ -20535,8 +20538,7 @@
           "sense_id": "rising_prices.currency_inflation",
           "terms": [
             "currency inflation",
-            "inflation of the currency",
-            "paper currency"
+            "inflation of the currency"
           ]
         },
         {
@@ -21951,5 +21953,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the late eighteenth century.",
   "schema_version": "3",
-  "sources_sha256": "940bb99d02d6815e5d058c9feb3b297dda8ae5af2fc378d04e08256a3cd62129"
+  "sources_sha256": "d6a9151285f04fb6a5604df053891e9f8195d992595890679e262993612339b9"
 }

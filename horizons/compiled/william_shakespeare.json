@@ -12107,6 +12107,10 @@
       "lineages": [
         "secularism"
       ],
+      "spellings": [
+        "secularism",
+        "secularization"
+      ],
       "stems": [
         "secular"
       ],
@@ -21231,6 +21235,17 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Paper money falls below coin",
+          "markers": [
+            "paper money issued in excess falls below the value of coin"
+          ],
+          "sense_id": "rising_prices.paper_depreciation",
+          "terms": [
+            "paper currency"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "Inflation of the currency",
           "markers": [
             "over-issue of paper money swells the currency and depreciates it"
@@ -21238,12 +21253,11 @@
           "sense_id": "rising_prices.currency_inflation",
           "terms": [
             "currency inflation",
-            "inflation of the currency",
-            "paper currency"
+            "inflation of the currency"
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Inflation as a measured rate",
           "markers": [
             "prices rise by a measured percentage each year",
@@ -21259,6 +21273,7 @@
         }
       ],
       "breach_markers": [
+        "paper money issued in excess falls below the value of coin",
         "over-issue of paper money swells the currency and depreciates it",
         "prices rise by a measured percentage each year",
         "governments aim at a target inflation rate"
@@ -22838,5 +22853,5 @@
   ],
   "oracle_epoch": "An educated person in England in the early seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "7a3e5d2fc866bc3f718936bc1a8a566ae4d55e55b6a8788132d8e9432e0795bd"
+  "sources_sha256": "23bf6bb452f15d4fabd4c30af6488329e9fa96b44596e824ee03329166651025"
 }

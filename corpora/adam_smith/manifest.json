@@ -1,0 +1,1000 @@
+{
+  "schema_version": 1,
+  "figure_id": "adam_smith",
+  "author": "Adam Smith",
+  "included_works": [
+    "An Inquiry into the Nature and Causes of the Wealth of Nations",
+    "The Theory of Moral Sentiments (the sixth edition, 1790), with its Advertisement",
+    "Considerations concerning the First Formation of Languages"
+  ],
+  "period": "Works of 1759–1790: The Theory of Moral Sentiments (1759; revised to the sixth edition, 1790), the Considerations (1761) and The Wealth of Nations (1776)",
+  "genre": "Moral philosophy and political economy: two treatises and an essay on language",
+  "audience_context": "Published treatises and an essay for an educated general readership.",
+  "authorship_status": "His own English. Quotations embedded in his text are kept, the Methuen treaty's articles among them. Every note is excluded, his own included: the brace notes of the Wealth of Nations (with one producer's gloss among them) and the footnotes of The Theory of Moral Sentiments and the Considerations, with their markers. The bullion-price footnote that 3300 sets inline, and his tables and account lists, are excluded by rule (when keep-or-strip is in doubt, strip); they are his. Murray's title matter and biographical notice, the volume's contents, the Essays on Philosophical Subjects and its editors' (Black and Hutton's) Advertisement, and the transcriber's note are excluded as not his or not chosen.",
+  "prompt_edition": "in the original English",
+  "reading_rule": "Your two books are your own: The Theory of Moral Sentiments in the last edition you revised (1790) and The Wealth of Nations (1776, with later revisions). Both set out other men's systems in order to weigh them: when a passage states a view you report rather than hold, say so; name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation; Smith wrote in English."
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+      "gutenberg_number": 3300,
+      "edition": "edition not stated; a text of 1784 or later (Smith's 1784 note on the American war is present)",
+      "sha256": "e91d52dca43fd0fd69baf7776b00a5d8e74b69675b6b608ca8a0378aaf3ae58d",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/58559/pg58559.txt",
+      "gutenberg_number": 58559,
+      "edition": "The Essays of Adam Smith, Alex. Murray & Co., London, 1872; its Theory of Moral Sentiments is the 1790 sixth edition text",
+      "sha256": "4bc8a12726d18c53c6fda86a9120577316a33b43c7323fc14931c05d2f8d1315",
+      "retrieval_date": "not recorded",
+      "retrieval_context": "Bytes fetched by the owner by hand from Project Gutenberg’s own host gutenberg.pglaf.org (K14); acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; each unit's basis notes the edition of this text.",
+    "units": [
+      {
+        "unit_id": "wn-intro",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c01",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c02",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c03",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c04",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c05",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c06",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c07",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c08",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c09",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c10",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c10-p1",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c10-p2",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11-p1",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11-p2",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11-p3",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11-p3-digression",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11-p3-gold",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11-p3-suspicion",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11-p3-rude-produce",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11-p3-digression-conclusion",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11-p3-manufactures",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b1-c11-conclusion",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b2-intro",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b2-c01",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b2-c02",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b2-c03",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b2-c04",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b2-c05",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b3-c01",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b3-c02",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b3-c03",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b3-c04",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c01",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c02",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c03-p1",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c03-p1-digression",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c03-p2",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c04",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c05",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c05-digression",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c06",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c07-p1",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c07-p2",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c07-p3",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-c08",
+        "date": "1784",
+        "date_precision": "year",
+        "date_label": "1784",
+        "basis": "first published in the third edition, 1784"
+      },
+      {
+        "unit_id": "wn-b4-c09",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b4-appendix",
+        "date": "1784",
+        "date_precision": "year",
+        "date_label": "1784",
+        "basis": "first published in the third edition, 1784"
+      },
+      {
+        "unit_id": "wn-b5-c01-p1",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c01-p2",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c01-p3",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c01-p3-a1",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c01-p3-a1-particular",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c01-p3-a2",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c01-p3-a3",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c01-p4",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c01-conclusion",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p1",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2-a1",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2-a1-produce",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2-a1-houses",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2-a2",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2-a2-employments",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2-appendix",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2-a3",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2-a4",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2-a4-capitation",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c02-p2-a4-consumable",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "wn-b5-c03",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "First published 1776; this text 1784 or later (unstated)."
+      },
+      {
+        "unit_id": "tms-advertisement",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "Written for the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s1-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s1-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s1-c3",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s1-c4",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s1-c5",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s2-intro",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s2-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s2-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s2-c3",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s2-c4",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s2-c5",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s3-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s3-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p1-s3-c3",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published in the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s1-intro",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s1-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s1-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s1-c3",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s1-c4",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s1-c5",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s2-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s2-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s2-c3",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s3-intro",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s3-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s3-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p2-s3-c3",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p3-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p3-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p3-c3",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p3-c4",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p3-c5",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p3-c6",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p4-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p4-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p5-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p5-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p6-intro",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published in the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p6-s1",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published in the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p6-s2-intro",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published in the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p6-s2-c1",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published in the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p6-s2-c2",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published in the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p6-s2-c3",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published in the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p6-s3",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published in the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p6-conclusion",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published in the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s2-intro",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s2-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s2-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s2-c3",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s2-c4",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s3-intro",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s3-c1",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s3-c2",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s3-c3",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "tms-p7-s4",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "First published 1759; this text the sixth edition, 1790."
+      },
+      {
+        "unit_id": "considerations",
+        "date": "1761",
+        "date_precision": "year",
+        "date_label": "1761",
+        "basis": "First printed 1761; appended to The Theory of Moral Sentiments from the third edition, 1767."
+      }
+    ]
+  },
+  "locators": "Wealth of Nations (1776), Bk. <ROMAN>, Ch. <ROMAN>[, Pt. <ROMAN>][, Art. <ROMAN>][, named subhead as printed], or Introduction and Plan of the Work, Bk. II, Introduction, Bk. IV (before Ch. I), Bk. IV, Appendix, Bk. V, Ch. I, Conclusion; Theory of Moral Sentiments (1790 text), Pt. <ROMAN>[, Sect. <ROMAN>][, Ch. <ROMAN> | Introduction], or Pt. VI, Introduction and Pt. VI, Conclusion; Theory of Moral Sentiments, Advertisement to the sixth edition (1790); Considerations concerning the First Formation of Languages (1761).",
+  "exclusions": [
+    "wealth: envelope: 2 spans",
+    "wealth: front_matter: 1 spans",
+    "wealth: heading: 81 spans",
+    "wealth: producer_note: 1 spans",
+    "wealth: note_body: 67 spans",
+    "wealth: table: 7 spans",
+    "wealth: bullion_footnote: 1 spans",
+    "essays: envelope: 2 spans",
+    "essays: front_matter: 1 spans",
+    "essays: biographical_notice: 1 spans",
+    "essays: heading: 67 spans",
+    "essays: rule: 54 spans",
+    "essays: editors_advertisement: 1 spans",
+    "essays: contents: 1 spans",
+    "essays: title_block: 1 spans",
+    "essays: page_marker: 315 spans",
+    "essays: heading_label: 7 spans",
+    "essays: note_marker: 10 spans",
+    "essays: note_body: 10 spans",
+    "essays: correction_mark: 10 spans",
+    "essays: eps_essays: 1 spans",
+    "essays: terminal_matter: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "3300's edition is unstated; it carries Smith's 1784 note on the American war, so the text is of 1784 or later.",
+    "The third edition (1784) also added passages inside Bk. IV Ch. IV and V and Bk. V Ch. I; those chapters keep their 1776 date.",
+    "The Essays on Philosophical Subjects (posthumous, 1795), printed in 58559, are excluded on size (stop 1).",
+    "The Dublin 1777 Theory of Moral Sentiments (Gutenberg 67363) was rejected: a pre-1790 text under its own \"sixth edition\" numbering.",
+    "Every note is excluded, marker and body, his own included: in 3300, 69 brace spans (67 his notes, the producer's gloss on \"fire engines\", and \"{September 1775}\" inside the bullion footnote); in 58559, TMS footnotes [1]–[8] and [1*] (note [2] runs 1,554 words) and the Considerations' [1], with their markers.",
+    "3300 prints in its text, without a brace, the bullion-price footnote marked in print at \"…above the mint price.\"; stripped whole as bullion_footnote, from \"The following are the prices at which the bank of Amsterdam\" to \"…a process of melting and assaying.\", with its two price lists.",
+    "His tables and account lists in 3300 are excluded by rule, each with its title or caption (the wheat-price tables of Bk. I, Ch. XI; the grain duties of Bk. IV, Ch. V; the two herring-bounty accounts of the Book IV Appendix; the malt-tax account of Bk. V, Ch. II; the French prizes account of Bk. V, Ch. III); each table's introducing sentence is kept.",
+    "Headings are stripped and carried in unit titles and locators, with the run-in \"INTRODUCTION.--\" labels of TMS; 58559's {n} page markers, its decorative rules and the transcriber's ** correction marks are stripped (the corrected words stay).",
+    "Italics printed as _underscores_ in the kept text of 58559 are kept as printed (3300's underscores were all on stripped subheads); PENDING.",
+    "In 3300 two parentheses are printed with inner spaces (\"( the commerce being supposed the same )\"); kept as printed."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

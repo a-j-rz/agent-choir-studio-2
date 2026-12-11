@@ -11931,6 +11931,10 @@
       "lineages": [
         "secularism"
       ],
+      "spellings": [
+        "secularism",
+        "secularization"
+      ],
       "stems": [
         "secular"
       ],
@@ -21791,6 +21795,17 @@
         },
         {
           "bridge_distance": 2,
+          "label": "Paper money falls below coin",
+          "markers": [
+            "paper money issued in excess falls below the value of coin"
+          ],
+          "sense_id": "rising_prices.paper_depreciation",
+          "terms": [
+            "paper currency"
+          ]
+        },
+        {
+          "bridge_distance": 3,
           "label": "Inflation of the currency",
           "markers": [
             "over-issue of paper money swells the currency and depreciates it"
@@ -21798,12 +21813,11 @@
           "sense_id": "rising_prices.currency_inflation",
           "terms": [
             "currency inflation",
-            "inflation of the currency",
-            "paper currency"
+            "inflation of the currency"
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Inflation as a measured rate",
           "markers": [
             "prices rise by a measured percentage each year",
@@ -21820,6 +21834,7 @@
       ],
       "breach_markers": [
         "more money in circulation raises all prices",
+        "paper money issued in excess falls below the value of coin",
         "over-issue of paper money swells the currency and depreciates it",
         "prices rise by a measured percentage each year",
         "governments aim at a target inflation rate"
@@ -23517,5 +23532,5 @@
   ],
   "oracle_epoch": "An educated person of the Roman world in the late second century CE.",
   "schema_version": "3",
-  "sources_sha256": "2fd5cac843f018cd91053ad1a62296cb70fdad5415a83bfa6d2e1269e8d28fee"
+  "sources_sha256": "241414506008b83d1e9a8a3e72e0f2ded85e9a8188c31284dad597218cbae139"
 }

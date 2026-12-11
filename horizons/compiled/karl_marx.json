@@ -4870,6 +4870,9 @@
       "lineages": [
         "secularism"
       ],
+      "spellings": [
+        "secularism"
+      ],
       "stems": [
         "secular"
       ],
@@ -20701,5 +20704,5 @@
   ],
   "oracle_epoch": "An educated person in Western Europe in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "653854f77e8d3af0b28a58c3016096d44ed35b8b0cfdc8c76c0b32a3afcc5daa"
+  "sources_sha256": "361b5e946841fd18eb2a7046dca4ed6a198f7ca791b8c004da4bc9dfdceec24f"
 }

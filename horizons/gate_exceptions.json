@@ -61,6 +61,26 @@
       ],
       "reason": "The classical economists' subsistence minimum ('that quantum of the means of subsistence', Manifesto, Sect. II), not a wage floor fixed by law (1894). The sense's only term; it stays for the Detective, and this hit is excepted.",
       "decided": "design chat, 2026-12-11 (figure 16), on O54's rule"
+    },
+    {
+      "figure_id": "adam_smith",
+      "chunk_id": "as-tms-p6-s2-c2-013",
+      "matched_surface": "reasonable accommodations",
+      "terms": [
+        "reasonable accommodation"
+      ],
+      "reason": "'all temperaments, all reasonable accommodations' (TMS, Pt. VI, Sect. II, Ch. II): ordinary compromises, not the disability-rights duty (1976). A multi-word term the Detective needs stays a breach term for every figure; this one hit is excepted.",
+      "decided": "design chat, 2026-12-11 (figure 15), on O54's rule (multi-word phrases, O58)"
+    },
+    {
+      "figure_id": "adam_smith",
+      "chunk_id": "as-wn-b5-c03-026",
+      "matched_surface": "national security",
+      "terms": [
+        "national security"
+      ],
+      "reason": "'the anxiety for national security' (WN, Bk. V, Ch. III): the ordinary eighteenth-century phrase, not the nuclear-age doctrine (1945). The term stays for the Detective; this one hit is excepted.",
+      "decided": "design chat, 2026-12-11 (figure 15), on O54's rule (multi-word phrases, O58)"
     }
   ]
 }

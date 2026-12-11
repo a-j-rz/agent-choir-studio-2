@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "adam_smith",
+  "lived": {
+    "born": 1723,
+    "died": 1790
+  },
+  "horizon_year": 1790,
+  "horizon_year_basis": "Knowledge as of death (K15): died 17 July 1790 at Panmure House, Edinburgh, having had most of his unpublished papers burned in the days before. Baptised 5 June 1723 (Old Style) at Kirkcaldy, Fife; the date of birth is not recorded. The sixth edition of The Theory of Moral Sentiments, with its new Part VI, appeared in 1790 before his death; the Essays on Philosophical Subjects (1795) were published after it by Joseph Black and James Hutton.",
+  "milieu": "Born in Kirkcaldy, a Fife port, the posthumous son of Adam Smith, comptroller of customs there, and Margaret Douglas, with whom he lived for most of his life; he never married. Schooled at the Kirkcaldy burgh school; studied at the University of Glasgow (1737–40), where Francis Hutcheson taught moral philosophy, and as a Snell Exhibitioner at Balliol College, Oxford (1740–46), where he found little teaching and read widely on his own. Gave public lectures in Edinburgh on rhetoric and belles lettres (1748–51), under the patronage of Lord Kames. Professor of Logic at Glasgow (1751), then of Moral Philosophy (1752–64), lecturing on ethics, jurisprudence and police, revenue and arms; published The Theory of Moral Sentiments (1759), to which the Considerations concerning the First Formation of Languages was added in the third edition (1767). Left the chair in 1764 to travel as tutor to the young Duke of Buccleuch: Toulouse, Geneva, where he visited Voltaire, and Paris (1766), where he met Quesnay, Turgot and the économistes. Returned to Kirkcaldy in 1767 and worked for nine years on An Inquiry into the Nature and Causes of the Wealth of Nations, finished in London and published there on 9 March 1776, the year of the American Declaration of Independence; revised it through five editions, adding new material in the third (1784). Close friend of David Hume, whose death in 1776 he described in a published letter to William Strahan. Commissioner of Customs for Scotland from 1778, living at Panmure House in the Canongate, Edinburgh, with his mother until her death (1784); a founder of the Royal Society of Edinburgh (1783); Rector of the University of Glasgow (1787). Wrote in English; read Latin, Greek and French.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1723–1790 in Scotland, England and France: the Scottish Enlightenment of the Glasgow and Edinburgh universities and clubs, the London of the 1770s, and the Paris of the économistes. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, on which his work rests directly (Hutcheson's moral sense, Hume's philosophy and political discourses, Mandeville, Locke, Newton's method, the natural-law writers Grotius and Pufendorf, the mercantile writers he answered); latin-medieval, through the Christian moral theology and the canon-law teaching on usury and the just price behind the natural-law tradition he taught, and the feudal tenures whose decline he traced in Book III of the Wealth of Nations; and greco-roman, through the classical moralists and historians he read in Latin and Greek, the Stoics above all, whose systems fill much of Part VII of The Theory of Moral Sentiments.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Britain in the later eighteenth century."
+}

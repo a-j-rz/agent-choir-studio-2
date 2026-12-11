@@ -105,6 +105,13 @@
       "handle": "Structure",
       "primary_contribution": "Class, ownership, material structure, power",
       "corpus": "built"
+    },
+    {
+      "figure_id": "adam_smith",
+      "name": "Adam Smith",
+      "handle": "Incentives",
+      "primary_contribution": "Incentives, sympathy, exchange, emergent order",
+      "corpus": "built"
     }
   ]
 }

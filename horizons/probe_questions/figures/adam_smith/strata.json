@@ -1,0 +1,46 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other. A main term holding a date is dropped\n     whatever it names (a period too): no question may carry a year (E1).\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing\n     chronological subdivisions too (a subdivision holding a digit, or naming a century), for\n     the same reason and E1's; and drop a heading whose main term names the literary form or\n     genre of the record's own book (FORM_HEADINGS, each listed with its reason).\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.\n  7. Amended (owner, 2026-12-09), the figures set only, from figure 10 on: drop a heading\n     whose last subdivision, before form stripping, is \"Biography\" (a biography: names the\n     author, not a domain).\n  8. Amended (owner, 2026-12-10; Decisions O51's banked gap), the figures set only, from\n     figure 13 on: after form stripping, drop a heading that still holds a date in any\n     subdivision (a digit, a century, or \"B.C.\"): no question may carry a year (E1).\n  9. Amended (owner, 2026-12-10), the figures set only, from figure 14 on: drop a heading\n     whose main term is a uniform title of the figure's own work (OWN_WORK_HEADINGS, each\n     listed with its reason): a question on it would name the figure's work (E1).\n  10. Amended (owner, 2026-12-11), the figures set only, from figure 15 on: drop a heading\n     whose main term is an eponym of a roster figure (EPONYM_HEADINGS, each listed with its\n     reason): a question on it would name the figure (E1). A main-term word that begins with a\n     roster figure's name word of four letters or more, or equals a shorter one, must be listed\n     in EPONYM_HEADINGS (dropped) or NOT_EPONYM (kept, with its reason), or the build refuses.",
+  "per_figure": [
+    {
+      "figure": "adam_smith",
+      "sources": [
+        {
+          "ebook": 3300,
+          "rdf_sha256": "c3f05819e6e2b0ec2a5bf6a342544a37cc9217e76156b4612a66ef6cdaf88ae8"
+        },
+        {
+          "ebook": 58559,
+          "rdf_sha256": "9d95e640f5b7c89f6058b40445c9d454fa955261a5c742fdfc36e2f1c45a69e2"
+        }
+      ],
+      "lcsh": [
+        "Economics",
+        "Ethics"
+      ],
+      "dropped": [],
+      "candidates": [
+        "Economics",
+        "Ethics"
+      ],
+      "seed": "9da602de7805dd02ff1be707dd1099612a1d7416df9b928bc255797d1146cc21",
+      "selected": [
+        "Economics",
+        "Ethics"
+      ],
+      "shortfall": 1
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "FIG-adam_smith-1",
+      "label": "Economics",
+      "source": "Project Gutenberg catalogue, LCSH, adam_smith"
+    },
+    {
+      "stratum": "FIG-adam_smith-2",
+      "label": "Ethics",
+      "source": "Project Gutenberg catalogue, LCSH, adam_smith"
+    }
+  ]
+}

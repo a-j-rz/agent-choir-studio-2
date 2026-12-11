@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-adam_smith-1, label \"Economics\", 2026-12-11T17:56:16.796Z, prompt sha256 15299fe63dc7e9e0a4cedde0cdb54362b6ab55857c7399c01d8f02e584162925",
+  "questions": [
+    "How can I make career and spending choices that give me financial security without sacrificing the kind of life I value?",
+    "What policies could make housing more affordable without discouraging the construction of new homes?",
+    "How should governments balance economic growth with reducing inequality and protecting the environment?"
+  ]
+}

@@ -71,6 +71,11 @@ flowchart TD
 - **Search bracket contents by shape, not by one known example.** The survey counts balanced
   brackets, and a marker system balances: the Politics' 161 Bekker page markers (`[1252b]`)
   surfaced only during the recipe's stage 1 (Decisions O27).
+- **Two guards every recipe carries** (Decisions O59, from Smith's verification): a strip never
+  joins two words (where word characters would meet, one space is left, and a separate check
+  asserts it); and no kept paragraph is mostly numbers (at least 3 tokens, 60% with a digit or a
+  currency, fraction or measure mark), so a table that ends one row early cannot pass. Conservation
+  cannot see either: it proves every character is accounted for, not that the right spans went.
 - **The gate runs over every built figure** (`--all`, from the roster), because lineages are shared
   and a term added for one figure can collide with another figure's own words.
 - **The window report reads the sources,** not the compiled file, and shows the figure's boundary

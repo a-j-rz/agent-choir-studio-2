@@ -1,0 +1,8 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-adam_smith-1.json sha256 f1ac1770689aee654aecf052435f6de2c21535613afa456510b93b45eb9d4f53; FIG-adam_smith-2.json sha256 7708538a9d87d098f47d7f68ca3210e6b28e406d102d0dff26fdb13e8fddbff3; split.json sha256 8f7d69b12e4b059cc1d24dea644d4551e091741b08b9d1ec0a079eb2fd63f4e3",
+  "questions": [
+    "How should governments balance economic growth with reducing inequality and protecting the environment?",
+    "How should I balance my own well-being with my responsibility to care for family, friends, and strangers?"
+  ]
+}
