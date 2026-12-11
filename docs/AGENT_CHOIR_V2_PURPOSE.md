@@ -60,7 +60,7 @@ What the build is meant to teach, in the owner's terms:
 4. **How far the answer can be trusted,** told by a Detective and a scorecard, not by the answer's
    own tone.
 
-Memory across sessions and document uploads belong to the next version (Build Plan, Phase 12).
+Memory across sessions and document uploads belong to the next version (Build Plan, Phase 13).
 
 ## What the build has shown so far
 
@@ -93,7 +93,7 @@ Memory across sessions and document uploads belong to the next version (Build Pl
 
 - **It beats a single model on something measurable** (fewer unsupported claims, more honest
   declines, or disagreement a single model would have smoothed away), on a fixed question set
-  (Build Plan, Phase 10).
+  (Build Plan, Phase 11).
 - **The scorecard is credible:** the Detective's catch rate proven on planted leaks before any tile
   may look reassuring (Decisions K19).
 - **New corpora are cheap to add.** Turning a body of texts into a bounded, dated corpus is today
@@ -103,8 +103,8 @@ Memory across sessions and document uploads belong to the next version (Build Pl
 ## What happens next
 
 1. Failure hardening, scaling the roster, and the regression set against a single model (Phases
-   8–10). The Researcher and the frozen fact pack, for the modern facts no corpus supplies, are
+   8, 9 and 11). The Researcher and the frozen fact pack, for the modern facts no corpus supplies, are
    built (Phase 7).
 2. A behaviour study: a hundred questions on the finished instrument, read as distributions
-   (Phase 11).
-3. The handoff to V3, a choir to work with over time (Phase 12).
+   (Phase 12).
+3. The handoff to V3, a choir to work with over time (Phase 13).

@@ -305,9 +305,10 @@ Built in thin vertical slices. "Done" means the trace shows it, not that the cod
 | 7 | Researcher + frozen fact pack | ✅ Done |
 | 8 | Failure and degraded-run hardening | ✅ Done |
 | 9 | Scale toward 24 (cast steering finally gets real choices) | In progress |
-| 10 | Regression set + external trace comparison | |
-| 11 | Behaviour study: a hundred questions | |
-| 12 | Handoff to V3 | |
+| 10 | The deliberation view: a run rendered from its trace | |
+| 11 | Regression set + external trace comparison | |
+| 12 | Behaviour study: a hundred questions | |
+| 13 | Handoff to V3 | |
 
 ### What Phase 0 already showed
 

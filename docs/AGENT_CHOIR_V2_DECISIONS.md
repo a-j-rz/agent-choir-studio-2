@@ -3594,6 +3594,28 @@ clones.
   "Productivity gains" came back unmapped though a `productivity` lineage exists: recorded for the
   next class round. Claude sealed no prediction before this probe. *Name stems:* `adam`, `smith`; a
   future sense text about smiths would trip them.
+- **O60 — Phase 10 becomes the deliberation view; later phases move up one.** **RESOLVED
+  2026-12-11 (owner).** The deliberation view, parked since Phase 4 with the seat strip and routing
+  map, the scripted veneer (K23), the detail dial's slider and the browser pauses waiting on it, had
+  no phase. It is placed after Phase 9, because the veneer mines each figure's corpus and the seat
+  strip shows the cast, and before the regression set and the behaviour study, whose traces it
+  will render; it is display only, so it changes nothing they measure. Phases renumber: the
+  regression set is 11, the behaviour study 12, the handoff 13. **Entries dated before 2026-12-11
+  keep their wording:** read their "Phase 10" as Phase 11, "Phase 11" as Phase 12 and "Phase 12" as
+  Phase 13. *Rejected:* building the view now; leaving it to the handoff.
+- **O61 — A generated bibliography.** **RESOLVED 2026-12-11 (owner's request, 2026-12-09; the design
+  chat's design).** `scripts/bibliography.py` writes `docs/AGENT_CHOIR_V2_BIBLIOGRAPHY.md` from the
+  repository alone: every built figure's corpus sources from its Manifest, and every Horizon
+  citation grouped into works and linked to the senses that cite it. Deterministic, with its inputs'
+  hash in its first line; `--check` is a runbook stop (item 6b, after the senses map), so it cannot
+  go stale silently. Citations are grouped by a deterministic rule only: split at top-level
+  semicolons, loci removed, the first date parenthesis kept unless it gives a person's dates, a part
+  with no title of its own joined to the work before it. Near-duplicate keys are listed openly,
+  never merged: no alias list and no citation edited to suit the bibliography. Proven by selftest
+  cases (a)–(l) and mutations B1–B5. *Recorded, not fixed:* keys that keep a designation number as a
+  locus ("IBM (1956)" for the IBM 350; "Paul (c. 50)" for 1 Thessalonians), and three pairs that are
+  one work cited two ways. *Rejected:* a hand-kept bibliography (about 600 citations would go stale
+  within a class round); an alias list (hand curation by another name).
 
 ---
 

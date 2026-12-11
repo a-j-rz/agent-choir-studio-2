@@ -8,7 +8,8 @@
 It never fixes, never re-pins, never commits (Decisions O48). Each step calls an existing script
 as a subprocess (`sys.executable -m scripts.<name>`) and reads that script's own output and exit
 code; nothing they do is re-implemented here. `build` recompiles every built figure, not only
-this one, because lineages are shared (O45), and checks the senses map after the tree changes.
+this one, because lineages are shared (O45), and checks the senses map and the bibliography
+after the tree changes.
 Its one check of its own, name stems (item 5), has no script: it calls the Oracle's
 identity_stems and the BM25 analyser directly.
 
@@ -19,6 +20,7 @@ TEST-ONLY switches, set only in the selftest's subprocess environment, never in 
 `build` prints a loud line if either is set:
     RUNBOOK_COMPILE_ONLY=<id>   item 3 compiles only <id> (shows why compile-all exists)
     RUNBOOK_SKIP_MAP=1          item 6 skips regenerating the senses map
+    RUNBOOK_SKIP_BIB=1          item 6b skips regenerating the bibliography
 """
 
 import argparse
@@ -180,6 +182,19 @@ def senses_map() -> str:
     return "regenerated, current, selftest PASSED"
 
 
+def bibliography() -> str:
+    """Item 6b: regenerate the bibliography, then --check (current); a failure names the first
+    differing line, as the senses map's does."""
+    if not os.environ.get("RUNBOOK_SKIP_BIB"):
+        proc = run("bibliography")
+        if proc.returncode != 0:
+            raise Stop(f"bibliography: {output(proc)}")
+    proc = run("bibliography", "--check")
+    if proc.returncode != 0:
+        raise Stop(f"bibliography --check: {output(proc)}")
+    return "regenerated, current"
+
+
 def gate() -> str:
     """Item 7: horizon_gate --all, 0 hits and 0 block hits; hits printed as the gate gives them.
     Hits are design-chat work (a sense, a re-term, a spelling; O14, O18), never fixed here.
@@ -231,7 +246,7 @@ def summary(figure_id, figures) -> str:
 
 def build(figure_id) -> int:
     """Items 1–9 (steps 9–10), stopping at the first failure."""
-    for switch in ("RUNBOOK_COMPILE_ONLY", "RUNBOOK_SKIP_MAP"):
+    for switch in ("RUNBOOK_COMPILE_ONLY", "RUNBOOK_SKIP_MAP", "RUNBOOK_SKIP_BIB"):
         if os.environ.get(switch):
             print(f"!!! TEST-ONLY SWITCH SET: {switch}={os.environ[switch]} — not a real build",
                   flush=True)
@@ -243,6 +258,7 @@ def build(figure_id) -> int:
         item(4, "current", check_current, figures)
         item(5, "name stems", check_name_stems)
         item(6, "senses map", senses_map)
+        item("6b", "bibliography", bibliography)
         item(7, "gate", gate)
         item(8, "pins", pins)
         item(9, "summary", summary, figure_id, figures)
@@ -390,16 +406,18 @@ def _expected_excepted(copy) -> int:
 
 
 def selftest() -> int:
-    """Cases (a)–(h), (h2) and (h3), each on its own temporary copy, never on the repository."""
+    """Cases (a)–(h), (h2), (h3) and (i), each on its own temporary copy, never on the
+    repository."""
     failures = 0
-    unset = {"OPENAI_API_KEY": "", "RUNBOOK_COMPILE_ONLY": None, "RUNBOOK_SKIP_MAP": None}
+    unset = {"OPENAI_API_KEY": "", "RUNBOOK_COMPILE_ONLY": None, "RUNBOOK_SKIP_MAP": None,
+             "RUNBOOK_SKIP_BIB": None}
 
     print("(a) build on an already-built figure (aristotle) in a clean copy", flush=True)
     with tempfile.TemporaryDirectory() as tmp:
         copy = _copy(tmp)
         before = _tracked(copy)
         code, lines = _stage(copy, ["aristotle", "build"], unset)
-        oks = [_line(lines, n) for n in range(1, 10)]
+        oks = [_line(lines, n) for n in (1, 2, 3, 4, 5, 6, "6b", 7, 8, 9)]
         failures += _case("every item ok", code == 0 and all(": ok" in ln for ln in oks), lines)
         excepted = _expected_excepted(copy)
         failures += _case(f"item 7 shows {excepted} excepted (gate_exceptions.json, O54)",
@@ -520,6 +538,20 @@ def selftest() -> int:
                 ok = (code == 0 and any(expect in ln for ln in lines)
                       and not any("total live calls" in ln or "--all" in ln for ln in lines))
             failures += _case(f"prints {expect.strip()}", ok, shown)
+
+    print("(i) a citation changed, the bibliography not regenerated", flush=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = _copy(tmp)
+        path = copy / "horizons" / "lineages" / "rising_prices.json"
+        lineage = json.loads(path.read_text(encoding="utf-8"))
+        lineage["senses"][0]["sources"][0]["citation"] += " (selftest)"
+        path.write_text(json.dumps(lineage, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        code, lines = _stage(copy, ["aristotle", "build"], {**unset, "RUNBOOK_SKIP_BIB": "1"},
+                             until=7)
+        six_b = _line(lines, "6b")
+        failures += _case("item 6b STOPs, --check names the first differing line (test switch)",
+                          bool(_loud(lines)) and "STOP" in six_b and "STALE" in six_b
+                          and " line " in six_b and "differs" in six_b, [_loud(lines), six_b])
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1

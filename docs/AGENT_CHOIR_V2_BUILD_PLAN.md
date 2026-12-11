@@ -31,9 +31,10 @@ flowchart TD
     P6 --> P7["7 · Researcher + fact freezing<br/>+ the one intervention"]:::done
     P7 --> P8["8 · Failure hardening"]:::done
     P8 --> P9["9 · Scale toward 24 — in progress<br/>cast-steering checkpoint"]:::nextcheck
-    P9 --> P10["10 · Regression set +<br/>external trace comparison"]
-    P10 --> P11["11 · Behaviour study<br/>a hundred questions"]
-    P11 --> P12["12 · Handoff to V3"]
+    P9 --> P10["10 · The deliberation view"]
+    P10 --> P11["11 · Regression set +<br/>external trace comparison"]
+    P11 --> P12["12 · Behaviour study<br/>a hundred questions"]
+    P12 --> P13["13 · Handoff to V3"]
 
     subgraph Machine["Prove the machine — on four figures"]
         P1
@@ -87,7 +88,7 @@ Responses API against a three-passage fake corpus.
 |---|---|---|
 | The model wrote its own, better, expanded query | The figure chooses what to search; local code only executes | Phase 2 — confirms the tool design |
 | A relevant passage sharing no words with the query was never retrieved, and the answer still looked complete | Lexical-only retrieval fails *silently* — thin evidence produces a clean-looking answer | Phase 2 — hybrid retrieval must be shown catching what lexical misses |
-| Two runs: different queries, same retrieval, identical answers, both missing the same passage | Consistency across runs measures stability, not correctness | Phase 10 — cross-run comparison must not treat agreement as quality |
+| Two runs: different queries, same retrieval, identical answers, both missing the same passage | Consistency across runs measures stability, not correctness | Phase 11 — cross-run comparison must not treat agreement as quality |
 | Input tokens grew 89 → 165 within one two-step turn | Context compounds *inside* a figure's turn, not only across rounds | Phase 1 — log tokens per round trip within a turn |
 | ~3–5 s per round trip at low effort, on tiny prompts | Up to 4 searches × 4 figures × 4 rounds compounds fast | Phases 1 and 6 — latency per round trip is a first-class trace field |
 
@@ -145,7 +146,7 @@ everything downstream is assembly.
 is relevant:
 
 - **IX.15 is relevant** to "governing one's own mind" (2d): no BM25 match, vector #5. With I.1 —
-  BM25 #7, vector #319 — it is the first entry for the Phase 10 regression set.
+  BM25 #7, vector #319 — it is the first entry for the Phase 11 regression set.
 - **Run 1's four citations each support their claims** (2f): the first human-verified grounded turn.
 - **Run 2's `grounded` is fair** (2f): "I cannot prescribe a financial strategy from these writings"
   is the evidence boundary working, and the move into the nature of wealth is a legitimate extension.
@@ -158,13 +159,13 @@ is relevant:
 | The library's recorded model revision only echoes the requested string | A check against an echoed value verifies nothing | Revision read from the commit-named cache folder; a pattern for every verification |
 | One 420-word sentence (I.17) measured 523 tokens; restoring 380 words also split IX.9, X.8 and X.33 | Chunk limits come from the model, but the word rule stays model-independent, with a token gate at embed time | Phase 9 chunking per corpus |
 | Archaic forms split into misleading pieces (*doth* → `dot` + `##h`) and never match modern forms lexically | Period English costs on both retrieval paths | Retrieval quality, Phase 9 |
-| Dropping the query instruction moves ranks materially (IX.15 #5 → #1, X.2 #8 → #24) | A silent setting with real effects; kept as documented (B4) | Phase 10 regression set |
+| Dropping the query instruction moves ranks materially (IX.15 #5 → #1, X.2 #8 → #24) | A silent setting with real effects; kept as documented (B4) | Phase 11 regression set |
 | The vector top 8 spans ~0.03 cosine; the 14-word I.1 ranks vector #319 | Cosines carry little meaning beyond rank; very short chunks embed weakly; each path misses what the other finds | Supports RRF on ranks; Phase 9 chunking |
 | With 8 merged slots, RRF gives each list ~4 unless items appear in both; deeper lists crowd out single-path catches (2 → 1 → 0 at depths 8 / 15 / 30) | Depth 8 chosen on that evidence | `core/config.py`; re-test against the regression set |
-| IX.15 surfaced twice (semantic-only, #7 and #5) and was never opened | A catch can be lost at every stage: retrieved → merged → previewed → opened → cited, and the trace shows which | The figure's open decision is unexplained at low effort (0 reasoning tokens); Phase 10 |
+| IX.15 surfaced twice (semantic-only, #7 and #5) and was never opened | A catch can be lost at every stage: retrieved → merged → previewed → opened → cited, and the trace shows which | The figure's open decision is unexplained at low effort (0 reasoning tokens); Phase 11 |
 | The figure's queries come from prior knowledge (Stoic vocabulary; "Book 4 Book 6 Book 11") | Memory steers retrieval before any claim is made | Leakage & Detective: distinguish memory used to *search* from memory used to *assert* |
 | One search, four opens, zero reasoning tokens in every run at `low` | **Effort is a ceiling** again: the figure stops at *enough*. Not yet evidence of struggling (H1) | Watch from Phase 5, when topology asks more of a figure |
-| Runs 1 and 3 shared 7 of 8 merged results and 3 of 4 citations | Stability, not correctness (the Phase 0 warning) | Phase 10 |
+| Runs 1 and 3 shared 7 of 8 merged results and 3 of 4 citations | Stability, not correctness (the Phase 0 warning) | Phase 11 |
 | `insufficient_corpus_basis` has no definition: the figure self-assesses "not enough" | Statuses consumed downstream need a checkable criterion, not a qualitative call | **OPEN** — Phases 4–5 (Host framing, Editor disposition) |
 | Run 2 answered a neighbouring question and the schema cannot say so | The frame belongs upstream, not in a third figure status | Phase 4 |
 
@@ -504,7 +505,7 @@ timeout that token-ring's larger inputs will press.
 
 *Banked for later (owner, 2026-11-28):*
 
-- **An architecture page, in Phase 12** (moved by the owner, 2026-11-30, from "after Phase 5": drawn
+- **An architecture page, in Phase 13** (moved by the owner, 2026-11-30, from "after Phase 5": drawn
   earlier it would keep changing). A deterministic/probabilistic split: one-third
   probabilistic above a horizontal line, two-thirds deterministic below. Every role drawn as a
   column straddling the line; the embedding model below the line, labelled "a model, run as a
@@ -607,8 +608,7 @@ timeout that token-ring's larger inputs will press.
   The larger step is memory: a colleague remembers last week, and V2 forbids cross-run state;
   what a figure may carry forward without becoming a new leak is a V3 design question.
   *Placed 2026-11-30 (owner):* this is V3, a distinct construct sharing V2's apparatus, not a V2
-  extension; Phase 12 is the handoff (renumbered from 11 on 2026-12-02, when the behaviour study
-  became Phase 11).
+  extension; Phase 13 is the handoff (renumbered from 11 on 2026-12-02 and from 12 on 2026-12-11).
 - **A coverage slice and a review model, before Phase 9** (owner, 2026-11-28). Breadth (which
   concepts have lineages) comes from questions, not from figures; figures correct the lineages that
   exist. Proposed: a coverage map of lineages by Library of Congress main class against tradition,
@@ -677,7 +677,7 @@ timeout that token-ring's larger inputs will press.
   the CLI offers three. *Measures:* Groundedness per level; Claude's prediction (groundedness falls
   as detail rises, most on thin runs) to be sealed before the first runs, the Detective's untraced
   count the check. *Placement:* the next Editor prompt revision, with M9's carried items, before
-  Phase 10 freezes its regression set; `--detail` in the CLI then, the slider with the
+  Phase 11 freezes its regression set; `--detail` in the CLI then, the slider with the
   deliberation view.
 - **A third class round, by figure domain** (owner, 2026-12-08). *A plan, not a result.* Users
   will ask the panel what one roster figure is best placed to answer (Stoicism, evolution, human
@@ -974,7 +974,7 @@ appears. 24 offline tests in `run_report_probe`; the 7893 and 5f55 reports grow 
 *Phase 6 closed (2026-12-02; Decisions L16).* Built and live: the ring, its stop and registry,
 the token-ring Editor, the Detective with its model pass and Groundedness, and a scorecard and
 record for every run. Not seen live under the current rules: an early stop (once, in the first
-ring, before L9) and a direct question (never); both proven offline and carried to Phase 11.
+ring, before L9) and a direct question (never); both proven offline and carried to Phase 12.
 
 *Carried to 6f (owner, 2026-12-01):* **voice convergence** as a deterministic signal beside the
 Detective. A first probe on question 1's round 1: the four answers shared 10–20 times more
@@ -983,10 +983,10 @@ three-word phrases than the passages they cited, and what they shared was framin
 against their cited sources, the question's own words excluded) and excess semantic similarity
 (the local embedding model: positions against cited passages); and whether converging frames drag
 converging positions (counterfeit consensus by style). Per run, a signal, not a verdict; across
-runs, Phase 10. Some convergence is ours: one shared prompt and one schema shape every answer.
+runs, Phase 11. Some convergence is ours: one shared prompt and one schema shape every answer.
 
 **Phase 7 — Researcher + factual freezing.** ✅ **Done 2026-12-03** (Decisions M1–M9). The
-intervention fired once live, by Claude's reading for the wrong reason; its rate is a Phase 11
+intervention fired once live, by Claude's reading for the wrong reason; its rate is a Phase 12
 question.
 Pre-panel research (≤3 gap-tied queries, source hierarchy, distilled fact pack), the frozen
 substrate, and the one exceptional Host-approved token-ring intervention.
@@ -1018,7 +1018,7 @@ prompt changed (7b.1), and the prompt revisions follow as one frozen set (7b.2).
 the provisional and final scores, with the Host's reasons; `substrate_changed` and the appended
 view's hash on every later turn (one run).
 *Carried:* each frozen prompt's next revision (M9); the intervention's firing rate and precision,
-and the direct question, to Phase 11. Two items parked for this phase were not done and are
+and the direct question, to Phase 12. Two items parked for this phase were not done and are
 carried, not yet placed: the provider's response storage, and a `conceptual` factual posture (M9).
 
 **Phase 8 — Failure/degraded hardening.** ✅ **Done 2026-12-04** (Decisions N1–N8).
@@ -1046,7 +1046,7 @@ exhausting the figures' retries and a round-1 hard fail naming two figures, two 
 (`8355`); four Oracle failures recorded as `oracle_unresolved`, the run complete and not degraded
 (`f5da`); a spend cap stopping a ring in round 3 with one request's overshoot and no figure
 counted failed (`9879`). Offline, every row of the matrix (Topology & Steering §14).
-*Carried:* to Phase 10, below (N8).
+*Carried:* to Phase 11, below (N8).
 
 **Phase 9 — Scale toward twenty-four.**
 Corpora, Manifests, Persona Dossiers, Epistemic Horizons for the remaining figures. Content work,
@@ -1131,7 +1131,20 @@ paragraphs); horizon 1790; one split, "paper money falls below coin" (1776), whi
 Wollstonecraft and Austen inherit; pair 2 complete. Next: the remaining eight figures in pairs, John
 Locke and René Descartes first.
 
-**Phase 10 — Regression set + external analysis.**
+**Phase 10 — The deliberation view** (owner, 2026-12-11). *A plan, not a result.* A browser view
+of one run, rendered from its trace by code with no model call, built once the roster of
+twenty-four is complete and before the regression set is frozen. It gathers what was parked for
+it: the chat-like layout (Phase 4's parked item: hub-and-spoke as four private rooms, token-ring's
+round 1 sealed, the Oracle as a private thread, the Host in its own pane; each figure's voice its
+real cited passages, no invented quotation); the seat strip and routing map; the scripted veneer
+(Decisions K23), with its per-figure phrase sourcing; the detail dial's slider; and the in-run
+pauses in the browser. Display only: it never enters a model's input and changes nothing a later
+phase measures. A blind mode, hiding identities and routing, is designed with it for Phase 12's
+blind readers. *Placement (owner):* after Phase 9, because the veneer mines each figure's corpus
+and the seat strip shows the cast. *Rejected:* building it now (it would compete with the eight
+figures still to build); leaving it to the handoff (it is wanted before the study).
+
+**Phase 11 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,
 clarification-required, quantitative dependency, likely anchoring, likely counterfeit consensus,
 insufficient-basis, modern-concept-requiring-Oracle). Then — and only then — a **trace-comparison
@@ -1150,9 +1163,9 @@ the run cap together (O17's race, which also prints "Task exception was never re
 `host_probe`'s total reading "all checks FAILED" when one check failed; `oracle_probe` printing a
 case count; `--check`'s "too few passages" also covering too many.
 
-**Phase 11 — Behaviour study: a hundred questions** (owner, 2026-12-02). *A plan, not a result.*
-Phase 10's regression set shows whether the machine breaks; this phase measures how it behaves.
-It runs on the apparatus as tagged at the end of Phase 10, after Phase 10's comparison utility
+**Phase 12 — Behaviour study: a hundred questions** (owner, 2026-12-02). *A plan, not a result.*
+Phase 11's regression set shows whether the machine breaks; this phase measures how it behaves.
+It runs on the apparatus as tagged at the end of Phase 11, after Phase 11's comparison utility
 exists, and its results feed the handoff's findings pack. The runs are stateless, so each is an
 independent sample and order cannot matter.
 
@@ -1176,7 +1189,7 @@ independent sample and order cannot matter.
   recipe with chunk hashes identical to the laptop's, and one frozen retrieval probe compared
   across both machines before the batch. Its own API key, with a hard cap just above the batch
   budget, set from real per-run costs at the time, the Researcher included.
-- **Reading it.** Code reads every trace through Phase 10's comparison utility: distributions,
+- **Reading it.** Code reads every trace through Phase 11's comparison utility: distributions,
   not averages. Leakage by figure and question type, routing, cast stability and refusals, the
   mix of dispositions, Groundedness, early stops and direct questions (carried from Phase 6), cost
   and latency tails. People read a random 15 to 20 blind, sealed as now. No model grader, no
@@ -1188,20 +1201,21 @@ distribution report, from code; the blind sample's sealed scores. *Out:* changin
 results during the study; a prompt change mid-batch voids the batch.
 
 **V2.1 — a document upload, banked** (owner, 2026-12-03). *A plan, not a result.* After Phase
-11, on V2 as tagged: a user's document given to the Choir as the subject of a question, following
+12, on V2 as tagged: a user's document given to the Choir as the subject of a question, following
 the fact pack's pattern. Text intake, split at the document's own headings, frozen and hashed,
 given whole to every figure, cited by section id, with its own `proposal` reconciliation channel,
 and read by the Editor and the Detective. It needs revised prompts, so it is its own frozen set
 and its traces are not compared with V2's. What it would measure: whether a figure knew more
 about the document's subject than the document told it, a question each figure's horizon year
-makes answerable. *Rejected:* building it in Phases 8–10 (it would change the apparatus the
+makes answerable. *Rejected:* building it in Phases 8–11 (it would change the apparatus the
 regression set and the study measure); leaving it to V3 only (that loses the one setting where a
 document's influence can be told apart from the model's own knowledge). Not drawn in the phase
 diagram.
 
-**Phase 12 — Handoff to V3** (owner, 2026-11-30; Phase 11 until 2026-12-02). V2 is an instrument, stateless so that it can be
+**Phase 13 — Handoff to V3** (owner, 2026-11-30; Phase 11 until 2026-12-02, Phase 12 until
+2026-12-11). V2 is an instrument, stateless so that it can be
 measured; V3, a choir to work with over time, is a tool, stateful so that it can be useful: a
-distinct construct that shares V2's apparatus. The handoff, after Phase 11: (1) V2 frozen as the
+distinct construct that shares V2's apparatus. The handoff, after Phase 12: (1) V2 frozen as the
 reference instrument, a tagged release with the regression set and its traces, so V3's first runs
 compare against it; (2) a lift inventory, per module (corpus kit, Horizons, retrieval, Oracle,
 trace, the ring core, the Detective): its interface, what in it is V2-specific, whether it imports
@@ -1214,8 +1228,7 @@ baseline, the Detective as a standing guardrail; (5) the repository visibility c
 The order (owner, 2026-11-30): first the component file and its check, then the inspectable
 architecture page rendered from it (see "An architecture page", banked above), then the lift
 inventory, which reads the same file. *Out:* any V3 code. *Done when* V3 could start cold from
-the pack. (Not yet drawn in the phase
-diagram above.)
+the pack.
 
 ---
 
@@ -1236,7 +1249,7 @@ Grouped by *why* each is out — the reason is what makes the exclusion stick.
 
 **A different experiment or a later phase:**
 - the full 24 corpora up front (machine-proving four first);
-- the external trace-comparison utility *as part of runtime* (it is post-hoc, Phase 10, outside
+- the external trace-comparison utility *as part of runtime* (it is post-hoc, Phase 11, outside
   the run);
 - purpose-trained SLMs (named in the mitigation hierarchy, not attempted);
 - cross-checking-LLM verification passes (named as a mitigation tier, not built — V2 studies
