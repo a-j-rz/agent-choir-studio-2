@@ -81,6 +81,16 @@
       ],
       "reason": "'the anxiety for national security' (WN, Bk. V, Ch. III): the ordinary eighteenth-century phrase, not the nuclear-age doctrine (1945). The term stays for the Detective; this one hit is excepted.",
       "decided": "design chat, 2026-12-11 (figure 15), on O54's rule (multi-word phrases, O58)"
+    },
+    {
+      "figure_id": "rene_descartes",
+      "chunk_id": "rd-principles-p1-027",
+      "matched_surface": "self acting",
+      "terms": [
+        "self-acting"
+      ],
+      "reason": "Veitch's 'self-acting machines are not commended' (Principles, Pt. I, Art. XXXVII): Descartes's automata, not the self-acting factory of 1811. A multi-word term the Detective needs stays a breach term for every figure, so this one hit is excepted. The surface reads 'self acting' because the recipe joins a line-end hyphen with a space (PENDING).",
+      "decided": "design chat, 2026-12-12 (figure 18), on O54's rule (owner delegated; final-six method, rule 17)"
     }
   ]
 }

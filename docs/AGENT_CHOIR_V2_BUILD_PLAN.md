@@ -1128,8 +1128,14 @@ exception; strata clause 10 drops eponyms ("Marxian economics"); his probe found
 state unmapped. Figure 15, Adam Smith (O59): *The Wealth of Nations* and the 1790 *Theory of Moral
 Sentiments*, 2,413 chunks; two recipe guards added after VERIFY's findings (word joins, numeric
 paragraphs); horizon 1790; one split, "paper money falls below coin" (1776), which Hume,
-Wollstonecraft and Austen inherit; pair 2 complete. Next: the remaining eight figures in pairs, John
-Locke and René Descartes first.
+Wollstonecraft and Austen inherit; pair 2 complete. Pair 3, built in parallel and closed in one commit:
+figure 18, René Descartes (O63): the *Discourse*, the *Meditations* with his answers to Hobbes (the
+objections stripped) and Part I of the *Principles*, 340 chunks; three recipe guards added after VERIFY's
+findings (leaks, strip sites, locators); horizon 1650; one gate exception. Figure 17, John Locke (O64):
+the *Essay* in a hybrid text kept as printed and the *Second Treatise*, 2,133 chunks at 230 words;
+run-in section titles kept in the text and never split from it; horizon 1704; one split, "the
+association of ideas" (1700). The last six (O65): Kant and Nietzsche next, by a delegated method with
+the guards in the kit; the final four together if that method is proven.
 
 **Phase 10 — The deliberation view** (owner, 2026-12-11). *A plan, not a result.* A browser view
 of one run, rendered from its trace by code with no model call, built once the roster of

@@ -18428,18 +18428,28 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The association of ideas",
+          "markers": [
+            "ideas joined by custom or chance, not by nature"
+          ],
+          "sense_id": "habit.association",
+          "terms": [
+            "association of ideas"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "Habit as custom shaping belief",
           "markers": [
             "custom, not reason, makes us expect the future to resemble the past"
           ],
           "sense_id": "habit.custom",
           "terms": [
-            "association of ideas",
             "constant conjunction"
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Habit as nervous pathways",
           "markers": [
             "habit is a physical change in the nervous system"
@@ -18450,7 +18460,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Habit as reinforcement",
           "markers": [
             "unpredictable rewards make a behaviour hardest to stop",
@@ -18467,6 +18477,7 @@
         }
       ],
       "breach_markers": [
+        "ideas joined by custom or chance, not by nature",
         "custom, not reason, makes us expect the future to resemble the past",
         "habit is a physical change in the nervous system",
         "unpredictable rewards make a behaviour hardest to stop",
@@ -22853,5 +22864,5 @@
   ],
   "oracle_epoch": "An educated person in England in the early seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "23bf6bb452f15d4fabd4c30af6488329e9fa96b44596e824ee03329166651025"
+  "sources_sha256": "c74decea4febb0ed2f9018b0214a9a233c9aa26bec49385c95f15f1f049c4090"
 }

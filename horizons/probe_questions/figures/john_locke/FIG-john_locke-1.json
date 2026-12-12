@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-john_locke-1, label \"Knowledge, Theory of\", 2026-12-12T17:01:54.652Z, prompt sha256 fed03705d1752867050a728ee631fb90bd3146df8ba89204f3d524a178ae91ae",
+  "questions": [
+    "How can I tell whether a belief that feels like my own is based on good evidence or merely on the assumptions I grew up with?",
+    "When experts disagree about a public issue, what should citizens count as knowledge rather than opinion or guesswork?",
+    "How should I decide whether information produced by artificial intelligence is trustworthy when I cannot independently verify it?"
+  ]
+}

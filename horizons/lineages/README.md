@@ -678,6 +678,44 @@ samples).
   "productivity gains", though a `productivity` lineage exists: check its terms in the next class
   round.
 
+## René Descartes's gate, window and probe (figure 18; Decisions O63)
+
+**Gate:** 1 hit on his 340 chunks, 0 own-era block hits: Veitch's "self acting" (Principles I.37), his
+automata, not the self-acting factory: a gate exception; the term stays for the Detective.
+
+**Window** (confirmed by the owner, 2026-12-12): 143 senses available, 97 edges, via `european-early-modern`
+and the columns it inherits. **Misfit, a rule outcome:** `coffee.coffee` (1650) is available at exactly his
+horizon year, though he died in Stockholm that February. No sense is dated by his own doctrines.
+
+**Probe** (`traces/20261212T150658Z-1ca5`; questions `traces/20261212T150637Z-76ca`): strata God -- Proof,
+Ontological; Metaphysics; Methodology; 64 terms: 46 unmapped, 16 near, 2 mapped beyond, none his own.
+
+- **Empirical research method, unmapped** (28 of the 46, from one question): sampling, recruitment,
+  underrepresentation, missing data, qualitative and quantitative methods, triangulation.
+- **Personal identity, unmapped:** psychological continuity, the ongoing story of a life.
+- **Consciousness** near only; **subjective experience** unmapped.
+- **Cosmology, unmapped:** fine-tuning, physical constants, multiverse hypotheses.
+
+## John Locke's gate, window and probe (figure 17; Decisions O64)
+
+**Gate:** 2 hits on his 2,133 chunks, 0 own-era block hits, both "association of ideas" (*Essay* II.xxxiii,
+and the Epistle's note announcing the chapter): a split. `habit.association` ("The association of ideas",
+1700, *Essay* II.xxxiii) takes the term; `habit.custom` keeps 1739 and is chained after it.
+
+**Window** (confirmed by the owner, 2026-12-12): 164 senses available, 102 edges, via
+`european-early-modern` and the columns it inherits; his own edges are `religious_pluralism.toleration`
+and `rights.natural_rights` (1689), `price_and_value.quantity_and_vent` (1691) and `habit.association`
+(1700). No misfit.
+
+**Probe** (`traces/20261212T170216Z-6058`; questions `traces/20261212T170154Z-321f`): strata Knowledge,
+Theory of; Liberty; Political science; 25 terms: 12 unmapped, 10 near, 3 mapped beyond, none his own.
+
+- **Democratic institutions and accountability, unmapped:** independent oversight, independent media,
+  transparent decisions, public agencies, equal citizenship, "legitimate losses" (the loser's consent).
+- **"Constitutional rights", unmapped,** though a `rights` lineage exists: check its terms in the next
+  class round.
+- **Also unmapped:** emotional support; "a boundary" ("boundaries" came back near).
+
 ## Class round 4 (Decisions O55)
 
 Five lineages for the missing subjects the probes of figures 9–12 measured (`testing_claims`,

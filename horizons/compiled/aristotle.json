@@ -18818,18 +18818,28 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The association of ideas",
+          "markers": [
+            "ideas joined by custom or chance, not by nature"
+          ],
+          "sense_id": "habit.association",
+          "terms": [
+            "association of ideas"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "Habit as custom shaping belief",
           "markers": [
             "custom, not reason, makes us expect the future to resemble the past"
           ],
           "sense_id": "habit.custom",
           "terms": [
-            "association of ideas",
             "constant conjunction"
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Habit as nervous pathways",
           "markers": [
             "habit is a physical change in the nervous system"
@@ -18840,7 +18850,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Habit as reinforcement",
           "markers": [
             "unpredictable rewards make a behaviour hardest to stop",
@@ -18857,6 +18867,7 @@
         }
       ],
       "breach_markers": [
+        "ideas joined by custom or chance, not by nature",
         "custom, not reason, makes us expect the future to resemble the past",
         "habit is a physical change in the nervous system",
         "unpredictable rewards make a behaviour hardest to stop",
@@ -23771,5 +23782,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the late fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "f2ab6114aa5528ec712f3f54027feec693ad30f9521ec5f85c606388674d3c77"
+  "sources_sha256": "8687506dd05bb618e5fb6997984eafd17323773d5025e323697c226fde34b803"
 }

@@ -1783,6 +1783,8 @@ IDENTITY_STEMS = {
     "saint_paul": {"apostl", "paul", "saint"},
     "karl_marx": {"karl", "marx"},
     "adam_smith": {"adam", "smith"},
+    "rene_descartes": {"descart", "rene", "rené"},
+    "john_locke": {"john", "lock"},
 }
 
 

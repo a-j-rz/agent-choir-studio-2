@@ -19070,18 +19070,28 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The association of ideas",
+          "markers": [
+            "ideas joined by custom or chance, not by nature"
+          ],
+          "sense_id": "habit.association",
+          "terms": [
+            "association of ideas"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "Habit as custom shaping belief",
           "markers": [
             "custom, not reason, makes us expect the future to resemble the past"
           ],
           "sense_id": "habit.custom",
           "terms": [
-            "association of ideas",
             "constant conjunction"
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Habit as nervous pathways",
           "markers": [
             "habit is a physical change in the nervous system"
@@ -19092,7 +19102,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Habit as reinforcement",
           "markers": [
             "unpredictable rewards make a behaviour hardest to stop",
@@ -19111,6 +19121,7 @@
       "breach_markers": [
         "repeated action shapes the soul",
         "habit is a moral achievement or failure",
+        "ideas joined by custom or chance, not by nature",
         "custom, not reason, makes us expect the future to resemble the past",
         "habit is a physical change in the nervous system",
         "unpredictable rewards make a behaviour hardest to stop",
@@ -24325,5 +24336,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 400 BCE.",
   "schema_version": "3",
-  "sources_sha256": "e8f91d2ba957d0b02e0d9ad6c376efcbe3e38cd7f7f61349467cc5d8c5111ddb"
+  "sources_sha256": "ac93f644c3e4940c03ef0e089ce07864fafe8990db58c4f8c9306ec829f8d5a9"
 }

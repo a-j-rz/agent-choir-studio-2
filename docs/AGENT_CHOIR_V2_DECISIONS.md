@@ -3632,6 +3632,112 @@ clones.
   6c, after the bibliography, so it cannot go stale silently. Proven by mutations W1–W4. *Rejected:*
   inferring a work's date from unit-id prefixes (a convention, not data); pairing works with
   sources.
+- **O63 — Figure 18, René Descartes.** **RESOLVED 2026-12-12 (owner; the design chat's recommendations
+  unless noted).** Pair 3 with Locke (O64); his part B ran first, because Locke's part A was still in
+  verification. *Corpus (C18), in English translation:* the *Discourse on the Method* (59, John Veitch;
+  owner, over the anonymous 1649 translation, 25830), the *Meditations* with Descartes's answers to the
+  third objections (70091, William Molyneux, London 1680), and the *Principles of Philosophy*, Part I
+  whole with the dedication to the Princess Elizabeth and the letter to the French translator (4391,
+  Veitch's selections). *Owner, at stop 1:* Hobbes's objections are stripped and his answers kept: they
+  are Descartes's own words, and Hobbes is roster figure 8; the *Principles* enter as Part I only, a
+  complete titled part, the selections from Parts II–IV left out (whole works only, read at the part).
+  *Rejected:* the *Meditations* alone; keeping the objections; leaving the *Principles* out; the whole
+  selection. Stripped as the edition's: Molyneux's preface (its biographical account included), the
+  booksellers' lists, errata, sidenotes, asterisks, the Advertisement concerning the objections, the
+  publisher's preface, all 26 footnotes (standing rule), and the "Doubt"/"Solution" run-in labels in
+  Meditations I, III and V, which are not in his Latin (the sentence each opens is kept). Article
+  numbers and titles stay in the text as the first line of their article, never split from it (owner,
+  2026-12-12). Part I's seven bracketed French additions kept as printed. 340 chunks in 32 units at 310
+  words: the token gate's ceiling, set by Molyneux's underscore italics. *Verification:* VERIFY's
+  mutations found three checks narrower than their job: a partial strip of an objection passed (only a
+  parentheses count noticed), a label strip that took the next word passed, and a wrong article locator
+  passed. Three guards added, each proven against those mutations: a leak guard (no 8-word shingle of
+  stripped text that is not his may occur in the kept text, unless it also occurs in his own text, which
+  is built as his units' raw ranges minus every stripped region, so nothing stripped can vouch for itself;
+  shingles normalised), strip-site exactness (each strip is exactly its mark, and the words beside it
+  survive), and locator correctness. The design chat's own re-verify prompt miscounted the stripped kinds
+  ("seven" for six); VERIFY read the footnotes as the seventh, rightly, and found stripped matter inside
+  unit ranges vouching for itself. *Profile:* horizon 1650, at death (K15); `european-early-modern`;
+  blind-verified with Locke's, both salted plants caught. *Reading rule (owner):* "You wrote in French and
+  Latin; these are English translations by two hands: … Hobbes's objections are not given: when a passage
+  answers one, say so, and do not supply its words. …" *Gate:* 1 hit, Veitch's "self-acting machines"
+  (Principles I.37: his automata, not the self-acting factory of 1811): a gate exception (O54, O58's rule
+  for multi-word phrases). Three line-end hyphen joins ("self- acting") kept as printed, PENDING. No pin
+  moved. *Window (owner):* 143 senses available, 97 edges; `coffee.coffee` (1650) is available at exactly
+  his horizon year though he died in Stockholm that February: a rule outcome (year precision), recorded as
+  a misfit for the next class round. No sense is dated by his own doctrines. *Probe (a measurement):*
+  strata God -- Proof, Ontological; Metaphysics; Methodology; 15 live calls, about $0.007
+  (`traces/20261212T150637Z-76ca`, `…150658Z-1ca5`); 64 terms: 46 unmapped (72%), 16 near, 2 mapped
+  beyond, none his own. The largest gap is empirical research method (sampling, recruitment,
+  underrepresentation, missing data), then personal identity and psychological continuity, consciousness,
+  and cosmological fine-tuning. Claude's prediction, sealed and salted before the calls, scored one of four:
+  it was made from the figure's fame, not from the drawn strata (O65). *Name stems:* `descart`, `rene`,
+  `rené`.
+- **O64 — Figure 17, John Locke.** **RESOLVED 2026-12-12 (owner; the design chat's recommendations
+  unless noted).** Pair 3 with Descartes (O63), closed after him. *Corpus (C17), in his own English:*
+  *An Essay concerning Human Understanding* (10615, 10616) and the *Second Treatise of Government* with
+  the Preface to the Two Treatises (7370, the 1764 text). Absent from Gutenberg and so from the corpus,
+  recorded in the Manifest: the First Treatise, the *Letter concerning Toleration*, *Some Thoughts
+  concerning Education*, *Of the Conduct of the Understanding*, *The Reasonableness of Christianity* and
+  the 1692 tract on interest (the lawful-interest sense still cites it). *The Essay is a hybrid text
+  (owner, kept as printed, brackets included; Kautsky's precedent):* based on the second edition, with
+  some later additions in square brackets and others absent: II.xxxiii *Of the Association of Ideas*
+  (4th ed.) is present, IV.xix *Of Enthusiasm* (4th ed.) a bare heading. Stripped: the empty divisions
+  (IV.xix, II.xxi.43, II.xxi.57, II.viii.10), an editor's synopsis of Book IV (in the third person), an
+  editor's footnotes and subheads in IV.vii.11, and the Epistle's sentence "In the Sixth Edition there is
+  very little added or altered", which cannot be his (the sixth edition is 1710; blind check). Every
+  Second Treatise note stripped, his Hooker notes included (standing rule). Run-in section titles stay in
+  the text as the first line of their section, never split from it (owner, 2026-12-12); a Treatise
+  section's first sentence longer than the chunk limit may split only at its own semicolons. Units dated
+  by first publication: 1690, except II.xxvii (1694) and II.xxxiii (1700). 2,133 chunks in 90 units at 230
+  words, the token gate's ceiling, set by one 231-word paragraph of Barclay's Latin in Ch. XIX (655 more
+  chunks than at 340). *Verification:* seven build rounds after the first, each closing a check narrower
+  than its job: titles joined to their sections; no split inside or after a title; Descartes's leak and
+  strip-site guards; a strip that took a neighbouring word (M3); titles joined to the wrong paragraph (M4);
+  protected short paragraphs run onto the paragraph before (M6b); a protected text that matched nothing and
+  so protected nothing (M7). One round was verified by the tab that had built it (an instruction pasted
+  into the wrong tab); it said so, and a fresh verifier re-checked (O65). *Profile:* horizon 1704, at death
+  (K15); `european-early-modern`; blind-verified with Descartes's. *Reading rule (owner):* "Your works here
+  are An Essay concerning Human Understanding (first published 1690), in a text that carries some of the
+  additions you made in later editions, set in square brackets, … the First Treatise is not here. …"
+  *Gate:* 2 hits, both "association of ideas", his own phrase (*Essay* II.xxxiii and the Epistle's note
+  announcing it). A **split** (O59's precedent): `habit.association`, "The association of ideas",
+  `european-early-modern`, 1700, takes the term; `habit.custom` keeps 1739 for Hume's custom shaping
+  belief and is chained after it. No figure's breach terms changed but his; figures before 1700 gain the
+  new sense as beyond. One pin moved (the pack-cite fixture's sources hash). *Window (owner):* 164 senses
+  available, 102 edges; his own edges `toleration` and `natural_rights` (1689), `quantity_and_vent`
+  (1691), `association` (1700); sustained yield (1713) and the bubble (1720) just beyond. *Probe (a
+  measurement):* strata Knowledge, Theory of; Liberty; Political science; 15 live calls, about $0.006
+  (`traces/20261212T170154Z-321f`, `…170216Z-6058`); 25 terms: 12 unmapped (48%), 10 near, 3 mapped
+  beyond (AI, websites), none his own. Unmapped: the vocabulary of democratic institutions and
+  accountability (independent oversight, independent media, transparent decisions, equal citizenship,
+  "legitimate losses"), and "constitutional rights" though a `rights` lineage exists: check its terms in
+  the next class round. Claude's prediction, sealed from the drawn strata, scored one of five: the split
+  picks one of three generated questions blind, so a forecast of gaps still guesses at the question.
+  *Name stems:* `john`, `lock`; `lock` is a common word, so a future sense text about locks would trip it.
+- **O65 — The last six figures: pair 4 tests a delegated method; the final four by it if proven.**
+  **RESOLVED 2026-12-12 (owner).** Pair 3's time went, in order, to fix loops from guards found late
+  (Descartes three verification rounds, Locke seven build rounds after the first), to the owner as message
+  bus between the design chat and the tabs, and to stop 1 and the survey settlement as waits. Three
+  efforts: (1) pair 3 completed by the pair method; (2) pair 4 (Kant, Nietzsche) built by a new method;
+  (3) the final four (Machiavelli, Hobbes, Franklin, James) together by it, only if pair 4 proves it;
+  four at once rather than six, to limit what can go wrong together (owner). *The method:* a kit slice
+  first, moving pair 3's guards (leak, strip-site exactness, the word-join and numeric guards, a protected
+  splitter, title and short-paragraph position checks) into `corpus_kit/` for new recipes, every built
+  figure rebuilt byte-identical, the 18 built recipes not retrofitted; decisions delegated to the design
+  chat under a written rulebook of twenty rules, each tied to its precedent, the owner reading a settlement
+  record afterwards; one prompt per figure that surveys, builds, proves, verifies through a fresh-context
+  subagent from a brief the design chat wrote, and dry-runs the gate; hits settled for the batch together;
+  part B serial on the real tree with no owner stop between figures. *Still the owner's:* the fetch, the go
+  for live calls, commits, and two forks named in advance (Nietzsche's horizon; James's late horizon).
+  *Proven means,* against pair 3: no verifier mutation escapes on the first verification; fewer fix rounds
+  per figure; fewer owner hops; elapsed time; no decision by a tab that its settlement file does not show;
+  and, once, a separate VERIFY tab re-checking pair 4's first figure finds nothing the subagent missed.
+  If any of the first three is no better, effort 3 runs by the pair method. Every VERIFY report opens by
+  stating that it did not write what it checks (pair 3: an instruction pasted into the wrong tab made a
+  verifier check its own fix; it said so). Probe predictions are sealed after the strata are built, from
+  them. The design note is the project's `claude/final-six-method.md`. *Rejected:* six at once (the owner);
+  changing the method mid-pair.
 
 ---
 

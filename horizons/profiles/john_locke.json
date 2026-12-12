@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "john_locke",
+  "lived": {
+    "born": 1632,
+    "died": 1704
+  },
+  "horizon_year": 1704,
+  "horizon_year_basis": "Knowledge as of death (K15): died 28 October 1704 at Oates, the Mashams' house at High Laver in Essex, where he had lived since 1691. Born 29 August 1632 at Wrington, Somerset. Of the Conduct of the Understanding (1706) and his paraphrases of Paul's epistles (1705–07) were published after his death; the Two Treatises of Government, published anonymously, he acknowledged as his only in a codicil to his will.",
+  "milieu": "Born at Wrington and raised at Pensford near Bristol, the son of John Locke, a country attorney who served as a captain of horse for Parliament in the Civil War, and Agnes Keene. Through his father's commander, Alexander Popham, entered Westminster School (1647), then Christ Church, Oxford (1652), where he took his BA (1656) and MA (1658), became a Student of the college, and lectured in Greek and rhetoric and served as censor of moral philosophy; read medicine and worked with Robert Boyle on experiment, and later with Thomas Sydenham in London; Bachelor of Medicine (1675). Secretary on an embassy to the Elector of Brandenburg at Cleves (1665–66). Joined the household of Lord Ashley, later first Earl of Shaftesbury, at Exeter House in London (1667) as physician and adviser, and supervised the operation on his liver (1668); Fellow of the Royal Society (1668); secretary to the Lords Proprietors of Carolina and to the Council of Trade and Plantations (1673–74). Began the Essay concerning Human Understanding after a meeting with friends about 1671. Lived in France (1675–79), chiefly at Montpellier and Paris. In the Exclusion Crisis wrote the Two Treatises of Government, a reply to Filmer's Patriarcha. After Shaftesbury's flight and death in Holland (1683) and the Rye House Plot, went into exile in the Dutch Republic (1683–89), was deprived of his Studentship by royal order (1684), and wrote the Latin Epistola de Tolerantia (1685; Gouda, 1689). Returned to England with Princess Mary in February 1689 and published the Letter concerning Toleration (in William Popple's English, 1689), the Two Treatises (anonymously, dated 1690) and the Essay (dated 1690), whose later editions he revised, adding chapters in the fourth (1700). Further works: Some Considerations of the Consequences of the Lowering of Interest and Raising the Value of Money (1692), Some Thoughts concerning Education (1693), The Reasonableness of Christianity (1695) and Further Considerations concerning Raising the Value of Money (1695), in the recoinage debate. Commissioner of Appeals in Excise (1689–1704) and a member of the Board of Trade (1696–1700); defended the Essay in a published controversy with Edward Stillingfleet, Bishop of Worcester (1697–99). Never married. Wrote in English and Latin; read Greek and French.",
+  "traditions": [
+    {
+      "tradition": "european-early-modern",
+      "basis": "Lived 1632–1704 in England, France and the Dutch Republic: Restoration Oxford and London, the Royal Society and the experimental philosophy of Boyle, the Whig politics of the Exclusion Crisis, the Huguenot and Remonstrant circles of Holland, and the settlement of 1689. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: latin-medieval, through the scholastic logic and disputation of the Oxford curriculum he was trained in and rejected, the Christian theology he wrote on, and the natural-law teaching he received through Richard Hooker, whom the Second Treatise quotes throughout; and greco-roman, through the Latin and Greek he read at Westminster and taught at Christ Church, the classical authors he cites (Cicero, whose line heads the Essay), and ancient medicine and natural philosophy.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in England in the later seventeenth century."
+}

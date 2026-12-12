@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-john_locke-3, label \"Political science\", 2026-12-12T17:02:01.381Z, prompt sha256 0971719e494793f05caeef7e9a2037a43f60774174923675f67861651a142f02",
+  "questions": [
+    "How can democratic institutions remain trustworthy when political polarization makes compromise seem like betrayal?",
+    "What forms of civic participation can help an ordinary person influence local decisions without burning out?",
+    "How should countries balance national sovereignty with cooperation on problems such as climate change and migration?"
+  ]
+}

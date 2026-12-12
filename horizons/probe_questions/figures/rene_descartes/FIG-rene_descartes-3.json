@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-rene_descartes-3, label \"Methodology\", 2026-12-12T15:06:44.498Z, prompt sha256 3cdade96c365bb1fcc301cb2b92d984887e889236528a7f239e522a6dc74b97a",
+  "questions": [
+    "How can I tell whether the methods I use to make major life decisions are helping me see clearly or simply confirming what I already believe?",
+    "What methods can communities use to distinguish reliable information from persuasive misinformation without silencing legitimate disagreement?",
+    "How should researchers adapt their methods when studying people whose experiences are poorly represented in existing data?"
+  ]
+}

@@ -76,6 +76,17 @@ flowchart TD
   asserts it); and no kept paragraph is mostly numbers (at least 3 tokens, 60% with a digit or a
   currency, fraction or measure mark), so a table that ends one row early cannot pass. Conservation
   cannot see either: it proves every character is accounted for, not that the right spans went.
+- **Guards from pair 3** (Decisions O63, O64; each found by a verifier's mutation that passed every
+  earlier check): a leak guard (no 8-word shingle of stripped text not the author's may occur in the
+  kept text, unless it also occurs in the author's own text, built as the units' raw ranges minus every
+  stripped region, so nothing stripped can vouch for itself; shingles normalised); strip-site exactness
+  (every strip is exactly its mark or span, and the raw words beside it, taken from the strip's own ends,
+  survive); locator correctness where a locator is finer than the unit; and, where run-in titles or short
+  labels are kept in the text, position checks (each opens its paragraph; each protected text is found
+  in its unit exactly once) and no split inside or right after one. O65 moves these into the kit for new
+  recipes.
+- **A verifier states, first, that it did not write what it checks** (O65). In pair 3 an instruction
+  pasted into the wrong tab made a verifier check its own fix; it said so, and a fresh one re-checked.
 - **The gate runs over every built figure** (`--all`, from the roster), because lineages are shared
   and a term added for one figure can collide with another figure's own words.
 - **The window report reads the sources,** not the compiled file, and shows the figure's boundary

@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "figure_id": "rene_descartes",
+  "author": "René Descartes",
+  "included_works": [
+    "Discourse on the Method (1637; tr. John Veitch)",
+    "Meditations on First Philosophy (1641; tr. William Molyneux, 1680), with Descartes's answers to the third objections, by Thomas Hobbes (the objections excluded)",
+    "Principles of Philosophy (1644), Part I, with the dedication to the Princess Elizabeth and the letter to the French translator (1647) (tr. John Veitch)"
+  ],
+  "period": "Works of 1637–1647",
+  "genre": "Philosophy: method, metaphysics and the principles of knowledge",
+  "audience_context": "Published philosophical works: a discourse written in French for readers without Latin; meditations in Latin for the learned, with his replies to a critic's objections; a Latin textbook of principles, dedicated to a princess, with the letter he prefaced to its French translation.",
+  "authorship_status": "English translations by two hands. Excluded as not his: in pg70091, Molyneux's preface to the reader (with its account of Descartes's life), his signature and the Dublin date, the title page and imprint, the booksellers' lists before and after the work, the contents, the errata, the transcriber's note and the work's title block; in pg4391, both title blocks and the publisher's preface; in pg59, the title lines and the contents. Hobbes's objections (fifteen numbered and the Last, each with its heading, subtitle and body), Molyneux's Advertisement concerning them and the objections' title page are excluded (stop 1). The 'Doubt' and 'Solution' labels of Meditations I, III and V, Molyneux's eight sidenotes and his asterisk markers are excluded as the edition's, not in Descartes's Latin; the sentence each label opens is kept. Every footnote of the Principles is excluded, whatever its tag (standing rule). The square-bracketed additions from the French version in Part I of the Principles are kept as printed and are not attributed. The Principles' article numbers and titles are kept in the text as printed (owner, 2026-12-12). The dedication's closing, 'Of your most Serene Highness, The most devoted servant,' and 'DESCARTES.', is kept (signatures are kept).",
+  "prompt_edition": "in English translation",
+  "reading_rule": "You wrote in French and Latin; these are English translations by two hands: the Discourse on the Method (1637) and Part I of the Principles of Philosophy (1644), with your letter to its French translator (1647), by John Veitch in the nineteenth century; the Meditations (1641) and your answers to the objections of Thomas Hobbes, by William Molyneux (1680), in the English of his day. Hobbes's objections are not given: when a passage answers one, say so, and do not supply its words. Name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": "John Veitch; William Molyneux",
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 59,
+        "work": "Discourse on the Method",
+        "edition": "Veitch's translation; the edition is not stated in the file",
+        "translator": "John Veitch"
+      },
+      {
+        "gutenberg_number": 70091,
+        "work": "Meditations on First Philosophy, with Hobbes's objections and Descartes's answers",
+        "edition": "London, printed by B.G. for Benj. Tooke, 1680, the translator's preface dated Dublin, Feb. 19, 1679/80, as the file states it",
+        "translator": "William Molyneux (1680)"
+      },
+      {
+        "gutenberg_number": 4391,
+        "work": "Selections from the Principles of Philosophy",
+        "edition": "Veitch's translation from the Latin of 1644, collated with the French, with an unsigned publisher's preface that is undated (it cites a work of 1901), as the file states it",
+        "translator": "John Veitch"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/59/pg59.txt",
+      "gutenberg_number": 59,
+      "edition": "Veitch's translation, edition unstated",
+      "sha256": "7768ba8d3895be3d6f1492733ffab983d69875cc743edd23a1840e1530d02924",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/rene_descartes/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/70091/pg70091.txt",
+      "gutenberg_number": 70091,
+      "edition": "Molyneux's translation, London, 1680",
+      "sha256": "36c12eb71ec44d29b4695ed8095b1e8267814fe433568f9b902328844a340021",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/rene_descartes/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/4391/pg4391.txt",
+      "gutenberg_number": 4391,
+      "edition": "Veitch's translation, selections from the Principles",
+      "sha256": "562a81e0587f5d1ca706c116b01e9e24da5f6b2d15dbf69322df0f7816a79b1c",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/rene_descartes/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; each unit's basis notes this text's translation. Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "rd-discourse-note",
+        "date": "1637",
+        "date_precision": "year",
+        "date_label": "1637",
+        "basis": "First published in French, Leiden, 1637; tr. John Veitch."
+      },
+      {
+        "unit_id": "rd-discourse-p1",
+        "date": "1637",
+        "date_precision": "year",
+        "date_label": "1637",
+        "basis": "First published in French, Leiden, 1637; tr. John Veitch."
+      },
+      {
+        "unit_id": "rd-discourse-p2",
+        "date": "1637",
+        "date_precision": "year",
+        "date_label": "1637",
+        "basis": "First published in French, Leiden, 1637; tr. John Veitch."
+      },
+      {
+        "unit_id": "rd-discourse-p3",
+        "date": "1637",
+        "date_precision": "year",
+        "date_label": "1637",
+        "basis": "First published in French, Leiden, 1637; tr. John Veitch."
+      },
+      {
+        "unit_id": "rd-discourse-p4",
+        "date": "1637",
+        "date_precision": "year",
+        "date_label": "1637",
+        "basis": "First published in French, Leiden, 1637; tr. John Veitch."
+      },
+      {
+        "unit_id": "rd-discourse-p5",
+        "date": "1637",
+        "date_precision": "year",
+        "date_label": "1637",
+        "basis": "First published in French, Leiden, 1637; tr. John Veitch."
+      },
+      {
+        "unit_id": "rd-discourse-p6",
+        "date": "1637",
+        "date_precision": "year",
+        "date_label": "1637",
+        "basis": "First published in French, Leiden, 1637; tr. John Veitch."
+      },
+      {
+        "unit_id": "rd-meditations-m1",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "First published in Latin, Paris, 1641; tr. William Molyneux, London, 1680."
+      },
+      {
+        "unit_id": "rd-meditations-m2",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "First published in Latin, Paris, 1641; tr. William Molyneux, London, 1680."
+      },
+      {
+        "unit_id": "rd-meditations-m3",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "First published in Latin, Paris, 1641; tr. William Molyneux, London, 1680."
+      },
+      {
+        "unit_id": "rd-meditations-m4",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "First published in Latin, Paris, 1641; tr. William Molyneux, London, 1680."
+      },
+      {
+        "unit_id": "rd-meditations-m5",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "First published in Latin, Paris, 1641; tr. William Molyneux, London, 1680."
+      },
+      {
+        "unit_id": "rd-meditations-m6",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "First published in Latin, Paris, 1641; tr. William Molyneux, London, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o01",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o02",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o03",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o04",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o05",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o06",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o07",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o08",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o09",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o10",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o11",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o12",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o13",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o14",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-o15",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-answers-last",
+        "date": "1641",
+        "date_precision": "year",
+        "date_label": "1641",
+        "basis": "The third objections and replies, first published with the Meditations, 1641; tr. Molyneux, 1680."
+      },
+      {
+        "unit_id": "rd-principles-letter",
+        "date": "1647",
+        "date_precision": "year",
+        "date_label": "1647",
+        "basis": "First published with the French translation of 1647; tr. Veitch."
+      },
+      {
+        "unit_id": "rd-principles-dedication",
+        "date": "1644",
+        "date_precision": "year",
+        "date_label": "1644",
+        "basis": "First published in Latin, Amsterdam, 1644; tr. Veitch."
+      },
+      {
+        "unit_id": "rd-principles-p1",
+        "date": "1644",
+        "date_precision": "year",
+        "date_label": "1644",
+        "basis": "First published in Latin, Amsterdam, 1644; tr. Veitch."
+      }
+    ]
+  },
+  "locators": "Discourse on the Method (1637), Prefatory Note | Pt. <ROMAN>; Meditations (1641), Med. <ROMAN>; Answers to Hobbes's Objections (1641), Answer to Obj. <ROMAN> | Answer to the Last Objection; Principles of Philosophy (1644), Pt. I, Art. <ROMAN>[–<ROMAN>] (the articles a chunk spans) | Dedication; Principles of Philosophy, Letter to the French Translator (1647).",
+  "exclusions": [
+    "discourse: envelope: 2 spans",
+    "discourse: title_block: 1 spans",
+    "discourse: contents: 1 spans",
+    "discourse: heading: 7 spans",
+    "meditations: envelope: 2 spans",
+    "meditations: title_page: 1 spans",
+    "meditations: booksellers_list: 2 spans",
+    "meditations: translators_preface: 1 spans",
+    "meditations: contents: 1 spans",
+    "meditations: errata: 1 spans",
+    "meditations: transcriber_note: 1 spans",
+    "meditations: title_block: 1 spans",
+    "meditations: heading: 28 spans",
+    "meditations: run_in_label: 14 spans",
+    "meditations: sidenote: 7 spans",
+    "meditations: asterisk: 12 spans",
+    "meditations: finis: 3 spans",
+    "meditations: advertisement: 1 spans",
+    "meditations: objections_title: 1 spans",
+    "meditations: objection: 16 spans",
+    "principles: envelope: 2 spans",
+    "principles: title_block: 2 spans",
+    "principles: publisher_preface: 1 spans",
+    "principles: heading: 5 spans",
+    "principles: footnote: 19 spans",
+    "principles: parts_ii_iv: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "The Meditations and the answers are Molyneux's English of 1680, unmodernised: spelling, capitals and italics as printed. Italics printed as _underscores_ are kept as printed (PENDING, Smith's precedent); the file's ~tilde~ marks for upright text within italics all fall in stripped matter, so none is kept.",
+    "The answers reply to objections that are not given: Hobbes's fifteen numbered objections and the Last are excluded whole, with Molyneux's Advertisement concerning them and the objections' title page (stop 1).",
+    "The Principles are Part I only (76 articles), with the dedication and the letter to the French translator; Parts II–IV, of which pg4391 holds selections, are excluded with their articles and footnotes (stop 1).",
+    "The 1649 English Discourse (Gutenberg 25830) was rejected at stop 1.",
+    "Molyneux's errata note that asterisks are wanting in the first chapters; moot, as every asterisk marker is stripped (12 in the Meditations' body; those in his sidenotes and in the objections go with them).",
+    "The run-in 'Doubt' and 'Solution' labels (six numbered in Med. I, two in Med. III, six in Med. V) are the edition's, not in Descartes's Latin; each label is stripped and the sentence it opens kept. Molyneux's eight sidenotes are stripped (one lies inside Objection II).",
+    "Every footnote of the Principles is excluded (26): 19 in the letter and Part I, three of them inside the heading lines of articles XXVI, XLVII and LXXVI, whose titles are kept; 7 within Parts II–IV, among them a placeholder for a footnote not visible in the page image.",
+    "Seven square-bracketed passages in Part I of the Principles mark additions from the French version (the publisher's preface says so); kept as printed, brackets included, and not attributed.",
+    "Kept as printed (PENDING): a stray '}' in Part I, art. XLI ('indeterminate} and'); 'PERCIPIENDI' printed split as '(PERCIP IENDI)' in art. XXXII; the period printed after the closing bracket of the footnote in art. LXXVI's heading, which leaves 'perception; . but'.",
+    "Kept as joined (PENDING): where a word is hyphenated across a line end, the recipe joins the two lines with a space and keeps the hyphen, so the kept text reads 'all- powerful', 'self- acting' and 'self- evident'; three such joins, all in the Principles, Part I.",
+    "The rope diagram of Med. VI, 'A⸺B⸺C⸺D', is kept as printed, its own paragraph.",
+    "Headings are stripped and carried in unit titles and locators: the Discourse's Prefatory Note and Part headings, each Meditation's heading and subtitle, each 'ANSWER.', the letter's and the dedication's headings and Part I's. The Principles' article numbers and titles are kept in the text (owner, 2026-12-12)."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

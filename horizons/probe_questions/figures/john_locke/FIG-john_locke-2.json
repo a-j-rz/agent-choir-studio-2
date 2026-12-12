@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-john_locke-2, label \"Liberty\", 2026-12-12T17:01:58.196Z, prompt sha256 ecf2866db7b6d77b44236f46849bf2882ee25cc92d2969e60a5689e1a445aec1",
+  "questions": [
+    "How can I protect my personal freedom while honoring the responsibilities I have to family and community?",
+    "What limits, if any, should a society place on individual liberty to protect people from harm?",
+    "How can people defend liberty when technology makes it easier for governments and companies to monitor them?"
+  ]
+}

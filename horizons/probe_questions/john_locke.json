@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-john_locke-1.json sha256 f0ca20233b65ddfaeddfdefc1d4acfb86e3ce29589738c55411f870bb118e3f4; FIG-john_locke-2.json sha256 ceef8988a9d49edebd4d69caeed48ec7cbcef8a73d37db3ee90358f3b9bc7fdb; FIG-john_locke-3.json sha256 40976e0562dae805dead004e138ef5d2ae815f1545ba753971df4bf456667225; split.json sha256 0a449e6fbbe1dc90547a9bb2892f31d24a8cb1726d9e9cf0ea423e219b359da8",
+  "questions": [
+    "How should I decide whether information produced by artificial intelligence is trustworthy when I cannot independently verify it?",
+    "How can I protect my personal freedom while honoring the responsibilities I have to family and community?",
+    "How can democratic institutions remain trustworthy when political polarization makes compromise seem like betrayal?"
+  ]
+}

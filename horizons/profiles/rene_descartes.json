@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "rene_descartes",
+  "lived": {
+    "born": 1596,
+    "died": 1650
+  },
+  "horizon_year": 1650,
+  "horizon_year_basis": "Knowledge as of death (K15): died 11 February 1650 in Stockholm, of pneumonia, at the house of the French ambassador Pierre Chanut, having come to Sweden in 1649 at Queen Christina's invitation. Born 31 March 1596 at La Haye in Touraine. Le Monde (1664), the Rules for the Direction of the Mind (1684 in Dutch, 1701 in Latin) and his letters were published after his death.",
+  "milieu": "Born at La Haye in Touraine, the son of Joachim Descartes, a councillor in the Parlement of Brittany at Rennes, and Jeanne Brochard, who died in 1597; raised by his grandmother. Schooled at the Jesuit college of La Flèche (from about 1607 to 1615) in the scholastic Aristotelian curriculum, mathematics included; took a licence in law at Poitiers (1616). Joined the army of Maurice of Nassau at Breda (1618), where he met Isaac Beeckman, who turned him to mathematical physics, and wrote a Compendium of Music for him; then served with the Bavarian army, and on 10 November 1619, in a stove-heated room in Germany, had the dreams he took as his calling to a new method. Travelled through the early 1620s and lived in Paris among the circle of Marin Mersenne, his chief correspondent for life; left unfinished the Rules for the Direction of the Mind. Settled in the Dutch Republic about 1628 and lived there, moving often, for some twenty years; withheld his treatise The World after Galileo's condemnation (1633). Published in French at Leiden, anonymously, the Discourse on the Method with the Dioptrics, Meteors and Geometry (1637); in Latin at Paris the Meditations on First Philosophy (1641) with six sets of objections and his replies, among them the third, by Thomas Hobbes, enlarged at Amsterdam in 1642; and the Principles of Philosophy (Amsterdam, 1644), dedicated to Princess Elisabeth of Bohemia, his correspondent from 1643; its French translation (1647), by Claude Picot, carries his letter-preface. Quarrelled with Gisbertus Voetius at Utrecht (1642–43). A daughter, Francine, born in 1635 to Helena Jans, died in 1640. The Passions of the Soul (1649), written from his letters with Elisabeth. Went to Stockholm in the autumn of 1649 to teach Queen Christina. Wrote in French and Latin.",
+  "traditions": [
+    {
+      "tradition": "european-early-modern",
+      "basis": "Lived 1596–1650 in France, the Dutch Republic, the German lands and, at the last, Sweden: the Jesuit schooling of Henri IV's France, the mathematical and experimental circle of Mersenne's Paris, the universities and presses of the Dutch Republic, and the new astronomy and mechanics of Galileo and Kepler. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: latin-medieval, through the scholastic philosophy he learned at La Flèche from the Jesuit commentators on Aristotle and from Suárez, whose terms (substance, form, the real distinction) his own philosophy recasts, and through the Christian theology his Meditations address to the Sorbonne; and greco-roman, through the Latin he wrote in and the ancient mathematics he extended (Euclid, Apollonius, and Pappus, whose problem the Geometry solves).",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in France and the Netherlands in the first half of the seventeenth century."
+}

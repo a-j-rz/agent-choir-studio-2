@@ -112,6 +112,20 @@
       "handle": "Incentives",
       "primary_contribution": "Incentives, sympathy, exchange, emergent order",
       "corpus": "built"
+    },
+    {
+      "figure_id": "rene_descartes",
+      "name": "René Descartes",
+      "handle": "Doubt",
+      "primary_contribution": "Methodical doubt, decomposition, secure foundations",
+      "corpus": "built"
+    },
+    {
+      "figure_id": "john_locke",
+      "name": "John Locke",
+      "handle": "Rights",
+      "primary_contribution": "Legitimacy, consent, rights, property",
+      "corpus": "built"
     }
   ]
 }

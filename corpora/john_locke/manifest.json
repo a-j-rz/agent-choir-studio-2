@@ -1,0 +1,749 @@
+{
+  "schema_version": 1,
+  "figure_id": "john_locke",
+  "author": "John Locke",
+  "included_works": [
+    "An Essay concerning Human Understanding (1690; this text based on the second edition, 1694, with later additions in square brackets)",
+    "Second Treatise of Government (1690), with the Preface to the Two Treatises"
+  ],
+  "period": "Works published 1690, the Essay revised through the fourth edition (1700)",
+  "genre": "Philosophy of mind and knowledge; political philosophy",
+  "audience_context": "A philosophical essay on the understanding for an educated general readership, dedicated to the Earl of Pembroke; a treatise on civil government, published without his name after the Revolution of 1688–89.",
+  "authorship_status": "His own English. Quotations embedded in his text are kept: Hooker and James I in the Second Treatise (the '/#' and '#/' block markers stripped), the Juvenal verse of Sect. 235 (its '/*[4]' and '*/' stripped), Barclay's Latin, and the Essay's Latin, Greek and quoted passages, among them the Greek of Bk. I, Ch. II as printed. Every note is excluded, his own included: the Second Treatise's nine notes quoting Hooker, with their anchors, and the editor's variant note at Sect. 172 ('Another copy corrected by Mr. Locke…'). In the Essay the editor's layer of Bk. IV, Ch. VII, §11 is excluded (two bracketed footnotes and four subheads in braces), and so is the editor's synopsis of Book IV, written in the third person ('Locke's review…'). The Essay's square brackets are kept as printed, brackets included, and no authorship is attributed to them: the text sets later editions' additions in brackets, and a bracket's words are not marked as his or an editor's. One sentence of the Epistle to the Reader, 'In the Sixth Edition there is very little added or altered.', is excluded as posthumous (the sixth edition is of 1710); the rest of its paragraph is kept. The Essay's run-in section titles and the Treatise's 'Sect. n.' markers are kept as printed (owner, 2026-12-12); each Essay title, or bare section number, is joined to its section's first paragraph as that paragraph's first line. The Epistle Dedicatory is kept with its signature and date line (signatures kept); its address to the Earl of Pembroke is its heading, stripped and carried in the unit title. Title pages, imprints, the epigraph, both volumes' contents, the digitiser's note, the 1764 editor's note and the producer's '[Based on the 2d Edition]' are excluded as not his; empty divisions (Bk. IV, Ch. XIX and three empty sections) are excluded with their placeholders.",
+  "prompt_edition": "in the original English",
+  "reading_rule": "Your works here are An Essay concerning Human Understanding (first published 1690), in a text that carries some of the additions you made in later editions, set in square brackets, and the Second Treatise of Government (1690), published without your name, with your Preface to the Two Treatises; the First Treatise is not here. The Second Treatise quotes Richard Hooker and others in support of its argument: when a passage states a view you quote or report rather than hold, say so; name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation; Locke wrote in English.",
+    "print_edition": [
+      {
+        "gutenberg_number": 10615,
+        "work": "An Essay concerning Human Understanding (vol. 1: Epistles, Books I–II)",
+        "edition": "An Essay concerning Humane Understanding, vol. 1; title page: London, printed by Eliz. Holt for Thomas Basset, 1690"
+      },
+      {
+        "gutenberg_number": 10616,
+        "work": "An Essay concerning Human Understanding (vol. 2: Books III–IV)",
+        "edition": "An Essay concerning Human Understanding, vol. 2; \"[Based on the 2d Edition]\""
+      },
+      {
+        "gutenberg_number": 7370,
+        "work": "Second Treatise of Government, with the Preface to the Two Treatises",
+        "edition": "Two Treatises of Government, the 1764 text: title page \"Reprinted, the sixth time\" 1763, editor's note 1764; digitised via the 1980 Hackett edition, without its apparatus"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/10615/pg10615.txt",
+      "gutenberg_number": 10615,
+      "edition": "An Essay concerning Humane Understanding, vol. 1; title page: London, printed by Eliz. Holt for Thomas Basset, 1690",
+      "sha256": "a12707722f72598adffbe3a211403ff9351b3c24db44d009c5debefb10cbc5e2",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/john_locke/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/10616/pg10616.txt",
+      "gutenberg_number": 10616,
+      "edition": "An Essay concerning Human Understanding, vol. 2; \"[Based on the 2d Edition]\"",
+      "sha256": "9e09d5e7cca51d722bae88caeaf8d5ec0eb353d47d7a878ea1c0d8f6c31960dd",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/john_locke/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/7370/pg7370.txt",
+      "gutenberg_number": 7370,
+      "edition": "Two Treatises of Government, the 1764 text: title page \"Reprinted, the sixth time\" 1763, editor's note 1764; digitised via the 1980 Hackett edition, without its apparatus",
+      "sha256": "720196308ba75205761d1a763f6e42d3fb4bec8f8457a77c181f9df3bcf75eb8",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/john_locke/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; each unit's basis notes the edition of this text.",
+    "units": [
+      {
+        "unit_id": "jl-essay-dedication",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Dated 24 May 1689; first published with the Essay, imprint 1690."
+      },
+      {
+        "unit_id": "jl-essay-epistle",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text adds paragraphs from later editions."
+      },
+      {
+        "unit_id": "jl-essay-b1-c01",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b1-c02",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b1-c03",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b1-c04",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c01",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c02",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c03",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c04",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c05",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c06",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c07",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c08",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c09",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c10",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c11",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c12",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c13",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c14",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c15",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c16",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c17",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c18",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c19",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c20",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c21",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c22",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c23",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c24",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c25",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c26",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c27",
+        "date": "1694",
+        "date_precision": "year",
+        "date_label": "1694",
+        "basis": "First published in the second edition (1694)."
+      },
+      {
+        "unit_id": "jl-essay-b2-c28",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c29",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c30",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c31",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c32",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b2-c33",
+        "date": "1700",
+        "date_precision": "year",
+        "date_label": "1700",
+        "basis": "First published in the fourth edition (1700)."
+      },
+      {
+        "unit_id": "jl-essay-b3-c01",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b3-c02",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b3-c03",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b3-c04",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b3-c05",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b3-c06",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b3-c07",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b3-c08",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b3-c09",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b3-c10",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b3-c11",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c01",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c02",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c03",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c04",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c05",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c06",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c07",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c08",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c09",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c10",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c11",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c12",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c13",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c14",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c15",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c16",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c17",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c18",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c20",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-essay-b4-c21",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "First published 1690; this text based on the second edition (1694) with later additions in brackets."
+      },
+      {
+        "unit_id": "jl-treatise-preface",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c01",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c02",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c03",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c04",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c05",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c06",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c07",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c08",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c09",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c10",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c11",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c12",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c13",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c14",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c15",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c16",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c17",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c18",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      },
+      {
+        "unit_id": "jl-treatise-c19",
+        "date": "1690",
+        "date_precision": "year",
+        "date_label": "1690",
+        "basis": "Published anonymously, imprint 1690; this text the 1764 edition (title page 1763)."
+      }
+    ]
+  },
+  "locators": "Essay concerning Human Understanding (1690), Bk. <ROMAN>, Ch. <ROMAN>, or The Epistle Dedicatory | The Epistle to the Reader; Second Treatise of Government (1690), Ch. <ROMAN>; Two Treatises of Government (1690), Preface.",
+  "exclusions": [
+    "essay1: envelope: 2 spans",
+    "essay1: title_matter: 2 spans",
+    "essay1: epigraph: 1 spans",
+    "essay1: contents: 1 spans",
+    "essay1: heading: 42 spans",
+    "essay1: posthumous_sentence: 1 spans",
+    "essay1: empty_division: 3 spans",
+    "essay1: terminal_matter: 1 spans",
+    "essay2: envelope: 2 spans",
+    "essay2: title_matter: 1 spans",
+    "essay2: edition_note: 1 spans",
+    "essay2: contents: 1 spans",
+    "essay2: heading: 33 spans",
+    "essay2: synopsis: 1 spans",
+    "essay2: editor_subhead: 4 spans",
+    "essay2: editor_footnote: 2 spans",
+    "essay2: empty_division: 1 spans",
+    "essay2: terminal_matter: 1 spans",
+    "treatise: envelope: 2 spans",
+    "treatise: title_matter: 2 spans",
+    "treatise: producer_note: 1 spans",
+    "treatise: rule: 1 spans",
+    "treatise: editors_note: 1 spans",
+    "treatise: heading: 21 spans",
+    "treatise: html_tag: 14 spans",
+    "treatise: quote_mark: 14 spans",
+    "treatise: note_marker: 10 spans",
+    "treatise: note_body: 9 spans",
+    "treatise: variant_note: 1 spans",
+    "treatise: terminal_matter: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "The Essay's text is a hybrid: based on the second edition (1694), it carries some later additions in square brackets. Some fourth-edition matter is present (Bk. II, Ch. XXXIII, Of the Association of Ideas, dated 1700); some is absent, printed only as '[not in early editions]' or '[* missing]' and excluded with its placeholder: Bk. IV, Ch. XIX, Of Enthusiasm; Bk. II, Ch. XXI, §43 and §57; Bk. II, Ch. VIII, §10.",
+    "Bk. II, Ch. XXVII (Of Identity and Diversity) is dated 1694, first published in the second edition.",
+    "In pg10616 Bk. III, Ch. X has no section 15: the sequence runs 14 → 16 (PENDING). In pg10615 Bk. II, Ch. XXIII opens with no section 1, as printed: its first paragraph ('The mind being, as I have declared…') carries no number or title, and the numbering starts at 2.",
+    "In the Second Treatise two chunks end where the edition breaks a paragraph after its first clause: Sect. 135 ('…yet:') and Sect. 204 ('…for,'). Each ends at the edition's own paragraph break, not at a split; the marker stays with its clause.",
+    "The producer's gap placeholders are kept as printed, each where it stands (PENDING): [words in Greek] (Bk. I, Ch. I, §5); [*dropped word] (Bk. II, Ch. XII, §2); [word in Greek] (Bk. II, Ch. XXII, §10); *[lost line??] (Bk. II, Ch. XXII, §11); [*dropped word] (Bk. II, Ch. XXIII, §27); [*dropped line] (Bk. II, Ch. XXIII, §27); [*dropped line] (Bk. II, Ch. XXV, §7); [dropped line*] (Bk. II, Ch. XXIX, §16); [word in Greek] (Bk. II, Ch. XXXI, §12); [word in Greek] (Bk. II, Ch. XXXI, §12); [* words missing] (Bk. II, Ch. XXXI, §12); [Hebrew] (Bk. III, Ch. VI, §45); [Hebrew] (Bk. III, Ch. VI, §45); [word in Greek] (Bk. III, Ch. X, §17); [word in Greek] (Bk. III, Ch. X, §17); [word in Greek] (Bk. III, Ch. X, §17); [word in Greek] (Bk. IV, Ch. XII, §2); [word in Greek] (Bk. IV, Ch. XII, §2); [word in Greek] (Bk. IV, Ch. XX, §11); [word in Greek: physika] (Bk. IV, Ch. XXI, §2); [word in Greek: praktika] (Bk. IV, Ch. XXI, §3); [word in Greek: Semeiotika] (Bk. IV, Ch. XXI, §4); [word in Greek: Semeiotika] (Bk. IV, Ch. XXI, §4); [word in Greek: Logika] (Bk. IV, Ch. XXI, §4).",
+    "In pg7370 two section markers are malformed and kept as printed: 'Sect, 10.' and 'Sec. 219.There' (PENDING).",
+    "OCR slips in pg7370 are kept as printed (PENDING): 'lure Divino' (Ch. VIII), 'thisconjunction' (Ch. VII), 'propperties' (Ch. XI), 'wellordered' (Ch. XII). The slips 'govemment', 'govem' and 'goveming' stand in notes that are stripped.",
+    "The Essay's run-in section titles, bare section numbers and unnumbered subheads (610 in pg10615, 492 in pg10616; 20 of them unnumbered subheads or list labels that head the paragraph after them, such as 'Real essences.' and 'Morality capable of Demonstration') are each joined to their section's first paragraph by a single line break, words unchanged. 38 other short paragraphs (enumeration items that carry their own content, sentences introducing or completing their neighbours, a quotation, and the numeral table of Bk. II, Ch. XVI) and the two numbered lists inside Bk. II, Ch. XXI (§59 and §68) are kept as printed, not joined.",
+    "Italics printed as _underscores_ and dashes printed as '--' are kept as printed (PENDING; Smith's precedent).",
+    "pg7370's title page reads 'Reprinted, the sixth time' with the date MDCCLXIII (1763); its editor's note is headed 1764. The digitiser recovered the text from the 1980 Hackett edition without its apparatus.",
+    "pg10615 is headed 'Humane Understanding', pg10616 'Human Understanding'; the Manifest uses 'Human'.",
+    "Absent from Project Gutenberg's Locke and so from the corpus: the First Treatise, A Letter concerning Toleration, Some Thoughts concerning Education, Of the Conduct of the Understanding, The Reasonableness of Christianity and Some Considerations of the Consequences of the Lowering of Interest (1692).",
+    "Every note is excluded, his own included: in pg7370 nine notes quoting Hooker (after Sect. 74, 90, 91, 94 twice, 111, 134, 135 and 136; two close after a blank line) and the editor's variant note at Sect. 172, with their ten anchors; in pg10616 the editor's two bracketed footnotes in Bk. IV, Ch. VII, §11.",
+    "Headings are stripped and carried in unit titles and locators: the Treatise's chapter headings and its 'Book II' label, the Preface's heading, the Essay's book and chapter headings, the Epistle's heading, the Dedication's address (carried in its unit title) and the work title before Book I. The Treatise's '(<i>n</i>)' list numerals keep the numeral, its tags stripped."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

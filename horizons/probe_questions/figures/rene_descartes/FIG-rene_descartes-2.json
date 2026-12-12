@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-rene_descartes-2, label \"Metaphysics\", 2026-12-12T15:06:41.245Z, prompt sha256 6886e4eafba4184e791d03e51753e7d711b8158a3c9f75cd1a48e038d98366dc",
+  "questions": [
+    "If my memories and personality change over time, what makes me the same person I was years ago?",
+    "In a world increasingly shaped by virtual environments and artificial intelligence, how can we tell what is ultimately real?",
+    "If every event has a cause, do I still have genuine freedom to choose how I live?"
+  ]
+}

@@ -48,6 +48,37 @@
       "confidence": "high"
     },
     {
+      "sense_id": "habit.association",
+      "label": "The association of ideas",
+      "summary": "Ideas that have no natural connection come to be joined in the mind by custom or chance, so that one brings the other with it: a source of error and unreason.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1700,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "habit.hexis"
+      ],
+      "terms": [
+        "association of ideas"
+      ],
+      "markers": [
+        "ideas joined by custom or chance, not by nature"
+      ],
+      "hazards": [
+        "Named by Locke in the fourth edition of the Essay (1700); Hume later made custom the ground of causal belief (habit.custom, 1739)."
+      ],
+      "sources": [
+        {
+          "citation": "Locke, An Essay Concerning Human Understanding, 4th ed., II.xxxiii (1700)",
+          "note": "'Of the Association of Ideas'; added in the fourth edition."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "habit.custom",
       "label": "Habit as custom shaping belief",
       "summary": "Repeated experience of things together makes the mind expect one from the other: custom, not reason, grounds belief.",
@@ -59,26 +90,21 @@
         }
       ],
       "prerequisites": [
-        "habit.hexis"
+        "habit.association"
       ],
       "terms": [
-        "association of ideas",
         "constant conjunction"
       ],
       "markers": [
         "custom, not reason, makes us expect the future to resemble the past"
       ],
       "hazards": [
-        "Locke named the association of ideas in 1700 (Essay, 4th ed., II.xxxiii); Hume made custom the ground of causal belief (Treatise I.iii, 1739)."
+        "Hume made custom, not reason, the ground of causal belief (Treatise I.iii, 1739); the association of ideas itself, named by Locke in 1700, is habit.association."
       ],
       "sources": [
         {
           "citation": "Hume, A Treatise of Human Nature I.iii (1739)",
           "note": "constant conjunction; custom."
-        },
-        {
-          "citation": "Locke, An Essay Concerning Human Understanding, 4th ed., II.xxxiii (1700)",
-          "note": "'Of the Association of Ideas'."
         }
       ],
       "confidence": "high"

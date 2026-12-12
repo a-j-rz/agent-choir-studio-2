@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-rene_descartes-1.json sha256 4a1fedec8bad0e70708f2742900923d8d1ffc172247f0af2af0194c15073fe66; FIG-rene_descartes-2.json sha256 f3b7bebd5d8b040e78e342ac30d831e3004b4e3a7de95da4769bb5dd45bd416c; FIG-rene_descartes-3.json sha256 24c25506540306ba5c3ddcf535caba78c55783a76c79206142c011b843550a48; split.json sha256 0642f2fb23307a5210ccce557ea461a23b5e48a2da50107be06f7e0e89d53e72",
+  "questions": [
+    "If I want to believe in God but find the ontological argument unconvincing, what kinds of reasons should I consider instead?",
+    "If my memories and personality change over time, what makes me the same person I was years ago?",
+    "How should researchers adapt their methods when studying people whose experiences are poorly represented in existing data?"
+  ]
+}
