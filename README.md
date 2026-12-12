@@ -39,6 +39,17 @@ and how well the reasoning stayed bounded while it did.
 
 ---
 
+## Maps and references
+
+- [Senses map](https://a-j-rz.github.io/agent-choir-studio-2/senses/): every concept lineage and
+  sense through time, coloured by the tradition that carried it, with any figure's horizon drawn.
+- [Works map](https://a-j-rz.github.io/agent-choir-studio-2/works/): each built figure's life,
+  horizon and the dates their corpus manifest records, with the works and sources it holds.
+- [Bibliography](docs/AGENT_CHOIR_V2_BIBLIOGRAPHY.md): every corpus source and every work the
+  Horizon lineages cite, generated from the repository.
+
+---
+
 ## How a run works
 
 The visible narrative is four beats: **Host → Choir → Editor → Detective.** Two utilities sit
@@ -481,8 +492,8 @@ with hand-computed answers; `vector_probe --selfcheck` spot-checks that the firs
 median-length chunk (plus Marcus's Book I, 17) each retrieve themselves at cosine ≥ 0.999,
 and that the query instruction is applied exactly as embedded.
 `compile_horizon --selftest` proves the Epistemic Horizon compiler.
-[Senses map](docs/senses/): every lineage, sense and tradition, with each figure's horizon
-(interactive); regenerate its data with `python -m scripts.senses_map`.
+Regenerate the senses map's data with `python -m scripts.senses_map` and the works map's with
+`python -m scripts.works_map`.
 `generate_probe_questions <figure_id>` writes a figure's coverage-probe questions blind (one live
 call, write-once); `horizon_coverage_probe <figure_id>` asks them against the profile's horizon
 year (at most 12 live calls), or re-classifies a past run free with `--from-trace`.

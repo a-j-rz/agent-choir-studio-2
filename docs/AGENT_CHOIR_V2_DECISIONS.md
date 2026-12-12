@@ -3616,6 +3616,22 @@ clones.
   locus ("IBM (1956)" for the IBM 350; "Paul (c. 50)" for 1 Thessalonians), and three pairs that are
   one work cited two ways. *Rejected:* a hand-kept bibliography (about 600 citations would go stale
   within a class round); an alias list (hand curation by another name).
+- **O62 — A works map: a generated view of figures and their corpus works.** **RESOLVED 2026-12-12
+  (owner's request, 2026-12-11).** `scripts/works_map.py` writes `docs/works/data.json` from the
+  roster, the built figures' profiles and their Manifests alone, and `docs/works/index.html` draws
+  one row per built figure on a shared, compressed time axis: life, horizon, and the years the
+  Manifest's chronology units record, one tick per distinct year sized by its units. It shows only
+  what the Manifests record: a unit's year is its date's leading signed integer, and a date that
+  does not parse stops the build; per-work years appear only where a unit names its work (Jung), and
+  unit ids are never parsed; a figure whose Manifest dates nothing is drawn as a dashed band with
+  the Manifest's period, "not dated by the manifest"; units dated after the horizon (posthumous
+  publication: Hume, Mill) are drawn in a second colour, expected under O15's own-era rule. Works
+  (the Manifest's `included_works`, verbatim) and sources (Gutenberg number, edition, translator)
+  are two lists, never paired, because their counts differ (Smith: three works, two sources).
+  Deterministic, with `sources_sha256` over its inputs; `--check` and `--selftest` are runbook item
+  6c, after the bibliography, so it cannot go stale silently. Proven by mutations W1–W4. *Rejected:*
+  inferring a work's date from unit-id prefixes (a convention, not data); pairing works with
+  sources.
 
 ---
 

@@ -137,8 +137,8 @@ flowchart TD
   values into a brief, and Claude Code writes the files; the owner never moves a file by hand
   (owner, 2026-11-29).
 - Steps 9–12 run through `scripts/runbook.py` (O48): it recompiles every built figure, checks
-  the senses map, gates, checks the pins, and stops for the window; step 12's live calls stay on
-  the owner's go.
+  the senses map (item 6), the bibliography (6b) and the works map (6c), gates, checks the pins,
+  and stops for the window; step 12's live calls stay on the owner's go.
 - **A figure's name must not be a word in the tree's own text** (O49). The Oracle's guard raises
   if any cast figure's name stem survives in what it is sent, and sense labels and summaries are
   sent unredacted. Mill's surname stems to `mill`, which two sense texts carried (a watermill),

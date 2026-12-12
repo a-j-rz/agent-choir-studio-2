@@ -1143,6 +1143,9 @@ phase measures. A blind mode, hiding identities and routing, is designed with it
 blind readers. *Placement (owner):* after Phase 9, because the veneer mines each figure's corpus
 and the seat strip shows the cast. *Rejected:* building it now (it would compete with the eight
 figures still to build); leaving it to the handoff (it is wanted before the study).
+*Close item:* Redraft the README whole (owner, 2026-12-12): it has been patched phase by phase;
+keep its good elements, make it a front door, move the phase-by-phase history out; a full
+claim-checked docs pass.
 
 **Phase 11 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,

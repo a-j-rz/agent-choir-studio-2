@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figures and their works</title>
+<meta name="claude:search" content="A chart of the built figures of the choir on one time axis: each figure's life, their horizon year, and the years their corpus manifest records, with the works and sources each corpus holds. Click a figure or a year to inspect it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical reference for one builder, calm and exact; the senses map's companion page
+   IDEA the senses map's chart turned to people: one row per built figure against the same true-ish time
+   PICTURE life as a pale bar, horizon as an ultramarine stroke, each year a manifest dates as a dot
+   COLOUR the senses map's paper, ink, ultramarine and tradition hues; amber for units dated after the horizon
+   TYPE Spectral for titles, Inter for everything read
+   LAYOUT title and tallies across the top, controls, then the chart with a sticky reading panel at the right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e7f2);--mut:light-dark(#6b6660,#9a97ab);--rule:light-dark(#e4e1dc,#262838);--pan:light-dark(#f6f4f0,#151726);--acc:light-dark(#1d2bd8,#8f99ff);
+--greco-roman:light-dark(#d4572a,#f07a4f);--chinese:light-dark(#b08a12,#e2bd45);--latin-medieval:light-dark(#8a4fb3,#b98ae0);--islamic-golden-age:light-dark(#5f7f1f,#9cc256);--european-early-modern:light-dark(#2f6fd6,#6ea2ff);--european-modern:light-dark(#0f7f7c,#3cc3bd);--global-modern:light-dark(#c8336e,#f1709f);
+--late:light-dark(#b8690b,#f0a24a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px)}
+.lede{margin:12px 0 0;max-width:62ch;color:var(--mut)}
+.lede b{color:var(--ink);font-weight:600}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:2px;border-top:2px solid var(--ink)}
+.tally div{padding:10px 0 0}
+.tally b{display:block;font:600 clamp(26px,3vw,36px)/1 Spectral,Georgia,serif;font-variant-numeric:tabular-nums}
+.tally span{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+</style>
+<header class="band" style="padding-bottom:18px"><div class="wrap head">
+  <div>
+    <h1 id="headline">Figures and the works they speak from</h1>
+    <p class="lede">Each row is one built figure: a pale bar for their <b>life</b>, an ultramarine stroke at their <b>horizon</b>, and a dot for each year their corpus manifest records, sized by how many units carry it. A <b>dashed</b> band means the manifest dates nothing and gives only a period. <b>Amber</b> dots are units dated after the horizon: works published after the figure's death, as the own-era rule expects.</p>
+  </div>
+  <div class="tally" id="tally"></div>
+</div></header>
+
+<style>
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--rule)}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.ctl label{font-size:13px;color:var(--mut)}
+select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:6px;padding:8px 10px;min-height:44px}
+select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:500 13px Inter,sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer}
+.chip i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=false]{opacity:.38}
+.chip:hover{border-color:var(--mut)}
+.ctl .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer}
+.ctl .chk input{width:18px;height:18px;accent-color:var(--acc)}
+.nav{display:flex;gap:4px 12px;font-size:13px}
+.nav a{color:var(--acc);text-underline-offset:2px}
+.nav a[aria-current=page]{color:var(--ink);font-weight:600;text-decoration:none}
+</style>
+<nav class="ctl"><div class="wrap">
+  <div class="nav" aria-label="Pages"><a href="../senses/">Senses map</a><span aria-hidden="true">·</span><a href="./" aria-current="page">Works map</a><span aria-hidden="true">·</span><a href="https://github.com/a-j-rz/agent-choir-studio-2/blob/main/docs/AGENT_CHOIR_V2_BIBLIOGRAPHY.md">Bibliography</a></div>
+  <div class="chips" id="chips" aria-label="Traditions"></div>
+  <label class="chk"><input type="checkbox" id="life" checked> Life spans</label>
+</div></nav>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.figsum{font-size:14px;color:var(--mut);margin:0 0 10px;min-height:1.5em}
+.figsum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin-bottom:8px}
+.key svg{vertical-align:-3px;margin-right:4px}
+.fig{position:relative}
+.fig>svg{display:block;width:100%}
+#chart text{font:13px Inter,system-ui,sans-serif;fill:var(--ink)}
+#chart .ax{fill:var(--mut);font-size:12px}
+#chart .hz{fill:var(--mut);font-size:11px}
+#chart .pd{fill:var(--mut);font-size:11px;font-style:italic;cursor:pointer}
+#chart .rl{cursor:pointer}
+#chart .rl:hover,#chart .rl.on{fill:var(--acc)}
+#chart .rl:focus{outline:none}
+#chart .rl:focus-visible{fill:var(--acc);text-decoration:underline}
+#chart .band-hit{cursor:pointer}
+#chart .tk{cursor:pointer}
+#chart .tk:hover .mk,#chart .tk:focus-visible .mk{stroke:var(--acc);stroke-width:2}
+#chart .tk:focus{outline:none}
+.panel{position:sticky;top:124px;background:var(--pan);border-radius:10px;padding:18px;font-size:14px;max-height:calc(100svh - 140px);overflow:auto}
+.panel h2{font-size:22px;margin-bottom:6px}
+.panel .meta{color:var(--mut);font-size:13px;margin:0 0 10px}
+.panel p{margin:0 0 10px}
+.panel ol,.panel ul{margin:0 0 10px;padding-left:20px}
+.panel li{margin:0 0 8px}
+.panel .st{font-size:12px;color:var(--mut)}
+.panel h3{font:600 12px Inter,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
+.panel .late{color:var(--late);font-weight:600}
+.panel a{color:var(--acc)}
+.pill{display:inline-block;font-size:12px;border-radius:4px;padding:1px 7px;color:#fff;margin:0 4px 4px 0;white-space:nowrap}
+.panel button.x{display:none}
+.lk{color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit}
+@media(max-width:900px){.main{grid-template-columns:1fr}
+ .ctl{position:static}
+ .panel{position:fixed;left:8px;right:8px;bottom:8px;top:auto;max-height:46svh;z-index:9;box-shadow:0 4px 30px #0004;display:none}
+ .panel.on{display:block}
+ .panel button.x{display:block;position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer}}
+</style>
+<section class="band" style="padding-top:18px"><div class="wrap main">
+  <div>
+    <p class="figsum" id="figsum">Rows run by horizon year, oldest first. Tap a name for the figure; tap a dot for that year.</p>
+    <div class="key" id="key"></div>
+    <div class="fig"><svg id="chart" role="img" aria-label="Chart of the built figures and the years their manifests record"></svg></div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"><button class="x" id="px" aria-label="Close">×</button><div id="pb">
+    <h2>Read a figure</h2>
+    <p class="meta">Tap a figure's name or a year tick for its works, sources and dates.</p>
+    <p>A figure's horizon is the last year their knowledge reaches. The dots are what their corpus manifest records, and nothing else: where a manifest dates no text, the row shows only its period, dashed.</p>
+  </div></aside>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.two h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
+.two p.s{color:var(--mut);margin:0 0 18px;max-width:60ch}
+.trad{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:14px}
+.trad .nm{line-height:1.25}
+.trad .nm small{display:block;color:var(--mut);font-size:12px}
+.bar{height:14px;border-radius:2px;background:var(--c)}
+.trad .v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mut);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+td .tr{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;background:var(--c)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--pan)}
+tr.sel td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.foot{font-size:13px;color:var(--mut);border-top:1px solid var(--rule)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 3px}}
+</style>
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap two">
+  <div>
+    <h2 id="bdh">Dated and undated corpora</h2>
+    <p class="s">A manifest dates its texts when its chronology gives each unit a date; the rest record only an order and a period. Units dated after a figure's horizon are posthumous publications, kept under the own-era rule (O15).</p>
+    <div class="trad" id="bd"></div>
+  </div>
+  <div>
+    <h2>Each figure's corpus</h2>
+    <p class="s">From each Manifest: the works it lists, the Gutenberg sources it was built from, the span of years its units carry, and how many units fall after the horizon. Tap a row to inspect that figure. Dots are the traditions its profile names.</p>
+    <div style="overflow-x:auto"><table id="ftab"><thead><tr><th>Figure</th><th>Horizon</th><th>Works</th><th>Sources</th><th>Dated span</th><th>After horizon</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap" id="foot">Data: <code>host/roster.json</code>, <code>horizons/profiles</code> and each <code>corpora/&lt;figure&gt;/manifest.json</code> in agent-choir-studio-2, built by <code>scripts/works_map.py</code> (sources <code id="src">…</code>). Dates are the leading year of each unit's date, as the manifest records it; no date is inferred for a work. The time axis is compressed where dates are sparse (before 1500) and stretched where they crowd.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs={},text)=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e};
+const sv=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e};
+const TN={'greco-roman':'Greek and Roman','chinese':'Chinese','latin-medieval':'Latin medieval','islamic-golden-age':'Islamic golden age','european-early-modern':'European early modern','european-modern':'European modern','global-modern':'Global modern'};
+const yr=y=>y==null?'unknown':y<0?(-y)+' BCE':String(y);
+const col=t=>`var(--${t})`;
+const KN=[[-600,0],[0,.2],[1500,.34],[1700,.46],[1970,1]];
+const xs=y=>{if(y<=KN[0][0])return 0;for(let i=1;i<KN.length;i++){const[a,p]=KN[i-1],[b,q]=KN[i];if(y<=b)return p+(q-p)*(y-a)/(b-a)}return 1};
+const TICKS=[-600,-300,0,1500,1600,1700,1750,1800,1850,1900,1950];
+const NARROW_SKIP=new Set([-300,1600,1750,1850,1950]);
+const BREAKS=[0,1500,1700];
+const st={on:{},life:true,sel:null};
+let D,byId={},drawn={},HINT=null;
+
+function pill(t){const s=el('span',{class:'pill'},TN[t]||t);s.style.background=col(t);return s}
+function clearKids(n){while(n.firstChild)n.removeChild(n.firstChild)}
+function visible(r){return r.t.some(t=>st.on[t])}
+
+function init(d){
+  D=d;D.R.forEach(r=>byId[r.id]=r);
+  HINT=[...$('#pb').childNodes].map(n=>n.cloneNode(true));
+  const used=Object.keys(TN).filter(t=>D.R.some(r=>r.t.includes(t)));
+  used.forEach(t=>st.on[t]=true);
+  const n=D.R.length,works=D.R.reduce((a,r)=>a+r.w.length,0),srcs=D.R.reduce((a,r)=>a+r.s.length,0),units=D.R.reduce((a,r)=>a+r.u,0),late=D.R.reduce((a,r)=>a+r.late,0);
+  $('#headline').textContent=`${n} figures and the ${works} works they speak from`;
+  const ta=$('#tally');[[n,'figures'],[works,'works'],[srcs,'sources'],[units,'dated units'],[late,'units after horizon']].forEach(([v,k])=>{const d=el('div');d.appendChild(el('b',{},String(v)));d.appendChild(el('span',{},k));ta.appendChild(d)});
+  const ch=$('#chips');used.forEach(t=>{const b=el('button',{class:'chip','aria-pressed':'true','data-t':t});b.style.setProperty('--c',col(t));b.appendChild(el('i'));b.appendChild(document.createTextNode(TN[t]));ch.appendChild(b)});
+  legend();breakdown();table();
+  $('#src').textContent=(D.sources_sha256||'').slice(0,12)||'unknown';
+  bind();setupChart();
+}
+
+function legend(){
+  const k=$('#key');
+  const item=(kids,label)=>{const s=el('span');const g=sv('svg',{width:18,height:14});kids.forEach(c=>g.appendChild(c));s.appendChild(g);s.appendChild(document.createTextNode(label));k.appendChild(s)};
+  item([sv('line',{x1:1,x2:17,y1:7,y2:7,stroke:'var(--mut)','stroke-width':6,'stroke-opacity':.28,'stroke-linecap':'round'})],'life');
+  item([sv('line',{x1:9,x2:9,y1:0,y2:14,stroke:'var(--acc)','stroke-width':2.2})],'horizon');
+  item([sv('circle',{cx:9,cy:7,r:4.6,fill:'var(--ink)'})],'year a manifest dates (size: units)');
+  item([sv('circle',{cx:9,cy:7,r:4.6,fill:'var(--late)'})],'dated after the horizon');
+  item([sv('line',{x1:1,x2:17,y1:7,y2:7,stroke:'var(--mut)','stroke-width':1.6,'stroke-dasharray':'4 3'})],'not dated by the manifest');
+  item([sv('path',{d:'M7 0L11 3.5L7 7L11 10.5L7 14',fill:'none',stroke:'var(--mut)'})],'axis break');
+}
+
+function breakdown(){
+  const bd=$('#bd'),n=D.R.length,dated=D.R.filter(r=>r.dated),und=D.R.filter(r=>!r.dated),late=D.R.filter(r=>r.late>0);
+  $('#bdh').textContent=`${dated.length} of ${n} manifests date their texts`;
+  const row=(name,sub,count,c)=>{const nm=el('div',{class:'nm'},name);nm.appendChild(el('small',{},sub));bd.appendChild(nm);
+    const b=el('div',{class:'bar'});b.style.setProperty('--c',c);b.style.width=Math.max(count/n*100,.8)+'%';bd.appendChild(b);bd.appendChild(el('div',{class:'v'},String(count)))};
+  row('Dated by the manifest',`${dated.reduce((a,r)=>a+r.u,0)} units: `+dated.map(r=>r.n).join(', '),dated.length,'var(--ink)');
+  row('Not dated by the manifest','a period only: '+und.map(r=>r.n).join(', '),und.length,'var(--mut)');
+  row('Units after the horizon',late.map(r=>`${r.n} (${r.late})`).join(', ')||'none',late.length,'var(--late)');
+}
+
+function table(){
+  const tb=$('#ftab tbody');
+  D.R.forEach(r=>{const tr=el('tr',{'data-f':r.id,tabindex:0});
+    const td=el('td');r.t.forEach(t=>{const s=el('span',{class:'tr'});s.style.setProperty('--c',col(t));td.appendChild(s)});td.appendChild(document.createTextNode(' '+r.n));tr.appendChild(td);
+    [yr(r.h),r.w.length,r.s.length,r.dated?(r.lo===r.hi?yr(r.lo):`${yr(r.lo)}–${yr(r.hi)}`):'not dated',r.late].forEach(v=>tr.appendChild(el('td',{},String(v))));
+    tb.appendChild(tr)});
+}
+
+function setupChart(){
+  const svg=$('#chart');
+  const draw=()=>{
+    clearKids(svg);drawn={};
+    const W=svg.clientWidth||800,narrow=W<560,LW=narrow?112:190,RH=narrow?38:34,top=26,pr=12;
+    const X=y=>LW+xs(y)*(W-LW-pr);
+    const rows=D.R.filter(visible),H=top+rows.length*RH+8;
+    svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const grid=sv('g');svg.appendChild(grid);
+    TICKS.forEach(t=>{if(narrow&&NARROW_SKIP.has(t))return;const x=X(t);
+      grid.appendChild(sv('line',{x1:x,x2:x,y1:top-6,y2:H-8,stroke:'var(--rule)'}));
+      grid.appendChild(sv('text',{class:'ax',x,y:14,'text-anchor':'middle'},t===0?'0':yr(t)))});
+    BREAKS.forEach(b=>{const x=X(b);let d=`M${x} ${top-4}`;for(let y=top-4;y<H-8;y+=8)d+=`L${x+3} ${y+4}L${x} ${y+8}`;
+      grid.appendChild(sv('path',{d,fill:'none',stroke:'var(--mut)','stroke-opacity':.6}))});
+    const selg=sv('g',{id:'selg'});svg.appendChild(selg);
+    rows.forEach((r,i)=>{
+      const y0=top+i*RH,cy=y0+RH/2+(narrow?5:3);
+      drawn[r.id]={y0,cy,RH,W,X};
+      const g=sv('g',{'data-row':r.id});
+      const nm=narrow&&r.n.length>14?r.n.slice(0,13)+'…':r.n;
+      const lab=sv('text',{class:'rl','data-f':r.id,tabindex:0,role:'button',x:0,y:y0+(narrow?14:RH/2+1)},nm);
+      lab.appendChild(sv('title',{},`${r.n}: horizon ${yr(r.h)}`));g.appendChild(lab);
+      g.appendChild(sv('text',{class:'hz',x:0,y:y0+(narrow?28:RH/2+15)},`horizon ${yr(r.h)}`));
+      if(st.life&&r.b!=null&&r.d!=null)g.appendChild(sv('line',{class:'band-hit','data-f':r.id,x1:X(r.b),x2:X(r.d),y1:cy,y2:cy,stroke:'var(--mut)','stroke-width':6,'stroke-opacity':.28,'stroke-linecap':'round'}));
+      if(r.dated){
+        if(r.hi>r.lo)g.appendChild(sv('line',{x1:X(r.lo),x2:X(r.hi),y1:cy,y2:cy,stroke:'var(--ink)','stroke-width':1.2}));
+      }else{
+        const a=r.b!=null?X(r.b):X(r.h)-10,b=X(r.h);
+        const ln=sv('line',{class:'band-hit','data-f':r.id,x1:a,x2:b,y1:cy,y2:cy,stroke:'var(--mut)','stroke-width':1.6,'stroke-dasharray':'5 4'});
+        ln.appendChild(sv('title',{},`${r.n}: not dated by the manifest. ${r.p||''}`));g.appendChild(ln);
+        if(!narrow&&r.p){const t=r.p.length>64?r.p.slice(0,63)+'…':r.p,right=b>W*.6;
+          const tx=sv('text',{class:'pd','data-f':r.id,x:right?a-6:b+8,y:cy+4,'text-anchor':right?'end':'start'},t);tx.appendChild(sv('title',{},r.p));g.appendChild(tx)}
+      }
+      g.appendChild(sv('line',{x1:X(r.h),x2:X(r.h),y1:cy-10,y2:cy+10,stroke:'var(--acc)','stroke-width':2.2}));
+      if(r.dated){const mx=Math.max(...r.y.map(v=>v[1]));
+        r.y.forEach(([y,n])=>{const late=y>r.h,rad=2.6+3.8*Math.sqrt(n/mx);
+          const tk=sv('g',{class:'tk','data-f':r.id,'data-y':y,tabindex:0,role:'button'});
+          tk.appendChild(sv('circle',{class:'mk',cx:X(y),cy,r:rad,fill:late?'var(--late)':'var(--ink)','fill-opacity':.88}));
+          tk.appendChild(sv('circle',{cx:X(y),cy,r:Math.max(rad,8),fill:'transparent'}));
+          tk.appendChild(sv('title',{},`${r.n}, ${yr(y)}: ${n} unit${n===1?'':'s'}${late?' (after the horizon)':''}`));
+          g.appendChild(tk)})}
+      svg.appendChild(g);
+    });
+    mark();
+  };
+  st.draw=draw;
+  // Drawn once now; afterwards only when the width changes (a resize), on the next frame, so the
+  // height the drawing sets never feeds back into the observer.
+  let lastW=svg.clientWidth;draw();
+  new ResizeObserver(()=>{const w=svg.clientWidth;if(w!==lastW){lastW=w;requestAnimationFrame(draw)}}).observe(svg.parentElement);
+}
+
+// Selection marks only: the chart itself is not redrawn.
+function mark(){
+  const selg=$('#selg');if(!selg)return;clearKids(selg);
+  document.querySelectorAll('#chart .rl.on').forEach(n=>n.classList.remove('on'));
+  document.querySelectorAll('#ftab tbody tr').forEach(tr=>tr.classList.toggle('sel',!!st.sel&&tr.dataset.f===st.sel.id));
+  if(!st.sel)return;const p=drawn[st.sel.id];if(!p)return;
+  const hl=sv('rect',{x:0,y:p.y0+1,width:p.W,height:p.RH-2,fill:'var(--acc)','fill-opacity':.08,rx:4,'pointer-events':'none'});selg.appendChild(hl);
+  const lab=document.querySelector(`#chart .rl[data-f="${CSS.escape(st.sel.id)}"]`);if(lab)lab.classList.add('on');
+  if(st.sel.y!=null){const r=byId[st.sel.id],v=r.y.find(x=>x[0]===st.sel.y),mx=Math.max(...r.y.map(x=>x[1]));
+    selg.appendChild(sv('circle',{cx:p.X(st.sel.y),cy:p.cy,r:2.6+3.8*Math.sqrt(v[1]/mx)+6,fill:'none',stroke:'var(--acc)','stroke-width':2.4,'pointer-events':'none'}))}
+}
+
+function head(pb,title,meta){pb.appendChild(el('h2',{},title));if(meta)pb.appendChild(el('p',{class:'meta'},meta))}
+function lkBtn(text,data){const b=el('button',{class:'lk'},text);for(const k in data)b.dataset[k]=data[k];return b}
+
+function showFig(id){
+  const r=byId[id];if(!r)return;st.sel={id};const pb=$('#pb');clearKids(pb);
+  head(pb,r.n,`${r.b!=null&&r.d!=null?`lived ${yr(r.b)}–${yr(r.d)} · `:''}horizon ${yr(r.h)}`);
+  const tp=el('div');r.t.forEach(t=>tp.appendChild(pill(t)));pb.appendChild(tp);
+  pb.appendChild(el('h3',{},'Period (the manifest’s words)'));pb.appendChild(el('p',{},r.p||'not stated'));
+  if(r.dated){
+    pb.appendChild(el('h3',{},`Dated units: ${r.u}, ${yr(r.lo)}–${yr(r.hi)}`));
+    const ul=el('ul');r.y.forEach(([y,n])=>{const li=el('li');li.appendChild(lkBtn(yr(y),{f:r.id,y}));li.appendChild(document.createTextNode(`: ${n} unit${n===1?'':'s'}`));
+      if(y>r.h){li.appendChild(document.createTextNode(' '));li.appendChild(el('span',{class:'late'},'after the horizon'))}ul.appendChild(li)});pb.appendChild(ul);
+    const wk=Object.keys(r.wy);if(wk.length){pb.appendChild(el('h3',{},'Years by work (units that name their work)'));const ul2=el('ul');wk.forEach(w=>{const[a,b]=r.wy[w];ul2.appendChild(el('li',{},`${w}: ${a===b?yr(a):yr(a)+'–'+yr(b)}`))});pb.appendChild(ul2)}
+  }else{pb.appendChild(el('h3',{},'Not dated by the manifest'));if(r.o)pb.appendChild(el('p',{},r.o))}
+  pb.appendChild(el('h3',{},`Works (${r.w.length})`));const wl=el('ul');r.w.forEach(w=>wl.appendChild(el('li',{},w)));pb.appendChild(wl);
+  pb.appendChild(el('h3',{},`Sources (${r.s.length})`));const sl=el('ul');
+  r.s.forEach(s=>{const li=el('li');li.appendChild(el('a',{href:'https://www.gutenberg.org/ebooks/'+Number(s.g)},'Project Gutenberg #'+Number(s.g)));
+    li.appendChild(el('br'));li.appendChild(el('span',{class:'st'},`${s.e?'edition: '+s.e:'edition not stated'} · ${s.tr?'translator: '+s.tr:'no translator'} · SHA-256 ${s.sha}`));sl.appendChild(li)});
+  pb.appendChild(sl);
+  pb.appendChild(el('p',{class:'st'},r.id));
+  openPanel();mark();
+}
+
+function showYear(id,y){
+  const r=byId[id];if(!r)return;const v=r.y.find(x=>x[0]===y);if(!v)return;st.sel={id,y};const pb=$('#pb');clearKids(pb);
+  head(pb,`${r.n}, ${yr(y)}`,`horizon ${yr(r.h)}`);
+  const p=el('p');p.appendChild(el('b',{},`${v[1]} unit${v[1]===1?'':'s'}`));p.appendChild(document.createTextNode(` of ${r.u} in this corpus carry the date ${yr(y)}.`));pb.appendChild(p);
+  if(y>r.h)pb.appendChild(el('p',{class:'late'},`After the horizon (${yr(r.h)}): published after the figure's death, as the own-era rule expects.`));
+  const wk=Object.keys(r.wy).filter(w=>r.wy[w][0]<=y&&y<=r.wy[w][1]);
+  if(Object.keys(r.wy).length){pb.appendChild(el('h3',{},'Works whose dated units span this year'));const ul=el('ul');wk.forEach(w=>ul.appendChild(el('li',{},w)));pb.appendChild(ul)}
+  else pb.appendChild(el('p',{class:'st'},'This manifest does not name the work of each unit, so no work is given for a year.'));
+  const back=el('p');back.appendChild(lkBtn(`All of ${r.n}`,{f:r.id}));pb.appendChild(back);
+  const i=r.y.findIndex(x=>x[0]===y),nav=el('p',{class:'st'});
+  if(i>0){nav.appendChild(lkBtn('← '+yr(r.y[i-1][0]),{f:r.id,y:r.y[i-1][0]}))}
+  if(i>0&&i<r.y.length-1)nav.appendChild(document.createTextNode(' · '));
+  if(i<r.y.length-1){nav.appendChild(lkBtn(yr(r.y[i+1][0])+' →',{f:r.id,y:r.y[i+1][0]}))}
+  pb.appendChild(nav);
+  openPanel();mark();
+}
+
+function clearSel(){st.sel=null;const pb=$('#pb');clearKids(pb);HINT.forEach(n=>pb.appendChild(n.cloneNode(true)));$('#panel').classList.remove('on');mark()}
+function openPanel(){$('#panel').classList.add('on')}
+function same(id,y){return st.sel&&st.sel.id===id&&(st.sel.y??null)===(y??null)}
+function pick(id,y){if(id==null)return;if(same(id,y)){clearSel();return}if(y!=null)showYear(id,y);else showFig(id)}
+
+function bind(){
+  const chart=$('#chart');
+  const fromEvent=e=>{const t=e.target.closest('[data-y]')||e.target.closest('[data-f]');if(!t)return null;return[t.dataset.f,t.dataset.y!=null?+t.dataset.y:null]};
+  chart.addEventListener('click',e=>{const h=fromEvent(e);if(h)pick(h[0],h[1])});
+  chart.addEventListener('keydown',e=>{if(e.key==='Enter'){const h=fromEvent(e);if(h){e.preventDefault();pick(h[0],h[1])}}});
+  $('#pb').addEventListener('click',e=>{const b=e.target.closest('button.lk');if(!b)return;const y=b.dataset.y!=null?+b.dataset.y:null;if(y!=null)showYear(b.dataset.f,y);else showFig(b.dataset.f)});
+  $('#px').addEventListener('click',clearSel);
+  $('#ftab tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)pick(tr.dataset.f,null)});
+  $('#ftab tbody').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr');if(tr)pick(tr.dataset.f,null)}});
+  $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;st.on[t]=!st.on[t];b.setAttribute('aria-pressed',st.on[t]);st.draw()});
+  $('#life').addEventListener('change',e=>{st.life=e.target.checked;st.draw()});
+}
+
+fetch('data.json').then(r=>r.json()).then(init).catch(err=>{$('#figsum').textContent='Could not load the data: '+err.message});
+}
+</script>
+</body>
+</html>

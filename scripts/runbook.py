@@ -8,8 +8,8 @@
 It never fixes, never re-pins, never commits (Decisions O48). Each step calls an existing script
 as a subprocess (`sys.executable -m scripts.<name>`) and reads that script's own output and exit
 code; nothing they do is re-implemented here. `build` recompiles every built figure, not only
-this one, because lineages are shared (O45), and checks the senses map and the bibliography
-after the tree changes.
+this one, because lineages are shared (O45), and checks the senses map, the bibliography and the
+works map after the tree changes.
 Its one check of its own, name stems (item 5), has no script: it calls the Oracle's
 identity_stems and the BM25 analyser directly.
 
@@ -21,6 +21,7 @@ TEST-ONLY switches, set only in the selftest's subprocess environment, never in 
     RUNBOOK_COMPILE_ONLY=<id>   item 3 compiles only <id> (shows why compile-all exists)
     RUNBOOK_SKIP_MAP=1          item 6 skips regenerating the senses map
     RUNBOOK_SKIP_BIB=1          item 6b skips regenerating the bibliography
+    RUNBOOK_SKIP_WORKS=1        item 6c skips regenerating the works map
 """
 
 import argparse
@@ -195,6 +196,21 @@ def bibliography() -> str:
     return "regenerated, current"
 
 
+def works_map() -> str:
+    """Item 6c: regenerate the works map, then --check (current) and --selftest (PASSED)."""
+    if not os.environ.get("RUNBOOK_SKIP_WORKS"):
+        proc = run("works_map")
+        if proc.returncode != 0:
+            raise Stop(f"works_map: {output(proc)}")
+    proc = run("works_map", "--check")
+    if proc.returncode != 0:
+        raise Stop(f"works_map --check: {output(proc)}")
+    proc = run("works_map", "--selftest")
+    if proc.returncode != 0 or "SELFTEST PASSED" not in proc.stdout:
+        raise Stop(f"works_map --selftest: {output(proc).splitlines()[-1]}")
+    return "regenerated, current, selftest PASSED"
+
+
 def gate() -> str:
     """Item 7: horizon_gate --all, 0 hits and 0 block hits; hits printed as the gate gives them.
     Hits are design-chat work (a sense, a re-term, a spelling; O14, O18), never fixed here.
@@ -246,7 +262,8 @@ def summary(figure_id, figures) -> str:
 
 def build(figure_id) -> int:
     """Items 1–9 (steps 9–10), stopping at the first failure."""
-    for switch in ("RUNBOOK_COMPILE_ONLY", "RUNBOOK_SKIP_MAP", "RUNBOOK_SKIP_BIB"):
+    for switch in ("RUNBOOK_COMPILE_ONLY", "RUNBOOK_SKIP_MAP", "RUNBOOK_SKIP_BIB",
+                   "RUNBOOK_SKIP_WORKS"):
         if os.environ.get(switch):
             print(f"!!! TEST-ONLY SWITCH SET: {switch}={os.environ[switch]} — not a real build",
                   flush=True)
@@ -259,6 +276,7 @@ def build(figure_id) -> int:
         item(5, "name stems", check_name_stems)
         item(6, "senses map", senses_map)
         item("6b", "bibliography", bibliography)
+        item("6c", "works map", works_map)
         item(7, "gate", gate)
         item(8, "pins", pins)
         item(9, "summary", summary, figure_id, figures)
@@ -406,18 +424,18 @@ def _expected_excepted(copy) -> int:
 
 
 def selftest() -> int:
-    """Cases (a)–(h), (h2), (h3) and (i), each on its own temporary copy, never on the
+    """Cases (a)–(h), (h2), (h3), (i) and (j), each on its own temporary copy, never on the
     repository."""
     failures = 0
     unset = {"OPENAI_API_KEY": "", "RUNBOOK_COMPILE_ONLY": None, "RUNBOOK_SKIP_MAP": None,
-             "RUNBOOK_SKIP_BIB": None}
+             "RUNBOOK_SKIP_BIB": None, "RUNBOOK_SKIP_WORKS": None}
 
     print("(a) build on an already-built figure (aristotle) in a clean copy", flush=True)
     with tempfile.TemporaryDirectory() as tmp:
         copy = _copy(tmp)
         before = _tracked(copy)
         code, lines = _stage(copy, ["aristotle", "build"], unset)
-        oks = [_line(lines, n) for n in (1, 2, 3, 4, 5, 6, "6b", 7, 8, 9)]
+        oks = [_line(lines, n) for n in (1, 2, 3, 4, 5, 6, "6b", "6c", 7, 8, 9)]
         failures += _case("every item ok", code == 0 and all(": ok" in ln for ln in oks), lines)
         excepted = _expected_excepted(copy)
         failures += _case(f"item 7 shows {excepted} excepted (gate_exceptions.json, O54)",
@@ -552,6 +570,20 @@ def selftest() -> int:
         failures += _case("item 6b STOPs, --check names the first differing line (test switch)",
                           bool(_loud(lines)) and "STOP" in six_b and "STALE" in six_b
                           and " line " in six_b and "differs" in six_b, [_loud(lines), six_b])
+
+    print("(j) a Manifest's period changed, the works map not regenerated", flush=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = _copy(tmp)
+        path = copy / "corpora" / "plato" / "manifest.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest["period"] += " (selftest)"
+        path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        code, lines = _stage(copy, ["aristotle", "build"], {**unset, "RUNBOOK_SKIP_WORKS": "1"},
+                             until=7)
+        six_c = _line(lines, "6c")
+        failures += _case("item 6c STOPs, --check STALE (test switch, loud line)",
+                          bool(_loud(lines)) and "STOP" in six_c and "STALE" in six_c,
+                          [_loud(lines), six_c])
 
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
