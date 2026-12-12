@@ -19,7 +19,7 @@ from corpus_kit.spans import nc
 BASE = Path(__file__).resolve().parent
 # Owner-accepted Stage 1 inputs. The config is deliberately NOT pinned.
 STAGE1_PINS = {
-    'manifest.json': 'dcb019db30b510b779d07eb5f28f4e5429d636412410c8ef9936d27f41272439',
+    'manifest.json': 'a724334a1936188df8c77e4d127e78f05580cc9bbe9552e0d8d06d258a025eea',
     'data/strip_report.json': '8cb0096538b3c65a88fe10623e5210795c7a58de0ce378536e376fcca4fa642e',
     'data/strip_ledger.json': '196da7fce5a6098ac0452ba1acff5cfe27e915083a6f549a412014e20ac59011',
 }
