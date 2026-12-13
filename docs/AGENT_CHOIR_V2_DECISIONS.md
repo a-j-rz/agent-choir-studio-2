@@ -3883,6 +3883,49 @@ clones.
   `chunk.py` does not share with the build; `leak_guard` fed paragraph by paragraph; the `date_label` check
   Kant's and Nietzsche's recipes lack.
 
+- **O74 — The roster of twenty-four, live: cast steering's checkpoint met.** **RECORDED 2026-12-13.** Eight
+  questions from a fresh Gemini chat with no project context. It was told to spread them across areas of life
+  and to avoid the themes of the 24 questions already run. The owner sealed the set
+  (`heldout/questions_9_roster24.txt`, `0c3c74f4…`). Each was run once by Claude Code with `--scripted-answers`
+  at `c89aeb0`: `20261213T202306Z-3915`, `…203021Z-46b1`, `…203732Z-2a2b`, `…204533Z-4671`, `…205254Z-88da`,
+  `…210025Z-926a`, `…210802Z-bb62`, `…211456Z-b3b9`; 516 calls, about $0.336. *Offline first:* `--prepare`
+  built vector caches for 15 figures, figures 10 to 24, none of which had one. `--check` loads every
+  figure without building, so it could not pass, and no live deliberation could start, from the day figure 10
+  joined the roster: these are the first live runs in which figures 10 to 24 could be cast.
+  *Routing:* all eight token-ring (scores 5 to 10). *The cast moved with the question:* 16 of 24 figures cast at
+  least once, no two casts the same, the most-cast Hume and Nietzsche at 4 of 8. Eight figures were never cast:
+  Darwin, Confucius, Austen, Marx, Marcus Aurelius, Machiavelli, Descartes and Shakespeare. The near-miss rationales name what each figure's
+  returned passages hold (Hobbes on pardoning injury, Douglass on the Freedmen's Bank, Nietzsche on resentment):
+  O40's corpus search, live at full roster. No `would_reject`, `gate_not_applied` or `no_viable_panel`. *Round
+  1:* all 32 turns grounded, each citing passages. *Outcomes:* seven complete, with dispositions
+  `recommended_conclusion` ×5 and `balanced_split` ×2, Groundedness 0.58 to 0.86, and the Detective's hard
+  findings 4 (ecosystem against poverty), 1 (dual-use science) and 0 elsewhere. One run failed at the Editor
+  (`3915`, check 3): it listed Smith's evidence ids with one id that Smith never cited (`as-tms-p2-s2-c1-005`
+  for `as-tms-p2-s1-c4-002`). The check is seen firing live; the run was not re-run; carried to the Editor's
+  next revision (M9). *Claude's predictions,* sealed before the questions existed (`eac991d9…`, salt
+  `073c9724bc477408e5fa651442ebcef6`): 6 of 6 held. At least 14 figures cast (16); none in more than 5 runs
+  (4); at least 2 of the final four cast (James 3, Franklin 1, Hobbes 1); at least 3 figures never rated
+  strong on any dimension (Austen, Marcus, Descartes: exactly 3); at least 6 token-ring (8); figures rated
+  strong grounding at least 90% of their round-1 turns (100%). The bands were wide; P5 and P6 restated history.
+  *Phase 9's checkpoint:* its trace evidence (the selected four differ by question, with near-miss rationale
+  that holds up) is shown. Phase 9 stays open for the Persona Dossiers (O75).
+
+- **O75 — Persona Dossiers: the generation method and the regeneration policy (E1's OPEN items).**
+  **RESOLVED 2026-12-13, as design (owner where marked); nothing built.** *Why:* every figure runs on the
+  shared stand-in (K2); the rings converge in frame (L10). *The trap:* a dossier writer knows the figure's
+  reputation, and an unchecked dossier injects it on every call. *Decided:* the writer works blind, on
+  anonymised passages, and every claim cites the figure's own passage ids (owner). The writer is a stronger
+  model than Luna (owner): `gpt-6.2-sol` (H3, re-checked 2026-12-13, $2/$10 per 1M tokens). If the pilot's
+  unsupported share is high, the same frozen sample goes to `gpt-6.2-astra`, one variable at a time (H1). A
+  blind verifier from another family (Claude) checks each claim against its passages, scores sealed; failing
+  claims are cut, never rewritten; the owner reads the pilot three (owner). Before dossiers enter live runs, an
+  A/B on frozen questions: the stand-in alone against the stand-in plus the dossier, on voice convergence,
+  Groundedness and the Detective; adopt unless grounding drops (owner). A pilot of three figures of different
+  shapes (Marcus, Plato, Douglass), then the other 21. A dossier is pinned to its corpus's chunk hash and goes
+  stale only when the corpus changes. *Rejected:* the writer told who it is; Claude writing them; Luna as the
+  writer (owner); the owner reading all 24; adopting without an A/B; regenerating on every prompt change.
+  Design record: `claude/dossier-design.md` (project).
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)

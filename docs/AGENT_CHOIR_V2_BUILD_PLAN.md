@@ -1149,7 +1149,9 @@ Figure 23, Benjamin Franklin (O71): the *Autobiography* and the 1806 *Complete W
 words; horizon 1790; closed after four failed verification rounds, with a Manifest caveat (owner). Figure 24,
 William James (O72): six books, 2,555 chunks at 340 words; horizon 1910, `global-modern` (owner). No figure
 passed a verification round; the stop rule closed each (O73). All twenty-four figures are built; Phase 9's
-trace evidence (runs whose selected four differ by question) is not yet claimed here.
+trace evidence, runs whose selected four differ by question, is shown by eight live runs on the full roster
+(O74): 16 figures cast, no two casts alike, the near-miss rationales naming each figure's returned passages.
+Phase 9 stays open for the Persona Dossiers, designed (O75) and not yet built.
 
 **Phase 10 — The deliberation view** (owner, 2026-12-11). *A plan, not a result.* A browser view
 of one run, rendered from its trace by code with no model call, built once the roster of
