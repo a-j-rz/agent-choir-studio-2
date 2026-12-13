@@ -95,6 +95,11 @@ flowchart TD
   shape tests of its own over every paragraph, and the printed heading's words for every unit title.
   New recipes carry one from their first build, and every verifier aims at least one mutation at an
   input a guard takes from an earlier stage (O68). The eighteen earlier recipes are not retrofitted.
+- **A verifier can always aim one input further back; the stop rule ends the loop** (O73). In the final
+  four no figure passed a verification round, the third statement notwithstanding: each fresh verifier
+  found a guard whose expectation the build also read, one stage earlier than the last. The three-round
+  stop, with the owner ruling a fix proved by mutation, is what closed every part A; a figure closed that
+  way says so in its Manifest when its last fixes changed kept text (Franklin).
 - **The gate runs over every built figure** (`--all`, from the roster), because lineages are shared
   and a term added for one figure can collide with another figure's own words.
 - **The window report reads the sources,** not the compiled file, and shows the figure's boundary

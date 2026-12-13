@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-william_james-2, label \"Reality\", 2026-12-13T19:23:09.536Z, prompt sha256 3280fdd0ef61bc5e656adf0107ca600dcdc72cce2adcff8d3260f483bbd1eaa9",
+  "questions": [
+    "How can I tell whether the life I’m building reflects what I truly value or merely the expectations I’ve absorbed?",
+    "In a world shaped by algorithms and synthetic media, how should we decide what counts as reliable evidence of reality?",
+    "When people experience the same events so differently, what makes a shared reality possible? "
+  ]
+}

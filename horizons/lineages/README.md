@@ -762,6 +762,82 @@ questions are on climate ethics and one on personal grief.
   community adaptation, vulnerable communities.
 - **Grief support, unmapped:** grief counselor, support group, the therapeutic "container".
 
+## Niccolò Machiavelli's gate, window and probe (figure 21; Decisions O69)
+
+**Gate:** 12 hits on his 2,138 chunks and 1 own-era block hit. "Law of nations" (*Discourses* II.28, III.1;
+×3) is his own concept, so the lineage splits (rule 19): `war_and_security.envoys`, `european-early-modern`,
+c. 1517, dated by the *Discourses*, takes the term; `law_of_nations` (Grotius, 1625) follows it. Nine are
+gate exceptions (rule 17), his translators' ordinary words: "refugees" ×3, "citizens assembled" ×3, "sovereign
+state", "civil liberty", and the crusaders' "red cross". The block hit was "dividends" in the
+`trading_shares.mill_shares` summary; it now reads "… sell them freely, and divide its profits among themselves."
+
+**Window** (confirmed by the design chat under O65's delegation): 122 senses available, 91 edges, via
+`european-early-modern`. **Misfit:** `drugs_for_the_mind.chemical` (1527) falls in the year of his death.
+**Gap:** Roman *ius gentium* has no `greco-roman` sense.
+
+**Probe** (`traces/20261213T191835Z-08fe`; questions `traces/20261213T191820Z-f0c6`): strata Florence (Italy)
+-- History; Livy. Ab urbe condita; Rome -- Historiography. 17 terms: 12 unmapped, 1 near, 4 mapped beyond, none
+his own.
+
+- **Emergency powers and their limits, unmapped:** proportionality (×2), oversight, "blank cheque", political
+  culture.
+- **The modern state, unmapped:** modern states (×2), mass electorates.
+- **Also unmapped:** Renaissance (as a period name), public memory, historical scholarship, mentor.
+
+## Thomas Hobbes's gate, window and probe (figure 22; Decisions O70)
+
+**Gate:** 6 hits on his 2,554 chunks, 0 own-era block hits. "Liberty of conscience" (×5, from the 1647 preface
+to *De Cive* on) is his concept, so the lineage splits (rule 19): `rights.liberty_of_conscience`,
+`european-early-modern`, 1647, takes the term; `natural_rights` (Locke, 1689) keeps its place. One exception:
+"civil liberty" (*De Cive* IX), the subject's freedom under law.
+
+**Window** (confirmed): 153 senses available, 101 edges. **Misfit:** `tourism.grand_tour` (1670), though he
+made the tour from 1610.
+
+**Probe** (`traces/20261213T192032Z-39a9`; question `traces/20261213T192024Z-4949`): one stratum,
+Philosophy, English, a shortfall of 2; one question, on career and personal fulfilment. 10 terms: 8 unmapped,
+1 near, 1 mapped beyond (caregiving), none his own. Unmapped: career success, career change, personal
+fulfilment, work–life boundaries, trade-offs, agency, "maximize".
+
+## Benjamin Franklin's gate, window and probe (figure 23; Decisions O71)
+
+**Gate:** 6 hits on his 1,678 chunks, 0 own-era block hits, all gate exceptions (rule 17): "friendly visit(s)"
+×2, "public library" ×2 (his subscription library; the sense is the free national library of 1793),
+"reasonable accommodations" (terms between parties), "wall of separation" (fresh and salt water in a river).
+
+**Window** (confirmed): 195 senses available, 108 edges, via `european-modern`. **Gap:** a subscription or
+public library before 1793.
+
+**Probe** (`traces/20261213T192119Z-311f`; questions `traces/20261213T192108Z-379a`): strata Conduct of life;
+Physics; United States -- History. 66 terms: 42 unmapped, 14 near, 8 mapped beyond, 2 mapped his own.
+
+- **"Energy" mapped his own twice,** by stem to `energy.energeia` (activity, after Aristotle); the answers meant
+  the physical quantity, whose sense (`energy.physical`, 1807) holds only multi-word terms. A match across
+  senses, not his concept.
+- **No sense for electricity as natural philosophy,** his own subject; the tree has only the supply (1882),
+  the grid and the telegraph.
+- **The electricity system and clean energy, unmapped:** solar cells, wind turbines, heat pumps, batteries,
+  grids, storage, outages, nuclear power, life-cycle assessment, a just transition, rooftop solar.
+- **Immigration control, unmapped:** quotas, detention, assimilation; also Indigenous peoples, solidarity.
+
+## William James's gate, window and probe (figure 24; Decisions O72)
+
+**Gate:** 6 hits on his 2,555 chunks and 1 own-era block hit. "Stock market" (*Briefer Course* XVI) moves the
+term from `trading_shares.modern_markets` (1920) to `joint_stock` (1602) (rule 19). "Broadcast" (×2) and
+"environmental" collide only by stem: "broadcasting" and "environmentalism" are spelled
+(O18); the first also clears the block hit, "broadcast" in the `recorded_culture` summary. Two exceptions:
+"careful work", and the Latin "visa" (*audita et visa*).
+
+**Window** (confirmed): 301 senses available, 127 edges, via `global-modern`. **Misfits:** his edges
+`attention.psychological` and `habit.nervous` are dated by the *Principles* (1890), which is not in his
+corpus; `recorded_sound_and_image.recorded_culture` (1895) runs from cinema to "podcast" and "playlist" under
+the label "Recorded and digital media": a sense to split.
+
+**Probe** (`traces/20261213T192319Z-7d50`; questions `traces/20261213T192307Z-161a`): strata Pragmatism;
+Reality; Truth. 11 terms: 9 unmapped, 2 near ("shared reality", by stem on "shares"), none beyond,
+none his own. Unmapped: reconstructive memory (×2; Bartlett, 1932), the "view from nowhere" (1986),
+trade-offs, principled pragmatism.
+
 ## Class round 4 (Decisions O55)
 
 Five lineages for the missing subjects the probes of figures 9–12 measured (`testing_claims`,

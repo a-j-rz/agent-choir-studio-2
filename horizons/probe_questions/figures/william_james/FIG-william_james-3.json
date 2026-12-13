@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-william_james-3, label \"Truth\", 2026-12-13T19:23:11.215Z, prompt sha256 f9dee27bae4558212baa69660ac6c6bcfda7fd685651216ca72aa6b2b516de37",
+  "questions": [
+    "How can I tell whether a belief that comforts me is also true?",
+    "What responsibilities do journalists and technology companies have when falsehoods spread faster than corrections?",
+    "When people remember the same event differently, how should a society decide what counts as the truth?"
+  ]
+}

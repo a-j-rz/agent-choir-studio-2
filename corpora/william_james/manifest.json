@@ -1,0 +1,846 @@
+{
+  "schema_version": 1,
+  "figure_id": "william_james",
+  "author": "William James",
+  "included_works": [
+    "Psychology: Briefer Course (1892): the Preface, Chapters I-XXVI and the Epilogue",
+    "The Will to Believe, and Other Essays in Popular Philosophy (1897): the Preface and the ten essays, each dated by its first printing where the book's note gives it (1880-1896)",
+    "The Varieties of Religious Experience (1902): the Preface, the twenty Gifford Lectures (printed in fifteen divisions) and the Postscript; the impression of 1917",
+    "Pragmatism: A New Name for Some Old Ways of Thinking (1907): the Preface and Lectures I-VIII",
+    "A Pluralistic Universe (1909): Lectures I-VIII, and Appendices A-C, his reprinted articles (A and B 1905)",
+    "The Meaning of Truth: A Sequel to \"Pragmatism\" (1909): the Preface and Chapters I-XV, each dated by its first printing where its note gives it (1885-1909)"
+  ],
+  "period": "Works of 1892–1909, gathering essays and articles first printed from 1880",
+  "genre": "Psychology and philosophy: a textbook, essays and addresses, lectures and replies to critics",
+  "audience_context": "Books he published: a college textbook of psychology; essays and addresses given to student clubs and learned societies; two series of public lectures (Edinburgh, Boston and New York) and the Hibbert Lectures; and a volume of articles and replies on the theory of truth.",
+  "authorship_status": "His own English. Excluded as not his: every title page, imprint, contents list, index, transcriber's note, producer's line and publisher's list; the producer's page markers, bold marks and figure placeholders. Excluded by rule though his: every note, the notes he printed after chapters included; dedications and an address, carried in unit titles; tables and lists of numbers; figures and their captions. Words in square brackets are kept as printed and not attributed.",
+  "prompt_edition": "in the original English",
+  "reading_rule": "Your works here are in your own English: Psychology: Briefer Course (1892), your condensation of The Principles of Psychology (1890), which is not here; The Will to Believe (1897); The Varieties of Religious Experience (1902); Pragmatism (1907); A Pluralistic Universe and The Meaning of Truth (1909). The Varieties quotes many first-hand accounts of religious experience, and other books quote other writers at length: those words are theirs, not yours. Your views moved across these books; where passages from different years disagree, say so and name the year of each, and do not settle it by preferring the later one. Name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation; James wrote in English.",
+    "print_edition": [
+      {
+        "gutenberg_number": 55262,
+        "work": "Psychology: Briefer Course",
+        "edition": "Psychology: Briefer Course; title page: London, Macmillan and Co., 1892; copyright 1892 by Henry Holt & Co."
+      },
+      {
+        "gutenberg_number": 26659,
+        "work": "The Will to Believe",
+        "edition": "The Will to Believe, and Other Essays in Popular Philosophy; title page: Longmans, Green, and Co., New York, London, Bombay and Calcutta, \"New Impression\", 1912 (first edition February 1897)"
+      },
+      {
+        "gutenberg_number": 621,
+        "work": "The Varieties of Religious Experience",
+        "edition": "The Varieties of Religious Experience: A Study in Human Nature; title page: Longmans, Green, and Co., New York, London, Bombay, Calcutta, and Madras, 1917 (an impression of the 1902 text)"
+      },
+      {
+        "gutenberg_number": 5116,
+        "work": "Pragmatism",
+        "edition": "Pragmatism: A New Name for Some Old Ways of Thinking; the file prints no imprint; the preface is dated April 1907"
+      },
+      {
+        "gutenberg_number": 11984,
+        "work": "A Pluralistic Universe",
+        "edition": "A Pluralistic Universe: Hibbert Lectures at Manchester College on the Present Situation in Philosophy; title page dated 1909, no publisher printed"
+      },
+      {
+        "gutenberg_number": 5117,
+        "work": "The Meaning of Truth",
+        "edition": "The Meaning of Truth: A Sequel to 'Pragmatism'; the file prints no imprint; the preface is dated August 1909"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/55262/pg55262.txt",
+      "gutenberg_number": 55262,
+      "edition": "Psychology: Briefer Course; title page: London, Macmillan and Co., 1892; copyright 1892 by Henry Holt & Co.",
+      "sha256": "b8fcbabbb4267ee1a6ac4884be92c07b29499ceb9043f55ab653b3e075615e48",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/william_james/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/26659/pg26659.txt",
+      "gutenberg_number": 26659,
+      "edition": "The Will to Believe, and Other Essays in Popular Philosophy; title page: Longmans, Green, and Co., New York, London, Bombay and Calcutta, \"New Impression\", 1912 (first edition February 1897)",
+      "sha256": "21b785e714b14c53cfd41fbe3c02186fcd8520d65c7b35f9a467a0abacd852f5",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/william_james/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/621/pg621.txt",
+      "gutenberg_number": 621,
+      "edition": "The Varieties of Religious Experience: A Study in Human Nature; title page: Longmans, Green, and Co., New York, London, Bombay, Calcutta, and Madras, 1917 (an impression of the 1902 text)",
+      "sha256": "bcfadbaeb796fdd8a721909409d27e42a81a9beed814b60d708a9f4559712bf2",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/william_james/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/5116/pg5116.txt",
+      "gutenberg_number": 5116,
+      "edition": "Pragmatism: A New Name for Some Old Ways of Thinking; the file prints no imprint; the preface is dated April 1907",
+      "sha256": "92c8654ebc3052887740ab0ce8cd953456f63ba3f7749d31377488d807765db6",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/william_james/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/11984/pg11984.txt",
+      "gutenberg_number": 11984,
+      "edition": "A Pluralistic Universe: Hibbert Lectures at Manchester College on the Present Situation in Philosophy; title page dated 1909, no publisher printed",
+      "sha256": "79d6bf5e69429694a9396405fe5ae9ef51edc3eeb94d9106a84a49d423c5b677",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/william_james/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/5117/pg5117.txt",
+      "gutenberg_number": 5117,
+      "edition": "The Meaning of Truth: A Sequel to 'Pragmatism'; the file prints no imprint; the preface is dated August 1909",
+      "sha256": "1f7b70fa18397efed9fafc6a138348589ec7eab134d954318dcb656e62eb2898",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/william_james/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication (rule 13): a book's units take its year; an essay, chapter or appendix first printed elsewhere takes the year its book's note gives; where no note gives a printing, the book's year, PENDING; a unit gathering pieces of several years takes the year all its words were in print, PENDING. Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "wj-pbc-preface",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c01",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c02",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c03",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c04",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c05",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c06",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c07",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c08",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c09",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c10",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c11",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c12",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c13",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c14",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c15",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c16",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c17",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c18",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c19",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c20",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c21",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c22",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c23",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c24",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c25",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-c26",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-pbc-epilogue",
+        "date": "1892",
+        "date_precision": "year",
+        "date_label": "1892",
+        "basis": "First published 1892 (New York, Henry Holt; London, Macmillan), his abridgement of The Principles of Psychology (1890)."
+      },
+      {
+        "unit_id": "wj-wtb-preface",
+        "date": "1897",
+        "date_precision": "year",
+        "date_label": "1897",
+        "basis": "Dated December 1896; first published with the book, February 1897 (this text the New Impression of 1912)."
+      },
+      {
+        "unit_id": "wj-wtb-e01",
+        "date": "1896",
+        "date_precision": "year",
+        "date_label": "1896",
+        "basis": "An address to the Philosophical Clubs of Yale and Brown; first printed in the New World, June 1896 (the essay's note); collected 1897."
+      },
+      {
+        "unit_id": "wj-wtb-e02",
+        "date": "1895",
+        "date_precision": "year",
+        "date_label": "1895",
+        "basis": "An address to the Harvard Young Men's Christian Association; first printed in the International Journal of Ethics, October 1895 (the essay's note); collected 1897."
+      },
+      {
+        "unit_id": "wj-wtb-e03",
+        "date": "1882",
+        "date_precision": "year",
+        "date_label": "1882",
+        "basis": "Pieces of two printings (the essay's note): to its page 75, extracts from an article in Mind, July 1879; thereafter an address of 1880 printed in the Princeton Review, July 1882; dated 1882, the year all its words were in print (PENDING); collected 1897."
+      },
+      {
+        "unit_id": "wj-wtb-e04",
+        "date": "1881",
+        "date_precision": "year",
+        "date_label": "1881",
+        "basis": "An address to the Unitarian Ministers' Institute, Princeton, Mass., 1881; first printed in the Unitarian Review, October 1881 (the essay's note); collected 1897."
+      },
+      {
+        "unit_id": "wj-wtb-e05",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "An address to the Harvard Divinity Students; first printed in the Unitarian Review, September 1884 (the essay's note); collected 1897."
+      },
+      {
+        "unit_id": "wj-wtb-e06",
+        "date": "1891",
+        "date_precision": "year",
+        "date_label": "1891",
+        "basis": "An address to the Yale Philosophical Club; first printed in the International Journal of Ethics, April 1891 (the essay's note); collected 1897."
+      },
+      {
+        "unit_id": "wj-wtb-e07",
+        "date": "1880",
+        "date_precision": "year",
+        "date_label": "1880",
+        "basis": "A lecture before the Harvard Natural History Society; first printed in the Atlantic Monthly, October 1880 (the essay's note); collected 1897."
+      },
+      {
+        "unit_id": "wj-wtb-e08",
+        "date": "1897",
+        "date_precision": "year",
+        "date_label": "1897",
+        "basis": "No note gives a first printing; dated 1897, the book's first edition (PENDING)."
+      },
+      {
+        "unit_id": "wj-wtb-e09",
+        "date": "1882",
+        "date_precision": "year",
+        "date_label": "1882",
+        "basis": "Reprinted from Mind, April 1882 (the essay's note); collected 1897."
+      },
+      {
+        "unit_id": "wj-wtb-e10",
+        "date": "1896",
+        "date_precision": "year",
+        "date_label": "1896",
+        "basis": "Pieces of three printings (the essay's note): Scribner's Magazine, March 1890; the Forum, July 1892; the President's Address to the Society for Psychical Research, Proceedings, June 1896; dated 1896, the year all its words were in print (PENDING); collected 1897."
+      },
+      {
+        "unit_id": "wj-vre-preface",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "Dated March 1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l01",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l02",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l03",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l04-05",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l06-07",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l08",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l09",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l10",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l11-13",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l14-15",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l16-17",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l18",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l19",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-l20",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-vre-postscript",
+        "date": "1902",
+        "date_precision": "year",
+        "date_label": "1902",
+        "basis": "The Gifford Lectures on Natural Religion, Edinburgh, 1901-1902; first published 1902 (this text the impression of 1917)."
+      },
+      {
+        "unit_id": "wj-prag-preface",
+        "date": "1907",
+        "date_precision": "year",
+        "date_label": "1907",
+        "basis": "Dated April 1907; first published 1907."
+      },
+      {
+        "unit_id": "wj-prag-l01",
+        "date": "1907",
+        "date_precision": "year",
+        "date_label": "1907",
+        "basis": "Lectures at the Lowell Institute, Boston, November-December 1906, and Columbia University, January 1907; first published 1907."
+      },
+      {
+        "unit_id": "wj-prag-l02",
+        "date": "1907",
+        "date_precision": "year",
+        "date_label": "1907",
+        "basis": "Lectures at the Lowell Institute, Boston, November-December 1906, and Columbia University, January 1907; first published 1907."
+      },
+      {
+        "unit_id": "wj-prag-l03",
+        "date": "1907",
+        "date_precision": "year",
+        "date_label": "1907",
+        "basis": "Lectures at the Lowell Institute, Boston, November-December 1906, and Columbia University, January 1907; first published 1907."
+      },
+      {
+        "unit_id": "wj-prag-l04",
+        "date": "1907",
+        "date_precision": "year",
+        "date_label": "1907",
+        "basis": "Lectures at the Lowell Institute, Boston, November-December 1906, and Columbia University, January 1907; first published 1907."
+      },
+      {
+        "unit_id": "wj-prag-l05",
+        "date": "1907",
+        "date_precision": "year",
+        "date_label": "1907",
+        "basis": "Lectures at the Lowell Institute, Boston, November-December 1906, and Columbia University, January 1907; first published 1907."
+      },
+      {
+        "unit_id": "wj-prag-l06",
+        "date": "1907",
+        "date_precision": "year",
+        "date_label": "1907",
+        "basis": "Lectures at the Lowell Institute, Boston, November-December 1906, and Columbia University, January 1907; first published 1907."
+      },
+      {
+        "unit_id": "wj-prag-l07",
+        "date": "1907",
+        "date_precision": "year",
+        "date_label": "1907",
+        "basis": "Lectures at the Lowell Institute, Boston, November-December 1906, and Columbia University, January 1907; first published 1907."
+      },
+      {
+        "unit_id": "wj-prag-l08",
+        "date": "1907",
+        "date_precision": "year",
+        "date_label": "1907",
+        "basis": "Lectures at the Lowell Institute, Boston, November-December 1906, and Columbia University, January 1907; first published 1907."
+      },
+      {
+        "unit_id": "wj-pu-l01",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "The Hibbert Lectures at Manchester College; first published 1909."
+      },
+      {
+        "unit_id": "wj-pu-l02",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "The Hibbert Lectures at Manchester College; first published 1909."
+      },
+      {
+        "unit_id": "wj-pu-l03",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "The Hibbert Lectures at Manchester College; first published 1909."
+      },
+      {
+        "unit_id": "wj-pu-l04",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "The Hibbert Lectures at Manchester College; first published 1909."
+      },
+      {
+        "unit_id": "wj-pu-l05",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "The Hibbert Lectures at Manchester College; first published 1909."
+      },
+      {
+        "unit_id": "wj-pu-l06",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "The Hibbert Lectures at Manchester College; first published 1909."
+      },
+      {
+        "unit_id": "wj-pu-l07",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "The Hibbert Lectures at Manchester College; first published 1909."
+      },
+      {
+        "unit_id": "wj-pu-l08",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "The Hibbert Lectures at Manchester College; first published 1909."
+      },
+      {
+        "unit_id": "wj-pu-appa",
+        "date": "1905",
+        "date_precision": "year",
+        "date_label": "1905",
+        "basis": "Reprinted from the Journal of Philosophy, Psychology, and Scientific Methods, vol. ii, 1905 (the appendix's note); collected 1909."
+      },
+      {
+        "unit_id": "wj-pu-appb",
+        "date": "1905",
+        "date_precision": "year",
+        "date_label": "1905",
+        "basis": "His President's Address before the American Psychological Association, December 1904; reprinted from the Psychological Review, vol. xii, 1905 (the appendix's note); collected 1909."
+      },
+      {
+        "unit_id": "wj-pu-appc",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "No note gives a first printing; dated 1909, the book's year (PENDING)."
+      },
+      {
+        "unit_id": "wj-mt-preface",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "Dated August 1909; first published 1909."
+      },
+      {
+        "unit_id": "wj-mt-c01",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Read before the Aristotelian Society, December 1884; first published in Mind, vol. x (1885) (the chapter's note); collected 1909."
+      },
+      {
+        "unit_id": "wj-mt-c02",
+        "date": "1895",
+        "date_precision": "year",
+        "date_label": "1895",
+        "basis": "From a presidential address before the American Psychological Association; first printed in the Psychological Review, vol. ii (1895) (the chapter's note); collected 1909."
+      },
+      {
+        "unit_id": "wj-mt-c03",
+        "date": "1904",
+        "date_precision": "year",
+        "date_label": "1904",
+        "basis": "Reprinted from Mind, vol. xiii, N. S. (October 1904), with interpolations from a later article in Mind, vol. xiv (the chapter's note); dated 1904 (PENDING: the year of vol. xiv is not given); collected 1909."
+      },
+      {
+        "unit_id": "wj-mt-c04",
+        "date": "1904",
+        "date_precision": "year",
+        "date_label": "1904",
+        "basis": "Extract from \"A World of Pure Experience,\" Journal of Philosophy, September 29, 1904 (the chapter's note); collected 1909."
+      },
+      {
+        "unit_id": "wj-mt-c05",
+        "date": "1905",
+        "date_precision": "year",
+        "date_label": "1905",
+        "basis": "Reprinted from the Journal of Philosophy, Psychology and Scientific Methods, March 2, 1905 (the chapter's note); collected 1909."
+      },
+      {
+        "unit_id": "wj-mt-c06",
+        "date": "1907",
+        "date_precision": "year",
+        "date_label": "1907",
+        "basis": "Reprinted from the Journal of Philosophy, July 18, 1907 (the chapter's note); collected 1909."
+      },
+      {
+        "unit_id": "wj-mt-c07",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "Section I reprinted from the Journal of Philosophy, August 15, 1907; section II written March 1909 (the chapter's notes); dated 1909, the year all its words were in print (PENDING)."
+      },
+      {
+        "unit_id": "wj-mt-c08",
+        "date": "1908",
+        "date_precision": "year",
+        "date_label": "1908",
+        "basis": "Reprinted from the Philosophical Review, January 1908 (the chapter's note); collected 1909."
+      },
+      {
+        "unit_id": "wj-mt-c09",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "Remarks at the American Philosophical Association, Cornell University, December 1907 (the chapter's note gives no printing); dated 1909, the book's year (PENDING)."
+      },
+      {
+        "unit_id": "wj-mt-c10",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First printed as \"Truth versus Truthfulness\" in the Journal of Philosophy (the chapter's note gives no year); dated 1909, the book's year (PENDING)."
+      },
+      {
+        "unit_id": "wj-mt-c11",
+        "date": "1906",
+        "date_precision": "year",
+        "date_label": "1906",
+        "basis": "Reprinted from the Journal of Philosophy, 1906 (the chapter's note); collected 1909."
+      },
+      {
+        "unit_id": "wj-mt-c12",
+        "date": "1908",
+        "date_precision": "year",
+        "date_label": "1908",
+        "basis": "Reprinted from the Journal of Philosophy, December 3, 1908 (the chapter's note); collected 1909."
+      },
+      {
+        "unit_id": "wj-mt-c13",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "No note gives a first printing; dated 1909, the book's year (PENDING)."
+      },
+      {
+        "unit_id": "wj-mt-c14",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "No note gives the chapter's first printing; dated 1909, the book's year (PENDING)."
+      },
+      {
+        "unit_id": "wj-mt-c15",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "No note gives a first printing (written after the proofs of the rest); dated 1909, the book's year (PENDING)."
+      }
+    ]
+  },
+  "locators": "<Work> (<year>), <division>. Divisions: Psychology: Briefer Course: Preface | Ch. <ROMAN>, <title> | Epilogue: Psychology and Philosophy; The Will to Believe: Preface | <essay title>; The Varieties of Religious Experience: Preface | Lecture[s] <ROMAN>[ and <ROMAN>], <title> | Postscript; Pragmatism: Preface | Lecture <ROMAN>, <title>; A Pluralistic Universe: Lecture <ROMAN>, <title> | Appendix <A-C>, <title>; The Meaning of Truth: Preface | Ch. <ROMAN>, <title>. The year is the unit's own (rule 13).",
+  "exclusions": [
+    "psychology_briefer_course: envelope: 2 spans",
+    "psychology_briefer_course: title_page: 1 spans",
+    "psychology_briefer_course: heading: 56 spans",
+    "psychology_briefer_course: note_marker: 55 spans",
+    "psychology_briefer_course: contents: 1 spans",
+    "psychology_briefer_course: bold_mark: 530 spans",
+    "psychology_briefer_course: illustration: 64 spans",
+    "psychology_briefer_course: table: 12 spans",
+    "psychology_briefer_course: asterisks: 11 spans",
+    "psychology_briefer_course: end_mark: 1 spans",
+    "psychology_briefer_course: index: 1 spans",
+    "psychology_briefer_course: notes_section: 1 spans",
+    "will_to_believe: envelope: 2 spans",
+    "will_to_believe: producer_line: 1 spans",
+    "will_to_believe: title_page: 1 spans",
+    "will_to_believe: dedication: 1 spans",
+    "will_to_believe: page_marker: 333 spans",
+    "will_to_believe: heading: 14 spans",
+    "will_to_believe: note_marker: 62 spans",
+    "will_to_believe: note: 62 spans",
+    "will_to_believe: contents: 1 spans",
+    "will_to_believe: asterisks: 2 spans",
+    "will_to_believe: address: 1 spans",
+    "will_to_believe: appended_note: 1 spans",
+    "will_to_believe: index: 1 spans",
+    "will_to_believe: publisher_list: 1 spans",
+    "will_to_believe: transcribers_note: 1 spans",
+    "varieties_of_religious_experience: envelope: 2 spans",
+    "varieties_of_religious_experience: title_page: 2 spans",
+    "varieties_of_religious_experience: contents: 1 spans",
+    "varieties_of_religious_experience: dedication: 1 spans",
+    "varieties_of_religious_experience: heading: 16 spans",
+    "varieties_of_religious_experience: note_marker: 363 spans",
+    "varieties_of_religious_experience: appendix_heading: 1 spans",
+    "varieties_of_religious_experience: index: 1 spans",
+    "varieties_of_religious_experience: notes_section: 1 spans",
+    "pragmatism: envelope: 2 spans",
+    "pragmatism: producer_line: 1 spans",
+    "pragmatism: title_page: 1 spans",
+    "pragmatism: dedication: 1 spans",
+    "pragmatism: heading: 18 spans",
+    "pragmatism: contents: 1 spans",
+    "pragmatism: note: 13 spans",
+    "pragmatism: illustration: 1 spans",
+    "pragmatism: end_mark: 1 spans",
+    "pluralistic_universe: envelope: 2 spans",
+    "pluralistic_universe: title_page: 1 spans",
+    "pluralistic_universe: contents: 1 spans",
+    "pluralistic_universe: heading: 23 spans",
+    "pluralistic_universe: note_marker: 78 spans",
+    "pluralistic_universe: notes_section: 1 spans",
+    "pluralistic_universe: note: 26 spans",
+    "pluralistic_universe: index: 1 spans",
+    "meaning_of_truth: envelope: 2 spans",
+    "meaning_of_truth: producer_line: 1 spans",
+    "meaning_of_truth: title_page: 1 spans",
+    "meaning_of_truth: heading: 32 spans",
+    "meaning_of_truth: note: 67 spans",
+    "meaning_of_truth: contents: 1 spans",
+    "meaning_of_truth: appended_note: 3 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "Written in English; no translation. The Varieties (pg621) is the impression of 1917, its title page says so (Longmans, Green, 1917); the text is that of 1902. The Will to Believe (pg26659) is the New Impression of 1912 of the 1897 book.",
+    "Not in the corpus: The Principles of Psychology (1890), of which the Briefer Course is his abridgement (the reading rule says it is not here); and his other books, Human Immortality (1898), Talks to Teachers (1899) and the posthumous volumes (Some Problems of Philosophy and Memories and Studies, 1911; Essays in Radical Empiricism, 1912). The corpus is the six books the design session chose (rules 11, 12).",
+    "The Varieties prints its twenty lectures in fifteen divisions (Lectures IV and V, VI and VII, XI-XIII, XIV and XV, XVI and XVII each one division): each printed division is one unit, so all twenty lectures are present in sixteen units with the Preface and Postscript.",
+    "Block quotations stay, as the author quoting (rule 7): the Varieties' first-hand accounts and other writers quoted at length. The strip report counts, per unit, the printed paragraphs set off by indentation (Briefer Course 41 paragraphs, 3,710 words; The Will to Believe 35, 1,241; the Varieties 323, 31,338; The Meaning of Truth 1, 10; Pragmatism and A Pluralistic Universe print their quotations without indentation, so none is counted there). Quotations run into his paragraphs are not counted.",
+    "Stripped as dedications and an address (rule 6), each carried in its unit's title: the Varieties' 'To C. P. G. in filial gratitude and love'; The Will to Believe's dedication to Charles Sanders Peirce and Pragmatism's to the memory of John Stuart Mill, with the dedications' own lines of prose (in doubt, strip: rule 15); and the salutation 'Members of the Ministers' Institute:' opening Reflex Action and Theism.",
+    "Stripped as his notes (rules 2, 15): every footnote and endnote, the notes giving first printing among them (their dates are read into the unit dates first), and the notes and postscript he printed after a chapter's text: the Note on the anaesthetic revelation after On Some Hegelisms (The Will to Believe), the Notes after Chapters I and X and the P. S. after Chapter XIV (The Meaning of Truth).",
+    "Stripped as tables and lists of numbers (rule 5): in the Briefer Course, Weber's table of ratios, the table of tactile thresholds, the table of reaction-times, the nine displayed lines of reaction-time values in Chapter IX, and the table of the empirical self in Chapter XII; every figure with its caption ([Illustration...]) and Pragmatism's figure placeholder [Figure of a 'Star of David'] (the brief). The displayed formulas 'I + E > P.' and 'Self-esteem = Success/Pretensions.' are kept as his.",
+    "The table of the empirical self (Briefer Course, Ch. XII: Self-seeking and Self-estimation under Material, Social and Spiritual) is a word table, his own classification set out in columns; it is stripped under rule 5, which strips tables, and the paragraph that introduces it stays.",
+    "Where a stripped figure, table or footnote stood inside a sentence, the blank lines around it were the producer's (or the display's), and the two sides are joined by one space: 29 sites, each pinned in acquire.py (PARAGRAPH_JOINS).",
+    "The Briefer Course's bold run-in headings (the producer's =...= marks, stripped as his marks, rule 9) stay as the first line of their paragraph (rule 3); bold phrases inside a paragraph stay where printed. Section numerals, Chapter XII's two subheads and The Meaning of Truth's eight 'Misunderstanding' headings stay likewise as the first line of their section.",
+    "Pragmatism (pg5116) and The Meaning of Truth (pg5117) set his italics in capitals, the producer's convention; kept as the file has them, not reversed (Austen's precedent).",
+    "Unit dates (rule 13), PENDING where no note gives a printing or a unit gathers pieces of several years: The Will to Believe: The Sentiment of Rationality 1882 (extracts of 1879 and an address printed 1882; dated by the year all its words were in print), The Importance of Individuals 1897 (no note), What Psychical Research Has Accomplished 1896 (pieces of 1890, 1892 and 1896); A Pluralistic Universe: Appendix C 1909 (no note); The Meaning of Truth: Ch. III 1904 (interpolations from a later article whose year is not given), Ch. VII 1909 (section I printed 1907, section II written March 1909), Chs. IX, X, XIII, XIV and XV 1909 (no note gives a printing year).",
+    "Stripped as a heading with the edition's page reference (rules 3, 9, 15): the Varieties' 'Appendix' and '(See note to p. 121.)' heading the cases printed after Lectures IV and V; the cases stay, as the author quoting (rule 7).",
+    "Words in square brackets are kept as printed and attributed to no one (rule 4), among them his insertions in quoted passages and the Varieties' bracketed comments in its documents.",
+    "Psychology: Briefer Course (pg55262), PENDING: a sentence broken off before Fig. 48 (\"…the discharges leave them by another, but of these\", Ch. VIII): words lost in the source; kept as printed (unit wj-pbc-c08, LF 3850)",
+    "Psychology: Briefer Course (pg55262), PENDING: italic markup kept as printed (Smith's precedent): 4174 underscores",
+    "Psychology: Briefer Course (pg55262), PENDING: the producer's subscript markup kept as printed (\"PO_{5}\", \"H_{2}\"): 2",
+    "The Will to Believe (pg26659), PENDING: the note after [14] is printed \"[14]\" again for 15 (Great Men and Their Environment); the notes are stripped (unit wj-wtb-e07, LF 7719)",
+    "The Will to Believe (pg26659), PENDING: The Sentiment of Rationality prints a section numeral \"I.\" and no other; kept as printed (unit wj-wtb-e03, LF 2243)",
+    "The Will to Believe (pg26659), PENDING: italic markup kept as printed (Smith's precedent): 1194 underscores",
+    "The Varieties of Religious Experience (pg621), PENDING: italic markup kept as printed (Smith's precedent): 864 underscores",
+    "The Varieties of Religious Experience (pg621), PENDING: line-end hyphens printed with their line break, kept as printed and so followed by a space (\"awe‐ struck\"): 82",
+    "The Varieties of Religious Experience (pg621), PENDING: divider lines of hyphens (U+2010) between sections, kept as printed: 67",
+    "Pragmatism (pg5116), PENDING: the producer's transliteration of a Greek word in brackets (Lecture II); kept as printed (unit wj-prag-l02, LF 934)",
+    "Pragmatism (pg5116), PENDING: the producer's transliteration of a Greek word in brackets, twice (Lecture VII); kept as printed (unit wj-prag-l07, LF 4126)",
+    "Pragmatism (pg5116), PENDING: italic markup kept as printed (Smith's precedent): 2 underscores",
+    "A Pluralistic Universe (pg11984), PENDING: a footnote (Appendix A, \"Once more, don't slip from logical into physical situations…\") whose marker the file does not print; the note is stripped (unit wj-pu-appa, LF 6381)",
+    "A Pluralistic Universe (pg11984), PENDING: italic markup kept as printed (Smith's precedent): 1278 underscores",
+    "The Meaning of Truth (pg5117), PENDING: the producer's placeholder \"[missing section]\" (Ch. I); kept as printed (unit wj-mt-c01, LF 965)",
+    "The Meaning of Truth (pg5117), PENDING: the seventh of Ch. VIII's run-in headings printed \"MINUNDERSTANDING\"; kept as printed (unit wj-mt-c08, LF 3989)",
+    "The Meaning of Truth (pg5117), PENDING: Ch. V prints sections II-IV, no \"I\"; Ch. VI prints \"II\" alone; kept as printed (unit wj-mt-c05, LF 2507)"
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

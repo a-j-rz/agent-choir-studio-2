@@ -5260,6 +5260,18 @@
     },
     {
       "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "stock",
+        "market"
+      ],
+      "terms": [
+        "stock market"
+      ]
+    },
+    {
+      "lineages": [
         "talking_cures"
       ],
       "stems": [
@@ -6765,6 +6777,9 @@
     {
       "lineages": [
         "public_opinion_and_media"
+      ],
+      "spellings": [
+        "broadcasting"
       ],
       "stems": [
         "broadcast"
@@ -8503,6 +8518,9 @@
     {
       "lineages": [
         "environmental_protection"
+      ],
+      "spellings": [
+        "environmentalism"
       ],
       "stems": [
         "environment"
@@ -13378,18 +13396,6 @@
       ],
       "stems": [
         "stock",
-        "market"
-      ],
-      "terms": [
-        "stock market"
-      ]
-    },
-    {
-      "lineages": [
-        "trading_shares"
-      ],
-      "stems": [
-        "stock",
         "portfolio"
       ],
       "terms": [
@@ -15247,7 +15253,6 @@
     "statistical significance",
     "statutory employment rights",
     "step-free",
-    "stock market",
     "stock portfolio",
     "stress hormone",
     "stress management",
@@ -20266,7 +20271,6 @@
           ],
           "sense_id": "trading_shares.modern_markets",
           "terms": [
-            "stock market",
             "investor",
             "investment portfolio",
             "share portfolio",
@@ -20710,5 +20714,5 @@
   ],
   "oracle_epoch": "An educated person in Western Europe in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "4762268bee8e9c88a1b730a017ddb252dfa9dd22d5f23de074e372ab5bc3ff53"
+  "sources_sha256": "9a52e2a126679ff6322469e77013a177435cf0f7f642ffc501761a1c6a6b5d07"
 }

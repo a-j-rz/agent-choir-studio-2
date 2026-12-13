@@ -1788,6 +1788,10 @@ IDENTITY_STEMS = {
     "john_locke": {"john", "lock"},
     "immanuel_kant": {"immanuel", "kant"},
     "friedrich_nietzsche": {"friedrich", "nietzsch"},
+    "niccolo_machiavelli": {"machiavelli", "niccolo", "niccolò"},
+    "thomas_hobbes": {"hobb", "thoma"},
+    "benjamin_franklin": {"benjamin", "franklin"},
+    "william_james": {"jame", "william"},
 }
 
 

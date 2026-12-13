@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "benjamin_franklin",
+  "lived": {
+    "born": 1706,
+    "died": 1790
+  },
+  "horizon_year": 1790,
+  "horizon_year_basis": "Knowledge as of death (K15): died 17 April 1790 in Philadelphia. Born 17 January 1706 (6 January Old Style) in Boston. His memoir, left unfinished, was first printed after his death: part of it in French (1791), the whole from his manuscript only in 1868.",
+  "milieu": "Born in Boston, the tenth son of Josiah Franklin, a tallow chandler and soap boiler, and Abiah Folger. Two years of schooling; apprenticed at twelve to his brother James, a printer, in whose New-England Courant he published the Silence Dogood letters (1722). Ran away to Philadelphia in 1723; in London 1724–26, working in the printing houses of Palmer and Watts and printing A Dissertation on Liberty and Necessity, Pleasure and Pain (1725). Back in Philadelphia, founded the Junto (1727), set up his own press (1728), bought The Pennsylvania Gazette (1729), took Deborah Read as his common-law wife (1730), founded the Library Company (1731) and published Poor Richard's almanac for the years 1733–58. Clerk of the Pennsylvania Assembly (1736), postmaster of Philadelphia (1737), founder of a fire company, the American Philosophical Society (1743) and the Academy that became the University of Pennsylvania. Retired from active printing in 1748 to study electricity; his letters to Peter Collinson were printed in London as Experiments and Observations on Electricity (1751); the Copley Medal (1753) and the Royal Society (1756). Deputy postmaster for the colonies (1753); proposed the Albany Plan of Union (1754). Agent of Pennsylvania and other colonies in London (1757–62, 1764–75); examined by the Commons on the Stamp Act (1766). Member of the Second Continental Congress and of the committee for the Declaration of Independence (1776); commissioner to France (1776–78), then minister plenipotentiary there (1779–85), where he negotiated the alliance (1778) and, with others, the peace with Britain (1783); in Paris sat on the royal commission on Mesmer's animal magnetism (1784). President of Pennsylvania (1785–88), delegate to the Constitutional Convention (1787), president of the Pennsylvania abolition society (from 1787). Wrote in English.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1706–1790 in Boston, Philadelphia, London and Paris: the printing trade and newspapers of the British Atlantic, the Royal Society and the natural philosophy of electricity, the colonial assemblies, the American Revolution and the Paris of the 1770s and 1780s. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, through the English writers he formed his style and thought on (Bunyan, Defoe, Addison and Steele's Spectator, Locke, Shaftesbury, Newton) and the Puritan New England of his boyhood; latin-medieval, through the Protestant Christianity and the English common law of his colonial world; and greco-roman, through the Socratic method, Xenophon, Plutarch and the classical virtues he took from his reading.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Philadelphia, London and Paris in the later eighteenth century."
+}

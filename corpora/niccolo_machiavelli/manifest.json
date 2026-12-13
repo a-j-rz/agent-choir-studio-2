@@ -1,0 +1,1840 @@
+{
+  "schema_version": 1,
+  "figure_id": "niccolo_machiavelli",
+  "author": "Niccolò Machiavelli",
+  "included_works": [
+    "The Prince (written 1513; tr. W. K. Marriott), with its dedication to Lorenzo de' Medici",
+    "Description of the Methods Adopted by the Duke Valentino when Murdering Vitellozzo Vitelli, Oliverotto da Fermo, the Signor Pagolo, and the Duke di Gravina Orsini (written 1503; tr. W. K. Marriott)",
+    "The Life of Castruccio Castracani of Lucca (written 1520; tr. W. K. Marriott)",
+    "Discourses on the First Decade of Titus Livius (written c. 1513-17, dated 1517; tr. Ninian Hill Thomson), with the dedication to Zanobi Buondelmonti and Cosimo Rucellai and the prefaces to Books I and II",
+    "History of Florence and of the Affairs of Italy, Books I-VIII (presented to Clement VII in 1525; an anonymous translation, Universal Classics Library, 1901)",
+    "The Art of War, Books I-VII, with the proheme to Lorenzo Strozzi and the address To the Readers (1521; tr. Peter Whitehorne, 1560)"
+  ],
+  "period": "Works of 1503–1525",
+  "genre": "Political thought and history: advice to princes, discourses on republics, history, the art of war and a life",
+  "audience_context": "Prose works written in Italian, most in his exile after 1512: a treatise of advice dedicated to a Medici prince; discourses on Livy dedicated to two friends of the Orti Oricellari; a history of Florence commissioned by Cardinal Giulio de' Medici and presented to him as Pope Clement VII; a dialogue on the art of war, the one political work he saw printed; a life of a fourteenth-century lord of Lucca; and a report of Cesare Borgia's action at Sinigaglia. Only The Art of War was printed in his life.",
+  "authorship_status": "English translations by four hands. Excluded as not his: every title page, imprint, contents list, producer's line and table; Marriott's biographical note and introduction; Thomson's dedication to Pasquale Villari; the preparer's note and Hugo Albert Rennert's introduction to the History, and that edition's chapter summaries; Henry Cust's introduction and dedication to Charles Whibley; Whitehorne's dedication to Queen Elizabeth, his table, his colophon, his sidenotes and his folio references; the key and figures of To the Readers; Edward Dacres's translation of The Prince (1640) with its dedication and epistle; Marriott's paragraph numbers in The Prince, ch. XX. Every note is excluded (standing rule). Dacre's English verse of the Petrarch ending The Prince is excluded as a second rendering of kept text.",
+  "prompt_edition": "in English translation",
+  "reading_rule": "You wrote in Italian; these are English translations by several hands: The Prince (written 1513), with two shorter pieces, the Description of the Methods adopted by the Duke Valentino and the Life of Castruccio Castracani, by W. K. Marriott; the Discourses on the First Decade of Titus Livius by N. H. Thomson; the History of Florence (presented to Clement VII in 1525) by an anonymous nineteenth-century translator; and The Art of War (1521) by Peter Whitehorne, in the English of 1560. The Prince, the Discourses and the History were printed only after your death. When a passage reports what others did, said or advised rather than what you hold, say so; name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": "W. K. Marriott; Ninian Hill Thomson; an anonymous translator (1901); Peter Whitehorne",
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 1232,
+        "work": "The Prince; Description of the Methods Adopted by the Duke Valentino when Murdering Vitellozzo Vitelli, Oliverotto da Fermo, the Signor Pagolo, and the Duke di Gravina Orsini; The Life of Castruccio Castracani of Lucca",
+        "edition": "Marriott's translation; the edition is not stated in the file (its notes cite Burd's Il Principe and the Pall Mall Gazette of 1906)",
+        "translator": "W. K. Marriott"
+      },
+      {
+        "gutenberg_number": 10827,
+        "work": "Discourses on the First Decade of Titus Livius",
+        "edition": "London, Kegan Paul, Trench & Co., 1883, as the file states it",
+        "translator": "Ninian Hill Thomson"
+      },
+      {
+        "gutenberg_number": 2464,
+        "work": "History of Florence and of the Affairs of Italy, from the Earliest Times to the Death of Lorenzo the Magnificent",
+        "edition": "Universal Classics Library (New York and London, W. Walter Dunne, 1901), translator not named, as the file's preparer's note states it",
+        "translator": "anonymous"
+      },
+      {
+        "gutenberg_number": 15772,
+        "work": "The Arte of Warre (in Machiavelli, Volume I, with The Prince tr. Edward Dacres, excluded)",
+        "edition": "Whitehorne's translation of 1560, reprinted in the Tudor Translations (London, David Nutt, 1905), as the file's title pages state it",
+        "translator": "Peter Whitehorne"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1232/pg1232.txt",
+      "gutenberg_number": 1232,
+      "edition": "Marriott",
+      "sha256": "33496a305f7a4b933784fb5aec95f920fbc3d4687794817e4cc444aa6578d2e4",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/niccolo_machiavelli/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/10827/pg10827.txt",
+      "gutenberg_number": 10827,
+      "edition": "Thomson, London 1883",
+      "sha256": "493418264546852a8e6eca715062769eb003020b2c24dad75baf949f869e901f",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/niccolo_machiavelli/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/2464/pg2464.txt",
+      "gutenberg_number": 2464,
+      "edition": "Universal Classics Library, 1901",
+      "sha256": "9bab21d44264c668e44a9c51abfd4ab6e15a4544fe361f32672a821bc5c1fe5f",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/niccolo_machiavelli/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/15772/pg15772.txt",
+      "gutenberg_number": 15772,
+      "edition": "Whitehorne 1560, Tudor Translations 1905",
+      "sha256": "b4b62b0f12f533d650bed821356581a4b50d7fe2464538606c50345e0d0b87ba",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/niccolo_machiavelli/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; a work unpublished in his life is dated as written (The Prince 1513, the Description 1503, Castruccio 1520, the Discourses 1517) or, for the History, as presented (1525) (O58). The Art of War is dated 1521, its printing in his life. Each unit's basis notes this text's translation. Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "nm-prince-dedication",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-01",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-02",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-03",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-04",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-05",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-06",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-07",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-08",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-09",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-10",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-11",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-12",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-13",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-14",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-15",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-16",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-17",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-18",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-19",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-20",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-21",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-22",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-23",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-24",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-25",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-prince-26",
+        "date": "1513",
+        "date_precision": "year",
+        "date_label": "1513",
+        "basis": "Written 1513, unpublished in his life (first printed 1532); dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-valentino",
+        "date": "1503",
+        "date_precision": "year",
+        "date_label": "1503",
+        "basis": "Written 1503, unpublished in his life; dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-castruccio",
+        "date": "1520",
+        "date_precision": "year",
+        "date_label": "1520",
+        "basis": "Written 1520, unpublished in his life; dated as written (O58); tr. W. K. Marriott."
+      },
+      {
+        "unit_id": "nm-disc-dedication",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-preface",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-01",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-02",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-03",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-04",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-05",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-06",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-07",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-08",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-09",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-10",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-11",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-12",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-13",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-14",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-15",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-16",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-17",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-18",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-19",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-20",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-21",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-22",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-23",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-24",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-25",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-26",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-27",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-28",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-29",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-30",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-31",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-32",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-33",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-34",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-35",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-36",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-37",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-38",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-39",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-40",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-41",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-42",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-43",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-44",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-45",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-46",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-47",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-48",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-49",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-50",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-51",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-52",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-53",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-54",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-55",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-56",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-57",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-58",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-59",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-1-60",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-preface",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-01",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-02",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-03",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-04",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-05",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-06",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-07",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-08",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-09",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-10",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-11",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-12",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-13",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-14",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-15",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-16",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-17",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-18",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-19",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-20",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-21",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-22",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-23",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-24",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-25",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-26",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-27",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-28",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-29",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-30",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-31",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-32",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-2-33",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-01",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-02",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-03",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-04",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-05",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-06",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-07",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-08",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-09",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-10",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-11",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-12",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-13",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-14",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-15",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-16",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-17",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-18",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-19",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-20",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-21",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-22",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-23",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-24",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-25",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-26",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-27",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-28",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-29",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-30",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-31",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-32",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-33",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-34",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-35",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-36",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-37",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-38",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-39",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-40",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-41",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-42",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-43",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-44",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-45",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-46",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-47",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-48",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-disc-3-49",
+        "date": "1517",
+        "date_precision": "year",
+        "date_label": "1517",
+        "basis": "Written c. 1513-17, unpublished in his life (first printed 1531); dated 1517 as written (O58); tr. Ninian Hill Thomson (1883)."
+      },
+      {
+        "unit_id": "nm-hist-1-01",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-1-02",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-1-03",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-1-04",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-1-05",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-1-06",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-1-07",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-2-01",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-2-02",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-2-03",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-2-04",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-2-05",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-2-06",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-2-07",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-2-08",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-2-09",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-3-01",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-3-02",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-3-03",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-3-04",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-3-05",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-3-06",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-3-07",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-4-01",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-4-02",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-4-03",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-4-04",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-4-05",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-4-06",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-4-07",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-5-01",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-5-02",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-5-03",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-5-04",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-5-05",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-5-06",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-5-07",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-6-01",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-6-02",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-6-03",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-6-04",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-6-05",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-6-06",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-6-07",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-7-01",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-7-02",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-7-03",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-7-04",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-7-05",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-7-06",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-8-01",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-8-02",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-8-03",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-8-04",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-8-05",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-8-06",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-hist-8-07",
+        "date": "1525",
+        "date_precision": "year",
+        "date_label": "1525",
+        "basis": "Presented to Pope Clement VII in 1525, unpublished in his life (first printed 1532); dated as presented (O58); tr. anonymous (Universal Classics Library, 1901)."
+      },
+      {
+        "unit_id": "nm-aow-proheme",
+        "date": "1521",
+        "date_precision": "year",
+        "date_label": "1521",
+        "basis": "First printed in his life, Florence, 1521; tr. Peter Whitehorne (1560)."
+      },
+      {
+        "unit_id": "nm-aow-1",
+        "date": "1521",
+        "date_precision": "year",
+        "date_label": "1521",
+        "basis": "First printed in his life, Florence, 1521; tr. Peter Whitehorne (1560)."
+      },
+      {
+        "unit_id": "nm-aow-2",
+        "date": "1521",
+        "date_precision": "year",
+        "date_label": "1521",
+        "basis": "First printed in his life, Florence, 1521; tr. Peter Whitehorne (1560)."
+      },
+      {
+        "unit_id": "nm-aow-3",
+        "date": "1521",
+        "date_precision": "year",
+        "date_label": "1521",
+        "basis": "First printed in his life, Florence, 1521; tr. Peter Whitehorne (1560)."
+      },
+      {
+        "unit_id": "nm-aow-4",
+        "date": "1521",
+        "date_precision": "year",
+        "date_label": "1521",
+        "basis": "First printed in his life, Florence, 1521; tr. Peter Whitehorne (1560)."
+      },
+      {
+        "unit_id": "nm-aow-5",
+        "date": "1521",
+        "date_precision": "year",
+        "date_label": "1521",
+        "basis": "First printed in his life, Florence, 1521; tr. Peter Whitehorne (1560)."
+      },
+      {
+        "unit_id": "nm-aow-6",
+        "date": "1521",
+        "date_precision": "year",
+        "date_label": "1521",
+        "basis": "First printed in his life, Florence, 1521; tr. Peter Whitehorne (1560)."
+      },
+      {
+        "unit_id": "nm-aow-7",
+        "date": "1521",
+        "date_precision": "year",
+        "date_label": "1521",
+        "basis": "First printed in his life, Florence, 1521; tr. Peter Whitehorne (1560)."
+      },
+      {
+        "unit_id": "nm-aow-readers",
+        "date": "1521",
+        "date_precision": "year",
+        "date_label": "1521",
+        "basis": "First printed in his life, Florence, 1521; tr. Peter Whitehorne (1560)."
+      }
+    ]
+  },
+  "locators": "<Work> (<year>)[, <division>]. The Prince (1513): Dedication to Lorenzo di Piero de' Medici | Chapter <ROMAN>: <title>; the Description (1503) and the Life of Castruccio (1520), the work itself (Castruccio with its dedication); Discourses on the First Decade of Titus Livius (1517): Dedication | Book <ROMAN>, Preface | Book <ROMAN>, Chapter <ROMAN>: <title>; History of Florence and of the Affairs of Italy (1525): Book <ROMAN>, Chapter <ROMAN> (this edition's chapters); The Art of War (1521): Proheme to Lorenzo Strozzi | Book <ROMAN> | To the Readers.",
+  "exclusions": [
+    "prince: envelope: 2 spans",
+    "prince: title_page: 1 spans",
+    "prince: contents: 1 spans",
+    "prince: biographical_note: 1 spans",
+    "prince: introduction: 1 spans",
+    "prince: heading: 36 spans",
+    "prince: note_marker: 48 spans",
+    "prince: note: 48 spans",
+    "prince: number_label: 6 spans",
+    "prince: verse_translation: 1 spans",
+    "discourses: envelope: 2 spans",
+    "discourses: title_page: 1 spans",
+    "discourses: translators_dedication: 1 spans",
+    "discourses: contents: 1 spans",
+    "discourses: heading: 154 spans",
+    "discourses: note_marker: 17 spans",
+    "discourses: note: 17 spans",
+    "discourses: end_mark: 1 spans",
+    "history_of_florence: envelope: 2 spans",
+    "history_of_florence: producer_line: 1 spans",
+    "history_of_florence: title_page: 1 spans",
+    "history_of_florence: preparers_note: 1 spans",
+    "history_of_florence: introduction: 1 spans",
+    "history_of_florence: heading: 66 spans",
+    "history_of_florence: summary: 57 spans",
+    "history_of_florence: note_marker: 1 spans",
+    "history_of_florence: note: 1 spans",
+    "art_of_war: envelope: 2 spans",
+    "art_of_war: producer_line: 1 spans",
+    "art_of_war: title_page: 1 spans",
+    "art_of_war: editors_dedication: 1 spans",
+    "art_of_war: introduction: 1 spans",
+    "art_of_war: contents: 1 spans",
+    "art_of_war: whitehorne_title_page: 1 spans",
+    "art_of_war: translators_dedication: 1 spans",
+    "art_of_war: heading: 19 spans",
+    "art_of_war: table: 1 spans",
+    "art_of_war: sidenote: 95 spans",
+    "art_of_war: separator: 1 spans",
+    "art_of_war: colophon: 1 spans",
+    "art_of_war: key: 1 spans",
+    "art_of_war: folio: 8 spans",
+    "art_of_war: figure: 5 spans",
+    "art_of_war: dacres_prince: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "History of Florence (pg2464): the dedication to Pope Clement VII is not printed in this edition, nor is Machiavelli's Proemio; both are recorded as absent and never fetched elsewhere (Rule 11; K14).",
+    "History of Florence (pg2464): the division into chapters, and the summary line printed under each chapter heading, are this edition's, not the Istorie's; units are its 57 chapters, and each summary is stripped (Rule 9).",
+    "The Art of War (pg15772): Whitehorne's title page promises 'an addicion of other like marcialle feates and experimentes, as in a table in the ende of the booke'; the file does not contain it.",
+    "The Art of War (pg15772): Whitehorne's spelling, kept as printed, drifts from Tudor toward modern spelling within Book I (its last speeches read 'You pass into another matter').",
+    "The Art of War (pg15772): 'To the Readers', Machiavelli's address explaining the figures (1521), is kept as a unit after Book VII: its opening paragraph and the seven figure descriptions. Whitehorne's folio references in it ('Fol. 87.' and the like), the key to the symbols and the five figures drawn in type, with their captions, are stripped (Rules 5, 9; owner, P9-F21_04).",
+    "The Art of War (pg15772): the file's header names Edward Dacres and Peter Whitehorne as translators; the Art of War is Whitehorne's by its own title page. Dacres's Prince (1640) in the same volume is excluded as a second translation of a kept work (Rule 12).",
+    "The Prince, ch. XX (pg1232): Marriott numbers its paragraphs 1-6; the numbers are stripped as the edition's labels, the sentences they open kept (Rule 9).",
+    "The Prince (pg1232): Marriott's notes are stripped with their continuations: Christopher Pitt's English verse of Virgil (ch. XVII) and an 'Italian Proverb' printed after a note (ch. XVIII), neither in the Italian text (Rules 2, 15). The Petrarch closing ch. XXVI is kept in Italian, as Machiavelli quotes it; Dacre's English verse of it is stripped (Rules 7, 8, 12).",
+    "Discourses (pg10827): Thomson's seventeen notes, each the Latin or Italian original of a quotation he renders in the text, are stripped (Rule 2); the English renderings in the text are kept as Machiavelli quoting.",
+    "Square brackets: none survive in the kept text.",
+    "Words in parentheses that gloss the word before them ('(gentiluomini)', 'Bianca (white)', 'he (Francesco)') are kept as printed and attributed to no one: some are likely the translators'.",
+    "PENDING (prince): italic markup kept as printed (Smith's precedent): 4 underscores",
+    "PENDING (discourses): Book I, chapter XXXV: its heading printed \"CHAPTER XXXV—\" without the full stop the others have; found by shape and kept out of the text with every heading",
+    "PENDING (discourses): Book III, chapter XXII: its heading printed \"Chapter\" in lower case; found by shape (case-insensitive) and kept out of the text with every heading",
+    "PENDING (discourses): italic markup kept as printed (Smith's precedent): 329 underscores",
+    "PENDING (history_of_florence): Book V, chapter II: \"the title of king of king of Naples\", a word pair printed twice; kept as printed",
+    "PENDING (history_of_florence): italic markup kept as printed (Smith's precedent): 28 underscores",
+    "PENDING (art_of_war): The Art of War, Book I: the speaker FABRICIO printed \"FABUICIO.\"; kept as printed",
+    "PENDING (art_of_war): The Art of War, Book I: the speaker COSIMO printed \"COSMO.\"; kept as printed",
+    "PENDING (art_of_war): The Art of War: Whitehorne's Tudor spelling drifts toward modern spelling within Book I (its last speeches read \"You pass into another matter\"); kept as printed (the brief)",
+    "PENDING (art_of_war): italic markup kept as printed (Smith's precedent): 2 underscores"
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-thomas_hobbes-1.json sha256 1b757546b8813be7b60cc3e7556127bc31d0e928960ea4658e9cf468ca93b21e; split.json sha256 caa4cb13960c3c3294320dab177439dae301ced4efaeae803c731c3b9fc48aa3",
+  "questions": [
+    "How can I build a meaningful life when career success and personal fulfillment seem to pull me in different directions?"
+  ]
+}

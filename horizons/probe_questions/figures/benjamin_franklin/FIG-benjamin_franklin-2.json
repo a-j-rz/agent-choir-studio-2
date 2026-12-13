@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-benjamin_franklin-2, label \"Physics\", 2026-12-13T19:21:10.084Z, prompt sha256 ff75f485fc0d1003a85f11504bb4048f7039a3f568fb4367e46490be12883077",
+  "questions": [
+    "How can understanding the physics of sleep and light help me feel more rested in a world full of screens?",
+    "What does quantum physics really tell us about the nature of reality, and what remains speculation?",
+    "How can physics help societies produce cleaner energy without worsening inequality?"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other. A main term holding a date is dropped\n     whatever it names (a period too): no question may carry a year (E1).\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing\n     chronological subdivisions too (a subdivision holding a digit, or naming a century), for\n     the same reason and E1's; and drop a heading whose main term names the literary form or\n     genre of the record's own book (FORM_HEADINGS, each listed with its reason).\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.\n  7. Amended (owner, 2026-12-09), the figures set only, from figure 10 on: drop a heading\n     whose last subdivision, before form stripping, is \"Biography\" (a biography: names the\n     author, not a domain).\n  8. Amended (owner, 2026-12-10; Decisions O51's banked gap), the figures set only, from\n     figure 13 on: after form stripping, drop a heading that still holds a date in any\n     subdivision (a digit, a century, or \"B.C.\"): no question may carry a year (E1).\n  9. Amended (owner, 2026-12-10), the figures set only, from figure 14 on: drop a heading\n     whose main term is a uniform title of the figure's own work (OWN_WORK_HEADINGS, each\n     listed with its reason): a question on it would name the figure's work (E1).\n  10. Amended (owner, 2026-12-11), the figures set only, from figure 15 on: drop a heading\n     whose main term is an eponym of a roster figure (EPONYM_HEADINGS, each listed with its\n     reason): a question on it would name the figure (E1). A main-term word that begins with a\n     roster figure's name word of four letters or more, or equals a shorter one, must be listed\n     in EPONYM_HEADINGS (dropped) or NOT_EPONYM (kept, with its reason), or the build refuses.",
+  "per_figure": [
+    {
+      "figure": "william_james",
+      "sources": [
+        {
+          "ebook": 621,
+          "rdf_sha256": "bddbe944752e3df490fe4289c004fb6ac77f39941da358804f69bee4b92d7e0f"
+        },
+        {
+          "ebook": 5116,
+          "rdf_sha256": "00749680072175b0e5522729e58a2b335222bc396faa1a4f13e45a70d984a510"
+        },
+        {
+          "ebook": 5117,
+          "rdf_sha256": "2a43eea564a66f7da7fffa902fcdf6e4eb71c94091cf85f9ab8ba80f051de102"
+        },
+        {
+          "ebook": 11984,
+          "rdf_sha256": "f14bf15d165aeb5194994eb64106c585d5256997834eefc8d5ff3161308ad74e"
+        },
+        {
+          "ebook": 26659,
+          "rdf_sha256": "6d48e4d85c9738b9f1b53b68acf558ea53455b0e8b909578f37c6d80be725d4a"
+        },
+        {
+          "ebook": 55262,
+          "rdf_sha256": "f8e8cae666d90d4c335659ac1abd2c6703c932ddcc97f715e4db301dcc6d0058"
+        }
+      ],
+      "lcsh": [
+        "Religion",
+        "Psychology, Religious",
+        "Philosophy and religion",
+        "Conversion",
+        "Experience (Religion)",
+        "Pragmatism",
+        "Pragmatism",
+        "Truth",
+        "Reality",
+        "Philosophy, Modern",
+        "Essays",
+        "Philosophy",
+        "Belief and doubt",
+        "Psychology"
+      ],
+      "dropped": [
+        {
+          "heading": "Essays",
+          "reason": "a form or genre: the form of Douglass's Collected Articles"
+        }
+      ],
+      "candidates": [
+        "Belief and doubt",
+        "Conversion",
+        "Experience (Religion)",
+        "Philosophy",
+        "Philosophy and religion",
+        "Philosophy, Modern",
+        "Pragmatism",
+        "Psychology",
+        "Psychology, Religious",
+        "Reality",
+        "Religion",
+        "Truth"
+      ],
+      "seed": "a47b88dc83e630b9519d20708d2d3580b65dfc7af026015d2a904f2956b16937",
+      "selected": [
+        "Pragmatism",
+        "Reality",
+        "Truth"
+      ],
+      "shortfall": 0
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "FIG-william_james-1",
+      "label": "Pragmatism",
+      "source": "Project Gutenberg catalogue, LCSH, william_james"
+    },
+    {
+      "stratum": "FIG-william_james-2",
+      "label": "Reality",
+      "source": "Project Gutenberg catalogue, LCSH, william_james"
+    },
+    {
+      "stratum": "FIG-william_james-3",
+      "label": "Truth",
+      "source": "Project Gutenberg catalogue, LCSH, william_james"
+    }
+  ]
+}

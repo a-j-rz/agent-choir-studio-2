@@ -1,0 +1,1050 @@
+{
+  "schema_version": 1,
+  "figure_id": "thomas_hobbes",
+  "author": "Thomas Hobbes",
+  "included_works": [
+    "Human Nature, or the Fundamental Elements of Policy (written 1640 as the first part of The Elements of Law; printed 1650), with the Epistle Dedicatory to the Earl of Newcastle",
+    "De Corpore Politico, or the Elements of Law (written 1640 as the second part of The Elements of Law; printed 1650)",
+    "Philosophical Rudiments concerning Government and Society (De Cive, Latin 1642, enlarged 1647; this English version 1651, translator disputed), with the Epistle Dedicatory to the Earl of Devonshire and the Preface to the Reader",
+    "Leviathan (1651), with the Epistle Dedicatory to Francis Godolphin, the Introduction, Parts I–IV and A Review and Conclusion",
+    "Of Liberty and Necessity (1654)",
+    "Answer to Sir William Davenant's Preface before Gondibert (1650)",
+    "Considerations upon the Reputation, Loyalty, Manners, and Religion of Thomas Hobbes (1662)",
+    "An Answer to Bishop Bramhall's Book, called \"The Catching of the Leviathan\" (written 1668; printed 1682), with its To the Reader",
+    "An Historical Narration concerning Heresy, and the Punishment thereof (written 1668; printed 1680)",
+    "Letter to the Right Honourable Edward Howard (1668)",
+    "A Dialogue between a Philosopher and a Student of the Common Laws of England (unpublished in his life; printed 1681)",
+    "Behemoth: the History of the Causes of the Civil Wars of England, its four parts (written 1668; printed 1679, 1682)"
+  ],
+  "period": "Works of 1640–1668, the late ones printed 1679–82",
+  "genre": "Political and moral philosophy; controversy; dialogue; history",
+  "audience_context": "Treatises on human nature and the commonwealth for learned readers and their patrons, three of them with dedications to his patrons; a controversy on free will in a letter to the Marquis of Newcastle; replies and letters in his own defence and on poetry; and two late dialogues, on the common law and on the civil wars, left unpublished in his life.",
+  "authorship_status": "His own English, as Molesworth prints it, except Philosophical Rudiments, the English version (1651) of his Latin De Cive, whose translator is disputed. Excluded as not his: every title page, imprint and contents list; the edition's chapter summaries, sidenotes and footnotes (his own 1647 annotations to De Cive among them: every note is stripped); the 'To the Reader' signed F. B. before Human Nature; the publisher's 'To the Reader' before De Corpore Politico; the 1654 publisher's 'To the Sober and Discreet Reader' before Of Liberty and Necessity; Ralph Bathurst's Latin verses on Human Nature; the title page's Lucretius and a Latin couplet of another hand in praise of him before the Historical Narration; William Crooke's advertisement before the Considerations (with the parts of Hobbes's letters it quotes) and his preface before Behemoth; and, in vol. VI, The Whole Art of Rhetoric (a digest of Aristotle, with its 1681 preface), The Art of Rhetoric plainly set forth and The Art of Sophistry (two of doubtful attribution). Kept as his: Bishop Bramhall's words as Hobbes quotes them in his Answer, under the labels J. D. and T. H.; the Dialogue's and Behemoth's speakers' names as printed; the signatures and date lines of his letters and dedications; the Greek and Latin inside his prose.",
+  "prompt_edition": "in the original English",
+  "reading_rule": "Your works here are in your own English, in Molesworth's edition of 1839–45: The Elements of Law in its two parts, Human Nature and De Corpore Politico (written 1640, printed 1650); Philosophical Rudiments concerning Government and Society, the English version (1651) of your De Cive, first written in Latin (1642), whose translator is disputed; Leviathan (1651); Of Liberty and Necessity (1654); your answers to Davenant and to Bishop Bramhall; your Considerations upon your own reputation; the Historical Narration concerning Heresy; the Dialogue of the Common Laws; and Behemoth. The Questions concerning Liberty, Necessity and Chance, De Corpore and your mathematical writings are not here. Where you answer Bramhall, give his words only as you quote them. Behemoth and the Dialogue are dialogues: say which speaker a passage belongs to, and when you read a speaker as speaking for you. Name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation, except Philosophical Rudiments concerning Government and Society, the English version (1651) of De Cive, whose translator is disputed; Hobbes wrote the rest in English.",
+    "print_edition": [
+      {
+        "gutenberg_number": 73906,
+        "work": "Philosophical Rudiments concerning Government and Society (De Cive), with the Epistle Dedicatory and the Preface",
+        "edition": "Molesworth's English Works, vol. II (London, John Bohn, 1841): Philosophical Rudiments concerning Government and Society"
+      },
+      {
+        "gutenberg_number": 73957,
+        "work": "Leviathan, with the Epistle Dedicatory, the Introduction and A Review and Conclusion",
+        "edition": "Molesworth's English Works, vol. III (London, John Bohn, 1839): Leviathan"
+      },
+      {
+        "gutenberg_number": 74236,
+        "work": "Human Nature; De Corpore Politico; Of Liberty and Necessity; An Answer to Bishop Bramhall; An Historical Narration concerning Heresy; Considerations upon the Reputation of Thomas Hobbes; the Answer to Davenant's Preface before Gondibert; the Letter to Edward Howard",
+        "edition": "Molesworth's English Works, vol. IV (London, John Bohn, 1840)"
+      },
+      {
+        "gutenberg_number": 77338,
+        "work": "A Dialogue between a Philosopher and a Student of the Common Laws of England; Behemoth",
+        "edition": "Molesworth's English Works, vol. VI (London, John Bohn, 1840)"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/73906/pg73906.txt",
+      "gutenberg_number": 73906,
+      "edition": "Molesworth's English Works, vol. II (London, John Bohn, 1841): Philosophical Rudiments concerning Government and Society",
+      "sha256": "ef20cea828066178bfe90c0ac5ce294f81f16435614d578c497aa3f728b7c4e0",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/thomas_hobbes/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/73957/pg73957.txt",
+      "gutenberg_number": 73957,
+      "edition": "Molesworth's English Works, vol. III (London, John Bohn, 1839): Leviathan",
+      "sha256": "d4e5d5f4a5a7f0124b44587240fce5b56a776a5b2cbf5cc2a507fb14315e68f3",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/thomas_hobbes/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/74236/pg74236.txt",
+      "gutenberg_number": 74236,
+      "edition": "Molesworth's English Works, vol. IV (London, John Bohn, 1840)",
+      "sha256": "e5e5fea5fb188d3fa8b7b496ed91fad2999604789366df1c540c094adbd16794",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/thomas_hobbes/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/77338/pg77338.txt",
+      "gutenberg_number": 77338,
+      "edition": "Molesworth's English Works, vol. VI (London, John Bohn, 1840)",
+      "sha256": "b017b2cf605362b2e8f4681ec1b0e37eb682ab88e6a2a45250c530b231b6412f",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/thomas_hobbes/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; the Preface to De Cive takes the enlarged edition of 1647; a work unpublished in his life is dated as written, and its basis says so (O58). Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "th-hn-dedication",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "The epistle dedicatory to the Earl of Newcastle, dated 9 May 1640 in the edition; first printed 1650 with Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c01",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c02",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c03",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c04",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c05",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c06",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c07",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c08",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c09",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c10",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c11",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c12",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-c13",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-hn-conclusion",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the first part of The Elements of Law, circulated in manuscript; first printed 1650 as Human Nature (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p1c01",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p1c02",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p1c03",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p1c04",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p1c05",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p1c06",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p2c01",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p2c02",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p2c03",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p2c04",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p2c05",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p2c06",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p2c07",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p2c08",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p2c09",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dcp-p2c10",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Written 1640 as the second part of The Elements of Law; first printed 1650 as De Corpore Politico (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dc-dedication",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-preface",
+        "date": "1647",
+        "date_precision": "year",
+        "date_label": "1647",
+        "basis": "The Preface to the Reader, first printed in the enlarged Latin edition of 1647; this text the English version of 1651, whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c01",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c02",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c03",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c04",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c05",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c06",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c07",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c08",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c09",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c10",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c11",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c12",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c13",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c14",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c15",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c16",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c17",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-dc-c18",
+        "date": "1642",
+        "date_precision": "year",
+        "date_label": "1642",
+        "basis": "First published in Latin, Paris, 1642 (De Cive); this text the English version, Philosophical Rudiments concerning Government and Society (1651), whose translator is disputed (Molesworth, vol. II, 1841)."
+      },
+      {
+        "unit_id": "th-lev-dedication",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-introduction",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c01",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c02",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c03",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c04",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c05",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c06",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c07",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c08",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c09",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c10",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c11",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c12",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c13",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c14",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c15",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c16",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c17",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c18",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c19",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c20",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c21",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c22",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c23",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c24",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c25",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c26",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c27",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c28",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c29",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c30",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c31",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c32",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c33",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c34",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c35",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c36",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c37",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c38",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c39",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c40",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c41",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c42",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c43",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c44",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c45",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c46",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-c47",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-lev-review",
+        "date": "1651",
+        "date_precision": "year",
+        "date_label": "1651",
+        "basis": "First published London, 1651 (Molesworth, vol. III, 1839)."
+      },
+      {
+        "unit_id": "th-ln-letter",
+        "date": "1654",
+        "date_precision": "year",
+        "date_label": "1654",
+        "basis": "First published 1654, by another hand than his, with a preface not his (stripped); the edition dates the letter Rouen, 20 August 1652, and notes that the first edition printed 1646 (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-ln-reason",
+        "date": "1654",
+        "date_precision": "year",
+        "date_label": "1654",
+        "basis": "First published 1654, by another hand than his, with a preface not his (stripped); the edition dates the letter Rouen, 20 August 1652, and notes that the first edition printed 1646 (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-ln-distinctions",
+        "date": "1654",
+        "date_precision": "year",
+        "date_label": "1654",
+        "basis": "First published 1654, by another hand than his, with a preface not his (stripped); the edition dates the letter Rouen, 20 August 1652, and notes that the first edition printed 1646 (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-ln-opinion",
+        "date": "1654",
+        "date_precision": "year",
+        "date_label": "1654",
+        "basis": "First published 1654, by another hand than his, with a preface not his (stripped); the edition dates the letter Rouen, 20 August 1652, and notes that the first edition printed 1646 (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-ln-reasons",
+        "date": "1654",
+        "date_precision": "year",
+        "date_label": "1654",
+        "basis": "First published 1654, by another hand than his, with a preface not his (stripped); the edition dates the letter Rouen, 20 August 1652, and notes that the first edition printed 1646 (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dav",
+        "date": "1650",
+        "date_precision": "year",
+        "date_label": "1650",
+        "basis": "Dated Paris, 10 January 1650 in the edition; first printed 1650 with Davenant's preface to Gondibert, which is not here (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-con",
+        "date": "1662",
+        "date_precision": "year",
+        "date_label": "1662",
+        "basis": "First published 1662 (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-bra-reader",
+        "date": "1668",
+        "date_precision": "year",
+        "date_label": "1668",
+        "basis": "Written 1668; first printed 1682, after his death (Molesworth, vol. IV, 1840); dated as written (O58)."
+      },
+      {
+        "unit_id": "th-bra-answer",
+        "date": "1668",
+        "date_precision": "year",
+        "date_label": "1668",
+        "basis": "Written 1668; first printed 1682, after his death (Molesworth, vol. IV, 1840); dated as written (O58)."
+      },
+      {
+        "unit_id": "th-her",
+        "date": "1668",
+        "date_precision": "year",
+        "date_label": "1668",
+        "basis": "Written 1668; first printed 1680, after his death (Molesworth, vol. IV, 1840); dated as written (O58)."
+      },
+      {
+        "unit_id": "th-how",
+        "date": "1668",
+        "date_precision": "year",
+        "date_label": "1668",
+        "basis": "Dated by the letter itself, Chatsworth, 24 October 1668; printed in the edition from the autograph (Molesworth, vol. IV, 1840)."
+      },
+      {
+        "unit_id": "th-dia-01",
+        "date": "1666",
+        "date_precision": "year",
+        "date_label": "1666",
+        "basis": "Unpublished in his life; first printed 1681 (Molesworth, vol. VI, 1840); dated as written (O58). PENDING: the brief dates it by \"the blind check's date\" and gives none; 1666 is taken provisionally."
+      },
+      {
+        "unit_id": "th-dia-02",
+        "date": "1666",
+        "date_precision": "year",
+        "date_label": "1666",
+        "basis": "Unpublished in his life; first printed 1681 (Molesworth, vol. VI, 1840); dated as written (O58). PENDING: the brief dates it by \"the blind check's date\" and gives none; 1666 is taken provisionally."
+      },
+      {
+        "unit_id": "th-dia-03",
+        "date": "1666",
+        "date_precision": "year",
+        "date_label": "1666",
+        "basis": "Unpublished in his life; first printed 1681 (Molesworth, vol. VI, 1840); dated as written (O58). PENDING: the brief dates it by \"the blind check's date\" and gives none; 1666 is taken provisionally."
+      },
+      {
+        "unit_id": "th-dia-04",
+        "date": "1666",
+        "date_precision": "year",
+        "date_label": "1666",
+        "basis": "Unpublished in his life; first printed 1681 (Molesworth, vol. VI, 1840); dated as written (O58). PENDING: the brief dates it by \"the blind check's date\" and gives none; 1666 is taken provisionally."
+      },
+      {
+        "unit_id": "th-dia-05",
+        "date": "1666",
+        "date_precision": "year",
+        "date_label": "1666",
+        "basis": "Unpublished in his life; first printed 1681 (Molesworth, vol. VI, 1840); dated as written (O58). PENDING: the brief dates it by \"the blind check's date\" and gives none; 1666 is taken provisionally."
+      },
+      {
+        "unit_id": "th-dia-06",
+        "date": "1666",
+        "date_precision": "year",
+        "date_label": "1666",
+        "basis": "Unpublished in his life; first printed 1681 (Molesworth, vol. VI, 1840); dated as written (O58). PENDING: the brief dates it by \"the blind check's date\" and gives none; 1666 is taken provisionally."
+      },
+      {
+        "unit_id": "th-dia-07",
+        "date": "1666",
+        "date_precision": "year",
+        "date_label": "1666",
+        "basis": "Unpublished in his life; first printed 1681 (Molesworth, vol. VI, 1840); dated as written (O58). PENDING: the brief dates it by \"the blind check's date\" and gives none; 1666 is taken provisionally."
+      },
+      {
+        "unit_id": "th-dia-08",
+        "date": "1666",
+        "date_precision": "year",
+        "date_label": "1666",
+        "basis": "Unpublished in his life; first printed 1681 (Molesworth, vol. VI, 1840); dated as written (O58). PENDING: the brief dates it by \"the blind check's date\" and gives none; 1666 is taken provisionally."
+      },
+      {
+        "unit_id": "th-dia-09",
+        "date": "1666",
+        "date_precision": "year",
+        "date_label": "1666",
+        "basis": "Unpublished in his life; first printed 1681 (Molesworth, vol. VI, 1840); dated as written (O58). PENDING: the brief dates it by \"the blind check's date\" and gives none; 1666 is taken provisionally."
+      },
+      {
+        "unit_id": "th-dia-10",
+        "date": "1666",
+        "date_precision": "year",
+        "date_label": "1666",
+        "basis": "Unpublished in his life; first printed 1681 (Molesworth, vol. VI, 1840); dated as written (O58). PENDING: the brief dates it by \"the blind check's date\" and gives none; 1666 is taken provisionally."
+      },
+      {
+        "unit_id": "th-beh-1",
+        "date": "1668",
+        "date_precision": "year",
+        "date_label": "1668",
+        "basis": "Written 1668 and refused a licence; printed without authority 1679 and from his manuscript 1682 (Molesworth, vol. VI, 1840); dated as written (O58)."
+      },
+      {
+        "unit_id": "th-beh-2",
+        "date": "1668",
+        "date_precision": "year",
+        "date_label": "1668",
+        "basis": "Written 1668 and refused a licence; printed without authority 1679 and from his manuscript 1682 (Molesworth, vol. VI, 1840); dated as written (O58)."
+      },
+      {
+        "unit_id": "th-beh-3",
+        "date": "1668",
+        "date_precision": "year",
+        "date_label": "1668",
+        "basis": "Written 1668 and refused a licence; printed without authority 1679 and from his manuscript 1682 (Molesworth, vol. VI, 1840); dated as written (O58)."
+      },
+      {
+        "unit_id": "th-beh-4",
+        "date": "1668",
+        "date_precision": "year",
+        "date_label": "1668",
+        "basis": "Written 1668 and refused a licence; printed without authority 1679 and from his manuscript 1682 (Molesworth, vol. VI, 1840); dated as written (O58)."
+      }
+    ]
+  },
+  "locators": "<Work> (<year>), <division>. Human Nature (1650), The Epistle Dedicatory | Ch. <ROMAN> | Conclusion; De Corpore Politico (1650), Pt. <ROMAN>, Ch. <ROMAN>; Philosophical Rudiments (1642 | 1647), The Epistle Dedicatory | The Author’s Preface to the Reader | <Liberty | Dominion | Religion>, Ch. <ROMAN>, <title>; Leviathan (1651), The Epistle Dedicatory | The Introduction | Pt. <ROMAN>, Ch. <ROMAN>, <title> | A Review, and Conclusion; Of Liberty and Necessity (1654), <section>; Answer to Davenant's Preface (1650); Considerations upon the Reputation (1662); Answer to Bishop Bramhall (1668), To the Reader | The Answer; Historical Narration concerning Heresy (1668); Letter to Edward Howard (1668); Dialogue of the Common Laws (1666), <topic, from the edition's sidenote that opens it>; Behemoth (1668), Part <ROMAN>. No locator is finer than its unit.",
+  "exclusions": [
+    "vol2: envelope: 2 spans",
+    "vol2: rule: 24 spans",
+    "vol2: transcriber_note: 1 spans",
+    "vol2: title_page: 1 spans",
+    "vol2: heading: 43 spans",
+    "vol2: contents: 1 spans",
+    "vol2: summary: 18 spans",
+    "vol2: sidenote: 331 spans",
+    "vol2: note_marker: 21 spans",
+    "vol2: footnote: 21 spans",
+    "vol2: back_matter: 1 spans",
+    "vol3: envelope: 2 spans",
+    "vol3: rule: 50 spans",
+    "vol3: transcriber_note: 1 spans",
+    "vol3: title_page: 2 spans",
+    "vol3: illustration: 2 spans",
+    "vol3: heading: 107 spans",
+    "vol3: contents: 1 spans",
+    "vol3: sidenote: 809 spans",
+    "vol3: table: 1 spans",
+    "vol3: back_matter: 1 spans",
+    "vol4: envelope: 2 spans",
+    "vol4: rule: 52 spans",
+    "vol4: transcriber_note: 1 spans",
+    "vol4: title_page: 7 spans",
+    "vol4: contents: 1 spans",
+    "vol4: reader_preface: 3 spans",
+    "vol4: heading: 61 spans",
+    "vol4: verses_by_another: 2 spans",
+    "vol4: sidenote: 284 spans",
+    "vol4: summary: 23 spans",
+    "vol4: producer_stray: 2 spans",
+    "vol4: note_marker: 3 spans",
+    "vol4: footnote: 2 spans",
+    "vol4: edition_reference: 15 spans",
+    "vol4: epigraph: 1 spans",
+    "vol4: end_mark: 1 spans",
+    "vol4: bookseller_advertisement: 1 spans",
+    "vol4: citation: 1 spans",
+    "vol4: edition_bracket: 4 spans",
+    "vol4: back_matter: 1 spans",
+    "vol6: envelope: 2 spans",
+    "vol6: rule: 9 spans",
+    "vol6: transcriber_note: 1 spans",
+    "vol6: title_page: 3 spans",
+    "vol6: contents: 1 spans",
+    "vol6: heading: 19 spans",
+    "vol6: bookseller_preface: 1 spans",
+    "vol6: sidenote_marker: 1 spans",
+    "vol6: sidenote: 1 spans",
+    "vol6: table: 1 spans",
+    "vol6: rhetoric: 3 spans",
+    "vol6: back_matter: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "One edition throughout: Molesworth's English Works (1839–45), as Project Gutenberg transcribes it; the transcribers corrected printer's errors and list them in their notes (stripped), and removed sidenotes repeated across pages.",
+    "Not in the corpus (the brief; recorded, not fetched): vol. I (De Corpore in its English of 1656, by another hand), vol. V (The Questions concerning Liberty, Necessity and Chance, half of it Bramhall's interleaved text), vol. VII (the mathematical controversies), and the translations of Thucydides and Homer.",
+    "Philosophical Rudiments concerning Government and Society: the English version (1651) of De Cive, whose translator is disputed. Its chapters are dated 1642, the Latin first edition; its Preface 1647, the enlarged edition in which it first appeared.",
+    "The Dialogue of the Common Laws (PENDING): dated as written (O58), 1666 taken provisionally; the brief names \"the blind check's date\" and gives none.",
+    "The Dialogue has no printed divisions below its title. It is divided into ten units at the edition's ten sidenotes that open its topics; each sidenote is stripped, and its words carried only in the unit's title.",
+    "Human Nature, Ch. XIII is followed by a four-line Conclusion under its own heading; it is a unit of its own.",
+    "Every chapter summary under a chapter heading (Human Nature, Ch. II–IX; De Corpore Politico; Philosophical Rudiments) is stripped as the edition's, the original's lacking or unknown (rules 9, 15).",
+    "Two tables are stripped (rule 5): Leviathan Ch. IX's chart of the sciences, and Behemoth Part II's four rows of acres for adventurers in Ireland. The sentences that introduce them are kept.",
+    "The Letter to Howard is printed from the autograph; the edition sets two passages in brackets, which its footnotes say the printed letter of 1669 omits. The brackets are stripped as the edition's marks and the words kept; the 1669 variant, given only in a footnote, is not in the corpus.",
+    "In the Answer to Davenant a reference line under a quoted verse (\"GONDIBERT, Book ii. Canto 5, verse 44.\") is stripped as the edition's (rules 9, 15); the verse is kept.",
+    "Of Liberty and Necessity: the date line \"Rouen, Aug. 20, 1652.\" is kept as printed; the edition's footnote that the first edition read 1646 is stripped.",
+    "Two producer strays outside the text are stripped: \"pm hrdbl\" before the letter of Of Liberty and Necessity, and \"sp 2\" after De Corpore Politico, Pt. I, Ch. III.",
+    "A lone \"]\" after the transliteration \"poiein\" in Philosophical Rudiments, Ch. XVII, its opening bracket absent, is kept as printed (PENDING).",
+    "In the Dialogue, two italic openings print as HTML markup \"<cite lang=\"la\">\" (Natura Brevium), kept as printed (PENDING).",
+    "Italic markup is kept as printed with underscores (Smith's precedent).",
+    "Human Nature, Ch. IV keeps one bracket of uncertain hand as printed, \"[_will_]\" (rule 4).",
+    "The edition's references to its own volumes and pages, which Molesworth gives in place of Hobbes's own citations, are stripped, 15 in all (the Answer to Bramhall 9, the Considerations 6): for example \"(vol. III. page 672)\", \"(_Leviathan_, p. 625)\", \"(vol. I. p. 412)\". Hobbes's own references are kept: \"(page 5)\" and \"(page 167)\" in the Considerations, and the Dialogue's to Coke's Institutes."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

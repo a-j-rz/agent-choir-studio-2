@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "thomas_hobbes",
+  "lived": {
+    "born": 1588,
+    "died": 1679
+  },
+  "horizon_year": 1679,
+  "horizon_year_basis": "Knowledge as of death (K15): died 4 December 1679 at Hardwick Hall, Derbyshire, a house of the Cavendish family. Born 5 April 1588 at Westport, by Malmesbury, Wiltshire. Behemoth, the Dialogue of the Common Laws and the Historical Narration concerning Heresy were printed in or just after his last year, 1679–82.",
+  "milieu": "Born at Westport, by Malmesbury, the son of a vicar of the same name; schooled at Malmesbury and at Magdalen Hall, Oxford (BA 1608), in the scholastic logic and physics he later scorned. From 1608 tutor, secretary and companion in the household of William Cavendish, later the second Earl of Devonshire, and of his son; travelled with them in France and Italy (about 1610–15). Worked for a time as an amanuensis to Francis Bacon in the 1620s. Published a translation of Thucydides (1629). On a second tour (1629–30), with another pupil, discovered Euclid's geometry; on a third (1634–36) met Galileo at Florence and joined Marin Mersenne's circle in Paris. Circulated The Elements of Law in manuscript in 1640, then fled to Paris in November 1640, fearing the Long Parliament; wrote the third set of objections to Descartes's Meditations (1641); published De Cive (Paris, 1642; enlarged, Amsterdam, 1647); taught mathematics to the exiled Prince of Wales (1646–47). Published Leviathan in London in 1651 and returned to England that winter. Debated free will with Bishop John Bramhall (Of Liberty and Necessity, 1654, unauthorised; The Questions concerning Liberty, Necessity and Chance, 1656) and geometry with John Wallis for twenty years; published De Corpore (1655) and De Homine (1658). After the Restoration received a pension from Charles II; in 1666 the Commons committee on a bill against atheism was ordered to examine Leviathan, and he was forbidden to publish on politics and religion. Wrote Behemoth, refused a licence, and translated Homer in his eighties. Wrote in English and Latin.",
+  "traditions": [
+    {
+      "tradition": "european-early-modern",
+      "basis": "Lived 1588–1679 in England, France and, on tour, Italy: the court and country houses of the Cavendish family, the scientific circle of Mersenne's Paris, Galileo's mechanics and Euclid's geometry, and the political and religious struggles of the English civil wars and the Restoration. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: latin-medieval, through the scholastic philosophy he was taught at Oxford and attacked, the English common law, and the Christian theology and scripture that Parts III and IV of Leviathan read; and greco-roman, through the Greek and Latin he read and wrote, Thucydides whom he translated, Aristotle whom he opposed, and Euclid.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in England and France in the mid-seventeenth century."
+}

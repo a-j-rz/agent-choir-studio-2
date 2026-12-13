@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "william_james",
+  "lived": {
+    "born": 1842,
+    "died": 1910
+  },
+  "horizon_year": 1910,
+  "horizon_year_basis": "Knowledge as of death (K15): died 26 August 1910 at his summer house at Chocorua, New Hampshire. Born 11 January 1842 in New York City. Some Problems of Philosophy (1911), Memories and Studies (1911) and Essays in Radical Empiricism (1912) were published after his death. Tradition global-modern (owner, 2026-12-13).",
+  "milieu": "Born in New York, the eldest son of Henry James Sr., a theologian and follower of Swedenborg, and Mary Walsh; the novelist Henry James was his brother. Schooled irregularly in New York and in Europe, in London, Paris, Geneva and Bonn. Studied painting with William Morris Hunt at Newport (about 1860), then chemistry and comparative anatomy at Harvard's Lawrence Scientific School (from 1861); joined Louis Agassiz's expedition to Brazil (1865–66); studied in Germany (1867–68), reading the new physiological psychology; took his MD at Harvard (1869). Passed through a crisis of depression (1869–70), from which Renouvier's account of free will helped him. Taught anatomy and physiology at Harvard from 1873, then psychology, with a laboratory for demonstrations from about 1875, and philosophy. Married Alice Howe Gibbens (1878). A founder of the American Society for Psychical Research (1884). Published The Principles of Psychology (1890), its abridgement the Briefer Course (1892), The Will to Believe (1897) and Talks to Teachers (1899). Gave the Gifford Lectures at Edinburgh (1901–02), published as The Varieties of Religious Experience (1902); lectured on pragmatism at the Lowell Institute and Columbia (1906–07); retired from Harvard (1907); gave the Hibbert Lectures at Oxford (1908), published as A Pluralistic Universe (1909); The Meaning of Truth (1909). Met Freud and Jung at Clark University in September 1909. Twice president of the American Psychological Association (1894, 1904). Wrote in English.",
+  "traditions": [
+    {
+      "tradition": "global-modern",
+      "basis": "Lived 1842–1910 in New England, New York and, often, Europe: the American university and the new experimental psychology of Germany and France, the physiology and medicine of his training, Darwin's biology, and from about 1900 the international science of congresses, lecture series and journals in which his last books were given and read. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-modern, the nineteenth-century philosophy, psychology and medicine he trained in and argued with (Mill, Spencer, Renouvier, Helmholtz, Wundt, the British idealists); european-early-modern, through the British empiricists he took his radical empiricism from (Locke, Berkeley, Hume); latin-medieval, through the Protestant Christianity whose experience the Varieties studies; and greco-roman, through the classical philosophy he read.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in New England and Europe at the turn of the twentieth century."
+}

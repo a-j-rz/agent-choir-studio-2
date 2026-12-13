@@ -1,0 +1,12 @@
+{
+  "schema_version": "1",
+  "seed": "e2c45fa8e457416e2714536f2440ba9e5bd5bc96d07054e5e08210b1bce22f38",
+  "rule": "seed = SHA-256 of the strata file's bytes followed by TEMPLATE's UTF-8 bytes; for each stratum, bank = 1 + (int(SHA-256(f\"{seed}:{stratum}\"), 16) mod 3), the question number held out; the other two questions grow the tree",
+  "strata_sha256": "65dbbcfafdc9363e2c0df7676f55f9c94e71bc0e04bd69fd5fd8b3046122d925",
+  "template_sha256": "0376dfecb41cd3707a93d1db6a4375f0f621ff470085c4f4ea3d05d4a3bbc3a4",
+  "bank": {
+    "FIG-niccolo_machiavelli-1": 1,
+    "FIG-niccolo_machiavelli-2": 2,
+    "FIG-niccolo_machiavelli-3": 3
+  }
+}

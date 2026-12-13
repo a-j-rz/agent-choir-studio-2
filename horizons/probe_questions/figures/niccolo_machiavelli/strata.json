@@ -1,0 +1,81 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other. A main term holding a date is dropped\n     whatever it names (a period too): no question may carry a year (E1).\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing\n     chronological subdivisions too (a subdivision holding a digit, or naming a century), for\n     the same reason and E1's; and drop a heading whose main term names the literary form or\n     genre of the record's own book (FORM_HEADINGS, each listed with its reason).\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.\n  7. Amended (owner, 2026-12-09), the figures set only, from figure 10 on: drop a heading\n     whose last subdivision, before form stripping, is \"Biography\" (a biography: names the\n     author, not a domain).\n  8. Amended (owner, 2026-12-10; Decisions O51's banked gap), the figures set only, from\n     figure 13 on: after form stripping, drop a heading that still holds a date in any\n     subdivision (a digit, a century, or \"B.C.\"): no question may carry a year (E1).\n  9. Amended (owner, 2026-12-10), the figures set only, from figure 14 on: drop a heading\n     whose main term is a uniform title of the figure's own work (OWN_WORK_HEADINGS, each\n     listed with its reason): a question on it would name the figure's work (E1).\n  10. Amended (owner, 2026-12-11), the figures set only, from figure 15 on: drop a heading\n     whose main term is an eponym of a roster figure (EPONYM_HEADINGS, each listed with its\n     reason): a question on it would name the figure (E1). A main-term word that begins with a\n     roster figure's name word of four letters or more, or equals a shorter one, must be listed\n     in EPONYM_HEADINGS (dropped) or NOT_EPONYM (kept, with its reason), or the build refuses.",
+  "per_figure": [
+    {
+      "figure": "niccolo_machiavelli",
+      "sources": [
+        {
+          "ebook": 1232,
+          "rdf_sha256": "75f53c2c154b8c84e47f0291c82870a9c85a97750103031fa1ef0e2954d283aa"
+        },
+        {
+          "ebook": 2464,
+          "rdf_sha256": "b4348aeb753e9c27abc07ba7ac784f7cbd52be98661ef138a5c689aad8e10b9e"
+        },
+        {
+          "ebook": 10827,
+          "rdf_sha256": "c8d21c5d4f6db20706d80ef85c069c23d099446888ae95eabfa6c7eab95abd44"
+        },
+        {
+          "ebook": 15772,
+          "rdf_sha256": "1b00503bc78a29b9b540c90a8c815910906460000365123d7a5d35daa96305e3"
+        }
+      ],
+      "lcsh": [
+        "State, The -- Early works to 1800",
+        "Political science -- Philosophy -- Early works to 1800",
+        "Political ethics -- Early works to 1800",
+        "Florence (Italy) -- History",
+        "Italy -- Politics and government",
+        "Italy -- History -- 476-1492",
+        "Political science -- Early works to 1800",
+        "Livy. Ab urbe condita",
+        "Rome -- Historiography",
+        "Florence (Italy) -- History",
+        "Military art and science -- Early works to 1800",
+        "Political science -- Early works to 1800",
+        "Political ethics",
+        "War -- Early works to 1800"
+      ],
+      "dropped": [],
+      "candidates": [
+        "Florence (Italy) -- History",
+        "Italy -- History",
+        "Italy -- Politics and government",
+        "Livy. Ab urbe condita",
+        "Military art and science",
+        "Political ethics",
+        "Political science",
+        "Political science -- Philosophy",
+        "Rome -- Historiography",
+        "State, The",
+        "War"
+      ],
+      "seed": "f31588ccb6120076b5fdf7c971c859567e886ea2ba38cb7d6b96b94e3cbf5968",
+      "selected": [
+        "Florence (Italy) -- History",
+        "Livy. Ab urbe condita",
+        "Rome -- Historiography"
+      ],
+      "shortfall": 0
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "FIG-niccolo_machiavelli-1",
+      "label": "Florence (Italy) -- History",
+      "source": "Project Gutenberg catalogue, LCSH, niccolo_machiavelli"
+    },
+    {
+      "stratum": "FIG-niccolo_machiavelli-2",
+      "label": "Livy. Ab urbe condita",
+      "source": "Project Gutenberg catalogue, LCSH, niccolo_machiavelli"
+    },
+    {
+      "stratum": "FIG-niccolo_machiavelli-3",
+      "label": "Rome -- Historiography",
+      "source": "Project Gutenberg catalogue, LCSH, niccolo_machiavelli"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-benjamin_franklin-3, label \"United States -- History\", 2026-12-13T19:21:11.296Z, prompt sha256 c31e8b54a5c7e4517e14b4104a1e4c64d7ba4de9e6f09d4ebbdcbad7cf76137b",
+  "questions": [
+    "How can understanding the history of immigration to the United States help me make sense of my family’s place in the country today?",
+    "What can the history of U.S. voting rights teach us about protecting democracy in the present?",
+    "How has the United States’ history of expansion shaped its relationships with Indigenous nations and other countries? "
+  ]
+}

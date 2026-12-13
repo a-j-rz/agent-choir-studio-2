@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-thomas_hobbes-1, label \"Philosophy, English\", 2026-12-13T19:20:24.121Z, prompt sha256 00cc87ee55355e7b6c4c2c28dd4ff375238692f9579f9bdcf40926e9a3c8f15b",
+  "questions": [
+    "How can I build a meaningful life when career success and personal fulfillment seem to pull me in different directions?",
+    "How does the English language shape what we can think and say about identity, justice, and belonging?",
+    "What responsibilities do writers and readers have when language is used to spread misinformation or deepen social divisions?"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-benjamin_franklin-1.json sha256 15cca5b36c045bdccfed1ecd0357cca55f958f7bd2858e7c1338501e71eef55a; FIG-benjamin_franklin-2.json sha256 aedb4e804450cf4359a8a48ac20800d1fe79dcf96be20d93b26d83cb5db07326; FIG-benjamin_franklin-3.json sha256 03c851ae0e92570e446e3805b5a34d229244adacba3aa1b3db3c819411822f87; split.json sha256 41a6dfbe787aa76f7b16f4430c7633e50784ddbb6ef2156b76cc9f21d9aeb62e",
+  "questions": [
+    "What responsibilities do ordinary people have to respond to injustice and environmental harm when their individual actions seem small?",
+    "How can physics help societies produce cleaner energy without worsening inequality?",
+    "How can understanding the history of immigration to the United States help me make sense of my family’s place in the country today?"
+  ]
+}

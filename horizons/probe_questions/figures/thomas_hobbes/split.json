@@ -1,0 +1,10 @@
+{
+  "schema_version": "1",
+  "seed": "0e6f9b781ba594722d02924de7f02663d0ac1e7731fe7297e49c6ecd4c661614",
+  "rule": "seed = SHA-256 of the strata file's bytes followed by TEMPLATE's UTF-8 bytes; for each stratum, bank = 1 + (int(SHA-256(f\"{seed}:{stratum}\"), 16) mod 3), the question number held out; the other two questions grow the tree",
+  "strata_sha256": "43951062996f02e171267019270a553ec764f3cbf78f407db99ad4a105ec3217",
+  "template_sha256": "0376dfecb41cd3707a93d1db6a4375f0f621ff470085c4f4ea3d05d4a3bbc3a4",
+  "bank": {
+    "FIG-thomas_hobbes-1": 1
+  }
+}

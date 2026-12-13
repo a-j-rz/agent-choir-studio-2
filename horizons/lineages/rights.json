@@ -71,6 +71,37 @@
       "confidence": "medium"
     },
     {
+      "sense_id": "rights.liberty_of_conscience",
+      "label": "Liberty of conscience",
+      "summary": "Each person may follow his own conscience in religion without being forced by church or magistrate; the claim of the dissenting sects.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1647,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [
+        "rights.subjective_right"
+      ],
+      "terms": [
+        "liberty of conscience"
+      ],
+      "markers": [
+        "no one is to be forced in religion against his conscience"
+      ],
+      "hazards": [
+        "Dated by Hobbes's preface to De Cive (1647), which reports the charge that he had 'taken away liberty of conscience'; the claim is older among the Reformation's dissenters. Locke grounded it in natural right (rights.natural_rights, 1689)."
+      ],
+      "sources": [
+        {
+          "citation": "Hobbes, De Cive, Preface to the Reader (1647); De Corpore Politico II.6 (1650)",
+          "note": "liberty of conscience as the sectaries' demand."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "rights.natural_rights",
       "label": "Inalienable natural rights",
       "summary": "Every man has natural rights to life, liberty and property that government must protect.",
@@ -84,9 +115,7 @@
       "prerequisites": [
         "rights.subjective_right"
       ],
-      "terms": [
-        "liberty of conscience"
-      ],
+      "terms": [],
       "markers": [
         "government exists to protect rights men already have"
       ],

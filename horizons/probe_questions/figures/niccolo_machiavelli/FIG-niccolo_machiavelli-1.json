@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-niccolo_machiavelli-1, label \"Florence (Italy) -- History\", 2026-12-13T19:18:20.096Z, prompt sha256 cbed359ea52ca9ba797267b81938403a53b0fcaf518e7c35b9f6d9142c9914ca",
+  "questions": [
+    "What can Florence’s history of artistic patronage teach me about balancing personal ambition with supporting the common good?",
+    "How did the Medici family’s influence shape ideas about political power, and what parallels should we notice in the world today?",
+    "Whose stories have been left out of the usual accounts of Florence’s Renaissance, and how might including them change our understanding of that era?"
+  ]
+}

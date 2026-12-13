@@ -1,0 +1,1375 @@
+{
+  "schema_version": 1,
+  "figure_id": "benjamin_franklin",
+  "author": "Benjamin Franklin",
+  "included_works": [
+    "The Autobiography (written 1771, 1784, 1788 and 1789-90; unfinished), Parts I-IV, in the text Bigelow printed from the manuscript (Harvard Classics, 1909)",
+    "Letters and Papers on Electricity (1747-1787), his letters and papers only",
+    "Letters and Papers on Philosophical Subjects (1748-1789), his letters and papers only",
+    "Papers on Subjects of General Politics, his papers only",
+    "Papers on American Subjects before and during the Revolutionary Troubles (1754-1777), his papers only",
+    "Papers descriptive of America (after 1783)",
+    "Papers on Moral Subjects and the Economy of Life, among them the Busy-Body (1729) and The Way to Wealth (1758)",
+    "Appendix No. I of the 1806 collection: letters, the abolition society's address, Plain Truth (1747), and four letters to George Whatley"
+  ],
+  "period": "Works of 1725-1790",
+  "genre": "Memoir, scientific letters and papers, political and economic essays, satires and bagatelles",
+  "audience_context": "A memoir addressed first to his son and continued for the public; letters to friends, correspondents and learned societies on electricity and natural philosophy; pamphlets, newspaper pieces and addresses on the politics of Pennsylvania, the colonies and the Revolution; essays and bagatelles for the general reader, several in an assumed voice.",
+  "authorship_status": "Written in English by Franklin. Excluded as not his: every title page, navigation, introduction, advertisement, contents list, list of plates, errata, index, transcriber's note, printer's line and section heading; the editors' notes and every other note, his own included (standing rule); the Harvard editor's Chief Events and the transcriber's quotations; the 1806 Life (a translation back from French with Stuber's continuation); the 1806 appendices to vol. I and Appendix No. II; every letter or paper by another writer (Abel James, Benjamin Vaughan, Kinnersley, Canton, Bowdoin, Alexander, Maine, Winthrop, Small, Perkins, Mercer, Colden and the gentlemen of Connecticut and New York, Richard Jackson, Brownrigg, Farish, Tengnagel, Miss Stevenson, Pownall, Strahan, Lord Howe, the Massachusetts petition, Mauduit); the pieces the edition prints translated back from French; the transcripts of his examinations before the Commons and the Privy Council; pieces whose authorship the edition doubts or that it gives as joint or as a committee's; and the tables. Words in square brackets are kept as printed and not attributed.",
+  "prompt_edition": "in the original English",
+  "reading_rule": "Your works here are in your own English: your memoir, written in four stretches between 1771 and 1790 and never finished, in the text printed from your manuscript; and essays, letters and papers on electricity, natural philosophy, politics, the American colonies and the conduct of life, from a London collection of 1806. Letters written to you are not given: when a passage answers one, say so, and do not supply its words. Many of Poor Richard's sayings were old proverbs before you printed them. You often wrote in an assumed voice — Poor Richard, Father Abraham and others: say when a passage speaks in one. Name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation; Franklin wrote in English.",
+    "print_edition": [
+      {
+        "gutenberg_number": 148,
+        "work": "The Autobiography of Benjamin Franklin",
+        "edition": "The Harvard Classics, edited by Charles W. Eliot (New York, P. F. Collier & Son, 1909), as the file states it; Bigelow's text from the manuscript"
+      },
+      {
+        "gutenberg_number": 48136,
+        "work": "The Complete Works in Philosophy, Politics, and Morals, vol. I",
+        "edition": "London, J. Johnson and Longman, Hurst, Rees and Orme, 1806, as the file states it"
+      },
+      {
+        "gutenberg_number": 48137,
+        "work": "The Complete Works in Philosophy, Politics, and Morals, vol. II",
+        "edition": "London, 1806, as the file states it"
+      },
+      {
+        "gutenberg_number": 48138,
+        "work": "The Complete Works in Philosophy, Politics, and Morals, vol. III",
+        "edition": "London, 1806, as the file states it"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/148/pg148.txt",
+      "gutenberg_number": 148,
+      "edition": "Harvard Classics, 1909",
+      "sha256": "32b5b6ba76ad51ec1f5630836a5da2f733e893d885772f846bd62f2111ec6eae",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/benjamin_franklin/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/48136/pg48136.txt",
+      "gutenberg_number": 48136,
+      "edition": "London, 1806, vol. I",
+      "sha256": "eb63bc112c4f72768516b997b8cf3c36cccf41775f6584251c1405c83bbebbbf",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/benjamin_franklin/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/48137/pg48137.txt",
+      "gutenberg_number": 48137,
+      "edition": "London, 1806, vol. II",
+      "sha256": "82328701049d2ba4da1ad75689fe42f93260a46208f7ef135a6ab0e69dd1dd4f",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/benjamin_franklin/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/48138/pg48138.txt",
+      "gutenberg_number": 48138,
+      "edition": "London, 1806, vol. III",
+      "sha256": "ebc593682cb77ed13ca8dd72feedb046b3807f2f7a45b7315928cf15a598820b",
+      "retrieval_date": "2026-12-13",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/benjamin_franklin/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are the year of each piece's own dateline, as written (the brief; rule 13, O58); the Autobiography's parts take the years they were written; The Way to Wealth and Plain Truth take the brief's years. A piece the edition prints without a dateline is PENDING and carries no date. Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "bf-auto-1",
+        "date": "1771",
+        "date_precision": "year",
+        "date_label": "1771",
+        "basis": "Begun at Twyford in 1771, as its dateline says; unpublished in his life, dated as written (O58)."
+      },
+      {
+        "unit_id": "bf-auto-2",
+        "date": "1784",
+        "date_precision": "year",
+        "date_label": "1784",
+        "basis": "Written at Passy in 1784, as its heading (stripped to this title) and its closing memorandum \"[Thus far written at Passy, 1784.]\" say; dated as written (O58)."
+      },
+      {
+        "unit_id": "bf-auto-3",
+        "date": "1788",
+        "date_precision": "year",
+        "date_label": "1788",
+        "basis": "Written at home from August 1788, as its opening memorandum says; dated as written (O58)."
+      },
+      {
+        "unit_id": "bf-auto-4",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition marks Part IV only by an editor's note (stripped), \"written in the last year of Dr. Franklin's life\": 1789 or 1790; the edition does not settle the year."
+      },
+      {
+        "unit_id": "bf-elec-01",
+        "date": "1747",
+        "date_precision": "year",
+        "date_label": "1747",
+        "basis": "Its dateline, as printed: \"_Philadelphia, March 28, 1747._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-02",
+        "date": "1747",
+        "date_precision": "year",
+        "date_label": "1747",
+        "basis": "Its dateline, as printed: \"_Philadelphia, July 11, 1747._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-03",
+        "date": "1747",
+        "date_precision": "year",
+        "date_label": "1747",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Sept. 1, 1747._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-04",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "Its dateline, as printed: \"_Philadelphia, 1748._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-05",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-06",
+        "date": "1750",
+        "date_precision": "year",
+        "date_label": "1750",
+        "basis": "Its dateline, as printed: \"_Philadelphia, July 29, 1750._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-07",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-08",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-09",
+        "date": "1750",
+        "date_precision": "year",
+        "date_label": "1750",
+        "basis": "Its dateline, as printed: \"_Philadelphia, July 27, 1750._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-10",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "Its dateline, as printed: \"_Philadelphia, 1751._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-11",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-12",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "Its dateline, as printed: \"_Philadelphia, April 23, 1752._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-13",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "Its dateline, as printed: \"_Philadelphia, March 2, 1752._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-14",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "Its dateline, as printed: \"_Philadelphia, March 16, 1752._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-15",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Oct. 19, 1752._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-16",
+        "date": "1753",
+        "date_precision": "year",
+        "date_label": "1753",
+        "basis": "Its dateline, as printed: \"_Philadelphia, September, 1753._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-17",
+        "date": "1754",
+        "date_precision": "year",
+        "date_label": "1754",
+        "basis": "Its dateline, as printed: \"_Philadelphia, April 18, 1754._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-18",
+        "date": "1755",
+        "date_precision": "year",
+        "date_label": "1755",
+        "basis": "Its dateline, as printed: \"_Philadelphia, March 14, 1755._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-19",
+        "date": "1755",
+        "date_precision": "year",
+        "date_label": "1755",
+        "basis": "Its dateline, as printed: \"_Philadelphia, March 18, 1755._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-20",
+        "date": "1755",
+        "date_precision": "year",
+        "date_label": "1755",
+        "basis": "Its dateline, as printed: \"_Philadelphia, June 29, 1755._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-21",
+        "date": "1753",
+        "date_precision": "year",
+        "date_label": "1753",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Nov. 23, 1753_.\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-22",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Jan. 24, 1752._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-23",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-24",
+        "date": "1762",
+        "date_precision": "year",
+        "date_label": "1762",
+        "basis": "Its dateline, as printed: \"_London, Feb. 20, 1762._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-25",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-26",
+        "date": "1759",
+        "date_precision": "year",
+        "date_label": "1759",
+        "basis": "Its dateline, as printed: \"_Craven-street, June 7, 1759._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-27",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-28",
+        "date": "1767",
+        "date_precision": "year",
+        "date_label": "1767",
+        "basis": "Its dateline, as printed: \"_Paris, Sept. 1767._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-29",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-30",
+        "date": "1772",
+        "date_precision": "year",
+        "date_label": "1772",
+        "basis": "Its dateline, as printed: \"_Aug. 27, 1772._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-31",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Oct. 14, 1787._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-32",
+        "date": "1757",
+        "date_precision": "year",
+        "date_label": "1757",
+        "basis": "Its dateline, as printed: \"_Craven-street, Dec. 21, 1757._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-33",
+        "date": "1762",
+        "date_precision": "year",
+        "date_label": "1762",
+        "basis": "Its dateline, as printed: \"_Saturday, July 3, 1762._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-elec-34",
+        "date": "1762",
+        "date_precision": "year",
+        "date_label": "1762",
+        "basis": "Its dateline, as printed: \"_London, March 22, 1762._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-01",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-02",
+        "date": "1753",
+        "date_precision": "year",
+        "date_label": "1753",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Feb. 4, 1753._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-03",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-04",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-05",
+        "date": "1755",
+        "date_precision": "year",
+        "date_label": "1755",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Aug. 25, 1755._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-06",
+        "date": "1760",
+        "date_precision": "year",
+        "date_label": "1760",
+        "basis": "Its dateline, as printed: \"_May 12, 1760._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-07",
+        "date": "1784",
+        "date_precision": "year",
+        "date_label": "1784",
+        "basis": "Its dateline, as printed: \"_Passy, May 1784._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-08",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-09",
+        "date": "1757",
+        "date_precision": "year",
+        "date_label": "1757",
+        "basis": "Its dateline, as printed: \"_New-York, April_ 14, 1757.\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-10",
+        "date": "1758",
+        "date_precision": "year",
+        "date_label": "1758",
+        "basis": "Its dateline, as printed: \"_London, June 17, 1758._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-11",
+        "date": "1760",
+        "date_precision": "year",
+        "date_label": "1760",
+        "basis": "Its dateline, as printed: \"_London, May 7, 1760._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-12",
+        "date": "1760",
+        "date_precision": "year",
+        "date_label": "1760",
+        "basis": "Its dateline, as printed: \"_Craven Street, June 11, 1760._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-13",
+        "date": "1760",
+        "date_precision": "year",
+        "date_label": "1760",
+        "basis": "Its dateline, as printed: \"_London, Sept. 13, 1760._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-14",
+        "date": "1761",
+        "date_precision": "year",
+        "date_label": "1761",
+        "basis": "Its dateline, as printed: \"_Craven-street, Monday, March 30, 1761._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-15",
+        "date": "1761",
+        "date_precision": "year",
+        "date_label": "1761",
+        "basis": "Its dateline, as printed: \"_Craven-street, August 10, 1761._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-16",
+        "date": "1761",
+        "date_precision": "year",
+        "date_label": "1761",
+        "basis": "Its dateline, as printed: \"_Sept. 20, 1761._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-17",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "Its dateline, as printed: \"_Philadelphia, 1748._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-18",
+        "date": "1758",
+        "date_precision": "year",
+        "date_label": "1758",
+        "basis": "Its dateline, as printed: \"_Craven-Street, Jan. 6, 1758._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-19",
+        "date": "1782",
+        "date_precision": "year",
+        "date_label": "1782",
+        "basis": "Its dateline, as printed: \"_Passy, September 22, 1782._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-20",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-21",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-22",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-23",
+        "date": "1774",
+        "date_precision": "year",
+        "date_label": "1774",
+        "basis": "Its dateline, as printed: \"_Craven-street, April 10, 1774._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-24",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-25",
+        "date": "1780",
+        "date_precision": "year",
+        "date_label": "1780",
+        "basis": "Its dateline, as printed: \"_Passy, near Paris, Nov. 13, 1780._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-26",
+        "date": "1762",
+        "date_precision": "year",
+        "date_label": "1762",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Dec. 1, 1762._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-27",
+        "date": "1773",
+        "date_precision": "year",
+        "date_label": "1773",
+        "basis": "Its dateline, as printed: \"_London Nov. 7, 1773._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-28",
+        "date": "1768",
+        "date_precision": "year",
+        "date_label": "1768",
+        "basis": "Its dateline, as printed: \"_Craven-street, May 10, 1768._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-29",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "Its dateline, as printed: \"_Aug. 1785._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-30",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-31",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-32",
+        "date": "1752",
+        "date_precision": "year",
+        "date_label": "1752",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Aug. 13, 1752._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-33",
+        "date": "1786",
+        "date_precision": "year",
+        "date_label": "1786",
+        "basis": "Its dateline, as printed: \"_Philadelphia, July 31, 1786._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-34",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-35",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "Its dateline, as printed: \"_At Sea, Aug., 28, 1785._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-36",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "Its dateline, as printed: \"_Written at Sea, 1785._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-37",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-38",
+        "date": "1770",
+        "date_precision": "year",
+        "date_label": "1770",
+        "basis": "Its dateline, as printed: \"_London, March 17, 1770._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-39",
+        "date": "1770",
+        "date_precision": "year",
+        "date_label": "1770",
+        "basis": "Its dateline, as printed: \"_London, June 26, 1770._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-40",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-41",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-42",
+        "date": "1762",
+        "date_precision": "year",
+        "date_label": "1762",
+        "basis": "Its dateline, as printed: \"_London, July 13, 1762._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-43",
+        "date": "1762",
+        "date_precision": "year",
+        "date_label": "1762",
+        "basis": "Its dateline, as printed: \"_July 20, 1762._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-44",
+        "date": "1765",
+        "date_precision": "year",
+        "date_label": "1765",
+        "basis": "Its dateline, as printed: \"_June 2, 1765._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-45",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-46",
+        "date": "1789",
+        "date_precision": "year",
+        "date_label": "1789",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Dec_.26, 1789.\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-47",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-48",
+        "date": "1768",
+        "date_precision": "year",
+        "date_label": "1768",
+        "basis": "Its dateline, as printed: \"_Kreven-striit, Sept. 28, 1768._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-49",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-phil-50",
+        "date": "1760",
+        "date_precision": "year",
+        "date_label": "1760",
+        "basis": "Its dateline, as printed: \"_Craven-street, May 17, 1760._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-01",
+        "date": "1751",
+        "date_precision": "year",
+        "date_label": "1751",
+        "basis": "Its dateline, as printed: \"Written in Pensylvania, 1751.\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-02",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-03",
+        "date": "1769",
+        "date_precision": "year",
+        "date_label": "1769",
+        "basis": "Its dateline, as printed: \"_April 4, 1769._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-04",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-05",
+        "date": "1784",
+        "date_precision": "year",
+        "date_label": "1784",
+        "basis": "Its dateline, as printed: \"Written in 1784.\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-06",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-07",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-08",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-09",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "Its dateline, as printed: \"_March 14, 1785._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-10",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-11",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-12",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "Its dateline, as printed: \"_March 23, 1790._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-pol-13",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-01",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-02",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-03",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-04",
+        "date": "1754",
+        "date_precision": "year",
+        "date_label": "1754",
+        "basis": "Its dateline, as printed: \"_Boston, Dec. 22, 1754._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-11",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-05",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-06",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-07",
+        "date": "1764",
+        "date_precision": "year",
+        "date_label": "1764",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Sept. 28, 1764._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-08",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-09",
+        "date": "1764",
+        "date_precision": "year",
+        "date_label": "1764",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Nov. 5, 1764._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am1-10",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-01",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-02",
+        "date": "1766",
+        "date_precision": "year",
+        "date_label": "1766",
+        "basis": "Its dateline, as printed: \"_Jan. 6, 1766._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-03",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-04",
+        "date": "1768",
+        "date_precision": "year",
+        "date_label": "1768",
+        "basis": "Its dateline, as printed: \"_London, Nov. 28, 1768._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-05",
+        "date": "1769",
+        "date_precision": "year",
+        "date_label": "1769",
+        "basis": "Its dateline, as printed: \"_Craven Street, Nov. 29, 1769._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-06",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-07",
+        "date": "1773",
+        "date_precision": "year",
+        "date_label": "1773",
+        "basis": "Its dateline, as printed: \"_Dantzick, Sept. 5, 1773._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-08",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-09",
+        "date": "1773",
+        "date_precision": "year",
+        "date_label": "1773",
+        "basis": "Its dateline, as printed: \"_London, Aug. 21, 1773._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-10",
+        "date": "1773",
+        "date_precision": "year",
+        "date_label": "1773",
+        "basis": "Its dateline, as printed: \"_Craven Street, Dec. 25, 1773._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-11",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-12",
+        "date": "1775",
+        "date_precision": "year",
+        "date_label": "1775",
+        "basis": "Its dateline, as printed: \"_Philadelphia, May 16, 1775._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-13",
+        "date": "1775",
+        "date_precision": "year",
+        "date_label": "1775",
+        "basis": "Its dateline, as printed: \"_Philadelphia, July 5, 1775._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-14",
+        "date": "1775",
+        "date_precision": "year",
+        "date_label": "1775",
+        "basis": "Its dateline, as printed: \"_Philadelphia, July 7, 1775._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-15",
+        "date": "1775",
+        "date_precision": "year",
+        "date_label": "1775",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Oct. 3, 1775._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-16",
+        "date": "1775",
+        "date_precision": "year",
+        "date_label": "1775",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Oct. 3, 1775._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-17",
+        "date": "1775",
+        "date_precision": "year",
+        "date_label": "1775",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Dec. 9, 1775._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-18",
+        "date": "1776",
+        "date_precision": "year",
+        "date_label": "1776",
+        "basis": "Its dateline, as printed: \"_Philadelphia, July 30, 1776._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-am2-19",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-amd-01",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-amd-02",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-amd-03",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-amd-04",
+        "date": "1783",
+        "date_precision": "year",
+        "date_label": "1783",
+        "basis": "Its dateline, as printed: \"_Passy, March 17, 1783._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-amd-05",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-amd-06",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-01",
+        "date": "1729",
+        "date_precision": "year",
+        "date_label": "1729",
+        "basis": "The Busy-Body number's dateline, \"1728,--9.\" (Old Style; February 1729 New Style), as printed in the American Weekly Mercury."
+      },
+      {
+        "unit_id": "bf-mor-02",
+        "date": "1729",
+        "date_precision": "year",
+        "date_label": "1729",
+        "basis": "The Busy-Body number's dateline, \"1728,--9.\" (Old Style; February 1729 New Style), as printed in the American Weekly Mercury."
+      },
+      {
+        "unit_id": "bf-mor-03",
+        "date": "1729",
+        "date_precision": "year",
+        "date_label": "1729",
+        "basis": "The Busy-Body number's dateline, \"1728,--9.\" (Old Style; February 1729 New Style), as printed in the American Weekly Mercury."
+      },
+      {
+        "unit_id": "bf-mor-04",
+        "date": "1729",
+        "date_precision": "year",
+        "date_label": "1729",
+        "basis": "The Busy-Body number's dateline, \"1728,--9.\" (Old Style; February 1729 New Style), as printed in the American Weekly Mercury."
+      },
+      {
+        "unit_id": "bf-mor-05",
+        "date": "1729",
+        "date_precision": "year",
+        "date_label": "1729",
+        "basis": "The Busy-Body number's dateline, \"1728,--9.\" (Old Style; February 1729 New Style), as printed in the American Weekly Mercury."
+      },
+      {
+        "unit_id": "bf-mor-06",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-07",
+        "date": "1729",
+        "date_precision": "year",
+        "date_label": "1729",
+        "basis": "Its dateline, as printed: \"FROM TUESDAY, MARCH 20, TO THURSDAY, MARCH 27, 1729.\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-08",
+        "date": "1758",
+        "date_precision": "year",
+        "date_label": "1758",
+        "basis": "1758: the preface to Poor Richard Improved for 1758 (the brief); the edition prints no dateline."
+      },
+      {
+        "unit_id": "bf-mor-09",
+        "date": "1748",
+        "date_precision": "year",
+        "date_label": "1748",
+        "basis": "Its dateline, as printed: \"Written Anno 1748.\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-10",
+        "date": "1736",
+        "date_precision": "year",
+        "date_label": "1736",
+        "basis": "Its dateline, as printed: \"Written Anno 1736.\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-11",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-12",
+        "date": "1784",
+        "date_precision": "year",
+        "date_label": "1784",
+        "basis": "Its dateline, as printed: \"_Paris, April 22, 1784._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-13",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-14",
+        "date": "1768",
+        "date_precision": "year",
+        "date_label": "1768",
+        "basis": "Its dateline, as printed: \"_Craven Street, Aug. 9, 1768_.\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-15",
+        "date": "1784",
+        "date_precision": "year",
+        "date_label": "1784",
+        "basis": "Its dateline, as printed: \"_Passy, May 12, 1784._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-16",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Its dateline, as printed: \"_Passy, Nov. 10, 1779._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-17",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-18",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-19",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-20",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-21",
+        "date": "1756",
+        "date_precision": "year",
+        "date_label": "1756",
+        "basis": "Its dateline, as printed: \"_Philadelphia, Feb. 22, 1756._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-mor-22",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-app-01",
+        "date": "1725",
+        "date_precision": "year",
+        "date_label": "1725",
+        "basis": "Its dateline, as printed: \"_June 2, 1725._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-app-02",
+        "date_status": "PENDING",
+        "date_precision": null,
+        "date_label": "undated (PENDING)",
+        "basis": "PENDING: the edition prints no dateline (the brief)."
+      },
+      {
+        "unit_id": "bf-app-03",
+        "date": "1779",
+        "date_precision": "year",
+        "date_label": "1779",
+        "basis": "Its dateline, as printed: \"_At Passy, near Paris, this 10th day of March, 1779._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-app-04",
+        "date": "1789",
+        "date_precision": "year",
+        "date_label": "1789",
+        "basis": "Its dateline, as printed: \"_Philadelphia, 9th of November, 1789._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-app-06",
+        "date": "1747",
+        "date_precision": "year",
+        "date_label": "1747",
+        "basis": "1747 (the brief); the edition prints no dateline; its note (stripped) gives the second edition of 1747, and Dr. Smith's 1744."
+      },
+      {
+        "unit_id": "bf-app-07",
+        "date": "1784",
+        "date_precision": "year",
+        "date_label": "1784",
+        "basis": "Its dateline, as printed: \"_Passy, near Paris, Aug. 21, 1784._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-app-08",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "Its dateline, as printed: \"_Passy, May 19, 1785._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-app-09",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "Its dateline, as printed: \"_Passy, May 23, 1785._\"; dated as written (the brief)."
+      },
+      {
+        "unit_id": "bf-app-10",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "Its dateline, as printed: \"_Philadelphia, May 18, 1787._\"; dated as written (the brief)."
+      }
+    ]
+  },
+  "locators": "<Work> (<year> | n.d.), <title>. Works: The Autobiography (Part I-IV); the 1806 sections: Letters and Papers on Electricity; Letters and Papers on Philosophical Subjects; Papers on Subjects of General Politics; Papers on American Subjects before the Revolutionary Troubles; Papers on American Subjects during the Revolutionary Troubles; Papers Descriptive of America; Papers on Moral Subjects and the Economy of Life; Appendix No. I. Titles are the editor's, shortened, with the addressee where the edition gives one.",
+  "exclusions": [
+    "autobiography: envelope: 2 spans",
+    "autobiography: title_block: 1 spans",
+    "autobiography: navigation: 1 spans",
+    "autobiography: introductory_note: 1 spans",
+    "autobiography: heading: 3 spans",
+    "autobiography: note_marker: 15 spans",
+    "autobiography: note: 19 spans",
+    "autobiography: letter_to_him: 2 spans",
+    "autobiography: inner_heading: 1 spans",
+    "autobiography: table: 3 spans",
+    "autobiography: editor_mark: 1 spans",
+    "autobiography: chief_events: 1 spans",
+    "autobiography: quotations: 1 spans",
+    "autobiography: transcriber_note: 1 spans",
+    "works_vol1: envelope: 2 spans",
+    "works_vol1: transcriber_note: 2 spans",
+    "works_vol1: title_block: 1 spans",
+    "works_vol1: advertisement: 1 spans",
+    "works_vol1: contents: 1 spans",
+    "works_vol1: plates_list: 1 spans",
+    "works_vol1: errata: 1 spans",
+    "works_vol1: life: 1 spans",
+    "works_vol1: section_heading: 2 spans",
+    "works_vol1: editor_preface: 1 spans",
+    "works_vol1: heading: 67 spans",
+    "works_vol1: note_marker: 59 spans",
+    "works_vol1: footnotes: 18 spans",
+    "works_vol1: illustration: 3 spans",
+    "works_vol1: other_writer: 12 spans",
+    "works_vol1: editor_note: 1 spans",
+    "works_vol1: asterisk: 2 spans",
+    "works_vol1: translated: 5 spans",
+    "works_vol1: appendix: 1 spans",
+    "works_vol1: printer_line: 1 spans",
+    "works_vol1: index: 1 spans",
+    "works_vol2: envelope: 2 spans",
+    "works_vol2: transcriber_note: 3 spans",
+    "works_vol2: title_block: 1 spans",
+    "works_vol2: contents: 1 spans",
+    "works_vol2: plates_list: 1 spans",
+    "works_vol2: errata: 1 spans",
+    "works_vol2: section_heading: 2 spans",
+    "works_vol2: heading: 110 spans",
+    "works_vol2: illustration: 20 spans",
+    "works_vol2: note_marker: 42 spans",
+    "works_vol2: footnotes: 45 spans",
+    "works_vol2: other_writer: 17 spans",
+    "works_vol2: editor_note: 3 spans",
+    "works_vol2: asterisk: 10 spans",
+    "works_vol2: endorsement: 1 spans",
+    "works_vol2: no_date: 5 spans",
+    "works_vol2: translated: 7 spans",
+    "works_vol2: inner_heading: 1 spans",
+    "works_vol2: table: 6 spans",
+    "works_vol2: note: 2 spans",
+    "works_vol2: unattributed: 1 spans",
+    "works_vol2: edition_reference: 1 spans",
+    "works_vol2: doubted: 4 spans",
+    "works_vol2: joint: 1 spans",
+    "works_vol2: printer_line: 1 spans",
+    "works_vol2: index: 1 spans",
+    "works_vol3: envelope: 2 spans",
+    "works_vol3: transcriber_note: 2 spans",
+    "works_vol3: title_block: 1 spans",
+    "works_vol3: contents: 1 spans",
+    "works_vol3: errata: 1 spans",
+    "works_vol3: section_heading: 6 spans",
+    "works_vol3: editor_note: 4 spans",
+    "works_vol3: heading: 80 spans",
+    "works_vol3: note_marker: 110 spans",
+    "works_vol3: asterisk: 9 spans",
+    "works_vol3: table: 2 spans",
+    "works_vol3: footnotes: 51 spans",
+    "works_vol3: edition_reference: 1 spans",
+    "works_vol3: committee: 2 spans",
+    "works_vol3: fragment: 1 spans",
+    "works_vol3: editor_heading: 8 spans",
+    "works_vol3: other_writer: 16 spans",
+    "works_vol3: transcript: 2 spans",
+    "works_vol3: translated: 1 spans",
+    "works_vol3: source_note: 1 spans",
+    "works_vol3: inner_heading: 2 spans",
+    "works_vol3: doubted: 3 spans",
+    "works_vol3: no_date: 1 spans",
+    "works_vol3: appendix: 1 spans",
+    "works_vol3: printer_line: 1 spans",
+    "works_vol3: index: 1 spans"
+  ],
+  "caveats": [
+    "Part A closed after four verification rounds, each of which failed; the fourth round's findings were fixed and proved by mutation, with no further independent check (owner, 2026-12-13).",
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "Autobiography: Part II opens with his line \"The foregoing letter and the minutes accompanying it being shown to a friend, I received from him the following:\", kept; the two letters to him it introduces are excluded. His \"Memo. Thus far was written …\" stands at the end of Part I as printed, though it was written with Part II.",
+    "Autobiography: Part III opens with his bracketed memorandum, kept as printed; Part IV is marked in this edition only by an editor's note (excluded), which dates it to \"the last year of Dr. Franklin's life\": its date is PENDING (1789 or 1790).",
+    "Autobiography: the chart of virtues and the scheme of the day are tables and are excluded (rule 5); the list of the thirteen virtues and their precepts is prose and is kept. In Part III the two-column list of the stores sent to each subaltern (\"6 lbs. loaf sugar. … 1 quart best white wine vinegar.\") is excluded as a table; the sentence that introduces it, \"They consisted of twenty parcels, each containing\", is kept.",
+    "Concerning the Provision made in China against Famine: the ruled board of words (\"Men, Women, Children, Rice, or Wheat, Flesh, &c.\") is excluded as a table; \"somewhat in this manner:\" is kept.",
+    "Excluded as translated back into English from the French edition, so not his English (the edition's notes say so): the letters to Ronayne (fogs), to Dubourg (magnetism; glass; sea coal; swimming; free use of air; colds; Dr. Stark; Dr. Lettsom; life and death; the dissentions), to Dubourg and D'Alibard (meat), and the paper on the torpedo; and the Dialogue between Franklin and the Gout (\"We have no authority for ascribing this paper to Dr. Franklin … What we give is a translation\").",
+    "Excluded as doubted, joint or a committee's: Political Fragments (\"supposed either to be written by Dr. Franklin, or …\"); Paper: a Poem (\"We have been told, that this poem is not Franklin's\"); the Sketch of an English School (\"which we believe to be an early production of our author\"); the Chinese paper-making (\"Communicated by Dr. Franklin\"); the Junto questions (selected by Dr. Smith); the Plan by Franklin and Dalrymple (joint); the Plan for improving the Condition of the Free Blacks (unsigned; \"ascribed to the pen of Dr. Franklin\" by a periodical, note [195]); the Report of the Committee of Aggrievances and the Proposed Vindication (a committee's); An Historical Review (printed only in extracts: a fragment, rule 11).",
+    "Plan for settling two Western Colonies (kept; owner, 2026-12-13): the edition calls it Dr. Franklin's and doubts only the copy: \"The copy from which this paper is printed, has appearances of being rather incorrectly taken from the original. B. V.\" Its blanks \"[___]\" and rows of dashes are kept as printed; it has no dateline of its own (the editor's title says 1754), so its date is PENDING.",
+    "Excluded as transcripts recorded by others: his examination before the House of Commons (1766) and at the Council Chamber (1774).",
+    "Kept with notes on authorship: The Interest of Great Britain considered (he \"received considerable assistance from a learned friend\"); the Albany papers (the plan \"drawn by B. F. and unanimously agreed to by the Commissioners\"); the abolition society's address (signed \"B. FRANKLIN, PRESIDENT\"; \"ascribed to the pen of Dr. Franklin\"); the Busy-Body papers (the edition does not say which numbers are his; Nos. VI and VII are not printed, and \"Noli me tangere\" is unnumbered); his remarks on Pownall's State of the Constitution (Pownall's text excluded); Queries and Answers (his answers, with the correspondent's queries kept as he set them).",
+    "The Busy-Body No. I: the 1806 editor's \"FROM THE AMERICAN WEEKLY MERCURY,\" before the issue's dateline is excluded; the dateline is kept.",
+    "Pieces in an assumed voice or signed with a pseudonym are kept: the Busy-Body, Richard Saunders, Veritas, Arator, F. B., F. S., A New-England-Man, Historicus, An Abonne, The Left Hand, An Old Tradesman, A Tradesman of Philadelphia, the Prussian edict.",
+    "Run-in subheadings (EXPERIMENT I., OBSERVATION., the Albany articles, sections of the longer papers) are kept as the first line of their section and never split from it (rule 3). Addresses, the editor's titles and \"Read at the Royal Society\" lines are stripped and carried in unit titles; datelines, salutations and signatures are kept (rule 6).",
+    "Asterisks standing for a suppressed name or word inside a sentence are kept as printed (five: \"send to ****,\", \"conduct * * * to\", \"friend * * *,\", \"respects to * * * *,\", \"whigs at * * * * *.\"), as the dashes standing for names (\"Dr. L----\") are; asterisk lines and the asterisks that open or close an extract are excluded (rule 9).",
+    "His own notes are excluded with every other note (rule 2): the Autobiography's, among them one called by a superscript; the \"Notes for the Letter upon Chimneys\"; the \"_Note_, The Nantucket captains …\" after the remarks on the Gulph Stream; and his line on the journal Mr. J. Williams kept for him.",
+    "References to plates and figures inside his sentences (\"(Plate IX. fig. 1.)\") are kept as printed; the plates are excluded, and the 1806 edition's \"(see the Plate, facing page 238)\" is excluded.",
+    "Kept as printed: the phonetic spelling of his answer to Miss Stevenson in his reformed alphabet; italics marked by underscores; blanks printed as \"[___]\" (PENDING).",
+    "Paragraphs are flattened to single lines; verse is kept as printed, its line breaks flattened."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

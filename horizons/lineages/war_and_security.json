@@ -79,6 +79,37 @@
       "confidence": "high"
     },
     {
+      "sense_id": "war_and_security.envoys",
+      "label": "The law of nations and envoys",
+      "summary": "A law common to all peoples holds an envoy inviolable, and binds him not to take up arms against those he is sent to.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1517,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [
+        "war_and_security.customs"
+      ],
+      "terms": [
+        "law of nations"
+      ],
+      "markers": [
+        "an envoy who fights has broken a law all peoples share"
+      ],
+      "hazards": [
+        "Dated by Machiavelli's Discourses (written about 1517), which follow Livy on the Fabii and the ius gentium; the English phrase here is N. H. Thomson's (1883). Grotius made it a system of law in war (war_and_security.law_of_nations, 1625)."
+      ],
+      "sources": [
+        {
+          "citation": "Machiavelli, Discorsi sopra la prima deca di Tito Livio, II.28 and III.1 (written c. 1517; printed 1531)",
+          "note": "the Fabii 'contro al ius gentium'; after Livy V.36."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "war_and_security.law_of_nations",
       "label": "The law of nations in war",
       "summary": "War between sovereigns is bound by a law of nations limiting its conduct.",
@@ -90,11 +121,9 @@
         }
       ],
       "prerequisites": [
-        "war_and_security.customs"
+        "war_and_security.envoys"
       ],
-      "terms": [
-        "law of nations"
-      ],
+      "terms": [],
       "markers": [
         "sovereigns are bound by law even in war"
       ],

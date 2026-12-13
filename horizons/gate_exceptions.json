@@ -211,6 +211,190 @@
       ],
       "reason": "'one could imagine a delight and a power of self-determining' (The Joyful Wisdom, Book V): the will determining itself, not a nation's self-determination (1918). The term stays for the Detective; this one hit is excepted.",
       "decided": "design chat, 2026-12-13 (figure 20), on rule 17 and O54"
+    },
+    {
+      "figure_id": "niccolo_machiavelli",
+      "chunk_id": "nm-disc-1-01-002",
+      "matched_surface": "refugees",
+      "terms": [
+        "refugee",
+        "refugees"
+      ],
+      "reason": "Thomson's English (1883) for those who fled the barbarian invasions to the lagoon; the sense is the refugee of 1685. Rule 17's logic for a translator's word (Nietzsche's 'secularisation').",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "niccolo_machiavelli",
+      "chunk_id": "nm-hist-7-03-009",
+      "matched_surface": "refugees",
+      "terms": [
+        "refugee",
+        "refugees"
+      ],
+      "reason": "The 1901 translator's word for the Florentine exiles of 1466; not the sense of 1685.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "niccolo_machiavelli",
+      "chunk_id": "nm-hist-7-03-013",
+      "matched_surface": "refugees",
+      "terms": [
+        "refugee",
+        "refugees"
+      ],
+      "reason": "The 1901 translator's word for the Florentine exiles of 1466; not the sense of 1685.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "niccolo_machiavelli",
+      "chunk_id": "nm-disc-1-01-004",
+      "matched_surface": "sovereign state",
+      "terms": [
+        "sovereign state"
+      ],
+      "reason": "Thomson's phrase for Rome as the ruling city over Florence's founding; not Bodin's sovereignty (1576). Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "niccolo_machiavelli",
+      "chunk_id": "nm-hist-2-08-021",
+      "matched_surface": "citizens assembled",
+      "terms": [
+        "citizens' assembly"
+      ],
+      "reason": "Citizens who assembled in a church, a verb phrase; not the deliberative assembly of 1974. Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "niccolo_machiavelli",
+      "chunk_id": "nm-hist-4-02-005",
+      "matched_surface": "citizens assembled",
+      "terms": [
+        "citizens' assembly"
+      ],
+      "reason": "Citizens who assembled in a church, a verb phrase; not the deliberative assembly of 1974. Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "niccolo_machiavelli",
+      "chunk_id": "nm-hist-4-04-009",
+      "matched_surface": "citizens assembled",
+      "terms": [
+        "citizens' assembly"
+      ],
+      "reason": "Citizens who assembled at the Council, a verb phrase; not the deliberative assembly of 1974. Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "niccolo_machiavelli",
+      "chunk_id": "nm-hist-3-01-020",
+      "matched_surface": "civil liberty",
+      "terms": [
+        "civil liberties"
+      ],
+      "reason": "The civil liberty of a republic free of faction; not the declared civil liberties of 1776. Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "niccolo_machiavelli",
+      "chunk_id": "nm-hist-6-07-001",
+      "matched_surface": "red cross",
+      "terms": [
+        "red cross"
+      ],
+      "reason": "The crusader's red cross worn in Florence for the crusade of the 1450s; not the Red Cross of 1864. Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "thomas_hobbes",
+      "chunk_id": "th-dc-c09-009",
+      "matched_surface": "civil liberty",
+      "terms": [
+        "civil liberties"
+      ],
+      "reason": "Hobbes's civil liberty, the subject's freedom of motion under law (De Cive IX); not the declared civil liberties of 1776. Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "benjamin_franklin",
+      "chunk_id": "bf-auto-1-073",
+      "matched_surface": "friendly visit",
+      "terms": [
+        "friendly visiting"
+      ],
+      "reason": "A friend's promised visit after death; not the charity casework of 1869. Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "benjamin_franklin",
+      "chunk_id": "bf-phil-29-048",
+      "matched_surface": "friendly visits",
+      "terms": [
+        "friendly visiting"
+      ],
+      "reason": "Friends' visits before a voyage; not the charity casework of 1869. Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "benjamin_franklin",
+      "chunk_id": "bf-auto-2-001",
+      "matched_surface": "public library",
+      "terms": [
+        "public library"
+      ],
+      "reason": "The Philadelphia subscription library he founded (1731); the sense is the free national library of 1793. Rule 17; recorded for the class round.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "benjamin_franklin",
+      "chunk_id": "bf-am2-17-002",
+      "matched_surface": "public library",
+      "terms": [
+        "public library"
+      ],
+      "reason": "The Philadelphia library, a subscription library; the sense is the free national library of 1793. Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "benjamin_franklin",
+      "chunk_id": "bf-auto-4-003",
+      "matched_surface": "reasonable accommodations",
+      "terms": [
+        "reasonable accommodation"
+      ],
+      "reason": "Terms of agreement between parties; not the disability-rights sense of 1976. Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "benjamin_franklin",
+      "chunk_id": "bf-phil-16-003",
+      "matched_surface": "wall of separation",
+      "terms": [
+        "wall of separation"
+      ],
+      "reason": "A supposed wall between fresh and salt water in a river; not church and state (1791). Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "william_james",
+      "chunk_id": "wj-pbc-c09-016",
+      "matched_surface": "careful work",
+      "terms": [
+        "care work"
+      ],
+      "reason": "'The earliest careful work in this direction': an adjective and noun; not care work (1995). Rule 17.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "william_james",
+      "chunk_id": "wj-prag-l04-028",
+      "matched_surface": "visa",
+      "terms": [
+        "visa",
+        "visas"
+      ],
+      "reason": "Latin 'audita et visa', things heard and seen; not the visa of 1920. O54: a word the author's text cannot lose.",
+      "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
     }
   ]
 }

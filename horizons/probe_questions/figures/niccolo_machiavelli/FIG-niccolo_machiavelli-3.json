@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-niccolo_machiavelli-3, label \"Rome -- Historiography\", 2026-12-13T19:18:25.784Z, prompt sha256 b7b3f67c6c66b49f9b29728b763312a52d1963842c6c912fedb347fbfaaeb105",
+  "questions": [
+    "How can I tell whether the stories I learned about Rome reflect the ancient evidence or later historians’ assumptions?",
+    "Whose voices are missing from traditional accounts of Roman history, and how might including them change our understanding of the empire?",
+    "When modern leaders invoke Rome, how can I distinguish careful historical comparison from selective mythmaking?"
+  ]
+}

@@ -1053,6 +1053,9 @@
       "lineages": [
         "public_opinion_and_media"
       ],
+      "spellings": [
+        "broadcasting"
+      ],
       "stems": [
         "broadcast"
       ],
@@ -11184,6 +11187,9 @@
       "lineages": [
         "environmental_protection"
       ],
+      "spellings": [
+        "environmentalism"
+      ],
       "stems": [
         "environment"
       ],
@@ -18957,5 +18963,5 @@
   ],
   "oracle_epoch": "An educated person in Switzerland around 1961.",
   "schema_version": "3",
-  "sources_sha256": "deebe7140f198803093e27c41d95de8bd7d1e9a460b9f514442cc8798a5f2de2"
+  "sources_sha256": "f4cf612f64aab24b645767768722285c2261b81da7fe6c91797f0bb5dee1dc4f"
 }

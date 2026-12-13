@@ -1141,7 +1141,15 @@ translation, 2,117 chunks at 340 words; four verification rounds and a control, 
 that the recipe's checks read the same lists the build sorts with, closed by a third statement in
 `chunk.py`; horizon 1804; eight gate exceptions, one summary reworded, one term spelled. Figure 20,
 Friedrich Nietzsche (O67): nine works, most in Oscar Levy's edition, 2,514 chunks at 310 words; horizon 1889, at his collapse (owner); four gate exceptions, one term spelled. O68: the
-method's measures; the final four follow by it, with the independence check in every recipe.
+method's measures; the final four follow by it, with the independence check in every recipe. The final four, by the same method, completed the
+roster in one commit: figure 21, Niccolò Machiavelli (O69): four prose works, 2,138 chunks at 290 words;
+horizon 1527; one split, "law of nations" (c. 1517). Figure 22, Thomas Hobbes (O70): twelve works in
+Molesworth's edition, 2,554 chunks at 320 words; horizon 1679; one split, "liberty of conscience" (1647).
+Figure 23, Benjamin Franklin (O71): the *Autobiography* and the 1806 *Complete Works*, 1,678 chunks at 300
+words; horizon 1790; closed after four failed verification rounds, with a Manifest caveat (owner). Figure 24,
+William James (O72): six books, 2,555 chunks at 340 words; horizon 1910, `global-modern` (owner). No figure
+passed a verification round; the stop rule closed each (O73). All twenty-four figures are built; Phase 9's
+trace evidence (runs whose selected four differ by question) is not yet claimed here.
 
 **Phase 10 — The deliberation view** (owner, 2026-12-11). *A plan, not a result.* A browser view
 of one run, rendered from its trace by code with no model call, built once the roster of

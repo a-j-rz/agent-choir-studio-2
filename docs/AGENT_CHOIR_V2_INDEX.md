@@ -172,7 +172,8 @@ own domains, with a religion addendum, grew the tree to 146 lineages (O42–O45)
 fourth class round grew the tree to 152 lineages (O55); Confucius and Saint Paul, the
 thirteenth and fourteenth figures, followed (O56, O57), then Karl Marx and Adam Smith (O58, O59),
 then René Descartes and John Locke (O63, O64); Immanuel Kant and Friedrich Nietzsche followed by
-O65's delegated method (O66–O68).
+O65's delegated method (O66–O68), and Machiavelli, Hobbes, Franklin and William James completed the
+roster of twenty-four by it (O69–O73).
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

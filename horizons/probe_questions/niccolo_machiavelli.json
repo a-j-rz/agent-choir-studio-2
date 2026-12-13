@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-niccolo_machiavelli-1.json sha256 ca11c638f4aa172998678c45affc5f227c4fa45f0d35ea947f15e39c9c61237d; FIG-niccolo_machiavelli-2.json sha256 ff1f50022b37c4be5aafe005ea3dffc4e3a013d0082c486a8522614fa249b2e3; FIG-niccolo_machiavelli-3.json sha256 d12d6e739e960fc5bf9c4d781a65f27be896be2da6aa61a3a8f23d2caea7105a; split.json sha256 98a482951fa5389cf7502a795ed938fb43b5453c710b4b67634469d1f0875a80",
+  "questions": [
+    "What can Florence’s history of artistic patronage teach me about balancing personal ambition with supporting the common good?",
+    "How should we judge leaders who claim that extraordinary times justify bending the rules, in light of Livy’s account of Rome’s rise?",
+    "When modern leaders invoke Rome, how can I distinguish careful historical comparison from selective mythmaking?"
+  ]
+}

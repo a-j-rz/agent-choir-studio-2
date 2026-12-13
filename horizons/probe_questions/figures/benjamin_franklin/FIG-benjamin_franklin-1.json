@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-benjamin_franklin-1, label \"Conduct of life\", 2026-12-13T19:21:08.345Z, prompt sha256 28faa2ee15779910b51178211246a3b46a7d5595c5032ed54a52502eb46f28fd",
+  "questions": [
+    "How can I build a meaningful life without letting work consume the time and attention I want to give to the people I love?",
+    "When my values conflict with the expectations of family, colleagues, or community, how should I decide what to do?",
+    "What responsibilities do ordinary people have to respond to injustice and environmental harm when their individual actions seem small?"
+  ]
+}

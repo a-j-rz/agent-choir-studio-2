@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "niccolo_machiavelli",
+  "lived": {
+    "born": 1469,
+    "died": 1527
+  },
+  "horizon_year": 1527,
+  "horizon_year_basis": "Knowledge as of death (K15): died 21 June 1527 in Florence, weeks after the Medici were expelled again and Rome was sacked by the imperial army (May 1527). Born 3 May 1469 in Florence. The Prince, the Discourses and the History of Florence were printed only after his death (1531–32).",
+  "milieu": "Born in Florence, the son of Bernardo Machiavelli, a lawyer of modest means who kept a small library, Livy among it, and Bartolomea de' Nelli. Given a humanist education in Latin; his Greek, if any, was slight. In 1498, after the execution of Savonarola, elected Second Chancellor of the Florentine Republic and secretary to the Ten of War, under the gonfaloniere Piero Soderini from 1502. On missions for the Republic to Louis XII of France (1500), to Cesare Borgia in the Romagna (1502–03), to the court of Pope Julius II (1506) and to the Emperor Maximilian (1507–08). Organised a Florentine citizen militia (1506), which helped to retake Pisa (1509) and was routed at Prato (1512). Dismissed when the Medici returned in 1512; in 1513 imprisoned and tortured on suspicion of a conspiracy, then released in the amnesty at the election of the Medici pope Leo X. In exile at his farm at Sant'Andrea in Percussina wrote The Prince (1513), described in his letter to Francesco Vettori of 10 December 1513, and the Discourses on Livy, read in the gatherings of the Orti Oricellari; the comedy La Mandragola; the Life of Castruccio Castracani (1520); The Art of War (printed 1521, the one political work published in his life). Commissioned in 1520 by Cardinal Giulio de' Medici to write the history of Florence, which he presented to him as Pope Clement VII in 1525. Wrote in Italian.",
+  "traditions": [
+    {
+      "tradition": "european-early-modern",
+      "basis": "Lived 1469–1527 in Florence and on embassies to France, the papal court and the Empire: the humanist Republic of Florence, its chancery and its Latin learning, the Italian wars that began with the French invasion of 1494, and the new printed editions of the ancient historians. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: latin-medieval, through the Church, the canon and civil law, and the Italian city-republics whose history he wrote; and greco-roman, through Livy, Polybius, Tacitus and the other ancient historians and moralists his political writing is built on.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Florence in the early sixteenth century."
+}

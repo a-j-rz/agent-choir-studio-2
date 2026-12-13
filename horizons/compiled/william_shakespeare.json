@@ -1203,6 +1203,19 @@
     },
     {
       "lineages": [
+        "war_and_security"
+      ],
+      "stems": [
+        "law",
+        "of",
+        "nation"
+      ],
+      "terms": [
+        "law of nations"
+      ]
+    },
+    {
+      "lineages": [
         "interest_on_loans"
       ],
       "stems": [
@@ -2150,6 +2163,18 @@
       ],
       "terms": [
         "stocking frame"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "stock",
+        "market"
+      ],
+      "terms": [
+        "stock market"
       ]
     },
     {
@@ -3529,6 +3554,9 @@
     {
       "lineages": [
         "public_opinion_and_media"
+      ],
+      "spellings": [
+        "broadcasting"
       ],
       "stems": [
         "broadcast"
@@ -5926,6 +5954,9 @@
       "lineages": [
         "environmental_protection"
       ],
+      "spellings": [
+        "environmentalism"
+      ],
       "stems": [
         "environment"
       ],
@@ -8272,19 +8303,6 @@
       ],
       "terms": [
         "large language model"
-      ]
-    },
-    {
-      "lineages": [
-        "war_and_security"
-      ],
-      "stems": [
-        "law",
-        "of",
-        "nation"
-      ],
-      "terms": [
-        "law of nations"
       ]
     },
     {
@@ -12848,18 +12866,6 @@
       ],
       "stems": [
         "stock",
-        "market"
-      ],
-      "terms": [
-        "stock market"
-      ]
-    },
-    {
-      "lineages": [
-        "trading_shares"
-      ],
-      "stems": [
-        "stock",
         "portfolio"
       ],
       "terms": [
@@ -15130,7 +15136,6 @@
     "language revival",
     "language services",
     "large language model",
-    "law of nations",
     "least restrictive",
     "legal pathways",
     "letter concerning toleration",
@@ -15537,7 +15542,6 @@
     "statutory employment rights",
     "step-free",
     "stepped reckoner",
-    "stock market",
     "stock portfolio",
     "stress hormone",
     "stress management",
@@ -21191,17 +21195,26 @@
       "beyond": [
         {
           "bridge_distance": 1,
-          "label": "Inalienable natural rights",
+          "label": "Liberty of conscience",
           "markers": [
-            "government exists to protect rights men already have"
+            "no one is to be forced in religion against his conscience"
           ],
-          "sense_id": "rights.natural_rights",
+          "sense_id": "rights.liberty_of_conscience",
           "terms": [
             "liberty of conscience"
           ]
         },
         {
           "bridge_distance": 2,
+          "label": "Inalienable natural rights",
+          "markers": [
+            "government exists to protect rights men already have"
+          ],
+          "sense_id": "rights.natural_rights",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
           "label": "Declared rights of man and citizen",
           "markers": [
             "rights are written into the state's founding law"
@@ -21214,7 +21227,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Universal human rights and non-discrimination",
           "markers": [
             "rights belong to every human being under international law",
@@ -21232,6 +21245,7 @@
         }
       ],
       "breach_markers": [
+        "no one is to be forced in religion against his conscience",
         "government exists to protect rights men already have",
         "rights are written into the state's founding law",
         "rights belong to every human being under international law",
@@ -22293,7 +22307,6 @@
           ],
           "sense_id": "trading_shares.modern_markets",
           "terms": [
-            "stock market",
             "investor",
             "investment portfolio",
             "share portfolio",
@@ -22478,8 +22491,8 @@
     },
     {
       "available_sense": {
-        "label": "Customs of war",
-        "sense_id": "war_and_security.customs",
+        "label": "The law of nations and envoys",
+        "sense_id": "war_and_security.envoys",
         "via": "tradition"
       },
       "beyond": [
@@ -22490,9 +22503,7 @@
             "sovereigns are bound by law even in war"
           ],
           "sense_id": "war_and_security.law_of_nations",
-          "terms": [
-            "law of nations"
-          ]
+          "terms": []
         },
         {
           "bridge_distance": 2,
@@ -22870,5 +22881,5 @@
   ],
   "oracle_epoch": "An educated person in England in the early seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "dcc518d5f0e63eb527fb387634e096e9a9584fb8c144ae89b1547833fd9d08c1"
+  "sources_sha256": "f262f396a4ab11adb96541a86c6a496c020ad00e45d95f3dcbe4632d47553fef"
 }

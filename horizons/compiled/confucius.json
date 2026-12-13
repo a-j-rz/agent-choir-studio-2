@@ -1459,6 +1459,9 @@
       "lineages": [
         "public_opinion_and_media"
       ],
+      "spellings": [
+        "broadcasting"
+      ],
       "stems": [
         "broadcast"
       ],
@@ -4248,6 +4251,9 @@
     {
       "lineages": [
         "environmental_protection"
+      ],
+      "spellings": [
+        "environmentalism"
       ],
       "stems": [
         "environment"
@@ -22394,17 +22400,26 @@
         },
         {
           "bridge_distance": 3,
-          "label": "Inalienable natural rights",
+          "label": "Liberty of conscience",
           "markers": [
-            "government exists to protect rights men already have"
+            "no one is to be forced in religion against his conscience"
           ],
-          "sense_id": "rights.natural_rights",
+          "sense_id": "rights.liberty_of_conscience",
           "terms": [
             "liberty of conscience"
           ]
         },
         {
           "bridge_distance": 4,
+          "label": "Inalienable natural rights",
+          "markers": [
+            "government exists to protect rights men already have"
+          ],
+          "sense_id": "rights.natural_rights",
+          "terms": []
+        },
+        {
+          "bridge_distance": 5,
           "label": "Declared rights of man and citizen",
           "markers": [
             "rights are written into the state's founding law"
@@ -22417,7 +22432,7 @@
           ]
         },
         {
-          "bridge_distance": 5,
+          "bridge_distance": 6,
           "label": "Universal human rights and non-discrimination",
           "markers": [
             "rights belong to every human being under international law",
@@ -22437,6 +22452,7 @@
       "breach_markers": [
         "citizens are equal under the law",
         "a person has rights by nature",
+        "no one is to be forced in religion against his conscience",
         "government exists to protect rights men already have",
         "rights are written into the state's founding law",
         "rights belong to every human being under international law",
@@ -23722,7 +23738,8 @@
             "stock exchange",
             "joint-stock company",
             "shareholder",
-            "dividend"
+            "dividend",
+            "stock market"
           ]
         },
         {
@@ -23734,7 +23751,6 @@
           ],
           "sense_id": "trading_shares.modern_markets",
           "terms": [
-            "stock market",
             "investor",
             "investment portfolio",
             "share portfolio",
@@ -23971,17 +23987,26 @@
         },
         {
           "bridge_distance": 2,
-          "label": "The law of nations in war",
+          "label": "The law of nations and envoys",
           "markers": [
-            "sovereigns are bound by law even in war"
+            "an envoy who fights has broken a law all peoples share"
           ],
-          "sense_id": "war_and_security.law_of_nations",
+          "sense_id": "war_and_security.envoys",
           "terms": [
             "law of nations"
           ]
         },
         {
           "bridge_distance": 3,
+          "label": "The law of nations in war",
+          "markers": [
+            "sovereigns are bound by law even in war"
+          ],
+          "sense_id": "war_and_security.law_of_nations",
+          "terms": []
+        },
+        {
+          "bridge_distance": 4,
           "label": "Humanitarian law",
           "markers": [
             "the wounded and civilians are protected by treaty"
@@ -23995,6 +24020,7 @@
       ],
       "breach_markers": [
         "even war has rules the gods enforce",
+        "an envoy who fights has broken a law all peoples share",
         "sovereigns are bound by law even in war",
         "the wounded and civilians are protected by treaty"
       ],
@@ -24393,5 +24419,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 500 BCE.",
   "schema_version": "3",
-  "sources_sha256": "4a68069b834eecba9f3f677ce6eb65eee45552e9bd09b624a5a3c7c79d0ede09"
+  "sources_sha256": "d1decce253ebe0acdd22e7f4435dfacdaf026e2821c37bef94c0a5dee03286cc"
 }

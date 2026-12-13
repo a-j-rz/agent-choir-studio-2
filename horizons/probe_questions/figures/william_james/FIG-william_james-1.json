@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-william_james-1, label \"Pragmatism\", 2026-12-13T19:23:07.523Z, prompt sha256 837b521e1f21a25989811e2f0a10f75e7f4184d32b5e5f8393bc0b375391f7cc",
+  "questions": [
+    "How can I tell whether my practical choices are helping me build a meaningful life or merely keeping me busy?",
+    "When public problems are complex, how should leaders balance pragmatic compromise with principles they should not abandon?",
+    "In a world shaped by rapid technological change, what would a genuinely pragmatic approach to protecting human well-being look like?"
+  ]
+}

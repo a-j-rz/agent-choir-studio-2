@@ -79,7 +79,7 @@
     {
       "sense_id": "trading_shares.mill_shares",
       "label": "Transferable shares in a watermill company",
-      "summary": "Townspeople hold shares in a company owning watermills, sell them freely, and take dividends from its profits.",
+      "summary": "Townspeople hold shares in a company owning watermills, sell them freely, and divide its profits among themselves.",
       "available_in": [
         {
           "tradition": "latin-medieval",
@@ -126,12 +126,15 @@
         "stock exchange",
         "joint-stock company",
         "shareholder",
-        "dividend"
+        "dividend",
+        "stock market"
       ],
       "markers": [
         "shares are traded continuously between strangers on an exchange"
       ],
-      "hazards": [],
+      "hazards": [
+        "'Stock market' moved here from modern_markets (William James, Psychology: Briefer Course, 1892, ch. XVI)."
+      ],
       "sources": [
         {
           "citation": "Dutch East India Company (VOC), 1602",
@@ -155,7 +158,6 @@
         "trading_shares.joint_stock"
       ],
       "terms": [
-        "stock market",
         "investor",
         "investment portfolio",
         "share portfolio",

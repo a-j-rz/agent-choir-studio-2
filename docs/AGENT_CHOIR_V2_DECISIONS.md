@@ -3797,6 +3797,92 @@ clones.
   key the code loads from `.env`). *Rejected:* the pair method (its own recipes were never verified at this
   depth, so its counts are not the better baseline they look); a fifth verification round for Kant (owner).
 
+- **O69 — Figure 21, Niccolò Machiavelli: corpus, profile and Horizon, by O65's method.**
+  **RESOLVED 2026-12-13 (design chat under O65's delegation; owner where marked).** *Corpus:* his four
+  prose works in English, one translation each: *The Prince* with the *Description of the Methods … Valentino*
+  and the *Life of Castruccio Castracani* (Marriott), the *Discourses on the First Decade of Titus Livius*
+  (Thomson), the *History of Florence* (anonymous, 1901) and *The Art of War* (Whitehorne, 1560, the only
+  English Gutenberg has; Paul's and Locke's precedent for an old English). 240 units, 2,138 chunks at 290
+  words (the token gate's value). Unit dates as written where unpublished in his life (O58): the *Prince*
+  1513, the *Discourses* 1517, the *History* 1525; the *Art of War* 1521, as published. *Owner:* "To the
+  Readers", his own address after Book VII of *The Art of War*, is a unit; its prose and its figure
+  descriptions are kept, the folio references, key and type-drawn figures stripped. *Verification:* three
+  rounds, each FAIL (4, 1 and 2 escapes); *owner:*
+  fix with no fourth round, every finding refused by mutation, outputs byte-identical. *Profile:* horizon
+  1527 at death (K15), `european-early-modern`. *Gate* (rules 17, 19): "law of nations" in the *Discourses*
+  (×3) splits `war_and_security`: `war_and_security.envoys`, c. 1517, dated by his own text, takes the term,
+  and `law_of_nations` (Grotius, 1625) follows it; nine exceptions; the `trading_shares.mill_shares` summary
+  loses "dividends" (a block hit). *Window:* confirmed; misfit `drugs_for_the_mind.chemical` (1527), dated to
+  his death year. *Probe:* strata Florence; Livy's history; Roman historiography (a title of another
+  author's work, kept: strata clause 9 drops only the figure's own). 12 of 17 terms unmapped.
+
+- **O70 — Figure 22, Thomas Hobbes: corpus, profile and Horizon, by O65's method.**
+  **RESOLVED 2026-12-13 (design chat under O65's delegation; owner where marked).** *Corpus:* twelve
+  political and moral works in his own English, all from Molesworth's edition (1839–45): *De Cive* in its
+  English of 1651, *Leviathan*, *Human Nature* and *De Corpore Politico*, *Of Liberty and Necessity*, the
+  answer to Bramhall's *Catching of the Leviathan*, the *Historical Narration concerning Heresy*, the
+  *Considerations*, the answer to Davenant's preface, the letter to Howard, the *Dialogue … of the Common
+  Laws* and *Behemoth*. Molesworth's *Leviathan* was taken over 3207, whose producer turned the marginal notes
+  into lines indistinguishable from text. 126 units, 2,554 chunks at 320 words. Molesworth's references to
+  his own volumes and pages are stripped. The *Dialogue* is dated 1666 as written, PENDING. *Verification:* three
+  rounds, each FAIL (1, 1 and 2 escapes); fixed with no fourth round under the owner's standing ruling for
+  O69, outputs byte-identical. *Profile:* horizon 1679 at death (K15), `european-early-modern`. *Gate:*
+  "liberty of conscience" (×5, from his 1647 preface to *De Cive* on) splits `rights`:
+  `rights.liberty_of_conscience`, 1647, takes the term, and `natural_rights` (Locke, 1689) keeps its place;
+  one exception. *Window:* confirmed. *Probe:* his catalogue records carry one heading, "Philosophy, English
+  -- 17th century", so one stratum, a shortfall of 2 recorded (strata clause 5; Confucius's and Smith's
+  precedent; Paul's no-probe applies at 0). 8 of 10 terms unmapped.
+
+- **O71 — Figure 23, Benjamin Franklin: corpus, profile and Horizon, by O65's method.**
+  **RESOLVED 2026-12-13 (design chat under O65's delegation; owner where marked).** *Corpus:* the
+  *Autobiography* from the manuscript text (the Harvard Classics, printed from Bigelow's text), and the
+  London *Complete Works* of 1806 (electricity; philosophical subjects; general politics; American and
+  moral subjects), every letter or paper by another writer stripped, his answers kept. 168 units, 1,678
+  chunks at 300 words; 62 units have no dateline and are PENDING. *Verification:* four rounds, each FAIL (0, 1,
+  1 and 3 escapes; a text finding in each round); *owner:* after round 3, fix and one more round; after
+  round 4, fix and close, with the Manifest caveat "Part A closed after four verification rounds, each of
+  which failed; the fourth round's findings were fixed and proved by mutation, with no further independent
+  check." *Profile:* horizon 1790 at death (K15), `european-modern`. *Gate:* six exceptions, among them
+  "public library" ×2 (his subscription library, not the free library of 1793; a gap for the class round).
+  *Window:* confirmed. *Probe:* 42 of 66 terms unmapped. "Energy" mapped as his own twice, by stem, to
+  `energy.energeia` (activity, after Aristotle), while the answers meant the physical quantity: a match across
+  senses, not his concept. The tree has no sense for electricity as natural philosophy, his own subject.
+
+- **O72 — Figure 24, William James: corpus, profile and Horizon, by O65's method.**
+  **RESOLVED 2026-12-13 (design chat under O65's delegation; owner where marked).** *Corpus:* the books he
+  published, psychology to pluralism: *Psychology: Briefer Course* (1892, his own condensation, standing for the
+  *Principles*, which is not here), *The Will to Believe*, *The Varieties of Religious Experience*,
+  *Pragmatism*, *A Pluralistic Universe*, *The Meaning of Truth*; the posthumous compilations out. 91 units,
+  2,555 chunks at 340 words (the token gate's first value), the largest corpus. *Verification:* three rounds,
+  each FAIL (1, 2 and 2 escapes); *owner:* fix with no fourth round, outputs byte-identical. *Owner:* horizon
+  1910 at death (K15), `global-modern`, which carries `european-modern` and makes seven senses of 1895–1909
+  available that `european-modern` alone leaves unreached. *Gate:* "stock market" moves from
+  `trading_shares.modern_markets` (1920) to `joint_stock` (1602), his own text of 1892 having it (rule 19);
+  "broadcasting" and "environmentalism" spelled (O18), the first also clearing a block hit; two exceptions,
+  one his Latin "visa". *Window:* confirmed; his edges in `attention` and `habit` are dated by the
+  *Principles* (1890), not in his corpus; `recorded_sound_and_image.recorded_culture` (1895) runs from cinema
+  to "podcast" under the label "Recorded and digital media", a sense to split in the next class round.
+  *Probe:* 9 of 11 terms unmapped.
+
+- **O73 — The final four, measured: the roster of twenty-four is built.** **RESOLVED 2026-12-13 (design
+  chat; O65's measures).** *Escapes on first verification:* Machiavelli 4, Hobbes 1, Franklin 0, James 1
+  (pair 4: 0 and 0). *Verification rounds:* no figure passed one; every loop ended at the three-round
+  stop rule (Franklin at four, by the owner), fixes after the last round proved by mutation only. The third
+  statement in `chunk.py` from the first build (O68) did not end the regress: each fresh verifier aimed one
+  input further back and found a guard whose expectation the build also read. A verifier found the kept text
+  wrong in 6 of 13 rounds, four of them Franklin's. *Part B:* one tab for the four, no stop; the gate 0 hits
+  across 24 figures, 39 excepted; 24 mutation rows, each returning exactly the hits its fix settles; one pin
+  moved (the pack-cite fixture's sources hash). Shakespeare gains `envoys` and Descartes
+  `liberty_of_conscience` as available; "stock market" leaves the breach terms of the 13 figures from 1602
+  to 1919. *Probes:* 50 live calls, about $0.020 (`traces/20261213T191820Z-f0c6` to `…192319Z-7d50`). Claude's
+  predictions, sealed from the strata (salted, `a1b8f94d…`), scored 3 of 6: right that Hobbes's, Franklin's and
+  James's unmapped shares pass 0.5; wrong that Machiavelli's historical strata would keep his under 0.5 (0.71)
+  and be the lowest (Franklin's, 0.64, was), and wrong that no term would map to a figure's own senses
+  (Franklin's "energy", by stem across senses). As in pair 4, the generator turned every stratum, historical
+  ones included, into an applied modern question. *Banked for the kit:* a statement of the kept text that
+  `chunk.py` does not share with the build; `leak_guard` fed paragraph by paragraph; the `date_label` check
+  Kant's and Nietzsche's recipes lack.
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)

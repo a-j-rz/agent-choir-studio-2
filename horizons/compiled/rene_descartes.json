@@ -1379,6 +1379,19 @@
     },
     {
       "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "liberti",
+        "of",
+        "conscienc"
+      ],
+      "terms": [
+        "liberty of conscience"
+      ]
+    },
+    {
+      "lineages": [
         "interest_on_loans"
       ],
       "stems": [
@@ -2324,6 +2337,18 @@
       ],
       "terms": [
         "stocking frame"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "stock",
+        "market"
+      ],
+      "terms": [
+        "stock market"
       ]
     },
     {
@@ -3702,6 +3727,9 @@
     {
       "lineages": [
         "public_opinion_and_media"
+      ],
+      "spellings": [
+        "broadcasting"
       ],
       "stems": [
         "broadcast"
@@ -6052,6 +6080,9 @@
     {
       "lineages": [
         "environmental_protection"
+      ],
+      "spellings": [
+        "environmentalism"
       ],
       "stems": [
         "environment"
@@ -8408,19 +8439,6 @@
       ],
       "terms": [
         "lgbtq inclusion"
-      ]
-    },
-    {
-      "lineages": [
-        "rights"
-      ],
-      "stems": [
-        "liberti",
-        "of",
-        "conscienc"
-      ],
-      "terms": [
-        "liberty of conscience"
       ]
     },
     {
@@ -12871,18 +12889,6 @@
       ],
       "stems": [
         "stock",
-        "market"
-      ],
-      "terms": [
-        "stock market"
-      ]
-    },
-    {
-      "lineages": [
-        "trading_shares"
-      ],
-      "stems": [
-        "stock",
         "portfolio"
       ],
       "terms": [
@@ -15125,7 +15131,6 @@
     "lgbt",
     "lgbtq",
     "lgbtq inclusion",
-    "liberty of conscience",
     "life table",
     "lifeline rates",
     "lifelong learning",
@@ -15523,7 +15528,6 @@
     "statistics",
     "statutory employment rights",
     "step-free",
-    "stock market",
     "stock portfolio",
     "stress hormone",
     "stress management",
@@ -21119,8 +21123,8 @@
     },
     {
       "available_sense": {
-        "label": "Rights a person holds",
-        "sense_id": "rights.subjective_right",
+        "label": "Liberty of conscience",
+        "sense_id": "rights.liberty_of_conscience",
         "via": "tradition"
       },
       "beyond": [
@@ -21131,9 +21135,7 @@
             "government exists to protect rights men already have"
           ],
           "sense_id": "rights.natural_rights",
-          "terms": [
-            "liberty of conscience"
-          ]
+          "terms": []
         },
         {
           "bridge_distance": 2,
@@ -22196,7 +22198,6 @@
           ],
           "sense_id": "trading_shares.modern_markets",
           "terms": [
-            "stock market",
             "investor",
             "investment portfolio",
             "share portfolio",
@@ -22761,5 +22762,5 @@
   ],
   "oracle_epoch": "An educated person in France and the Netherlands in the first half of the seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "ad675ffd8a5a71681462c14bba2c70026d362889d4c2fa6e95f260df95407092"
+  "sources_sha256": "68bdb8c8a8388ffdf6ef1ce540bc07d3cc5d14aad9a78ec08ea5e90e9e070477"
 }
