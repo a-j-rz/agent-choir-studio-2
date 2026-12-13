@@ -3739,6 +3739,64 @@ clones.
   them. The design note is the project's `claude/final-six-method.md`. *Rejected:* six at once (the owner);
   changing the method mid-pair.
 
+- **O66 — Figure 19, Immanuel Kant: corpus, profile and Horizon, by O65's method.**
+  **RESOLVED 2026-12-13 (design chat under O65's delegation; owner where marked).** *Corpus:* every whole
+  work Gutenberg has in English, one translation each: the *Critique of Pure Reason* (Meiklejohn, the 1787
+  text with both prefaces), the *Prolegomena* (Carus), the *Groundwork*, the *Critique of Practical Reason*
+  and the Preface and Introduction of the *Metaphysical Elements of Ethics* (Abbott), the *Critique of
+  Judgement* (Bernard), *Perpetual Peace* (Campbell Smith) and *Of the Injustice of Counterfeiting Books*
+  (1798); 78 units, 2,117 chunks at 340 words (the token gate's first value; largest chunk 484 tokens, so
+  no paragraph sets the ceiling). Gutenberg 28800 is absent from its rsync host and is recorded, not
+  fetched. Unit dates by first publication: 1787 for the second preface, the Deduction and the
+  Paralogisms; the Second Supplement of *Perpetual Peace* 1795, PENDING. Every note is stripped, Kant's
+  own included; run-in titles, labels and word tables are kept and never split. *The reading rule's
+  brackets:* some of Bernard's square brackets mark Kant's own second-edition additions, so the rule says
+  the brackets are "of more than one hand". *Verification:* round 1 FAIL (two § numbers stripped with
+  their headings), round 2 PASS, the control VERIFY tab FAIL (four findings, one a decision the
+  settlement did not show, no escape), round 3 FAIL (two escapes: `chunk.py` protected only what the strip
+  report listed), round 4 FAIL (three escapes: its check read the same pinned lists the build sorts with;
+  unit titles unchecked). *Owner:* fix with no fifth round; `chunk.py` gained a third statement (per-unit
+  counts, its own shape tests, the heading words of every unit title), every earlier mutation refused,
+  outputs byte-identical. One limit is recorded: a swap of a shapeless title with a kept short in the same
+  unit passes. *Profile:* horizon 1804 at death (K15), `european-modern`. *Gate* (rules 17, 18): eight
+  exceptions; "archaeology" spelled; the `addiction.disease` summary reworded to drop "morphine" (a block
+  hit; the term's sense is 1805). Two pins moved: the pack-cite fixture's sources hash, and Douglass's and
+  Darwin's B prompts, whose only change is that summary. *Window:* confirmed; misfits in the lineages
+  README. *Probe:* 16 of 19 terms unmapped, the vocabulary of causal inference above all.
+
+- **O67 — Figure 20, Friedrich Nietzsche: corpus, profile and Horizon, by O65's method.**
+  **RESOLVED 2026-12-13 (design chat under O65's delegation; owner where marked).** *Corpus:* the books he
+  published or prepared for the press, early, middle and late, one translation each, Oscar Levy's edition
+  wherever Gutenberg has it: *The Birth of Tragedy* with the Attempt at Self-Criticism, *Human,
+  All-Too-Human* Part I, *The Joyful Wisdom*, *Thus Spake Zarathustra* (Common), *Beyond Good and Evil*
+  (a modernised reprint of Zimmern's, recorded), the *Genealogy*, *Twilight of the Idols*, and *The
+  Antichrist* and *Ecce Homo*, dated as written (1888; O58). *The Will to Power* and every compilation
+  from his notebooks are out on provenance. 150 units, 2,514 chunks at 310 words; seven forced cuts, each at
+  a pinned sentence end: six the file prints without a full stop (listed PENDING), one the kit cannot see. *The reading rule:*
+  Zarathustra's speeches are Zarathustra's, and dated disagreements are named, not settled. *Owner:*
+  horizon 1889, at his collapse, by exception to K15 (1900 would credit him with eleven senses of 1890–97,
+  psychoanalysis among them); his references to his own works in the edition's page numbers are kept as
+  printed, with a Manifest caveat. *Verification:* round 1 FAIL (three decisions the settlement did not
+  show), round 2 FAIL (the owner's stop above), round 3 PASS. The independence check of O66, applied
+  without a verifier round, showed 10 of its 16 mutations escaping the round-3 recipe; all are refused
+  now, outputs byte-identical. *Gate:* four exceptions; "ethnicity" spelled. *Window:* confirmed; one
+  misfit (Mendel). *Probe:* 24 of 45 terms unmapped, climate action and grief support.
+
+- **O68 — The method, measured: the final four follow it, with the independence check.**
+  **RESOLVED 2026-12-13 (design chat; O65's rule).** O65's measures, pair 4 against pair 3. *First
+  verification escapes:* 0 and 0 (pair 3: 2 of 3, 2 of 4); but later rounds found 2 and 3 for Kant and the
+  independence check 10 for Nietzsche, aimed where no first verifier aimed. *Fix rounds:* Kant 4,
+  Nietzsche 3 (pair 3: Descartes 2, Locke 7). *Owner hops to both parts A final:* about 24 (pair 3: about
+  34). *Decisions a tab made that its settlement did not show:* Kant 1, Nietzsche 3, each found by a
+  verifier. *The control:* three findings the subagent missed, no escape. By O65's rule (any of the first
+  three no better, or the control finding an escape), the method stands: fewer escapes on first
+  verification, fewer fix rounds per figure on average, fewer hops, and no escape from the control. The
+  final four run by it, with three changes: each recipe's `chunk.py` carries the third statement from its
+  first build; every verifier aims at least one mutation at an input a guard takes from an earlier stage;
+  a brief's preflight checks what the code reads, not a proxy (the live preflight checked the shell for a
+  key the code loads from `.env`). *Rejected:* the pair method (its own recipes were never verified at this
+  depth, so its counts are not the better baseline they look); a fifth verification round for Kant (owner).
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)

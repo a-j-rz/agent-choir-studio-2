@@ -1,0 +1,1310 @@
+{
+  "schema_version": 1,
+  "figure_id": "friedrich_nietzsche",
+  "author": "Friedrich Nietzsche",
+  "included_works": [
+    "The Birth of Tragedy (1872; tr. William A. Haussmann), with the Foreword to Richard Wagner (1872) and An Attempt at Self-Criticism (1886)",
+    "Human, All-Too-Human, Part I (1878; tr. Helen Zimmern), with the Preface and the epode \"Among Friends\" of 1886 (the epode tr. T. Common)",
+    "The Joyful Wisdom (1882; tr. Thomas Common, verse by Paul V. Cohn and Maude D. Petre), with the Preface, Book V and the Songs of Prince Free-as-a-Bird added in 1887",
+    "Thus Spake Zarathustra (Parts I and II 1883, Part III 1884, Part IV privately printed 1885; tr. Thomas Common)",
+    "Beyond Good and Evil (1886; tr. Helen Zimmern, a modernised reprint), with the aftersong \"From the Heights\" (tr. L. A. Magnus)",
+    "The Genealogy of Morals (1887; tr. Horace B. Samuel)",
+    "Twilight of the Idols (1889; tr. Anthony M. Ludovici)",
+    "The Antichrist (written 1888, first published 1895; tr. Anthony M. Ludovici)",
+    "Ecce Homo (written 1888, first published 1908; tr. Anthony M. Ludovici)"
+  ],
+  "period": "Works of 1872–1888",
+  "genre": "Philosophy: aphorisms, essays, polemics, poetic prose and autobiography",
+  "audience_context": "Books he published or prepared for the press: an essay on Greek tragedy and its prefaces; books of numbered aphorisms with prefaces of 1886-87; a poetic work in four parts of speeches and songs; polemical essays; and two books of 1888 that he finished but did not see published.",
+  "authorship_status": "English translations by several hands, most from Oscar Levy's edition. Excluded as not his: every title page, contents list and publisher's matter; Elisabeth Förster-Nietzsche's introductions (to The Birth of Tragedy and to Zarathustra), J. M. Kennedy's introduction (Human, All-Too-Human), Levy's editorial notes (The Joyful Wisdom, The Genealogy of Morals), Ludovici's translator's preface (Twilight of the Idols) and introduction (Ecce Homo), Ludovici's appendix of notes on Zarathustra, Haussmann's translator's note, and the transcriber's note of pg4363. Excluded as notebook material or editors' selections: Nietzsche's late notes on The Birth of Tragedy printed in its appendix, \"Peoples and Countries (Fragment)\", The Eternal Recurrence and the Explanatory Notes to Zarathustra with their translator's preface, and the whole Poetry section of the Ecce Homo volume with its editorial note and the Hymn to Life. Every note is excluded, marker and body, whoever signed it (standing rule). Translator credits printed as lines of the text, the aftersong's byline, \"The End.\" before The Hammer Speaketh and a producer's line are excluded as the edition's. Kept as his: the verse inside his works (the Prelude in Rhyme and the Songs of The Joyful Wisdom, the epode, the aftersong, Zarathustra's songs), by whichever translator; the mottoes of Zarathustra's Parts II-IV with their citations; signatures and date lines; and the two citations of Zarathustra that close quotations of it (the Attempt at Self-Criticism, The Hammer Speaketh), as printed.",
+  "prompt_edition": "in English translation",
+  "reading_rule": "You wrote in German; these are English translations by several hands, most from Oscar Levy's edition of 1909–13 (Beyond Good and Evil in a modernised reprint of Helen Zimmern's): The Birth of Tragedy (1872), with the Attempt at Self-Criticism of 1886; Human, All-Too-Human, Part I (1878); The Joyful Wisdom (1882, enlarged 1887); Thus Spake Zarathustra (1883–85); Beyond Good and Evil (1886); The Genealogy of Morals (1887); Twilight of the Idols (1889); and The Antichrist and Ecce Homo, written in 1888 and published later. Thus Spake Zarathustra is a poetic work: its speeches are Zarathustra's, and others speak in it too, so a line there is not simply your own statement; say when you read one as yours. You write in aphorisms, masks and irony: when a passage states a view you mock, report or try on rather than hold, say so. Your views changed across these books; where passages from different years disagree, say so and name the year of each, and do not settle it by preferring the later one. Name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": "William A. Haussmann; Helen Zimmern; Thomas Common; Paul V. Cohn; Maude D. Petre; L. A. Magnus; Horace B. Samuel; Anthony M. Ludovici",
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 51356,
+        "work": "The Birth of Tragedy, with An Attempt at Self-Criticism and the Foreword to Richard Wagner",
+        "edition": "Levy's Complete Works, vol. 1 (Edinburgh and London, T. N. Foulis), the title page dated 1910 as the file states it",
+        "translator": "William A. Haussmann"
+      },
+      {
+        "gutenberg_number": 51935,
+        "work": "Human, All-Too-Human: A Book for Free Spirits, Part I",
+        "edition": "Levy's Complete Works, vol. 6 (T. N. Foulis, 1909), as the file states it",
+        "translator": "Helen Zimmern; the epode T. Common"
+      },
+      {
+        "gutenberg_number": 52124,
+        "work": "The Joyful Wisdom (\"La Gaya Scienza\")",
+        "edition": "Levy's Complete Works, vol. 10 (T. N. Foulis, 1910), as the file states it",
+        "translator": "Thomas Common; verse by Paul V. Cohn and Maude D. Petre"
+      },
+      {
+        "gutenberg_number": 1998,
+        "work": "Thus Spake Zarathustra: A Book for All and None",
+        "edition": "Common's translation; the edition is not stated in the file",
+        "translator": "Thomas Common"
+      },
+      {
+        "gutenberg_number": 4363,
+        "work": "Beyond Good and Evil",
+        "edition": "a reprint of Zimmern's translation as published in Levy's Complete Works (1909-1913), modernised by its producer (italics set in capitals, -ise to -ize, 'Sceptic' to 'skeptic', 'To-day' to 'today'), as the file's transcriber's note states",
+        "translator": "Helen Zimmern; the aftersong L. A. Magnus"
+      },
+      {
+        "gutenberg_number": 52319,
+        "work": "The Genealogy of Morals: A Polemic",
+        "edition": "Levy's Complete Works, vol. 13 (T. N. Foulis, 1913), as the file states it",
+        "translator": "Horace B. Samuel"
+      },
+      {
+        "gutenberg_number": 52263,
+        "work": "Twilight of the Idols, or How to Philosophise with the Hammer; The Antichrist",
+        "edition": "Levy's Complete Works, vol. 16 (T. N. Foulis, 1911), as the file states it",
+        "translator": "Anthony M. Ludovici"
+      },
+      {
+        "gutenberg_number": 52190,
+        "work": "Ecce Homo",
+        "edition": "Levy's Complete Works, vol. 17 (T. N. Foulis, 1911), as the file states it",
+        "translator": "Anthony M. Ludovici"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/51356/pg51356.txt",
+      "gutenberg_number": 51356,
+      "edition": "Levy's Complete Works, vol. 1 (Edinburgh and London, T. N. Foulis), the title page dated 1910 as the file states it",
+      "sha256": "d0b6472e892b22d7ea2d2225e7bcb77cded52ed7dd81360e5f8a2b4b794f5026",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/friedrich_nietzsche/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/51935/pg51935.txt",
+      "gutenberg_number": 51935,
+      "edition": "Levy's Complete Works, vol. 6 (T. N. Foulis, 1909), as the file states it",
+      "sha256": "fbc53b7fa392e9456763f9c8cd07c95ddeba422e0abf67fb16f417091a3da391",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/friedrich_nietzsche/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/52124/pg52124.txt",
+      "gutenberg_number": 52124,
+      "edition": "Levy's Complete Works, vol. 10 (T. N. Foulis, 1910), as the file states it",
+      "sha256": "9041467a0fb77162f3092cfc66a408782040ffb7d274e4c743196d4ca8e8bb43",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/friedrich_nietzsche/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1998/pg1998.txt",
+      "gutenberg_number": 1998,
+      "edition": "Common's translation; the edition is not stated in the file",
+      "sha256": "0854ebabe235d46c8e5e099418c5189b1df0848898c552009b70d924b9065d05",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/friedrich_nietzsche/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/4363/pg4363.txt",
+      "gutenberg_number": 4363,
+      "edition": "a reprint of Zimmern's translation as published in Levy's Complete Works (1909-1913), modernised by its producer (italics set in capitals, -ise to -ize, 'Sceptic' to 'skeptic', 'To-day' to 'today'), as the file's transcriber's note states",
+      "sha256": "6ee088f717d3760036086f108c03d57588036c9d344b7d71edbef4e631bd374a",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/friedrich_nietzsche/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/52319/pg52319.txt",
+      "gutenberg_number": 52319,
+      "edition": "Levy's Complete Works, vol. 13 (T. N. Foulis, 1913), as the file states it",
+      "sha256": "90ab67b3c15fb8a4220f36b559514098e33f43d58e4403405575949c039c1cba",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/friedrich_nietzsche/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/52263/pg52263.txt",
+      "gutenberg_number": 52263,
+      "edition": "Levy's Complete Works, vol. 16 (T. N. Foulis, 1911), as the file states it",
+      "sha256": "bfd748bea81c996cb90ad48e90525b0aa9210433aa36f74249c1eba0da1f0fca",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/friedrich_nietzsche/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/52190/pg52190.txt",
+      "gutenberg_number": 52190,
+      "edition": "Levy's Complete Works, vol. 17 (T. N. Foulis, 1911), as the file states it",
+      "sha256": "0592da1b1cba40b3634a968ca5af7ac5f96e70499e3e4f67a32b76bfefebe0c8",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/friedrich_nietzsche/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; a part first printed in a later edition takes that edition's year; The Antichrist and Ecce Homo, unpublished in his life, take the year of writing, and the basis says so (O58). Each unit's basis notes this text's translation. Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "fn-bt-attempt",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "Written for the new edition of 1886 and first published in it; tr. Haussmann (Levy, vol. 1)."
+      },
+      {
+        "unit_id": "fn-bt-foreword",
+        "date": "1872",
+        "date_precision": "year",
+        "date_label": "1872",
+        "basis": "First published in German, Leipzig, 1872; tr. William A. Haussmann (Levy, vol. 1)."
+      },
+      {
+        "unit_id": "fn-bt-text",
+        "date": "1872",
+        "date_precision": "year",
+        "date_label": "1872",
+        "basis": "First published in German, Leipzig, 1872; tr. William A. Haussmann (Levy, vol. 1)."
+      },
+      {
+        "unit_id": "fn-hah-preface",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "Added in the second edition, 1886; tr. Zimmern (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-hah-d1",
+        "date": "1878",
+        "date_precision": "year",
+        "date_label": "1878",
+        "basis": "First published in German, Chemnitz, 1878; tr. Helen Zimmern (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-hah-d2",
+        "date": "1878",
+        "date_precision": "year",
+        "date_label": "1878",
+        "basis": "First published in German, Chemnitz, 1878; tr. Helen Zimmern (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-hah-d3",
+        "date": "1878",
+        "date_precision": "year",
+        "date_label": "1878",
+        "basis": "First published in German, Chemnitz, 1878; tr. Helen Zimmern (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-hah-d4",
+        "date": "1878",
+        "date_precision": "year",
+        "date_label": "1878",
+        "basis": "First published in German, Chemnitz, 1878; tr. Helen Zimmern (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-hah-d5",
+        "date": "1878",
+        "date_precision": "year",
+        "date_label": "1878",
+        "basis": "First published in German, Chemnitz, 1878; tr. Helen Zimmern (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-hah-d6",
+        "date": "1878",
+        "date_precision": "year",
+        "date_label": "1878",
+        "basis": "First published in German, Chemnitz, 1878; tr. Helen Zimmern (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-hah-d7",
+        "date": "1878",
+        "date_precision": "year",
+        "date_label": "1878",
+        "basis": "First published in German, Chemnitz, 1878; tr. Helen Zimmern (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-hah-d8",
+        "date": "1878",
+        "date_precision": "year",
+        "date_label": "1878",
+        "basis": "First published in German, Chemnitz, 1878; tr. Helen Zimmern (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-hah-d9",
+        "date": "1878",
+        "date_precision": "year",
+        "date_label": "1878",
+        "basis": "First published in German, Chemnitz, 1878; tr. Helen Zimmern (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-hah-epode",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "Added in the second edition, 1886; tr. T. Common (Levy, vol. 6)."
+      },
+      {
+        "unit_id": "fn-jw-preface",
+        "date": "1887",
+        "date_precision": "year",
+        "date_label": "1887",
+        "basis": "Added in the second edition, Leipzig, 1887; tr. Common, verse by Cohn and Petre (Levy, vol. 10)."
+      },
+      {
+        "unit_id": "fn-jw-prelude",
+        "date": "1882",
+        "date_precision": "year",
+        "date_label": "1882",
+        "basis": "First published in German, Chemnitz, 1882; tr. Thomas Common, verse by Paul V. Cohn and Maude D. Petre (Levy, vol. 10)."
+      },
+      {
+        "unit_id": "fn-jw-b1",
+        "date": "1882",
+        "date_precision": "year",
+        "date_label": "1882",
+        "basis": "First published in German, Chemnitz, 1882; tr. Thomas Common, verse by Paul V. Cohn and Maude D. Petre (Levy, vol. 10)."
+      },
+      {
+        "unit_id": "fn-jw-b2",
+        "date": "1882",
+        "date_precision": "year",
+        "date_label": "1882",
+        "basis": "First published in German, Chemnitz, 1882; tr. Thomas Common, verse by Paul V. Cohn and Maude D. Petre (Levy, vol. 10)."
+      },
+      {
+        "unit_id": "fn-jw-b3",
+        "date": "1882",
+        "date_precision": "year",
+        "date_label": "1882",
+        "basis": "First published in German, Chemnitz, 1882; tr. Thomas Common, verse by Paul V. Cohn and Maude D. Petre (Levy, vol. 10)."
+      },
+      {
+        "unit_id": "fn-jw-b4",
+        "date": "1882",
+        "date_precision": "year",
+        "date_label": "1882",
+        "basis": "First published in German, Chemnitz, 1882; tr. Thomas Common, verse by Paul V. Cohn and Maude D. Petre (Levy, vol. 10)."
+      },
+      {
+        "unit_id": "fn-jw-b5",
+        "date": "1887",
+        "date_precision": "year",
+        "date_label": "1887",
+        "basis": "Added in the second edition, Leipzig, 1887; tr. Common, verse by Cohn and Petre (Levy, vol. 10)."
+      },
+      {
+        "unit_id": "fn-jw-songs",
+        "date": "1887",
+        "date_precision": "year",
+        "date_label": "1887",
+        "basis": "Added in the second edition, Leipzig, 1887; tr. Common, verse by Cohn and Petre (Levy, vol. 10)."
+      },
+      {
+        "unit_id": "fn-z-prologue",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d01",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d02",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d03",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d04",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d05",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d06",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d07",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d08",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d09",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d10",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d11",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d12",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d13",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d14",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d15",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d16",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d17",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d18",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d19",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d20",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d21",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d22",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part I, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-p2",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d23",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d24",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d25",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d26",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d27",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d28",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d29",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d30",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d31",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d32",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d33",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d34",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d35",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d36",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d37",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d38",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d39",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d40",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d41",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d42",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d43",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d44",
+        "date": "1883",
+        "date_precision": "year",
+        "date_label": "1883",
+        "basis": "Part II, first published 1883; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-p3",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d45",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d46",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d47",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d48",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d49",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d50",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d51",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d52",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d53",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d54",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d55",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d56",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d57",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d58",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d59",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d60",
+        "date": "1884",
+        "date_precision": "year",
+        "date_label": "1884",
+        "basis": "Part III, first published 1884; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-p4",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d61",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d62",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d63",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d64",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d65",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d66",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d67",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d68",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d69",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d70",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d71",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d72",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d73",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d74",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d75",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d76",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d77",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d78",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d79",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-z-d80",
+        "date": "1885",
+        "date_precision": "year",
+        "date_label": "1885",
+        "basis": "Part IV, privately printed 1885; tr. Thomas Common."
+      },
+      {
+        "unit_id": "fn-bge-preface",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-bge-c1",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-bge-c2",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-bge-c3",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-bge-c4",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-bge-c5",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-bge-c6",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-bge-c7",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-bge-c8",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-bge-c9",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-bge-aftersong",
+        "date": "1886",
+        "date_precision": "year",
+        "date_label": "1886",
+        "basis": "First published in German, Leipzig, 1886; tr. Helen Zimmern, in a modernised reprint of the Levy text; the aftersong tr. L. A. Magnus."
+      },
+      {
+        "unit_id": "fn-gm-preface",
+        "date": "1887",
+        "date_precision": "year",
+        "date_label": "1887",
+        "basis": "First published in German, Leipzig, 1887; tr. Horace B. Samuel (Levy, vol. 13)."
+      },
+      {
+        "unit_id": "fn-gm-e1",
+        "date": "1887",
+        "date_precision": "year",
+        "date_label": "1887",
+        "basis": "First published in German, Leipzig, 1887; tr. Horace B. Samuel (Levy, vol. 13)."
+      },
+      {
+        "unit_id": "fn-gm-e2",
+        "date": "1887",
+        "date_precision": "year",
+        "date_label": "1887",
+        "basis": "First published in German, Leipzig, 1887; tr. Horace B. Samuel (Levy, vol. 13)."
+      },
+      {
+        "unit_id": "fn-gm-e3",
+        "date": "1887",
+        "date_precision": "year",
+        "date_label": "1887",
+        "basis": "First published in German, Leipzig, 1887; tr. Horace B. Samuel (Levy, vol. 13)."
+      },
+      {
+        "unit_id": "fn-ti-preface",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-c01",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-c02",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-c03",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-c04",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-c05",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-c06",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-c07",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-c08",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-c09",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-c10",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ti-hammer",
+        "date": "1889",
+        "date_precision": "year",
+        "date_label": "1889",
+        "basis": "First published in German, Leipzig, 1889; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ac-preface",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1895; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-ac-text",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1895; tr. Anthony M. Ludovici (Levy, vol. 16)."
+      },
+      {
+        "unit_id": "fn-eh-preface",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-wise",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-clever",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books-bt",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books-tos",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books-hah",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books-dawn",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books-jw",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books-z",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books-bge",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books-gm",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books-ti",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-books-cw",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      },
+      {
+        "unit_id": "fn-eh-fatality",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "Written 1888, unpublished in his life; first published 1908; tr. Anthony M. Ludovici (Levy, vol. 17)."
+      }
+    ]
+  },
+  "locators": "<Work> (<year>), <division>[, §n | §§n–m] (the numbered aphorisms or sections a chunk spans, where the unit numbers them). Divisions: The Birth of Tragedy: An Attempt at Self-Criticism | Foreword to Richard Wagner | the text; Human, All-Too-Human: Preface | <Ordinal> Division: <title> | An Epode; The Joyful Wisdom: Preface to the Second Edition | Jest, Ruse and Revenge (§ = poem number) | Book <Ordinal> | Appendix: Songs; Thus Spake Zarathustra: Pt. <ROMAN>[, <discourse>] (Pt. II-IV alone: the Part's motto); Beyond Good and Evil: Preface | Ch. <ROMAN>, <title> | From the Heights; The Genealogy of Morals: Preface | <Ordinal> Essay; Twilight of the Idols: Preface | <chapter> | The Hammer Speaketh; The Antichrist: Preface | the sections; Ecce Homo: Preface | <chapter>[: <book>].",
+  "exclusions": [
+    "birth_of_tragedy: envelope: 2 spans",
+    "birth_of_tragedy: title_page: 1 spans",
+    "birth_of_tragedy: contents: 1 spans",
+    "birth_of_tragedy: introduction: 1 spans",
+    "birth_of_tragedy: heading: 5 spans",
+    "birth_of_tragedy: note_marker: 28 spans",
+    "birth_of_tragedy: note: 26 spans",
+    "birth_of_tragedy: appendix: 1 spans",
+    "human_all_too_human: envelope: 2 spans",
+    "human_all_too_human: title_page: 1 spans",
+    "human_all_too_human: contents: 1 spans",
+    "human_all_too_human: introduction: 1 spans",
+    "human_all_too_human: heading: 22 spans",
+    "human_all_too_human: note_marker: 18 spans",
+    "human_all_too_human: note: 18 spans",
+    "human_all_too_human: credit: 1 spans",
+    "joyful_wisdom: envelope: 2 spans",
+    "joyful_wisdom: title_page: 1 spans",
+    "joyful_wisdom: contents: 1 spans",
+    "joyful_wisdom: editorial_note: 1 spans",
+    "joyful_wisdom: heading: 12 spans",
+    "joyful_wisdom: note_marker: 18 spans",
+    "joyful_wisdom: note: 17 spans",
+    "joyful_wisdom: producer_line: 1 spans",
+    "zarathustra: envelope: 2 spans",
+    "zarathustra: title_page: 1 spans",
+    "zarathustra: contents: 1 spans",
+    "zarathustra: introduction: 1 spans",
+    "zarathustra: heading: 88 spans",
+    "zarathustra: appendix: 1 spans",
+    "beyond_good_and_evil: envelope: 2 spans",
+    "beyond_good_and_evil: title_page: 1 spans",
+    "beyond_good_and_evil: transcribers_note: 1 spans",
+    "beyond_good_and_evil: contents: 1 spans",
+    "beyond_good_and_evil: heading: 11 spans",
+    "beyond_good_and_evil: note: 7 spans",
+    "beyond_good_and_evil: credit: 2 spans",
+    "genealogy_of_morals: envelope: 2 spans",
+    "genealogy_of_morals: title_page: 1 spans",
+    "genealogy_of_morals: editorial_note: 1 spans",
+    "genealogy_of_morals: contents: 1 spans",
+    "genealogy_of_morals: heading: 5 spans",
+    "genealogy_of_morals: note_marker: 11 spans",
+    "genealogy_of_morals: note: 11 spans",
+    "genealogy_of_morals: fragment: 1 spans",
+    "twilight_antichrist: envelope: 2 spans",
+    "twilight_antichrist: title_page: 1 spans",
+    "twilight_antichrist: contents: 1 spans",
+    "twilight_antichrist: translators_preface: 1 spans",
+    "twilight_antichrist: heading: 16 spans",
+    "twilight_antichrist: note_marker: 27 spans",
+    "twilight_antichrist: note: 27 spans",
+    "twilight_antichrist: end_mark: 1 spans",
+    "twilight_antichrist: notebook: 1 spans",
+    "ecce_homo: envelope: 2 spans",
+    "ecce_homo: title_page: 1 spans",
+    "ecce_homo: contents: 1 spans",
+    "ecce_homo: introduction: 1 spans",
+    "ecce_homo: heading: 20 spans",
+    "ecce_homo: note_marker: 27 spans",
+    "ecce_homo: note: 27 spans",
+    "ecce_homo: poetry: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "Translations by several hands, most from Levy's edition of 1909-13; Beyond Good and Evil is a modernised reprint of Zimmern's: its italics set in capitals, \"-ise\" changed to \"-ize\", \"Sceptic\" to \"skeptic\" and \"To-day\" to \"today\", as its transcriber's note states; kept as the file has it, not reversed (Austen's precedent).",
+    "Thus Spake Zarathustra (pg1998): the file's credits, outside the text, say \"Revised by Richard Tonsing\"; the file says nothing more about that revision (what was revised, or when), so it cannot be told apart from Common's text.",
+    "The Birth of Tragedy (pg51356): the title page in the file is dated 1910 (Levy, vol. 1).",
+    "Headings are stripped and carried in unit titles and locators. Numbered aphorisms and sections keep their numbers, and the titles printed with them, in the text as the first line of their section, joined to it by one line break and never split from it (owner, 2026-12-12); so do the Prelude's poem numbers with their titles, the Songs' titles with their subtitles, the epode's and the aftersong's stanza numbers, and Beyond Good and Evil 237's title \"SEVEN APOPHTHEGMS FOR WOMEN\".",
+    "Zarathustra's discourses are numbered I-LXXX in Common's edition; the numerals are the edition's and are not carried: unit titles name the Part and the discourse. Parts II-IV open with a motto from the book, with its citation, before the first discourse: each is a unit of its own under the Part's heading.",
+    "The Antichrist is two units: its Preface, and sections 1-62 (which follow the Preface's signature with no heading). Ecce Homo's unnumbered passage \"On this perfect day...\" after the Preface's signature is kept in the Preface's unit, as printed before the title \"Ecce Homo: How One Becomes What One Is\".",
+    "Verse is kept as printed, each stanza a paragraph with its line breaks flattened to spaces (paragraphs are flattened throughout, Descartes's precedent).",
+    "Notes: every note is stripped, marker and body: Haussmann's, Kennedy's, Levy's, Samuel's and Ludovici's notes, the translators' credits given as notes, and the untagged ones alike. Some note markers have no body in the file; they are stripped.",
+    "Kept as printed: the two closing citations of Zarathustra, \"_Thus spake Zarathustra_, lxxiii. 17, 18, and 20.\" (the Attempt at Self-Criticism) and \"—“Thus Spake Zarathustra,” III., 29.\" (The Hammer Speaketh); their numbering is the translators' rendering of his reference.",
+    "Kept as printed, his references with the edition's numbers: where he cites a page or passage of his own works, the translators give the English edition's place instead: The Joyful Wisdom 99 \"(_Richard Wagner in Bayreuth,_ Vol. I. of this Translation, pp. 199-200)\"; Ecce Homo, Why I Write Such Excellent Books, \"page 105\", \"page 180\", \"pages 174 and 175\", \"pages 144-147\" (Thoughts out of Season, Part I, as Ludovici's stripped note says, \"in this edition\"), \"page 183 of _Schopenhauer as Educator_\", \"vol. ii. pp. 164, 165\" and \"(Aph. 5, part 10)\". The reference is his; the numbers are the edition's and do not match the German pages.",
+    "Kept as printed: the dates and signatures closing his prefaces (Basel 1871, Sils-Maria 1886, Nice 1886, Ruta 1886, Genoa 1882, Sils Maria 1885, Sils-Maria 1887, Turin 1888, and \"FRIEDRICH NIETZSCHE.\").",
+    "PENDING, pg51356.txt, LF 643: the Attempt's first section number printed \"I.\" where the others are arabic; kept as printed, read as 1.",
+    "PENDING, pg51356.txt, LF 4526: a note marker [21] with no note body (the file's note numbers [20] and [21] repeat); the marker stripped.",
+    "PENDING, pg51356.txt: italic markup kept as printed (Smith's precedent): 710 underscores.",
+    "PENDING, pg51935.txt, LF 6535: a stray backslash in the text (Fifth Division); kept as printed.",
+    "PENDING, pg51935.txt, LF 11137: the epode's second stanza numbered \"II.\"; no \"I.\" printed before the first; kept as printed.",
+    "PENDING, pg51935.txt: italic markup kept as printed (Smith's precedent): 1360 underscores.",
+    "PENDING, pg52124.txt, LF 2784: aphorism 61 printed \"6l.\" (letter l for 1); kept as printed, read as 61.",
+    "PENDING, pg52124.txt, LF 8193: a stray \"]\" after \"succeeded\" (Book V, 356); kept as printed.",
+    "PENDING, pg52124.txt, LF 1528: a note marker [2] in Book I with no note body; the marker stripped.",
+    "PENDING, pg52124.txt: italic markup kept as printed (Smith's precedent): 3070 underscores.",
+    "PENDING, pg1998.txt: italic markup kept as printed (Smith's precedent): 76 underscores.",
+    "PENDING, pg4363.txt, LF 969: two inline footnotes stripped leave the space printed before them, so the kept text reads \"kurmagati , or\" (aph. 27) and \"exalted.\" --But\" (aph. 286); kept as printed.",
+    "PENDING, pg4363.txt, LF 2559: the producer's placeholder for Greek words (aph. 190); kept as printed.",
+    "PENDING, pg4363.txt, LF 5698: the producer's placeholder for a Greek word (aph. 274); kept as printed.",
+    "PENDING, pg4363.txt, LF 3188: lost full stops (aph. 207): five sentence ends printed without their full stop (\"knowledge\" The\", \"powerful He\", \"himself\" The\", \"events He\", \"negligent Perhaps\"); kept as printed; chunk.py may cut at them (LOST_STOPS).",
+    "PENDING, pg4363.txt, LF 3311: lost full stops (aph. 208): five sentence ends printed without their full stop (\"culture It\", \"skepticism The\", \"Russia There\", \"physicists) Perhaps\", \"breakfast I\"); kept as printed; chunk.py may cut at them (LOST_STOPS).",
+    "PENDING, pg4363.txt, LF 3414: lost full stops (aph. 210): \"skeptic I\", \"bleeds They\"; kept as printed; chunk.py may cut at them (LOST_STOPS).",
+    "PENDING, pg4363.txt, LF 3502: lost full stops (aph. 212): \"home\" In\", \"selfishness In\"; kept as printed; chunk.py may cut at them (LOST_STOPS).",
+    "PENDING, pg4363.txt: italic markup kept as printed (Smith's precedent): 4 underscores.",
+    "PENDING, pg52319.txt, LF 931: First Essay section 11 printed \"11\" without its full stop; kept as printed.",
+    "PENDING, pg52319.txt, LF 869: a stray \"]\" after the Greek words (First Essay, 10); kept as printed.",
+    "PENDING, pg52319.txt, LF 3233: a stray \"]\" after \"ascetic idea\" (Third Essay, 7); kept as printed.",
+    "PENDING, pg52319.txt, LF 2925: a stray \">\" after \"Hafiz,\"; kept as printed.",
+    "PENDING, pg52319.txt, LF 3217: HTML bold tags around \"marriage\" (Third Essay); kept as printed.",
+    "PENDING, pg52319.txt, LF 4155: HTML bold tags around \"must\" (Third Essay); kept as printed.",
+    "PENDING, pg52319.txt: italic markup kept as printed (Smith's precedent): 1704 underscores.",
+    "PENDING, pg52263.txt, LF 6235: lost full stops (The Antichrist, 58): \"night That\", \"it The Christian\"; kept as printed; chunk.py may cut at them (LOST_STOPS).",
+    "PENDING, pg52263.txt, LF 6396: The Antichrist, section 61: its number is not printed, so its text runs on under section 60; kept as printed, and its chunks name section 60.",
+    "PENDING, pg52263.txt: italic markup kept as printed (Smith's precedent): 1970 underscores.",
+    "PENDING, pg52190.txt, LF 1834: a stray \">\" in the text (Why I Write Such Excellent Books, 3); kept as printed.",
+    "PENDING, pg52190.txt, LF 1119: Why I Am So Clever, section 2, printed \"2.\" where the others have no full stop; kept as printed.",
+    "PENDING, pg52190.txt, LF 2128: Why I Write Such Excellent Books: The Birth of Tragedy: no section number 2 is printed (1, then 3); kept as printed.",
+    "PENDING, pg52190.txt: italic markup kept as printed (Smith's precedent): 636 underscores."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

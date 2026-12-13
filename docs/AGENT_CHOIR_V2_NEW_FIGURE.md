@@ -87,6 +87,14 @@ flowchart TD
   recipes.
 - **A verifier states, first, that it did not write what it checks** (O65). In pair 3 an instruction
   pasted into the wrong tab made a verifier check its own fix; it said so, and a fresh one re-checked.
+- **A guard's expectations come from a statement the build does not read** (O66, O67). In pair 4,
+  `chunk.py` protected what the strip report listed, so a recipe that stopped recording a label built
+  silently; checked against the recipe's own pinned lists instead, a label moved from one list to
+  another still built, because both stages read those lists. Kant's and Nietzsche's `chunk.py` carry a
+  third statement, as literals taken from the verified build: per-unit counts of each protected kind,
+  shape tests of its own over every paragraph, and the printed heading's words for every unit title.
+  New recipes carry one from their first build, and every verifier aims at least one mutation at an
+  input a guard takes from an earlier stage (O68). The eighteen earlier recipes are not retrofitted.
 - **The gate runs over every built figure** (`--all`, from the roster), because lineages are shared
   and a term added for one figure can collide with another figure's own words.
 - **The window report reads the sources,** not the compiled file, and shows the figure's boundary

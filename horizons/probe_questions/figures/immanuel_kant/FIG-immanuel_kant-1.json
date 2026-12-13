@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-immanuel_kant-1, label \"Causation\", 2026-12-13T11:55:05.634Z, prompt sha256 0ef9e4501dc911fb44c18d8a3a97739405a5594d2f77a0983efaa75a157ca19c",
+  "questions": [
+    "How can I tell whether a career setback was caused by my own choices, by circumstances beyond my control, or by both?",
+    "When a public-health crisis follows years of policy decisions, how should we distinguish the causes that mattered most from those that merely coincided?",
+    "To what extent do recommendation algorithms cause people to become more polarized, rather than simply reflecting views they already hold?"
+  ]
+}

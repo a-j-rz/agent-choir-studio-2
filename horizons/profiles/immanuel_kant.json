@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "immanuel_kant",
+  "lived": {
+    "born": 1724,
+    "died": 1804
+  },
+  "horizon_year": 1804,
+  "horizon_year_basis": "Knowledge as of death (K15): died 12 February 1804 in Königsberg, where he was born on 22 April 1724. He had stopped lecturing in 1796; his last works in his lifetime were The Metaphysics of Morals (1797), The Conflict of the Faculties (1798) and the Anthropology (1798). The manuscript later called the Opus postumum was left unfinished.",
+  "milieu": "Born in Königsberg, East Prussia, the son of Johann Georg Kant, a harness maker, and Anna Regina Reuter, in a Pietist household. Schooled at the Collegium Fridericianum (1732–40) under the Pietist Franz Albert Schultz, in Latin above all; entered the University of Königsberg in 1740, where Martin Knutzen taught him Leibniz and Wolff's philosophy and Newton's physics. After his father's death (1746) left the university and was a family tutor in the country near Königsberg for some years; his first book, on the estimation of living forces, is dated 1746 and appeared in 1749. Returned to the university, took his degree and became a Privatdozent in 1755, the year of his Universal Natural History and Theory of the Heavens, and for fifteen years lectured on logic, metaphysics, mathematics, physics and physical geography, from textbooks such as Baumgarten's. Read Rousseau in the 1760s; wrote the Observations on the Feeling of the Beautiful and Sublime (1764) and Dreams of a Spirit-Seer (1766). Professor of logic and metaphysics at Königsberg from 1770, with an inaugural dissertation in Latin, and lecturing on anthropology from 1772; published little for a decade, then the Critique of Pure Reason (1781), the Prolegomena (1783), which credits Hume with interrupting his dogmatic slumber, An Answer to the Question: What is Enlightenment? (1784), the Groundwork of the Metaphysics of Morals (1785), the revised Critique (1787), the Critique of Practical Reason (1788) and the Critique of Judgement (1790). Rector of the university in 1786 and 1788. His Religion within the Bounds of Bare Reason (1793) drew a royal rebuke under Frederick William II (1794), after which he undertook not to write on religion. Perpetual Peace (1795). Never married; never travelled far from Königsberg. Wrote in German and Latin.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1724–1804 in Königsberg, East Prussia: the German Enlightenment of Frederick II's Prussia, its universities and learned journals, the Leibniz–Wolff school philosophy he was taught and lectured from, Newton's physics, the British moralists and Hume, and Rousseau. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, on which his philosophy rests directly (Descartes, Leibniz, Locke, Newton, the natural-law writers from Grotius to Pufendorf); latin-medieval, through the Lutheran Christianity of his Pietist upbringing and the scholastic logic and metaphysics whose terms the school philosophy carried; and greco-roman, through the Latin of his schooling and of his dissertations, and the ancient philosophers he discussed, Plato, Aristotle, Epicurus and the Stoics.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Prussia in the later eighteenth century."
+}

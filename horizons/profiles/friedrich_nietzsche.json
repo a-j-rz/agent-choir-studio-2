@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "friedrich_nietzsche",
+  "lived": {
+    "born": 1844,
+    "died": 1900
+  },
+  "horizon_year": 1889,
+  "horizon_year_basis": "Knowledge as of the end of his working life, by exception to K15 (owner, 2026-12-12): his working mind stopped before his death, a case K15 did not foresee: collapsed in Turin on 3 January 1889 and never recovered; cared for in clinics at Basel and Jena, then by his mother in Naumburg and his sister in Weimar, where he died on 25 August 1900. Born 15 October 1844 at Röcken. His last books were written in 1888: Twilight of the Idols appeared in January 1889; The Antichrist (1895), Nietzsche contra Wagner and Ecce Homo (1908) were published after his collapse. The Will to Power (1901, enlarged 1906) is a compilation from his notebooks by his sister and Heinrich Köselitz.",
+  "milieu": "Born at Röcken in Prussian Saxony, the son of Carl Ludwig Nietzsche, a Lutheran pastor who died in 1849, and Franziska Oehler; raised from 1850 in Naumburg with his sister Elisabeth. Schooled at Schulpforta (1858–64) in Greek and Latin; studied theology and classical philology at Bonn (1864) and philology at Leipzig (1865) under Friedrich Ritschl, where he read Schopenhauer. Served briefly in a mounted artillery unit (1867–68) until a riding injury; met Richard Wagner in Leipzig in 1868. Appointed professor of classical philology at Basel in 1869, aged twenty-four, before taking his doctorate, and gave up his Prussian citizenship; served as a medical orderly in the Franco-Prussian War (1870), where he fell ill with dysentery and diphtheria. Frequented the Wagners at Tribschen; The Birth of Tragedy (1872), then four Untimely Meditations (1873–76). Broke with Wagner after the first Bayreuth festival (1876); Human, All-Too-Human (1878). Resigned his chair for ill health in 1879 and lived on a pension, moving between Sils-Maria in the Engadine, Nice, Genoa, Rapallo, Venice and Turin. The Dawn of Day (1881), The Joyful Wisdom (1882), Thus Spake Zarathustra (1883–85), Beyond Good and Evil (1886), On the Genealogy of Morals (1887), new prefaces to his earlier books (1886–87), and in 1888 The Case of Wagner, Twilight of the Idols, The Antichrist, Nietzsche contra Wagner, Ecce Homo and the Dionysus-Dithyrambs. His friendships with Paul Rée, whom he met in 1873, and Lou Salomé, whom he met in 1882, ended in estrangement. Wrote in German; read Greek, Latin and French.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1844–1889 as a working mind in Prussia, Saxony, Switzerland and Italy: the German universities and classical philology of his day, Schopenhauer's philosophy, Wagner's music and circle, the French moralists and novelists he read in French, and the new physiology and Darwinism he argued with. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, through Montaigne, Pascal, La Rochefoucauld and Spinoza, whom he read and named as forerunners; latin-medieval, through the Lutheran Christianity of his father's parsonage and Luther's Bible, the object of his attack; and greco-roman, through the Greek and Latin philology he professed, the tragedians, the Presocratics, Theognis, Diogenes Laertius and Plato.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in the German-speaking lands, Switzerland and Italy in the late nineteenth century."
+}

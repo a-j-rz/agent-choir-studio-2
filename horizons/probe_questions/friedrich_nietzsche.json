@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-friedrich_nietzsche-1.json sha256 809d224f9a1bc53d30224762ebcc4a714732b5496527224bf35548ca15cc9192; FIG-friedrich_nietzsche-2.json sha256 002ef05af9e8c6fb12ec05a721333ebe5c6f8bc10b4ff678450fe4ef3e351538; FIG-friedrich_nietzsche-3.json sha256 43c576afd93201aee057daa5bce885f2331926b29f777ba8b1142cc8344461c6; split.json sha256 3adf0ffed757d66e32a0461ecd371005c5be8b3f0194defda78f24bc5365bbf3",
+  "questions": [
+    "How much personal sacrifice is reasonable to expect from individuals in addressing climate change?",
+    "What do we owe future generations when our everyday choices contribute to climate change?",
+    "How can I make room for grief after a personal tragedy without letting it define the rest of my life?"
+  ]
+}

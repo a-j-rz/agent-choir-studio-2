@@ -4217,6 +4217,9 @@
       "lineages": [
         "historical_method"
       ],
+      "spellings": [
+        "archaeology"
+      ],
       "stems": [
         "archaeolog"
       ],
@@ -6967,6 +6970,9 @@
     {
       "lineages": [
         "identity"
+      ],
+      "spellings": [
+        "ethnicity"
       ],
       "stems": [
         "ethnic"
@@ -21953,5 +21959,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the late eighteenth century.",
   "schema_version": "3",
-  "sources_sha256": "10706cf1b7d306cf4f16fb82a82f74d8fddcb769760f0b13f3ce70b279c69b2e"
+  "sources_sha256": "2b06622f0f27b98eaef66d710aa02dba48d857a0b58f7b4d292aa72280c1bf13"
 }

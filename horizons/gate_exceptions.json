@@ -91,6 +91,126 @@
       ],
       "reason": "Veitch's 'self-acting machines are not commended' (Principles, Pt. I, Art. XXXVII): Descartes's automata, not the self-acting factory of 1811. A multi-word term the Detective needs stays a breach term for every figure, so this one hit is excepted. The surface reads 'self acting' because the recipe joins a line-end hyphen with a space (PENDING).",
       "decided": "design chat, 2026-12-12 (figure 18), on O54's rule (owner delegated; final-six method, rule 17)"
+    },
+    {
+      "figure_id": "immanuel_kant",
+      "chunk_id": "ik-cpr-dialectic-appendix-015",
+      "matched_surface": "evidently based",
+      "terms": [
+        "evidence-based"
+      ],
+      "reason": "'The latter mode of thought is evidently based upon a logical principle' (Critique of Pure Reason, Dialectic, Appendix): two ordinary words side by side, not evidence-based practice (1991). A multi-word term the Detective needs stays a breach term for every figure, so this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 19), on rule 17"
+    },
+    {
+      "figure_id": "immanuel_kant",
+      "chunk_id": "ik-cpr-dialectic-appendix-068",
+      "matched_surface": "primary sources",
+      "terms": [
+        "primary sources"
+      ],
+      "reason": "'to investigate the dialectical procedure of reason in its primary sources' (Critique of Pure Reason, Dialectic, Appendix): first sources in Kant's own inquiry, not the historian's archive of source criticism (1824). The term stays for the Detective; this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 19), on rule 17"
+    },
+    {
+      "figure_id": "immanuel_kant",
+      "chunk_id": "ik-cpr-method-c1-053",
+      "matched_surface": "primary sources",
+      "terms": [
+        "primary sources"
+      ],
+      "reason": "'a thoroughgoing investigation into the primary sources of cognition' (Critique of Pure Reason, Doctrine of Method, Ch. I): first sources in Kant's own inquiry, not the historian's archive of source criticism (1824). The term stays for the Detective; this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 19), on rule 17"
+    },
+    {
+      "figure_id": "immanuel_kant",
+      "chunk_id": "ik-cpr-method-c1-062",
+      "matched_surface": "systematic review",
+      "terms": [
+        "systematic review"
+      ],
+      "reason": "'he had never made a systematic review of all the different kinds' (Critique of Pure Reason, Doctrine of Method, Ch. I): a review made systematically, not the research synthesis of evidence-based practice (1991). The term stays for the Detective; this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 19), on rule 17"
+    },
+    {
+      "figure_id": "immanuel_kant",
+      "chunk_id": "ik-cpr-dialectic-b2c2-120",
+      "matched_surface": "self determination",
+      "terms": [
+        "self-determination"
+      ],
+      "reason": "'a faculty existing in man of self-determination' (Critique of Pure Reason, the Antinomy): a power determining itself, not a nation's self-determination (1918). The term stays for the Detective; this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 19), on rule 17"
+    },
+    {
+      "figure_id": "immanuel_kant",
+      "chunk_id": "ik-gw-s2-035",
+      "matched_surface": "self determination",
+      "terms": [
+        "self-determination"
+      ],
+      "reason": "'the objective ground of its self-determination is the end' (Groundwork, Second Section): the will determining itself, not a nation's self-determination (1918). The term stays for the Detective; this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 19), on rule 17"
+    },
+    {
+      "figure_id": "immanuel_kant",
+      "chunk_id": "ik-pp-appendix1-013",
+      "matched_surface": "public relations",
+      "terms": [
+        "public relations"
+      ],
+      "reason": "'right in their private any more than in their public relations' (Perpetual Peace, Appendix I): relations under public right, not the trade of managing publicity (1922). The term stays for the Detective; this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 19), on rule 17"
+    },
+    {
+      "figure_id": "immanuel_kant",
+      "chunk_id": "ik-pp-supplement1-009",
+      "matched_surface": "public relations",
+      "terms": [
+        "public relations"
+      ],
+      "reason": "'that, in their public relations, the effect is the same' (Perpetual Peace, First Supplement): relations under public right, not the trade of managing publicity (1922). The term stays for the Detective; this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 19), on rule 17"
+    },
+    {
+      "figure_id": "friedrich_nietzsche",
+      "chunk_id": "fn-bt-text-174",
+      "matched_surface": "secularisation",
+      "terms": [
+        "secularisation"
+      ],
+      "reason": "'a people drifts into a path of extremest secularisation' (The Birth of Tragedy): myth or religion made worldly, an old word in an older sense, not the sociologists' thesis of secularization (1967). The term stays a breach term for the Detective, so this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 20), on rule 17 and O54"
+    },
+    {
+      "figure_id": "friedrich_nietzsche",
+      "chunk_id": "fn-bt-text-198",
+      "matched_surface": "secularisation",
+      "terms": [
+        "secularisation"
+      ],
+      "reason": "'with which there is usually connected a marked secularisation' (The Birth of Tragedy): myth or religion made worldly, an old word in an older sense, not the sociologists' thesis of secularization (1967). The term stays a breach term for the Detective, so this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 20), on rule 17 and O54"
+    },
+    {
+      "figure_id": "friedrich_nietzsche",
+      "chunk_id": "fn-bt-text-199",
+      "matched_surface": "secularisation",
+      "terms": [
+        "secularisation"
+      ],
+      "reason": "'the discoverer, the same stupendous secularisation' (The Birth of Tragedy): myth or religion made worldly, an old word in an older sense, not the sociologists' thesis of secularization (1967). The term stays a breach term for the Detective, so this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 20), on rule 17 and O54"
+    },
+    {
+      "figure_id": "friedrich_nietzsche",
+      "chunk_id": "fn-jw-b5-017",
+      "matched_surface": "self determining",
+      "terms": [
+        "self-determination"
+      ],
+      "reason": "'one could imagine a delight and a power of self-determining' (The Joyful Wisdom, Book V): the will determining itself, not a nation's self-determination (1918). The term stays for the Detective; this one hit is excepted.",
+      "decided": "design chat, 2026-12-13 (figure 20), on rule 17 and O54"
     }
   ]
 }

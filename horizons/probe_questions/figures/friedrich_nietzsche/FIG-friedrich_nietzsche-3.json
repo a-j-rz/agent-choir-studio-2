@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-friedrich_nietzsche-3, label \"Tragedy\", 2026-12-13T11:56:41.010Z, prompt sha256 970150f943e2c08d37c87c4de0e48cbc57d9f7a25b5368fea3552fc146434aa0",
+  "questions": [
+    "How can I make room for grief after a personal tragedy without letting it define the rest of my life?",
+    "What responsibilities do societies have to prevent tragedies that are foreseeable but politically inconvenient to address?",
+    "Can tragedy reveal truths about human life that comfort and success tend to conceal?"
+  ]
+}

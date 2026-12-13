@@ -665,6 +665,9 @@
       "lineages": [
         "historical_method"
       ],
+      "spellings": [
+        "archaeology"
+      ],
       "stems": [
         "archaeolog"
       ],
@@ -4355,6 +4358,9 @@
     {
       "lineages": [
         "identity"
+      ],
+      "spellings": [
+        "ethnicity"
       ],
       "stems": [
         "ethnic"
@@ -24387,5 +24393,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 500 BCE.",
   "schema_version": "3",
-  "sources_sha256": "59c185735fecd75f972913a494c9a538cf14d94610d35d2f062b963f5ff429ef"
+  "sources_sha256": "4a68069b834eecba9f3f677ce6eb65eee45552e9bd09b624a5a3c7c79d0ede09"
 }

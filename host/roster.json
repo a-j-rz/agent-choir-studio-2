@@ -126,6 +126,20 @@
       "handle": "Rights",
       "primary_contribution": "Legitimacy, consent, rights, property",
       "corpus": "built"
+    },
+    {
+      "figure_id": "immanuel_kant",
+      "name": "Immanuel Kant",
+      "handle": "Duty",
+      "primary_contribution": "Duty, universal principle, dignity",
+      "corpus": "built"
+    },
+    {
+      "figure_id": "friedrich_nietzsche",
+      "name": "Friedrich Nietzsche",
+      "handle": "Genealogy",
+      "primary_contribution": "Inherited values, ressentiment, suspicion, self-overcoming",
+      "corpus": "built"
     }
   ]
 }

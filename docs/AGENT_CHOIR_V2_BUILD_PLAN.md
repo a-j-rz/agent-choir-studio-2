@@ -1135,7 +1135,13 @@ findings (leaks, strip sites, locators); horizon 1650; one gate exception. Figur
 the *Essay* in a hybrid text kept as printed and the *Second Treatise*, 2,133 chunks at 230 words;
 run-in section titles kept in the text and never split from it; horizon 1704; one split, "the
 association of ideas" (1700). The last six (O65): Kant and Nietzsche next, by a delegated method with
-the guards in the kit; the final four together if that method is proven.
+the guards in the kit; the final four together if that method is proven. Pair 4, by that method, closed
+in one commit after the kit slice (`30c9d62`): figure 19, Immanuel Kant (O66): eight works in
+translation, 2,117 chunks at 340 words; four verification rounds and a control, the last two finding
+that the recipe's checks read the same lists the build sorts with, closed by a third statement in
+`chunk.py`; horizon 1804; eight gate exceptions, one summary reworded, one term spelled. Figure 20,
+Friedrich Nietzsche (O67): nine works, most in Oscar Levy's edition, 2,514 chunks at 310 words; horizon 1889, at his collapse (owner); four gate exceptions, one term spelled. O68: the
+method's measures; the final four follow by it, with the independence check in every recipe.
 
 **Phase 10 — The deliberation view** (owner, 2026-12-11). *A plan, not a result.* A browser view
 of one run, rendered from its trace by code with no model call, built once the roster of

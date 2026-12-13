@@ -1,0 +1,108 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other. A main term holding a date is dropped\n     whatever it names (a period too): no question may carry a year (E1).\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing\n     chronological subdivisions too (a subdivision holding a digit, or naming a century), for\n     the same reason and E1's; and drop a heading whose main term names the literary form or\n     genre of the record's own book (FORM_HEADINGS, each listed with its reason).\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.\n  7. Amended (owner, 2026-12-09), the figures set only, from figure 10 on: drop a heading\n     whose last subdivision, before form stripping, is \"Biography\" (a biography: names the\n     author, not a domain).\n  8. Amended (owner, 2026-12-10; Decisions O51's banked gap), the figures set only, from\n     figure 13 on: after form stripping, drop a heading that still holds a date in any\n     subdivision (a digit, a century, or \"B.C.\"): no question may carry a year (E1).\n  9. Amended (owner, 2026-12-10), the figures set only, from figure 14 on: drop a heading\n     whose main term is a uniform title of the figure's own work (OWN_WORK_HEADINGS, each\n     listed with its reason): a question on it would name the figure's work (E1).\n  10. Amended (owner, 2026-12-11), the figures set only, from figure 15 on: drop a heading\n     whose main term is an eponym of a roster figure (EPONYM_HEADINGS, each listed with its\n     reason): a question on it would name the figure (E1). A main-term word that begins with a\n     roster figure's name word of four letters or more, or equals a shorter one, must be listed\n     in EPONYM_HEADINGS (dropped) or NOT_EPONYM (kept, with its reason), or the build refuses.",
+  "per_figure": [
+    {
+      "figure": "friedrich_nietzsche",
+      "sources": [
+        {
+          "ebook": 1998,
+          "rdf_sha256": "f9266d3788306270ec8bf4148ef0534f5a54a43b6ea67fc13e17fef0c61be9ba"
+        },
+        {
+          "ebook": 4363,
+          "rdf_sha256": "d8d92a2570776921d79e5e9e0182100ef9b2f22414c72651e94fc5bbac2f3a30"
+        },
+        {
+          "ebook": 51356,
+          "rdf_sha256": "a3fc0cb7b7cdba383c571899fd6bfd312751a64e1f47cb2497731e0351cde607"
+        },
+        {
+          "ebook": 51935,
+          "rdf_sha256": "b6b09bb32a7ecb135a756ecdad5d843a0bada130d8bf2be63d734aec625e8494"
+        },
+        {
+          "ebook": 52124,
+          "rdf_sha256": "b58f6bf47791243302ab344def2f40f08ea94e233911178065c4f401a2bde335"
+        },
+        {
+          "ebook": 52190,
+          "rdf_sha256": "003eefdb9a1805e22e7468a6d889c09be03f6033e0836fc7332d641e4fefb86a"
+        },
+        {
+          "ebook": 52263,
+          "rdf_sha256": "104a82a3e6c13dbd09fa2c94f56fcbe9214cf51e16ac184fac87ce214d5d8791"
+        },
+        {
+          "ebook": 52319,
+          "rdf_sha256": "91b0c5303be717590b79d458e0bdca0c80ca6f040fe6f2d2dd921a6256b88839"
+        }
+      ],
+      "lcsh": [
+        "Superman (Philosophical concept)",
+        "Philosophy, German",
+        "Ethics",
+        "Philosophy, German",
+        "Aesthetics",
+        "Music -- Philosophy and aesthetics",
+        "Tragedy",
+        "Greek drama (Tragedy) -- History and criticism -- Theory, etc.",
+        "Mythology, Greek, in literature",
+        "Tragic, The",
+        "Human beings",
+        "Philosophy",
+        "Nietzsche, Friedrich Wilhelm, 1844-1900",
+        "Philosophers -- Germany -- Biography",
+        "Philosophy",
+        "Ethics"
+      ],
+      "dropped": [
+        {
+          "heading": "Nietzsche, Friedrich Wilhelm, 1844-1900",
+          "reason": "holds a date (a name with dates, or a period)"
+        },
+        {
+          "heading": "Philosophers -- Germany -- Biography",
+          "reason": "a biography: names the author, not a domain"
+        }
+      ],
+      "candidates": [
+        "Aesthetics",
+        "Ethics",
+        "Greek drama (Tragedy) -- History and criticism -- Theory, etc.",
+        "Human beings",
+        "Music -- Philosophy and aesthetics",
+        "Mythology, Greek, in literature",
+        "Philosophy",
+        "Philosophy, German",
+        "Superman (Philosophical concept)",
+        "Tragedy",
+        "Tragic, The"
+      ],
+      "seed": "1232640ccf4ff929ff2cb21ac995ba1d99de408f504ce91df1aac4f3dafe5505",
+      "selected": [
+        "Ethics",
+        "Philosophy",
+        "Tragedy"
+      ],
+      "shortfall": 0
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "FIG-friedrich_nietzsche-1",
+      "label": "Ethics",
+      "source": "Project Gutenberg catalogue, LCSH, friedrich_nietzsche"
+    },
+    {
+      "stratum": "FIG-friedrich_nietzsche-2",
+      "label": "Philosophy",
+      "source": "Project Gutenberg catalogue, LCSH, friedrich_nietzsche"
+    },
+    {
+      "stratum": "FIG-friedrich_nietzsche-3",
+      "label": "Tragedy",
+      "source": "Project Gutenberg catalogue, LCSH, friedrich_nietzsche"
+    }
+  ]
+}

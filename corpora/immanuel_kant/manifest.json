@@ -1,0 +1,804 @@
+{
+  "schema_version": 1,
+  "figure_id": "immanuel_kant",
+  "author": "Immanuel Kant",
+  "included_works": [
+    "The Critique of Pure Reason (1781; second edition 1787, with both prefaces; tr. J. M. D. Meiklejohn)",
+    "Prolegomena to Any Future Metaphysics (1783; tr. Paul Carus, revised, 3rd ed. 1912)",
+    "Fundamental Principles of the Metaphysic of Morals (1785; tr. T. K. Abbott)",
+    "The Critique of Practical Reason (1788; tr. T. K. Abbott)",
+    "The Metaphysical Elements of Ethics (1797), the Preface and the Introduction only (tr. T. K. Abbott)",
+    "The Critique of Judgement (1790; tr. J. H. Bernard, 2nd ed. 1914)",
+    "Perpetual Peace (1795; tr. M. Campbell Smith)",
+    "Of the Injustice of Counterfeiting Books (1785; an anonymous English translation of 1798)"
+  ],
+  "period": "Works of 1781–1797",
+  "genre": "Philosophy: the critique of reason, metaphysics, ethics, aesthetics and right",
+  "audience_context": "Published philosophical works, written in German for the learned public: the three Critiques and the shorter works that prepare or apply them; a political essay addressed to statesmen and the general reader; a short essay on the right of authors and publishers.",
+  "authorship_status": "English translations by several hands. Excluded as not his: every title page, imprint, contents list, transcriber's note, producer's mark and printer's line; Carus's publishers' preface and his English renderings of two Latin lines; Bernard's Editor's Introduction, his note of 1914, his glossary and his endnotes, Kant's own notes among them; Latta's preface, the Tennyson epigraph, Campbell Smith's introduction, the 'TRANSLATION' heading and the index; the publishers' lists. Every note is excluded, Kant's own included (standing rule). 'On Conscience' (pg5684) is excluded as a fragment. Words in square brackets are kept as printed and not attributed.",
+  "prompt_edition": "in English translation",
+  "reading_rule": "You wrote in German, and in Latin for your dissertations; these are English translations by several hands: the Critique of Pure Reason (1781, in its second edition of 1787, with both prefaces) by J. M. D. Meiklejohn; the Prolegomena (1783) as revised by Paul Carus; the Groundwork of the Metaphysic of Morals (1785), the Critique of Practical Reason (1788) and the preface and introduction to the Metaphysical Elements of Ethics (1797) by T. K. Abbott; the Critique of Judgement (1790) by J. H. Bernard; Perpetual Peace (1795) by M. Campbell Smith; and a short essay in an English translation of 1798. Square brackets in these translations are of more than one hand: some hold words a translator or editor supplied, and in the Critique of Judgement some mark your own additions in its second edition; say so when an argument rests on bracketed words. In the Antinomy of Pure Reason you set out a thesis and an antithesis, each with its proof, to show reason in conflict with itself: neither proof states your own view, so say where your resolution lies. When a passage states a view you report or examine rather than hold, say so; name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": "J. M. D. Meiklejohn; Paul Carus; T. K. Abbott; J. H. Bernard; M. Campbell Smith; an anonymous translator (1798)",
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 4280,
+        "work": "The Critique of Pure Reason",
+        "edition": "Meiklejohn's translation of the second edition (1787), with both prefaces; the edition is not stated in the file",
+        "translator": "J. M. D. Meiklejohn"
+      },
+      {
+        "gutenberg_number": 52821,
+        "work": "Kant's Prolegomena to Any Future Metaphysics",
+        "edition": "Edited in English by Paul Carus, third edition, Chicago, The Open Court Publishing Company, 1912 (translation copyrighted 1902), as the file states it",
+        "translator": "Paul Carus (revision)"
+      },
+      {
+        "gutenberg_number": 5682,
+        "work": "Fundamental Principles of the Metaphysic of Morals",
+        "edition": "Abbott's translation; the edition is not stated in the file",
+        "translator": "T. K. Abbott"
+      },
+      {
+        "gutenberg_number": 5683,
+        "work": "The Critique of Practical Reason",
+        "edition": "Abbott's translation; the edition is not stated in the file",
+        "translator": "T. K. Abbott"
+      },
+      {
+        "gutenberg_number": 5684,
+        "work": "The Metaphysical Elements of Ethics",
+        "edition": "Abbott's translation of the Preface and Introduction, with the fragment 'On Conscience'; the edition is not stated in the file",
+        "translator": "T. K. Abbott"
+      },
+      {
+        "gutenberg_number": 48433,
+        "work": "Kant's Critique of Judgement",
+        "edition": "Translated with introduction and notes by J. H. Bernard, second edition, revised, London, Macmillan, 1914, as the file states it",
+        "translator": "J. H. Bernard"
+      },
+      {
+        "gutenberg_number": 50922,
+        "work": "Perpetual Peace: A Philosophical Essay",
+        "edition": "Translated with introduction and notes by M. Campbell Smith, with a preface by Professor Latta, London, George Allen & Unwin, first edition 1903, third impression 1917, as the file states it",
+        "translator": "M. Campbell Smith"
+      },
+      {
+        "gutenberg_number": 46060,
+        "work": "Of the Injustice of Counterfeiting Books",
+        "edition": "From Essays and Treatises on Moral, Political and Various Philosophical Subjects, London, William Richardson, 1798, vol. 1, with changes by the e-text preparer, as the file states it",
+        "translator": "anonymous (1798)"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/4280/pg4280.txt",
+      "gutenberg_number": 4280,
+      "edition": "Meiklejohn's translation",
+      "sha256": "9e44b1bc6042da4aeb669d4f3f585037a5488a2908e7ec225f9431c43f6720fc",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/immanuel_kant/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/52821/pg52821.txt",
+      "gutenberg_number": 52821,
+      "edition": "Carus, Open Court, 3rd ed. 1912",
+      "sha256": "8f3f0e6fe4a86918d2d734245d0f186ac3db4d2bda6260a845583a95652f9355",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/immanuel_kant/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/5682/pg5682.txt",
+      "gutenberg_number": 5682,
+      "edition": "Abbott's translation",
+      "sha256": "a4dfea90e9dc394871bcae6069025d16b3990f83ed5f17b5a00eef0651e84758",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/immanuel_kant/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/5683/pg5683.txt",
+      "gutenberg_number": 5683,
+      "edition": "Abbott's translation",
+      "sha256": "09794f0a1f60e4e5d2a0c286b8f9f8bc65290d901d91f8596f9fb75b812dde96",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/immanuel_kant/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/5684/pg5684.txt",
+      "gutenberg_number": 5684,
+      "edition": "Abbott's translation",
+      "sha256": "4b4b45e8b6f50ff372539e967c3ab76ad9b1a9ffcc3735b2f92bfe2fd23a9330",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/immanuel_kant/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/48433/pg48433.txt",
+      "gutenberg_number": 48433,
+      "edition": "Bernard, Macmillan, 2nd ed. 1914",
+      "sha256": "8d20df25db82ec09363944c9ab0ecc396de5d478d30da2f9643d9272bd7227e3",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/immanuel_kant/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/50922/pg50922.txt",
+      "gutenberg_number": 50922,
+      "edition": "Campbell Smith, Allen & Unwin, 3rd impr. 1917",
+      "sha256": "832e24a28acf492d90c0e13d5f3dff9f540a6aefdfc1514f7340b03451f5babb",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/immanuel_kant/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/46060/pg46060.txt",
+      "gutenberg_number": 46060,
+      "edition": "From Richardson, Essays and Treatises (1798)",
+      "sha256": "de37839f70ec105369cc4d6dcf425b6e9f3a0c92dcbae11788c2ab478f4a669d",
+      "retrieval_date": "2026-12-12",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/immanuel_kant/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication; a part first printed in a later edition takes that edition's year (the CPR's second-edition preface, Deduction and Paralogisms, 1787). Each unit's basis notes this text's translation. Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "ik-cpr-preface-1",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781 in the first edition, which the second edition (1787) does not contain; tr. J. M. D. Meiklejohn, who prints it with his translation of the 1787 text."
+      },
+      {
+        "unit_id": "ik-cpr-preface-2",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "First published in the second edition, 1787; tr. J. M. D. Meiklejohn."
+      },
+      {
+        "unit_id": "ik-cpr-introduction",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781, revised in 1787; tr. J. M. D. Meiklejohn from the second edition."
+      },
+      {
+        "unit_id": "ik-cpr-aesthetic",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-logic",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-analytic",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-analytic-b1",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-analytic-b1c1",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-analytic-b1c2",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "The Transcendental Deduction as the second edition (1787) gives it; tr. J. M. D. Meiklejohn."
+      },
+      {
+        "unit_id": "ik-cpr-analytic-b2",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-analytic-b2-intro",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-analytic-b2c1",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-analytic-b2c2",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-analytic-b2c3",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-amphiboly",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-dialectic",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-dialectic-b1",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-dialectic-b2",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-dialectic-b2c1",
+        "date": "1787",
+        "date_precision": "year",
+        "date_label": "1787",
+        "basis": "The Paralogisms as the second edition (1787) gives them; tr. J. M. D. Meiklejohn."
+      },
+      {
+        "unit_id": "ik-cpr-dialectic-b2c2",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-dialectic-b2c3",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-dialectic-appendix",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-method",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-method-c1",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-method-c2",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-method-c3",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-cpr-method-c4",
+        "date": "1781",
+        "date_precision": "year",
+        "date_label": "1781",
+        "basis": "First published 1781; tr. J. M. D. Meiklejohn from the second edition (1787)."
+      },
+      {
+        "unit_id": "ik-pro-introduction",
+        "date": "1783",
+        "date_precision": "year",
+        "date_label": "1783",
+        "basis": "First published 1783; tr. Paul Carus, revised, Open Court, 3rd ed. 1912."
+      },
+      {
+        "unit_id": "ik-pro-preamble",
+        "date": "1783",
+        "date_precision": "year",
+        "date_label": "1783",
+        "basis": "First published 1783; tr. Paul Carus, revised, Open Court, 3rd ed. 1912."
+      },
+      {
+        "unit_id": "ik-pro-part1",
+        "date": "1783",
+        "date_precision": "year",
+        "date_label": "1783",
+        "basis": "First published 1783; tr. Paul Carus, revised, Open Court, 3rd ed. 1912."
+      },
+      {
+        "unit_id": "ik-pro-part2",
+        "date": "1783",
+        "date_precision": "year",
+        "date_label": "1783",
+        "basis": "First published 1783; tr. Paul Carus, revised, Open Court, 3rd ed. 1912."
+      },
+      {
+        "unit_id": "ik-pro-part2-appendix",
+        "date": "1783",
+        "date_precision": "year",
+        "date_label": "1783",
+        "basis": "First published 1783; tr. Paul Carus, revised, Open Court, 3rd ed. 1912."
+      },
+      {
+        "unit_id": "ik-pro-part3",
+        "date": "1783",
+        "date_precision": "year",
+        "date_label": "1783",
+        "basis": "First published 1783; tr. Paul Carus, revised, Open Court, 3rd ed. 1912."
+      },
+      {
+        "unit_id": "ik-pro-scholia",
+        "date": "1783",
+        "date_precision": "year",
+        "date_label": "1783",
+        "basis": "First published 1783; tr. Paul Carus, revised, Open Court, 3rd ed. 1912."
+      },
+      {
+        "unit_id": "ik-pro-appendix",
+        "date": "1783",
+        "date_precision": "year",
+        "date_label": "1783",
+        "basis": "First published 1783; tr. Paul Carus, revised, Open Court, 3rd ed. 1912."
+      },
+      {
+        "unit_id": "ik-gw-preface",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "First published 1785; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-gw-s1",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "First published 1785; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-gw-s2",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "First published 1785; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-gw-s3",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "First published 1785; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-gw-concluding",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "First published 1785; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-cprr-preface",
+        "date": "1788",
+        "date_precision": "year",
+        "date_label": "1788",
+        "basis": "First published 1788; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-cprr-introduction",
+        "date": "1788",
+        "date_precision": "year",
+        "date_label": "1788",
+        "basis": "First published 1788; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-cprr-p1b1c1",
+        "date": "1788",
+        "date_precision": "year",
+        "date_label": "1788",
+        "basis": "First published 1788; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-cprr-p1b1c2",
+        "date": "1788",
+        "date_precision": "year",
+        "date_label": "1788",
+        "basis": "First published 1788; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-cprr-p1b1c3",
+        "date": "1788",
+        "date_precision": "year",
+        "date_label": "1788",
+        "basis": "First published 1788; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-cprr-p1b2c1",
+        "date": "1788",
+        "date_precision": "year",
+        "date_label": "1788",
+        "basis": "First published 1788; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-cprr-p1b2c2",
+        "date": "1788",
+        "date_precision": "year",
+        "date_label": "1788",
+        "basis": "First published 1788; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-cprr-p2",
+        "date": "1788",
+        "date_precision": "year",
+        "date_label": "1788",
+        "basis": "First published 1788; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-cprr-conclusion",
+        "date": "1788",
+        "date_precision": "year",
+        "date_label": "1788",
+        "basis": "First published 1788; tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-mee-preface",
+        "date": "1797",
+        "date_precision": "year",
+        "date_label": "1797",
+        "basis": "First published 1797 (the Preface and the Introduction only); tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-mee-introduction",
+        "date": "1797",
+        "date_precision": "year",
+        "date_label": "1797",
+        "basis": "First published 1797 (the Preface and the Introduction only); tr. T. K. Abbott."
+      },
+      {
+        "unit_id": "ik-cj-preface",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-introduction",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-m1",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-m2",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-m3",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-m4",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-remark1",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-b2",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-b2a",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-b2b",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-remark2",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-deduction",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-d2",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p1-appendix",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p2",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p2-d1",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p2-d2",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-p2-methodology",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-cj-teleology-remark",
+        "date": "1790",
+        "date_precision": "year",
+        "date_label": "1790",
+        "basis": "First published 1790; tr. J. H. Bernard, 2nd ed., Macmillan, 1914."
+      },
+      {
+        "unit_id": "ik-pp-opening",
+        "date": "1795",
+        "date_precision": "year",
+        "date_label": "1795",
+        "basis": "First published 1795; tr. M. Campbell Smith, Allen & Unwin (1903; 3rd impr. 1917)."
+      },
+      {
+        "unit_id": "ik-pp-s1",
+        "date": "1795",
+        "date_precision": "year",
+        "date_label": "1795",
+        "basis": "First published 1795; tr. M. Campbell Smith, Allen & Unwin (1903; 3rd impr. 1917)."
+      },
+      {
+        "unit_id": "ik-pp-s2",
+        "date": "1795",
+        "date_precision": "year",
+        "date_label": "1795",
+        "basis": "First published 1795; tr. M. Campbell Smith, Allen & Unwin (1903; 3rd impr. 1917)."
+      },
+      {
+        "unit_id": "ik-pp-supplement1",
+        "date": "1795",
+        "date_precision": "year",
+        "date_label": "1795",
+        "basis": "First published 1795; tr. M. Campbell Smith, Allen & Unwin (1903; 3rd impr. 1917)."
+      },
+      {
+        "unit_id": "ik-pp-supplement2",
+        "date": "1795",
+        "date_precision": "year",
+        "date_label": "1795",
+        "basis": "Printed here as in the 1795 text; this edition does not say whether the Second Supplement was added in the second edition of 1796 (PENDING); tr. M. Campbell Smith."
+      },
+      {
+        "unit_id": "ik-pp-appendix1",
+        "date": "1795",
+        "date_precision": "year",
+        "date_label": "1795",
+        "basis": "First published 1795; tr. M. Campbell Smith, Allen & Unwin (1903; 3rd impr. 1917)."
+      },
+      {
+        "unit_id": "ik-pp-appendix2",
+        "date": "1795",
+        "date_precision": "year",
+        "date_label": "1795",
+        "basis": "First published 1795; tr. M. Campbell Smith, Allen & Unwin (1903; 3rd impr. 1917)."
+      },
+      {
+        "unit_id": "ik-cb",
+        "date": "1785",
+        "date_precision": "year",
+        "date_label": "1785",
+        "basis": "First published 1785; an anonymous English translation from Richardson's Essays and Treatises, 1798, with the e-text preparer's changes."
+      }
+    ]
+  },
+  "locators": "Critique of Pure Reason (1781|1787), <division>[, Bk. <ROMAN>][, Ch. <ROMAN>, <name>] | Preface to the First|Second Edition | Introduction; Prolegomena to Any Future Metaphysics (1783), <part>[, § <n> | , §§ <n>–<m>] (the sections a chunk spans); Fundamental Principles of the Metaphysic of Morals (1785), Preface | <First|Second|Third> Section | Concluding Remark; Critique of Practical Reason (1788), Preface | Introduction | Pt. I, Bk. <ROMAN>, Ch. <ROMAN>, <name> | Pt. II, Methodology of Pure Practical Reason | Conclusion; The Metaphysical Elements of Ethics (1797), Preface | Introduction; Critique of Judgement (1790), Preface | Introduction | Pt. <ROMAN>, <division>[, § <n> | , §§ <n>–<m>] | General Remark on Teleology; Perpetual Peace (1795)[, <section, supplement or appendix>]; Of the Injustice of Counterfeiting Books (1785).",
+  "exclusions": [
+    "critique_of_pure_reason: envelope: 2 spans",
+    "critique_of_pure_reason: title_block: 1 spans",
+    "critique_of_pure_reason: contents: 1 spans",
+    "critique_of_pure_reason: heading: 32 spans",
+    "critique_of_pure_reason: note_marker: 81 spans",
+    "critique_of_pure_reason: note: 81 spans",
+    "prolegomena: envelope: 2 spans",
+    "prolegomena: title_block: 1 spans",
+    "prolegomena: transcriber_note: 1 spans",
+    "prolegomena: contents: 1 spans",
+    "prolegomena: publishers_preface: 1 spans",
+    "prolegomena: heading: 14 spans",
+    "prolegomena: note_marker: 43 spans",
+    "prolegomena: note: 40 spans",
+    "prolegomena: translation_gloss: 2 spans",
+    "groundwork: envelope: 2 spans",
+    "groundwork: title_block: 1 spans",
+    "groundwork: heading: 11 spans",
+    "groundwork: outline_digit: 3 spans",
+    "groundwork: anchor: 3 spans",
+    "groundwork: note_marker: 18 spans",
+    "groundwork: note: 18 spans",
+    "groundwork: end_mark: 1 spans",
+    "critique_of_practical_reason: envelope: 2 spans",
+    "critique_of_practical_reason: title_block: 1 spans",
+    "critique_of_practical_reason: heading: 17 spans",
+    "critique_of_practical_reason: note_marker: 20 spans",
+    "critique_of_practical_reason: paragraph_mark: 84 spans",
+    "critique_of_practical_reason: note: 20 spans",
+    "critique_of_practical_reason: anchor: 7 spans",
+    "critique_of_practical_reason: end_mark: 1 spans",
+    "critique_of_practical_reason: end_line: 1 spans",
+    "elements_of_ethics: envelope: 2 spans",
+    "elements_of_ethics: title_block: 1 spans",
+    "elements_of_ethics: heading: 3 spans",
+    "elements_of_ethics: note_marker: 6 spans",
+    "elements_of_ethics: note: 6 spans",
+    "elements_of_ethics: paragraph_mark: 43 spans",
+    "elements_of_ethics: fragment: 1 spans",
+    "elements_of_ethics: end_mark: 1 spans",
+    "critique_of_judgement: envelope: 2 spans",
+    "critique_of_judgement: transcriber_note: 2 spans",
+    "critique_of_judgement: title_block: 1 spans",
+    "critique_of_judgement: contents: 1 spans",
+    "critique_of_judgement: editors_introduction: 1 spans",
+    "critique_of_judgement: editors_note_1914: 1 spans",
+    "critique_of_judgement: glossary: 1 spans",
+    "critique_of_judgement: heading: 37 spans",
+    "critique_of_judgement: note_marker: 153 spans",
+    "critique_of_judgement: asterisk_row: 4 spans",
+    "critique_of_judgement: end_mark: 1 spans",
+    "critique_of_judgement: printer_line: 1 spans",
+    "critique_of_judgement: publishers_list: 2 spans",
+    "critique_of_judgement: endnotes: 1 spans",
+    "critique_of_judgement: end_line: 1 spans",
+    "perpetual_peace: envelope: 2 spans",
+    "perpetual_peace: transcriber_note: 1 spans",
+    "perpetual_peace: title_block: 2 spans",
+    "perpetual_peace: epigraph: 1 spans",
+    "perpetual_peace: latta_preface: 1 spans",
+    "perpetual_peace: contents: 1 spans",
+    "perpetual_peace: translators_introduction: 1 spans",
+    "perpetual_peace: translation_heading: 1 spans",
+    "perpetual_peace: heading: 13 spans",
+    "perpetual_peace: note: 33 spans",
+    "perpetual_peace: note_marker: 46 spans",
+    "perpetual_peace: asterisk_row: 4 spans",
+    "perpetual_peace: bold_mark: 12 spans",
+    "perpetual_peace: index: 1 spans",
+    "perpetual_peace: printer_line: 1 spans",
+    "counterfeiting: envelope: 2 spans",
+    "counterfeiting: title_block: 1 spans",
+    "counterfeiting: transcriber_note: 1 spans",
+    "counterfeiting: separator: 1 spans",
+    "counterfeiting: heading: 1 spans",
+    "counterfeiting: note_marker: 4 spans",
+    "counterfeiting: note: 4 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "Not in the corpus: 'On the common saying: that may be right in theory but is of no use in practice' (1793), Gutenberg 28800: its text is not on Project Gutenberg's rsync host (the fetch, 2026-12-12), and the kit never fetches elsewhere (Rule 11; K14).",
+    "The Metaphysical Elements of Ethics is the Preface and the Introduction (I–XVII) only; the fragment 'On Conscience' that pg5684 prints after them is excluded as a fragment, not a whole work (Rule 11).",
+    "Perpetual Peace, Second Supplement (PENDING): dated 1795 with the rest of the essay. The brief dates it 1796 only if the edition says it was added in the second edition; this edition does not say so (its one mention of the 1796 edition, in a translator's note, concerns a note in the First Section).",
+    "Critique of Pure Reason: Meiklejohn translates the second edition (1787), and prints with it the Preface to the First Edition (1781), which the second edition does not contain. Units are dated 1781, except the Preface to the Second Edition, the Transcendental Deduction (Analytic, Bk. I, Ch. II) and the Paralogisms (Dialectic, Bk. II, Ch. I), dated 1787; the Introduction stays 1781, its basis saying \"revised in 1787\".",
+    "Every note is stripped, marker and body, Kant's own included (Rule 2): the Critique of Pure Reason's 81, Carus's {n} notes (43 markers, 40 blocks), Abbott's asterisk notes (18, 20, 6), Bernard's 160 endnotes with 153 markers in the kept text (three more stand inside stripped headings), Campbell Smith's notes (46 markers, 33 runs, the translator's notes nested in Kant's among them), and the essay's 4.",
+    "Square brackets in the kept text are kept as printed and attributed to no one (Rule 4): 30 in the Prolegomena, 7, 23 and 3 in Abbott, 186 in the Critique of Judgement, 4 in Perpetual Peace, 5 in the essay. In the Critique of Judgement some of them mark the second edition's additions, which Bernard's (stripped) endnotes identify as such: they are Kant's words. Settled by the reading rule (Rule 4): it says that square brackets in these translations are of more than one hand, some holding words a translator or editor supplied and, in the Critique of Judgement, some marking Kant's own additions in its second edition, and asks the figure to say so when an argument rests on bracketed words.",
+    "Stripped as the edition's, not Kant's (Rules 1, 7, 9): Carus's English renderings of two Latin lines in the Prolegomena; Abbott's {… ^paragraph n} marks and the producer's anchors (SEC_n, BOOK_n|CHAPTER_n, PART_n|…); the outline digits before the Groundwork's three section names; rows of asterisks; the equals signs of =bold= type marks in Perpetual Peace (the words kept); and Bernard's sentence leading into the Deduction's heading ('The remaining part of the Analytic of the Aesthetical Judgement contains first the'), stripped with that heading (Rule 15).",
+    "Run-in titles (the numbered or titled sections below a unit: the CPR's Sections and §§, the Prolegomena's and the Critique of Judgement's §§, each Introduction's numbered sections, Perpetual Peace's articles) are kept as the first line of their section, joined to its text by one line break; consecutive titles form one line (owner, 2026-12-12). Kant's own labels (PROOF, ANTITHESIS, REMARK, THEOREM, COROLLARY and their kind) are kept as printed paragraphs and protected from ending a chunk; word tables and schemata are kept as printed.",
+    "Headings are stripped and carried in unit titles and locators.",
+    "Of the Injustice of Counterfeiting Books: from Essays and Treatises on Moral, Political and Various Philosophical Subjects, London, William Richardson, 1798, vol. 1, with changes by the e-text preparer, as the file states it. Its square brackets may be of more than one hand.",
+    "Kept as printed (PENDING): pg4280: OCR slip \"for or\" (for \"for the\"), kept as printed ('where, for or sake of', ik-cpr-aesthetic)",
+    "Kept as printed (PENDING): pg4280: OCR slip \"for or\", kept as printed ('content of cognition; for or logic', ik-cpr-logic)",
+    "Kept as printed (PENDING): pg4280: OCR slip \"for or\", kept as printed ('a model for or the formation', ik-cpr-dialectic-b1)",
+    "Kept as printed (PENDING): pg4280: OCR slip \"for or the of\", a gap in the printed sense, kept as printed ('indefinite extent, for or the of presenting', ik-cpr-dialectic-b2c2)",
+    "Kept as printed (PENDING): pg4280: misspelling \"Trancendentale\" in a run-in title, kept as printed ('Ideal (Prototypon Trancendentale)', ik-cpr-dialectic-b2c3)",
+    "Kept as printed (PENDING): pg4280: italic markup kept as printed (Smith's precedent): 334 underscores",
+    "Kept as printed (PENDING): pg4280: HTML entities printed as text, kept as printed: 3",
+    "Kept as printed (PENDING): pg5682: doubled word \"precepts precepts\", kept as printed ('than precepts precepts of reason', ik-gw-s2)",
+    "Kept as printed (PENDING): pg5682: OCR slip \"for or\", kept as printed ('notions); for or is to prepare', ik-gw-s2)",
+    "Kept as printed (PENDING): pg5683: OCR slip \"for or\", kept as printed ('a rule of reason for or motive', ik-cprr-p1b1c2)",
+    "Kept as printed (PENDING): pg5684: OCR slip \"for or\" (for \"for this\"), kept as printed ('But just for or reason', ik-mee-introduction)",
+    "Kept as printed (PENDING): pg5684: stray \"a\" in \"man a should\", kept as printed ('that man a should wish', ik-mee-introduction)",
+    "Kept as printed (PENDING): pg5684: Horace misprinted \"uniqui\" (for \"iniqui\"), kept as printed ('aequus uniqui', ik-mee-introduction)",
+    "Kept as printed (PENDING): pg48433: \"casuality\", one of three the transcriber retained as printed (perhaps \"causality\") ('its peculiar casuality', ik-cj-introduction)",
+    "Kept as printed (PENDING): pg48433: \"casuality\", kept as printed ('that of the _casuality_ or', ik-cj-p2-d2)",
+    "Kept as printed (PENDING): pg48433: \"casuality\", kept as printed ('The system of _casuality_', ik-cj-p2-d2)",
+    "Kept as printed (PENDING): pg48433: italic markup kept as printed (Smith's precedent): 3800 underscores",
+    "Kept as printed (PENDING): pg50922: italic markup kept as printed (Smith's precedent): 158 underscores"
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

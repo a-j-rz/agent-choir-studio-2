@@ -464,6 +464,9 @@
       "lineages": [
         "historical_method"
       ],
+      "spellings": [
+        "archaeology"
+      ],
       "stems": [
         "archaeolog"
       ],
@@ -2825,6 +2828,9 @@
     {
       "lineages": [
         "identity"
+      ],
+      "spellings": [
+        "ethnicity"
       ],
       "stems": [
         "ethnic"
@@ -18951,5 +18957,5 @@
   ],
   "oracle_epoch": "An educated person in Switzerland around 1961.",
   "schema_version": "3",
-  "sources_sha256": "a57e9185db541b7dd13a9672f5afe2a0850900c1128f9562480470463dcaf16c"
+  "sources_sha256": "deebe7140f198803093e27c41d95de8bd7d1e9a460b9f514442cc8798a5f2de2"
 }

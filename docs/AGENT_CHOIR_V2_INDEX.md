@@ -171,7 +171,8 @@ own domains, with a religion addendum, grew the tree to 146 lineages (O42–O45)
 (Mill, Wollstonecraft, Austen and Hume) followed, through a per-figure runbook (O46–O54), and a
 fourth class round grew the tree to 152 lineages (O55); Confucius and Saint Paul, the
 thirteenth and fourteenth figures, followed (O56, O57), then Karl Marx and Adam Smith (O58, O59),
-then René Descartes and John Locke (O63, O64); the last six follow O65's plan.
+then René Descartes and John Locke (O63, O64); Immanuel Kant and Friedrich Nietzsche followed by
+O65's delegated method (O66–O68).
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

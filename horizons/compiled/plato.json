@@ -1638,6 +1638,9 @@
       "lineages": [
         "historical_method"
       ],
+      "spellings": [
+        "archaeology"
+      ],
       "stems": [
         "archaeolog"
       ],
@@ -5020,6 +5023,9 @@
     {
       "lineages": [
         "identity"
+      ],
+      "spellings": [
+        "ethnicity"
       ],
       "stems": [
         "ethnic"
@@ -23850,5 +23856,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the mid-fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "36af121c54781e23001c69b409c59d5e4301d188cc5604ebb23c8b9d6924c5b4"
+  "sources_sha256": "13ece01711d939991822b754374f6ac591294c44377f351102ddbf055fc6aa5e"
 }

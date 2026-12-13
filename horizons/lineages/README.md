@@ -716,6 +716,52 @@ Theory of; Liberty; Political science; 25 terms: 12 unmapped, 10 near, 3 mapped 
   class round.
 - **Also unmapped:** emotional support; "a boundary" ("boundaries" came back near).
 
+## Immanuel Kant's gate, window and probe (figure 19; Decisions O66)
+
+**Gate:** 9 hits on his 2,117 chunks and 1 own-era block hit. Eight are gate exceptions (rule 17), each a
+multi-word collision in his ordinary words: "evidently based" (evidence-based), "primary sources" ×2,
+"systematic review", "self determination" ×2 (the will determining itself), "public relations" ×2 (relations
+under public right). The ninth, "archaeologist" (*Critique of Judgement*, Methodology), collides only by stem:
+"archaeology" is spelled on `historical_method.source_criticism` (O18). The block hit was "morphine" in the
+`addiction.disease` summary (1804), a term of `drugs_for_the_mind.synthetic` (1805); the summary now reads
+"Habitual intoxication is a disease of body and will, to be treated by physicians."
+
+**Window** (confirmed by the design chat under O65's delegation, 2026-12-13): 205 senses available, 112
+edges, via `european-modern` and the columns it inherits. **Misfits, for the next class round:**
+`addiction.disease` (1804) is an edge in the year of his death (12 February), dated at year precision;
+Achenwall's *Statistik* (1749), the descriptive science of states, has no sense before Quetelet's statistics
+(1835); `identity.race_science` (1853) postdates his own essays on the human races (1775, 1785), which are
+not in his corpus. **Gaps:** his federation of free states (1795) and his essay on copyright (1785) have no
+lineage.
+
+**Probe** (`traces/20261213T115525Z-4661`; questions `traces/20261213T115505Z-6e4d`): strata Causation;
+Metaphysics; Reason. 19 terms: 16 unmapped, 2 near, 1 mapped beyond, none his own.
+
+- **Causal inference, unmapped** (from one question, on a public-health crisis): counterfactual, natural experiments,
+  interrupted time series, difference-in-differences, confounders, causal pathways, correlation.
+- **Also unmapped:** compatibilism; manipulation; empathy; worldview; "being objective".
+
+## Friedrich Nietzsche's gate, window and probe (figure 20; Decisions O67)
+
+**Gate:** 5 hits on his 2,514 chunks, 0 own-era block hits. Four are gate exceptions: "secularisation" ×3
+(*The Birth of Tragedy*: an old word in an older sense, O54's rule) and "self determining" (*The Joyful
+Wisdom*, Book V). The fifth, "ethnic" (*Genealogy*, Second Essay), collides only by stem: "ethnicity" is
+spelled on `identity.social_identity` (O18).
+
+**Window** (confirmed by the design chat under O65's delegation, 2026-12-13): 282 senses available, 126
+edges, via `european-modern` and the columns it inherits. **Misfit:** `genetics.mendelian` (1866) is dated
+by publication; the paper went unread until 1900. **Gaps:** his own coinages (the will to power, eternal
+recurrence) have no lineage, and none is expected.
+
+**Probe** (`traces/20261213T115649Z-3dce`; questions `traces/20261213T115637Z-fb6b`): strata Ethics;
+Philosophy; Tragedy. 45 terms: 24 unmapped, 15 near, 6 mapped beyond, none his own. Two of the three generated
+questions are on climate ethics and one on personal grief.
+
+- **Climate action and the low-carbon household, unmapped:** home efficiency, efficient buildings,
+  low-carbon options and travel, avoidable emissions, a fair transition, intergenerational fairness,
+  community adaptation, vulnerable communities.
+- **Grief support, unmapped:** grief counselor, support group, the therapeutic "container".
+
 ## Class round 4 (Decisions O55)
 
 Five lineages for the missing subjects the probes of figures 9–12 measured (`testing_claims`,

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-immanuel_kant-3, label \"Reason\", 2026-12-13T11:55:11.647Z, prompt sha256 576a910e886096c88903e283f2716c07cd1f3f0e53b4f95a5570abf11613e019",
+  "questions": [
+    "How can I use reason to make difficult choices without ignoring the emotions that reveal what matters to me?",
+    "In a world shaped by misinformation and outrage, how can we encourage public debate guided by reason?",
+    "When does reason help us understand other people, and when can it become a way to dismiss experiences we do not share?"
+  ]
+}

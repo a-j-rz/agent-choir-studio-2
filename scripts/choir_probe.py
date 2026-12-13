@@ -1709,6 +1709,7 @@ async def case_r9():
 # Marcus's, Douglass's and Darwin's B re-pinned for class round 4 (O55): Marcus gains 4 edge lines;
 # Douglass and Darwin gain 6 and change 5 (split or relabelled senses: the written constitution,
 # suffrage, the hotel, lawful interest, cooperatives); Plato's B is unchanged.
+# Douglass's and Darwin's B re-pinned for pair 4 (O66): the addiction.disease summary drops its later term.
 FILLED_BEFORE_SLOT = {
     "marcus_aurelius/A": "1f3d0e77f7565938001c9ba0d1981435883c7b94c9fda4d54a61e9bb249a5054",
     "marcus_aurelius/B": "03e5c85d0f24345ef53b363d2c8576b5bc718ff00df7ea056b63aa623b790e6b",
@@ -1717,10 +1718,10 @@ FILLED_BEFORE_SLOT = {
     "plato/B": "b025a9444e775076f3f6d7680c309eab896a4d384fea4074028bcb0317ea15ac",
     "plato/ring": "a6b5655ef4a075f3a09d678b56a76cf022443c7acbf5508230d437f87323fc48",
     "frederick_douglass/A": "7f04db9a699839704aa70c02406746a3a915059419bd184502af1f43bf148a0c",
-    "frederick_douglass/B": "1d9bfcdb417bbb70fd6cfb51f2f2751ceddd9f985de294e5af61f76b48b58ab5",
+    "frederick_douglass/B": "18093056f6e21803b56509c9916652b43c532afb9eab1784d13d02fe5a7afbac",
     "frederick_douglass/ring": "1f4b0304e3a1f78e52cad8f7497546bf0659d45c8e972ed31295d37d51ab8d1a",
     "charles_darwin/A": "8419603f1bab21b6c30417f599c22da6215eccd8f0ad91a878cf45097c6186d9",
-    "charles_darwin/B": "34d1ceb02e8bc21128fdd8a84f963230b10b4b6e64c75f02a747b37d1af89331",
+    "charles_darwin/B": "3c402384db9738049ffb83fe5e2aab85f37cab9efea32d694f4843d6e7ee72a9",
     "charles_darwin/ring": "14b2cb3b0fb5c575564ec7ee09a6fbb28dfc68a4b54979df713567a28fb5edce",
 }
 UNDATED_LINE = ("The years of your life are not recorded; your writings are taken to date "
@@ -1785,6 +1786,8 @@ IDENTITY_STEMS = {
     "adam_smith": {"adam", "smith"},
     "rene_descartes": {"descart", "rene", "rené"},
     "john_locke": {"john", "lock"},
+    "immanuel_kant": {"immanuel", "kant"},
+    "friedrich_nietzsche": {"friedrich", "nietzsch"},
 }
 
 

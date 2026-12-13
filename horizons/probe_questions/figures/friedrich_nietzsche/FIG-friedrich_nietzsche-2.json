@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-friedrich_nietzsche-2, label \"Philosophy\", 2026-12-13T11:56:39.498Z, prompt sha256 4358ccd429905b1d9f7c45d201131c7e202c0e811b3056e62b83793186c3b860",
+  "questions": [
+    "How can I decide what a meaningful life looks like when my values conflict with the expectations of people I love?",
+    "What do we owe future generations when our everyday choices contribute to climate change?",
+    "Can artificial intelligence ever be a moral agent, or does responsibility always belong to the people who create and use it?"
+  ]
+}

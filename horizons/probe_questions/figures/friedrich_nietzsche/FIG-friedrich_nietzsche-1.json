@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-friedrich_nietzsche-1, label \"Ethics\", 2026-12-13T11:56:37.984Z, prompt sha256 001026697a7c070669c4dab5b66e456abca10f71c82ce5fd2e6ee3044d0a5cb2",
+  "questions": [
+    "How should I balance caring for my family with obligations to people beyond my immediate circle?",
+    "What ethical responsibilities do companies have when their technologies influence people’s choices and beliefs?",
+    "How much personal sacrifice is reasonable to expect from individuals in addressing climate change?"
+  ]
+}

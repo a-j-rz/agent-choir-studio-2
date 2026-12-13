@@ -2005,6 +2005,9 @@
       "lineages": [
         "historical_method"
       ],
+      "spellings": [
+        "archaeology"
+      ],
       "stems": [
         "archaeolog"
       ],
@@ -5257,6 +5260,9 @@
     {
       "lineages": [
         "identity"
+      ],
+      "spellings": [
+        "ethnicity"
       ],
       "stems": [
         "ethnic"
@@ -23543,5 +23549,5 @@
   ],
   "oracle_epoch": "An educated person of the Roman world in the late second century CE.",
   "schema_version": "3",
-  "sources_sha256": "d1f3d64a961034f1ce038d47bf66c9760d18e66a826c64b203f3039f2eb3a7f3"
+  "sources_sha256": "0d89fcd7c76942d3eacf6f715dbeb78f79614bf7c149a6a5c1ad15714579d33f"
 }

@@ -3156,6 +3156,9 @@
       "lineages": [
         "historical_method"
       ],
+      "spellings": [
+        "archaeology"
+      ],
       "stems": [
         "archaeolog"
       ],
@@ -6134,6 +6137,9 @@
     {
       "lineages": [
         "identity"
+      ],
+      "spellings": [
+        "ethnicity"
       ],
       "stems": [
         "ethnic"
@@ -22755,5 +22761,5 @@
   ],
   "oracle_epoch": "An educated person in France and the Netherlands in the first half of the seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "6380f16885a6290c6b02b0f9216f0b54684767c68c45d7c589fe5e167e291271"
+  "sources_sha256": "ad675ffd8a5a71681462c14bba2c70026d362889d4c2fa6e95f260df95407092"
 }
