@@ -552,6 +552,24 @@ def render_block(kept: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def trim(kept: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(still kept, trimmed in removal order). While the block is over MAX_BLOCK_WORDS, remove one
+    claim (P9-D_06): from the section with the most kept claims (a tie goes to the section earliest
+    in SECTIONS); within it, the claim citing the fewest distinct passages; then the one with more
+    words; then the one later in the writer's list. Exactly at the cap nothing is trimmed."""
+    position = {id(c): i for i, c in enumerate(kept)}
+    kept, trimmed = list(kept), []
+    while len(render_block(kept).split()) > MAX_BLOCK_WORDS:
+        counts = {s: sum(c["section"] == s for c in kept) for s in SECTIONS}
+        section = max(SECTIONS, key=lambda s: (counts[s], -SECTIONS.index(s)))
+        victim = min((c for c in kept if c["section"] == section),
+                     key=lambda c: (len(set(c["passages"])), -len(c["text"].split()),
+                                    -position[id(c)]))
+        kept = [c for c in kept if c is not victim]
+        trimmed.append(victim)
+    return kept, trimmed
+
+
 def guard_block(block: str, cut: list[dict], stems: set[str], phrases: list[str]) -> None:
     """Guard 2 (no cut claim's text), guard 1's name check, and the 600-word limit."""
     words = len(block.split())
@@ -576,8 +594,9 @@ def render(root: Path, figure_id: str, verdicts_path: Path, file: Path | None = 
         raise DossierError(f"render: verdicts must give one of {VERDICTS} for exactly the claim "
                            f"ids {sorted(ids)}; got {verdicts}")
     unit = {x["p_id"]: x["chunk_id"] for x in read_json(p["sample"])["passages"]}
-    kept = [c for c in claims if verdicts[c["id"]] == "supported"]
-    cut = [c for c in claims if verdicts[c["id"]] != "supported"]
+    kept, capped = trim([c for c in claims if verdicts[c["id"]] == "supported"])
+    by_verdict = [c for c in claims if verdicts[c["id"]] != "supported"]
+    cut = by_verdict + capped  # verdict-cut in writer order, then trimmed in removal order
     block = render_block(kept)
     guard_block(block, cut, name_stems(), title_lists(read_json(p["manifest"]))[0])
     dossier = {"figure_id": figure_id, "chunks_sha256": sha256_file(p["chunks"]),
@@ -586,12 +605,13 @@ def render(root: Path, figure_id: str, verdicts_path: Path, file: Path | None = 
                "kept": [{"id": c["id"], "section": c["section"], "text": c["text"],
                          "chunks": [unit[x] for x in c["passages"]]} for c in kept],
                "cut": [{"id": c["id"], "section": c["section"], "text": c["text"],
+                        "reason": "verdict" if c in by_verdict else "cap",
                         "verdict": verdicts[c["id"]]} for c in cut],
                "block": block}
     p["dossier"].parent.mkdir(parents=True, exist_ok=True)
     p["dossier"].write_text(dump(dossier), encoding="utf-8")
-    print(f"wrote {p['dossier'].relative_to(root).as_posix()} · kept {len(kept)} · cut {len(cut)} · "
-          f"block {len(block.split())} words")
+    print(f"wrote {p['dossier'].relative_to(root).as_posix()} · kept {len(kept)} · cut {len(cut)} "
+          f"(verdict {len(by_verdict)}, cap {len(capped)}) · block {len(block.split())} words")
     return p["dossier"]
 
 
@@ -932,16 +952,70 @@ def selftest() -> int:
         big = render_block(long_claims)
         ok, d = refused(lambda: guard_block(big, [], stems_now, []), "at most 600")
         case(f"13 a rendered block over 600 words ({len(big.split())}) -> render", ok, d)
-        long_data = {"claims": [{**c, "passages": ["P001", "P005"] if i % 2 else ["P002", "P009"]}
-                                for i, c in enumerate(long_claims)]}
-        for c in long_data["claims"]:
-            if c["section"] == "development":
-                c["text"] = "You " + " ".join(["weigh"] * 36) + " in 1700."
-        put_claims(long_data)
-        verdicts.write_text(dump({c["id"]: "supported" for c in long_data["claims"]}),
-                            encoding="utf-8")
-        ok, d = refused(lambda: silent(render, root, TOY, verdicts, raw), "at most 600")
-        case("13 end to end: render refuses the same block through its own path", ok, d)
+        # P9-D_06: render trims an over-600 toy to the cap by the fixed rule. 21 claims of 39
+        # words (block 865); E21 cut by verdict (825); then, from the rule by hand: sections tie at
+        # 5, 5, 5 -> logos, ethos, pathos in turn, each losing its latest claim (all cite 2
+        # passages, all 39 words): E5, E10, E15 (705), E4, E9, E14 (585 <= 600).
+        e_claims, k = [], 0
+        for section, (lo, hi) in COUNTS.items():
+            for i in range(hi):
+                k += 1
+                tail = ["in", "1700."] if section == "development" else ["slowly."]
+                words = ["You", "weigh", "case", str(k)] + ["weigh"] * (35 - len(tail)) + tail
+                e_claims.append({"id": f"E{k}", "section": section, "text": " ".join(words),
+                                 "passages": ["P001", "P005"] if k % 2 else ["P002", "P009"]})
+        put_claims({"claims": e_claims})
+        ev = {c["id"]: "supported" for c in e_claims}
+        ev["E21"] = "partial"
+        verdicts.write_text(dump(ev), encoding="utf-8")
+        hand = ["E5", "E10", "E15", "E4", "E9", "E14"]
+        try:
+            silent(render, root, TOY, verdicts, raw)
+            d = read_json(p["dossier"])
+            capped = [c["id"] for c in d["cut"] if c.get("reason") == "cap"]
+            words = len(d["block"].split())
+            ok = words <= MAX_BLOCK_WORDS and capped == hand
+            detail = f"block {words} words; trimmed {capped}; by hand {hand}"
+        except DossierError as e:
+            d, ok, detail = None, False, str(e)[:160]
+        case("13 end to end: render trims an over-600 toy to at most 600, by the rule", ok, detail)
+        reasons = [(c["id"], c.get("reason"), c["verdict"]) for c in d["cut"]] if d else []
+        case("trim: reason 'verdict' on verdict-cut, 'cap' (verdict supported) on trimmed, in order",
+             reasons == [("E21", "verdict", "partial")] + [(i, "cap", "supported") for i in hand],
+             str(reasons))
+
+        # trim() directly, on hand-built claims (block = 7 heading words + section headings +
+        # 1 + words per bullet)
+        def mk(cid, section, n, passages=("P001", "P002")):
+            return {"id": cid, "section": section, "text": " ".join(["word"] * n),
+                    "passages": list(passages)}
+
+        def trimmed(claims):
+            return [c["id"] for c in trim(claims)[1]]
+        got = trimmed([mk("A1", "ethos", 120), mk("A2", "logos", 120), mk("A3", "logos", 120),
+                       mk("A4", "logos", 120),
+                       mk("A5", "ethos", 120)])
+        case("trim: the largest section loses first (logos 3 vs ethos 2)", got == ["A4"], str(got))
+        got = trimmed([mk("B1", "ethos", 150), mk("B2", "logos", 150), mk("B3", "ethos", 150),
+                       mk("B4", "logos", 150)])
+        case("trim: a section tie goes to the earlier section in SECTIONS (logos before ethos)",
+             got == ["B4"], str(got))
+        got = trimmed([mk("C1", "logos", 200, ("P001", "P001", "P002")),
+                       mk("C2", "logos", 200, ("P003", "P004", "P005")),
+                       mk("C3", "logos", 200, ("P001", "P002", "P003", "P004"))])
+        case("trim: fewest distinct passages first (the same passage twice counts once)",
+             got == ["C1"], str(got))
+        got = trimmed([mk("D1", "logos", 205), mk("D2", "logos", 200), mk("D3", "logos", 200)])
+        case("trim: then the claim with more words", got == ["D1"], str(got))
+        got = trimmed([mk("F1", "logos", 200), mk("F2", "logos", 200), mk("F3", "logos", 200)])
+        case("trim: then the claim later in the writer's list", got == ["F3"], str(got))
+        at = [mk("G1", "logos", 196), mk("G2", "logos", 196), mk("G3", "logos", 195)]
+        over = [mk("G1", "logos", 196), mk("G2", "logos", 196), mk("G3", "logos", 196)]
+        n_at, n_over = len(render_block(at).split()), len(render_block(over).split())
+        case("trim: a block of exactly 600 words trims nothing",
+             n_at == 600 and trimmed(at) == [], f"{n_at} words -> trimmed {trimmed(at)}")
+        case("trim: 601 words trims exactly one claim",
+             n_over == 601 and len(trimmed(over)) == 1, f"{n_over} words -> trimmed {trimmed(over)}")
         ok, d = refused(lambda: guard_block(f"{BLOCK_HEADING}\n- You argue as Locke did.\n", [],
                                             stems_now, []), "guard 1")
         case("render guard 1 runs over the block", ok, d)

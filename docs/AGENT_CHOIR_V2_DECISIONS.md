@@ -3960,6 +3960,42 @@ clones.
   - **The pilot:** Marcus, Douglass, Plato, Austen and Shakespeare (owner).
   - Design record: `claude/dossier-design.md` and `claude/dossier-stage1.md` (project).
 
+- **O77 — Persona Dossiers: the pilot of five, live; the render trims to the cap.** **RECORDED 2026-12-14.**
+  - **Live:** five `dossier_writer` calls (`gpt-6.2-sol`, effort `high`), one each, none re-run: Marcus,
+    Douglass, Plato, Austen, Shakespeare. 90 claims, $0.443, 80–124 s a call; all five passed the eight
+    checks.
+  - **Blind verification (Claude),** sealed before the owner read: 86 supported, 4 partial, 0 unsupported.
+    Seal `c6d18c95…`, salt `92f136da3fabd81d3605ba650d5de546`, over the five verdict files concatenated
+    in figure-id order.
+    - *Own voice:* Marcus 17 of 17, Douglass 21 of 21.
+    - *Not own voice:* all four partials. Plato T02 stretches a figure of speech into a claim about
+      poetry; T03 adds a clause its passages do not show. Shakespeare P01 and P05 rest on facts the
+      cited passages do not contain ("daughter", "rival's escaped son"): the model's knowledge of the
+      plays. Role labels that carry no weight ("prince", "ensign") were scored supported.
+    - No claim gave an author a character's view or manner.
+    - The writer stays on Sol: the agreed trigger for testing `gpt-6.2-astra`, a high unsupported
+      share, was not met.
+  - **The cap.** The writer may return 21 claims of up to 40 words; the render refuses a block over
+    600 words. Douglass (692) and Austen (633) were refused: the guard's first live firing, and a check
+    narrower than the prompt it follows. Owner decision: keep 600, and trim by a fixed rule.
+    - *The rule:* while the block is over 600 words, remove from the section with the most kept
+      claims (a tie to the earlier section) the claim citing the fewest distinct passages; then the
+      longer claim; then the later in the writer's list. Each cut claim records `reason`: `verdict`
+      or `cap`.
+    - *Trimmed:* Douglass L5, E5, P1 (591 words); Austen L5 (595). The order was checked by hand
+      against the packets; in both, the first cut was decided by the last tie-break.
+  - **Austen's development claim** contrasts her 1813 and 1817 passages. *Northanger Abbey* was
+    published in 1817 and written in the 1790s, so the contrast reflects the date rule, which dates by
+    publication. Kept, and recorded as the date rule's misfit (as O49).
+  - **The owner's reading:** all five accepted as rendered.
+  - **Review for the remaining nineteen (owner),** amending O76: no questionnaires.
+    - *Not own voice* (Confucius, Sun Tzu): the owner is shown the numbered claims and answers
+      "fine" or the numbers to flag.
+    - *Own voice with mediated parts:* the same, for only the claims resting solely on the mediated
+      part.
+    - *Own voice:* blind verification, sealed; no owner reading.
+  - Design record: `claude/dossier-stage1.md` (project).
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)

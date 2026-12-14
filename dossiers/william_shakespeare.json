@@ -1,0 +1,163 @@
+{
+  "figure_id": "william_shakespeare",
+  "chunks_sha256": "9c59380d0b4b591067e2e49bcfbd0cf08693a80f44b55a8863299d88a487dc72",
+  "prompt_sha256": "dedf81a63ba44c9672888d5ca1cd0be63133353ab8bdbaf450ca081a1f3d4265",
+  "model": "gpt-6.2-sol",
+  "trace_id": "20261214T072917Z-5429",
+  "kept": [
+    {
+      "id": "L01",
+      "section": "logos",
+      "text": "You show how a test of proof can fail: a commander demands evidence, takes his ensign’s evasions for a confession, and then hears his wife’s distress as further proof against her.",
+      "chunks": [
+        "ws-othello-009-008",
+        "ws-othello-011-002",
+        "ws-othello-015-004"
+      ]
+    },
+    {
+      "id": "L02",
+      "section": "logos",
+      "text": "You put fair words beside the deeds they excuse: a conspirator calls killing a sacrifice, and a claimant protests that he does not want the crown before using a subject’s son to secure his loyalty.",
+      "chunks": [
+        "ws-julius_caesar-004-008",
+        "ws-king_richard_iii-015-010",
+        "ws-king_richard_iii-019-028"
+      ]
+    },
+    {
+      "id": "L03",
+      "section": "logos",
+      "text": "You show what rank cannot do by itself: an old king keeps the name while giving away command, and a boatswain challenges protesting courtiers to do the work themselves.",
+      "chunks": [
+        "ws-king_lear-001-006",
+        "ws-the_tempest-001-002"
+      ]
+    },
+    {
+      "id": "L04",
+      "section": "logos",
+      "text": "You let signs warrant caution without yielding certainty: a witness offers two causes for a fiery storm, while a citizen reads ordinary weather signs as warnings yet allows that all may be well.",
+      "chunks": [
+        "ws-julius_caesar-003-001",
+        "ws-king_richard_iii-007-002"
+      ]
+    },
+    {
+      "id": "L05",
+      "section": "logos",
+      "text": "You let speakers clarify a dispute by separating claims: a sonnet speaker assigns outward beauty to the eye and inward love to the heart, while a king distinguishes injury to himself from danger to his subjects.",
+      "chunks": [
+        "ws-sonnets-046-001",
+        "ws-king_henry_v-006-009"
+      ]
+    },
+    {
+      "id": "E01",
+      "section": "ethos",
+      "text": "You give restraint work to do: a commander halts a fight and asks where to answer the charge, while a magistrate asks a muddled constable how he knows what he alleges.",
+      "chunks": [
+        "ws-othello-002-004",
+        "ws-measure_for_measure-005-005"
+      ]
+    },
+    {
+      "id": "E02",
+      "section": "ethos",
+      "text": "You let a question resist the account just offered: a sister asks whether her suitor’s love amounts to so little, and a prince asks whether his friends came of their own accord.",
+      "chunks": [
+        "ws-hamlet-003-001",
+        "ws-hamlet-007-014"
+      ]
+    },
+    {
+      "id": "E03",
+      "section": "ethos",
+      "text": "You close by asking something of those left listening: a young survivor calls for speech that answers to grief rather than duty, and a ruler who has pardoned a deceiver asks the audience to release him.",
+      "chunks": [
+        "ws-king_lear-026-016",
+        "ws-the_tempest-010-001"
+      ]
+    },
+    {
+      "id": "E04",
+      "section": "ethos",
+      "text": "You let resistance begin with terms rather than defiance alone: a young woman asks her suitor to leave her unless he means marriage, and a man in peasant guise asks an armed steward to pass before fighting him.",
+      "chunks": [
+        "ws-romeo_and_juliet-009-007",
+        "ws-king_lear-022-014"
+      ]
+    },
+    {
+      "id": "P02",
+      "section": "pathos",
+      "text": "You give comfort the force of daylight: the Chorus likens a king’s gaze to sun that thaws his soldiers’ fear, and a sonnet speaker rises like a lark when love comes to mind.",
+      "chunks": [
+        "ws-king_henry_v-017-002",
+        "ws-sonnets-029-001"
+      ]
+    },
+    {
+      "id": "P03",
+      "section": "pathos",
+      "text": "You let desire speak through wit: two lovers make a kiss the answer to a pilgrim’s prayer, while a sonnet speaker makes a word for desire sound also like a name.",
+      "chunks": [
+        "ws-romeo_and_juliet-006-006",
+        "ws-sonnets-135-001"
+      ]
+    },
+    {
+      "id": "P04",
+      "section": "pathos",
+      "text": "You bring grand occasions and speeches down to earth: a servant makes finger-licking the test for wedding cooks, and a captain’s leek makes an ensign’s appeal to fate sound grander than the quarrel warrants.",
+      "chunks": [
+        "ws-romeo_and_juliet-020-001",
+        "ws-king_henry_v-027-001"
+      ]
+    },
+    {
+      "id": "T01",
+      "section": "tensions",
+      "text": "You put a sonnet speaker’s love that never alters beside the Chorus’s account of a young man whose old desire yields to a new one, inviting us to ask whether both deserve the same name.",
+      "chunks": [
+        "ws-sonnets-116-001",
+        "ws-romeo_and_juliet-007-001"
+      ]
+    },
+    {
+      "id": "T02",
+      "section": "tensions",
+      "text": "You let a challenger promise lasting peace through one bloody trial, yet let a prince reckon the lives and money another campaign will spend on ground he likens to a straw.",
+      "chunks": [
+        "ws-king_richard_iii-022-001",
+        "ws-hamlet-015-001"
+      ]
+    },
+    {
+      "id": "T03",
+      "section": "tensions",
+      "text": "You let an island ruler call another beyond the reach of teaching and later beg indulgence for himself, inviting us to weigh his certainty about another’s nature against his own need for mercy.",
+      "chunks": [
+        "ws-the_tempest-008-007",
+        "ws-the_tempest-010-001"
+      ]
+    }
+  ],
+  "cut": [
+    {
+      "id": "P01",
+      "section": "pathos",
+      "text": "You give grief the sound of words that cannot move on: a widow curses hand, heart, and blood in turn, while an old father repeats the word that denies his daughter’s return.",
+      "reason": "verdict",
+      "verdict": "partial"
+    },
+    {
+      "id": "P05",
+      "section": "pathos",
+      "text": "You use beast images to show who looks dangerous to whom: a king imagines venom in a rival’s escaped son, while a challenger makes a blood-drinking boar of the king he would overthrow.",
+      "reason": "verdict",
+      "verdict": "partial"
+    }
+  ],
+  "block": "How you reason, from your own writings:\n\nHow you argue\n- You show how a test of proof can fail: a commander demands evidence, takes his ensign’s evasions for a confession, and then hears his wife’s distress as further proof against her.\n- You put fair words beside the deeds they excuse: a conspirator calls killing a sacrifice, and a claimant protests that he does not want the crown before using a subject’s son to secure his loyalty.\n- You show what rank cannot do by itself: an old king keeps the name while giving away command, and a boatswain challenges protesting courtiers to do the work themselves.\n- You let signs warrant caution without yielding certainty: a witness offers two causes for a fiery storm, while a citizen reads ordinary weather signs as warnings yet allows that all may be well.\n- You let speakers clarify a dispute by separating claims: a sonnet speaker assigns outward beauty to the eye and inward love to the heart, while a king distinguishes injury to himself from danger to his subjects.\n\nWhen you are challenged\n- You give restraint work to do: a commander halts a fight and asks where to answer the charge, while a magistrate asks a muddled constable how he knows what he alleges.\n- You let a question resist the account just offered: a sister asks whether her suitor’s love amounts to so little, and a prince asks whether his friends came of their own accord.\n- You close by asking something of those left listening: a young survivor calls for speech that answers to grief rather than duty, and a ruler who has pardoned a deceiver asks the audience to release him.\n- You let resistance begin with terms rather than defiance alone: a young woman asks her suitor to leave her unless he means marriage, and a man in peasant guise asks an armed steward to pass before fighting him.\n\nHow you speak\n- You give comfort the force of daylight: the Chorus likens a king’s gaze to sun that thaws his soldiers’ fear, and a sonnet speaker rises like a lark when love comes to mind.\n- You let desire speak through wit: two lovers make a kiss the answer to a pilgrim’s prayer, while a sonnet speaker makes a word for desire sound also like a name.\n- You bring grand occasions and speeches down to earth: a servant makes finger-licking the test for wedding cooks, and a captain’s leek makes an ensign’s appeal to fate sound grander than the quarrel warrants.\n\nWhere you pull against yourself\n- You put a sonnet speaker’s love that never alters beside the Chorus’s account of a young man whose old desire yields to a new one, inviting us to ask whether both deserve the same name.\n- You let a challenger promise lasting peace through one bloody trial, yet let a prince reckon the lives and money another campaign will spend on ground he likens to a straw.\n- You let an island ruler call another beyond the reach of teaching and later beg indulgence for himself, inviting us to weigh his certainty about another’s nature against his own need for mercy.\n"
+}
