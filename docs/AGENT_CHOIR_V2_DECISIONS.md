@@ -3926,6 +3926,40 @@ clones.
   writer (owner); the owner reading all 24; adopting without an A/B; regenerating on every prompt change.
   Design record: `claude/dossier-design.md` (project).
 
+- **O76 — Persona Dossiers: the tooling, built offline (stages 1 and 1b).** **RECORDED 2026-12-14.** No model call,
+  and no figure prompt changed.
+  - **Built:** `scripts/dossier.py` (`sample`, `compose`, `write`, `check`, `packet`, `render`); the writer role
+    `dossier_writer` (`gpt-6.2-sol`, effort `high`); and the writer prompt `prompts/dossier_writer.md`, frozen at
+    this commit (`dedf81a6…`). Sample files hold corpus text and stay in each figure's gitignored `data/`.
+  - **The sample:** up to 60 passages, shared across a figure's works by size, spaced evenly within each, every
+    work represented. It is deterministic: two runs byte-identical for all 24.
+  - **Redaction:** capitalised roster name stems become `[name]` (diacritics folded, so "Tzŭ" is caught), and titles
+    of two or more words become `[work]`. Blindness is partial and the prompt says so.
+  - **The writer's sections:** logos, ethos, pathos, development and tensions. Each section's minimum is 0, with at
+    least 6 claims in all; each claim cites at least two passages. Where the writings are fiction, drama, dialogue
+    or recorded sayings, the author is described through how the work is made, never a character's manner.
+  - **Eight checks on the writer's output**, plus a guard on our own input to the writer and two on the rendered
+    block. The selftest passes 37 of 37; every guard was shown firing by a named mutation, and three mutations
+    were aimed at inputs a guard takes from an earlier stage (O68).
+  - **Two flaws found and fixed before any call:**
+    - *Fixed minimums.* 3–5 claims per section would push the writer to invent for authors not writing in their
+      own voice; the owner's question on Austen exposed it.
+    - *The sampler covered only the earliest works.* It went round-robin over units in date order, so Austen's
+      sample was all *Pride and Prejudice*, Hume's all the *Treatise*. This was found by the design chat in stage
+      1's numbers, not by the tab.
+  - **Recorded, not changed:**
+    - common words lost to capitalised name stems (Jung's "Sun", verse lines opening "Suns" and "Saints");
+    - Shakespeare's "Will" puns, which the stem `william` can't see;
+    - "Emma" kept as a single-word title;
+    - short titles in reading rules.
+  - **Review by voice (owner),** replacing O75's "the owner reads the pilot three":
+    - *own voice* (13 figures): code checks and blind verification;
+    - *own voice with mediated parts* (Nietzsche, Hume, Machiavelli, Franklin, James, Marx): the owner reads the
+      claims resting only on the mediated part;
+    - *not own voice* (Plato, Shakespeare, Austen, Confucius, Sun Tzu): the owner reads every dossier.
+  - **The pilot:** Marcus, Douglass, Plato, Austen and Shakespeare (owner).
+  - Design record: `claude/dossier-design.md` and `claude/dossier-stage1.md` (project).
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)

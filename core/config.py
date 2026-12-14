@@ -73,6 +73,10 @@ ROLES: Mapping[str, RoleConfig] = MappingProxyType(
         "normaliser": RoleConfig(model=LUNA, reasoning_effort="medium"),
         # Stage 3: confirms a chooser's pick against that one sense alone; offline only.
         "normaliser_confirm": RoleConfig(model=LUNA, reasoning_effort="medium"),
+        # Persona Dossiers (Decisions O75): the writer, offline build tooling only; never part of
+        # a figure run. Sol's price ($2 / $10 per 1M tokens) re-checked against OpenAI's pricing
+        # 2026-12-13 (H3).
+        "dossier_writer": RoleConfig(model=SOL, reasoning_effort="high"),
     }
 )
 
