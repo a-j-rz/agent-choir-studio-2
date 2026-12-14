@@ -2,8 +2,8 @@
 
 *The project's own vocabulary, for a reader who follows the ideas but wants the terms pinned
 down. Pairs with the stack-literacy glossary
-([`AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md`](../AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md), at the
-repo root), which covers the plumbing underneath, with pictures. Definitions here are the project's meaning, not the general one.*
+([`AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md`](AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md), beside
+this file in `docs/`), which covers the plumbing underneath, with pictures. Definitions here are the project's meaning, not the general one.*
 
 ---
 

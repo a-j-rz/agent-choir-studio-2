@@ -313,6 +313,10 @@ commit author metadata. V2 must expose no corporate identity of any kind.*
   sits beside the README, as in V1. One copy only, keeping its full name so every reference in
   the pack still matches. *Rejected:* keeping it in `docs/` (buried for its main reader);
   duplicating it in both places (two copies drift).
+  *Revised 2026-12-14 (owner):* the glossary moves to `docs/` with the rest of the pack, and the
+  project's `CLAUDE.md` to `.claude/` (Claude Code reads either place); only the README stays at the
+  root among the docs (with `LICENSE`, which GitHub reads there). The README's table links to the
+  glossary, which serves its first reader.
 
 ---
 
@@ -3995,6 +3999,7 @@ clones.
       part.
     - *Own voice:* blind verification, sealed; no owner reading.
   - Design record: `claude/dossier-stage1.md` (project).
+
 - **O78 — Persona Dossiers: the other nineteen, live; a breach term cuts its claim, not the figure.**
   **RECORDED 2026-12-14.**
   - **Live:** nineteen `dossier_writer` calls (`gpt-6.2-sol`, effort `high`), one each, none re-run;
@@ -4037,6 +4042,55 @@ clones.
   - All twenty-four dossiers are written and accepted. Next: the A/B, with the dossier slot in the
     figure stand-in and a dossier-echo measure fixed before the runs.
   - Design record: `claude/dossier-stage1.md` (project).
+
+- **O79 — Persona Dossiers: the A/B, built offline; its rule fixed in code before its questions.**
+  **RECORDED 2026-12-14.** No model call. *The question:* does a figure's dossier make its answers more
+  or less grounded?
+  - **Two arms on one Host decision:** D0, the stand-in alone; D1, the stand-in plus the dossier.
+    Named apart from 3c's condition A/B, which still means the own-era Horizon block.
+  - **The prompt.** The stand-in's first line ("STAND-IN PROMPT — … Not a Persona Dossier …") was
+    removed: `fill_prompt` formats the whole file, so it had reached every figure since Phase 2, and in
+    D1 it would have contradicted the dossier beside it. A `{dossier}` slot before the lived-years line
+    carries, in D1, one framing sentence (the notes describe how you reason, drawn from your writings
+    by a reader who did not know your name; they are not evidence: rely only on passages you have
+    opened) and the rendered block. `figure_standin.md` `51e0345b…` → `c44a5624…`; the twelve
+    filled-prompt pins in `choir_probe` moved with it. D0 is the default everywhere, and for all 24
+    figures its prompt equals the prompt from the previous template minus that line. D1 refuses,
+    before any model call, a missing dossier or one whose corpus hash is stale; it never falls back to
+    D0. The ring prompt is unchanged.
+  - **The harness.** `run_deliberation --host-only` runs the Host and stops; `--replay-host RUN --arm`
+    runs the Choir, the Editor and the Detective from that frozen decision. A replay makes no Host call:
+    it re-emits the source's Host events except `round_trip` (Claude Code's catch: copying those would
+    show calls the replay never made, and count the Host's cost again in every replay), then
+    `host_replayed` with the hashes of what it rebuilt. `scripts/dossier_ab.py` drives the runs (Host
+    once per question; then D0 and D1, two samples each, in a fixed order, two at a time; resumes, never
+    re-runs; stops on three failures in a row or a $3 cap) and reports.
+  - **The measures:** Groundedness (Detective); dossier echo (a four-word run, with at least two content
+    words, shared by a turn and its figure's dossier, read in the first person, and found in nothing the
+    turn received but its instructions; D0 never saw the dossier, so D0 is the chance floor); hard
+    findings; Confucius speaking of "the Master" outside his opened passages; voice convergence,
+    reported, never a gate.
+  - **The rule, in code.** Adopt unless: (1) D1's pooled Groundedness is below D0's by more than D0's
+    own sample-to-sample spread; (2) D1's share of echoing turns exceeds D0's by more than 0.10;
+    (3) per figure, more than half its D1 turns echo: that figure loses its dossier; (4) D1's hard
+    findings exceed D0's by more than D0's own spread; (5) Confucius in the third person: his dossier
+    goes. More than 4 of 32 runs without a Detective output: `insufficient`.
+    - *Rule 4 as first designed could never fire:* it matched a hard finding against dossier wording,
+      but a hard finding is an unbridged breach term and every dossier was breach-checked. The design
+      chat's error, reported by Claude Code; replaced by the count above.
+    - *Recorded, not changed:* rule 4 compares arm totals, so arms that lose different numbers of runs
+      to exclusion are compared unevenly.
+  - **Proof:** `dossier_ab_probe` 27 cases; 16 mutations, each failing its own cases and restored by
+    hash; every other offline probe at its count before. `ring_run_probe` case 18 now runs a D1 ring
+    and checks that the dossier never reaches the Editor's input (its old check had become vacuous with
+    the removed line). `failure_probe` #25 failed once and passed on three reruns: round-1 lanes racing
+    to the cap, O17's race, already carried to Phase 11.
+  - **An incident:** a shell-quoting slip in the tab started four real deliberation runs. The offline
+    guard sent the Host's first call to a dead address: zero round trips, no spend. The traces were
+    deleted.
+  - **Next:** eight questions from an outside model with no project context, written after this commit;
+    then 8 Host runs and 32 replays, each once.
+  - Design record: `claude/dossier-ab-design.md` (project).
 
 ---
 

@@ -39,7 +39,9 @@ The Host scores token-ring (governing total 5) unless a case runs hub-and-spoke.
        breach guard runs on the combined instructions
    17  every transcript entry carries speaker_id (failed entries too); a question to an id registers
    18  the Editor input: every passage cited in any round, once, with neighbours; notices for
-       unregistered objects; stop records; end states; no reconciliation, turn_view input or prompt
+       unregistered objects; stop records; end states; no reconciliation, turn_view input or prompt;
+       run in arm D1 (P9-D_12): the dossier slot's framing and each figure's block reach the
+       figures' prompts and no Editor input (editor_input.json, nor any raw Editor request)
    19  a valid ring Editor output passes every check; each check fails on a crafted violation; an
        invalid output fails the run
    20  a degraded ring (a figure fails in round 3): its rounds 1–2 citations are its evidence;
@@ -672,13 +674,34 @@ async def case_17():
     return run_dir, misses
 
 
+def dossier_block(fid):
+    """Case 18's toy dossier for one fake figure: a distinctive line per figure."""
+    return ("How you reason, from your own writings:\n\nHow you argue\n"
+            f"- You weigh each {probe.PREFIX[fid]}dossiermarker claim against plain experience.\n")
+
+
+async def run_d1(ring):
+    """run(ring), in arm D1, each fake figure's dossier a toy one in a temporary root."""
+    from functools import partial
+    from scripts.dossier_ab_probe import toy_root, with_root
+    import choir.deliberation as deliberation
+    restore_root = with_root(toy_root({f: dossier_block(f) for f in CAST}))
+    saved = probe.deliberation_run
+    probe.deliberation_run = partial(deliberation.deliberation_run, arm="D1")
+    try:
+        return await run(ring)
+    finally:
+        probe.deliberation_run = saved
+        restore_root()
+
+
 async def case_18():
     stance = {"to": A, "relation": "disagrees", "quote": "words nobody ever said here"}
     bad_q = {"to": "nobody", "text": "Who are you?", "quote": QUOTE_1, "from_challenge": None}
     ring = {(2, B): cite_turn(B, 2, "pla-003", ("new_argument",), stances=[stance]),
             (2, C): [[probe.message(turn(C, 2, question=bad_q))]],
             (3, B): cite_turn(B, 3, "pla-001")}
-    events, error, run_dir, summary = await run(ring)
+    events, error, run_dir, summary = await run_d1(ring)
     misses = []
     if not (run_dir / "editor_input.json").exists():
         return run_dir, [f"no editor_input.json ({summary['status']}, {error})"]
@@ -706,9 +729,27 @@ async def case_18():
                  "uptake", "transcript", "your_oracle_answers", "your_obligations",
                  "instructions", "input_file", "check_flags"}
     check(not keys & forbidden, f"forbidden keys {sorted(keys & forbidden)}", misses)
-    for prompt in ("figure_ring.md", "figure_standin.md", "editor_ring.md"):
+    for prompt in ("figure_ring.md", "editor_ring.md"):
         first = (editor_mod.ROOT / "prompts" / prompt).read_text().splitlines()[0]
         check(first not in text, f"{prompt}'s text is in the input", misses)
+    # P9-D_12: a D1 ring. The slot reached the figures (else the check below proves nothing),
+    # and neither its framing nor any figure's block reached any Editor input.
+    arm = [e.payload for e in of(events, "dossier_arm")]
+    check([a["arm"] for a in arm] == ["D1"], f"dossier_arm {arm}", misses)
+    framing = figure_turn.DOSSIER_FRAMING
+    lines = [line for f in CAST for line in dossier_block(f).splitlines() if line.startswith("- ")]
+    shown = [c["instructions"] for _, c in views(run_dir, events)]
+    check(shown and all(framing in i for i in shown)
+          and all(any(line in i for i in shown) for line in lines),
+          "the dossier slot did not reach the figures' ring prompts", misses)
+    editor_inputs = [("editor_input.json", text)] + [
+        (f.name, json.dumps(json.loads(f.read_text(encoding="utf-8"))["request"],
+                            ensure_ascii=False))
+        for f in sorted((run_dir / "raw").glob("*-editor-*.json"))]
+    check(len(editor_inputs) > 1, "no raw Editor request found", misses)
+    for name, body in editor_inputs:
+        leaked = [x for x in [framing, *lines] if x in body]
+        check(not leaked, f"{name} carries dossier text: {[x[:40] for x in leaked]}", misses)
     check(not any(e.type == "editor_invalid" for e in events), "the Editor was invalid", misses)
     return run_dir, misses
 

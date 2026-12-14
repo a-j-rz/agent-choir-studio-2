@@ -69,7 +69,7 @@ instrumentation is the product, "done" means the trace shows it, not that the co
 **Phase 0 — Bootstrap + API spike.** ✅ **Done 2026-11-12.**
 Stand up the repo from commit one: FastAPI skeleton, vanilla frontend shell, `.gitignore`,
 `.env.example`, README pointing at this pack, the pack itself (in `docs/`, with the non-technical
-glossary at the repo root — Decisions I1), a minimal test/run path. Set the identity hygiene
+glossary at the repo root — Decisions I1, moved to `docs/` 2026-12-14), a minimal test/run path. Set the identity hygiene
 (Decisions G) *before the first commit.* Then a **throwaway spike**: prove a tool-calling loop
 works against the live API, and verify current model names / API surface / search & tool support
 against official docs (Decisions H).
@@ -1153,7 +1153,8 @@ trace evidence, runs whose selected four differ by question, is shown by eight l
 (O74): 16 figures cast, no two casts alike, the near-miss rationales naming each figure's returned passages.
 Phase 9 stays open for the Persona Dossiers, designed (O75); their tooling is built offline (O76) and piloted
 on five figures, all accepted, with the render trimming to the cap (O77); the other nineteen are written,
-verified and accepted, a breach term now cutting its claim rather than the figure (O78). The dossier A/B next.
+verified and accepted, a breach term now cutting its claim rather than the figure (O78). The dossier A/B
+is built offline, its rule fixed in code before its questions (O79); its live stage next.
 
 **Phase 10 — The deliberation view** (owner, 2026-12-11). *A plan, not a result.* A browser view
 of one run, rendered from its trace by code with no model call, built once the roster of

@@ -2,7 +2,7 @@
 
 *For a reader who follows the ideas in this project but hasn't touched the plumbing — a product
 owner, a domain expert, a curious colleague. Pairs with the conceptual glossary
-([`docs/AGENT_CHOIR_V2_GLOSSARY.md`](docs/AGENT_CHOIR_V2_GLOSSARY.md)), which covers the project's own
+([`docs/AGENT_CHOIR_V2_GLOSSARY.md`](AGENT_CHOIR_V2_GLOSSARY.md)), which covers the project's own
 vocabulary. This one covers the machinery underneath, with a picture wherever a picture helps.*
 
 *Each section ends with **why it matters here** — the reason the term earns a place in this
@@ -260,7 +260,7 @@ flowchart TD
 ideas, and far finer-grained: each concept is a line through history (Galen's idea of the blood,
 then Harvey's, then today's), and each figure stands at a point on each line its world reached. Whatever lies
 further along the line is beyond them, and has to be explained by the Oracle rather than assumed.
-You can see the whole tree in the [senses map](docs/senses/): one row per concept, one dot per
+You can see the whole tree in the [senses map](senses/): one row per concept, one dot per
 sense, coloured by where it came from; pick a figure and the page shows where their world stops.
 
 **Stateless.** Each run starts from nothing and leaves nothing behind for the next. No memory

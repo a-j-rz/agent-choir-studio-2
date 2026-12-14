@@ -17,6 +17,11 @@ recorded — no model judges anything here. From 7b.2 the check also records the
 citations against the pack's fact_ids, and the reconciliation gives the pack its own channel.
 `condition` is the 3c prompt experiment: A without, B with, a block listing what the figure's own
 world understood where it touches on later things.
+
+`arm` is the dossier A/B (P9-D_12): D0 the stand-in alone, D1 the stand-in with the figure's
+Persona Dossier in its {dossier} slot, framed as notes that are not evidence. D1 reads
+dossiers/<figure_id>.json and refuses (DossierRefused) when it is missing or its chunks_sha256 is not
+the figure's current chunks.jsonl; it never falls back to D0. The prompt guard runs over the slot too.
 """
 
 import asyncio
@@ -40,11 +45,52 @@ from epistemic.horizon import find_breaches
 from retrieval import hybrid, vectors
 from retrieval.tools import bind_corpus_tools
 
-PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "figure_standin.md"
+REPO = Path(__file__).resolve().parent.parent
+PROMPT = REPO / "prompts" / "figure_standin.md"
 RING_PROMPT = PROMPT.parent / "figure_ring.md"  # frozen at 6c (Decisions L7): a template
 MAX_ROUND_TRIPS = 10
 ROLE = "figure"  # the seat; the lane says which figure
 Condition = Literal["A", "B"]
+Arm = Literal["D0", "D1"]
+DOSSIER_ROOT = REPO  # where dossiers/ and corpora/ are read from; the offline probe sets its own
+DOSSIER_FRAMING = ("The notes below describe how you reason, drawn from your own writings by a "
+                   "reader who did not know your name. They are not evidence: rely only on "
+                   "passages you have opened.")
+
+
+class DossierRefused(RuntimeError):
+    """D1 cannot run for this figure: its dossier is missing or stale. Never a fallback to D0."""
+
+
+def load_dossier(figure_id: str) -> str:
+    """The figure's rendered dossier block, refused when missing or stale (its chunks_sha256 is
+    not the figure's current chunks.jsonl). Paths and hashing are scripts/dossier.py's."""
+    from scripts.dossier import paths, read_json, sha256_file
+    p = paths(DOSSIER_ROOT, figure_id)
+    if not p["dossier"].is_file():
+        raise DossierRefused(f"{figure_id}: no dossier (missing dossiers/{figure_id}.json)")
+    dossier = read_json(p["dossier"])
+    current = sha256_file(p["chunks"]) if p["chunks"].is_file() else None
+    if dossier.get("chunks_sha256") != current:
+        raise DossierRefused(f"{figure_id}: the dossier is stale (chunks_sha256 "
+                             f"{str(dossier.get('chunks_sha256'))[:12]}…, chunks.jsonl now "
+                             f"{str(current)[:12]}…)")
+    return dossier["block"]
+
+
+def dossier_slot(block: str) -> str:
+    """The {dossier} slot's value in D1: the framing as one line, a blank line, the block
+    verbatim, a blank line."""
+    return f"{DOSSIER_FRAMING}\n\n{block.rstrip(chr(10))}\n\n"
+
+
+def arm_slot(figure_id: str, arm: Arm) -> str:
+    """The {dossier} slot for this arm: empty in D0; in D1 the figure's dossier, or a refusal."""
+    if arm == "D0":
+        return ""
+    if arm != "D1":
+        raise ValueError(f"arm must be 'D0' or 'D1', got {arm!r}")
+    return dossier_slot(load_dossier(figure_id))
 
 
 def year_label(year: int) -> str:
@@ -60,9 +106,11 @@ def horizon_block(ctx) -> str:
     return "What your own world understood, where it touches on later things:\n" + "\n".join(lines)
 
 
-def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: str = "") -> str:
+def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: str = "",
+                dossier: str = "") -> str:
     """The stand-in prompt, filled from the Manifest, profile and config. Missing keys raise.
-    `appendix` (a ring turn: figure_ring.md) is added after it, before the guard.
+    `appendix` (a ring turn: figure_ring.md) is added after it, before the guard. `dossier` is the
+    {dossier} slot's value (arm_slot): empty in D0.
 
     Guard: the combined prompt must contain no breach term — it never hands the figure modern
     vocabulary. Raises naming the hits.
@@ -86,6 +134,7 @@ def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: s
         lived=lived,
         oracle_requests=ORACLE.requests_per_turn,
         horizon_block=horizon_block(ctx) if condition == "B" else "",
+        dossier=dossier,
     )
     text = re.sub(r"\n{3,}", "\n\n", text)  # condition A: no empty block left behind
     if appendix:
@@ -311,13 +360,15 @@ async def figure_turn(
     model,
     max_round_trips: int = MAX_ROUND_TRIPS,
     oracle_cast: list[str] | None = None,
+    arm: Arm = "D0",
 ) -> dict[str, Any]:
     """Round 1 in both topologies (blind). oracle_cast: token-ring's cast, for redaction."""
     figure_id = lane.figure_id
     question = choir_input.canonical_question  # with the pack, all that reaches here from the Host
     pack = choir_input.fact_pack  # frozen: the same object in every lane and every round
     figure, ctx, load_ms = await _load(lane, model)
-    instructions = fill_prompt(figure["manifest"], ctx, condition)  # guard runs here
+    instructions = fill_prompt(figure["manifest"], ctx, condition,
+                               dossier=arm_slot(figure_id, arm))  # guard runs here
     schemas, handlers, turn_state, oracle_state = _bind(lane, figure, model, ctx, condition,
                                                         load_ms, pack, cast=oracle_cast)
 
@@ -355,6 +406,7 @@ async def ring_figure_turn(
     model,
     view: SeatView,
     max_round_trips: int = MAX_ROUND_TRIPS,
+    arm: Arm = "D0",
 ) -> dict[str, Any]:
     """A token-ring turn, rounds 2–4: round 1's turn with the seat's view as input and RingTurn
     as the format. turn_view names the composed input, written to raw first (L5(1))."""
@@ -363,8 +415,8 @@ async def ring_figure_turn(
     pack = choir_input.fact_pack  # frozen: the same object in every lane and every round
     appended = choir_input.appended_facts  # 7c: set only after the intervention
     figure, ctx, load_ms = await _load(lane, model)
-    instructions = fill_prompt(figure["manifest"], ctx, condition,
-                               appendix=fill_ring_prompt())  # the guard runs on both
+    instructions = fill_prompt(figure["manifest"], ctx, condition, appendix=fill_ring_prompt(),
+                               dossier=arm_slot(figure_id, arm))  # the guard runs on all
     schemas, handlers, turn_state, oracle_state = _bind(
         lane, figure, model, ctx, condition, load_ms, pack, round=r, appended=appended,
         cast=view.cast, carried=view.carried, first_number=view.first_number)

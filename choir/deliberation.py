@@ -19,22 +19,40 @@ The Detective (6f.5; C4, L13) is the last step of every run that reaches a valid
 in both topologies: choir.detective_step. A run with nothing to audit (it ended at the Host, the
 Choir hard-failed, the Editor's output was invalid, or anything else failed first) gets one
 detective_skipped event with the reason, and fails or returns exactly as before.
+
+The dossier A/B (P9-D_12). `arm` (D0, the default: no dossier; D1: each figure's dossier in its
+prompt) reaches every figure turn. Before the first figure turn, one dossier_arm event records the
+arm and, in D1, each cast figure's rendered-block hash; `arm` is annotated. In D1 a missing or stale
+dossier refuses the run before any model call. Two more run bodies:
+
+    host_only_run   the Host with the correction boundary, then the run ends: no view question,
+                    no Choir, one detective_skipped with the reason "host-only"
+    replay_run      a new run on a host-only run's frozen decisions: every Host event of the
+                    source (role host, in source order, payloads unchanged) re-emitted except
+                    its round_trip events (calls this run never made), then host_replayed; the
+                    Choir as _deliberate runs it, then the Detective. No Host call 1, 2 or 3 and no
+                    Researcher call; the ring's intervention check runs as it always does.
 """
 
+import hashlib
+import json
 from pathlib import Path
+import re
 from typing import Any
 
 from choir.detective_step import detective_step, skip
 from choir.editor import EditorInvalid, run_editor, run_ring_editor
+from choir.figure_turn import Arm, load_dossier
 from choir.hub_and_spoke import ChoirHardFail
 from choir.hub_and_spoke import hub_and_spoke
 from choir.token_ring import token_ring
 from core import pause
 from core.llm import BudgetExhausted
 from core.pause import ask_user
-from core.trace import RunTrace
+from core.trace import TRACES_DIR, RunTrace
 from epistemic import horizon
 from host.cast import load_roster
+from host.records import ChoirInput, HostDecisionRecord
 from host.run import host_decide
 
 
@@ -61,12 +79,46 @@ def horizon_preflight(root: Path = horizon.HORIZONS_DIR) -> None:
 
 
 VIEW_QUESTION = "Before we go on, what do you think?"
+HOST_ONLY = "host-only"  # the detective_skipped reason that marks a host-only run
+RUN_ID = re.compile(r"^\d{8}T\d{6}Z-[0-9a-f]{4}$")
+
+
+class ReplayRefused(RuntimeError):
+    """--replay-host cannot start: the source is not a proceeded host-only run (no model call)."""
+
+
+def dossier_preflight(figure_ids: list[str], arm: Arm) -> dict[str, str]:
+    """D1: every named figure's dossier loads (missing or stale raises DossierRefused); returns
+    {figure_id: SHA-256 of its rendered block}. D0: {}."""
+    if arm == "D0":
+        return {}
+    if arm != "D1":
+        raise ValueError(f"arm must be 'D0' or 'D1', got {arm!r}")
+    return {fid: hashlib.sha256(load_dossier(fid).encode("utf-8")).hexdigest()
+            for fid in figure_ids}
+
+
+def canonical_sha256(obj: Any) -> str:
+    """SHA-256 of canonical JSON: sorted keys, compact separators, UTF-8."""
+    text = json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
-                           interactive: bool = False) -> dict[str, Any]:
+                           interactive: bool = False, arm: Arm = "D0") -> dict[str, Any]:
+    return await _audited(trace, lambda: _deliberate(trace, question, condition, interactive, arm))
+
+
+async def replay_run(trace: RunTrace, source_run_id: str, arm: Arm = "D0",
+                     condition: str = "A") -> dict[str, Any]:
+    return await _audited(trace, lambda: _replay(trace, source_run_id, arm, condition))
+
+
+async def _audited(trace: RunTrace, work) -> dict[str, Any]:
+    """Run `work()` → (what run_complete carries, whether there is an Editor output to audit);
+    then the Detective step, or one detective_skipped with the reason."""
     try:
-        returned, audit = await _deliberate(trace, question, condition, interactive)
+        returned, audit = await work()
     except pause.RunAborted:  # an abort stays an abort: no Detective step and no skip
         raise
     except BudgetExhausted:  # 8b (D1): the run stopped on its budget; nothing to audit
@@ -95,11 +147,88 @@ def _skip_reason(error: Exception) -> str:
     return f"the run failed before a valid Editor output ({type(error).__name__})"
 
 
+async def host_only_run(trace: RunTrace, question: str,
+                        interactive: bool = False) -> dict[str, Any]:
+    """The Host with the correction boundary (answered through `ask`), and nothing after it."""
+    ask = (lambda kind, payload: ask_user(trace, kind, payload)) if interactive else None
+    try:
+        decision = await host_decide(trace, question, ask=ask, boundary=True)
+    except pause.RunAborted:
+        raise
+    except BudgetExhausted:
+        skip(trace, "budget_exhausted")
+        raise
+    except Exception as error:
+        skip(trace, _skip_reason(error))
+        raise
+    skip(trace, HOST_ONLY)
+    return decision.returned
+
+
+def load_host_only(run_id: str, root: Path | None = None) -> tuple[dict, dict, dict, list]:
+    """(choir_input payload, host_decision_record payload, the source's annotations, its Host
+    events to re-emit) of a host-only run that completed and proceeded; anything else is
+    ReplayRefused. The Host events are every role-host event in source order but round_trip."""
+    if not RUN_ID.match(run_id or ""):
+        raise ReplayRefused(f"{run_id!r} is not a run id")
+    run_dir = (root or TRACES_DIR) / run_id
+    if not (run_dir / "events.jsonl").is_file() or not (run_dir / "summary.json").is_file():
+        raise ReplayRefused(f"{run_id}: no such run")
+    summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+    with (run_dir / "events.jsonl").open(encoding="utf-8") as f:
+        events = [json.loads(line) for line in f if line.strip()]
+    if summary.get("status") != "complete":
+        raise ReplayRefused(f"{run_id}: the run did not complete ({summary.get('status')})")
+    if not any(e["type"] == "detective_skipped" and e["payload"].get("reason") == HOST_ONLY
+               for e in events):
+        raise ReplayRefused(f"{run_id}: not a host-only run")
+    records = [e["payload"] for e in events if e["type"] == "host_decision_record"]
+    inputs = [e["payload"] for e in events if e["type"] == "choir_input"]
+    if len(records) != 1:
+        raise ReplayRefused(f"{run_id}: {len(records)} host_decision_record events")
+    outcome = (records[0].get("triage") or {}).get("outcome")
+    if outcome != "proceed":
+        raise ReplayRefused(f"{run_id}: the Host did not proceed (triage outcome {outcome})")
+    if len(inputs) != 1:
+        raise ReplayRefused(f"{run_id}: {len(inputs)} choir_input events")
+    host_events = [e for e in events if e["role"] == "host" and e["type"] != "round_trip"]
+    return inputs[0], records[0], summary.get("annotations") or {}, host_events
+
+
+def _as_json(obj: Any) -> Any:
+    return json.loads(json.dumps(obj, ensure_ascii=False))
+
+
+async def _replay(trace: RunTrace, source: str, arm: Arm,
+                  condition: str) -> tuple[dict[str, Any], bool]:
+    """The source's frozen Host decisions, then the Choir exactly as _deliberate runs it."""
+    horizon_preflight()
+    choir_payload, record_payload, notes, host_events = load_host_only(source)
+    # The payload carries pack_block_sha256 beside the ChoirInput's own fields (host.run._finish).
+    fields = {k: v for k, v in choir_payload.items() if k != "pack_block_sha256"}
+    choir_input = ChoirInput.model_validate(fields)
+    record = HostDecisionRecord.model_validate(record_payload)
+    if _as_json(choir_input.model_dump()) != fields or _as_json(record.model_dump()) != record_payload:
+        raise ReplayRefused(f"{source}: a rebuilt payload differs from the source's")
+    for e in host_events:  # choir_input and host_decision_record among them, unchanged
+        trace.emit(e["type"], "host", e["payload"])
+    trace.emit("host_replayed", "system", {
+        "source_run_id": source, "choir_input_sha256": canonical_sha256(choir_payload),
+        "record_sha256": canonical_sha256(record_payload)})
+    topology = record.scoring.topology
+    trace.annotate("topology", topology)
+    returned = {"host_outcome": notes.get("host_outcome"), "topology": topology}
+    return await _choir(trace, choir_input, record, list(record.cast.output.selected), topology,
+                        condition, arm, returned)
+
+
 async def _deliberate(trace: RunTrace, question: str, condition: str,
-                      interactive: bool) -> tuple[dict[str, Any], bool]:
+                      interactive: bool, arm: Arm = "D0") -> tuple[dict[str, Any], bool]:
     """The run as before 6f.5. Returns (what run_complete carries, whether there is a valid
     Editor output to audit)."""
     horizon_preflight()
+    if arm == "D1":  # refuse before any model call, whichever figures the Host casts
+        dossier_preflight([f.figure_id for f in load_roster() if f.corpus == "built"], arm)
     ask = (lambda kind, payload: ask_user(trace, kind, payload)) if interactive else None
     decision = await host_decide(trace, question, ask=ask, boundary=True)
     if decision.choir_input is None:
@@ -108,16 +237,28 @@ async def _deliberate(trace: RunTrace, question: str, condition: str,
     cast = list(decision.cast.record.output.selected)
     if ask is not None and decision.triaged.output.factual_posture in ("normative", "mixed"):
         await ask("view", {"question": VIEW_QUESTION})  # recorded in the trace; no seat reads it
+    return await _choir(trace, decision.choir_input, decision.record, cast, scoring.topology,
+                        condition, arm, decision.returned)
+
+
+async def _choir(trace: RunTrace, choir_input: ChoirInput, record: HostDecisionRecord,
+                 cast: list[str], topology: str, condition: str, arm: Arm,
+                 returned: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    """The Choir once the Host has decided: the arm recorded, fact_pack_shown, the ring or the
+    lanes, the Editor. Shared by a deliberation run and a replay."""
     names = {f.figure_id: f.name for f in load_roster()}
-    pack = decision.choir_input.fact_pack
+    dossiers = dossier_preflight(cast, arm)  # D1: refused here, before any figure turn
+    trace.annotate("arm", arm)
+    trace.emit("dossier_arm", "system", {"arm": arm, "dossiers": dossiers})
+    pack = choir_input.fact_pack
     if pack is not None:  # the last event before the first figure turn: the pack is frozen
         trace.emit("fact_pack_shown", "host", {"view_sha256": pack.view_sha256})
-    if scoring.topology == "token_ring":
-        ring = await token_ring(trace, decision.choir_input, cast, condition)
+    if topology == "token_ring":
+        ring = await token_ring(trace, choir_input, cast, condition, arm=arm)
         # 7c: the ChoirInput the ring ended with, appended facts included if it intervened.
-        editor = await run_ring_editor(trace, ring.choir_input, decision.record, ring, names)
-        return {**decision.returned, "choir": ring.summary, "editor": editor}, True
-    choir = await hub_and_spoke(trace, decision.choir_input, cast, condition)
-    editor = await run_editor(trace, decision.choir_input, decision.record, choir, names,
+        editor = await run_ring_editor(trace, ring.choir_input, record, ring, names)
+        return {**returned, "choir": ring.summary, "editor": editor}, True
+    choir = await hub_and_spoke(trace, choir_input, cast, condition, arm=arm)
+    editor = await run_editor(trace, choir_input, record, choir, names,
                               degraded=choir.summary["run_outcome"] == "degraded")
-    return {**decision.returned, "choir": choir.summary, "editor": editor}, True
+    return {**returned, "choir": choir.summary, "editor": editor}, True

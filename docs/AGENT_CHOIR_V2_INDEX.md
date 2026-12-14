@@ -14,8 +14,8 @@ here directly.
 
 If you are a fresh reader — a new Claude project, ChatGPT, Claude Code, or a human
 picking this up cold — everything you need to understand *what we are building and
-why* lives in these fourteen files. In the repository, thirteen sit in `docs/` and the
-non-technical glossary sits at the repo root beside the README (Decisions I1). The
+why* lives in these fourteen files. In the repository, all fourteen sit in `docs/`
+(Decisions I1, revised 2026-12-14). The
 **code** is the source of truth for *behaviour*; this pack is the source of truth for
 *intent, reasoning and design constraints*.
 
@@ -73,7 +73,7 @@ Read in this order for a cold start. Skip freely once oriented.
 | 11 | [**AGENT_CHOIR_V2_BUILD_PLAN.md**](AGENT_CHOIR_V2_BUILD_PLAN.md) | The phased vertical-slice build plan, the keystone slice, trace-evidence per phase, the cast-steering activation checkpoint, and the explicit out-of-scope list. |
 | 12 | [**AGENT_CHOIR_V2_TRACE_AND_INSTRUMENTATION.md**](AGENT_CHOIR_V2_TRACE_AND_INSTRUMENTATION.md) | What every run captures — raw + normalized, `schema_version`, the per-run trace directory, where each of the seven observables physically lives, the live-vs-expandable UI split. |
 | 13 | [**AGENT_CHOIR_V2_GLOSSARY.md**](AGENT_CHOIR_V2_GLOSSARY.md) | Conceptual glossary — the project's own vocabulary. |
-| 14 | [**AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md**](../AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md) *(repo root)* | Stack-literacy glossary — the plumbing, for a reader who follows the ideas but hasn't touched the machinery. |
+| 14 | [**AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md**](AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md) | Stack-literacy glossary — the plumbing, for a reader who follows the ideas but hasn't touched the machinery. |
 
 ---
 

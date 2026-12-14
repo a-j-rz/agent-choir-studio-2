@@ -29,7 +29,7 @@ import time
 from typing import Any, NamedTuple
 
 from choir.contribution import Contribution
-from choir.figure_turn import SeatView, ring_figure_turn
+from choir.figure_turn import Arm, SeatView, ring_figure_turn
 from choir.hub_and_spoke import ChoirHardFail, _baseline, _lane, run_lanes
 from choir.ring import (FAILED, LAST_ROUND, RingRegistry, TurnRecord, said_fields, said_text,
                         seat_order, stop_check)
@@ -254,7 +254,7 @@ def round_3(value: float) -> float:
 
 
 async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
-                     condition: str = "A") -> RingResult:
+                     condition: str = "A", arm: Arm = "D0") -> RingResult:
     trace.annotate("condition", condition)
     model = await vectors.on_model(vectors.get_model)
     names = {f.figure_id: f.name for f in load_roster()}
@@ -263,7 +263,8 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
     # Round 1: blind and concurrent, as hub-and-spoke; the Oracle redacts the whole cast.
     order = seat_order(cast, 1)
     started = time.monotonic()
-    lanes = await run_lanes(trace, choir_input, cast, condition, model, oracle_cast=cast)
+    lanes = await run_lanes(trace, choir_input, cast, condition, model, oracle_cast=cast,
+                            arm=arm)
     wall_s = time.monotonic() - started  # the last lane's end
     # The hard fail comes from the lanes' actual failures, two or more. Every seat is recorded,
     # each failed figure with its failure class; the registry marks only the first failure in
@@ -297,7 +298,7 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
                 continue  # the seat is empty for the rest of the run
             view = ring.seat_view(fid, r, seat)
             turn = partial(ring_figure_turn, choir_input=choir_input, condition=condition,
-                           model=model, view=view)
+                           model=model, view=view, arm=arm)
             lane = await _lane(trace, fid, turn)
             wall_s = time.monotonic() - started  # to this turn's end: the last, when the round ends
             if ring.take(r, seat, fid, lane, entries):

@@ -7,7 +7,7 @@ evidence-bounded historical agents, topology effects and epistemic leakage. Not 
 ## Where things live
 
 - **Intent and design:** `docs/` — start at `docs/AGENT_CHOIR_V2_INDEX.md`. The non-technical
-  glossary is at the repo root. Read the docs a brief points you to before writing anything.
+  glossary is in `docs/` too. Read the docs a brief points you to before writing anything.
 - **Behaviour:** the code. If code and docs disagree on behaviour, the code is the truth; on
   intent, the docs are.
 - **Status:** `docs/AGENT_CHOIR_V2_BUILD_PLAN.md` — phases, and what "done" means for each.

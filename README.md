@@ -508,8 +508,7 @@ the *recipe* for a corpus, never the texts.
 ```text
 agent-choir-studio-2/
   README.md
-  AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md   # the plumbing, in plain words, with pictures
-  CLAUDE.md              # standing rules for Claude Code
+  .claude/CLAUDE.md      # standing rules for Claude Code
   app.py                 # FastAPI: /, /health, /stream (free test run), /stream/live, POST /run/host
   core/
     events.py            # the Event: trace record and SSE message in one object
@@ -569,6 +568,7 @@ agent-choir-studio-2/
     tool_loop.py         # Phase 0 spike: model → tool → model round trip
     spike_log.txt        # its captured output
   docs/                  # the design pack: intent, reasoning, decisions
+    AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md   # the plumbing, in plain words, with pictures
   requirements.txt
   .env.example
 ```
@@ -587,7 +587,7 @@ agent-choir-studio-2/
 | What's settled and what isn't | [`DECISIONS`](docs/AGENT_CHOIR_V2_DECISIONS.md) |
 | The plan and what's out of scope | [`BUILD_PLAN`](docs/AGENT_CHOIR_V2_BUILD_PLAN.md) |
 | What every run records | [`TRACE_AND_INSTRUMENTATION`](docs/AGENT_CHOIR_V2_TRACE_AND_INSTRUMENTATION.md) |
-| The plumbing, in plain words | [`GLOSSARY_NON_TECHNICAL`](AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md) |
+| The plumbing, in plain words | [`GLOSSARY_NON_TECHNICAL`](docs/AGENT_CHOIR_V2_GLOSSARY_NON_TECHNICAL.md) |
 
 > The code is disposable. The judgement is the asset.
 

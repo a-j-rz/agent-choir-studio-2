@@ -24,7 +24,7 @@ import time
 from typing import Any, Awaitable, Callable, NamedTuple
 
 from choir.contribution import ContributionInvalid
-from choir.figure_turn import RoundTripCapReached, figure_turn
+from choir.figure_turn import Arm, RoundTripCapReached, figure_turn
 from choir.ring_turn import RingTurnInvalid
 import openai
 
@@ -159,11 +159,13 @@ def _baseline(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
 
 
 async def run_lanes(trace: RunTrace, choir_input: ChoirInput, cast: list[str], condition: str,
-                    model, oracle_cast: list[str] | None = None) -> dict[str, dict[str, Any]]:
+                    model, oracle_cast: list[str] | None = None,
+                    arm: Arm = "D0") -> dict[str, dict[str, Any]]:
     """The four blind turns at once, one lane each; a second failure cancels the rest. Shared by
-    hub-and-spoke and token-ring's round 1. oracle_cast: token-ring's cast, for redaction."""
+    hub-and-spoke and token-ring's round 1. oracle_cast: token-ring's cast, for redaction. arm:
+    the dossier A/B's arm (P9-D_12), for every turn."""
     def turn(lane):
-        return figure_turn(lane, choir_input, condition, model, oracle_cast=oracle_cast)
+        return figure_turn(lane, choir_input, condition, model, oracle_cast=oracle_cast, arm=arm)
     tasks = {asyncio.create_task(_lane(trace, fid, turn), name=f"lane:{fid}"): fid
              for fid in cast}
     lanes: dict[str, dict[str, Any]] = {}
@@ -207,10 +209,10 @@ async def run_lanes(trace: RunTrace, choir_input: ChoirInput, cast: list[str], c
 
 
 async def hub_and_spoke(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
-                        condition: str = "A") -> ChoirResult:
+                        condition: str = "A", arm: Arm = "D0") -> ChoirResult:
     trace.annotate("condition", condition)
     model = await vectors.on_model(vectors.get_model)
-    lanes = await run_lanes(trace, choir_input, cast, condition, model)
+    lanes = await run_lanes(trace, choir_input, cast, condition, model, arm=arm)
 
     failed = [fid for fid in cast if lanes[fid]["outcome"] == "failed"]
     run_outcome = "complete" if not failed else "degraded" if len(failed) == 1 else "hard_fail"

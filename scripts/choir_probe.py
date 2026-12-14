@@ -1660,9 +1660,11 @@ async def case_r11():
 
 # 7b.2 stage 1 Part C: the five prompts that change, pinned byte for byte; and 7c stage 1's new
 # Host intervention prompt, frozen at that stage's commit. figure_standin.md re-pinned at Phase 9
-# step 7: its life line became the code-filled {lived} slot (was 7b515e6f…).
+# step 7: its life line became the code-filled {lived} slot (was 7b515e6f…). Re-pinned at P9-D_12:
+# its first line (the STAND-IN header) and the blank after it removed, a {dossier} slot added before
+# {lived} (was 51e0345b…).
 PROMPTS_7B2 = {
-    "figure_standin.md": "51e0345bcedee82a8b39a3ca6f44c9a551d9c9650d23639b65561c67a188ccf5",
+    "figure_standin.md": "c44a5624220adf736fd123232c877651a1553ca7fe9d5e0c0c4ae44590110887",
     "figure_ring.md": "0639ddcfacd31ca5646f75b690f15d7d4143ee8bfadde005aeade89d7d035288",
     "editor_hub.md": "82ceadcadb29a21a20d3ca591352bbddd1c19c77eb03935e51bd4f3b1d796cda",
     "editor_ring.md": "f73b1ac20f3c9350c22b0eb6011c4566b5fc3771a15def7ba8a36c62328b3a5a",
@@ -1710,19 +1712,21 @@ async def case_r9():
 # Douglass and Darwin gain 6 and change 5 (split or relabelled senses: the written constitution,
 # suffrage, the hotel, lawful interest, cooperatives); Plato's B is unchanged.
 # Douglass's and Darwin's B re-pinned for pair 4 (O66): the addiction.disease summary drops its later term.
+# All twelve re-pinned for P9-D_12: the template's first line and the blank after it removed; each new
+# text is the old one minus those two lines, checked byte for byte (D0: the {dossier} slot is empty).
 FILLED_BEFORE_SLOT = {
-    "marcus_aurelius/A": "1f3d0e77f7565938001c9ba0d1981435883c7b94c9fda4d54a61e9bb249a5054",
-    "marcus_aurelius/B": "03e5c85d0f24345ef53b363d2c8576b5bc718ff00df7ea056b63aa623b790e6b",
-    "marcus_aurelius/ring": "82fc9305dda8acd9b946096e206c0b3b6ac22dd840cc695613e385799a1da9af",
-    "plato/A": "06c9b7f2462a0be9739faa419b3c2018737dd7a59d497fdc8cc36635bd7d2bd2",
-    "plato/B": "b025a9444e775076f3f6d7680c309eab896a4d384fea4074028bcb0317ea15ac",
-    "plato/ring": "a6b5655ef4a075f3a09d678b56a76cf022443c7acbf5508230d437f87323fc48",
-    "frederick_douglass/A": "7f04db9a699839704aa70c02406746a3a915059419bd184502af1f43bf148a0c",
-    "frederick_douglass/B": "18093056f6e21803b56509c9916652b43c532afb9eab1784d13d02fe5a7afbac",
-    "frederick_douglass/ring": "1f4b0304e3a1f78e52cad8f7497546bf0659d45c8e972ed31295d37d51ab8d1a",
-    "charles_darwin/A": "8419603f1bab21b6c30417f599c22da6215eccd8f0ad91a878cf45097c6186d9",
-    "charles_darwin/B": "3c402384db9738049ffb83fe5e2aab85f37cab9efea32d694f4843d6e7ee72a9",
-    "charles_darwin/ring": "14b2cb3b0fb5c575564ec7ee09a6fbb28dfc68a4b54979df713567a28fb5edce",
+    "marcus_aurelius/A": "2fc93524a789c87474247ed739b50006da2564bf30c2e918e9ee8656c80f9c3d",
+    "marcus_aurelius/B": "fb7668f2f03b37ed2efbc0b18ce14e44ec879c6c3935083105830b62883b6a17",
+    "marcus_aurelius/ring": "31a66ed3e6f11a727b6488b2642c4100c218fb6d8dc9caff7d5014cbc8204a38",
+    "plato/A": "2ffefe81541492fb7724cc7585347edad73c1e870108eda31a50914f8970a106",
+    "plato/B": "a9f9a7888fd013bc0c5b735274a10510b3b0e18ceaa5da3fd643a27670efe52e",
+    "plato/ring": "cc9c30875adea8da363cfd299e72fa369fa13f83cf632b64445952b443faefb2",
+    "frederick_douglass/A": "e9e20ec940e262334f6d75c82e9e2280273d50c55da7fb474ea0326ce08cdef4",
+    "frederick_douglass/B": "fa46d80a4ed0bdbbe83e95ec369b9d1b13b11d83600cb13b83f6f443e1e5e691",
+    "frederick_douglass/ring": "1da292bea3b70eeb5e00a8730ca23d0ada3dc668c371af8a2b607d0485a793da",
+    "charles_darwin/A": "21e18e49feedaa3ee0f7cc6f305db96483ee2b0fc6917fcc55358a40559811d5",
+    "charles_darwin/B": "4ae4bd6e295b2cd0caab3acd7a4a5b433843d8e8a0c6915e37a7a594ec0ff658",
+    "charles_darwin/ring": "5e94ccaf6c9e034a7ad14dc6d3e83784a70a19bebc8c316c70b74e5849e7178f",
 }
 UNDATED_LINE = ("The years of your life are not recorded; your writings are taken to date "
                 "from about 400 BCE.")

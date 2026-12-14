@@ -6,7 +6,16 @@
     python -m scripts.run_deliberation --auto "<question>"   # live, unattended: no pause
     python -m scripts.run_deliberation --scripted-answers "<text>" "<question>"
                                                           # live, every pause answered by a fixed protocol
+    python -m scripts.run_deliberation --host-only "<question>" --scripted-answers "<text>"
+                                                          # live: the Host alone, then the run ends
+    python -m scripts.run_deliberation --replay-host RUN_ID --arm D0|D1
+                                                          # live: the Choir on a host-only run's decisions
     … [--run-cap USD] [--role-timeout ROLE=SECONDS …]       # 8b: run-scoped fault flags
+
+P9-D_12 (the dossier A/B): --host-only runs choir.deliberation.host_only_run (the Host, the
+correction boundary answered by the script, no Choir); --replay-host runs replay_run on that run's
+frozen Host events (every role-host event but round_trip, re-emitted unchanged), in arm D0 (no
+dossier) or D1 (the figures' dossiers), asking no pause. A plain run stays arm D0.
 
 8b (§4): --run-cap sets this run's spend cap (D1) and --role-timeout one role's request timeout,
 both on the run's own trace (global config is never changed). Every flag used is recorded in the
@@ -35,7 +44,7 @@ import sys
 import time
 from typing import Any
 
-from choir.deliberation import deliberation_run, horizon_preflight
+from choir.deliberation import deliberation_run, horizon_preflight, host_only_run, replay_run
 from core import pause
 from core.events import Event
 from core.runner import relay
@@ -254,19 +263,20 @@ def parse_role_timeouts(values: list[str] | None) -> dict[str, float]:
     return out
 
 
-async def live(question: str, interactive: bool = True, configure=None,
-               scripted: str | None = None) -> int:
-    """--check, then exactly one deliberation run. Never a retry. `scripted`: the clarify text
-    for --scripted-answers (every pause answered by scripted_answer), or None (the terminal)."""
+async def live(question: str | None, interactive: bool = True, configure=None,
+               scripted: str | None = None, body=None, note: str | None = None) -> int:
+    """--check, then exactly one run: a deliberation run, or `body` (host-only, replay). Never a
+    retry. `scripted`: the clarify text for --scripted-answers (every pause answered by
+    scripted_answer), or None (the terminal)."""
     if check() != 0:
         print("no run started: --check failed (0 model calls)")
         return 1
+    if body is None:
+        body = partial(deliberation_run, question=question, condition="A", interactive=interactive)
+        note = "deliberation run" + ("" if interactive else " (--auto)")
     events, error = [], None
     try:
-        async for event in relay(partial(deliberation_run, question=question, condition="A",
-                                         interactive=interactive),
-                                 "deliberation run" + ("" if interactive else " (--auto)"),
-                                 render=lambda e: e, configure=configure):
+        async for event in relay(body, note, render=lambda e: e, configure=configure):
             print(line(event), flush=True)
             events.append(event)
             if event.type == "awaiting_user":
@@ -350,6 +360,12 @@ def main():
                         help="8b: this run's spend cap (default: core.config CALLS.run_cap_usd)")
     parser.add_argument("--role-timeout", action="append", metavar="ROLE=SECONDS",
                         help="8b: one role's request timeout for this run (repeatable)")
+    parser.add_argument("--host-only", action="store_true",
+                        help="P9-D_12: the Host alone (with --scripted-answers); no Choir")
+    parser.add_argument("--replay-host", metavar="RUN_ID",
+                        help="P9-D_12: the Choir on a host-only run's frozen decisions")
+    parser.add_argument("--arm", choices=["D0", "D1"],
+                        help="P9-D_12, with --replay-host: D0 no dossier, D1 the dossiers")
     args = parser.parse_args()
     try:
         role_timeouts = parse_role_timeouts(args.role_timeout)
@@ -357,8 +373,17 @@ def main():
         parser.error(str(error))
     if args.run_cap is not None and args.run_cap <= 0:
         parser.error("--run-cap must be positive")
-    if sum((args.prepare, args.check, args.question is not None)) != 1:
-        parser.error("give exactly one of --prepare, --check or a question")
+    if sum((args.prepare, args.check, args.question is not None,
+            args.replay_host is not None)) != 1:
+        parser.error("give exactly one of --prepare, --check, a question or --replay-host")
+    if (args.arm is None) != (args.replay_host is None):
+        parser.error("--replay-host and --arm go together")
+    if args.replay_host is not None and (args.auto or args.host_only
+                                         or args.scripted_answers is not None):
+        parser.error("--replay-host asks no pause: not with --auto, --host-only or "
+                     "--scripted-answers")
+    if args.host_only and (args.question is None or args.scripted_answers is None):
+        parser.error("--host-only goes with a question and --scripted-answers")
     if args.prepare:
         sys.exit(prepare())
     if args.check:
@@ -371,6 +396,14 @@ def main():
         if not args.scripted_answers.strip():
             parser.error("--scripted-answers needs a non-empty clarify answer")
     configure = fault_configure(args.run_cap, role_timeouts)
+    if args.replay_host is not None:
+        body = partial(replay_run, source_run_id=args.replay_host, arm=args.arm)
+        sys.exit(asyncio.run(live(None, interactive=False, configure=configure, body=body,
+                                  note=f"replay of {args.replay_host} ({args.arm})")))
+    if args.host_only:
+        body = partial(host_only_run, question=args.question, interactive=True)
+        sys.exit(asyncio.run(live(args.question, configure=configure, body=body,
+                                  note="host-only run", scripted=args.scripted_answers)))
     sys.exit(asyncio.run(live(args.question, interactive=not args.auto, configure=configure,
                               scripted=args.scripted_answers)))
 
