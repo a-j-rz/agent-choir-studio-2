@@ -27,6 +27,7 @@ import argparse
 import asyncio
 from functools import partial
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -446,12 +447,26 @@ def load_claims(path: Path) -> tuple[list[dict], dict]:
     return result["claims"], data
 
 
+def breach_cut(claims: list[dict], compiled: dict) -> tuple[list[dict], list[dict]]:
+    """Rule 4 (P9-D_09): (remaining, cut). Every claim carrying a breach term is cut, recorded
+    with its id, section, text and the matched surfaces; the others go on, in writer order."""
+    kept, cut = [], []
+    for c in claims:
+        found = horizon.find_breaches(c["text"].strip(), compiled)
+        if found:
+            cut.append({"id": c["id"], "section": c["section"], "text": c["text"],
+                        "breach": [b["matched_surface"] for b in found]})
+        else:
+            kept.append(c)
+    return kept, cut
+
+
 def failures(root: Path, figure_id: str, claims: list[dict]) -> list[str]:
-    """Rules 1-8; every failure named. Stems and titles recomputed, not read from the sample."""
+    """Rules 1-3 and 5-8 (rule 4 is breach_cut); every failure named. Stems and titles
+    recomputed, not read from the sample."""
     p = paths(root, figure_id)
     sample_data = read_json(p["sample"])
     unit_of = {x["p_id"]: x["unit_id"] for x in sample_data["passages"]}
-    compiled = read_json(p["compiled"])
     stems = name_stems()
     phrases, _ = title_lists(read_json(p["manifest"]))
     out = []
@@ -482,10 +497,6 @@ def failures(root: Path, figure_id: str, claims: list[dict]) -> list[str]:
             out.append(f"rule 3: {c['id']} has {words} words, at most {MAX_CLAIM_WORDS}")
         if _SENTENCE_BREAK.search(text) or not re.search(r"[.!?][\"'’”)\]]*$", text):
             out.append(f"rule 3: {c['id']} is not one sentence")
-        breaches = horizon.find_breaches(text, compiled)
-        if breaches:
-            out.append(f"rule 4: {c['id']} carries breach term(s) "
-                       f"{[b['matched_surface'] for b in breaches]}")
         hits = leaks(text, stems, phrases)
         if hits:
             out.append(f"rule 5: {c['id']} names: {hits}")
@@ -504,13 +515,19 @@ def failures(root: Path, figure_id: str, claims: list[dict]) -> list[str]:
     return out
 
 
-def check(root: Path, figure_id: str, file: Path | None = None) -> list[dict]:
-    claims, _ = load_claims(file or paths(root, figure_id)["raw"])
+def check(root: Path, figure_id: str, file: Path | None = None) -> tuple[list[dict], list[dict]]:
+    """(remaining, breach-cut). Rule 4 cuts its claims first; rules 1-3 and 5-8 are judged on
+    the claims that remain, and any failure refuses the whole output."""
+    p = paths(root, figure_id)
+    claims, _ = load_claims(file or p["raw"])
+    claims, breached = breach_cut(claims, read_json(p["compiled"]))
+    cut_ids = f"breach-cut {len(breached)} ({', '.join(c['id'] for c in breached)})"
     out = failures(root, figure_id, claims)
     if out:
-        raise DossierError(f"check failed ({len(out)}):\n  " + "\n  ".join(out))
-    print(f"{figure_id}: check passed · {len(claims)} claims")
-    return claims
+        raise DossierError(f"check failed ({len(out)}):\n  " + "\n  ".join(out)
+                           + (f"\n  (after {cut_ids})" if breached else ""))
+    print(f"{figure_id}: check passed · {len(claims)} claims" + (f" · {cut_ids}" if breached else ""))
+    return claims, breached
 
 
 # ---- packet ------------------------------------------------------------------------------------
@@ -519,7 +536,7 @@ def packet(root: Path, figure_id: str, file: Path | None = None) -> Path:
     """The blind verifier's packet: claim text and the unredacted passages it cites; no section
     labels; claims shuffled by SHA-256(seed + claim id)."""
     p = paths(root, figure_id)
-    claims = check(root, figure_id, file)
+    claims, _ = check(root, figure_id, file)  # the breach-cut never reach the verifier
     sample_data = read_json(p["sample"])
     by_p = {x["p_id"]: x for x in sample_data["passages"]}
     chunks = {c["chunk_id"]: c for c in (json.loads(line) for line in
@@ -586,7 +603,7 @@ def guard_block(block: str, cut: list[dict], stems: set[str], phrases: list[str]
 def render(root: Path, figure_id: str, verdicts_path: Path, file: Path | None = None) -> Path:
     p = paths(root, figure_id)
     raw_path = file or p["raw"]
-    claims = check(root, figure_id, raw_path)
+    claims, breached = check(root, figure_id, raw_path)
     _, raw = load_claims(raw_path)
     verdicts = read_json(verdicts_path)
     ids = {c["id"] for c in claims}
@@ -598,20 +615,24 @@ def render(root: Path, figure_id: str, verdicts_path: Path, file: Path | None = 
     by_verdict = [c for c in claims if verdicts[c["id"]] != "supported"]
     cut = by_verdict + capped  # verdict-cut in writer order, then trimmed in removal order
     block = render_block(kept)
-    guard_block(block, cut, name_stems(), title_lists(read_json(p["manifest"]))[0])
+    guard_block(block, breached + cut, name_stems(), title_lists(read_json(p["manifest"]))[0])
     dossier = {"figure_id": figure_id, "chunks_sha256": sha256_file(p["chunks"]),
                "prompt_sha256": raw.get("prompt_sha256"), "model": raw.get("model"),
                "trace_id": raw.get("trace_id"),
                "kept": [{"id": c["id"], "section": c["section"], "text": c["text"],
                          "chunks": [unit[x] for x in c["passages"]]} for c in kept],
                "cut": [{"id": c["id"], "section": c["section"], "text": c["text"],
-                        "reason": "verdict" if c in by_verdict else "cap",
-                        "verdict": verdicts[c["id"]]} for c in cut],
+                        "reason": "breach", "verdict": None, "breach": c["breach"]}
+                       for c in breached]  # first, in writer order (P9-D_09)
+                      + [{"id": c["id"], "section": c["section"], "text": c["text"],
+                          "reason": "verdict" if c in by_verdict else "cap",
+                          "verdict": verdicts[c["id"]]} for c in cut],
                "block": block}
     p["dossier"].parent.mkdir(parents=True, exist_ok=True)
     p["dossier"].write_text(dump(dossier), encoding="utf-8")
-    print(f"wrote {p['dossier'].relative_to(root).as_posix()} · kept {len(kept)} · cut {len(cut)} "
-          f"(verdict {len(by_verdict)}, cap {len(capped)}) · block {len(block.split())} words")
+    print(f"wrote {p['dossier'].relative_to(root).as_posix()} · kept {len(kept)} · cut "
+          f"{len(breached) + len(cut)} (breach {len(breached)}, verdict {len(by_verdict)}, "
+          f"cap {len(capped)}) · block {len(block.split())} words")
     return p["dossier"]
 
 
@@ -706,7 +727,7 @@ def selftest() -> int:
             fn()
         except DossierError as error:
             return needle in str(error), str(error).splitlines()[0][:150] + (
-                (" | " + next(l.strip() for l in str(error).splitlines() if needle in l)[:110])
+                (" | " + next((l.strip() for l in str(error).splitlines() if needle in l), "")[:110])
                 if needle.startswith("rule") else "")
         return False, "not refused"
 
@@ -850,9 +871,33 @@ def selftest() -> int:
         put_claims(_toy_claims())
         mutated(lambda c: c[0].update(text="You " + " ".join(["weigh"] * 40) + "."), "rule 3",
                 "6 a 41-word claim -> check 3")
+        # P9-D_09: rule 4 cuts the claim, not the whole output; the other rules judge what remains
         breach = "artificial intelligence"
-        mutated(lambda c: c[0].update(text=f"You speak of {breach} as a tool."), "rule 4",
-                f"7 a claim carrying a breach term ({breach!r}) -> check 4")
+
+        def breached(claims_data):
+            claims_data["claims"][0]["text"] = f"You speak of {breach} as a tool."
+            return claims_data
+        put_claims(breached(_toy_claims()))
+        buf = io.StringIO()
+        stdout, sys.stdout = sys.stdout, buf
+        try:
+            kept7, cut7 = check(root, TOY, raw)
+            line7 = buf.getvalue().strip()
+            ok = ([c["id"] for c in cut7] == ["C1"] and len(kept7) == 10 and bool(cut7[0]["breach"])
+                  and line7 == f"{TOY}: check passed · 10 claims · breach-cut 1 (C1)")
+            d = f"{line7!r} · surfaces {cut7[0]['breach']}"
+        except DossierError as e:
+            ok, d = False, str(e).replace("\n", " ")[:200]
+        finally:
+            sys.stdout = stdout
+        case(f"7 a claim carrying a breach term ({breach!r}) -> cut by check 4, the rest pass",
+             ok, d)
+        data = breached(_toy_claims())
+        data["claims"] = [c for c in data["claims"] if c["section"] in ("logos", "pathos")]
+        put_claims(data)
+        ok, d = refused(lambda: silent(check, root, TOY, raw), "rule 2")
+        case("7 the cut leaves 5 of 6 claims -> check 2 still refuses the whole output", ok, d)
+        put_claims(_toy_claims())
         mutated(lambda c: c[0].update(text="You argue as Hume does."), "rule 5",
                 "8 a claim naming a roster figure -> check 5")
         mutated(lambda c: c[0].update(text="You argue from experience, as in 1690."), "rule 6",
@@ -914,6 +959,15 @@ def selftest() -> int:
              and not any(s in text for s in SECTIONS)
              and "Locke said so." in text and NAME not in text,
              f"{named} cited; its text unredacted in the packet; order {order}")
+        put_claims(breached(_toy_claims()))
+        try:
+            text = silent(packet, root, TOY, raw).read_text(encoding="utf-8")
+        except DossierError as e:
+            text = f"packet refused: {e}"
+        order = re.findall(r"^## (C\d+)$", text, re.MULTILINE)
+        case("packet: the breach-cut claim (C1) never reaches the verifier; the other 10 do",
+             sorted(order) == sorted(f"C{i}" for i in range(2, 12)) and breach not in text,
+             f"order {order}")
         put_claims(_toy_claims())
         claims = _toy_claims()["claims"]
 
@@ -932,6 +986,24 @@ def selftest() -> int:
         except DossierError as e:
             ok, d = False, str(e)
         case("render: partial and unsupported cut, chunk ids not P-ids, fixed heading", ok)
+        put_claims(breached(_toy_claims()))
+        vb = {c["id"]: v[c["id"]] for c in claims if c["id"] != "C1"}
+        verdicts.write_text(dump(vb), encoding="utf-8")
+        try:
+            silent(render, root, TOY, verdicts, raw)
+            db = read_json(p["dossier"])
+            got = [(c["id"], c["reason"], c["verdict"]) for c in db["cut"]]
+            ok = (got == [("C1", "breach", None), ("C2", "verdict", "partial"),
+                          ("C5", "verdict", "unsupported")]
+                  and bool(db["cut"][0].get("breach")) and db["cut"][0]["text"] not in db["block"]
+                  and breach not in db["block"] and len(db["kept"]) == 8)
+            d = f"cut {got}; C1 breach {db['cut'][0].get('breach')}"
+        except DossierError as e:
+            ok, d = False, str(e).replace("\n", " ")[:200]
+        case("render: the breach-cut claim first in cut (reason 'breach', verdict null, its "
+             "surfaces), not in the block", ok, d)
+        put_claims(_toy_claims())
+        verdicts.write_text(dump(v), encoding="utf-8")
         kept = [c for c in claims if v[c["id"]] == "supported"]
         cut = [c for c in claims if v[c["id"]] != "supported"]
         block = render_block(kept)

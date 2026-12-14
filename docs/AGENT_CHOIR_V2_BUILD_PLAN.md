@@ -1152,7 +1152,8 @@ passed a verification round; the stop rule closed each (O73). All twenty-four fi
 trace evidence, runs whose selected four differ by question, is shown by eight live runs on the full roster
 (O74): 16 figures cast, no two casts alike, the near-miss rationales naming each figure's returned passages.
 Phase 9 stays open for the Persona Dossiers, designed (O75); their tooling is built offline (O76) and piloted
-on five figures, all accepted, with the render trimming to the cap (O77); the other nineteen next.
+on five figures, all accepted, with the render trimming to the cap (O77); the other nineteen are written,
+verified and accepted, a breach term now cutting its claim rather than the figure (O78). The dossier A/B next.
 
 **Phase 10 — The deliberation view** (owner, 2026-12-11). *A plan, not a result.* A browser view
 of one run, rendered from its trace by code with no model call, built once the roster of

@@ -3995,6 +3995,48 @@ clones.
       part.
     - *Own voice:* blind verification, sealed; no owner reading.
   - Design record: `claude/dossier-stage1.md` (project).
+- **O78 — Persona Dossiers: the other nineteen, live; a breach term cuts its claim, not the figure.**
+  **RECORDED 2026-12-14.**
+  - **Live:** nineteen `dossier_writer` calls (`gpt-6.2-sol`, effort `high`), one each, none re-run;
+    $1.691. Eighteen passed the eight checks. Mary Wollstonecraft's was refused by rule 4 (no breach
+    term): one claim, P2, carried "deflate", matched by stem to a breach term.
+  - **The breach cut** (design chat, in the cautious direction; built offline in P9-D_09). Rule 4 now
+    removes the offending claim before the other rules are judged; every other rule still refuses the
+    whole output, and counts are taken after the cut, so a cut cannot carry a figure under the
+    six-claim floor unnoticed. A cut claim records `reason: breach`, `verdict: null` and the matched
+    surfaces, comes first in `cut`, and never reaches the verification packet. Wollstonecraft's raw
+    output was kept and re-checked, not re-written: `check passed · 19 claims · breach-cut 1 (P2)`.
+    - *Proof:* selftest 48 of 48; four mutations (whole-output refusal restored; counts before the
+      cut; the cut claim left in the packet; `reason` set to `verdict`) each failed its own cases and
+      was restored by hash. One change outside the brief: the selftest's `refused` helper crashed
+      instead of reporting a FAIL under the first mutation, and was given a default. All 24 raw writer
+      files kept their hashes.
+    - *The gap, recorded and not changed:* P2 uses "deflate" in its ordinary sense (ridicule lowering
+      pretension). A stem match cannot tell the senses apart, as with O49's name stems; the claim stays
+      cut.
+  - **Blind verification (Claude),** sealed before the owner read: 340 claims, all supported. Seal
+    `f85a7d24e5d5423608bb139e0e84dd67ef65c453d408f64e1b8f329b6546c13b`, salt
+    `4bac5f67e885d9c243a00d12b0df9db5`, over the nineteen verdict files concatenated in figure-id
+    order. One reader. Confucius and Sun Tzu, the two not writing in their own voice, had no partials,
+    unlike Plato and Shakespeare in the pilot.
+  - **Render:** all nineteen written, none refused; 488 to 600 words. Eleven claims cut by the cap
+    (Nietzsche three; Smith, Aristotle, Franklin, Jung, Confucius, Hume, Descartes, James one each),
+    one by breach, none by verdict. The design chat re-derived every cap cut from the trim rule: all
+    match; three were decided by the last tie-break (Confucius, James, Nietzsche's first).
+  - **The owner's reading** (classes as O77), on Claude's recommendations:
+    - *Not own voice:* Confucius and Sun Tzu accepted as rendered.
+    - *Mediated-only claims:* Franklin P1, Hume P4, Nietzsche T2, Machiavelli E3, James T2 kept; each
+      describes the author through how the work is made. Marx had none.
+    - *Confucius's framing:* every claim reads "you show/let/have the Master …", which makes the figure
+      the compiler of his own sayings. Kept; the A/B watches for Confucius speaking of "the Master" in
+      the third person, and his dossier is dropped on that evidence. *Rejected:* rewriting claims (the
+      render is a fixed template with no rewriting).
+  - **Recorded, not changed:** claim ids follow no one scheme (`L1`, `logos-1`, `PTH1`, `PA1`); the
+    check does not constrain them and they never reach a prompt. The runnable command form is
+    `python -m scripts.dossier`.
+  - All twenty-four dossiers are written and accepted. Next: the A/B, with the dossier slot in the
+    figure stand-in and a dossier-echo measure fixed before the runs.
+  - Design record: `claude/dossier-stage1.md` (project).
 
 ---
 
