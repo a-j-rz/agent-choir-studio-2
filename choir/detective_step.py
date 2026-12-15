@@ -28,7 +28,7 @@ from typing import Any
 
 from choir import convergence
 from choir.detective import build_report, events_prefix, serialise
-from choir.detective_input import compile_detective_input
+from choir.detective_input import compile_detective_input, insufficient_turns
 from choir.detective_model import run_model_pass, with_comparison
 from core.trace import RunTrace
 from retrieval import vectors
@@ -58,7 +58,7 @@ async def detective_step(trace: RunTrace) -> dict[str, Any]:
         trace.emit("detective_input", ROLE, {"file": name, "sha256": sha,
                                              "events_upto_seq": upto_seq})
         try:
-            section = await run_model_pass(trace, data)
+            section = await run_model_pass(trace, data, insufficient_turns(run_dir, upto_seq))
             section = with_comparison(section, json.loads(data), run_dir)
         except Exception as error:  # run_model_pass records model failures; this is anything else
             section = {"status": "failed", "input_sha256": sha, "error": repr(error)}

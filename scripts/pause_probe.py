@@ -39,7 +39,8 @@ from choir.deliberation import VIEW_QUESTION, deliberation_run
 from core import pause
 from core.config import PauseConfig
 from core.runner import relay
-from core.trace import TRACES_DIR
+from scripts import offline_traces
+from scripts.offline_traces import run_folder
 
 QUESTION = "Should I take the job?"
 CLARIFYING = "How old are you, and what is the job's salary and location?"
@@ -101,7 +102,7 @@ async def run(triages, scores=(HUB,), answers=None, interactive=True, on_pause=N
                                   answers[event.payload["kind"]], via="terminal")
     except Exception as exc:
         error = repr(exc)
-    run_dir = TRACES_DIR / events[0].run_id
+    run_dir = run_folder(events[0].run_id)
     summary = json.loads((run_dir / "summary.json").read_text())
     return events, error, run_dir, summary
 
@@ -415,7 +416,7 @@ async def offline() -> int:
                  [f"after case {label}: {runs}" for label, runs in left]))
     for label, run_dir, misses in rows:
         print(f"{'PASS' if not misses else 'FAIL'}  {label:<56} "
-              + (f"traces/{run_dir.name}" if run_dir else
+              + (run_dir.name if run_dir else
                  f"{len(REGISTRY)} checks" if label.startswith("9 ") else "-"))
         for miss in misses:
             print(f"      {miss}")
@@ -427,5 +428,5 @@ async def offline() -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.parse_args()
-    sys.exit(asyncio.run(offline()))
+    offline_traces.add_keep(parser)
+    sys.exit(offline_traces.offline(offline, parser.parse_args().keep))

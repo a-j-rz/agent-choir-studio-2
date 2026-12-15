@@ -58,6 +58,7 @@ from choir.scorecard import RULES_VERSION, build_scorecard, claims_status, measu
 from core.trace import TRACES_DIR
 from host.records import ChoirInput, HostDecisionRecord
 import scripts.choir_probe as probe
+from scripts import offline_traces
 from scripts.skip import Skip, check_tally, closing, tally, verdict  # 8a: case 12's history
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -472,7 +473,7 @@ def case_9():
         check(got == cls and (why is None and reason is None or why and why in (reason or "")),
               f"{label}: {got} {reason!r}", misses)
 
-    # `declared` as check_detective_output derives it: from a turn's insufficiency fields.
+    # `declared` as check_detective_output derives it: from the turns' status, given beside the doc.
     doc = {"facts": {"view_text": "v", "fact_ids": ids}, "answer": {"answer": "a claim of the "
                                                                     "answer here"},
            "figures": [{"figure_id": f, "passages_opened": [], "explanations": []}
@@ -483,7 +484,7 @@ def case_9():
                       "said": {"position": "p", "looked_for": "x", "not_found": "y"}}]}
     out = SimpleOut([item(PLATO, status="declared"), item(MARCUS, status="declared"),
                      item(MARCUS, facts_=["F1"])])
-    classes = [x["class"] for x in check_detective_output(out, doc)["ledger"]]
+    classes = [x["class"] for x in check_detective_output(out, doc, {(PLATO, 1)})["ledger"]]
     check(classes == ["declared", "inconsistent", "traced"], f"from a doc: {classes}", misses)
     check(reached == {"traced", "declared", "unsupported", "pack_only", "untraced",
                       "inconsistent"}, f"reached {reached}", misses)
@@ -773,5 +774,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
     parser.add_argument("--only", type=int, nargs="*")
+    offline_traces.add_keep(parser)
     args = parser.parse_args()
-    sys.exit(asyncio.run(offline(set(args.only or []))))
+    sys.exit(offline_traces.offline(lambda: offline(set(args.only or [])), args.keep))

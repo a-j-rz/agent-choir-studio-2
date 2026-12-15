@@ -38,7 +38,9 @@ import host.run as host_run_mod
 from choir.deliberation import deliberation_run
 from core.config import CALLS, EMBEDDING
 from core.runner import relay
-from core.trace import TRACES_DIR, RunTrace
+from core.trace import RunTrace
+from scripts import offline_traces
+from scripts.offline_traces import run_folder
 from epistemic import horizon
 from host.cast import load_roster
 from retrieval import bm25, hybrid, vectors
@@ -373,6 +375,11 @@ class FakeRaw:
         return SimpleNamespace(usage=usage(self._request), output_text="".join(texts))
 
 
+# 10d: a figure's real message (run d5ec, round 2): grounded, and says what its texts do not settle.
+GROUNDED = json.loads((Path(__file__).resolve().parent / "fixtures"
+                       / "grounded_with_insufficiency.json").read_text(encoding="utf-8"))
+
+
 def figure_script(name, fid, trip):
     """The canned turn for one figure: trip 1 searches, trip 2 opens and asks the Oracle,
     trip 3 answers. Variants change the answer or skip steps."""
@@ -401,8 +408,7 @@ def figure_script(name, fid, trip):
     if name == "invalid":
         return [message("this is not a contribution")]
     if name == "grounded_with_insufficiency":
-        return [message(contribution("grounded", cited=[first], insufficiency={
-            "looked_for": "x", "not_found": "y"}))]
+        return [message({k: GROUNDED[k] for k in contribution()})]
     if name == "insufficient_null":
         return [message(contribution("insufficient_corpus_basis", cited=[]))]
     return [message(contribution("grounded", cited=[first]))]
@@ -651,7 +657,7 @@ async def run_case(scenario, on_event=None, configure=None):
                 break
     except Exception as exc:
         error = repr(exc)
-    run_dir = TRACES_DIR / events[0].run_id
+    run_dir = run_folder(events[0].run_id)
     for _ in range(50):  # an aborted run's summary is written by its own finally
         if (run_dir / "summary.json").exists():
             break
@@ -782,7 +788,9 @@ async def case_3():
     misses = []
     retries = [e for e in events if e.type == "round_trip_retry"]
     check(len(retries) == 1 and retries[0].figure == "plato", f"retries {retries}", misses)
-    check(retries and retries[0].payload["wait_source"] == "retry_after", "wait source", misses)
+    # 10d: a Retry-After of 0 is shorter than the first step, so the step is used
+    check(retries and (retries[0].payload["wait_source"], retries[0].payload["wait_s"])
+          == ("config", CALLS.busy_retry_waits_s[0]), f"wait {retries}", misses)
     check(not [e for e in events if e.type == "round_trip_failed"], "a round_trip_failed", misses)
     check(outcomes(run_dir) == {f: "contributed" for f in CAST}, f"{outcomes(run_dir)}", misses)
     check("degraded" not in summary["annotations"], "degraded", misses)
@@ -836,13 +844,36 @@ async def case_6():
 
 
 async def case_7():
-    misses, dirs = [], []
-    for variant in ("grounded_with_insufficiency", "insufficient_null"):
-        events, error, run_dir, summary = await run_case(Scenario(figure={"plato": variant}))
-        dirs.append(run_dir.name)
-        check(failed_class(events, "plato") == "contribution_invalid",
-              f"{variant}: plato {failed_class(events, 'plato')}, outcomes {outcomes(run_dir)}",
-              misses)
+    """Insufficient with nothing missing fails; grounded that says what is missing counts (10d):
+    the one flag, on the event, in the baseline, in the Editor input and the Detective's signals,
+    and on nobody else's."""
+    misses, dirs, flag = [], [], "insufficiency_beside_grounded"
+    events, error, run_dir, summary = await run_case(Scenario(figure={"plato": "insufficient_null"}))
+    dirs.append(run_dir.name)
+    check(failed_class(events, "plato") == "contribution_invalid",
+          f"insufficient_null: plato {failed_class(events, 'plato')}, outcomes {outcomes(run_dir)}",
+          misses)
+    events, error, run_dir, summary = await run_case(
+        Scenario(figure={"plato": "grounded_with_insufficiency"}))
+    dirs.append(run_dir.name)
+    check(summary["status"] == "complete" and "degraded" not in summary["annotations"]
+          and outcomes(run_dir) == {f: "contributed" for f in CAST},
+          f"grounded: {summary['status']} {outcomes(run_dir)} {error}", misses)
+    flags = {e.figure: e.payload.get(flag) for e in events if e.type == "citation_check"}
+    check(flags == {f: f == "plato" for f in CAST}, f"citation_check {flags}", misses)
+    stored = next((e.payload["contribution"] for e in events
+                   if e.type == "contribution" and e.figure == "plato"), {})
+    check(stored.get("status") == "grounded" and stored.get("insufficiency")
+          == GROUNDED["insufficiency"], f"stored {stored}", misses)
+    editor_input = json.loads((run_dir / "editor_input.json").read_text())
+    for where, figures in (("baseline", baseline(run_dir)["figures"]),
+                           ("Editor input", editor_input["figures"])):
+        got = {f["figure_id"]: f["check_flags"].get(flag) for f in figures}
+        check(got == {f: True if f == "plato" else None for f in CAST}, f"{where} {got}", misses)
+    report = json.loads((run_dir / "detective.json").read_text())
+    got = {f: turns[0]["signals"].get(flag) for f, turns in report["figures"].items()}
+    check(got == {f: True if f == "plato" else None for f in CAST}
+          and report["run_level"]["signals"].get(flag) == 1, f"Detective {got}", misses)
     return " · ".join(dirs), misses
 
 
@@ -1890,7 +1921,7 @@ async def offline() -> int:
         r4 = await run("4  two transient errors → degraded", case_4())
         await run("5  insufficient_quota: final, no retry", case_5())
         await run("6  invalid contribution, never retried", case_6())
-        await run("7  schema 2 contradictions rejected", case_7())
+        await run("7  insufficient needs a reason; grounded may give one", case_7())
         await run("8  check flags", case_8())
         r9 = await run("9  two failures → hard fail", case_9())
         runs = {k: v for k, v in (("clean", r1), ("degraded", r4), ("hard_fail", r9)) if v}
@@ -1946,7 +1977,7 @@ async def offline() -> int:
 
     print("\n######## CHOIR PROBE (offline: 0 live calls, no embedding model)")
     for label, where, misses in rows:
-        loc = where if isinstance(where, str) else (f"traces/{where.name}" if where else "-")
+        loc = where if isinstance(where, str) else (where.name if where else "-")
         print(f"{'PASS' if not misses else 'FAIL'}  {label:<48} {loc}"
               + (f"\n      {misses}" if misses else ""))
     ok = all(not m for _, _, m in rows)
@@ -1957,5 +1988,5 @@ async def offline() -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.parse_args()
-    sys.exit(asyncio.run(offline()))
+    offline_traces.add_keep(parser)
+    sys.exit(offline_traces.offline(offline, parser.parse_args().keep))

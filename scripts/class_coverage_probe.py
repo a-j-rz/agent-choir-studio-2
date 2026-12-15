@@ -31,8 +31,10 @@ from core.llm import LLMResult
 from core.runner import relay
 from epistemic import horizon
 from scripts import horizon_coverage_probe as hcp
+from scripts import offline_traces
 from scripts.generate_class_questions import CLASS_LETTERS, CLASSES_DIR
 from scripts.generate_register_questions import REGISTERS_DIR, SPLIT, STRATUM_IDS
+from scripts.offline_traces import run_folder
 
 EXTRACT_YEAR = -500
 MAX_CALLS = 114  # 19 classes × 3 questions × (answer + extraction)
@@ -331,7 +333,7 @@ def register_cases(lineages):
             events = asyncio.run(run(items, lineages, out=lambda _: None))
         finally:
             hcp.call_model = original
-        trace_dir = horizon.HORIZONS_DIR.parent / "traces" / events[-1].run_id
+        trace_dir = run_folder(events[-1].run_id)
         out_path = root / "round2_results.json"
         from_trace(trace_dir, lineages, out=lambda _: None, results_path=out_path)
         data = json.loads(out_path.read_text(encoding="utf-8")) if out_path.is_file() else {}
@@ -443,7 +445,7 @@ def selftest():
               and all(s["role"] == "builder" for s in seen))
         failures += _case("(e) scripted run: 2 questions, 4 scripted calls, statuses as expected",
                           ok, f"{len(seen)} calls, {report and report['counts']}")
-        trace_dir = horizon.HORIZONS_DIR.parent / "traces" / events[-1].run_id
+        trace_dir = run_folder(events[-1].run_id)
         again = from_trace(trace_dir, lineages, out=lambda _: None)
         failures += _case("(f) --from-trace re-classifies the run identically, 0 calls",
                           again is not None and again["by_class"] == report["by_class"]
@@ -480,7 +482,7 @@ def selftest():
         except hcp.ProbeStopped as error:
             failures += _case("(h) a class with no questions file is refused", True, str(error))
     failures += register_cases(lineages)
-    print(f"\ntrace (scripted): traces/{events[-1].run_id}")
+    print(f"\ntrace (scripted): {events[-1].run_id}")
     print("SELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
 
@@ -498,9 +500,10 @@ if __name__ == "__main__":
     parser.add_argument("--results", type=Path, metavar="PATH",
                         help="with --from-trace: write the results JSON (no answer texts)")
     parser.add_argument("--selftest", action="store_true")
+    offline_traces.add_keep(parser)
     args = parser.parse_args()
     if args.selftest:
-        sys.exit(selftest())
+        sys.exit(offline_traces.offline(selftest, args.keep))
     if args.results and not args.from_trace:
         parser.error("--results needs --from-trace")
     if args.from_trace:

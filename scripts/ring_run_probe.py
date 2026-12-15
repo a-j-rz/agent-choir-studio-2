@@ -57,6 +57,10 @@ The Host scores token-ring (governing total 5) unless a case runs hub-and-spoke.
 6e: nothing is silently relabelled (Decisions L2)
    24  the Editor input's registry outcomes: a question or a challenge the registry neither
        registered nor noticed raises, naming the object; registered and noticed ones do not
+
+10d: a grounded turn may say what its texts do not settle
+   25  a figure's real message (d5ec, round 2) in rounds 1 and 2: stored as written, the flag, one
+       notice, the vote `other`; the ring goes on with four figures
 """
 
 import argparse
@@ -82,7 +86,7 @@ from choir.figure_turn import view_sha256
 from choir.reconcile import figure_text
 from choir.ring import said_text, seat_order
 from core.runner import relay
-from scripts import editor_replay, show_ring
+from scripts import editor_replay, offline_traces, show_ring
 
 CAST = probe.CAST  # marcus_aurelius, plato, frederick_douglass, charles_darwin: A, B, C, D
 A, B, C, D = CAST
@@ -953,6 +957,29 @@ async def case_24():
     return "-", misses
 
 
+async def case_25():
+    mill = probe.GROUNDED
+    first = [[probe.message({k: mill[k] for k in probe.contribution()})]]
+    events, error, run_dir, summary = await run({(2, B): [[probe.message(mill)]]}, {B: first})
+    misses, flag = [], "insufficiency_beside_grounded"
+    check(summary["status"] == "complete" and "degraded" not in summary["annotations"]
+          and not of(events, "figure_failed"), f"{summary['status']} {error}", misses)
+    check(len(of(events, "ring_turn", rnd=2)) == 4 and len(of(events, "ring_turn", rnd=3)) == 4,
+          "not four figures in rounds 2 and 3", misses)
+    said = [e.payload["turn"] for e in of(events, "ring_turn", B, 2)]
+    check(said == [{"schema_version": 4, **mill}], f"stored {said}", misses)
+    got = [(e.payload["kind"], e.payload["reason"]) for e in of(events, "ring_notice", B, 2)]
+    check(got == [("declaration_inconsistent", "insufficiency is given only when the status is "
+                   "insufficient_corpus_basis (status grounded)")], f"notices {got}", misses)
+    votes = stops(events)[2]["votes"]
+    check(votes[B] == "other" and stops(events)[2]["decision"] == "continue", f"{votes}", misses)
+    flags = {(e.figure, e.round) for e in of(events, "citation_check") if e.payload.get(flag)}
+    check(flags == {(B, None), (B, 2)}, f"flagged {flags}", misses)
+    report = json.loads((run_dir / "detective.json").read_text())
+    check(report["run_level"]["signals"].get(flag) == 2, "the Detective's signals", misses)
+    return run_dir, misses
+
+
 CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("2  what a seat sees (and never sees)", case_2),
          ("3  consulted_oracle from the record, not the text", case_3),
@@ -976,7 +1003,8 @@ CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("21 token-ring ends with a valid ring Editor", case_21),
          ("22 editor_replay on a ring input", case_22),
          ("23 inconsistent declaration: registered, not failed", case_23),
-         ("24 an object neither registered nor noticed raises", case_24)]
+         ("24 an object neither registered nor noticed raises", case_24),
+         ("25 the d5ec turn, rounds 1 and 2: counted, flagged", case_25)]
 
 
 async def offline() -> int:
@@ -995,7 +1023,7 @@ async def offline() -> int:
         llm._client = saved_client
         restore()
     for label, where, misses in rows:
-        shown = f"traces/{where.name}" if hasattr(where, "name") else (where or "-")
+        shown = where.name if hasattr(where, "name") else (where or "-")
         print(f"{'PASS' if not misses else 'FAIL'}  {label:<54} {shown}")
         for miss in misses:
             print(f"      {miss}")
@@ -1007,5 +1035,5 @@ async def offline() -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.parse_args()
-    sys.exit(asyncio.run(offline()))
+    offline_traces.add_keep(parser)
+    sys.exit(offline_traces.offline(offline, parser.parse_args().keep))

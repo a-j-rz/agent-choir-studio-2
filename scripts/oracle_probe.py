@@ -22,7 +22,8 @@ import time
 import choir.oracle as oracle
 from core.events import Event
 from core.runner import relay
-from core.trace import TRACES_DIR
+from scripts import offline_traces
+from scripts.offline_traces import run_folder
 
 FIGURE = "marcus_aurelius"
 COST_CAP_USD = 0.01
@@ -178,8 +179,8 @@ async def main(offline=False):
         print(f"RUN FAILED: {error!r}")
     if not events:
         return 1
-    run_dir = TRACES_DIR / events[-1].run_id
-    print(f"\ntrace: traces/{events[-1].run_id}")
+    run_dir = run_folder(events[-1].run_id)
+    print(f"\ntrace: {events[-1].run_id}" if offline else f"\ntrace: traces/{events[-1].run_id}")
     print(report(run_dir))
     return 0 if events[-1].type == "run_complete" else 1
 
@@ -188,4 +189,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true")
-    sys.exit(asyncio.run(main(parser.parse_args().offline)))
+    offline_traces.add_keep(parser)
+    args = parser.parse_args()
+    sys.exit(offline_traces.offline(lambda: main(offline=True), args.keep) if args.offline
+             else asyncio.run(main()))

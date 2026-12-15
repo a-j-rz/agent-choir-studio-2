@@ -4,8 +4,11 @@ The model writes JSON against TEXT_FORMAT; we validate it into Contribution, whi
 schema_version itself (the model is never asked to echo a constant). Parsing never repairs
 and never guesses: exactly one message item must validate, or the turn fails.
 
-Schema 2 (Decisions J10, K9): `insufficiency` says what was looked for and not found. It is
-present exactly when the status is insufficient_corpus_basis; a contradiction fails parsing.
+Schema 2 (Decisions J10, K9): `insufficiency` says what was looked for and not found. A status of
+insufficient_corpus_basis without it fails parsing. From 10d a grounded turn may carry it: the
+figure says what its texts do not settle. That is stored as written and flagged
+(insufficiency_beside_grounded), never a failure. `status` alone decides; the field's presence
+never stands for it.
 
 Schema 3 (7b.2): `fact_citations`, after `citations`: each supplied fact the answer relies on, by
 its id (F1, …), and what it supports. Required, may be empty. Which ids are real is recorded by
@@ -56,15 +59,12 @@ class Contribution(BaseModel):
     citations: list[Citation]
     fact_citations: list[FactCitation]  # 7b.2: supplied facts relied on; may be empty
     extrapolation: list[str]  # reasoning beyond what the opened passages say; may be empty
-    insufficiency: Insufficiency | None  # present exactly when status is insufficient_corpus_basis
+    insufficiency: Insufficiency | None  # required when status is insufficient_corpus_basis
 
     @model_validator(mode="after")
-    def _insufficiency_iff_insufficient(self):
-        insufficient = self.status == "insufficient_corpus_basis"
-        if insufficient and self.insufficiency is None:
+    def _insufficient_says_why(self):
+        if self.status == "insufficient_corpus_basis" and self.insufficiency is None:
             raise ValueError("insufficient_corpus_basis requires insufficiency")
-        if not insufficient and self.insufficiency is not None:
-            raise ValueError(f"insufficiency must be null when status is {self.status}")
         return self
 
 

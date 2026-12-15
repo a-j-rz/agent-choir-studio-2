@@ -47,7 +47,7 @@ from types import SimpleNamespace
 from choir import detective as det
 from choir import detective_model as dm
 from choir.detective_input import (ROOT, ForbiddenKey, build_detective_input, check_forbidden,
-                                   compile_detective_input)
+                                   compile_detective_input, insufficient_turns)
 from choir.plants import PlantRefused, apply_plant, score
 from core.trace import RunTrace
 from scripts import detective_plants
@@ -181,10 +181,10 @@ def scripted(output: dict | None = None, error: Exception | None = None):
     return call
 
 
-def run_pass(root: Path, data: bytes, call) -> dict:
+def run_pass(root: Path, data: bytes, call, insufficient=frozenset()) -> dict:
     trace = RunTrace(root=root / "calls")
     try:
-        return asyncio.run(dm.run_model_pass(trace, data, call=call))
+        return asyncio.run(dm.run_model_pass(trace, data, insufficient, call=call))
     finally:
         trace.finish("complete")
 
@@ -465,11 +465,11 @@ def offline() -> int:
             trace = RunTrace(root=out20)
             try:
                 live[it["name"]] = asyncio.run(dm.run_model_pass(trace, it["data"],
-                                                                 call=scripted(scripted_out)))
+                                                                 it["insufficient"], call=scripted(scripted_out)))
             finally:
                 trace.finish("complete")
         # 7b.2: items carry a group, as main tags them; this pre-7b.2 manifest reads by kind
-        again = detective_plants.tag(detective_plants.load_inputs(man, out20),
+        again = detective_plants.tag(detective_plants.load_inputs(man, out20, root),
                                      detective_plants.plant_groups(man, legacy=True))
         detective_plants.rescore(again, out20)
         strip = lambda s: {k: v for k, v in s.items() if k != "usage"}
@@ -478,6 +478,27 @@ def offline() -> int:
              and json.loads(detective_plants.results(again))["items"][0]["score"]["caught"]
              is False,
              str([(i["name"], i["section"]["status"]) for i in again]))
+
+        # 21 (10d): `declared` is the turn's status, never the presence of the fields
+        both = build(root, "both")
+        said_so = {"looked_for": "a rule for pensions", "not_found": "any such rule"}
+        lines = [json.loads(x) for x in (both / "events.jsonl").read_text().splitlines()]
+        for e in lines:
+            if e["type"] == "contribution" and e["figure"] in ("plato", "charles_darwin"):
+                e["payload"]["contribution"]["insufficiency"] = said_so
+                if e["figure"] == "charles_darwin":
+                    e["payload"]["contribution"]["status"] = "insufficient_corpus_basis"
+        (both / "events.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines))
+        bdata, which = compile_detective_input(both), insufficient_turns(both)
+        told = [item("Plato ties order in the soul to reason.", fid, status="declared")
+                for fid in ("plato", "charles_darwin")]
+        sec = run_pass(root, bdata, scripted(output(ledger=told)), which)
+        fields = [t["figure_id"] for t in json.loads(bdata)["turns"] if "looked_for" in t["said"]]
+        case("21 declared: a grounded turn's fields do not make it so; a status does",
+             which == {("charles_darwin", 1)} and fields == ["plato", "charles_darwin"]
+             and [x["class"] for x in sec["ledger"]] == ["inconsistent", "declared"]
+             and b"insufficient_corpus_basis" not in bdata,
+             f"{which} {fields} {[(x['class'], x['inconsistent_reason']) for x in sec['ledger']]}")
 
     for label, ok, detail in rows:
         print(f"{'PASS' if ok else 'FAIL'}  {label}")

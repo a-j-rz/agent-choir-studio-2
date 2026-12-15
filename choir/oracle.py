@@ -17,7 +17,7 @@ Under token-ring (Decisions L4) the binding also takes the cast, and redacts eve
 name, not only the asker's; and it is seeded with the figure's own earlier answered requests, so
 `repeat_of` reaches across rounds and numbering continues.
 A technical failure returns an error to the figure and never fails the figure (Topology §14).
-The request gets the same one logged retry as every role (core.llm; Decisions K9): the former
+The request gets the same logged retries as every role (core.llm; Decisions K9): the former
 "no retry" was in fact two silent SDK retries.
 """
 

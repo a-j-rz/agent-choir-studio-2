@@ -5,10 +5,12 @@ request/response to raw/, then emits a `round_trip` event naming that file; per 
 emits a `tool_result` event. It never stops silently: the loop ends either `answered` or with a
 `round_trip_cap_reached` event.
 
-Retry (Topology & Steering §14; Decisions K9): a request that fails with a transient error is
-retried once, logged as `round_trip_retry`; a second failure, or any final error, is logged as
-`round_trip_failed` and raised. The retry wraps only the request: once a response has arrived,
-nothing is retried.
+Retry (Topology & Steering §14; Decisions K9, amended in 10d): a request the server turned away
+because it is busy (5xx, or a 429 other than insufficient_quota) is retried up to three times, after
+the waits in config; a timeout or a connection error once. Each error is judged by its own kind, and
+no request is sent more than four times. Every retry is logged as `round_trip_retry`, before its
+wait; the last failure, or any final error, as `round_trip_failed`, and raised. The retry wraps only
+the request: once a response has arrived, nothing is retried.
 
 Budget (8b, D1): the run's spend (est_cost_usd of every round trip, and the Researcher's searches)
 is counted on the trace, and checked before every request, its retry included: at or over the run's
@@ -56,7 +58,7 @@ def get_client() -> AsyncOpenAI:
     if _client is None:
         load_dotenv()  # does not override variables already set in the environment
         # max_retries=0: the SDK's own retries would be invisible to the trace (§14: every retry
-        # logged). call_model does the one retry itself, and says so.
+        # logged). call_model does every retry itself, and says so.
         client = AsyncOpenAI(max_retries=0, timeout=CALLS.timeout_s)
         client.responses  # the SDK loads this resource lazily, and synchronously: do it now
         _client = client
@@ -64,7 +66,7 @@ def get_client() -> AsyncOpenAI:
 
 
 class TransientExhausted(Exception):
-    """A transient error on the request and again on its one retry."""
+    """A transient error on the request, and again until its retries were used up."""
 
 
 class BudgetExhausted(Exception):
@@ -125,13 +127,19 @@ def add_spend(trace, usd: float) -> None:
         adder(usd)
 
 
-def _is_transient(error: Exception) -> bool:
-    """Connection errors (timeouts included), 5xx, and 429s other than the spend cap."""
-    if isinstance(error, (openai.APIConnectionError, openai.InternalServerError)):
-        return True
-    if isinstance(error, openai.RateLimitError):
-        return error.code != "insufficient_quota"
-    return False
+# Before each retry. A name of its own so an offline probe can wait for nothing (or briefly) while
+# the trace still records the wait it would have made: scripts.offline_traces sets it.
+pause_for = asyncio.sleep
+
+
+def _retry_rule(error: Exception) -> tuple[str, tuple[float, ...]]:
+    """(kind, the wait before each retry that kind is given): none for a final error."""
+    if isinstance(error, openai.APIConnectionError):  # timeouts included
+        return "connection", (CALLS.retry_wait_s,)
+    if isinstance(error, openai.InternalServerError) or (
+            isinstance(error, openai.RateLimitError) and error.code != "insufficient_quota"):
+        return "busy", CALLS.busy_retry_waits_s
+    return "final", ()
 
 
 def _error_detail(error: Exception) -> dict[str, Any]:
@@ -140,34 +148,41 @@ def _error_detail(error: Exception) -> dict[str, Any]:
             "code": getattr(error, "code", None)}
 
 
-def _retry_wait(error: Exception) -> tuple[float, str]:
-    """Seconds before the retry: Retry-After if the error carries one (capped), else config."""
+def _retry_wait(error: Exception, step: float) -> tuple[float, str]:
+    """Seconds before this retry: its step from config, or a longer Retry-After, capped."""
     response = getattr(error, "response", None)
     header = response.headers.get("retry-after") if response is not None else None
-    if header is not None:
-        try:
-            return min(max(float(header), 0.0), CALLS.max_retry_wait_s), "retry_after"
-        except ValueError:
-            pass
-    return CALLS.retry_wait_s, "config"
+    try:
+        asked = float(header) if header is not None else 0.0
+    except ValueError:  # a date: not read
+        asked = 0.0
+    if asked > step:
+        return min(asked, CALLS.max_retry_wait_s), "retry_after"
+    return step, "config"
 
 
 async def _create(client, request: dict[str, Any], trace: RunTrace, role: str, trip: int,
                   timeout: float):
-    """The request, with one logged retry on a transient error. Raises after logging.
+    """The request, with its logged retries on a transient error. Raises after logging.
     `timeout` is the client's per-request option (the role's, Decisions L5(4)): not part of the
     request body, so raw/ records it on the round_trip event instead."""
-    for attempt in (1, 2):
-        check_budget(trace, role)  # 8b (D1): before every request, the retry included
+    most = len(CALLS.busy_retry_waits_s)  # retries of one request, whatever mix of errors it meets
+    used = {"connection": 0, "busy": 0, "final": 0}  # retries made after each kind of error
+    for attempt in range(1, most + 2):
+        check_budget(trace, role)  # 8b (D1): before every request, every retry included
         try:
             return await client.responses.with_raw_response.create(**request, timeout=timeout)
         except Exception as error:
-            transient = _is_transient(error)
-            if transient and attempt == 1:
-                wait, source = _retry_wait(error)
+            kind, waits = _retry_rule(error)
+            transient, made = kind != "final", used[kind]
+            if made < len(waits) and attempt <= most:
+                used[kind] += 1
+                wait, source = _retry_wait(error, waits[made])
                 trace.emit("round_trip_retry", role, {
-                    "trip": trip, **_error_detail(error), "wait_s": wait, "wait_source": source})
-                await asyncio.sleep(wait)
+                    "trip": trip, **_error_detail(error), "wait_s": wait, "wait_source": source,
+                    # This retry's number, and the most there can be if this error keeps coming.
+                    "attempt": attempt, "of": min(attempt - 1 + len(waits) - made, most)})
+                await pause_for(wait)
                 continue
             trace.emit("round_trip_failed", role, {
                 "trip": trip, **_error_detail(error), "transient": transient,
@@ -182,7 +197,7 @@ async def _create(client, request: dict[str, Any], trace: RunTrace, role: str, t
                     role=role, figure=detail["figure"], spent_usd=detail["spent_usd"],
                     cap_usd=detail["cap_usd"]) from error
             raise
-    raise AssertionError("unreachable: the second attempt always returns or raises")
+    raise AssertionError("unreachable: the last attempt always returns or raises")
 
 
 class LLMResult(BaseModel):

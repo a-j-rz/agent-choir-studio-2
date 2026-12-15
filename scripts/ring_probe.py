@@ -35,6 +35,7 @@ order. The cast is A, B, C, D, as in Topology & Steering §10.
 
 import argparse
 import json
+from pathlib import Path
 import sys
 
 from pydantic import ValidationError
@@ -46,6 +47,7 @@ from choir.ring import (FAILED, RingRegistry, TurnRecord, anchor_valid, said_fie
 from choir.ring_turn import RingTurn, RingTurnInvalid, parse_ring_turn
 
 CAST = ["A", "B", "C", "D"]
+MILL = Path(__file__).resolve().parent / "fixtures" / "grounded_with_insufficiency.json"
 PASSAGE = "Natural selection acts only by the preservation of profitable variations in each being."
 FORTY_ONE = " ".join(f"word{i}" for i in range(41))
 
@@ -162,7 +164,6 @@ def case_2():
         "a declaration outside the vocabulary": turn_data("A", 2, ("moved_on",)),
         "a required field missing": missing,
         "schema_version from the model": {**clean, "schema_version": 2},
-        "grounded with an insufficiency": {**clean, "insufficiency": insufficiency()},
         "insufficient with no insufficiency": {**turn_data(
             "A", 2, ("insufficient_corpus_basis",), "insufficient_corpus_basis"),
             "insufficiency": None},
@@ -207,6 +208,8 @@ DECLARATION_BREACHES = {
     "no_material_change + a withdrawal": turn_data("B", 2, **WITHDRAW),
     "insufficient declared, status grounded": turn_data(
         "B", 2, ("insufficient_corpus_basis",), "grounded"),
+    "grounded with an insufficiency (10d)": turn_data(
+        "B", 2, ("new_argument",), insufficiency=insufficiency()),
     "status insufficient, not declared": turn_data(
         "B", 2, ("new_argument",), "insufficient_corpus_basis"),
     "changed_position without change_reasons": turn_data("B", 2, ("changed_position",)),
@@ -535,7 +538,8 @@ def case_16():
         else:
             expect(misses, (2, "B") in registry.inconsistent, f"{label}: not marked inconsistent")
             reason = next(n["reason"] for n in notices if n["kind"] == want)
-            expect(misses, "declarations" in reason, f"{label}: reason {reason!r}")
+            about = "insufficiency" if "(10d)" in label else "declarations"  # what was inconsistent
+            expect(misses, about in reason, f"{label}: reason {reason!r}")
         # The turn otherwise counts: its challenge registers; the record is what was written.
         expect(misses, "c2.1.1" in registry.challenges, f"{label}: the challenge did not register")
         expect(misses, registry.turn("B", 2) is turn and turn.model_dump() == RingTurn.model_validate(
@@ -593,6 +597,45 @@ def case_18():
     return misses
 
 
+def case_19():
+    """d5ec round 2: a figure's real message, refused then, counted now (10d)."""
+    misses = []
+    text = MILL.read_text(encoding="utf-8")
+    try:
+        turn, _ = parse_ring_turn([text])
+    except RingTurnInvalid as error:
+        return [f"the d5ec turn did not parse: {error.errors}"]
+    expect(misses, turn.model_dump() == {"schema_version": 4, **json.loads(text)}, "not as written")
+    registry = fresh(1)
+    notices = [n for n in play(registry, 2, {"B": turn}) if n["figure"] == "B"]
+    expect(misses, [(n["kind"], n["ref"], n["reason"]) for n in notices] == [
+        ("declaration_inconsistent", "declarations", "insufficiency is given only when the status "
+         "is insufficient_corpus_basis (status grounded)")], f"notices {notices}")
+    stop = stop_check(registry, 2)
+    expect(misses, stop["votes"]["B"] == "other" and stop["decision"] == "continue",
+           f"{stop['decision']} {stop['votes']}")
+    expect(misses, registry.failed == {}, f"failed {registry.failed}")
+    return misses
+
+
+def case_20():
+    """Two such turns, then four in two rounds running: never a failure, never either stop."""
+    misses = []
+    both = lambda f, r: ring_turn(f, r, insufficiency=insufficiency())
+    registry = fresh(1)
+    play(registry, 2, {"B": both("B", 2), "C": both("C", 2)})
+    stop = stop_check(registry, 2)
+    expect(misses, (stop["decision"], stop["reason"], stop["signals"], stop["failed"])
+           == ("continue", "no_stop_signal", [], {}), f"two of them: {stop}")
+    registry = RingRegistry(CAST)
+    play(registry, 1, default=lambda f, r: contribution(f, insufficiency=insufficiency()))
+    play(registry, 2, default=both)
+    stop = stop_check(registry, 2)
+    expect(misses, (stop["decision"], stop["signals"]) == ("continue", [])
+           and set(stop["votes"].values()) == {"other"}, f"four, twice: {stop}")
+    return misses
+
+
 CASES = [("1  seat order matches §10; every seat once", case_1),
          ("2  structure rejects; declaration rules do not", case_2),
          ("3  anchors: verbatim/variants pass; the rest fail", case_3),
@@ -610,7 +653,9 @@ CASES = [("1  seat order matches §10; every seat once", case_1),
          ("15 target_failed frees the raiser's challenge slot", case_15),
          ("16 declaration breaches → notices; the turn counts", case_16),
          ("17 each vote label; only no_material_change stops", case_17),
-         ("18 the 7310 turn: parses, applies, new material", case_18)]
+         ("18 the 7310 turn: parses, applies, new material", case_18),
+         ("19 the d5ec turn: as written, one notice, votes other", case_19),
+         ("20 grounded with an insufficiency: no failure, no stop", case_20)]
 
 
 def offline() -> int:

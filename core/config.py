@@ -184,19 +184,24 @@ class CallsConfig(BaseModel):
 
     timeout_s: float  # per request, passed to the client explicitly: the default for every role
     role_timeout_s: dict[str, float]  # per-role overrides of timeout_s (Decisions L5(4))
-    retry_wait_s: float  # before the one retry, when the error gives no Retry-After
-    max_retry_wait_s: float  # a Retry-After longer than this is capped
+    retry_wait_s: float  # before the one retry after a timeout or a connection error
+    # 10d: before each retry when the server answers that it is busy (5xx, or a 429 other than
+    # insufficient_quota); as many retries as there are waits.
+    busy_retry_waits_s: tuple[float, ...]
+    max_retry_wait_s: float  # a Retry-After longer than its step is used, capped at this
     # 8b (D1): a run stops (budget_exhausted) once its estimated spend reaches this, model calls
     # and searches counted alike. A run may set its own (run_deliberation --run-cap) on its trace.
     run_cap_usd: float
 
 
-# One logged retry per failed request, for every role (Topology & Steering §14; Decisions K9).
+# Retries, every one logged, for every role (Topology & Steering §14; Decisions K9, amended in 10d):
+# a busy server up to three, so a minute in all; a timeout one, since it has already cost 180 s or 600.
 # The Editor starts at 600 s: 0fe6's took 94.5 s on 12,133 input tokens, and a ring's input is
 # several times that (L5(4)). The Detective reads a whole run in one call: 600 s too (6f.3).
 CALLS = CallsConfig(timeout_s=180, role_timeout_s={"editor": 600, "detective": 600},
                     retry_wait_s=2,
-                    max_retry_wait_s=30,
+                    busy_retry_waits_s=(5, 15, 40),
+                    max_retry_wait_s=60,
                     run_cap_usd=0.20)
 
 
@@ -275,7 +280,7 @@ def config_snapshot() -> dict[str, dict[str, Any]]:
         "embedding": EMBEDDING.model_dump(),
         "retrieval": RETRIEVAL.model_dump(),
         "oracle": ORACLE.model_dump(),
-        "calls": CALLS.model_dump(),
+        "calls": CALLS.model_dump(mode="json"),  # the waits as a list, as a trace holds them
         "pause": PAUSE.model_dump(),
         "normalise": NORMALISE.model_dump(),
         # 8a (Decisions M9): every EXA_* and RESEARCH_* constant, by name, read now (so a patched

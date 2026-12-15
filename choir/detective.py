@@ -57,6 +57,8 @@ LABEL_QUESTION = "the question sent to the Oracle (K22)"
 
 CITATION_SIGNALS = ("cited_not_opened", "cited_unknown_ids", "opened_not_surfaced")
 CITATION_FLAGS = ("declared_without_search", "grounded_without_citations")
+# 10d: reported only when true, so a report written before it rebuilds to the same bytes.
+CITATION_FLAGS_IF_TRUE = ("insufficiency_beside_grounded",)
 TURN_EVENTS = ("figure_bound", "turn_view", "oracle_request", "oracle_bridge",
                "oracle_request_refused", "oracle_failed", "passage_opened", "contribution",
                "ring_turn", "ring_turn_invalid", "citation_check", "horizon_reconciliation",
@@ -332,6 +334,7 @@ def _figure_turn_report(turn, checked, notices) -> dict[str, Any]:
         "horizon_gaps": rec["horizon_gaps"],
         **{k: (check or {}).get(k, []) for k in CITATION_SIGNALS},
         **{k: bool((check or {}).get(k, False)) for k in CITATION_FLAGS},
+        **{k: True for k in CITATION_FLAGS_IF_TRUE if (check or {}).get(k, False)},
     }
     entry["information"] = {"uptake": rec["uptake"],
                             "cited_semantic_only": (check or {}).get("cited_semantic_only", [])}

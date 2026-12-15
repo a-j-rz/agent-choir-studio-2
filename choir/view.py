@@ -60,12 +60,15 @@ RESEARCH_STAGES = ("pre_panel", "intervention")
 # How a research pass ends: its own verdict, or the Host's record that it never reached one.
 RESEARCH_ENDS = {"fact_pack": "done", "research_invalid": "failed", "researcher_failed": "failed",
                  "intervention_failed": "failed"}
+# The roles a model call is made in, as its events name them.
+CALLERS = ("host", "host_intervention", "figure", "oracle", "researcher", "editor", "detective")
 STEP_KINDS = ("host", "arrives", "speaks", *STOPS)
 # What a figure says, as `said` and `citations` name it; a list's index goes beside it.
 FIELDS = ("position", "reasoning", "extrapolation", "insufficiency.looked_for",
           "insufficiency.not_found", "citations", "answer", "question", "challenges")
 CODES = frozenset(("running", *STATUS.values(), *FIGURE_STATES, *ORACLE_OUTCOMES, *EDITOR_STATES,
-                   *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS, *FIELDS, *NOW, *RESEARCH_STAGES))
+                   *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS, *FIELDS, *NOW, *RESEARCH_STAGES,
+                   *CALLERS))
 
 OPENING_TOOLS = ("open_passage", "open_context")
 SAID = ("contribution", "ring_turn")
@@ -116,6 +119,7 @@ def build_view(events: list[dict[str, Any]], names: dict[str, str]) -> dict[str,
     turns = _turns(events, names)
     run, pauses = _run(events), _pauses(events, names)
     return {"run": run, "now": _now(events, run["status"], pauses), "progress": _progress(events),
+            "retrying": _retrying(events, run["status"]),
             "host": _host(events, names), "pauses": pauses,
             "facts": _facts(events), "cast": _cast(events, turns, names), "turns": turns,
             "rounds": _rounds(events), "checks": _checks(events), "editor": _editor(events),
@@ -260,6 +264,26 @@ def _now(events, status, pauses) -> str | None:
         if e["type"] in NOW_MARKS:
             return NOW_MARKS[e["type"]]
     return "triage"  # the first thing every run does
+
+
+def _retrying(events, status) -> list[dict[str, Any]] | None:
+    """Every seat now waiting to send its request again, in the order the waits began, or None. A
+    seat is (role, figure): four figures, or a figure and another's Oracle, can wait at once. The
+    wait is over at the seat's next model event, or when its lane or the run ends. What the error
+    said stays in the trace (N8)."""
+    if status != "running":
+        return None
+    waits: dict[tuple, dict[str, Any]] = {}
+    for e, fid in _with_figure(events):
+        seat, kind, p = (e["role"], fid), e["type"], e["payload"]
+        if kind in ("round_trip", "round_trip_retry", "round_trip_failed", "budget_exhausted"):
+            waits.pop(seat, None)
+        if kind == "round_trip_retry":
+            waits[seat] = {"role": e["role"], "figure_id": fid, "attempt": p.get("attempt"),
+                           "of": p.get("of"), "wait_s": p.get("wait_s")}
+        elif kind in (*LANE_FAILURES, "figure_cancelled"):
+            waits = {s: w for s, w in waits.items() if s[1] != fid or fid is None}
+    return list(waits.values()) or None
 
 
 def _progress(events) -> dict[str, Any]:

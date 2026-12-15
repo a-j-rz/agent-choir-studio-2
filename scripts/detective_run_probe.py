@@ -46,6 +46,7 @@ import core.llm as llm
 import scripts.choir_probe as probe
 from choir import scorecard as sc
 from core.trace import TRACES_DIR
+from scripts import offline_traces
 from scripts import run_deliberation
 from scripts import run_report as rr
 from scripts.skip import Skip, check_tally, closing, tally, verdict  # 8a: case 4's history
@@ -373,7 +374,7 @@ async def offline() -> int:
         restore()
     for label, where, misses in rows:
         shown = (where.reason if isinstance(where, Skip)
-                 else f"traces/{where.name}" if hasattr(where, "name") else "-")
+                 else where.name if hasattr(where, "name") else "-")
         print(f"{verdict(where, misses)}  {label:<64} {shown}")
         for miss in misses:
             print(f"      {miss}")
@@ -388,5 +389,5 @@ async def offline() -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.parse_args()
-    sys.exit(asyncio.run(offline()))
+    offline_traces.add_keep(parser)
+    sys.exit(offline_traces.offline(offline, parser.parse_args().keep))

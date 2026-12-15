@@ -25,6 +25,7 @@ import scripts.choir_probe as cp
 import scripts.dossier_ab as ab
 import scripts.dossier_ab_probe as abp
 import scripts.run_deliberation as rd
+from scripts import offline_traces
 from host.cast import load_roster
 
 CONFUCIUS = "confucius"
@@ -234,7 +235,7 @@ async def offline() -> int:
             os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = saved_terms
     print("\n######## DOSSIER ADOPT PROBE (offline: 0 live calls, no embedding model)")
     for label, where, misses in rows:
-        loc = where if isinstance(where, str) else (f"traces/{where.name}" if where else "-")
+        loc = where if isinstance(where, str) else (where.name if where else "-")
         print(f"{'PASS' if not misses else 'FAIL'}  {label:<60} {loc}"
               + (f"\n      {misses}" if misses else ""))
     ok = all(not m for _, _, m in rows)
@@ -245,5 +246,5 @@ async def offline() -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.parse_args()
-    sys.exit(asyncio.run(offline()))
+    offline_traces.add_keep(parser)
+    sys.exit(offline_traces.offline(offline, parser.parse_args().keep))

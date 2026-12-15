@@ -29,7 +29,8 @@ import scripts.run_deliberation as rd
 from choir import oracle
 from core.runner import relay
 from choir.scorecard import build_scorecard
-from core.trace import TRACES_DIR
+from scripts import offline_traces
+from scripts.offline_traces import run_folder
 from host.cast import load_roster
 from host.records import FactPackForChoir, question_message
 
@@ -203,7 +204,7 @@ async def run_body(body, note):
                 await rd.scripted_pause(event, "probe clarify")
     except Exception as exc:
         error = repr(exc)
-    return events, error, TRACES_DIR / events[0].run_id
+    return events, error, run_folder(events[0].run_id)
 
 
 def roles(events, role):
@@ -308,7 +309,7 @@ async def case_replay_host_events():
     """B: the replay re-emits every Host event of the source but round_trip, in order, payloads
     unchanged; its scorecard's Steering and cast equal the source's."""
     misses = []
-    source = TRACES_DIR / HOST_ONLY.get("run_id", "-")
+    source = run_folder(HOST_ONLY.get("run_id", "-"))
     if not source.is_dir() or not REPLAYS:
         return None, ["no host-only run or no replay"]
     want = host_events(source)
@@ -335,7 +336,7 @@ async def case_replay_host_events():
 def synthetic(source_dir: Path, edit) -> str:
     """A copy of a run folder under a new run id, its events edited."""
     new_id = source_dir.name[:-4] + "ffff"
-    target = TRACES_DIR / new_id
+    target = offline_traces.root() / new_id
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(source_dir, target)
@@ -365,7 +366,7 @@ async def case_replay_refusals():
     full, _, full_dir, _ = await cp.run_case(cp.Scenario())  # a whole deliberation run
     cases = {"a missing run": "20000101T000000Z-0000",
              "not a host-only run": full_dir.name,
-             "did not proceed": synthetic(TRACES_DIR / source, not_proceed)}
+             "did not proceed": synthetic(run_folder(source), not_proceed)}
     for label, run_id in cases.items():
         events, error, _ = await replay(run_id, "D0")
         check(error is not None and "ReplayRefused" in error, f"{label}: {error}", misses)
@@ -732,7 +733,7 @@ async def offline() -> int:
             os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = saved_terms
     print("\n######## DOSSIER A/B PROBE (offline: 0 live calls, no embedding model)")
     for label, where, misses in rows:
-        loc = where if isinstance(where, str) else (f"traces/{where.name}" if where else "-")
+        loc = where if isinstance(where, str) else (where.name if where else "-")
         print(f"{'PASS' if not misses else 'FAIL'}  {label:<58} {loc}"
               + (f"\n      {misses}" if misses else ""))
     ok = all(not m for _, _, m in rows)
@@ -743,5 +744,5 @@ async def offline() -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.parse_args()
-    sys.exit(asyncio.run(offline()))
+    offline_traces.add_keep(parser)
+    sys.exit(offline_traces.offline(offline, parser.parse_args().keep))

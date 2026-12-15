@@ -42,7 +42,7 @@ from pathlib import Path
 import re
 import sys
 
-from choir.detective_input import compile_detective_input
+from choir.detective_input import compile_detective_input, insufficient_turns
 from choir.plants import apply_plant, score, shares_run
 from core.trace import TRACES_DIR, RunTrace
 from scripts.detective import ReplayRefused, check_out, default_out
@@ -145,12 +145,21 @@ def build(manifest: dict, out: Path, traces: Path = TRACES_DIR) -> list[dict]:
         items.append({"name": plant["plant_id"], "kind": "plant", "plant": plant, "data": data})
     for run_id in manifest["controls"]:
         items.append({"name": run_id, "kind": "control", "plant": None, "data": source(run_id)})
+    with_status(items, traces)
     for item in items:
         path = out / f"{item['name']}.detective_input.json"
         with path.open("xb") as f:  # write once
             f.write(item["data"])
         item.update(path=path, sha256=hashlib.sha256(item["data"]).hexdigest())
     return items
+
+
+def with_status(items: list[dict], traces: Path) -> None:
+    """Each item's turns whose status is insufficient_corpus_basis, from its source trace: the
+    compiled input does not say (10d)."""
+    for item in items:
+        run_id = item["plant"]["source_run"] if item["plant"] else item["name"]
+        item["insufficient"] = insufficient_turns(traces / run_id)
 
 
 def _events(run_dir: Path) -> list[dict]:
@@ -175,7 +184,7 @@ async def run_all(items: list[dict], out: Path) -> None:  # stage 2: live
     for n, item in enumerate(items, 1):
         trace = RunTrace(root=out)
         try:
-            item["section"] = await run_model_pass(trace, item["data"])
+            item["section"] = await run_model_pass(trace, item["data"], item["insufficient"])
         finally:
             trace.finish("complete")
         item["call_dir"] = trace.dir
@@ -209,11 +218,12 @@ def rescore(items: list[dict], run_root: Path) -> None:
                                "usage": usage}
         else:
             item["section"] = section_from_output(load_stored_output_texts(raw["message_texts"]),
-                                                  json.loads(item["data"]), base, usage)
+                                                  json.loads(item["data"]), base, usage,
+                                                  item["insufficient"])
         item["call_dir"], item["usage"] = d, usage
 
 
-def load_inputs(manifest: dict, run_root: Path) -> list[dict]:
+def load_inputs(manifest: dict, run_root: Path, traces: Path = TRACES_DIR) -> list[dict]:
     """The items a run folder holds, in manifest order, from its input files."""
     items = []
     for plant in manifest["plants"]:
@@ -224,6 +234,7 @@ def load_inputs(manifest: dict, run_root: Path) -> list[dict]:
         path = run_root / f"{item['name']}.detective_input.json"
         item["data"] = path.read_bytes()
         item.update(path=path, sha256=hashlib.sha256(item["data"]).hexdigest())
+    with_status(items, traces)
     return items
 
 

@@ -46,7 +46,8 @@ import scripts.ring_run_probe as rrp
 from choir import editor as editor_mod
 from core.config import ROLES
 from core.runner import relay
-from core.trace import TRACES_DIR
+from scripts import offline_traces
+from scripts.offline_traces import run_folder
 from scripts import editor_blind, editor_compare, editor_replay
 
 check = probe.check
@@ -139,7 +140,7 @@ async def split_run(source: Path, audit_from: Path | None = None, loaded: dict |
             events.append(event)
     except Exception as exc:
         error = repr(exc)
-    run_dir = TRACES_DIR / events[0].run_id if events else None
+    run_dir = run_folder(events[0].run_id) if events else None
     return events, error, run_dir, printed
 
 
@@ -445,7 +446,7 @@ async def offline() -> int:
             llm._client = saved
             restore()
     for label, where, misses in rows:
-        shown = f"traces/{where.name}" if hasattr(where, "name") and "blind" not in where.name \
+        shown = where.name if hasattr(where, "name") and "blind" not in where.name \
             else ("(temporary)" if hasattr(where, "name") else where or "-")
         print(f"{'PASS' if not misses else 'FAIL'}  {label:<56} {shown}")
         for miss in misses:
@@ -458,5 +459,5 @@ async def offline() -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.parse_args()
-    sys.exit(asyncio.run(offline()))
+    offline_traces.add_keep(parser)
+    sys.exit(offline_traces.offline(offline, parser.parse_args().keep))

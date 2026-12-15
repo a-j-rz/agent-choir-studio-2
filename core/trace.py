@@ -29,6 +29,8 @@ CONVERGENCE_FILE = "convergence.json"  # voice convergence (6f.5; L10)
 RING_FILE = "ring.json"
 
 # summary.json's own shape version, separate from the event schema (core.events).
+# 12: config gains calls.busy_retry_waits_s, and calls.retry_wait_s is the wait after a timeout or a
+#    connection error only (10d).
 # 11: the config snapshot gains the normaliser_confirm role and normalise.confirm_prompt_path
 # 10: the config snapshot gains normalise
 # 9: annotations gain run_cap_usd and run_cap_source (every run) and fault_injection (a run given
@@ -40,7 +42,7 @@ RING_FILE = "ring.json"
 # 5: config gains calls (5a: timeout and retry waits).
 # 4: annotations (3c). 3: config gains oracle (3b). 2: config nested as {roles, embedding, retrieval} (2e).
 # 1: config was {role: ...} flat.
-SUMMARY_SCHEMA_VERSION = "11"
+SUMMARY_SCHEMA_VERSION = "12"
 
 
 def new_run_id(now: datetime) -> str:

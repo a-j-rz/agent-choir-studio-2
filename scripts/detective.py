@@ -29,7 +29,7 @@ from pathlib import Path
 import sys
 
 from choir import detective
-from choir.detective_input import compile_detective_input
+from choir.detective_input import compile_detective_input, insufficient_turns
 from core.trace import TRACES_DIR, RunTrace
 
 
@@ -110,7 +110,7 @@ async def model_pass(out: Path, source: Path, data: bytes) -> dict:  # live
     from choir import detective_model
     trace = RunTrace(root=out)
     try:
-        section = await detective_model.run_model_pass(trace, data)
+        section = await detective_model.run_model_pass(trace, data, insufficient_turns(source))
     finally:
         trace.finish("complete")
     return detective_model.with_comparison(section, json.loads(data), source)

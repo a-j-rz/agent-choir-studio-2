@@ -22,7 +22,8 @@ from choir import editor
 from core.config import SOL, RoleConfig, price_for, role_config
 from core.llm import estimate_cost
 from core.runner import relay
-from core.trace import TRACES_DIR
+from scripts import offline_traces
+from scripts.offline_traces import run_folder
 
 RUNS = [("clean", {}), ("degraded (one figure's contribution invalid)",
                         {"figure": {"plato": "invalid"}})]
@@ -60,7 +61,7 @@ def cost_by_hand(trip):
 async def one_run(label, scenario_kwargs):
     events, error, run_dir, summary = await probe.run_case(probe.Scenario(**scenario_kwargs))
     print(f"\n################ {label}")
-    print(f"trace: traces/{run_dir.name} · status {summary['status']}"
+    print(f"trace: {run_dir.name} · status {summary['status']}"
           + (f" · error {error}" if error else ""))
     trips = [e.payload for e in events if e.type == "round_trip" and e.role == "editor"]
     failed = [e.payload for e in events if e.type == "round_trip_failed" and e.role == "editor"]
@@ -117,7 +118,7 @@ async def override_case() -> bool:
             replayed.append(event)
     except Exception as exc:
         error = repr(exc)
-    replay_dir = TRACES_DIR / replayed[0].run_id
+    replay_dir = run_folder(replayed[0].run_id)
     bound = next(e.payload for e in replayed if e.type == "editor_bound")
     trip = next(e.payload for e in replayed if e.type == "round_trip")
     request = json.loads((replay_dir / "raw" / trip["raw_file"]).read_text())["request"]
@@ -136,7 +137,7 @@ async def override_case() -> bool:
         ("run complete", replayed[-1].type == "run_complete", error or replayed[-1].type)]
     for label, ok, detail in checks:
         print(f"  {'PASS' if ok else 'FAIL'}  {label}: {detail}")
-    print(f"trace: traces/{replay_dir.name}")
+    print(f"trace: {replay_dir.name}")
     return all(ok for _, ok, _ in checks)
 
 
@@ -164,4 +165,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--offline", action="store_true")
     mode.add_argument("--live", action="store_true")
-    sys.exit(asyncio.run(main(parser.parse_args().live)))
+    offline_traces.add_keep(parser)
+    args = parser.parse_args()
+    sys.exit(asyncio.run(main(live=True)) if args.live
+             else offline_traces.offline(lambda: main(live=False), args.keep))

@@ -13,11 +13,12 @@ config snapshot's research and intervention sections, the finally guard, and the
     4  hub hard fail: stage choir, class hard_fail, figures both failed; a cancelled lane is not
     5  ring hard fail in round 2: the same, from the ring's raise site
     6  Host triage invalid: stage host_triage, class invalid
-    7  Host triage call, two transient errors: host_triage, transient_exhausted, one retry
+    7  Host triage call, four transient errors: host_triage, transient_exhausted, three retries
     8  Host score invalid, then Host score transient-exhausted: stage host_score both times
     9  Researcher failed: stage researcher; host_outcome still researcher_failed
     10 Editor invalid (unparseable): stage editor, class invalid
-    11 Editor transient exhausted: stage editor, class transient_exhausted, one retry, no synthesis
+    11 Editor transient exhausted: stage editor, class transient_exhausted, three retries, no
+       synthesis
     12 preflight refusal (the real guard, a temporary horizons copy, a file missing): preflight
     13 abort mid-lane: aborted, no failure annotation
     14 config_snapshot(): research and intervention, every constant; a patched one shows
@@ -35,14 +36,27 @@ on one figure; #3 each figure failure class; #4 two fail; #11 a bug in a lane; #
 usage; #13/14 the Oracle fails; #15/16 the Host; #17 the Researcher; #19/20 the intervention;
 #22 the Editor; #24 abort mid-ring; #25 the run cap at each stage; #26 the account's quota; the
 --run-cap and --role-timeout flags; the unknown path.
+
+10d: waiting out a busy server (K9, amended), and where probes write
+    17 503 three times, then an answer: complete; retries 1, 2 and 3 of 3, after 5, 15 and 40 s; four
+       times: transient_exhausted, attempts 4. For a figure, the Host, the Oracle and the Editor
+    18 timeouts: one retry; a timeout and then 503s, or the other way round: never a fifth request
+    19 the run reaches its cap while a figure waits to retry: the budget stops it, nothing is sent
+    20 Retry-After 1, 30 and 600 against the first step: 5, 30 and 60 s; unreadable ones: the step
+    21 an offline probe that passes leaves traces/ as it was; a failing one keeps its folder and
+       prints it; every probe that makes runs goes through scripts.offline_traces
 """
 
 import argparse
 import asyncio
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -54,6 +68,7 @@ import choir.deliberation as deliberation
 import choir.figure_turn as figure_turn
 import core.config as config
 import core.llm as llm
+from core.trace import RunTrace
 from epistemic import horizon
 import host.run as host_run_mod
 from host.cast import load_roster
@@ -61,7 +76,8 @@ from research.search import ReplaySearch
 from retrieval import hybrid
 import scripts.choir_probe as probe
 import scripts.ring_run_probe as rrp
-from scripts import finally_guard
+from scripts import finally_guard, offline_traces
+from scripts.offline_traces import run_folder
 from scripts.run_deliberation import fault_configure
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,6 +108,7 @@ class Client:
         self.watched = None  # the run's RunTrace, from the matrix's configure hook
         self.over_cap: list[tuple[str, float, float]] = []
         self.fmt_errors: dict[str, list] = {}  # format → one exception (or None) per request
+        self.concept_errors: dict[str, list] = {}  # concept → errors, for that Oracle request alone
         self.split = None  # the split Editor's halves' fake (editor_split_probe's), when a row sets it
 
     async def create(self, **request):
@@ -105,6 +122,10 @@ class Client:
             error = planned.pop(0)
             if error is not None:
                 raise error
+        if fmt == "oracle_answer":
+            for concept, errors in self.concept_errors.items():
+                if concept in request["input"][0]["content"] and errors:
+                    raise errors.pop(0)
         if fmt == "oracle_answer" and any(c in request["input"][0]["content"]
                                           for c in self.oracle_fail):
             raise err_400()
@@ -144,7 +165,7 @@ def of(events, kind, role=None):
 
 def expect_failure(summary, misses, stage, cls, role=None):
     f = failure(summary)
-    check(summary["status"] == "failed" and summary["schema_version"] == "11",
+    check(summary["status"] == "failed" and summary["schema_version"] == "12",
           f"status {summary['status']} schema {summary['schema_version']}", misses)
     check(f.get("stage") == stage and f.get("class") == cls
           and (role is None or f.get("role") == role) and f.get("error"),
@@ -157,7 +178,7 @@ def expect_failure(summary, misses, stage, cls, role=None):
 async def case_1():
     misses = []
     _, error, run_dir, summary = await run(probe.Scenario())
-    check(summary["status"] == "complete" and summary["schema_version"] == "11"
+    check(summary["status"] == "complete" and summary["schema_version"] == "12"
           and "failure" not in notes(summary) and "degraded_classes" not in notes(summary),
           f"status {summary['status']} {error} annotations {sorted(notes(summary))}", misses)
     return run_dir, misses
@@ -220,10 +241,10 @@ async def case_6():
 async def case_7():
     misses = []
     events, _, run_dir, summary = await run(probe.Scenario(
-        errors={("host_triage", 1): [probe.err_5xx("0"), probe.err_5xx("0")]}))
+        errors={("host_triage", 1): five(4)}))
     expect_failure(summary, misses, "host_triage", "transient_exhausted", "host")
     retries = of(events, "round_trip_retry", "host")
-    check(len(retries) == 1, f"{len(retries)} round_trip_retry", misses)
+    check(len(retries) == 3, f"{len(retries)} round_trip_retry", misses)
     return run_dir, misses
 
 
@@ -233,10 +254,10 @@ async def case_8():
                                        override={"host_classification": "not a score"})
     expect_failure(summary, misses, "host_score", "invalid", "host")
     events, _, run_dir2, summary2 = await run(probe.Scenario(
-        errors={("host_classification", 1): [probe.err_5xx("0"), probe.err_5xx("0")]}))
+        errors={("host_classification", 1): five(4)}))
     f = expect_failure(summary2, misses, "host_score", "transient_exhausted", "host")
-    check(of(events, "host_triage") and len(of(events, "round_trip_retry", "host")) == 1,
-          f"transient: triage ran first, one retry · {f}", misses)
+    check(of(events, "host_triage") and len(of(events, "round_trip_retry", "host")) == 3,
+          f"transient: triage ran first, three retries · {f}", misses)
     return run_dir2, misses
 
 
@@ -263,12 +284,12 @@ async def case_10():
 async def case_11():
     misses = []
     events, _, run_dir, summary = await run(probe.Scenario(
-        errors={("editor", 1): [probe.err_5xx("0"), probe.err_5xx("0")]}))
+        errors={("editor", 1): five(4)}))
     expect_failure(summary, misses, "editor", "transient_exhausted", "editor")
     out = run_dir / "editor_output.json"
     no_synthesis = (not of(events, "editor_synthesis")
                     and (not out.exists() or not json.loads(out.read_text()).get("parsed")))
-    check(len(of(events, "round_trip_retry", "editor")) == 1 and no_synthesis,
+    check(len(of(events, "round_trip_retry", "editor")) == 3 and no_synthesis,
           f"retries {len(of(events, 'round_trip_retry', 'editor'))} synthesis "
           f"{len(of(events, 'editor_synthesis'))}", misses)
     return run_dir, misses
@@ -371,6 +392,152 @@ async def case_16():
           and "not in traces/" in getattr(where, "reason", ""),
           f"verdict {word} counts {counts} reason {getattr(where, 'reason', None)}", misses)
     return f"{word}: {getattr(where, 'reason', '-')}", misses
+
+
+# ---------------------------------------------------------------- 10d: retries, and traces/
+
+
+def timeout():
+    return openai.APITimeoutError(request=probe.REQUEST)
+
+
+def tried(events, role, figure=None):
+    """(retries as (attempt, of, wait_s), attempts of the last round_trip_failed or None)."""
+    mine = [e for e in events if e.role == role and e.figure == figure]
+    failed = of(mine, "round_trip_failed")
+    return ([(e.payload["attempt"], e.payload["of"], e.payload["wait_s"])
+             for e in of(mine, "round_trip_retry")],
+            failed[-1].payload["attempts"] if failed else None)
+
+
+BUSY = [(1, 3, 5), (2, 3, 15), (3, 3, 40)]
+
+
+async def case_17():
+    misses = []
+    for n in (3, 4):
+        for label, role, figure, key in (("figure", "figure", B, (B, 1)),
+                                         ("Host", "host", None, ("host_triage", 1)),
+                                         ("Oracle", "oracle", B, None),
+                                         ("Editor", "editor", None, ("editor", 1))):
+            CLIENT.concept_errors = {CONCEPT: five(n)} if key is None else {}
+            round1 = {B: rrp.contribution_with(B, CONCEPT)} if key is None else None
+            events, error, run_dir, summary = await run(
+                probe.Scenario(errors={key: five(n)} if key else None), round1=round1)
+            CLIENT.concept_errors = {}
+            got = tried(events, role, figure)
+            check(got == (BUSY, None if n == 3 else 4), f"{label}, {n} times: {got}", misses)
+            if n == 3 or label == "Oracle":  # the Oracle's failure is never the run's (N4)
+                check(summary["status"] == "complete" and "degraded" not in notes(summary),
+                      f"{label}, {n} times: {summary['status']} {error}", misses)
+                check(len(of(events, "oracle_failed")) == (n == 4), f"{label}, {n}: oracle", misses)
+            elif label == "figure":
+                check(notes(summary).get("degraded_classes") == {B: "transient_exhausted"},
+                      f"figure: {notes(summary).get('degraded_classes')}", misses)
+            else:
+                check(failure(summary).get("class") == "transient_exhausted",
+                      f"{label}: {failure(summary)}", misses)
+            if key:
+                sent = probe.SCENARIO.attempts[key]
+                check(sent == 4, f"{label}, {n} times: {sent} requests", misses)
+    return run_dir, misses
+
+
+async def case_18():
+    misses = []
+    for label, errors, want, sent in (
+            ("two timeouts", [timeout(), timeout()], ([(1, 1, 2)], 2), 2),
+            ("a timeout, then an answer", [timeout()], ([(1, 1, 2)], None), 2),
+            ("a timeout, then 503s", [timeout(), *five(5)], ([(1, 1, 2), (2, 3, 5), (3, 3, 15)], 4), 4),
+            ("a 503, then timeouts", [*five(1), timeout(), timeout()], ([(1, 3, 5), (2, 2, 2)], 3), 3),
+            ("503s, then a timeout", [*five(3), timeout()], (BUSY, 4), 4),
+            ("a 503, then a 400", [*five(1), err_400()], ([(1, 3, 5)], 2), 2),
+            ("a 400", [err_400()], ([], 1), 1), ("a 401", [err_401()], ([], 1), 1)):
+        events, _, run_dir, _ = await run(probe.Scenario(errors={(B, 1): errors}))
+        got, made = tried(events, "figure", B), probe.SCENARIO.attempts[(B, 1)]
+        check((got, made) == (want, sent), f"{label}: {got}, {made} requests", misses)
+    return run_dir, misses
+
+
+async def case_19():
+    misses, held = [], {}
+
+    def configure(trace):
+        held["trace"] = trace
+
+    async def spend_meanwhile(_seconds):  # another lane's calls, while this one waits
+        trace = held["trace"]
+        trace.add_spend(trace.run_cap_usd - trace.spent_usd)
+    with Patched((llm, "pause_for", spend_meanwhile)):
+        events, _, run_dir, summary = await run(probe.Scenario(
+            errors={(B, 1): five(4)}, delay={A: 0.4, C: 0.4, D: 0.4}), configure=configure)
+    f = failure(summary)
+    check((summary["status"], f.get("class"), f.get("source"), f.get("figure"))
+          == ("failed", "budget_exhausted", "run_cap", B), f"{summary['status']} {f}", misses)
+    check(probe.SCENARIO.attempts[(B, 1)] == 1 and tried(events, "figure", B) == (BUSY[:1], None),
+          f"{probe.SCENARIO.attempts[(B, 1)]} requests, {tried(events, 'figure', B)}", misses)
+    return run_dir, misses
+
+
+async def case_20():
+    misses = []
+    for header, want in (("1", (5, "config")), ("30", (30, "retry_after")),
+                         ("600", (60, "retry_after")), (None, (5, "config")),
+                         ("-3", (5, "config")), ("nan", (5, "config")),
+                         ("Wed, 21 Oct 2026 07:28:00 GMT", (5, "config"))):
+        events, _, run_dir, _ = await run(probe.Scenario(errors={(B, 1): [probe.err_5xx(header)]}))
+        got = [(e.payload["wait_s"], e.payload["wait_source"])
+               for e in of(events, "round_trip_retry")]
+        check(got == [want], f"Retry-After {header}: {got}", misses)
+    snap = json.loads((run_dir / "summary.json").read_text())["config"]["calls"]
+    check((snap["retry_wait_s"], snap["busy_retry_waits_s"], snap["max_retry_wait_s"])
+          == (2, [5, 15, 40], 60), f"the snapshot's waits {snap}", misses)
+    return run_dir, misses
+
+
+# How a script makes a run: through the runner, or through another probe that does.
+MAKES_RUNS = re.compile(r"^\s*(?:from|import) .*(?:core\.runner|choir_probe|ring_run_probe)\b",
+                        re.MULTILINE)
+
+
+async def case_21():
+    misses = []
+    for path in sorted((ROOT / "scripts").glob("*.py")):
+        source = path.read_text(encoding="utf-8")
+        starts = source.split('if __name__ == "__main__":')[-1]
+        is_offline = '"--offline"' in source or (
+            '"--selftest"' in source and path.name in ("class_coverage_probe.py",
+                                                       "retrieval_probe.py"))
+        if is_offline and MAKES_RUNS.search(source) and path.name != "view_probe.py":
+            check("offline_traces.offline(" in source and "asyncio.run(offline())" not in starts,
+                  f"{path.name} does not go through offline_traces", misses)
+    folder = ROOT / "traces"
+    listed = lambda: sorted(p.name for p in folder.iterdir()) if folder.is_dir() else []
+    before = listed()
+    done = await asyncio.to_thread(subprocess.run, [
+        sys.executable, "-m", "scripts.oracle_probe", "--offline"], cwd=ROOT, capture_output=True,
+        text=True, timeout=300)
+    check(done.returncode == 0 and "run_complete" in done.stdout, f"oracle_probe: {done.returncode} "
+          f"{done.stderr[-200:]}", misses)
+    check(listed() == before, f"traces/ gained {sorted(set(listed()) - set(before))}", misses)
+    check("kept in" not in done.stdout, "a probe that passed kept its folder", misses)
+
+    def a_run(code):
+        def main():
+            made = RunTrace()
+            made.finish("complete")
+            seen.append(made.dir)
+            return code
+        return main
+    for code, keep, kept in ((0, False, False), (1, False, True), (0, True, True)):
+        seen, said = [], io.StringIO()
+        with contextlib.redirect_stdout(said):
+            got = offline_traces.offline(a_run(code), keep=keep)
+        there = (seen[0] / "summary.json").is_file()
+        check((got, there, str(seen[0].parent) in said.getvalue()) == (code, kept, kept)
+              and folder not in seen[0].parents, f"code {code}, keep {keep}: kept {there}", misses)
+        shutil.rmtree(seen[0].parent.parent, ignore_errors=True)
+    return f"{len(before)} entries in traces/, unchanged", misses
 
 
 # ---------------------------------------------------------------- 8b: the matrix, table-driven
@@ -607,7 +774,7 @@ def row_4(scenario, want, *, ring=False, ring_script=None, ring_errors=None):
         f = expect(got, misses, status="failed",
                    failure={"stage": "choir", "role": "figure", "figure": None,
                             "class": "hard_fail", "figures": want},
-                   retries=sum(1 for c in want.values() if c == "transient_exhausted"),
+                   retries=sum(3 for c in want.values() if c == "transient_exhausted"),
                    editor=False, skipped=SKIP_HARD, baseline=True, ring=ring)
         cancelled = sorted({e.figure for e in of(events, "figure_cancelled")})
         check(not set(cancelled) & set(f.get("figures") or {}),
@@ -751,7 +918,7 @@ def row_17(kind):
         if kind == "invalid":
             researcher = "invalid"
         elif kind == "transient":
-            errors = {("researcher", 1): five(2)}
+            errors = {("researcher", 1): five(4)}
         else:  # identity terms missing: a live-named backend and no terms file
             exa = ReplaySearch(probe.RESEARCH_RUN)
             exa.name = "exa"
@@ -769,7 +936,7 @@ def row_17(kind):
         f = expect(got, misses, status="failed",
                    failure={"stage": "researcher", "role": "researcher", "figure": None,
                             "class": "researcher_failed"},
-                   retries=1 if kind == "transient" else 0, editor=False,
+                   retries=3 if kind == "transient" else 0, editor=False,
                    skipped="the run failed before a valid Editor output (ResearcherFailed)")
         events = got[0]
         check(of(events, "researcher_failed"), "no researcher_failed event", misses)
@@ -792,13 +959,13 @@ def row_19(kind):
     async def go():
         misses = []
         if kind == "check":
-            scenario = probe.Scenario(scores=RING, errors={("host_intervention", 1): five(2)})
+            scenario = probe.Scenario(scores=RING, errors={("host_intervention", 1): five(4)})
         else:
             scenario = probe.Scenario(scores=RING, intervention=INTERVENE,
                                       intervention_researcher="invalid")
         got = await mrun(scenario)
         events = got[0]
-        expect(got, misses, status="complete", retries=1 if kind == "check" else 0,
+        expect(got, misses, status="complete", retries=3 if kind == "check" else 0,
                baseline=True, ring=True)
         checks = [e.payload["status"] for e in of(events, "intervention_check")]
         if kind == "check":
@@ -818,12 +985,12 @@ def row_19(kind):
 def row_22(ring):
     async def go():
         misses = []
-        errors = {("editor", 1): five(2) if ring else [err_400()]}
+        errors = {("editor", 1): five(4) if ring else [err_400()]}
         got = await mrun(probe.Scenario(scores=RING if ring else (1, 0, 1, 0, 1), errors=errors))
         expect(got, misses, status="failed",
                failure={"stage": "editor", "role": "editor", "figure": None,
                         "class": "transient_exhausted" if ring else "non_transient"},
-               retries=1 if ring else 0, skipped=SKIP_EDITOR, baseline=True, ring=ring)
+               retries=3 if ring else 0, skipped=SKIP_EDITOR, baseline=True, ring=ring)
         return got[2], misses
     return go
 
@@ -901,7 +1068,6 @@ async def row_25_order():
     and no task's exception is left unretrieved."""
     import gc
     import choir.hub_and_spoke as hs
-    from core.trace import RunTrace
     from host.records import ChoirInput
     misses = []
     early, late = CAST[0], CAST[1]
@@ -1042,7 +1208,6 @@ async def row_25_editor_split():
     import scripts.editor_replay as editor_replay
     import scripts.editor_split_probe as esp
     from core.runner import relay
-    from core.trace import TRACES_DIR
     misses = []
     source = (await mrun(probe.Scenario(scores=RING)))[2]
     loaded, _ = esp.quiet(editor_replay.check_split, source, (None, None), (None, None), None)
@@ -1065,7 +1230,7 @@ async def row_25_editor_split():
         error = repr(exc)
     finally:
         CLIENT.split, CLIENT.watched = None, None
-    run_dir = TRACES_DIR / events[0].run_id
+    run_dir = run_folder(events[0].run_id)
     for _ in range(50):
         if (run_dir / "summary.json").exists():
             break
@@ -1170,13 +1335,13 @@ ROWS = [
      row_1(probe.Scenario(errors={("detective", 1): five()}))),
     ("2", "a 400 on one figure (hub): non_transient", row_2),
     ("3", "transient_exhausted (hub)",
-     row_3("transient_exhausted", probe.Scenario(errors={(B, 1): five(2)}), retries=1)),
+     row_3("transient_exhausted", probe.Scenario(errors={(B, 1): five(4)}), retries=3)),
     ("3", "transient_exhausted (ring R1)",
-     row_3("transient_exhausted", probe.Scenario(scores=RING, errors={(B, 1): five(2)}),
-           ring=True, retries=1)),
+     row_3("transient_exhausted", probe.Scenario(scores=RING, errors={(B, 1): five(4)}),
+           ring=True, retries=3)),
     ("3", "transient_exhausted (ring R3)",
      row_3("transient_exhausted", probe.Scenario(scores=RING), ring="R3",
-           ring_errors={(3, B, 1): five(2)}, retries=1)),
+           ring_errors={(3, B, 1): five(4)}, retries=3)),
     ("3", "round_trip_cap (hub)", row_3("round_trip_cap", probe.Scenario(),
                                         round1={B: loop_turn()})),
     ("3", "cannot_access_corpus at load (ring R1)",
@@ -1194,7 +1359,7 @@ ROWS = [
      row_3("tool_error", probe.Scenario(),
            patches=[(hybrid, "search", search_raising(RuntimeError("probe: search broke")))])),
     ("4", "two fail (hub): transient + invalid",
-     row_4(probe.Scenario(figure={D: "invalid"}, errors={(B, 1): five(2)},
+     row_4(probe.Scenario(figure={D: "invalid"}, errors={(B, 1): five(4)},
                           delay={A: 0.4, C: 0.4}),
            {B: "transient_exhausted", D: "contribution_invalid"})),
     ("4", "two fail (ring R1), as ring_run case 15",
@@ -1218,8 +1383,8 @@ ROWS = [
     ("15/16", "Host triage 401: non_transient",
      row_15("host_triage", "non_transient", errors={("host_triage", 1): [err_401()]})),
     ("15/16", "Host cast transient exhausted",
-     row_15("host_cast", "transient_exhausted", errors={("host_cast", 1): five(2)},
-            retries=1)),
+     row_15("host_cast", "transient_exhausted", errors={("host_cast", 1): five(4)},
+            retries=3)),
     ("17", "Researcher invalid output: reasons in error", row_17("invalid")),
     ("17", "Researcher transient exhausted", row_17("transient")),
     ("17", "Researcher identity terms missing", row_17("identity")),
@@ -1259,7 +1424,12 @@ CASES = [("1  clean hub: complete, no failure", case_1),
          ("13 abort mid-lane: no failure", case_13),
          ("14 config_snapshot: research, intervention", case_14),
          ("15 the finally guard", case_15),
-         ("16 the SKIP sentinel", case_16)]
+         ("16 the SKIP sentinel", case_16),
+         ("17 503 ×3 recovers, ×4 does not: four seats", case_17),
+         ("18 each error by its kind; never a fifth request", case_18),
+         ("19 the cap reached while waiting to retry", case_19),
+         ("20 Retry-After against the first step", case_20),
+         ("21 traces/ is left as it was", case_21)]
 
 
 async def offline() -> int:
@@ -1293,7 +1463,7 @@ async def offline() -> int:
         else:
             os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = saved_terms
     for label, where, misses in rows:
-        shown = f"traces/{where.name}" if hasattr(where, "name") else (where or "-")
+        shown = where.name if hasattr(where, "name") else (where or "-")
         print(f"{'PASS' if not misses else 'FAIL'}  {label:<46} {shown}")
         for miss in misses:
             print(f"      {miss}")
@@ -1306,5 +1476,5 @@ async def offline() -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.parse_args()
-    sys.exit(asyncio.run(offline()))
+    offline_traces.add_keep(parser)
+    sys.exit(offline_traces.offline(offline, parser.parse_args().keep))

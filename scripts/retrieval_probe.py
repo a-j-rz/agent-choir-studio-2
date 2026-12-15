@@ -24,6 +24,7 @@ import time
 
 from core.runner import run_work
 from core.trace import RunTrace
+from scripts import offline_traces
 from retrieval import hybrid, vectors
 from retrieval.tools import bind_corpus_tools
 
@@ -247,12 +248,8 @@ def memory_5():
     with made_up() as (root, cast, model, loads):
         before = {fid: content_hash(hybrid.load_figure(fid, model, allow_build=False))
                   for fid in cast}
-        kept = probe.TRACES_DIR, RunTrace.__init__.__defaults__
         restore = probe.install_fakes()
         hybrid.load_figure = real
-        traces = root / "traces"
-        traces.mkdir()
-        probe.TRACES_DIR, RunTrace.__init__.__defaults__ = traces, (traces,)
         try:
             for scores in ((1, 0, 1, 0, 1), (2, 1, 1, 1, 1)):
                 events, error, _, summary = asyncio.run(probe.run_case(probe.Scenario(scores=scores)))
@@ -264,7 +261,6 @@ def memory_5():
             asyncio.run(run_work(trace, every_tool(cast[0], model), "every tool"))
         finally:
             restore()
-            probe.TRACES_DIR, RunTrace.__init__.__defaults__ = kept
         if loads != list(cast):
             misses.append(f"the runs loaded figures again: {loads}")
         after = {fid: content_hash(hybrid.load_figure(fid, model, allow_build=False))
@@ -405,9 +401,10 @@ def main():
     mode.add_argument("--depth-table", action="store_true")
     mode.add_argument("--trace", action="store_true")
     mode.add_argument("--memory", action="store_true")
+    offline_traces.add_keep(parser)
     args = parser.parse_args()
     if args.selftest:
-        sys.exit(selftest())
+        sys.exit(offline_traces.offline(selftest, args.keep))
     if args.memory:
         sys.exit(memory_proof())
 
@@ -420,9 +417,9 @@ def main():
     if args.depth_table:
         print(depth_table(figure, model))
         return
-    trace = RunTrace()
-    asyncio.run(run_work(trace, make_trace_body(figure, model), note="2e retrieval probe"))
-    print(f"run directory: traces/{trace.run_id}")
+    def traced():
+        return run_work(RunTrace(), make_trace_body(figure, model), note="2e retrieval probe")
+    sys.exit(offline_traces.offline(traced, keep=True))  # no model call; the run is what it is for
 
 
 if __name__ == "__main__":

@@ -20,14 +20,16 @@ is classified by code and kept.
 7b.2: a ledger item also lists the supplied `facts` that carry it, and there are five statuses
 (traced, declared, unsupported, pack_only, untraced). Code classifies each anchored item into six
 classes (classify): those five, or inconsistent, with why. `declared` holds only where code
-confirms that the figure declared insufficient_corpus_basis in some turn. Groundedness =
+confirms that the figure declared insufficient_corpus_basis in some turn: from the turns' own
+status (`insufficient`, choir.detective_input.insufficient_turns), never from the presence of the
+insufficiency fields, which a grounded turn may fill too (10d). Groundedness =
 (traced + declared) / all six classes, so a malformed item can lower it, never raise it.
 """
 
 import hashlib
 import json
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Collection, Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
@@ -200,8 +202,11 @@ def anchored(quote: str | None, fields: list[str]) -> bool:
     return any(q in normalise(f) for f in fields)
 
 
-def check_detective_output(out: DetectiveOutput, doc: dict[str, Any]) -> dict[str, Any]:
-    """{findings, bridges, ledger: valid items (dicts), notices: [{part, index, reason}]}."""
+def check_detective_output(out: DetectiveOutput, doc: dict[str, Any],
+                           insufficient: Collection[tuple[str, int]]) -> dict[str, Any]:
+    """{findings, bridges, ledger: valid items (dicts), notices: [{part, index, reason}]}.
+    insufficient: the (figure, round) turns whose status is insufficient_corpus_basis, which the
+    document does not say."""
     turns = {(t["figure_id"], t["round"]): flatten_said(t["said"]) for t in doc["turns"]}
     by_figure: dict[str, list[str]] = {}
     for t in doc["turns"]:
@@ -214,9 +219,7 @@ def check_detective_output(out: DetectiveOutput, doc: dict[str, Any]) -> dict[st
         opened = {p["passage_id"] for p in f["passages_opened"]}
         cited_and_opened[fid] = cited & opened
         facts_cited[fid] = {x for t in mine for x in t.get("cited_facts", [])}  # none at schema 1
-        # A turn's insufficiency fields are said exactly when its status is
-        # insufficient_corpus_basis (Contribution's rule), so their presence is the declaration.
-        declared[fid] = any("looked_for" in t["said"] or "not_found" in t["said"] for t in mine)
+        declared[fid] = any((fid, t["round"]) in insufficient for t in mine)
     facts = doc.get("facts") or {}  # 7c: the pack's ids and any appended ones, one union
     fact_ids = [*facts.get("fact_ids", []), *((facts.get("appended") or {}).get("fact_ids", []))]
     listed = [(f["figure_id"], e["round"], e["number"])
@@ -407,10 +410,12 @@ def with_comparison(section: dict[str, Any], doc: dict[str, Any],
     return {**section, "comparison": comparison(doc, editor_audit(run_dir), findings)}
 
 
-async def run_model_pass(trace, input_bytes: bytes, call=call_model) -> dict[str, Any]:
+async def run_model_pass(trace, input_bytes: bytes, insufficient: Collection[tuple[str, int]],
+                         call=call_model) -> dict[str, Any]:
     """One Detective call on a compiled input. Never raises for a model failure: the result's
-    status is ok, invalid or failed. `trace` receives the bound event, the call's own events and
-    raw files, and the output record."""
+    status is ok, invalid or failed. `insufficient` is for the checks on the output
+    (check_detective_output); it is not sent. `trace` receives the bound event, the call's own
+    events and raw files, and the output record."""
     doc = json.loads(input_bytes)
     input_sha = hashlib.sha256(input_bytes).hexdigest()
     cfg = role_config(ROLE)
@@ -449,7 +454,7 @@ async def run_model_pass(trace, input_bytes: bytes, call=call_model) -> dict[str
         trace.emit("detective_output", ROLE, {"status": "failed", "raw_file": raw,
                                               "error": repr(call_error), **budget})
         return {"status": "failed", **budget, **base, "error": repr(call_error), "usage": usage}
-    section = section_from_output(texts, doc, base, usage)
+    section = section_from_output(texts, doc, base, usage, insufficient)
     if section["status"] == "invalid":
         trace.emit("detective_output", ROLE, {"status": "invalid", "raw_file": raw,
                                               "errors": section["errors"]})
@@ -461,7 +466,8 @@ async def run_model_pass(trace, input_bytes: bytes, call=call_model) -> dict[str
 
 
 def section_from_output(texts: list[str], doc: dict[str, Any], base: dict[str, Any],
-                        usage: dict[str, Any] | None) -> dict[str, Any]:
+                        usage: dict[str, Any] | None,
+                        insufficient: Collection[tuple[str, int]]) -> dict[str, Any]:
     """The checked section from a call's message texts: parse (H4), check, Groundedness. Pure,
     so a live pass and a re-score (scripts.detective_plants --rescore) are one code path."""
     try:
@@ -469,7 +475,7 @@ def section_from_output(texts: list[str], doc: dict[str, Any], base: dict[str, A
     except DetectiveInvalid as error:
         return {"status": "invalid", **base, "errors": [error.args[0], *error.args[1]],
                 "usage": usage}
-    checked = check_detective_output(parsed, doc)
+    checked = check_detective_output(parsed, doc, insufficient)
     unanchored = sum(1 for n in checked["notices"] if n["part"] == "ledger")
     by_turn: dict[str, list[dict[str, Any]]] = {}
     for f in checked["findings"]:

@@ -4,7 +4,7 @@
 
 Each run goes through the app itself over a real local socket (an in-process transport would hold a
 whole stream back), on scripts.choir_probe's fakes, with the server's readiness check stubbed
-except where it is the thing tested. Traces go to a temporary folder, never to traces/.
+except where it is the thing tested. Traces go to a temporary folder (scripts.offline_traces).
 
      1  ask → doorbells → a complete run; a ring holds run_id, seq and type, and no payload's text
      2  at each ring the view fetched then is at or past that ring's event
@@ -51,8 +51,8 @@ from choir import veneer
 from choir.view import build_view, load_names
 from core import pause
 from core.config import PauseConfig
-from core.trace import RunTrace
 import scripts.choir_probe as probe
+from scripts import offline_traces
 from scripts.pause_probe import (ANSWER, CANONICAL, CLARIFYING, CORRECTED, CORRECTION, HUB, RING,
                                  Queued, triage)
 import scripts.run_deliberation as cli
@@ -560,22 +560,19 @@ def unchecked(find_problems):
 
 @contextlib.asynccontextmanager
 async def serving():
-    """The app on a free local port in this loop, on the fakes, its traces in a temporary folder."""
+    """The app on a free local port in this loop, on the fakes, its traces where the probe's go."""
     with tempfile.TemporaryDirectory() as tmp:
         terms = Path(tmp) / "terms.txt"  # never the real terms
         terms.write_text(f"{probe.IDENTITY_TERM}\n", encoding="utf-8")
-        root = Path(tmp) / "traces"
-        root.mkdir()
         restore = probe.install_fakes()
-        kept = (llm._client, server.TRACES_DIR, server.not_ready, RunTrace.__init__.__defaults__,
+        kept = (llm._client, server.TRACES_DIR, server.not_ready,
                 os.environ.get("AGENT_CHOIR_IDENTITY_TERMS"))
 
         async def ready():
             return []
         create = type("Responses", (), {"with_raw_response": CLIENT})()
         llm._client = type("OpenAI", (), {"responses": create})()
-        server.TRACES_DIR, server.not_ready = root, ready
-        RunTrace.__init__.__defaults__ = (root,)  # relay builds its trace at the default root
+        server.TRACES_DIR, server.not_ready = offline_traces.root(), ready
         os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = str(terms)
         web = uvicorn.Server(uvicorn.Config(server.app, host="127.0.0.1", port=0, lifespan="off",
                                             log_level="critical"))
@@ -591,11 +588,10 @@ async def serving():
             web.should_exit = True
             await task
             llm._client, server.TRACES_DIR, server.not_ready = kept[:3]
-            RunTrace.__init__.__defaults__ = kept[3]
-            if kept[4] is None:
+            if kept[3] is None:
                 os.environ.pop("AGENT_CHOIR_IDENTITY_TERMS", None)
             else:
-                os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = kept[4]
+                os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = kept[3]
             restore()
 
 
@@ -647,5 +643,5 @@ async def offline() -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.parse_args()
-    sys.exit(asyncio.run(offline()))
+    offline_traces.add_keep(parser)
+    sys.exit(offline_traces.offline(offline, parser.parse_args().keep))

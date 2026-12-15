@@ -194,8 +194,9 @@ def citation_check(contribution, state, figure, extra_items: int,
                    fact_ids: list[str] | None) -> dict[str, Any]:
     """What was cited vs opened vs surfaced. Lists in corpus order; unknown ids last.
 
-    Two flags for the Editor, recorded, never raised (J10, K9): an insufficiency declared with no
-    search this turn, and a grounded answer that cites nothing.
+    Three flags, recorded, never raised (J10, K9): an insufficiency declared with no search this
+    turn; a grounded answer that cites nothing; and (10d) a grounded answer that also says what its
+    texts do not settle. An event from before 10d has no such key: read it as false.
 
     Fact citations (7b.2), recorded signals like cited_not_opened, never a failure or a repair:
     the ids cited, in citation order; those not among fact_ids (a gap's id G1 is never one); and
@@ -229,6 +230,8 @@ def citation_check(contribution, state, figure, extra_items: int,
                                     and not state["searches"]),
         "grounded_without_citations": (contribution.status == "grounded"
                                        and not contribution.citations),
+        "insufficiency_beside_grounded": (contribution.status == "grounded"
+                                          and contribution.insufficiency is not None),
     }
 
 
@@ -358,8 +361,11 @@ def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, t
         "cost_usd": round_8(result.cost_usd + oracle_cost),
         # For the independent baseline (K9): ids and query strings only, never passage text.
         key: turn.model_dump(),
+        # The third only when true: what the Editor is shown is otherwise as it was before 10d.
         "check_flags": {k: check[k] for k in ("declared_without_search",
-                                              "grounded_without_citations")},
+                                              "grounded_without_citations",
+                                              "insufficiency_beside_grounded")
+                        if check[k] or k != "insufficiency_beside_grounded"},
         "search_queries": [s["query"] for s in state["searches"]],
         "opened": list(dict.fromkeys(o["passage_id"] for o in state["opens"])),
         "cited": check["cited"],

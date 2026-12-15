@@ -17,11 +17,12 @@ schema 2 or RingTurn schema 3 record predates fact citations, so it had none: it
 `fact_citations` empty. That is what the record means, not a repair. Any other record is
 validated as it stands. The live parsers never call it.
 
-Parsing checks structure only (6c.1; Decisions L9): the schema, and schema 2's own status and
-insufficiency rule. The declaration rules (declaration_breaches, question_breach) are applied by
-the registry, never here: a breach is a notice, and the turn still counts. Declarations have two
-axes: position (MOVEMENT, or no_material_change) and contribution (CONTRIBUTION), which may stand
-beside no_material_change.
+Parsing checks structure only (6c.1; Decisions L9): the schema, and that a status of
+insufficient_corpus_basis says what was missing. The converse, a grounded turn that fills
+insufficiency too, is a declaration rule from 10d. The declaration rules (declaration_breaches,
+question_breach) are applied by the registry, never here: a breach is a notice, and the turn still
+counts. Declarations have two axes: position (MOVEMENT, or no_material_change) and contribution
+(CONTRIBUTION), which may stand beside no_material_change.
 """
 
 from typing import Literal
@@ -107,12 +108,9 @@ class RingTurn(_Frozen):
 
     @model_validator(mode="after")
     def _consistent(self):
-        # As Contribution schema 2: the only rule parsing enforces beyond the schema (L9).
-        insufficient = self.status == "insufficient_corpus_basis"
-        if insufficient and self.insufficiency is None:
+        # As Contribution: the only rule parsing enforces beyond the schema (L9).
+        if self.status == "insufficient_corpus_basis" and self.insufficiency is None:
             raise ValueError("insufficient_corpus_basis requires insufficiency")
-        if not insufficient and self.insufficiency is not None:
-            raise ValueError(f"insufficiency must be null when status is {self.status}")
         return self
 
 
@@ -133,6 +131,9 @@ def declaration_breaches(turn: RingTurn) -> list[str]:
     if ("insufficient_corpus_basis" in declared) != (turn.status == "insufficient_corpus_basis"):
         breaches.append(f"insufficient_corpus_basis is declared exactly when it is the status "
                         f"(status {turn.status}): {shown}")
+    if turn.insufficiency is not None and turn.status != "insufficient_corpus_basis":
+        breaches.append("insufficiency is given only when the status is "
+                        f"insufficient_corpus_basis (status {turn.status})")
     needs_reason = bool(declared & set(MOVEMENT)) or bool(turn.withdrawals)
     if needs_reason != bool(turn.change_reasons):
         breaches.append(f"change_reasons are given exactly when a position changed or was "

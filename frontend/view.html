@@ -156,6 +156,7 @@ let asked = 0;          // the latest request: a reply to an earlier one is disc
 let playing = false, timer = 0;
 let found = null;       // the quoted words last jumped to: {key, place}
 let screen = null;      // 'home' the question box, 'lib' all past runs, 'run' one run
+let shelved = null;     // the side panel's tab before a live run closed it, for the next finished run
 let live = null;        // the run asked from this page, while its stream is open
 const gone = {};        // run id → 'stopped' or 'lost', when its stream ended without a last event
 let full = null;        // the full inspection is open: the scroll positions to come back to
@@ -208,14 +209,19 @@ function quoted(x, line, label, more = '') {
 }
 const passage = (t, c, i) => `<details data-k="${h(c.passage_id)}"><summary>${h(c.locator ?? c.passage_id)}</summary>${c.text == null ? '<p class="flag">The trace holds no text for this passage.</p>' : `<blockquote>${h(c.text)}</blockquote>`}<p class="small">Cited for: ${words(t, 'citations', i, c.supports)}</p></details>`;
 const oracle = t => t.private.oracle.map((q, i) => `<div class="orc">${say(lines(t).oracle[i])}<p class="v"><q>${h(q.concept)}</q></p>${q.repeat_of == null ? '' : `<p class="small">Asked before, in request ${h(q.repeat_of)}</p>`}${q.where_encountered ? `<p class="small">Where it came up: ${h(q.where_encountered)}</p>` : ''}<div class="ans">${bot('O')}<div><b>Oracle</b>${q.outcome === 'bridged' ? '' : ` <span class="small">${word(ORACLE, q.outcome)}</span>`}${q.explanation ? `<p class="v pre">${h(q.explanation)}</p>` : ''}${q.anchors.length ? `<p class="small">Explained through: ${h(list(q.anchors))}</p>` : ''}${q.left_out.length ? `<p class="small">Left out: ${h(list(q.left_out))}</p>` : ''}</div></div></div>`).join('');
+const settles = t => Boolean(t.said.insufficiency) && t.said.status === 'grounded';  // an answer, and what its texts leave open
 const lacking = t => { const x = t.said.insufficiency; return x ? `<p class="small">Looked for: ${words(t, 'insufficiency.looked_for', null, x.looked_for)}</p><p class="small">Not found: ${words(t, 'insufficiency.not_found', null, x.not_found)}</p>` : ''; };
 const declared = s => s.declarations.map(d => word(DECLARED, d)).join(', ');
+
+const retries = mine => (V.retrying ?? []).filter(mine);
+const busy = ([r]) => r ? `<p class="small">${dots}The model’s server is busy. Trying again${r.of == null ? '' : `, ${h(r.attempt)} of ${h(r.of)}`}.</p>` : '';
 
 function ended(t) {  // a turn with no words, or one that failed after them
   if (t.state === 'failed') return say(S.failures.find(l => l.parts[0].figure_id === t.figure_id)) + `<p class="flag">Failed: ${word(FAILURE, t.failure_class)}</p>`;
   if (t.state === 'cancelled') return '<p class="flag">Cancelled</p>';
   if (t.state !== 'working') return '';
   if (over()) return '<p class="flag">Unfinished when the run ended</p>';
+  const again = busy(retries(r => r.role === 'figure' && r.figure_id === t.figure_id)); if (again) return again;
   const q = t.private.searches.at(-1);
   return `<p class="small">${dots}${q == null ? 'Working' : `Searching for <q>${h(q)}</q>`}</p>`;
 }
@@ -232,7 +238,7 @@ function msg(t, full) {
   if (full) p.push(oracle(t));
   if (s) {
     if (s.declaration_notices.length) p.push(lab(`Declares: ${declared(s)}`), ...s.declaration_notices.map(flag));  // contradictory: no line
-    p.push(say(l.declares), `<p class="v pre">${words(t, 'position', null, s.position)}</p>`, lacking(t), say(l.last));
+    p.push(say(l.declares), `<p class="v pre">${words(t, 'position', null, s.position)}</p>`, settles(t) ? lab('Grounded, and says what its texts do not settle') : '', lacking(t), say(l.last));
     if (s.question) p.push(quoted(s.question, l.question, 'Asks', `<p class="v">${words(t, 'question', null, s.question.text)}</p>`));
     s.challenges.forEach((c, i) => p.push(quoted(c, l.challenges[i], 'Challenges', `<p class="v">${words(t, 'challenges', i, c.claim)}</p>`)));
     s.challenge_moves.forEach(m => p.push(lab(`${word(MOVE, m.move)} ${h(m.challenge_id)}`) + flag(m.notice)));
@@ -321,7 +327,7 @@ function verdict() {  // the Detective's message: what it found, and where only 
   if (D.skipped != null) return detective() + report;
   const terms = V.turns.flatMap(t => t.unbridged.map(u => [t, u])), {rows, cols} = size();
   const at = terms.length ? {row: (terms[0][0].round ?? 1) - 1, col: Math.max(0, V.cast.findIndex(c => c.figure_id === terms[0][0].figure_id))} : null;
-  const picture = glass[`${run}/${rows}/${cols}/${JSON.stringify(at)}`] ??= SC.detective({rows, cols, at});
+  const picture = glass[`${run}/${rows}/${cols}/${JSON.stringify(at)}`] ??= SC.detective({rows, cols, at, rest: !at});  // its work is over: the glass roams only while it is at it
   const says = terms.length ? `<h3 class="flag">“${h(terms[0][1].surface)}”</h3><p>${h(short(terms[0][0].figure_id))} used a modern term that nothing supplied carries.${terms.length > 1 ? ` ${terms.length - 1} more like it.` : ''}</p>` : D.hard > 0 || D.soft > 0 ? '' : '<h3>Nothing found.</h3>';
   return `<div class="verdict">${picture}<div>${says}${detective()}${report}</div></div>`;
 }
@@ -346,7 +352,8 @@ const WORK = {
     return {key: 'researcher', picture: SC.researcher, words: `<h2>The Researcher is searching the web</h2><p class="small">Using Exa</p>${(V.progress.research?.searches ?? []).map(q => `<div class="hit"><b>“${h(q.query)}”</b>${q.results == null ? '' : count(q.results, 'result')}${q.opened.map(site).join('')}</div>`).join('')}`};
   },
   deliberating() {
-    const w = waiting(); if (!w.length) return null;
+    const w = waiting();
+    if (!w.length) return retries(r => r.role === 'host_intervention').length ? {key: 'host', picture: SC.host, words: '<h2>The Host is checking the round</h2>'} : null;
     const [t, q] = w.at(-1), name = h(short(t.figure_id));
     return {key: `oracle/${t.figure_id}`, picture: () => SC.oracle(t.figure_id), caption: S.asks, words: `<h2>${name} asks the Oracle</h2><p class="small">What is meant by</p><p class="big">“${h(q.concept)}”</p><p class="small">Only ${name} will see the answer.</p>${w.length > 1 ? `<p class="small">${w.length === 2 ? 'and one more' : `and ${w.length - 1} more`}</p>` : ''}`};
   },
@@ -367,7 +374,7 @@ function stage() {
     $('pic').innerHTML = w ? w.picture() : '';
   }
   if (!w) return redraw($('caption'), '');
-  patch($('words'), w.words);
+  patch($('words'), w.words + busy(retries(r => r.role !== 'figure')));
   redraw($('caption'), (w.caption ?? S.now)?.parts.map(p => h(p.text ?? p.name)).join('') ?? '');
   if (w.key !== 'all24') return;
   const faces = [...$('pic').querySelectorAll('.disc')], light = on => faces.forEach((f, i) => f.classList.toggle('lit', on(f.dataset.who, i)));
@@ -462,7 +469,7 @@ const PANE = {
     return `<div class="who">${disc(t.figure_id, t.name)}<div><b>${h(t.name)}</b><br><span class="small">${t.round > 1 ? `Round ${h(t.round)}` : 'Answering alone'}</span></div></div>${ended(t)}`
       + (s?.declarations.length ? `<h3>Declared</h3><p>${declared(s)}</p>${s.declaration_notices.map(flag).join('')}` : '')
       + (s?.answer ? `<h3>Answer to question ${h(s.answer.question_id)}</h3><p class="v pre">${words(t, 'answer', null, s.answer.text)}</p>` : '')
-      + (s ? `<h3>Reasoning</h3><p class="v pre">${words(t, 'reasoning', null, s.reasoning)}</p>${s.insufficiency ? `<h3>Texts insufficient</h3>${lacking(t)}` : ''}` : '')
+      + (s ? `<h3>Reasoning</h3><p class="v pre">${words(t, 'reasoning', null, s.reasoning)}</p>${s.insufficiency ? `<h3>${settles(t) ? 'What its texts do not settle' : 'Texts insufficient'}</h3>${lacking(t)}` : ''}` : '')
       + (s?.question ? `<h3>Question to ${h(s.question.to_name)}</h3><p class="v">${words(t, 'question', null, s.question.text)}</p>` : '')
       + (s?.challenges.length ? `<h3>Challenges</h3>${s.challenges.map((c, i) => `<p><b>${h(c.to_name)}.</b> <span class="v">${words(t, 'challenges', i, c.claim)}</span></p>`).join('')}` : '')
       + (s?.change_reasons.length ? `<h3>Why the position moved</h3>${s.change_reasons.map(c => `<p><b>${word({}, c.kind)}.</b> ${h(c.detail)}${c.ref ? ` <span class="small">${h(c.ref)}</span>` : ''}</p>`).join('')}` : '')
@@ -602,6 +609,7 @@ async function go(to, mode) {
 }
 async function load(id) {
   if (live && id === live.id) return watch();
+  if (shelved) { tab ??= shelved; shelved = null; }
   leaveLibrary(); screen = 'run'; stop(); loading = true;  // no step of the old run can overtake this
   if (run !== id) { run = id; V = null; redraw($('chat'), ''); stage(); $('q').textContent = RUNS?.find(r => r.run_id === id)?.question ?? ''; $('stat').textContent = 'Opening'; redraw($('rooms'), ''); pane(); }
   steps = V ? steps : []; controls(); runList();
@@ -719,8 +727,12 @@ function arrived() {
 }
 function take(data) { V = data.view; S = data.script; models = data.models; steps = data.steps; k = Math.max(0, steps.length - 1); }
 function watch() {  // open the live run, from the question box or from another run
+  if (!watching()) {  // a live run starts with the side panel closed
+    if (innerWidth > 1100) shelved ??= tab === 'turn' ? 'answer' : tab;
+    tab = null;
+  }
   ++asked; stop(); leave(); leaveLibrary(); loading = false; screen = 'run';
-  run = live.id; room = null; sel = null; found = null; if (innerWidth <= 1100) tab = null; else if (tab === 'turn') tab = 'answer';
+  run = live.id; room = null; sel = null; found = null;
   if (hashed() !== run) location.hash = run;
   $('sure').hidden = true; $('going').hidden = false;
   bars(); runList(); clock();

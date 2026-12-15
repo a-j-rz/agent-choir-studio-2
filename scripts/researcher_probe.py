@@ -35,6 +35,8 @@ from core.config import RESEARCH_PAGE_TEXT_MAX_CHARS, RESEARCH_FETCH_MAX_BYTES  
 from core.llm import LLMResult  # noqa: E402
 from core.runner import relay  # noqa: E402
 from core.trace import TRACES_DIR  # noqa: E402
+from scripts import offline_traces  # noqa: E402
+from scripts.offline_traces import run_folder  # noqa: E402
 from research.factpack import (ResearchFailed, ResearcherOutput, ResearchInput, choir_view,  # noqa: E402
                                normalise, numbers, verify)
 from research.fetch import LiveFetch, ReplayFetch, StubFetch, error_class, to_text  # noqa: E402
@@ -198,7 +200,7 @@ def page_bytes(path: str) -> bytes:
 
 def events_of(run_id: str) -> list[dict]:
     return [json.loads(x) for x in
-            (TRACES_DIR / run_id / "events.jsonl").read_text(encoding="utf-8").splitlines()]
+            (run_folder(run_id) / "events.jsonl").read_text(encoding="utf-8").splitlines()]
 
 
 async def traced(label: str, body) -> tuple[str | None, object]:
@@ -219,7 +221,7 @@ async def traced(label: str, body) -> tuple[str | None, object]:
     except Exception as error:  # the run failed; it is in the trace
         print(f"  FAIL {label}: {error!r}")
         FAILURES.append(label)
-    print(f"  trace: traces/{run_id}")
+    print(f"  trace: {run_id}")
     return run_id, holder.get("value")
 
 
@@ -275,7 +277,7 @@ async def section1(servers: Servers):
     check("dropped fields named in the event",
           ["highlightScores", "highlights", "id", "summary", "text"], results[0]["dropped_fields"])
     check("no content field text anywhere in events.jsonl", False,
-          "CONTENT-FIELD-MUST-BE-DROPPED" in (TRACES_DIR / run_id / "events.jsonl").read_text())
+          "CONTENT-FIELD-MUST-BE-DROPPED" in (run_folder(run_id) / "events.jsonl").read_text())
     check("rate-limit headers recorded", {"x-ratelimit-limit": "10", "x-ratelimit-remaining": "9"},
           results[0]["rate_limit"])
     refused = [e["payload"] for e in events if e["type"] == "research_refused"
@@ -670,7 +672,7 @@ async def section4(servers: Servers):
         for c in gap.accepted:
             f = fetched[c.url]
             q = queries[f["query_id"]]
-            raw = json.loads((TRACES_DIR / run_id / "raw" / f["raw_file"]).read_text())
+            raw = json.loads((run_folder(run_id) / "raw" / f["raw_file"]).read_text())
             chains.append((gap.gap_id, q["gap_id"], c.url in [r["url"] for r in results[q["query_id"]]["results"]],
                            normalise(c.extract) in normalise(raw["text"])))
     check("chain per accepted claim: (gap, query's gap, url in its results, extract on page)",
@@ -690,8 +692,8 @@ async def section5(servers: Servers, recorded_run: str, base: str, pack, view):
     servers.stop()
     hits = servers.hits
     run_id, replayed = await scripted_run("5 replay (both servers stopped)", base,
-                                          ReplaySearch(TRACES_DIR / recorded_run),
-                                          ReplayFetch(TRACES_DIR / recorded_run))
+                                          ReplaySearch(run_folder(recorded_run)),
+                                          ReplayFetch(run_folder(recorded_run)))
     events = events_of(run_id)
     v = next(e["payload"] for e in events if e["type"] == "fact_pack_choir_view")
     check("identical fact pack", pack.model_dump(), replayed.model_dump() if replayed else None)
@@ -714,9 +716,9 @@ async def section6():
     servers.stop()
     sent = servers.received_keys[before:]
     check("the stand-in received the marker in x-api-key, every search", [MARKER] * 3, sent)
-    hits = [str(p.relative_to(TRACES_DIR / run_id)) for p in sorted((TRACES_DIR / run_id).rglob("*"))
+    hits = [str(p.relative_to(run_folder(run_id))) for p in sorted((run_folder(run_id)).rglob("*"))
             if p.is_file() and MARKER.encode() in p.read_bytes()]
-    files = sum(1 for p in (TRACES_DIR / run_id).rglob("*") if p.is_file())
+    files = sum(1 for p in (run_folder(run_id)).rglob("*") if p.is_file())
     check(f"marker in no byte of the run folder ({files} files scanned)", [], hits)
 
 
@@ -1260,7 +1262,7 @@ def live_report(batch: list[dict]) -> str:
         if run_id is None:
             out.append(f"\n=== {b['source_run']}: no trace ({b['error']})")
             continue
-        run_dir = TRACES_DIR / run_id
+        run_dir = run_folder(run_id)
         events = events_of(run_id)
         summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
         durations.append(summary["duration_s"])
@@ -1361,6 +1363,7 @@ if __name__ == "__main__":
                       help="7a.5: the fixes on the stage-2 run folders, offline")
     mode.add_argument("--live", choices=("as-written", "live-only"),
                       help="stage 2: live Researcher runs on the selected sources")
+    offline_traces.add_keep(parser)
     args = parser.parse_args()
     if args.list_gaps:
         sys.exit(list_gaps())
@@ -1368,4 +1371,4 @@ if __name__ == "__main__":
         sys.exit(stage2_proofs())
     if args.live:
         sys.exit(asyncio.run(live_batch(live_only=args.live == "live-only")))
-    sys.exit(asyncio.run(main()))
+    sys.exit(offline_traces.offline(main, args.keep))

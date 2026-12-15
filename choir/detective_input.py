@@ -124,6 +124,22 @@ def said_named(turn: Contribution | RingTurn) -> dict[str, Any]:
     return {k: v for k, v in out.items() if v is not None}
 
 
+def insufficient_turns(run_dir: Path, upto_seq: int | None = None) -> set[tuple[str, int]]:
+    """(figure, round) of every turn whose status is insufficient_corpus_basis, from the same
+    events the input is compiled from. The compiled input does not carry a turn's status, and from
+    10d a grounded turn may fill the insufficiency fields too, so this goes beside the input to
+    the checks on the model's output; the model never sees it."""
+    events, _, _ = events_prefix(Path(run_dir), upto_seq)
+    out = set()
+    for t in segment_turns(events, topology_of(events, load_ring(Path(run_dir)))):
+        for e in t["events"]:
+            said = e["payload"].get({"contribution": "contribution", "ring_turn": "turn"}
+                                    .get(e["type"], ""))
+            if said and said["status"] == "insufficient_corpus_basis":
+                out.add((t["figure"], t["round"] if t["round"] is not None else 1))
+    return out
+
+
 def flatten_said(said: dict[str, Any]) -> list[str]:
     """said_named's strings, in order: the fields a quote may be anchored in (one, never two)."""
     out: list[str] = []

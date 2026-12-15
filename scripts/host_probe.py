@@ -27,7 +27,8 @@ from core.config import role_config
 from core.events import Event
 from core.llm import LLMResult
 from core.runner import relay
-from core.trace import TRACES_DIR
+from scripts import offline_traces
+from scripts.offline_traces import run_folder
 from host.records import DIMENSIONS
 from host.triage import DIMENSIONS as DIMENSION_NAMES, normalise
 from host.run import host_run, host_triage_only
@@ -630,8 +631,8 @@ async def offline() -> int:
                     host_triage.call_model, host_score.call_model, host_cast.call_model = real
                     host_run_module.research, host_run_module.research_backends = real_research
                 run_id = events[-1].run_id
-                summary = json.loads((TRACES_DIR / run_id / "summary.json").read_text())
-                misses = check_case(c, events, summary, calls, TRACES_DIR / run_id)
+                summary = json.loads((run_folder(run_id) / "summary.json").read_text())
+                misses = check_case(c, events, summary, calls, run_folder(run_id))
             finally:
                 host_cast.load_roster, host_cast.roster_input = real_roster, real_roster_input
                 host_cast.search_corpora = real_search
@@ -643,7 +644,7 @@ async def offline() -> int:
             ok = ok and not misses
     print("\n######## OFFLINE RUNS (0 live calls)")
     for group, name, run_id, status, outcome, topology, n2, n3, misses in rows:
-        print(f"{'PASS' if not misses else 'FAIL'}  {group}  {name:<48} traces/{run_id}  "
+        print(f"{'PASS' if not misses else 'FAIL'}  {group}  {name:<48} {run_id}  "
               f"{status:<8} {outcome or '-':<22} {topology or '-':<13} call2×{n2} call3×{n3}"
               + (f"  {misses}" if misses else ""))
     manifest_ok = check_built_manifests()
@@ -717,9 +718,11 @@ if __name__ == "__main__":
     parser.add_argument("question", nargs="?")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--triage-only", action="store_true")
+    offline_traces.add_keep(parser)
     args = parser.parse_args()
     if args.offline == bool(args.question):
         parser.error("give a question, or --offline (not both)")
     if args.offline and args.triage_only:
         parser.error("--triage-only is for live runs")
-    sys.exit(asyncio.run(offline() if args.offline else live(args.question, args.triage_only)))
+    sys.exit(offline_traces.offline(offline, args.keep) if args.offline
+             else asyncio.run(live(args.question, args.triage_only)))

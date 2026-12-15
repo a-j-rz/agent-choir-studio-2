@@ -1341,6 +1341,81 @@ async def case_39(m):
         check("javascript" in reply.headers["content-type"], reply.headers["content-type"], m)
 
 
+# ---------------------------------------------------------------- 10d
+
+
+def case_40(m):
+    run = Run().host()
+    for f in CAST:
+        run.bind(f)
+
+    def retry(role, fid, attempt, of=3, wait=5):
+        run.emit("round_trip_retry", role, {"trip": 1, "error_class": WHY, "status": 503,
+                 "code": WHY, "wait_s": wait, "wait_source": "config", "attempt": attempt, "of": of}, fid)
+
+    def now():
+        view = build_view(run.events, NAMES)
+        check(WHY not in json.dumps(view), f"after event {len(run.events)}: an error's text", m)
+        got = view["retrying"]
+        return got and [(r["role"], r["figure_id"], r["attempt"], r["of"], r["wait_s"]) for r in got]
+
+    def expect(want, label):
+        got = now()
+        check(got == want, f"{label}: {got}", m)
+    expect(None, "nobody waits")
+    retry("figure", A, 1)
+    expect([("figure", A, 1, 3, 5)], "one waits")
+    retry("figure", B, 1)
+    retry("oracle", C, 1, 1, 2)
+    expect([("figure", A, 1, 3, 5), ("figure", B, 1, 3, 5), ("oracle", C, 1, 1, 2)], "three at once")
+    retry("figure", A, 2, wait=15)
+    expect([("figure", B, 1, 3, 5), ("oracle", C, 1, 1, 2), ("figure", A, 2, 3, 15)], "a second try")
+    run.emit("round_trip", "figure", {"est_cost_usd": 0.1}, A)
+    expect([("figure", B, 1, 3, 5), ("oracle", C, 1, 1, 2)], "the answer clears it")
+    run.emit("round_trip", "figure", {"est_cost_usd": 0.1}, C)
+    expect([("figure", B, 1, 3, 5), ("oracle", C, 1, 1, 2)], "another seat's answer does not")
+    run.emit("round_trip_failed", "figure", {"error": WHY, "attempts": 4}, B)
+    run.emit("figure_failed", "figure", {"failure_class": "transient_exhausted", "error": WHY}, B)
+    run.emit("figure_cancelled", "figure", {"reason": "cancelled_by_hard_fail"}, C)
+    expect(None, "a lost lane and a cancelled one")
+    run.emit("editor_bound", "editor")
+    retry("editor", None, 1)
+    expect([("editor", None, 1, 3, 5)], "the Editor")
+    run.emit("budget_exhausted", "editor", {"spent_usd": 1, "cap_usd": 1})
+    expect(None, "the budget stopped it")
+    retry("editor", None, 2)
+    run.end("run_aborted", reason="client disconnected")
+    expect(None, "the run is over")
+    old = Run().host()
+    old.bind(A)
+    old.emit("round_trip_retry", "figure", {"trip": 1, "wait_s": 2}, A)  # before 10d: no number
+    got = build_view(old.events, NAMES)["retrying"]
+    check(got == [{"role": "figure", "figure_id": A, "attempt": None, "of": None, "wait_s": 2}],
+          f"an older event: {got}", m)
+
+
+def case_41(m):
+    """A grounded turn that says what its texts do not settle reads as grounded everywhere."""
+    words = {"looked_for": "a rule for pensions", "not_found": "any such rule"}
+    for status in ("grounded", "insufficient_corpus_basis"):
+        run = Run().host("hub_and_spoke")
+        run.bind(A)
+        run.speak(A, status=status, insufficiency=words)
+        view = build_view(run.events, NAMES)
+        said = view["turns"][0]["said"]
+        check((said["status"], said["insufficiency"]) == (status, words), f"{status}: {said}", m)
+        line = json.dumps(veneer.script(view)["turns"][0]["declares"])
+        plain = Run().host("hub_and_spoke")
+        plain.bind(A)
+        plain.speak(A)
+        same = line == json.dumps(veneer.script(build_view(plain.events, NAMES))["turns"][0]["declares"])
+        check(same == (status == "grounded"), f"{status}: the line {line}", m)
+    page = PAGE.read_text(encoding="utf-8")
+    for text in ("Grounded, and says what its texts do not settle", "What its texts do not settle",
+                 "The model’s server is busy. Trying again"):
+        check(text in page, f"the page never says {text!r}", m)
+
+
 def quotes(view):
     """Every stance, question and challenge in a view, with its turn."""
     for t in view["turns"]:
@@ -1437,6 +1512,8 @@ CASES = [
     ("37 a listed run's cast; an old index is rebuilt", case_37),
     ("38 the bios are the roster's, and display only", case_38),
     ("39 the drawings are served, and reach nowhere", case_39),
+    ("40 who is waiting to try again", case_40),
+    ("41 grounded, and says what its texts do not settle", case_41),
 ]
 
 

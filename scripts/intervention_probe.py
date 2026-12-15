@@ -51,6 +51,7 @@ from host.records import (APPENDED_TEMPLATE, AppendedFacts, ChoirInput, FactPack
 from research.factpack import FactPack
 import scripts.choir_probe as probe
 import scripts.ring_run_probe as rrp
+from scripts import offline_traces
 from scripts.skip import Skip, check_tally, closing, tally, verdict  # 8a: case 10 SKIPs
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -405,7 +406,7 @@ async def case_8():
     item = LedgerItem(quote="rests his case on the added rate", figure_id=A, passages=[],
                       facts=["F3"], reason="r", status="traced")
     out = SimpleNamespace(findings=[], bridges=[], ledger=[item])
-    ledger = check_detective_output(out, doc)["ledger"]
+    ledger = check_detective_output(out, doc, set())["ledger"]
     check([x["class"] for x in ledger] == ["traced"], f"classify {ledger}", misses)
     shown = sorted(set(versions.values()))
     return f"check 13 cited ok, uncited refused · facts_version {shown}", misses
@@ -570,5 +571,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--offline", action="store_true", required=True)
     parser.add_argument("--only", type=int, nargs="*")
+    offline_traces.add_keep(parser)
     args = parser.parse_args()
-    sys.exit(asyncio.run(offline(set(args.only or []))))
+    sys.exit(offline_traces.offline(lambda: offline(set(args.only or [])), args.keep))
