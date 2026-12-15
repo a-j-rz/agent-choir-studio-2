@@ -10,8 +10,13 @@ Blank lines and lines starting with '#' are ignored. Matching is case-insensitiv
     python3 scripts/identity_scan.py --selftest  prove the scan fires and stays quiet, on a temp list
 
 A missing or empty terms file is a failure, never a silent pass: a guard with nothing to look for
-is not a guard. Exit 0 = clean, 1 = a hit or no terms, 2 = usage.
+is not a guard.
+
+One vendored file is skipped, and only while it is byte for byte the published one (VENDORED): a term
+occurs in it by chance, inside longer names. Its path is still scanned, the skip is always printed,
+and one changed byte puts it back under the scan. Exit 0 = clean, 1 = a hit or no terms, 2 = usage.
 """
+import hashlib
 import os
 import subprocess
 import sys
@@ -19,6 +24,11 @@ import tempfile
 from pathlib import Path
 
 DEFAULT_TERMS = Path.home() / ".config" / "agent-choir" / "identity-terms.txt"
+# path -> SHA-256 of the publisher's own file (npm, mermaid 11.17.2, dist/mermaid.min.js)
+VENDORED = {
+    "frontend/about/lib/mermaid.min.js":
+        "581ed7d74bd9048d0e3a91363927d72ef22942d7722546b27f7cc29e35390eb8",
+}
 HOOK = """#!/bin/sh
 # Installed by scripts/identity_scan.py --install. Refuses identifying strings (Decisions G1).
 exec python3 scripts/identity_scan.py --staged
@@ -50,10 +60,23 @@ def hits_in(lines, terms):
                 yield where, term
 
 
+def is_published(path: str, data: bytes) -> bool:
+    """True only for a listed vendored file whose bytes are exactly the published ones."""
+    return VENDORED.get(path) == hashlib.sha256(data).hexdigest()
+
+
 def staged_lines():
     """Added lines in the staged diff, and the staged file names themselves."""
+    skipped = []
+    for path in git("diff", "--cached", "--name-only", "--diff-filter=d", "--no-renames").splitlines():
+        if path in VENDORED:
+            blob = subprocess.run(["git", "show", f":{path}"], check=True, capture_output=True).stdout
+            if is_published(path, blob):
+                print(f"identity scan: contents skipped, the published file: {path}")
+                skipped.append(f":(top,exclude){path}")
+                yield f"{path} (file name)", path
     current = None
-    for line in git("diff", "--cached", "--unified=0", "--no-color").splitlines():
+    for line in git("diff", "--cached", "--unified=0", "--no-color", "--", ":/", *skipped).splitlines():
         if line.startswith("+++ "):
             current = line[6:] if line.startswith("+++ b/") else line[4:]
             yield f"{current} (file name)", current
@@ -65,7 +88,11 @@ def tracked_lines():
     for name in git("ls-files").splitlines():
         yield f"{name} (file name)", name
         try:
-            text = Path(name).read_text(encoding="utf-8")
+            data = Path(name).read_bytes()
+            if is_published(name, data):
+                print(f"identity scan: contents skipped, the published file: {name}")
+                continue
+            text = data.decode("utf-8")
         except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError):
             continue
         for n, line in enumerate(text.splitlines(), 1):
@@ -108,6 +135,16 @@ def selftest() -> int:
         ok = got == want
         failed += not ok
         print(f"{'PASS' if ok else 'FAIL'}  {label}")
+    path, real = next(iter(VENDORED)), VENDORED[next(iter(VENDORED))]
+    VENDORED[path] = hashlib.sha256(b"published").hexdigest()
+    for label, where, data, want in [
+        ("the published file at its own path is skipped", path, b"published", True),
+        ("one changed byte and it is scanned", path, b"publisheD", False),
+        ("the same bytes at another path are scanned", "elsewhere.js", b"published", False)]:
+        ok = is_published(where, data) is want
+        failed += not ok
+        print(f"{'PASS' if ok else 'FAIL'}  {label}")
+    VENDORED[path] = real
     with tempfile.TemporaryDirectory() as d:
         empty = Path(d) / "terms.txt"
         empty.write_text("# only a comment\n\n", encoding="utf-8")

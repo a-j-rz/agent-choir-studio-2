@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a run works</title>
+<meta name="claude:search" content="An interactive, animated map of a multi-agent deliberation: a question travels from a host through research, casting, two ways of deliberating, an editor and a detective. A person picks a journey and plays it, or clicks any stop to see what it does, sees and never sees. Illustrated board-game style route map, oxblood sidebar, white ground, serif headings. A flowchart or process diagram explainer.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191313);--ink:light-dark(#241618,#f1e9e8);--soft:light-dark(#6b5759,#b9a6a6);--side:#4a1520;--tint:light-dark(#f7f0ee,#261c1c);--line:light-dark(#d9c8c4,#4d3936);--wall:light-dark(#4a1520,#c98a93);--go:light-dark(#b23a00,#ff9a63);--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0}h1,h2{font-family:var(--serif);font-weight:500;line-height:1.12}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.small{font-size:13.5px;color:var(--soft)}#maps a{color:inherit}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+header{padding:16px 22px 12px;display:grid;gap:10px}header h1{font-size:33px}#trips{display:flex;flex-wrap:wrap;gap:7px}#trips button{border:1.5px solid var(--line);background:none;border-radius:22px;min-height:40px;padding:4px 15px}#trips button:hover{background:var(--tint)}#trips button[aria-pressed=true]{background:var(--wall);border-color:var(--wall);color:var(--bg)}
+#board{overflow:auto;padding:0 10px}#board svg.map{display:block;width:100%;height:100%;min-width:860px;min-height:430px}
+#ctl{display:flex;align-items:center;gap:8px 12px;padding:10px 22px 16px}#ctl button{min-height:44px;border:0;border-radius:9px;background:var(--tint);padding:0 17px;font-weight:500}#ctl #play{background:var(--wall);color:var(--bg);min-width:88px}#ctl button:disabled{opacity:.4;cursor:default}
+#pane{grid-column:2;grid-row:1/-1;border-left:1px solid var(--line);overflow:auto;padding:20px 22px 36px;display:grid;align-content:start;gap:12px}#pane .art{width:84px;height:84px;border-radius:19px;overflow:hidden}#pane h2{font-size:27px}#pane h3{font-size:14px;margin-top:5px}#pane ul{padding-left:18px}#pane .here{background:var(--tint);border-radius:12px;padding:13px 15px;font:18px/1.42 var(--serif)}#pane .here b{display:block;font:600 13.5px/1.4 system-ui;color:var(--go);margin-bottom:3px}
+#next{display:grid;gap:6px}#next button{border:1px solid var(--line);background:none;border-radius:9px;min-height:44px;text-align:left;padding:7px 12px}#next button:hover{background:var(--tint)}#next span{color:var(--soft)}
+@media(max-width:1080px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(360px,52vh) auto auto;height:auto}#pane{grid-column:1;grid-row:auto;border-left:0;border-top:1px solid var(--line)}header h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="app">
+<header><h1>How a run works</h1><div id="trips" role="group" aria-label="Follow a question"></div><p class="small" id="maps"><a href="../senses/">Senses map</a> · <a href="../works/">Works map</a></p></header>
+<script>if(parent!==window)document.getElementById('maps').remove()</script>
+<style>
+.e{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}.e.side{stroke-dasharray:2 10}.e.lit{stroke:var(--go);stroke-width:5}.e.side.lit{stroke-dasharray:2 10;stroke-width:7}
+.n{cursor:pointer;outline:0}.n .box{fill:var(--bg);stroke:var(--line);stroke-width:3;transition:.3s}.n text{font:500 15px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.n .sub{font-weight:400;font-size:13px;fill:var(--soft)}
+.n .in{transition:opacity .4s}.tour .n:not(.been) .in{opacity:.38}.tour .n:not(.been) text{opacity:.6}.n.on .box{stroke:var(--go);stroke-width:6}.n:hover .box{stroke:var(--wall)}.n:focus-visible .box{stroke:var(--go);stroke-width:6}
+.el{font:15px system-ui,sans-serif;fill:var(--soft);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+#tok{pointer-events:none}.pulse{animation:pu 1.6s infinite;transform-box:fill-box;transform-origin:center}@keyframes pu{from{opacity:.8}to{opacity:0;scale:1.45}}
+</style>
+<div id="board"></div>
+<div id="ctl"><button id="back">Back</button><button id="play">Play</button><button id="fwd">Next</button><span class="small" id="pos" role="status"></span></div>
+<aside id="pane" aria-live="polite"></aside>
+</div>
+<script src="avatars.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),S=64;
+const strip=s=>s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''),K='#2b1d1a';
+const four=(a)=>a.map((f,i)=>`<svg x="${i%2*50+3}" y="${(i>>1)*50+3}" width="44" height="44" viewBox="0 0 100 100">${strip(AV.person(f))}</svg>`).join('');
+const ART={H:strip(AV.role('H')),R:strip(AV.role('R')),O:strip(AV.role('O')),E:strip(AV.role('E')),D:strip(AV.role('D')),
+q:`<rect width="100" height="100" fill="#ffd9a0"/><path d="M18 24H82V66H50L34 82V66H18Z" fill="#fff" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M41 40Q43 31 51 32Q60 33 59 41Q58 47 50 49V53" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="59.500" r="2.800" fill="${K}"/>`,
+you:`<rect width="100" height="100" fill="#bfe0d4"/><rect x="20" y="18" width="60" height="64" rx="6" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M30 34H70M30 45H62" stroke="#9aa9a3" stroke-width="5" stroke-linecap="round"/><path d="M34 63L45 73L67 54" fill="none" stroke="#b23a00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+ask:`<rect width="100" height="100" fill="#bfe0d4"/><path d="M12 22H62V52H36L24 63V52H12Z" fill="#fff" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M38 60H88V88H76V96L64 88H38Z" fill="#ffd9a0" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M23 37H51M48 74H78" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
+end:`<rect width="100" height="100" fill="#f4e7c3"/><path d="M30 14V90" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M32 18H80L68 36L80 54H32Z" fill="#c0392f" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`,
+ans:`<rect width="100" height="100" fill="#dfe6d2"/><rect x="22" y="14" width="56" height="72" rx="4" fill="#fffdf7" stroke="${K}" stroke-width="4"/><path d="M32 30H68M32 42H68M32 54H68M32 66H54" stroke="#2b3a67" stroke-width="5" stroke-linecap="round"/>`,
+rep:`<rect width="100" height="100" fill="#f2dda6"/><circle cx="50" cy="50" r="29" fill="none" stroke="#fffdf7" stroke-width="14"/><path d="M50 21A29 29 0 1 1 22 57" fill="none" stroke="#0c6b6b" stroke-width="14"/>`,
+stop:`<rect width="100" height="100" fill="#dcdfe6"/><path d="M36 14H64L86 36V64L64 86H36L14 64V36Z" fill="#c0392f" stroke="${K}" stroke-width="4"/><path d="M36 14H64L86 36V64L64 86H36L14 64V36Z" fill="none" stroke="#fff" stroke-width="3" transform="translate(50 50) scale(.84) translate(-50 -50)"/><path d="M32 52L44 63L68 39" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+gap:`<svg viewBox="0 0 100 100" width="100" height="100">${strip(AV.role('H'))}</svg><svg x="50" y="50" width="50" height="50" viewBox="0 0 100 100">${strip(AV.role('R'))}</svg><path d="M50 100V50H100" fill="none" stroke="${K}" stroke-width="3"/>`,
+rooms:`<rect width="100" height="100" fill="#4a1520"/>`+four(['plato','aristotle','adam_smith','friedrich_nietzsche']),
+walls:`<rect width="100" height="100" fill="#4a1520"/>`+four(['carl_jung','john_stuart_mill','confucius','friedrich_nietzsche']),
+chat:`<rect width="100" height="100" fill="#f3c9bd"/><circle cx="50" cy="50" r="22" fill="#b07a45" stroke="${K}" stroke-width="4"/>`+[['carl_jung',35,2],['john_stuart_mill',68,35],['confucius',35,68],['friedrich_nietzsche',2,35]].map(([f,x,y])=>`<svg x="${x}" y="${y}" width="30" height="30" viewBox="0 0 100 100">${strip(AV.person(f))}</svg>`).join('')};
+const M='A model decides',C='Plain code decides',Y='You decide';
+// id:[x,y,art,label,sub,who,title,does,sees[],never[],limit]
+const N={
+q:[60,300,'q','Your question','',Y,'Your question','Kept word for word in the trace. It may never reach the four as you wrote it.',[],[],''],
+read:[185,300,'H','Reads it','',M,'The Host reads it','Is this worth four minds? It can answer, ask, reframe, or restate the question neutrally and send it on.',['Your words'],['Who is on the roster','How it will be scored'],'If its output breaks a rule, the run stops. It isn’t patched.'],
+direct:[185,105,'end','Answers it','the cheapest end','','Answered directly','The question needed one answer, not a panel. Nobody else is called.',[],[],''],
+clarify:[110,490,'ask','Asks you','once',Y,'“What do you mean?”','One question back to you. Your reply goes in beside your first words, and the Host reads again.',[],[],'It asks once. If it’s still unclear, the run ends there.'],
+reframe:[250,490,'end','Reframes it','','','Reframed or declined','The Host says why a panel can’t help, and may suggest a better question. The run ends.',[],[],''],
+research:[320,105,'R','Looks it up','for missing facts',M,'The Researcher','Searches the web through Exa for present-day facts only, claim by claim, each tied to a page it opened.',['The restated question','The gaps the Host named'],['The four figures','The score'],'At most 3 searches and 6 pages. If it fails before the panel sits, the run stops.'],
+weigh:[320,300,'H','Weighs it','0 to 10',M+', then plain code','How hard is it?','The Host scores five things from 0 to 2: values in conflict, room for interpretation, fields crossed, worth challenging, what’s at stake. Code adds them up and picks the route.',['The restated question','Any facts found'],['That its scores are added up','What the total decides'],'0 to 4: four private rooms. 5 to 10: the chat. Nobody can override it.'],
+pick:[450,300,'H','Picks four','from 24',M,'The Host picks four','Every figure’s texts are searched first, so the choice rests on what they wrote. The near misses are recorded with reasons.',['The restated question','Passages from all 24'],['The score','The route'],'Always exactly four.'],
+confirm:[580,300,'you','You agree it','',Y,'“Is this the question you meant?”','You see the restated question, the route and the four. You can correct the question once. You can’t choose the cast or the route.',[],[],'You may then be asked what you think. It’s kept in the trace and shown to nobody.'],
+rooms:[745,110,'rooms','Four private rooms','',M,'Four private rooms','Each figure answers once, alone, from its own texts. None knows who else was asked.',['The restated question','Supplied facts','Its own texts, when it searches'],['The other three','Your own words'],'4 searches and 3 Oracle requests each. One failure is survivable; two stop the run.'],
+oracle:[745,290,'O','The Oracle','if a figure asks',M,'The Oracle','Explains one modern idea to one figure, using only things from that figure’s world. The answer stays private to whoever asked.',['The idea','When the figure lived'],['The figure’s name','The question being debated'],'Up to 3 requests a turn.'],
+r1:[705,480,'walls','Round 1','behind walls',M,'Round 1, behind walls','All four answer at once without hearing each other. This is the baseline: what they’d have said alone.',['The restated question','Supplied facts','Its own texts, when it searches'],['The other three','Your own words'],'4 searches and 3 Oracle requests a turn.'],
+stop:[855,400,'stop','Time to stop?','after each round',C,'Time to stop?','Counts declared changes of mind. It stops when nobody moved and nobody brought anything new, when their texts fall short two rounds running, or at round 4.',['What each figure declared'],['Whether the argument is any good'],'A figure who failed never counts as agreement.'],
+gap:[985,490,'gap','A fact missing?','at most one lookup',M,'Has a fact gone missing?','When another round is coming, the Host checks whether the argument now turns on a present-day fact nobody supplied. If so, the Researcher looks once and everyone gets the result.',['The question and what’s been said'],[],'One lookup a run. If it fails, the chat carries on without it.'],
+r2:[850,575,'chat','Rounds 2 to 4','everyone hears',M,'Rounds 2 to 4','They take turns, and the first seat moves round. Each must say whether it has changed, and quote whoever it’s answering.',['Everything said so far','Its own texts, when it searches'],['Another figure’s Oracle answers'],'4 rounds at most. Only a figure can say that it changed its own mind.'],
+editor:[1035,270,'E','The Editor','',M,'The Editor','Weighs what was said and writes one answer, crediting who argued what. It says so when the panel didn’t settle it.',['Every turn','The passages they cited'],['The four figures’ libraries','Your view, if you gave one'],'It can’t add a fifth opinion or decide that a figure changed its mind.'],
+answer:[1035,105,'ans','The answer','','','The answer','What you came for. For this instrument, it’s the by-product: the trace is the point.',[],[],''],
+detective:[1165,270,'D','The Detective','runs last','Plain code and a model','The Detective','Looks for anything a figure used that nothing in the trace accounts for, and for claims no passage supports.',['The finished run'],[],'It can’t change the answer. Finding nothing isn’t proof that nothing leaked.'],
+report:[1165,445,'rep','The report','','','The report','Every measure on its own, never added into one score.',[],[],'']};
+// from>to : [path, label, lx, ly, dashed]
+const E={
+'q>read':['M60 300H185'],'read>direct':['M185 300V105','simple',155,215],'read>clarify':['M175 300Q100 380 100 490','vague',78,410],'clarify>read':['M120 490Q190 420 190 300'],'read>reframe':['M195 300Q255 390 250 490','not for a panel',318,445],
+'read>weigh':['M185 300H320','go on',252,289],'weigh>research':['M308 300V105','facts missing',254,215],'research>weigh':['M332 105V300','and again',372,215],'weigh>pick':['M320 300H450'],'pick>confirm':['M450 300H580'],
+'confirm>read':['M580 300C560 440 260 430 185 300','not quite (once)',440,412],'confirm>rooms':['M580 300Q600 120 745 110','0 to 4',600,170],'confirm>r1':['M580 300Q590 470 705 480','5 to 10',592,450],
+'rooms>oracle':['M735 110V290','',0,0,1],'oracle>rooms':['M755 290V110','',0,0,1],'r1>oracle':['M700 480Q700 370 738 290','',0,0,1],'oracle>r1':['M750 290Q722 390 712 480','',0,0,1],
+'rooms>editor':['M745 110Q930 110 1035 270'],'r1>stop':['M705 480Q760 400 855 400'],'stop>gap':['M855 400Q960 400 985 490','go on',955,411],'gap>r2':['M985 490Q960 575 850 575'],'r2>stop':['M850 575V400'],'stop>editor':['M855 400Q880 280 1035 270','stop',893,320],
+'editor>answer':['M1035 270V105'],'editor>detective':['M1035 270H1165'],'detective>report':['M1165 270V445']};
+const TRIPS=[
+['Explore',null],
+['A simple sum',1,[['q','“What’s 17 times 23?”'],['read','Nothing here for four minds to disagree about.'],['direct','391. A fraction of a cent, and no figure was woken.']]],
+['A vague one',1,[['q','“Should I take the offer?”'],['read','Which offer? It can’t be restated fairly without guessing.'],['clarify','“What is the offer, and what matters most to you in deciding?” You answer.'],['read','Now it can be restated neutrally, and it goes on.'],['weigh','Scored like any other question.'],['pick','Four are chosen from the twenty-four.'],['confirm','You check the restated question before anybody speaks.']]],
+['One that needs facts',1,[['q','A question that turns on how things stand today.'],['read','The Host names the facts it’s missing.'],['weigh','A first score, without those facts.'],['research','The Researcher looks them up. Anything it can’t support is marked as a gap.'],['weigh','Scored again with the facts in hand. The change is recorded.'],['pick','Four are chosen.'],['confirm','You agree the question.'],['r1','Everyone is given the same facts.']]],
+['Real run: rooms',0,[['q','“How do you tell the difference between protecting your peace in a close friendship and simply avoiding a hard conversation?”'],['read','Worth a panel. (This run reused the Host’s decisions from an earlier run of the same question.)'],['weigh','4 of 10: one point each for everything except crossing fields.'],['pick','Plato, Aristotle, Smith and Nietzsche.'],['confirm','4 is the top of the private-rooms range.'],['rooms','Four answers, 8 searches, 11 citations. Nobody asked the Oracle.'],['editor','A recommended conclusion.'],['detective','One hard finding: Plato said “personal boundaries”, a modern term that nothing supplied carries.'],['report','109 seconds and 1.2 cents from start to finish.']]],
+['Real run: the chat',0,[['q','“How much of our parents’ unfulfilled ambitions are we obligated to honor when shaping our own lives?”'],['read','Worth a panel. (This run reused the Host’s decisions from an earlier run of the same question.)'],['weigh','7 of 10: values in conflict and worth challenging both scored the full 2.'],['pick','Jung, Mill, Confucius and Nietzsche.'],['confirm','7 sends it to the chat.'],['r1','Four answers, none heard by the others.'],['stop','Round 1 never ends a chat.'],['gap','No missing fact.'],['r2','Round 2. The walls are down.'],['stop','Still moving, so it goes on.'],['gap','No missing fact.'],['r2','Round 3.'],['stop','Still moving.'],['gap','No missing fact.'],['r2','Round 4, the last.'],['stop','The limit. 16 turns, 30 searches, 40 citations.'],['editor','A recommended conclusion, after about a minute’s work.'],['detective','Nothing found, hard or soft.'],['report','4 min 40 s and 3.5 cents from start to finish.']]]];
+const h=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('board').innerHTML=`<svg class="map" viewBox="0 55 1235 620" role="group" aria-label="Map of a run">${Object.entries(E).map(([k,e])=>`<path class="e${e[4]?' side':''}" data-e="${k}" d="${e[0]}"/>`).join('')}${Object.values(E).filter(e=>e[1]).map(e=>`<text class="el" x="${e[2]}" y="${e[3]}">${e[1]}</text>`).join('')}${Object.entries(N).map(([k,n])=>`<g class="n" data-n="${k}" tabindex="0" role="button" aria-label="${n[3]}" transform="translate(${n[0]} ${n[1]}) scale(1.16)"><rect class="box" x="-36" y="-36" width="72" height="72" rx="17"/><svg class="in" x="-32" y="-32" width="64" height="64" viewBox="0 0 100 100"><defs><clipPath id="c-${k}"><rect width="100" height="100" rx="21"/></clipPath></defs><g clip-path="url(#c-${k})">${ART[n[2]]}</g></svg><text class="el" style="font-weight:500;font-size:15px;fill:var(--ink)" y="54">${n[3]}</text>${n[4]?`<text class="el sub" y="70">${n[4]}</text>`:''}</g>`).join('')}<g id="tok" hidden><circle class="pulse" r="15" fill="var(--go)"/><circle r="14" fill="var(--go)" stroke="var(--bg)" stroke-width="3"/><path d="M-7 -4.500H7V5H-7ZM-7 -4.500L0 1.500L7 -4.500" fill="none" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"/></g></svg>`;
+$('trips').innerHTML=TRIPS.map((t,i)=>`<button data-t="${i}" aria-pressed="false">${t[0]}</button>`).join('');
+const map=document.querySelector('.map'),edge=k=>map.querySelector(`[data-e="${k}"]`),node=k=>map.querySelector(`[data-n="${k}"]`),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let trip=0,at=0,playing=false,timer=0,raf=0,sel='q';
+const steps=()=>TRIPS[trip][2];
+function pane(k,here){const n=N[k],out=Object.keys(E).filter(e=>e.startsWith(k+'>')),li=(t,a)=>a.length?`<div><h3>${t}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+ $('pane').innerHTML=`<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${ART[n[2]]}</svg><div><h2>${n[6]}</h2>${n[5]?`<p class="small">${n[5]}</p>`:''}</div>${here?`<p class="here"><b>${TRIPS[trip][1]?'In this example':'In this run'}</b>${h(here)}</p>`:''}<p>${n[7]}</p>${li('What it’s given',n[8])}${li('What it never sees',n[9])}${n[10]?`<p class="small">${n[10]}</p>`:''}${!here&&out.length?`<div><h3>Where it can go next</h3><div id="next">${out.map(e=>`<button data-n="${e.split('>')[1]}">${N[e.split('>')[1]][3]}${E[e][1]?` <span>${E[e][1]}</span>`:''}</button>`).join('')}</div></div>`:''}`;
+ $('pane').scrollTop=0}
+function paint(){const s=steps();map.classList.toggle('tour',!!s);map.querySelectorAll('.lit,.been,.on').forEach(x=>x.classList.remove('lit','been','on'));$('tok').toggleAttribute('hidden',!s);$('tok').style.display=s?'':'none';
+ document.querySelectorAll('#trips button').forEach((b,i)=>b.setAttribute('aria-pressed',i==trip));
+ if(s){for(let i=0;i<=at;i++){node(s[i][0]).classList.add('been');if(i)edge(s[i-1][0]+'>'+s[i][0]).classList.add('lit')}if(s.slice(0,at).some(x=>x[0]=='editor')){node('answer').classList.add('been');edge('editor>answer').classList.add('lit')}node(s[at][0]).classList.add('on');pane(s[at][0],s[at][1])}
+ else{node(sel).classList.add('on');Object.keys(E).filter(e=>e.startsWith(sel+'>')).forEach(e=>edge(e).classList.add('lit'));pane(sel)}
+ $('back').disabled=!s||at==0;$('fwd').disabled=!s||at==s.length-1;$('play').disabled=!s;$('play').textContent=playing?'Pause':'Play';
+ $('pos').textContent=s?`Step ${at+1} of ${s.length}${TRIPS[trip][1]?', made-up example':', from its trace'}`:'Click any stop, or follow a question from the top.'}
+const put=(x,y)=>$('tok').setAttribute('transform',`translate(${x} ${y})`),rest=()=>{const n=N[steps()[at][0]];put(n[0]+30,n[1]-30)};
+function look(){const b=$('board'),n=node(steps()?steps()[at][0]:sel).getBoundingClientRect(),r=b.getBoundingClientRect();if(b.scrollWidth>b.clientWidth)b.scrollTo({left:b.scrollLeft+n.left-r.left-r.width/2,behavior:calm.matches?'auto':'smooth'})}
+function go(to){cancelAnimationFrame(raf);clearTimeout(timer);const s=steps(),fwd=to==at+1,e=fwd&&edge(s[at][0]+'>'+s[to][0]);
+ const land=()=>{at=to;paint();rest();look();if(playing){if(at==s.length-1){playing=false;paint();rest()}else timer=setTimeout(()=>go(at+1),1500+s[at][1].length*38)}};
+ if(!e||calm.matches)return land();const L=e.getTotalLength(),t0=performance.now(),d=Math.min(1300,450+L*2.4);
+ const f=t=>{const u=Math.min(1,(t-t0)/d),v=u<.5?2*u*u:1-(2-2*u)**2/2,p=e.getPointAtLength(L*v);put(p.x,p.y);u<1?raf=requestAnimationFrame(f):land()};raf=requestAnimationFrame(f)}
+function start(i,play){cancelAnimationFrame(raf);clearTimeout(timer);trip=i;at=0;playing=play&&!!steps();paint();if(steps()){rest();look();if(playing)timer=setTimeout(()=>go(1),2300)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-n],#back,#fwd,#play');if(!b)return;
+ if(b.dataset.t)start(+b.dataset.t,true);
+ else if(b.dataset.n){sel=b.dataset.n;start(0);look()}
+ else if(b.id=='play'){playing=!playing;if(playing)at==steps().length-1?start(trip,true):(paint(),go(at+1));else{clearTimeout(timer);cancelAnimationFrame(raf);paint();rest()}}
+ else{playing=false;go(b.id=='back'?at-1:at+1)}});
+map.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.dataset.n){e.preventDefault();sel=e.target.dataset.n;start(0);node(sel).focus()}});
+start(0);
+
+// A run's own route, from the view the app builds of its trace (choir/view.py): only what the trace
+// says. Used inside the app, at ?run=<id>; a page without the app has no such address.
+function journey(V){
+ const H=V.host,s=[],P=V.pauses,G=V.progress,R=G.research?.stage=='pre_panel'?G.research:null,names=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1),n=(k,one,many=one+'s')=>`${k} ${k==1?one:many}`;
+ const end=()=>{if(V.run.status!='complete')s.at(-1)[1]+=` The run ${{aborted:'was stopped here',failed:'failed here'}[V.run.status]??'is still going'}.`;return s};
+ const step=(k,t)=>s.push([k,t]);
+ step('q',H?`“${H.asked}”`:'Its words come with the Host’s record, and the trace ends before that.');
+ const ask=P.find(p=>p.kind=='clarify'),fix=P.find(p=>p.kind=='correction'&&p.correction!=null),yes=P.some(p=>p.kind=='correction'&&p.answer=='accepted'),put=P.find(p=>p.kind=='correction');
+ if(ask){step('read','It could not be restated fairly without asking.');step('clarify',`“${ask.asked}” ${ask.answer==null?'Nobody answered.':`The reply: “${ask.answer}”`}`);if(ask.answer==null)return end()}
+ // The asker was shown a proposal: all that led to it had happened, whatever came after.
+ if(put&&(fix||!H)){step('read','Worth a panel.');step('weigh','Scored.');step('pick',names(put.proposal.cast.map(c=>c.name))+'.');step('confirm',fix?`You corrected it: “${fix.correction}”`:yes?'You agreed the question.':'You were asked, and had not answered.');if(!fix)return end()}
+ if(!H){ // no record of the Host's: how far it got
+  if(G.outcome!='proceed'){step('read','The trace holds no decision of the Host’s.');return end()}
+  step('read','Worth a panel.');
+  if(R){step('weigh','A first score, without the missing facts.');step('research',R.state=='done'?'It finished.':'It had not finished.');if(R.state!='done')return end();step('weigh','To be scored again, with the facts.');return end()}
+  step('weigh',G.governing_total==null?'Not finished.':`${G.governing_total} of 10.`);
+  if(G.governing_total!=null)step('pick','The four were not settled.');
+  return end()}
+ const T=H.triage;
+ step('read',(fix?'Read again, with your correction. ':'')+T.reason+(V.run.replayed_from?' (The Host’s decisions were carried over from an earlier run of the same question.)':''));
+ if(T.outcome=='answer_directly'){step('direct',T.direct_answer??'Answered.');return s}
+ if(T.outcome=='reframe_or_reject'){step('reframe',T.explanation??T.suggested_question??'Declined.');return s}
+ if(T.outcome!='proceed'){step('clarify',T.clarifying_question??'Still unclear, so the run ends.');return s}
+ if(V.facts?.view_text!=null){step('weigh','A first score, without the missing facts.');step('research',V.facts.fact_ids.length?`${n(V.facts.fact_ids.length,'fact')} supplied.`:'Nothing found that could be supported.')}
+ else if(R?.state=='failed'){step('weigh','A first score, without the missing facts.');step('research','It failed.')}
+ if(H.governing_total==null)return end();
+ step('weigh',`${H.governing_total} of 10.`);
+ if(!H.chosen.length)return end();
+ step('pick',names(H.chosen.map(c=>c.name))+'.');
+ step('confirm',yes?'You agreed the question.':fix?'It went on with your correction.':'Nobody was asked in this run: it went straight on.');
+ const hub=H.topology=='hub_and_spoke',first=V.turns.filter(t=>!(t.round>1)),lost=V.turns.filter(t=>t.state=='failed'),o=a=>a.flatMap(t=>t.private.oracle),sum=(a,f)=>a.reduce((x,t)=>x+f(t),0);
+ if(!first.length)return end();
+ const did=a=>`${n(a.filter(t=>t.said).length,'answer')}, ${n(sum(a,t=>t.private.searches.length),'search','searches')}, ${n(sum(a,t=>t.citations.length),'citation')}.`+a.filter(t=>t.state=='failed').map(t=>t.failure_class=='budget_exhausted'?` The budget ran out in ${t.name}’s turn.`:` ${t.name} dropped out.`).join('');
+ const home=hub?'rooms':'r1';step(home,did(first));
+ if(o(first).length){step('oracle',`Asked about ${names([...new Set(o(first).map(q=>`“${q.concept}”`))].slice(0,3))}.`);step(home,'The answers stay with whoever asked.')}
+ if(!hub)for(const r of V.rounds){
+  if(r.round>1){const t=V.turns.filter(t=>t.round==r.round);step('r2',`Round ${r.round}. ${did(t)}`)}
+  const why=r.hard_fail?'Two figures have failed, so the run stops.':{round_1_blind:'Round 1 never ends a chat.',no_stop_signal:'Nothing told it to stop, so it goes on.',blocked:'Someone is owed a reply, so it goes on.',round_cap:'That was the last round.',all_no_material_change:'Nobody moved and nobody brought anything new, so it stops.',persistent_insufficient_basis:'Their texts fell short two rounds running, so it stops.'}[r.stop?.reason]??'';
+  step('stop',why);
+  if(r.hard_fail)return end();
+  if(r.stop?.decision!='continue')break;
+  const c=V.checks.find(c=>c.round==r.round);
+  step('gap',!c?'Not checked after this round.':c.status!='ok'?'The check itself failed, so the chat goes on.':c.intervene?`Yes: ${c.reason}`:'No missing fact.');
+ }
+ const n0=V.rounds.at(-1)?.round??1,cut=V.turns.filter(t=>t.round>n0);if(cut.length){step('r2',`Round ${n0+1}, unfinished. ${did(cut)}`);return end()}
+ const E=V.editor;if(E.state=='waiting')return end();
+ const last=s.at(-1)[0];if(!E_(last,'editor'))return end();
+ step('editor',E.state=='answered'?({recommended_conclusion:'A recommended conclusion.',balanced_split:'A balanced split.',insufficient_basis:'Not enough to conclude.'}[E.synthesis.disposition]??'Answered.'):E.state=='invalid'?'Its output was invalid, so there is no answer.':'It had not finished.');
+ if(E.state!='answered')return end();
+ const D=V.detective;if(!D||D.skipped!=null)return end();
+ const terms=[...new Set(V.turns.flatMap(t=>t.unbridged.map(u=>`“${u.surface}” (${t.name})`)))];
+ step('detective',(D.hard===0&&D.soft===0?'Nothing found.':`${D.hard==null?'Hard findings not assessed':n(D.hard,'hard finding')}, ${typeof D.soft=='number'?n(D.soft,'soft finding'):'soft findings not assessed'}.`)+(terms.length?` Words with no source: ${names(terms)}.`:''));
+ const sec=V.run.elapsed_s==null?null:Math.round(V.run.elapsed_s);step('report',`${sec==null?'':`${Math.floor(sec/60)} min ${sec%60} s, `}${(V.run.cost_usd*100).toFixed(1)} cents.`);
+ return end()}
+const E_=(a,b)=>(a+'>'+b) in E;
+async function own(){const id=new URLSearchParams(location.search).get('run');if(!id)return;
+ try{const x=await fetch(`/view/runs/${encodeURIComponent(id)}`);if(!x.ok)throw 0;const v=(await x.json()).view;if(!v.host&&(v.run.status=='complete'||v.turns.length))throw 0; // never had a Host: no route
+  const s=journey(v);
+  if(s.some((a,i)=>i&&!E_(s[i-1][0],a[0])))throw 0;
+  TRIPS.push(['The run you opened',0,s]);$('trips').insertAdjacentHTML('beforeend',`<button data-t="${TRIPS.length-1}" aria-pressed="false">The run you opened</button>`);start(TRIPS.length-1,true)}
+ catch{$('pos').textContent='That run’s route could not be drawn.'}}
+own();
+}
+</script></body></html>

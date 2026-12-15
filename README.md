@@ -45,6 +45,8 @@ and how well the reasoning stayed bounded while it did.
   sense through time, coloured by the tradition that carried it, with any figure's horizon drawn.
 - [Works map](https://a-j-rz.github.io/agent-choir-studio-2/works/): each built figure's life,
   horizon and the dates their corpus manifest records, with the works and sources it holds.
+- [How a run works](https://a-j-rz.github.io/agent-choir-studio-2/run/): an animated map of
+  every stop a question can make, what each one sees and never sees, and two real runs.
 - [Bibliography](docs/AGENT_CHOIR_V2_BIBLIOGRAPHY.md): every corpus source and every work the
   Horizon lineages cite, generated from the repository.
 

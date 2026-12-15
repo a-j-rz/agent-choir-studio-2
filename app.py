@@ -3,6 +3,7 @@ from functools import partial
 import json
 import logging
 import os
+import re
 import sys
 import time
 from contextlib import asynccontextmanager
@@ -10,8 +11,9 @@ from pathlib import Path
 from threading import Lock
 from typing import Annotated, Any, AsyncIterator
 
-from fastapi import FastAPI, Header, HTTPException
-from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.responses import (FileResponse, HTMLResponse, RedirectResponse, Response,
+                               StreamingResponse)
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from choir.deliberation import RUN_ID, deliberation_run
@@ -378,3 +380,57 @@ def view_report(run_id: str):
         log.warning("no report for %s: %s", run_id, type(error).__name__)
         page = NO_REPORT
     return HTMLResponse(page, headers=REPORT_HEADERS)
+
+
+# The About screen (Phase 10). One source each: the maps are the files GitHub Pages serves, the
+# README is the repository's. The two older maps get the app's look as they are served.
+
+ROOT = Path(__file__).parent
+ABOUT = {  # every path under /about/, and the one file each gives
+    "run/": ROOT / "docs" / "run" / "index.html",
+    "run/avatars.js": ROOT / "docs" / "run" / "avatars.js",
+    "senses/": ROOT / "docs" / "senses" / "index.html",
+    "senses/data.json": ROOT / "docs" / "senses" / "data.json",
+    "works/": ROOT / "docs" / "works" / "index.html",
+    "works/data.json": ROOT / "docs" / "works" / "data.json",
+    "readme": FRONTEND / "about" / "readme.html",
+    "README.md": ROOT / "README.md",
+    "skin.css": FRONTEND / "about" / "skin.css",
+    "skin.js": FRONTEND / "about" / "skin.js",
+    **{f"lib/{name}": FRONTEND / "about" / "lib" / name for name in (
+        "marked.min.js", "mermaid.min.js", "LICENSE-marked.txt", "LICENSE-mermaid.txt")},
+}
+SKINNED = ("senses/", "works/")
+ABOUT_TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
+               ".json": "application/json", ".md": "text/markdown", ".txt": "text/plain"}
+ABOUT_HEADERS = {"Content-Security-Policy": "default-src 'self' 'unsafe-inline'; "
+                                            "img-src 'self' data:; frame-ancestors 'self'"}
+SKIN = ('<link rel="stylesheet" href="/about/skin.css"><script src="/view/avatars.js"></script>'
+        '<script src="/view/scenes.js"></script><script src="/about/skin.js"></script>')
+
+
+def skinned(page: str) -> str:
+    """A map in the app's look: its links to other hosts' fonts out, the skin in before </body>.
+    Raises when there is not exactly one place for it: a page is never served half dressed."""
+    if page.count("</body>") != 1:
+        raise ValueError(f"{page.count('</body>')} places for the skin; exactly 1 required")
+    page = re.sub(r"<link\b[^>]*\bhref=\"(?:https?:)?//[^>]*>\n?", "", page)
+    return page.replace("</body>", SKIN + "</body>")
+
+
+@app.get("/about/{path:path}")
+def about(path: str, request: Request) -> Response:
+    """`path` is only ever looked up in ABOUT, never made into a file's name."""
+    if f"{path}/" in ABOUT:
+        query = f"?{request.url.query}" if request.url.query else ""
+        return RedirectResponse(f"/about/{path}/{query}", headers=ABOUT_HEADERS)
+    if path not in ABOUT:
+        raise HTTPException(status_code=404, detail="no such page")
+    file = ABOUT[path]
+    if path not in SKINNED:
+        return FileResponse(file, media_type=ABOUT_TYPES[file.suffix], headers=ABOUT_HEADERS)
+    try:
+        return HTMLResponse(skinned(file.read_text(encoding="utf-8")), headers=ABOUT_HEADERS)
+    except ValueError as error:
+        log.error("/about/%s is not served: %s", path, error)
+        raise HTTPException(status_code=500, detail=f"this map cannot be shown: {error}") from None

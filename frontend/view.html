@@ -28,7 +28,7 @@ h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}b
 @media(max-width:1100px){#app,#app.nopane{grid-template-columns:220px minmax(0,1fr)}#pane{position:fixed;inset:0 0 0 auto;width:min(390px,100%);z-index:5;box-shadow:-12px 0 40px #0004}}
 @media(max-width:760px){#app,#app.nopane{grid-template-columns:minmax(0,1fr)}#side{position:fixed;inset:0 auto 0 0;width:270px;z-index:6;translate:-100%;visibility:hidden}#side.open{translate:0;visibility:visible}}
 
-#side{background:var(--side);color:#f6e6e4;padding:18px 10px;overflow-y:auto}#side h2{font-size:13.5px;font-weight:500;color:#d4aeb0;margin:20px 10px 6px}#side>h2:first-child{margin-top:0}
+#side{background:var(--side);color:#f6e6e4;padding:18px 10px;overflow-y:auto;display:grid;grid-template:minmax(max-content,1fr) auto/minmax(0,1fr)}#foot{margin-top:14px}#pages .one{padding-left:24px}#side h2{font-size:13.5px;font-weight:500;color:#d4aeb0;margin:20px 10px 6px}#side>h2:first-child{margin-top:0}
 #side button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;border:0;border-radius:8px;background:none;text-align:left;padding:6px 10px;line-height:1.3}#side button[aria-pressed=true]{background:#f6e6e4;color:#4a1520;font-weight:600}#side button:not([aria-pressed=true]):hover{background:#642230}
 #side button small{display:block;font-size:12.5px;font-weight:400;opacity:.8;margin-top:2px}
 #side .disc{width:34px;height:34px;border-radius:9px;font-size:12px;color-scheme:dark;background:var(--c);color:#241618}#side .end{margin-left:auto}
@@ -37,7 +37,7 @@ h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}b
 #side .one{min-height:38px}#side .one span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#side .one[aria-current=true]{background:#642230}#side #all{color:#f2c9c6;text-decoration:underline;text-underline-offset:3px}#side #all[aria-pressed=true]{color:#4a1520}
 
 #mid{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
-#top{grid-row:1}#relay{grid-row:2}#log,#down,#home,#lib{grid-row:3;grid-column:1}#full{grid-row:3/5}.bar{grid-row:4}
+#top{grid-row:1}#relay{grid-row:2}#log,#down,#home,#lib{grid-row:3;grid-column:1}#full,#about{grid-row:3/5;grid-column:1}#about iframe{display:block;width:100%;height:100%;border:0}.bar{grid-row:4}
 #top{border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:12px 18px;align-items:center}#top h1{font:500 21px/1.22 var(--serif);text-wrap:pretty}#top>div:nth-of-type(1){flex:1}
 #menu{display:none;border:0;background:none;width:44px;height:44px}
 #tabs{display:flex;gap:2px}#tabs button{border:0;background:none;border-radius:8px;min-width:54px;min-height:48px;padding:4px 6px;display:grid;justify-items:center;font-size:13px;line-height:1.2;color:var(--soft)}#tabs button:hover{background:var(--tint)}#tabs button[aria-pressed=true]{background:var(--wall);color:var(--bg)}
@@ -96,7 +96,7 @@ textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line);b
 #ctl{margin:8px 20px 16px;border:1.5px solid var(--wall);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px 12px}#ctl button,#ctl select{min-height:44px;border:0;border-radius:8px;background:var(--tint);padding:0 14px;font-weight:500}#ctl #play{background:var(--wall);color:var(--bg);min-width:84px}#ctl button:disabled{opacity:.4}#ctl label{flex:1}#step{display:block;width:100%;accent-color:var(--wall);height:24px;margin:0}
 @media(max-width:760px){#ctl{margin:0 10px 10px;flex-wrap:wrap}#ctl label{flex:1 0 100%;order:-1}#ctl select{margin-left:auto}}@media(max-width:480px){#ctl button,#ctl select{padding:0 10px}#ctl #play{min-width:64px}#ctl select{width:104px}}
 
-#full{display:none;grid-template-rows:auto minmax(0,1fr) auto}#full>p{padding:8px 20px}#full iframe{width:100%;height:100%;border:0;border-block:1px solid var(--line)}#full button,#inspect{min-height:44px;border:0;border-radius:8px;background:var(--wall);color:var(--bg);padding:0 16px;font-weight:500}#full>button{margin:10px 20px 14px;justify-self:start}#inspect{width:100%}
+#full{display:none;grid-template-rows:auto minmax(0,1fr) auto}#full>p{padding:8px 20px}#full iframe{width:100%;height:100%;border:0;border-block:1px solid var(--line)}#full button,#inspect,#onmap{min-height:44px;border:0;border-radius:8px;background:var(--wall);color:var(--bg);padding:0 16px;font-weight:500}#full>button{margin:10px 20px 14px;justify-self:start}#inspect,#onmap{width:100%}
 #app.full{grid-template-columns:248px minmax(0,1fr)}#app.full #full{display:grid}#app.full :is(#pane,#log,#ctl,#tabs,#relay){display:none}
 @media(max-width:1100px){#app.full{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:760px){#app.full{grid-template-columns:minmax(0,1fr)}}
 .badge{font-size:12px;border:1px solid var(--flag);color:var(--flag);border-radius:9px;padding:0 6px}
@@ -110,11 +110,12 @@ summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">
-<nav id="side" aria-label="Runs and rooms"><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s.</p></nav>
+<nav id="side" aria-label="Runs and rooms"><div><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s.</p></div><div id="foot"><button id="aboutopen">About</button><div id="pages"></div></div></nav>
 <main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Deliberation view</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
 <ol id="relay" aria-label="Who is working" hidden></ol>
 <section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><div class="line"><p class="small">A few minutes, a few cents. Closing the tab stops it.</p><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="The twenty-four. Arrow keys move between them." data-rove></div></div></section>
 <section id="lib" aria-label="Past runs" hidden><div><header><h1>Past runs</h1><input id="find" type="search" placeholder="Search questions" aria-label="Search questions"></header><div id="groups"></div><button id="more" class="quiet" hidden>Show more</button></div></section>
+<section id="about" aria-label="About" hidden></section>
 <section id="full" aria-label="The full inspection"><p class="small">The whole run</p><div id="frame"></div><button id="back">Back to the chat</button></section>
 <div id="log" tabindex="0" aria-label="The deliberation"><div id="chat"></div><div id="stage" hidden><div id="card24"><div id="pic" aria-hidden="true"></div><div id="words"></div></div><p id="caption" aria-live="polite"></p></div></div>
 <button id="down" hidden>New messages</button>
@@ -144,6 +145,7 @@ const FAILURE = {ring_turn_invalid: 'turn invalid', contribution_invalid: 'answe
 const PAUSE = {clarify: 'Clarification', correction: 'Correction', view: 'The asker’s view'};
 const OWN_WORDS = [['direct_answer', 'Answer'], ['clarifying_question', 'Asks'], ['explanation', 'Explains'], ['suggested_question', 'Suggests asking']];
 const ENDED = {complete: 'Run complete', failed: 'Run failed', aborted: 'Run aborted'};
+const ABOUT = {'about': ['How a run works', 'run/'], 'about-senses': ['Senses map', 'senses/'], 'about-works': ['Works map', 'works/'], 'about-readme': ['README', 'readme']};  // address → its name and its page
 const TABS = {answer: 'Answer', route: 'Routing', cast: 'Cast', texts: 'Texts', report: 'Report'};
 const ICON = {answer: '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>', route: '<path d="M5 5v6a4 4 0 0 0 4 4h10M5 11v8M16 12l3 3-3 3"/>', cast: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3 2.700 3 5.500"/>', texts: '<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', report: '<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', chat: '<circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="4.500" r="1.500" fill="currentColor"/><circle cx="12" cy="19.500" r="1.500" fill="currentColor"/><circle cx="4.500" cy="12" r="1.500" fill="currentColor"/><circle cx="19.500" cy="12" r="1.500" fill="currentColor"/>', rooms: '<path d="M4 4h16v16H4zM12 4v16M4 12h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'};
 const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -155,7 +157,7 @@ let room = null, tab = innerWidth <= 1100 ? null : 'route', sel = null;
 let asked = 0;          // the latest request: a reply to an earlier one is discarded
 let playing = false, timer = 0;
 let found = null;       // the quoted words last jumped to: {key, place}
-let screen = null;      // 'home' the question box, 'lib' all past runs, 'run' one run
+let screen = null;      // 'home' the question box, 'lib' all past runs, 'about' the About pages, 'run' one run
 let shelved = null;     // the side panel's tab before a live run closed it, for the next finished run
 let live = null;        // the run asked from this page, while its stream is open
 const gone = {};        // run id → 'stopped' or 'lost', when its stream ended without a last event
@@ -429,10 +431,11 @@ const PANE = {
   route() {
     const H = V.host;
     const pauses = V.pauses.length ? `<h3>Pauses for the asker</h3>${V.pauses.map(record).join('')}` : '';
-    if (!H) return pend() + pauses;
+    const onmap = /^run_/.test(steps.at(-1)?.kind) ? '<button id="onmap">See its route on the map</button>' : '';
+    if (!H) return onmap + pend() + pauses;
     const lit = H.topology ?? H.triage.outcome;
     const score = H.governing_total == null ? '' : `<p>Complexity ${h(H.governing_total)} of 10</p><div id="scale" aria-hidden="true">${Array.from({length: 10}, (_, i) => `<i class="${i < H.governing_total ? 'on' : ''}"></i>`).join('')}</div>`;
-    return score + EXITS.map(([c, l, at]) => `<div class="ex${c === lit ? ' lit' : ''}"><span>${l}</span><span>${at}</span></div>`).join('')
+    return onmap + score + EXITS.map(([c, l, at]) => `<div class="ex${c === lit ? ' lit' : ''}"><span>${l}</span><span>${at}</span></div>`).join('')
       + `<h3>Triage</h3><p>${h(H.triage.reason)}</p>`
       + (H.dimensions.length ? `<h3>What the score is made of</h3>${H.dimensions.map(d => `<details data-k="${h(d.dimension)}"><summary>${word(DIM, d.dimension)} ${pips(d.score)}</summary><p class="small">${h(d.rationale)}</p></details>`).join('')}` : '')
       + (H.canonical_question ? `<h3>The question as the Host framed it</h3><p>${h(H.canonical_question)}</p><p class="small">${h(H.answer_criterion)}</p>` : '') + pauses;
@@ -573,10 +576,11 @@ function draw(mode) {
 }
 function bars() {  // which screen, and on a run the live bar or the step bar
   const on = screen === 'run';
-  $('home').hidden = screen !== 'home'; $('lib').hidden = screen !== 'lib'; $('log').hidden = !on;
+  $('home').hidden = screen !== 'home'; $('lib').hidden = screen !== 'lib'; $('about').hidden = screen !== 'about'; $('log').hidden = !on;
   $('livebar').hidden = !on || !watching(); $('ctl').hidden = !on || watching();
   $('app').classList.toggle('alone', !on); document.body.classList.toggle('live', live !== null);
-  $('askopen').setAttribute('aria-pressed', screen === 'home');
+  $('askopen').setAttribute('aria-pressed', screen === 'home'); $('aboutopen').setAttribute('aria-pressed', screen === 'about');
+  if (screen !== 'about') { $('about').replaceChildren(); redraw($('pages'), ''); }
   if (!on || !watching()) $('down').hidden = true;
   relay(); if (bioOf && !bioOf.getClientRects().length) hideBio();  // its portrait was redrawn or left
 }
@@ -630,6 +634,18 @@ function bare(which) {
 let libraryAt = 0;  // its scroll position, kept while a run is open
 function leaveLibrary() { if (screen === 'lib') libraryAt = $('lib').scrollTop; }
 function openLibrary() { bare('lib'); $('lib').scrollTop = libraryAt; }
+
+// ---- About: four pages of their own, each in a frame. It never leaves this page, so a live run goes on
+// Blind mode (later) must hide portraits and names in these pages too: this is where it would tell them.
+function openAbout(at) {  // an address in ABOUT, or about/<run id>: that run's route on the map
+  const [page, id] = at.split('/'), [name, path] = ABOUT[page];
+  bare('about');
+  const f = document.createElement('iframe');  // a new one each time: a changed src would add a step to Back
+  f.title = name; f.src = `/about/${path}${id ? `?run=${encodeURIComponent(id)}` : ''}`;
+  $('about').replaceChildren(f);
+  redraw($('pages'), Object.entries(ABOUT).map(([a, [n]]) => `<button class="one" data-about="${a}" aria-current="${a === page}"><span>${n}</span></button>`).join(''));
+}
+const isAbout = at => Object.hasOwn(ABOUT, at.split('/')[0]);
 
 // ---- Asking: the question box
 let ready = false;
@@ -822,7 +838,11 @@ function leave() {
   [$('log').scrollTop, $('pane').scrollTop] = full; full = null;
   $('inspect')?.focus({preventScroll: true});
 }
-window.onmessage = e => { if (e.data === 'close-report' && e.source === $('frame').firstChild?.contentWindow) leave(); };
+window.onmessage = e => {
+  if (e.data === 'close-report' && e.source === $('frame').firstChild?.contentWindow) leave();
+  const to = {run: 'about', senses: 'about-senses', works: 'about-works'}, frame = $('about').firstChild;  // the README's links to the maps
+  if (frame && e.source === frame.contentWindow && Object.hasOwn(to, e.data?.go)) location.hash = to[e.data.go];
+};
 const hashed = () => location.hash.slice(1);
 
 $('tabs').innerHTML = Object.entries(TABS).map(([t, n]) => `<button data-tab="${t}" aria-pressed="false">${ic(t)}${n}</button>`).join('');
@@ -831,6 +851,8 @@ document.addEventListener('click', e => {
   const d = b.dataset, shut = () => $('side').classList.remove('open');
   if (b.id === 'askopen') { shut(); if (hashed()) location.hash = ''; else openAsk(); }
   else if (b.id === 'all') { shut(); if (hashed() === 'runs') openLibrary(); else location.hash = 'runs'; }
+  else if (b.id === 'aboutopen' || d.about) { const to = d.about ?? 'about'; shut(); if (hashed() !== to) location.hash = to; }
+  else if (b.id === 'onmap') location.hash = `about/${run}`;
   else if (b.id === 'more') { showing += PAGE; library(); }
   else if (d.group != null) { if (!opened.delete(d.group)) opened.add(d.group); library(); }
   else if (b.id === 'send') send();
@@ -901,7 +923,7 @@ function route() {
   const at = hashed();
   if (watching() && at === run && screen === 'run') return;
   leave();
-  if (at === 'runs') openLibrary(); else if (at) load(at); else openAsk();
+  if (at === 'runs') openLibrary(); else if (isAbout(at)) openAbout(at); else if (at) load(at); else openAsk();
 }
 window.onhashchange = route;
 document.head.append(Object.assign(document.createElement('style'), {textContent: SC.css}));

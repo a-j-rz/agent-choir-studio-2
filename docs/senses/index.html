@@ -67,6 +67,7 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-o
   <div class="chips" id="chips" aria-label="Traditions"></div>
   <label class="chk"><input type="checkbox" id="arcs" checked> Prerequisite arcs</label>
   <a href="../works/" style="font-size:13px;color:var(--acc)">Works map →</a>
+  <a href="../run/" style="font-size:13px;color:var(--acc)">How a run works →</a>
 </div></nav>
 
 <style>
@@ -155,7 +156,7 @@ tr.sel td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CLS={A:'General works',B:'Philosophy, psychology, religion',D:'World history',G:'Geography, anthropology',H:'Social sciences',J:'Political science',K:'Law',L:'Education',P:'Language and literature',Q:'Science',R:'Medicine',S:'Agriculture',T:'Technology',U:'Military science',V:'Naval science'};
+const CLS={A:'General works',B:'Philosophy, psychology, religion',C:'Auxiliary sciences of history',D:'World history',G:'Geography, anthropology',H:'Social sciences',J:'Political science',K:'Law',L:'Education',P:'Language and literature',Q:'Science',R:'Medicine',S:'Agriculture',T:'Technology',U:'Military science',V:'Naval science'};
 const TN={'greco-roman':'Greek and Roman','chinese':'Chinese','latin-medieval':'Latin medieval','islamic-golden-age':'Islamic golden age','european-early-modern':'European early modern','european-modern':'European modern','global-modern':'Global modern'};
 const yr=y=>y<0?(-y)+' BCE':String(y);
 const col=t=>`var(--${t})`;

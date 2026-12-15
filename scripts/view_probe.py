@@ -52,6 +52,16 @@ skips it, as absent runs do: a SKIP is never a pass.
     38  a bio for each of the roster's figures; no code and no prompt reads them
     39  the drawings reach no other host, and are served
 
+10-F: the About screen
+    43  every /about/ route has its type and the policy header; anything else there is 404
+    44  the served maps hold the skin once and no other host in a link, script or img; docs/ unchanged
+    45  docs/run/avatars.js is frontend/avatars.js, byte for byte
+    46  a map with no place for the skin, or two, is refused and not served
+    47  every figure in both maps' data is on the roster, with a portrait and a bio
+    48  journey(), the map's route of a run: every move an edge, the last stop where the run ended,
+        every quotation in the view. Needs a JavaScript engine: without one it is a SKIP
+    49  the libraries are the bytes recorded beside them
+
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run
 
@@ -66,6 +76,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 from urllib.parse import urlsplit
@@ -89,6 +101,7 @@ INVALID_REPLAY = "20261214T214233Z-4f5d"  # the replay whose Editor failed
 NAMES = load_names()
 A, B, C, D = CAST = ["marcus_aurelius", "carl_jung", "saint_paul", "sun_tzu"]
 SECRET = "sk-zebra-quartz-error-token"
+ACCEPT = {"accept": True}
 VIEW_ANSWER = "zebra-quartz-view-token: they should take it."
 REASONS = ("all_no_material_change", "persistent_insufficient_basis", "round_cap", "blocked",
            "round_1_blind", "no_stop_signal")
@@ -1416,6 +1429,244 @@ def case_41(m):
         check(text in page, f"the page never says {text!r}", m)
 
 
+# ---------------------------------------------------------------- 10-F: the About screen
+
+DOCS, ABOUT = ROOT / "docs", ROOT / "frontend" / "about"
+MAPS = ("senses", "works")
+POLICY = ("default-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'self'")
+SKIN_FILES = ("/about/skin.css", "/view/avatars.js", "/view/scenes.js", "/about/skin.js")
+JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc"
+
+
+async def case_43(m):
+    types = {"run/": "text/html", "run/avatars.js": "text/javascript", "senses/": "text/html",
+             "senses/data.json": "application/json", "works/": "text/html",
+             "works/data.json": "application/json", "readme": "text/html",
+             "README.md": "text/markdown", "skin.css": "text/css", "skin.js": "text/javascript",
+             "lib/marked.min.js": "text/javascript", "lib/mermaid.min.js": "text/javascript",
+             "lib/LICENSE-marked.txt": "text/plain", "lib/LICENSE-mermaid.txt": "text/plain"}
+    async with serving() as (server, client, _):
+        check(set(server.ABOUT) == set(types), f"routes {set(server.ABOUT) ^ set(types)}", m)
+        for path, kind in types.items():
+            reply = await client.get(f"/about/{path}")
+            got = reply.status_code, reply.headers.get("content-type", "").split(";")[0]
+            check(got == (200, kind), f"{path}: {got}", m)
+            check(reply.headers.get("content-security-policy") == POLICY, f"{path}: no policy", m)
+            check((await client.post(f"/about/{path}")).status_code == 405, f"{path}: takes a POST", m)
+        for path in ("run", "senses", "works"):
+            reply = await client.get(f"/about/{path}?run=x")
+            got = reply.status_code, reply.headers.get("location")
+            check(got == (307, f"/about/{path}/?run=x"), f"{path}: {got}", m)
+            check(reply.headers.get("content-security-policy") == POLICY, f"{path}: no policy", m)
+        # The first three name files that exist, from frontend/about/ or from the root.
+        for path in ("lib/README.md", "%2e%2e/view.html", "%2e%2e/%2e%2e/app.py", "..%2fview.html",
+                     "run/%2e%2e/%2e%2e/%2e%2e/app.py", "run/index.html", "senses/index.html",
+                     "readme.html", "", "nothing", "skin.css/", "%2fetc%2fhosts", "lib/"):
+            reply = await client.get(f"/about/{path}")
+            check(reply.status_code == 404, f"/about/{path}: {reply.status_code}", m)
+
+
+async def case_44(m):
+    files = [p for p in DOCS.rglob("*") if p.is_file()]
+    before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    async with serving() as (_, client, _root):
+        for name in (*MAPS, "run"):
+            page = (await client.get(f"/about/{name}/")).text
+            tags = re.findall(r"<(?:link|script|img)\b[^>]*>", page)
+            away = [t for t in tags if re.search(r"""(?:href|src)=["']?(?:https?:)?//""", t)]
+            check(not away, f"{name}: {away}", m)
+            source = (DOCS / name / "index.html").read_text(encoding="utf-8")
+            if name == "run":
+                check(page == source, "run: not served as it is", m)
+                continue
+            for file in SKIN_FILES:
+                check(page.count(f'"{file}"') == 1, f"{name}: {file} {page.count(file)} times", m)
+                check(file not in source, f"{name}: the file in docs/ holds {file}", m)
+            check(page.rstrip().endswith("</body>\n</html>"), f"{name}: the page's end is gone", m)
+            check((await client.get(f"/about/{name}/data.json")).content
+                  == (DOCS / name / "data.json").read_bytes(), f"{name}: other data", m)
+    after = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    check(before == after, "serving changed a file in docs/", m)
+
+
+def case_45(m):
+    check((DOCS / "run" / "avatars.js").read_bytes() == AVATARS.read_bytes(),
+          "docs/run/avatars.js is not frontend/avatars.js: copy it again", m)
+
+
+async def case_46(m):
+    async with serving() as (server, client, root):
+        kept = dict(server.ABOUT)
+        try:
+            for name in MAPS:
+                whole = (DOCS / name / "index.html").read_text(encoding="utf-8")
+                for label, text in (("no </body>", whole.replace("</body>", "")),
+                                    ("two", whole.replace("</body>", "</body></body>"))):
+                    (root / "page.html").write_text(text, encoding="utf-8")
+                    server.ABOUT[f"{name}/"] = root / "page.html"
+                    reply = await client.get(f"/about/{name}/")
+                    check(reply.status_code == 500, f"{name}, {label}: {reply.status_code}", m)
+                    check("<html" not in reply.text, f"{name}, {label}: the page is served", m)
+        finally:
+            server.ABOUT.clear()
+            server.ABOUT.update(kept)
+
+
+def case_47(m):
+    bios = SCENES.read_text(encoding="utf-8").split("const BIO = {", 1)[1].split("};", 1)[0]
+    pictures = AVATARS.read_text(encoding="utf-8").split("const PIC={", 1)[-1]
+    for name, key in (("senses", "F"), ("works", "R")):
+        data = json.loads((DOCS / name / "data.json").read_text(encoding="utf-8"))
+        ids = [f["id"] for f in data[key]]
+        check(ids and set(ids) == set(NAMES), f"{name}: not the roster: {set(ids) ^ set(NAMES)}", m)
+        for f in ids:
+            check(re.search(rf"^{f}:\(\)=>", pictures, re.M), f"{name}: no portrait for {f}", m)
+            check(re.search(rf'^  {f}: ".+",$', bios, re.M), f"{name}: no bio for {f}", m)
+    skin = (ABOUT / "skin.js").read_text(encoding="utf-8")
+    check("AV.person(f)" in skin and "BIO[b.dataset.face]" in skin,
+          "the skin draws its portraits or bios from somewhere else", m)
+
+
+def journeys(views):
+    """name → [[stop, text], …], the map's own edges beside them; a Skip without an engine."""
+    engine = shutil.which("node") or shutil.which("jsc") or (JSC if Path(JSC).is_file() else None)
+    if engine is None:
+        return Skip("no JavaScript engine here")
+    page = (DOCS / "run" / "index.html").read_text(encoding="utf-8")
+    edges = page[page.index("const E={"):page.index("const TRIPS=")]
+    route = page[page.index("function journey(V){"):page.index("async function own()")]
+    with tempfile.TemporaryDirectory() as tmp:
+        file = Path(tmp) / "journey.js"
+        file.write_text(f"{edges}\n{route}\nconst VIEWS={json.dumps(views)},OUT={{}};\n"
+                        "for(const k in VIEWS)OUT[k]=journey(VIEWS[k]);\n"
+                        "(typeof print=='function'?print:console.log)"
+                        "(JSON.stringify([Object.keys(E),OUT]))", encoding="utf-8")
+        done = subprocess.run([engine, str(file)], capture_output=True, text=True, timeout=60)
+    if done.returncode:
+        raise RuntimeError((done.stdout + done.stderr)[-300:])
+    return json.loads(done.stdout)
+
+
+def journey_runs() -> dict[str, tuple[Run, str, str]]:
+    """name → (events, the stop the route must end at, words its last line must hold)."""
+    hub, ended = "hub_and_spoke", ends()
+    cut = "stopped here"
+
+    def pausing(kind, answer=None, **asked):
+        run = Run()
+        run.emit("run_started", "system", {"note": "probe"})
+        triaged(run, "clarify" if kind == "clarify" else "proceed", gaps=())
+        if kind == "correction":
+            scored(run, 5)
+        run.emit("awaiting_user", "system", {"kind": kind, "asked": asked})
+        if answer is not None:
+            run.emit("user_response", "system", {"kind": kind, "answer": answer, "via": "http"})
+        return run
+    proposal = {"canonical_question": "q restated", "answer_criterion": "c", "topology": hub,
+                "cast": CAST}
+
+    def then(run, *events, end="run_aborted", **payload):
+        for kind, role, body in events:
+            run.emit(kind, role, body)
+        return run.end(end, **payload)
+
+    def after(run, topology=hub, **more):  # the Host's record, following what came before it
+        made = Run().host(topology, **more)
+        for e in made.events[1:]:
+            run.emit(e["type"], e["role"], e["payload"], e["figure"], e["round"])
+        return run
+    corrected = after(pausing("correction", {"correction": "I meant this"}, **proposal)).four()
+    declined = after(pausing("correction", {"correction": "I meant that"}, **proposal),
+                     outcome="reframe_or_reject", explanation="no panel can help")
+    clarified = after(pausing("clarify", "more of it", question="which one?")).four()
+    agreed = after(pausing("correction", ACCEPT, **proposal))
+    casting = Run()
+    triaged(casting, gaps=())
+    scored(casting, 7)
+    looking = Run()
+    triaged(looking)
+    scored(looking, 3, "provisional")
+    lost = Run(looking.run_id)
+    lost.events = json.loads(json.dumps(looking.events))
+    for run in (looking, lost):
+        run.emit("research_input", "researcher", {"input": {"gaps": []}})
+    lost.emit("researcher_failed", "host", {"error": SECRET, "reasons": [SECRET]})
+    lost.emit("host_decision_record", "host", {"original_question": "asked so", "scoring": None,
+              "triage": {"outcome": "proceed", "reason": "r"}, "classification": None, "cast": None})
+    third = ring_run()  # two whole rounds, then one turn of a third
+    third.events = [e for e in third.events if e["type"] not in (
+        "editor_bound", "editor_synthesis", "detective_report", "run_complete")]
+    third.bind(C, 3, 1)
+    third.emit("budget_exhausted", "figure", {"spent_usd": 1, "cap_usd": 1}, C)
+    writing = Run().host(hub).four()
+    writing.emit("editor_bound", "editor", {"prompt_sha256": "hash"})
+    unassessed = Run().host(hub).four()
+    unassessed.emit("editor_synthesis", "editor", {"disposition": "balanced_split"})
+    unassessed.emit("detective_report", "detective", {"hard": 0, "soft": "not assessed (6f.3)"})
+    checked = Run().host().four()
+    checked.round_end(1, CAST, "round_1_blind")
+    checked.emit("intervention_check", "host", {"round": 1, "status": "failed", "output": None})
+    chat = ring_run()  # its second round stops it, as a round always does before an Editor
+    next(e for e in reversed(chat.events) if e["type"] == "round_complete")["payload"]["stop"].update(
+        decision="stop", reason="all_no_material_change")
+    return {
+        "a chat": (chat, "report", "min"),
+        "private rooms": (ended["complete"][0], "report", "min"),
+        "a direct answer": (ended["ended at the Host"][0], "direct", "the Host's own answer"),
+        "a clarify that ends it": (Run().host(outcome="clarify", clarifying_question="which?").end(),
+                                   "clarify", "which?"),
+        "a clarify answered": (clarified.answer(), "report", "min"),
+        "a clarify left": (then(pausing("clarify", question="which one?")), "clarify", cut),
+        "a correction": (corrected.answer(), "report", "min"),
+        "a correction that ends it": (declined.end(), "reframe", "no panel can help"),
+        "a correction left": (then(pausing("correction", **proposal)), "confirm", cut),
+        "stopped once agreed": (then(agreed), "confirm", cut),
+        "failed: two figures": (ended["hard fail"][0], "stop", "failed here"),
+        "failed: the Editor": (ended["editor invalid"][0], "editor", "failed here"),
+        "failed: casting": (casting.end("run_failed", error=SECRET), "pick", "failed here"),
+        "failed: the Researcher": (lost.end("run_failed", error=SECRET), "research", "failed here"),
+        "failed: the budget, in round 3": (third.end("run_failed", error=SECRET), "r2",
+                                           "Round 3, unfinished"),
+        "failed: the Editor unfinished": (writing.end("run_failed", error=SECRET), "editor",
+                                          "had not finished"),
+        "stopped: searching": (looking.end("run_aborted"), "research", cut),
+        "stopped: in the rooms": (ended["aborted"][0], "rooms", cut),
+        "a check that failed": (then(checked), "gap", "check itself failed"),
+        "soft findings not assessed": (unassessed.end(), "report", "min")}
+
+
+def case_48(m):
+    runs = journey_runs()
+    views = {k: build_view(r.events, NAMES) for k, (r, _, _) in runs.items()}
+    got = journeys(views)
+    if isinstance(got, Skip):
+        return got
+    edges, routes = got
+    for name, (_, last, words) in runs.items():
+        route, held = routes[name], strings(views[name])
+        stops = [s for s, _ in route]
+        off = [f"{a}>{b}" for a, b in zip(stops, stops[1:]) if f"{a}>{b}" not in edges]
+        check(stops[:2] == ["q", "read"] and not off, f"{name}: no such move {off}", m)
+        check(stops[-1] == last and words in route[-1][1], f"{name}: ends {route[-1]}", m)
+        for _, text in route:
+            check(not re.search(r"undefined|null|NaN|\[object", text), f"{name}: {text}", m)
+            loose = [q for q in re.findall("“([^”]*)”", text) if q not in held]
+            check(not loose, f"{name}: quotes what the view does not hold: {loose}", m)
+    last_but = dict(routes["soft findings not assessed"])["detective"]
+    check("not assessed" in last_but and "Nothing found" not in last_but, last_but, m)
+    return None
+
+
+def case_49(m):
+    lib = ABOUT / "lib"
+    recorded = dict(re.findall(r"^\| `([\w.]+)` .*`([0-9a-f]{64})` \|$",
+                               (lib / "README.md").read_text(encoding="utf-8"), re.M))
+    check(set(recorded) == {p.name for p in lib.glob("*.js")}, f"recorded: {sorted(recorded)}", m)
+    for name, sha in recorded.items():
+        got = hashlib.sha256((lib / name).read_bytes()).hexdigest()
+        check(got == sha, f"{name}: {got}", m)
+
+
 def quotes(view):
     """Every stance, question and challenge in a view, with its turn."""
     for t in view["turns"]:
@@ -1514,6 +1765,13 @@ CASES = [
     ("39 the drawings are served, and reach nowhere", case_39),
     ("40 who is waiting to try again", case_40),
     ("41 grounded, and says what its texts do not settle", case_41),
+    ("43 the About routes, and nothing else there", case_43),
+    ("44 the maps in the app's look; docs/ unchanged", case_44),
+    ("45 one set of portraits", case_45),
+    ("46 a map is never served half dressed", case_46),
+    ("47 every figure on the maps has a portrait and a bio", case_47),
+    ("48 a run's route on the map", case_48),
+    ("49 the libraries as recorded", case_49),
 ]
 
 
@@ -1521,13 +1779,14 @@ def offline(no_history: bool) -> int:
     rows = []
     for label, case in CASES:
         misses: list[str] = []
+        result = None
         try:
             result = case(misses)
             if asyncio.iscoroutine(result):
-                asyncio.run(result)
+                result = asyncio.run(result)
         except Exception as error:
             misses.append(f"raised {error!r}")
-        rows.append((label, None, misses))
+        rows.append((label, result if isinstance(result, Skip) else None, misses))
     rows += case_14(no_history)
     for label, where, misses in rows:
         print(f"{verdict(where, misses)}  {label}"
