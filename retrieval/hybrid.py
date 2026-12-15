@@ -5,8 +5,13 @@ ranks: each list adds 1/(k + rank) to an item, and the sums are ranked. An item 
 found almost always beats one only a single search found.
 
 A loaded figure holds exactly one corpus directory. There is no global index to filter.
+
+A figure loaded for a run is kept in this process and returned again while its four files are
+unchanged (Decisions K9, amended in Phase 10c): nothing of a run is in it, only the corpus. So
+nobody who is handed a figure may change it.
 """
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -19,16 +24,50 @@ from retrieval.vectors import CorpusUnavailable
 
 CORPORA_DIR = Path(__file__).resolve().parent.parent / "corpora"
 _FIGURE_ID = re.compile(r"^[a-z][a-z_]*$")  # no "..", no "/": one directory, by construction
+_FILES = ("manifest.json", "data/chunks.jsonl", "data/vectors.npy", "data/vectors.json")
+# figure id → (the model, its files' hashes, the figure). Read and filled only on the model's one
+# owner thread, where every load runs (Decisions K9), so it needs no lock.
+_loaded = {}
+
+
+def _hashes(figure_id):
+    """SHA-256 of everything a loaded figure is made from; None for a file that is missing."""
+    found = []
+    for name in _FILES:
+        path = CORPORA_DIR / figure_id / name
+        if not path.is_file():
+            found.append(None)
+            continue
+        with path.open("rb") as f:
+            found.append(hashlib.file_digest(f, "sha256").hexdigest())
+    return tuple(found)
 
 
 def load_figure(figure_id, model, allow_build=True):
     """One figure's chunks, manifest, BM25 index and vector index. Nothing else.
 
     Missing files raise CorpusUnavailable. allow_build=False (runs) passes through to the
-    vector index: a missing or stale cache is unavailable, not rebuilt.
+    vector index: a missing or stale cache is unavailable, not rebuilt. It also returns the figure
+    this process already loaded, when the model and all four files are the same: they are hashed
+    at every call. allow_build=True always loads afresh and keeps nothing.
     """
     if not isinstance(figure_id, str) or not _FIGURE_ID.match(figure_id):
         raise ValueError(f"invalid figure_id {figure_id!r}")
+    if allow_build:
+        return _load(figure_id, model, allow_build=True)
+    hashes = _hashes(figure_id)
+    kept = _loaded.get(figure_id)
+    if kept is not None and kept[0] is model and kept[1] == hashes:
+        return kept[2]
+    _loaded.pop(figure_id, None)  # one version at most; gone before the next takes its memory
+    figure = _load(figure_id, model, allow_build=False)  # a failure raises here: never kept
+    if _hashes(figure_id) == hashes:  # no file changed while it was being read
+        figure["vectors"]["vectors"].setflags(write=False)
+        _loaded[figure_id] = (model, hashes, figure)
+    return figure
+
+
+def _load(figure_id, model, allow_build):
     root = CORPORA_DIR / figure_id
     manifest_path, chunks_path = root / "manifest.json", root / "data" / "chunks.jsonl"
     if not manifest_path.is_file():

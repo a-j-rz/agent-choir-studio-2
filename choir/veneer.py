@@ -71,6 +71,16 @@ ENDS = {
 ENDS_HARD_FAIL = "Round {n} ends. Two figures have failed, so the run stops."
 RESTS = "{names} rest their cases."
 EDITOR = "The Editor weighs what they said."
+# What is happening now, while a run is live. The other codes need no line: the pause's card, the
+# figures or the Editor's own line shows them.
+NOW = {
+    "triage": "The Host reads the question.",
+    "scoring": "The Host weighs how hard it is.",
+    "researching": "The Researcher looks for the facts it needs.",
+    "casting": "The Host looks for four who can speak to it.",
+    "gathering": "The four are on their way.",
+    "detecting": "The Detective goes over every turn.",
+}
 
 _SLOT = re.compile(r"(\{\w+\})")
 
@@ -91,7 +101,8 @@ def script(view: dict[str, Any]) -> dict[str, Any]:
         "rounds": _rounds(view, people),
         "failures": [_narrator(FAILED, name=[_person(people, t["figure_id"])])
                      for t in view["turns"] if t["state"] == "failed"],
-        "editor": None if view["editor"]["state"] == "waiting" else _narrator(EDITOR)}
+        "editor": None if view["editor"]["state"] == "waiting" else _narrator(EDITOR),
+        "now": _narrator(NOW[view["now"]]) if view["now"] in NOW else None}
 
 
 # ---------------------------------------------------------------- lines

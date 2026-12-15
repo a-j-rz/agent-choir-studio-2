@@ -89,13 +89,13 @@ def built_figures() -> list[str]:
     return [f.figure_id for f in load_roster() if f.corpus == "built"]
 
 
-def local_model():
+def local_model(say=print):
     """The embedding model from the local cache, or None after saying why."""
     try:
         return vectors.get_model()
     except Exception as error:  # noqa: BLE001 — any load failure means no run can embed
-        print(f"embedding model unavailable locally: {error!r}\n"
-              "fetch it once with: python -m scripts.vector_probe --download")
+        say(f"embedding model unavailable locally: {error!r}\n"
+            "fetch it once with: python -m scripts.vector_probe --download")
         return None
 
 
@@ -115,18 +115,19 @@ def prepare() -> int:
     return 0
 
 
-def check() -> int:
+def find_problems(say) -> list[str] | None:
     """Would a run load every figure? The Horizon pre-flight, each lane's load, what list_my_works
     reads from each Manifest, and the cast call's roster input, schema and corpus search. No
-    model calls."""
+    model calls. `say` gets each progress line as it comes. Returns what would stop a run, or
+    None when there is no embedding model to check with (`say` has then been told why)."""
     problems = []
     try:
         horizon_preflight()
     except RuntimeError as error:
         problems.append(str(error))
-    model = local_model()
+    model = local_model(say)
     if model is None:
-        return 1
+        return None
     for figure_id in built_figures():
         try:
             figure = hybrid.load_figure(figure_id, model, allow_build=False)
@@ -137,7 +138,7 @@ def check() -> int:
             my_works(figure["manifest"])  # what list_my_works reads, in every figure turn
         except Exception as error:  # noqa: BLE001
             problems.append(f"{figure_id}: list_my_works: {type(error).__name__}: {error}")
-        print(f"{figure_id:<20} {len(figure['chunks']):>5} chunks · cache {figure['cache']['status']}")
+        say(f"{figure_id:<20} {len(figure['chunks']):>5} chunks · cache {figure['cache']['status']}")
     try:
         roster = load_roster()
         roster_input(roster)  # what the Host's cast call (call 3) is given about the roster
@@ -150,6 +151,14 @@ def check() -> int:
             problems.append(f"cast corpus search: too few passages for {short}")
     except Exception as error:  # noqa: BLE001
         problems.append(f"cast input: {type(error).__name__}: {error}")
+    return problems
+
+
+def check() -> int:
+    """find_problems for the terminal (the page asks it through app.py's /ask/ready)."""
+    problems = find_problems(print)
+    if problems is None:
+        return 1
     for problem in problems:
         print(f"FAIL  {problem}")
     print("check: ok" if not problems else f"check: FAILED ({len(problems)})")

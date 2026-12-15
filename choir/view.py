@@ -49,12 +49,18 @@ STOPS = ("figure_failed", "round_complete", "editor_synthesis", "editor_invalid"
          "detective_report", "detective_skipped", *STATUS)
 # What code records about a turn right after it: a "speaks" stop waits for these.
 TURN_RECORDS = ("citation_check", "horizon_reconciliation", "ring_notice")
+# What an unfinished run is doing: the event that marks each, the latest one holding.
+NOW_MARKS = {"host_bound": "triage", "host_score_bound": "scoring", "cast_corpus_search": "casting",
+             "host_cast_bound": "casting", "host_decision_record": "gathering",
+             "figure_bound": "deliberating", "editor_bound": "editing",
+             "detective_bound": "detecting"}
+NOW = ("waiting", "researching", *dict.fromkeys(NOW_MARKS.values()))
 STEP_KINDS = ("host", "arrives", "speaks", *STOPS)
 # What a figure says, as `said` and `citations` name it; a list's index goes beside it.
 FIELDS = ("position", "reasoning", "extrapolation", "insufficiency.looked_for",
           "insufficiency.not_found", "citations", "answer", "question", "challenges")
 CODES = frozenset(("running", *STATUS.values(), *FIGURE_STATES, *ORACLE_OUTCOMES, *EDITOR_STATES,
-                   *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS, *FIELDS))
+                   *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS, *FIELDS, *NOW))
 
 OPENING_TOOLS = ("open_passage", "open_context")
 SAID = ("contribution", "ring_turn")
@@ -103,7 +109,9 @@ def load_models(run_dir: Path) -> dict[str, Any] | None:
 
 def build_view(events: list[dict[str, Any]], names: dict[str, str]) -> dict[str, Any]:
     turns = _turns(events, names)
-    return {"run": _run(events), "host": _host(events, names), "pauses": _pauses(events),
+    run, pauses = _run(events), _pauses(events, names)
+    return {"run": run, "now": _now(events, run["status"], pauses),
+            "host": _host(events, names), "pauses": pauses,
             "facts": _facts(events), "cast": _cast(events, turns, names), "turns": turns,
             "rounds": _rounds(events), "checks": _checks(events), "editor": _editor(events),
             "detective": _detective(events)}
@@ -232,7 +240,27 @@ def _host(events, names) -> dict[str, Any] | None:
         "panel_tension": out.get("panel_tension")}
 
 
-def _pauses(events) -> list[dict[str, Any]]:
+def _now(events, status, pauses) -> str | None:
+    """What is happening, or None once the run has ended. A pause that was answered marks nothing:
+    the run is then doing what it did before it asked, until the next mark."""
+    if status != "running":
+        return None
+    if any(p["open"] for p in pauses):
+        return "waiting"
+    for e in reversed(events):
+        if e["role"] == "researcher":
+            return "researching"
+        if e["type"] == "host_decision_record" and not e["payload"].get("cast"):
+            continue  # the run ends at the Host: nobody is on their way
+        if e["type"] in NOW_MARKS:
+            return NOW_MARKS[e["type"]]
+    return "triage"  # the first thing every run does
+
+
+def _pauses(events, names) -> list[dict[str, Any]]:
+    """Each question put to the asker, with its reply. proposal: what the correction boundary shows
+    them, since the Host's record is written only after it."""
+    ended = any(e["type"] in STATUS for e in events)
     out = []
     for i, e in enumerate(events):
         if e["type"] != "awaiting_user":
@@ -247,7 +275,13 @@ def _pauses(events) -> list[dict[str, Any]]:
             given = answer or {}
             answer = "accepted" if given.get("accept") else None
             correction = given.get("correction")
+        proposal = None if kind != "correction" else {
+            "canonical_question": asked.get("canonical_question"),
+            "answer_criterion": asked.get("answer_criterion"), "topology": asked.get("topology"),
+            "cast": [{"figure_id": f, "name": names.get(f, f)} for f in asked.get("cast") or []]}
         out.append({"kind": kind, "asked": asked.get("question") or asked.get("canonical_question"),
+                    "proposal": proposal, "open": reply is None and not ended,
+                    "asked_at": e["ts"], "timeout_s": e["payload"].get("timeout_s"),
                     "answer": answer, "correction": correction, "via": (reply or {}).get("via")})
     return out
 
