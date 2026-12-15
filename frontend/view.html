@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'">
+<title>Deliberation view</title>
+<!--
+  One finished run, drawn as a chat (Phase 10a). The server folds the trace up to one event into a
+  view (choir/view.py); this page asks for that view at each step and draws it. It joins nothing,
+  infers nothing and adds no line of its own: what is not a value from the trace is a plain label.
+  Every string from the server passes through h() before it joins markup: trace text is model text.
+-->
+<style>
+/* Walls mean "did not hear". Upright serif = the model's words; tinted block = quoted or the author's own text. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191313);--ink:light-dark(#241618,#f1e9e8);--soft:light-dark(#6b5759,#b9a6a6);--side:#4a1520;--tint:light-dark(#f7f0ee,#261c1c);--line:light-dark(#e2d4d1,#43312f);--wall:light-dark(#4a1520,#a86b74);--flag:light-dark(#b23a00,#ff9a63);
+--s0:light-dark(#1f4fa3,#8fb4f5);--s1:light-dark(#855600,#e5b454);--s2:light-dark(#0c6b6b,#6fcaca);--s3:light-dark(#6a3fb0,#c3a3f5);
+--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow:hidden;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+.v,blockquote,q{font-family:var(--serif)}.pre{white-space:pre-line}.small{font-size:13.5px;color:var(--soft)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--s1);outline-offset:1px}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.disc{overflow:hidden;flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:500 17px/1 var(--serif);background:var(--c,var(--wall));color:var(--bg)}
+.disc svg{display:block;width:100%;height:100%;stroke-width:0}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px;text-align:center;font-size:11.5px;line-height:1.25;overflow-wrap:normal}.gal .disc{width:100%;height:auto;margin-bottom:4px}
+#app{height:100%;display:grid;grid-template-columns:248px minmax(0,1fr) 370px;grid-template-rows:minmax(0,1fr)}#app.nopane{grid-template-columns:248px minmax(0,1fr)}#app.nopane #pane{display:none}
+@media(max-width:1100px){#app,#app.nopane{grid-template-columns:220px minmax(0,1fr)}#pane{position:fixed;inset:0 0 0 auto;width:min(390px,100%);z-index:5;box-shadow:-12px 0 40px #0004}}
+@media(max-width:760px){#app,#app.nopane{grid-template-columns:minmax(0,1fr)}#side{position:fixed;inset:0 auto 0 0;width:270px;z-index:6;translate:-100%;visibility:hidden}#side.open{translate:0;visibility:visible}}
+
+#side{background:var(--side);color:#f6e6e4;padding:18px 10px;overflow-y:auto}#side h2{font-size:13.5px;font-weight:500;color:#d4aeb0;margin:20px 10px 6px}#side>h2:first-child{margin-top:0}
+#side button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;border:0;border-radius:8px;background:none;text-align:left;padding:6px 10px;line-height:1.3}#side button[aria-pressed=true]{background:#f6e6e4;color:#4a1520;font-weight:600}#side button:not([aria-pressed=true]):hover{background:#642230}
+#side button small{display:block;font-size:12.5px;font-weight:400;opacity:.8;margin-top:2px}
+#side .disc{width:34px;height:34px;border-radius:9px;font-size:12px;color-scheme:dark;background:var(--c);color:#241618}#side .end{margin-left:auto}
+#side p{margin:8px 10px;font-size:13px;color:#d4aeb0}
+#filter{width:calc(100% - 20px);margin:0 10px 6px;min-height:38px;border:1px solid #8a4a56;border-radius:8px;background:#3a0f18;color:#f6e6e4;padding:4px 10px}#filter::placeholder{color:#d4aeb0}
+#runs{max-height:46vh;overflow-y:auto}
+
+#mid{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#top{border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:12px 18px;align-items:center}#top h1{font:500 21px/1.22 var(--serif);text-wrap:pretty}#top>div:nth-of-type(1){flex:1}
+#menu{display:none;border:0;background:none;width:44px;height:44px}
+#tabs{display:flex;gap:2px}#tabs button{border:0;background:none;border-radius:8px;min-width:54px;min-height:48px;padding:4px 6px;display:grid;justify-items:center;font-size:13px;line-height:1.2;color:var(--soft)}#tabs button:hover{background:var(--tint)}#tabs button[aria-pressed=true]{background:var(--wall);color:var(--bg)}
+@media(max-width:1250px){#top{flex-wrap:wrap}#top>div:nth-of-type(1){flex:1 1 60%}}@media(max-width:760px){#menu{display:grid;place-items:center}#top{padding:8px 12px}#top h1{font-size:18px}#top>div:nth-of-type(1){flex-basis:calc(100% - 70px)}#tabs button{min-width:48px}}
+#log{overflow-y:auto;padding:16px 22px 26px;overscroll-behavior:contain}#log>*{max-width:860px;margin-inline:auto}@media(max-width:760px){#log{padding-inline:12px}}
+.msg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;padding:10px 8px;border-radius:10px;scroll-margin:20px}.msg>div>b{color:var(--c)}.msg .v{font-size:18px;line-height:1.42}
+.lab{font-size:14px;color:var(--soft);margin-block:6px 2px}.lab b{font-weight:600;color:var(--c,var(--ink))}
+.ref{border:1px solid var(--line);background:var(--tint);border-radius:8px;padding:7px 12px;margin:3px 0 9px;font-size:14px;line-height:1.4}.ref q{font-size:15.5px}button.ref{display:block;width:100%;text-align:left;color:inherit}button.ref:hover{border-color:var(--c)}
+.flash{background:var(--tint);outline:2px solid var(--c)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts button{border:1px solid var(--line);background:none;border-radius:16px;min-height:32px;padding:3px 12px;font-size:13.5px;text-align:left;line-height:1.25}.acts button:hover{border-color:var(--wall)}
+.acts .ob{display:flex;align-items:center;gap:7px;padding-left:5px}.ob .disc{width:24px;height:24px;border-radius:50%}
+.nar{text-align:center;font-size:14px;color:var(--soft);padding:9px 10px}.nar b{color:var(--ink);font-weight:600}
+.day{display:flex;align-items:center;gap:14px;padding:14px 0 4px;font-weight:600;font-size:14px}.day::before,.day::after{content:"";flex:1;border-top:1px solid var(--line)}
+.rooms{display:grid;grid-template-columns:1fr 1fr;border:6px solid var(--wall);margin-block:8px 10px!important}.rooms .msg{border-radius:0;padding:14px}.rooms .msg:nth-child(even){border-left:6px solid var(--wall)}.rooms .msg:nth-child(n+3){border-top:6px solid var(--wall)}.rooms .v{font-size:16.5px}
+@media(max-width:620px){.rooms{grid-template-columns:minmax(0,1fr)}.rooms .msg:nth-child(even){border-left:0}.rooms .msg+.msg{border-top:6px solid var(--wall)}}
+.orc{border-left:3px solid #7a4a86;padding:2px 0 4px 14px;margin:6px 0 12px}.ans{display:grid;grid-template-columns:38px 1fr;gap:10px;margin-top:6px}.ans .disc{width:38px;height:38px;border-radius:9px}.ans .v{font-size:16.5px!important;margin:2px 0!important}
+.flag{color:var(--flag);font-weight:500}
+.new{animation:in .35s both}@keyframes in{from{opacity:0;translate:0 8px}}
+.dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c,var(--wall));margin-right:4px}.play .dots i{animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s!important}.dots i:nth-child(3){animation-delay:.4s!important}@keyframes b{to{translate:0 -5px;opacity:.4}}
+#ctl{margin:8px 20px 16px;border:1.5px solid var(--wall);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px 12px}#ctl button,#ctl select{min-height:44px;border:0;border-radius:8px;background:var(--tint);padding:0 14px;font-weight:500}#ctl #play{background:var(--wall);color:var(--bg);min-width:84px}#ctl button:disabled{opacity:.4}#ctl label{flex:1}#step{display:block;width:100%;accent-color:var(--wall);height:24px;margin:0}
+@media(max-width:760px){#ctl{margin:0 10px 10px;flex-wrap:wrap}#ctl label{flex:1 0 100%;order:-1}#ctl select{margin-left:auto}}@media(max-width:480px){#ctl button,#ctl select{padding:0 10px}#ctl #play{min-width:64px}#ctl select{width:104px}}
+
+#pane{border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:16px 20px 40px}#pane>header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#pane h2{font:500 23px/1.2 var(--serif)}#close{border:0;background:none;width:44px;height:44px;margin-right:-10px}
+#pane h3{font-size:15px;font-weight:600;margin:22px 0 5px}#pane p{margin-block:7px}#pane .v{font-size:17.5px;line-height:1.47}
+blockquote{margin:8px 0;background:var(--tint);border-radius:8px;padding:12px 14px;font-size:16px;line-height:1.5;white-space:pre-line;max-height:300px;overflow:auto}
+summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.ex{display:flex;justify-content:space-between;padding:8px 12px;color:var(--soft)}.ex.lit{background:var(--wall);color:var(--bg);border-radius:8px;font-weight:600}
+#scale{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 8px 8px 0}#scale i{height:18px;border:1.5px solid var(--wall);border-radius:3px}#scale i.on{background:var(--wall)}#scale i:nth-child(n+5){translate:8px 0}.pip{letter-spacing:3px;color:var(--wall);white-space:nowrap}
+.who{display:flex;gap:10px;align-items:center;margin-top:18px}.who:first-child{margin-top:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body><div id="app">
+<nav id="side" aria-label="Runs and rooms"><h2>Runs</h2><input id="filter" type="search" placeholder="Filter runs" aria-label="Filter runs by question"><div id="runs"><p>Loading the list of runs. The first time takes a few minutes.</p></div><div id="rooms"></div></nav>
+<main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Deliberation view</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
+<div id="log" tabindex="0" aria-label="The deliberation"></div>
+<div id="ctl"><button id="play" disabled>Play</button><button id="prev" disabled>Back</button><button id="next" disabled>Next</button><label><span class="small" id="lab"></span><input type="range" id="step" min="0" max="0" disabled aria-label="Position in the run"></label><select id="pace" aria-label="Pace"><option value="1">Reading pace</option><option value="2.5" selected>Quick</option><option value="6">Very quick</option></select></div></main>
+<aside id="pane" aria-label="Details"></aside></div>
+<script src="/view/avatars.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+// ---- Labels for the trace's own codes. An unknown code is shown as it is, underscores as spaces.
+const word = (map, code) => map[code] ?? h(String(code ?? 'not recorded').replaceAll('_', ' '));
+const DIM = {value_conflict: 'Values in conflict', interpretive_ambiguity: 'Open to interpretation', cross_domain_interaction: 'Crosses fields', challenge_value: 'Worth challenging', consequence_stakes: 'What is at stake'};
+const EXITS = [['answer_directly', 'Answer it directly', ''], ['clarify', 'Ask what you mean', ''], ['reframe_or_reject', 'Reframe or decline it', ''], ['hub_and_spoke', 'Four private rooms', '0 to 4'], ['token_ring', 'The chat', '5 to 10']];
+const VOTE = {movement: 'Moved', unchanged_with_new_material: 'Held, with new material', no_material_change: 'Held', other: 'Other', failed: 'Failed'};
+const WHY = {round_1_blind: 'continues', no_stop_signal: 'continues', blocked: 'continues, a reply is owed', round_cap: 'stops, four-round limit', all_no_material_change: 'stops, no material change', persistent_insufficient_basis: 'stops, texts insufficient in two rounds'};
+const DISP = {recommended_conclusion: 'A recommended conclusion', balanced_split: 'A balanced split', insufficient_basis: 'Not enough to conclude'};
+const RELATION = {agrees: 'Agrees with', disagrees: 'Disagrees with', builds_on: 'Builds on'};
+const MOVE = {respond: 'Responds to challenge', close: 'Closes challenge'};
+const DECLARED = {direct_challenge_remains: 'challenge remains', insufficient_corpus_basis: 'texts insufficient'};
+const ORACLE = {waiting: 'Waiting', cannot_bridge: 'No comparison to offer', refused: 'Request refused', failed: 'Did not answer'};
+const FAILURE = {ring_turn_invalid: 'turn invalid', contribution_invalid: 'answer invalid', transient_exhausted: 'retries used up', non_transient: 'request rejected', round_trip_cap: 'round-trip limit'};
+const PAUSE = {clarify: 'Clarification', correction: 'Correction', view: 'The asker’s view'};
+const OWN_WORDS = [['direct_answer', 'Answer'], ['clarifying_question', 'Asks'], ['explanation', 'Explains'], ['suggested_question', 'Suggests asking']];
+const ENDED = {complete: 'Run complete', failed: 'Run failed', aborted: 'Run aborted'};
+const TABS = {answer: 'Answer', route: 'Routing', cast: 'Cast', texts: 'Texts', report: 'Report'};
+const ICON = {answer: '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>', route: '<path d="M5 5v6a4 4 0 0 0 4 4h10M5 11v8M16 12l3 3-3 3"/>', cast: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3 2.700 3 5.500"/>', texts: '<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', report: '<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', chat: '<circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="4.500" r="1.500" fill="currentColor"/><circle cx="12" cy="19.500" r="1.500" fill="currentColor"/><circle cx="4.500" cy="12" r="1.500" fill="currentColor"/><circle cx="19.500" cy="12" r="1.500" fill="currentColor"/>', rooms: '<path d="M4 4h16v16H4zM12 4v16M4 12h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'};
+const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+
+// ---- What the page holds: the list, the run's stops, and the one view the server last returned.
+let RUNS = null, ROSTER = [];  // null until the list arrives
+let run = null, loading = false, steps = [], k = 0, V = null, shown = null;
+let room = null, tab = innerWidth <= 1100 ? null : 'route', sel = null;
+let asked = 0;          // the latest request: a reply to an earlier one is discarded
+let playing = false, timer = 0;
+
+// ---- Names, colours and pictures. A figure's colour is its place in the cast.
+const person = f => V.cast.find(c => c.figure_id === f);
+const short = f => ({marcus_aurelius: 'Marcus', sun_tzu: 'Sun Tzu', saint_paul: 'Paul'})[f] || String(person(f)?.name ?? f ?? '').split(' ').pop();
+const col = f => { const i = V.cast.findIndex(c => c.figure_id === f); return i < 0 ? '' : `--c:var(--s${i % 4})`; };
+const initials = name => name.split(' ').map(w => w[0]).filter((_, i, a) => !i || i === a.length - 1).join('');
+const disc = (f, name) => `<span class="disc" style="${col(f)}" aria-hidden="true">${AV.person(f) || h(initials(String(name ?? f)))}</span>`;
+const bot = r => `<span class="disc" aria-hidden="true">${AV.role(r)}</span>`;
+const who = (f, name) => `<div class="who">${disc(f, name)}<b>${h(name)}</b></div>`;
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const chatRun = () => V.host?.topology === 'token_ring' || V.turns.some(t => t.round > 1) || V.rounds.length > 0;
+const over = () => V.run.status !== 'running';
+const keyOf = t => `${t.figure_id}/${t.round ?? ''}`;
+const dots = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> ';
+const isNew = (...kinds) => shown === 'new' && kinds.includes(steps[k]?.kind);
+
+// ---- One turn
+const flag = n => n ? `<p class="small flag">Notice: ${word({}, n.kind)}. ${h(n.reason)}</p>` : '';
+const lab = s => `<p class="lab">${s}</p>`;
+const quoted = ({to, to_name: name, quote, notice: n, quoted_turn: from}, label, more = '') => `<div style="${col(to)}">${lab(`${label} <b>${h(person(to) ? short(to) : name)}</b>`)}${more}${from ? `<button class="ref" data-go="${h(keyOf(from))}"><q>${h(quote)}</q></button>${flag(n)}` : `<div class="ref"><q>${h(quote)}</q>${flag(n)}</div>`}</div>`;
+const passage = c => `<details data-k="${h(c.passage_id)}"><summary>${h(c.locator ?? c.passage_id)}</summary>${c.text == null ? '<p class="flag">The trace holds no text for this passage.</p>' : `<blockquote>${h(c.text)}</blockquote>`}<p class="small">Cited for: ${h(c.supports)}</p></details>`;
+const oracle = t => t.private.oracle.map(q => `<div class="orc">${lab(`Asked the Oracle about “${h(q.concept)}”${q.repeat_of == null ? '' : `, as in request ${h(q.repeat_of)}`}`)}${q.where_encountered ? `<p class="small">Where it came up: ${h(q.where_encountered)}</p>` : ''}<div class="ans">${bot('O')}<div><b>Oracle</b>${q.outcome === 'bridged' ? '' : ` <span class="small">${word(ORACLE, q.outcome)}</span>`}${q.explanation ? `<p class="v pre">${h(q.explanation)}</p>` : ''}${q.anchors.length ? `<p class="small">Explained through: ${h(list(q.anchors))}</p>` : ''}${q.left_out.length ? `<p class="small">Left out: ${h(list(q.left_out))}</p>` : ''}</div></div></div>`).join('');
+const lacking = s => s.insufficiency ? `${lab('Texts insufficient')}<p class="small">Looked for: ${h(s.insufficiency.looked_for)}</p><p class="small">Not found: ${h(s.insufficiency.not_found)}</p>` : '';
+
+function ended(t) {  // a turn with no words, or one that failed after them
+  if (t.state === 'failed') return `<p class="flag">Failed: ${word(FAILURE, t.failure_class)}</p>`;
+  if (t.state === 'cancelled') return '<p class="flag">Cancelled</p>';
+  if (t.state !== 'working') return '';
+  if (over()) return '<p class="flag">Unfinished when the run ended</p>';
+  const q = t.private.searches.at(-1);
+  return `<p class="small">${dots}${q == null ? 'Working' : `Searching for <q>${h(q)}</q>`}</p>`;
+}
+
+function msg(t, full) {
+  const s = t.said, p = [];
+  if (s) {
+    if (s.answer) p.push(lab(`Answers question ${h(s.answer.question_id)}`) + `<p class="v pre">${h(s.answer.text)}</p>` + flag(s.answer.notice));
+    s.missing.forEach(n => p.push(flag(n)));
+    s.withdrawals.forEach(w => p.push(`${lab('Withdraws')}<div class="ref"><q>${h(w.quote)}</q>${flag(w.notice)}</div>`));
+    s.stances.forEach(x => p.push(quoted(x, word(RELATION, x.relation))));
+    if (s.declarations.length) p.push(lab(`Declares: ${s.declarations.map(d => word(DECLARED, d)).join(', ')}`));
+    s.declaration_notices.forEach(n => p.push(flag(n)));
+  }
+  if (full) p.push(oracle(t));
+  if (s) {
+    p.push(`<p class="v pre">${h(s.position)}</p>`, lacking(s));
+    if (s.question) p.push(quoted(s.question, 'Asks', `<p class="v">${h(s.question.text)}</p>`));
+    s.challenges.forEach(c => p.push(quoted(c, 'Challenges', `<p class="v">${h(c.claim)}</p>`)));
+    s.challenge_moves.forEach(m => p.push(lab(`${word(MOVE, m.move)} ${h(m.challenge_id)}`) + flag(m.notice)));
+  }
+  p.push(ended(t));
+  if (full) p.push(`<p class="small">Private to ${h(short(t.figure_id))}: ${count(t.private.opened, 'passage')} opened, ${count(t.private.searches.length, 'search', 'searches')}</p>${t.private.searches.map(q => `<p class="small">Searched for <q>${h(q)}</q></p>`).join('')}`);
+  const ob = t.private.oracle.length && !full ? `<button data-turn="${h(keyOf(t))}" data-at="orac" class="ob"><span class="disc" aria-hidden="true">${AV.role('O')}</span>Asked the Oracle</button>` : '';
+  if (s) p.push(`<div class="acts"><button data-turn="${h(keyOf(t))}">Reasoning</button><button data-turn="${h(keyOf(t))}" data-at="cited">${count(t.citations.length, 'passage')} cited</button>${ob}</div>`);
+  else if (ob) p.push(`<div class="acts">${ob}</div>`);
+  const st = steps[k], fresh = isNew('speaks', 'figure_failed') && st.figure_id === t.figure_id && st.round === t.round;
+  return `<article class="msg${fresh ? ' new' : ''}" data-key="${h(keyOf(t))}" style="${col(t.figure_id)}">${disc(t.figure_id, t.name)}<div><b>${h(t.name)}</b>${full ? ` <span class="small">${t.round > 1 ? `round ${h(t.round)}` : 'alone'}</span>` : ''}${p.join('')}</div></article>`;
+}
+
+// ---- The middle: the chat, the four rooms, or one figure's own room
+const nar = s => `<p class="nar">${s}</p>`, day = s => `<p class="day">${s}</p>`;
+const card = (role, name, body, fresh) => `<article class="msg${fresh ? ' new' : ''}">${bot(role)}<div><b>${name}</b>${body}</div></article>`;
+
+function hostCard() {
+  const H = V.host, T = H.triage;
+  const words = OWN_WORDS.filter(([f]) => T[f]).map(([f, l]) => lab(l) + `<p class="v pre">${h(T[f])}</p>`).join('');
+  const routed = H.topology ? `<p>${word(Object.fromEntries(EXITS), H.topology)}</p><p class="small">Complexity ${h(H.governing_total)} of 10</p>` : `<p>${word(Object.fromEntries(EXITS), T.outcome)}</p>`;
+  const cast = H.chosen.length ? `<p class="small">Cast: ${h(list(H.chosen.map(c => c.name)))}</p>` : '';
+  return card('H', 'Host', routed + cast + words + `<div class="acts"><button data-tab="route">How it was routed</button>${H.chosen.length ? '<button data-tab="cast">Why these figures</button>' : ''}</div>`, isNew('host'));
+}
+
+function cell(c) {  // one seat of round 1
+  const t = V.turns.find(t => t.figure_id === c.figure_id && !(t.round > 1));
+  return t ? msg(t) : `<article class="msg" style="${col(c.figure_id)}">${disc(c.figure_id, c.name)}<div><b>${h(c.name)}</b><p class="small">Not here yet</p></div></article>`;
+}
+
+function roundEnd(r) {
+  const stop = r.stop ? word(WHY, r.stop.reason) : r.hard_fail ? 'stops, two figures failed' : 'no stop check recorded';
+  const added = V.facts?.appended?.after_round === r.round ? nar(`Facts added after round ${h(r.round)}: ${h(V.facts.appended.fact_ids.join(', '))}`) : '';
+  return nar(`<b>Round ${h(r.round)} ended:</b> ${stop}`) + V.checks.filter(c => c.round === r.round && c.intervene).map(c => nar(`<b>Host intervenes:</b> ${h(c.reason)}`)).join('') + added;
+}
+
+function chat() {
+  if (room) {
+    const mine = V.turns.filter(t => t.figure_id === room);
+    return nar(`<b>${h(person(room)?.name ?? room)}, private room</b>`) + (mine.map(t => msg(t, true)).join('') || nar('Nothing yet'));
+  }
+  let o = V.host ? hostCard() : '';
+  if (V.turns.length) {
+    o += day(chatRun() ? 'Round 1, behind walls' : V.cast.length > 1 ? 'Four private rooms' : 'One private room');
+    o += `<div class="rooms">${V.cast.map(cell).join('')}</div>`;
+    const last = Math.max(1, ...V.turns.map(t => t.round ?? 1));
+    for (let r = 1; r <= last; r++) {
+      if (r > 1) o += day(`Round ${r}`) + V.turns.filter(t => t.round === r).map(t => msg(t)).join('');
+      o += V.rounds.filter(x => x.round === r).map(roundEnd).join('');
+    }
+  }
+  const E = V.editor, S = E.synthesis;
+  if (E.state !== 'waiting') o += day('The answer');
+  if (E.state === 'answered') o += card('E', 'Editor', ` <span class="small">${word(DISP, S.disposition)}</span><p class="v pre">${h(S.answer)}</p><div class="acts"><button data-tab="answer">What would change it</button></div>`, isNew('editor_synthesis'));
+  if (E.state === 'invalid') o += card('E', 'Editor', '<p class="flag">Output invalid: no answer</p>', isNew('editor_invalid'));
+  if (E.state === 'working') o += card('E', 'Editor', over() ? '<p class="flag">Unfinished when the run ended</p>' : `<p class="small">${dots}Working</p>`);
+  if (V.detective) o += card('D', 'Detective', detective() + '<div class="acts"><button data-tab="report">Open the report</button></div>', isNew('detective_report', 'detective_skipped'));
+  if (over()) o += nar(`<b>${ENDED[V.run.status]}</b>`);
+  return o || nar('Nothing in the trace to draw yet');
+}
+const tally = n => n == null ? 'not assessed' : h(n);
+const detective = () => V.detective.skipped != null ? `<p>Skipped: ${h(V.detective.skipped)}</p>` : `<p>Hard findings: ${tally(V.detective.hard)} · Soft findings: ${tally(V.detective.soft)}</p>`;
+
+// ---- The right pane
+const pend = () => over() ? '<p>None in this run.</p>' : '<p>Not yet.</p>';
+const row = (a, b) => `<div class="row"><span>${a}</span><span>${b}</span></div>`;
+const names = ids => list((ids || []).map(f => h(person(f) ? short(f) : f)));
+const pips = n => `<span class="pip" aria-label="${h(n)} of 2">${[1, 2].map(i => i <= n ? '●' : '○').join('')}</span>`;
+const PANE = {
+  answer() {
+    const S = V.editor.synthesis;
+    if (!S) return V.editor.state === 'invalid' ? '<p class="flag">The Editor’s output was invalid: no answer.</p>' : pend();
+    const points = (title, a, f) => `<h3>${title}</h3>${(a || []).map(f).join('') || '<p>None recorded.</p>'}`;
+    return `<p class="small">${word(DISP, S.disposition)}</p><p class="v pre">${h(S.answer)}</p>`
+      + points('What would change it', S.what_would_change, c => `<p>${h(c)}</p>`)
+      + points('Where they converge', S.convergence, c => `<p>${h(c.point)} <span class="small">${names(c.figures)}</span></p>`)
+      + points('Left unresolved', S.unresolved, c => `<p>${h(c.point)} <span class="small">${names(c.figures)}</span></p>`)
+      + (S.missing_perspective ? `<h3>Missing perspective</h3><p>${h(S.missing_perspective)}</p>` : '');
+  },
+  route() {
+    const H = V.host;
+    const pauses = V.pauses.length ? `<h3>Pauses for the asker</h3>${V.pauses.map(p => `<p><b>${word(PAUSE, p.kind)}.</b> ${h(p.asked)}</p><p class="small">${p.answer == null && p.correction == null ? 'No reply recorded' : `Reply: ${h(p.correction ?? p.answer)}`}</p>`).join('')}` : '';
+    if (!H) return pend() + pauses;
+    const lit = H.topology ?? H.triage.outcome;
+    const score = H.governing_total == null ? '' : `<p>Complexity ${h(H.governing_total)} of 10</p><div id="scale" aria-hidden="true">${Array.from({length: 10}, (_, i) => `<i class="${i < H.governing_total ? 'on' : ''}"></i>`).join('')}</div>`;
+    return score + EXITS.map(([c, l, at]) => `<div class="ex${c === lit ? ' lit' : ''}"><span>${l}</span><span>${at}</span></div>`).join('')
+      + `<h3>Triage</h3><p>${h(H.triage.reason)}</p>`
+      + (H.dimensions.length ? `<h3>What the score is made of</h3>${H.dimensions.map(d => `<details data-k="${h(d.dimension)}"><summary>${word(DIM, d.dimension)} ${pips(d.score)}</summary><p class="small">${h(d.rationale)}</p></details>`).join('')}` : '')
+      + (H.canonical_question ? `<h3>The question as the Host framed it</h3><p>${h(H.canonical_question)}</p><p class="small">${h(H.answer_criterion)}</p>` : '') + pauses;
+  },
+  cast() {
+    const H = V.host;
+    const chosen = H?.chosen.length ? H.chosen.map(c => who(c.figure_id, c.name) + `<p>${h(c.reason)}</p>`).join('') : V.cast.map(c => who(c.figure_id, c.name)).join('') || pend();
+    return chosen + (H?.panel_tension ? `<h3>Tension the Host expected</h3><p>${h(H.panel_tension)}</p>` : '')
+      + (H?.near_misses.length ? `<h3>Nearly chosen</h3>${H.near_misses.map(n => `<p><b>${h(n.name)}.</b> ${h(n.reason)}</p>`).join('')}` : '')
+      + `<h3>The other seats</h3><div class="gal">${[['H', 'Host'], ['R', 'Researcher'], ['O', 'Oracle'], ['E', 'Editor'], ['D', 'Detective']].map(([r, n]) => `<div>${bot(r)}${n}</div>`).join('')}</div>`
+      + (ROSTER.length ? `<h3>All twenty-four</h3><div class="gal">${ROSTER.map((f, i) => `<div style="--c:var(--s${i % 4})"><span class="disc" aria-hidden="true">${AV.person(f.figure_id) || h(initials(f.name))}</span>${h(f.name)}</div>`).join('')}</div>` : '')
+      + '<p class="small">Drawn by code. The likenesses, and the pictures they chose, are invented.</p>';
+  },
+  texts() {
+    const F = V.facts, fact = (title, text, ids) => `<h3>${title}</h3><blockquote>${h(text)}</blockquote><p class="small">Facts: ${h(ids.join(', ')) || 'none'}</p>`;
+    const facts = F ? (F.view_text != null ? fact('Facts supplied to every figure', F.view_text, F.fact_ids) : '') + (F.appended ? fact(`Facts added after round ${h(F.appended.after_round)}`, F.appended.view_text, F.appended.fact_ids) : '') : '';
+    const cited = V.cast.map(c => {
+      const seen = new Map(V.turns.filter(t => t.figure_id === c.figure_id).flatMap(t => t.citations).reverse().map(x => [x.passage_id, x]));
+      return seen.size ? who(c.figure_id, c.name) + [...seen.values()].reverse().map(passage).join('') : '';
+    }).join('');
+    return (cited ? '<h3>Passages cited so far</h3>' + cited : '') + facts || pend();
+  },
+  report() {
+    const R = V.run, voted = V.rounds.filter(r => r.round > 1 && r.stop);
+    return `<h3>Detective</h3>${V.detective ? detective() : pend()}`
+      + (voted.length ? `<h3>Who moved</h3>${voted.map(r => `<p class="small">Round ${h(r.round)}</p>${r.stop.votes.map(v => row(h(short(v.figure_id)), word(VOTE, v.vote))).join('')}`).join('')}` : '')
+      + (V.checks.length ? `<h3>Host checks</h3>${V.checks.map(c => `${row(`After round ${h(c.round)}`, c.intervene == null ? word({}, c.status) : c.intervene ? 'Intervened' : 'No intervention')}<p class="small">${h(c.reason)}</p>`).join('')}` : '')
+      + `<h3>This run, so far</h3>${row('Run', h(R.run_id))}${row('Status', word({}, R.status))}${row('Time', R.elapsed_s == null ? '' : `${Math.floor(R.elapsed_s / 60)} min ${Math.floor(R.elapsed_s % 60)} s`)}${row('Cost', `$${R.cost_usd.toFixed(3)}`)}${row('Dossier arm', h(R.arm ?? 'not recorded'))}${row('Host replayed from', h(R.replayed_from ?? 'not a replay'))}`;
+  },
+  turn() {
+    const t = sel && V.turns.find(t => keyOf(t) === sel), s = t.said;
+    return `<div class="who">${disc(t.figure_id, t.name)}<div><b>${h(t.name)}</b><br><span class="small">${t.round > 1 ? `Round ${h(t.round)}` : 'Answering alone'}</span></div></div>${ended(t)}`
+      + (s ? `<h3>Reasoning</h3><p class="v pre">${h(s.reasoning)}</p>${lacking(s)}` : '')
+      + (s?.change_reasons.length ? `<h3>Why the position moved</h3>${s.change_reasons.map(c => `<p><b>${word({}, c.kind)}.</b> ${h(c.detail)}${c.ref ? ` <span class="small">${h(c.ref)}</span>` : ''}</p>`).join('')}` : '')
+      + (t.private.oracle.length ? `<h3 id="orac">With the Oracle</h3><p class="small">Private to ${h(short(t.figure_id))}</p>${oracle(t)}` : '')
+      + (s ? `<h3 id="cited">Passages cited</h3>${t.citations.map(passage).join('') || '<p>None.</p>'}${t.fact_citations.length ? `<p class="small">Facts cited: ${h(t.fact_citations.join(', '))}</p>` : ''}` : '')
+      + (s?.extrapolation.length ? `<h3>Where this goes beyond the texts</h3>${s.extrapolation.map(x => `<p>${h(x)}</p>`).join('')}` : '')
+      + `<h3>Searches</h3>${t.private.searches.map(q => `<p class="small">${h(q)}</p>`).join('') || '<p>None.</p>'}`;
+  },
+};
+
+function pane() {
+  if (V && tab === 'turn' && !V.turns.some(t => keyOf(t) === sel)) tab = 'answer';
+  const P = $('pane'), same = P.dataset.tab === `${tab}/${sel}`, at = P.scrollTop;
+  const open = same ? [...P.querySelectorAll('details[open]')].map(d => d.dataset.k) : [];
+  $('app').classList.toggle('nopane', !tab);
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+  if (!tab) return;
+  P.innerHTML = `<header><h2>${tab === 'turn' ? 'One turn' : TABS[tab]}</h2><button id="close" aria-label="Close details">${ic('x')}</button></header>` + (V ? PANE[tab]() : '');
+  P.dataset.tab = `${tab}/${sel}`;
+  P.querySelectorAll('details').forEach(d => { d.open = open.includes(d.dataset.k); });
+  P.scrollTop = same ? at : 0;  // stepping never loses the reader's place
+}
+
+// ---- The left: runs, then rooms
+const when = id => `${id.slice(0, 4)}-${id.slice(4, 6)}-${id.slice(6, 8)} ${id.slice(9, 11)}:${id.slice(11, 13)} UTC`;
+function runList() {
+  if (!RUNS) return;
+  const f = $('filter').value.trim().toLowerCase(), hit = RUNS.filter(r => `${r.question ?? ''} ${r.run_id} ${r.arm ?? ''}`.toLowerCase().includes(f));
+  $('runs').innerHTML = hit.slice(0, 30).map(r => `<button data-run="${h(r.run_id)}" aria-pressed="${r.run_id === run}"><span>${h(r.question ?? 'No question recorded')}<small>${[r.arm && `Arm ${h(r.arm)}`, when(h(r.run_id)), r.status !== 'complete' && h(r.status)].filter(Boolean).join(' · ')}</small></span></button>`).join('')
+    + `<p>${hit.length > 30 ? `Newest 30 of ${hit.length}` : hit.length ? count(hit.length, 'run') : 'No runs match'}</p>`;
+}
+function roomList() {  // none when the run ended at the Host
+  const held = $('rooms').contains(document.activeElement) ? document.activeElement.dataset.room : null;
+  $('rooms').innerHTML = !V.cast.length ? '' : `<h2>Rooms</h2><button data-room="" aria-pressed="${!room}">${ic(chatRun() ? 'chat' : 'rooms')}${chatRun() ? 'The chat' : V.cast.length === 1 ? 'The room' : 'All four rooms'}</button>`
+    + V.cast.map(c => `<button data-room="${h(c.figure_id)}" aria-pressed="${room === c.figure_id}" style="${col(c.figure_id)}">${disc(c.figure_id, c.name)}${h(short(c.figure_id))}<span class="end">${ic('lock')}</span></button>`).join('');
+  if (held != null) $('rooms').querySelector(`[data-room="${CSS.escape(held)}"]`)?.focus();  // redrawn: keep the reader's place
+}
+
+// ---- Steps: each one is a request; the reply is drawn only if it is still the one asked for
+function stepLabel(s) {
+  const n = s.figure_id && (person(s.figure_id) ? short(s.figure_id) : s.figure_id);
+  return {host: 'the Host decides', arrives: `${n} arrives`, speaks: s.round > 1 ? `${n} speaks, round ${s.round}` : `${n} answers alone`, figure_failed: `${n} fails`, round_complete: `round ${s.round} ends`, editor_synthesis: 'the Editor answers', editor_invalid: 'the Editor’s output is invalid', detective_report: 'the Detective reports', detective_skipped: 'the Detective is skipped', run_complete: 'run complete', run_failed: 'run failed', run_aborted: 'run aborted'}[s.kind] ?? s.kind;
+}
+function draw(mode) {
+  shown = mode;
+  const L = $('log'), low = L.scrollHeight - L.scrollTop - L.clientHeight < 160;
+  if (room && !person(room)) room = null;
+  L.innerHTML = chat(); pane(); roomList();
+  $('q').textContent = V.host?.asked ?? RUNS?.find(r => r.run_id === run)?.question ?? 'No question recorded';
+  const last = Math.max(0, ...V.turns.map(t => t.round ?? 0));
+  $('stat').textContent = [chatRun() && last ? `Round ${last} of up to 4` : V.turns.length ? 'Private rooms' : '', V.editor.state === 'answered' ? 'answered' : '', over() && V.run.status !== 'complete' ? V.run.status : ''].filter(Boolean).join(', ');
+  controls();
+  if (mode === 'top') L.scrollTop = 0;
+  else if (mode === 'jump' || (mode === 'new' && low)) {  // scrolled up: a new message stays below
+    const n = L.querySelector('.new');
+    L.scrollTop = n && n.offsetHeight > L.clientHeight ? n.offsetTop - L.offsetTop : L.scrollHeight;
+  }
+}
+function controls() {
+  $('step').max = Math.max(0, steps.length - 1); $('step').value = k;
+  $('lab').textContent = steps.length ? `${k + 1} of ${steps.length}: ${stepLabel(steps[k])}` : 'No steps in this run';
+  $('prev').disabled = loading || k <= 0; $('next').disabled = loading || k >= steps.length - 1;
+  $('play').disabled = $('step').disabled = loading || steps.length < 2;
+}
+async function ask(id, upto) {  // null: overtaken by a later request; false: it failed
+  const mine = ++asked;
+  try {
+    const reply = await fetch(`/view/runs/${encodeURIComponent(id)}${upto == null ? '' : `?upto=${upto}`}`);
+    if (!reply.ok) throw new Error(reply.status);
+    const data = await reply.json();
+    return mine === asked ? data : null;
+  } catch {
+    if (mine !== asked) return null;
+    stop(); $('stat').textContent = upto == null ? 'This run could not be opened' : 'The server did not return this step';
+    return false;
+  }
+}
+async function go(to, mode) {
+  k = Math.min(Math.max(to, 0), steps.length - 1);
+  const data = await ask(run, steps[k].seq);
+  if (!data) return false;
+  V = data.view; draw(mode);
+  return true;
+}
+async function load(id) {
+  stop(); loading = true; if (V) controls();  // no step of the old run can overtake this
+  const data = await ask(id);
+  if (data === null) return;
+  loading = false;
+  if (!data) { if (V) controls(); return; }
+  run = id; room = null; sel = null; if (tab === 'turn') tab = 'answer';
+  V = data.view; steps = data.steps; k = Math.max(0, steps.length - 1);
+  runList(); draw('jump');
+}
+function stop() { clearTimeout(timer); playing = false; $('play').textContent = 'Play'; document.body.classList.remove('play'); }
+function tick() {  // wait as long as the newest message takes to read, then take the next step
+  clearTimeout(timer);
+  if (k >= steps.length - 1) return stop();
+  const s = steps[k], t = s.kind === 'speaks' && V.turns.find(t => t.figure_id === s.figure_id && t.round === s.round);
+  const words = t?.said ? String(t.said.position ?? '').split(' ').length + t.said.stances.length * 12 : s.kind === 'editor_synthesis' ? 120 : 8;
+  timer = setTimeout(async () => { if (await go(k + 1, 'new') && playing) tick(); }, (1200 + words * 240) / +$('pace').value + (t ? 900 : 0));
+}
+async function play() {
+  const from = k >= steps.length - 1 ? 0 : k;
+  playing = true; $('play').textContent = 'Pause'; document.body.classList.add('play');
+  if (await go(from, from === k ? 'keep' : 'jump') && playing) tick();
+}
+
+function show(key) {  // the turn a quote comes from
+  stop();
+  if (room) { room = null; draw('keep'); }
+  const el = $('log').querySelector(`[data-key="${CSS.escape(key)}"]`);
+  if (!el) return;
+  el.scrollIntoView({block: 'start'}); el.classList.add('flash');
+  setTimeout(() => el.classList.remove('flash'), 1600);
+}
+const hashed = () => location.hash.slice(1);
+
+$('tabs').innerHTML = Object.entries(TABS).map(([t, n]) => `<button data-tab="${t}" aria-pressed="false">${ic(t)}${n}</button>`).join('');
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset, shut = () => $('side').classList.remove('open');
+  if (d.run != null) { if (hashed() === d.run) load(d.run); else location.hash = d.run; shut(); }
+  else if (d.go) show(d.go);
+  else if (d.room != null) { room = d.room || null; draw(room ? 'top' : 'jump'); shut(); }
+  else if (d.tab) { tab = tab === d.tab ? null : d.tab; pane(); }
+  else if (d.turn) { sel = d.turn; tab = 'turn'; pane(); $('pane').scrollTop = d.at && $(d.at) ? $(d.at).offsetTop - $('pane').offsetTop - 10 : 0; if (innerWidth <= 1100) $('close').focus(); }
+  else if (b.id === 'close') { tab = null; pane(); }
+  else if (b.id === 'menu') $('side').classList.toggle('open');
+  else if (b.id === 'prev') { stop(); go(k - 1, 'jump'); }
+  else if (b.id === 'next') { stop(); go(k + 1, 'new'); }
+  else if (b.id === 'play') playing ? stop() : play();
+});
+$('filter').oninput = runList;
+$('step').oninput = e => { stop(); go(+e.target.value, 'jump'); };
+$('pace').onchange = () => { if (playing) tick(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { tab = null; pane(); $('side').classList.remove('open'); } });
+
+window.onhashchange = () => { if (hashed()) load(hashed()); };
+pane();
+if (hashed()) load(hashed());  // at once: one run needs no list
+fetch('/view/runs').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+  RUNS = data.runs; ROSTER = data.roster; runList(); pane();
+  if (!hashed() && RUNS.length) load(RUNS[0].run_id);
+}).catch(() => { $('runs').innerHTML = '<p>The server did not return the list of runs.</p>'; });
+}
+</script></body></html>

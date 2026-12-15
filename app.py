@@ -1,22 +1,29 @@
 import asyncio
 from functools import partial
+import json
 import logging
+import os
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
+from threading import Lock
 from typing import Any, AsyncIterator
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from choir.deliberation import RUN_ID
+from choir.detective import load_events
+from choir.view import load_names, load_view
 from core import pause
 from core.llm import get_client
 from core.runner import stream_run
-from core.trace import RunTrace
+from core.trace import TRACES_DIR, RunTrace
 from demo.live_demo import editor_demo
 from host.run import host_run
 from retrieval.vectors import get_model, on_model
+from scripts.run_report import finished_runs, liveness
 
 log = logging.getLogger("uvicorn.error")  # uvicorn's own logger, so the line shows in its output
 
@@ -106,3 +113,96 @@ def respond(run_id: str, body: RespondRequest):
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from None
     return {"status": "accepted", "run_id": run_id, "kind": body.kind}
+
+
+# The deliberation view (Phase 10a). GET only: no route here calls a model, and the one file written
+# is the list's index. Plain `def` routes, so FastAPI reads the disk in a worker thread and the
+# event loop never waits.
+
+INDEX_FILE = "view_index.json"  # in traces/ (gitignored)
+INDEX_VERSION = 1  # raise it when _row's judgement or its fields change: older indexes are rebuilt
+ROW_FIELDS = {"run_id", "question", "topology", "status", "arm", "outcome"}
+_listed: dict[str, dict[str, Any] | None] = {}  # finished run → its row, or None when not listed
+_listing = Lock()  # two first requests at once: one reads every trace, the other waits for it
+
+
+def _read_index() -> dict[str, dict[str, Any] | None]:
+    """The saved verdicts. Empty when the index is missing, corrupt or of another version: the
+    list is then judged afresh, never refused."""
+    try:
+        index = json.loads((TRACES_DIR / INDEX_FILE).read_text(encoding="utf-8"))
+        if index["version"] != INDEX_VERSION or any(set(r) != ROW_FIELDS for r in index["listed"]):
+            return {}
+        return {**dict.fromkeys(index["not_listed"]), **{r["run_id"]: r for r in index["listed"]}}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def _write_index() -> None:
+    """Whole or not at all: a temporary file beside it, then a replace."""
+    temporary = TRACES_DIR / f"{INDEX_FILE}.{os.getpid()}.tmp"
+    try:
+        temporary.write_text(json.dumps({
+            "version": INDEX_VERSION, "listed": [r for r in _listed.values() if r is not None],
+            "not_listed": [i for i, r in _listed.items() if r is None]}) + "\n", encoding="utf-8")
+        os.replace(temporary, TRACES_DIR / INDEX_FILE)
+    except OSError as error:  # the list is still right; only the next start is slow
+        log.warning("the view's index was not saved: %r", error)
+
+
+def _row(run_dir: Path) -> dict[str, Any] | None:
+    """A run's line in the list, or None: only a live run (liveness reads its raw files) that
+    reached the Host is a deliberation. One that failed there is listed, with its status."""
+    if not RUN_ID.fullmatch(run_dir.name) or liveness(run_dir) != "live":
+        return None
+    if not any(e["type"] == "host_bound" for e in load_events(run_dir)):
+        return None
+    view = load_view(run_dir)["view"]
+    host = view["host"] or {}
+    return {"run_id": run_dir.name, "question": host.get("asked"), "topology": host.get("topology"),
+            "status": view["run"]["status"], "arm": view["run"]["arm"],
+            "outcome": (host.get("triage") or {}).get("outcome")}
+
+
+@app.get("/view")
+def view_page():
+    return FileResponse(FRONTEND / "view.html")
+
+
+@app.get("/view/avatars.js")
+def view_avatars():
+    return FileResponse(FRONTEND / "avatars.js", media_type="text/javascript")
+
+
+@app.get("/view/runs")
+def view_runs():
+    """Finished live deliberations, newest first, and the roster. A finished run never changes, so
+    each is judged once and its verdict saved; an unfinished one is never judged."""
+    with _listing:
+        if not _listed:
+            _listed.update(_read_index())
+        runs = finished_runs(TRACES_DIR)
+        gone = _listed.keys() - {d.name for d in runs}
+        for run_id in gone:
+            del _listed[run_id]
+        new = [d for d in runs if d.name not in _listed]
+        for d in new:
+            _listed[d.name] = _row(d)
+        if gone or new:
+            _write_index()
+        rows = [row for d in runs if (row := _listed[d.name]) is not None]
+    return {"runs": rows,
+            "roster": [{"figure_id": f, "name": name} for f, name in load_names().items()]}
+
+
+@app.get("/view/runs/{run_id}")
+def view_run(run_id: str, upto: int | None = None):
+    if not RUN_ID.fullmatch(run_id):  # before any path is built from it
+        raise HTTPException(status_code=404, detail="no such run")
+    run_dir = TRACES_DIR / run_id
+    if not (run_dir / "events.jsonl").is_file():
+        raise HTTPException(status_code=404, detail="no such run")
+    try:
+        return load_view(run_dir, upto)
+    except ValueError:
+        raise HTTPException(status_code=422, detail="no event with this seq") from None
