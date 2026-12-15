@@ -10,11 +10,12 @@ from threading import Lock
 from typing import Any, AsyncIterator
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from choir.deliberation import RUN_ID
 from choir.detective import load_events
+from choir.scorecard import build_scorecard
 from choir.view import load_names, load_view
 from core import pause
 from core.llm import get_client
@@ -23,7 +24,7 @@ from core.trace import TRACES_DIR, RunTrace
 from demo.live_demo import editor_demo
 from host.run import host_run
 from retrieval.vectors import get_model, on_model
-from scripts.run_report import finished_runs, liveness
+from scripts.run_report import finished_runs, liveness, render
 
 log = logging.getLogger("uvicorn.error")  # uvicorn's own logger, so the line shows in its output
 
@@ -195,14 +196,43 @@ def view_runs():
             "roster": [{"figure_id": f, "name": name} for f, name in load_names().items()]}
 
 
-@app.get("/view/runs/{run_id}")
-def view_run(run_id: str, upto: int | None = None):
+def _run_dir(run_id: str) -> Path:
     if not RUN_ID.fullmatch(run_id):  # before any path is built from it
         raise HTTPException(status_code=404, detail="no such run")
     run_dir = TRACES_DIR / run_id
     if not (run_dir / "events.jsonl").is_file():
         raise HTTPException(status_code=404, detail="no such run")
+    return run_dir
+
+
+@app.get("/view/runs/{run_id}")
+def view_run(run_id: str, upto: int | None = None):
+    run_dir = _run_dir(run_id)
     try:
         return load_view(run_dir, upto)
     except ValueError:
         raise HTTPException(status_code=422, detail="no event with this seq") from None
+
+
+REPORT_HEADERS = {"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; "
+                                             "script-src 'unsafe-inline'; frame-ancestors 'self'"}
+NO_REPORT = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>No report</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;margin:24px}</style>
+</head><body><p>The report cannot be drawn for this run: its records do not fit the scorecard.</p>
+</body></html>
+"""
+
+
+@app.get("/view/runs/{run_id}/report")
+def view_report(run_id: str):
+    """The run report, for the view's frame: rendered on request, written nowhere."""
+    run_dir = _run_dir(run_id)
+    if not (run_dir / "summary.json").is_file():
+        raise HTTPException(status_code=409, detail="the run has not finished")
+    try:
+        page = render(build_scorecard(run_dir), embedded=True)
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:  # InputMismatch is one
+        log.warning("no report for %s: %s", run_id, type(error).__name__)
+        page = NO_REPORT
+    return HTMLResponse(page, headers=REPORT_HEADERS)

@@ -2,14 +2,21 @@
 
     build_view(events, names) -> dict       the run as it stood after the last of these events
     steps(events) -> list[dict]             the stops for Back, Next and the slider
-    load_view(run_dir, upto=None) -> dict   {"view": the fold of the prefix, "steps": over all of it}
+    load_view(run_dir, upto=None) -> dict   {"view": the fold of the prefix, "steps": over all of it,
+                                             "script": choir.veneer's lines for that view,
+                                             "models": which model ran each seat}
 
 Stepping back is the same fold over fewer events, so the page can never show something before it
 happened. The page joins nothing: every join (a citation to its passage, a notice to its stance, an
 Oracle answer to its request) is made here.
 
 Every string in the view is a value from an event in the prefix, a roster name, or a code from
-CODES. No prose is written here, and a field an earlier phase did not record is None.
+CODES. No prose is written here (choir.veneer holds the scripted lines), and a field an earlier
+phase did not record is None.
+
+A place is where words sit in what a figure said: {"field", "index", "start", "end"}, the field one
+of FIELDS, the index an item's place in a list or None, and code-point offsets into the text as
+sent.
 
 Never in the view: the asker's answer to the view question (Decisions K8: only whether there was
 one), any `error` text (N8: a provider's error can carry part of a key), raw file names, prompts,
@@ -18,12 +25,15 @@ hashes.
 
 from datetime import datetime
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 from choir.detective import events_prefix
-from choir.ring import anchor_valid, said_fields
+from choir.ring import anchor_valid, normalise, said_fields
 from choir.ring_turn import load_stored_turn
+from choir.veneer import script
+from core.config import LUNA, PRICES, SOL, TERRA
 
 ROSTER = Path(__file__).resolve().parent.parent / "host" / "roster.json"
 
@@ -37,9 +47,14 @@ DIMENSIONS = ("value_conflict", "interpretive_ambiguity", "cross_domain_interact
 # An event that is itself a stop, under its own type.
 STOPS = ("figure_failed", "round_complete", "editor_synthesis", "editor_invalid",
          "detective_report", "detective_skipped", *STATUS)
+# What code records about a turn right after it: a "speaks" stop waits for these.
+TURN_RECORDS = ("citation_check", "horizon_reconciliation", "ring_notice")
 STEP_KINDS = ("host", "arrives", "speaks", *STOPS)
+# What a figure says, as `said` and `citations` name it; a list's index goes beside it.
+FIELDS = ("position", "reasoning", "extrapolation", "insufficiency.looked_for",
+          "insufficiency.not_found", "citations", "answer", "question", "challenges")
 CODES = frozenset(("running", *STATUS.values(), *FIGURE_STATES, *ORACLE_OUTCOMES, *EDITOR_STATES,
-                   *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS))
+                   *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS, *FIELDS))
 
 OPENING_TOOLS = ("open_passage", "open_context")
 SAID = ("contribution", "ring_turn")
@@ -48,6 +63,8 @@ LANE_FAILURES = ("figure_failed", "internal_error", "budget_exhausted")
 # Notices about an answer or a challenge move: their ref is an id another object also carries.
 ANSWER_NOTICES = ("answer_unmatched", "answer_missing")
 MOVE_NOTICES = ("bad_move",)
+SEATS = ("host", "figure", "oracle", "researcher", "editor", "detective")
+LEVELS = {LUNA: "Luna", TERRA: "Terra", SOL: "Sol"}
 
 
 def load_names() -> dict[str, str]:
@@ -59,7 +76,29 @@ def load_view(run_dir: Path, upto: int | None = None) -> dict[str, Any]:
     """Raises ValueError when no complete line has seq `upto`."""
     events = events_prefix(run_dir)[0]
     prefix = events if upto is None else events_prefix(run_dir, upto)[0]
-    return {"view": build_view(prefix, load_names()), "steps": steps(events)}
+    view = build_view(prefix, load_names())
+    return {"view": view, "steps": steps(events), "script": script(view),
+            "models": load_models(run_dir)}
+
+
+def load_models(run_dir: Path) -> dict[str, Any] | None:
+    """Each seat's model, as this run's own config recorded it. None before the run finishes.
+    price_multiple: the model's output price over Luna's; None for Luna or an unpriced model."""
+    try:
+        config = json.loads((Path(run_dir) / "summary.json").read_text(encoding="utf-8"))["config"]
+        roles = config.get("roles") or config  # flat in the first summaries
+        out = {}
+        for seat in SEATS:
+            role = roles.get(seat)
+            if role:
+                model, price = role["model"], PRICES.get(role["model"])
+                out[seat] = {"model": model, "level": LEVELS.get(model),
+                             "effort": role.get("reasoning_effort"),
+                             "price_multiple": None if model == LUNA or price is None else
+                             round(price.output / PRICES[LUNA].output, 2)}
+        return out or None
+    except (OSError, ValueError, KeyError, AttributeError, TypeError):
+        return None
 
 
 def build_view(events: list[dict[str, Any]], names: dict[str, str]) -> dict[str, Any]:
@@ -74,8 +113,9 @@ def steps(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     unbound = _unbound_round(_topology(events))
     out: list[dict[str, Any]] = []
     bound: dict[str, int | None] = {}  # figure → the round of its latest turn
-    for e, fid in _with_figure(events):
-        kind = None
+    stamped = list(_with_figure(events))
+    for i, (e, fid) in enumerate(stamped):
+        kind, seq = None, e["seq"]
         if e["type"] == "host_decision_record":
             kind = "host"
         elif e["type"] == "figure_bound":
@@ -83,15 +123,28 @@ def steps(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 kind = "arrives"
             bound[fid] = unbound if e.get("round") is None else e["round"]
         elif e["type"] in SAID:
-            kind = "speaks"
+            kind, seq = "speaks", _settled(stamped, i)
         elif e["type"] in STOPS:
             kind = e["type"]
         if kind is None:
             continue
         # A figure's event is in the round it was bound in: figure_failed carries none itself.
-        out.append({"seq": e["seq"], "kind": kind, "figure_id": fid,
+        out.append({"seq": seq, "kind": kind, "figure_id": fid,
                     "round": bound.get(fid) if fid else e.get("round")})
-    return out
+    return sorted(out, key=lambda stop: stop["seq"])
+
+
+def _settled(stamped, i) -> int:
+    """The seq of the last record code made about the turn at i, or the turn's own: its notices and
+    its unbridged terms are then there when it speaks, and nothing shown has to be taken back."""
+    said, fid = stamped[i]
+    seq = said["seq"]
+    for e, other in stamped[i + 1:]:
+        if e["type"] in ("figure_bound", "round_complete"):
+            break
+        if e["type"] in TURN_RECORDS and other == fid and e.get("round") == said.get("round"):
+            seq = e["seq"]
+    return seq
 
 
 # ---------------------------------------------------------------- reading the events
@@ -231,7 +284,8 @@ def _turns(events, names) -> list[dict[str, Any]]:
             turn = {"figure_id": fid, "name": names.get(fid, fid),
                     "round": unbound if rnd is None else rnd,
                     "seat": order.index(fid) + 1 if rnd is None and fid in order else None,
-                    "state": "working", "failure_class": None, "said": None, "citations": [],
+                    "state": "working", "failure_class": None, "seq": None, "said": None,
+                    "unbridged": [], "citations": [],
                     "fact_citations": [], "private": {"searches": [], "opened": set(), "oracle": []}}
             turns.append(turn)
             current[fid] = turn
@@ -252,7 +306,7 @@ def _turns(events, names) -> list[dict[str, Any]]:
             for found in _opened_texts(p.get("result")):
                 passages[turn["figure_id"], found["passage_id"]] = found
         elif kind in ("oracle_request", "oracle_request_refused"):
-            entry = {"number": p["number"], "concept": p.get("concept"),
+            entry = {"seq": e["seq"], "number": p["number"], "concept": p.get("concept"),
                      "where_encountered": p.get("where_encountered"),
                      "repeat_of": p.get("repeat_of"),
                      "outcome": "waiting" if kind == "oracle_request" else "refused",
@@ -268,8 +322,10 @@ def _turns(events, names) -> list[dict[str, Any]]:
             oracle[fid, p["number"]]["outcome"] = "failed"
         elif kind in SAID:
             turn["seat"] = p.get("seat", turn["seat"])
-            turn["state"] = "done"
+            turn["state"], turn["seq"] = "done", e["seq"]
             bodies.append((turn, p.get("contribution") or p.get("turn") or {}, kind))
+        elif kind == "horizon_reconciliation":
+            turn["unbridged"] = [hit.get("matched_surface") for hit in p.get("unbridged") or []]
         elif kind in LANE_FAILURES:
             turn["state"] = "failed"
             turn["failure_class"] = p.get("failure_class") or kind
@@ -282,6 +338,8 @@ def _turns(events, names) -> list[dict[str, Any]]:
             turn["citations"].append({"passage_id": c["passage_id"], "supports": c.get("supports"),
                                       "locator": found.get("locator"), "text": found.get("text")})
         turn["fact_citations"] = [c["fact_id"] for c in body.get("fact_citations") or []]
+        turn["unbridged"] = [{"surface": surface, "places": _places_of_term(surface, body)}
+                             for surface in dict.fromkeys(turn["unbridged"])]
     for turn in turns:
         turn["private"]["opened"] = len(turn["private"]["opened"])
     return turns
@@ -308,8 +366,74 @@ def _quoted_turn(quote, to, speaker, earlier) -> dict[str, Any] | None:
         except ValueError:  # a record from before stored turns could be read back
             continue
         if anchor_valid(quote or "", fields):
-            return {"round": turn["round"], "figure_id": to}
+            return {"round": turn["round"], "figure_id": to,
+                    "place": _place_of_quote(quote, body, fields)}
     return None
+
+
+def _texts(body) -> list[tuple[str | None, int | None, str]]:
+    """(field, index, text) of everything the figure said, in choir.ring.said_fields' order. What a
+    fact citation supports is said but not sent to the page, so it has no field."""
+    lacking, answer, question = (body.get(k) or {} for k in ("insufficiency", "answer", "question"))
+    found = [("position", None, body.get("position")), ("reasoning", None, body.get("reasoning")),
+             *(("extrapolation", i, t) for i, t in enumerate(body.get("extrapolation") or [])),
+             ("insufficiency.looked_for", None, lacking.get("looked_for")),
+             ("insufficiency.not_found", None, lacking.get("not_found")),
+             *(("citations", i, c.get("supports")) for i, c in enumerate(body.get("citations") or [])),
+             *((None, i, c.get("supports"))
+               for i, c in enumerate(body.get("fact_citations") or [])),
+             ("answer", None, answer.get("text")), ("question", None, question.get("text")),
+             *(("challenges", i, c.get("claim")) for i, c in enumerate(body.get("challenges") or []))]
+    return [(field, i, text) for field, i, text in found if text and text.strip()]
+
+
+def _place_of_quote(quote, body, fields) -> dict[str, Any] | None:
+    """Where the quote sits in the first field that holds it, or None when it cannot be mapped."""
+    texts = _texts(body)
+    if [text for *_, text in texts] != fields:  # not the fields the registry read
+        return None
+    wanted = normalise(quote)
+    for field, i, text in texts:
+        if wanted not in normalise(text):
+            continue
+        span = _span(wanted, text)
+        return None if field is None or span is None else {"field": field, "index": i,
+                                                           "start": span[0], "end": span[1]}
+    return None
+
+
+def _span(wanted: str, text: str) -> tuple[int, int] | None:
+    """The code points of `text` that normalise to `wanted`. choir.ring.normalise puts one space
+    for a run of whitespace and one character for every other, so each character of the result
+    has one origin; anything else it may come to do cannot be mapped, and gives None."""
+    runs = [m.span() for m in re.finditer(r"\s+|\S", text)]
+    if runs and text[runs[0][0]].isspace():
+        runs = runs[1:]
+    if runs and text[runs[-1][0]].isspace():
+        runs = runs[:-1]
+    plain = normalise(text)
+    at = plain.find(wanted)
+    if not wanted or at < 0 or len(plain) != len(runs):
+        return None
+    start, end = runs[at][0], runs[at + len(wanted) - 1][1]
+    return (start, end) if normalise(text[start:end]) == wanted else None
+
+
+_WORD = r"[^\W\d_]"  # a letter, as retrieval.bm25 reads one
+
+
+def _places_of_term(surface, body) -> list[dict[str, Any]]:
+    """Every place the term stands in what the figure said: its words in order, whatever their case
+    and whatever that is not a letter lies between. None found is an empty list, never a guess."""
+    words = [re.escape(w).replace("'", "['’‘]") for w in (surface or "").split()]
+    if not words:
+        return []
+    # A whole word: neither a letter nor an apostrophe and a letter ("one" is not in "one's").
+    pattern = re.compile(rf"(?<!{_WORD})(?<!{_WORD}['’‘])" + r"[\W\d_]+".join(words)
+                         + rf"(?!['’‘]?{_WORD})", re.IGNORECASE)
+    return [{"field": field, "index": i, "start": m.start(), "end": m.end()}
+            for field, i, text in _texts(body) if field is not None
+            for m in pattern.finditer(text)]
 
 
 def _said(turn, body, notices, names, earlier) -> dict[str, Any]:

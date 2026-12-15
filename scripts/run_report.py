@@ -25,6 +25,7 @@ from html import escape
 import json
 import math
 from pathlib import Path
+import re
 import sys
 
 from choir.scorecard import COLOURS, COST_AMBER_MAX, COST_GREEN_MAX, COST_SCALE, RULES_VERSION, \
@@ -135,6 +136,35 @@ padding:4px 6px;text-align:left;vertical-align:top;width:auto}
 vertical-align:top}.record th{color:var(--muted);font-weight:600;width:170px}
 @media (max-width:860px){.clusters,.tiles{grid-template-columns:1fr}}
 """
+
+# The embedded report (Phase 10b): the deliberation view's colours and type over the report's own,
+# dark theme included. What each colour means does not change.
+EMBEDDED_CSS = """
+:root{color-scheme:light dark;--ink:light-dark(#241618,#f1e9e8);--muted:light-dark(#6b5759,#b9a6a6);
+--line:light-dark(#e2d4d1,#43312f);--bg:light-dark(#fff,#191313);--card:light-dark(#fff,#191313);
+--tint:light-dark(#f7f0ee,#261c1c);--wall:light-dark(#4a1520,#a86b74);
+--green:light-dark(#2e7d32,#66bb6a);--amber:light-dark(#b26a00,#f2a93b);
+--red:light-dark(#c62828,#ef5350);--grey:light-dark(#6b7079,#b9bec6)}
+body{font-family:system-ui,sans-serif;overflow-wrap:break-word}
+.wrap{padding:16px 20px 40px}
+.cluster h2,.panel h3,.research h2{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+font-weight:500;font-size:20px}
+.tile,.strip,.close,.toggle button{background:var(--bg)}
+.toggle button,.close,.key,.tile,.strip{min-height:36px}
+.toggle button[aria-pressed="true"]{background:var(--wall);color:var(--bg)}
+.key:hover,.tile:hover,.strip:hover,.panel tr.after td{background:var(--tint)}
+.key[aria-pressed="true"],.tile[aria-pressed="true"],.strip[aria-pressed="true"]{
+background:var(--tint);box-shadow:inset 3px 0 var(--wall)}
+.track{stroke:light-dark(#eef0f3,#33282a)}
+:focus-visible{outline:3px solid light-dark(#855600,#e5b454);outline-offset:1px}
+@media (max-width:860px){.panel,.research{overflow-x:auto}}
+@media (max-width:500px){.wrap{padding:12px 10px 30px}.card{padding:12px}.strip{flex-wrap:wrap}}
+"""
+# Inside the page's sandboxed frame the keyboard is the frame's: Escape is passed on.
+EMBEDDED_SCRIPT = """
+addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('close-report','*');});
+"""
+_LINK = re.compile(r'<a href="(https?:[^"]*)" rel="noopener">(.*?)</a>')
 
 SCRIPT = """
 (function(){
@@ -598,8 +628,21 @@ def record_html(rec) -> str:
             + "".join(parts) + "</details>")
 
 
-def render(card) -> str:
+def render(card, embedded: bool = False) -> str:
+    """The report as one HTML document. embedded (Phase 10b): for the deliberation view's frame,
+    without what the view already shows (the header, the answer, the deliberation), in the view's
+    colours. A source is then its domain with the URL on hover, never a link: the frame may reach
+    no other host. Nor does it carry an error's text, which can hold part of a key (Decisions N8)."""
     f = card["facts"]
+    if embedded:
+        run = card["clusters"][0]
+        record, research = card["record"], card["record"].get("research")
+        if (research or {}).get("failure"):
+            record = {**record, "research": {**research, "failure": {**research["failure"],
+                                                                     "error": None}}}
+        card = {**card, "record": record, "clusters": [
+            {**run, "centre": [str(f["status"]).capitalize(), *run["centre"][1:]]},
+            *card["clusters"][1:]]}
     measures = [m for c in card["clusters"] for m in c["measures"]] + [card["independence"]]
     when = f["started_at"].replace("T", " ")[:16] + " UTC"
     topo = (f["topology"] or "no topology").replace("_", "-")
@@ -647,16 +690,25 @@ def render(card) -> str:
         statements += f'<p id="caveat-7b1"><strong>{e(PACK_CAVEAT)}</strong></p>'
     view_hidden = {"rings": "" if DEFAULT_VIEW == "rings" else " hidden",
                    "tiles": "" if DEFAULT_VIEW == "tiles" else " hidden"}
+    header = (
+        f"<header><div class=\"meta\"><span>{e(f['run_id'])}</span>"
+        f"<span>{e(when)}</span><span>{e(topo)}{e(rounds)}</span><span>{e(cast)}</span></div>"
+        f"<p class=\"q\"><span class=\"lead\">Q:</span>{e(question)}</p>{asked}</header>"
+        f"<section class=\"answer\">{answer}</section>")
+    record = record_html(card["record"])
+    research = research_html(card["record"].get("research"), card["record"].get("intervention"))
+    css, script = CSS, SCRIPT
+    if embedded:
+        header = record = ""
+        research = _LINK.sub(r'<span title="\1">\2</span>', research)
+        css, script = CSS + EMBEDDED_CSS, SCRIPT + EMBEDDED_SCRIPT
     return (
         "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-        f"<title>Run report · {e(f['run_id'])}</title><style>{CSS}</style></head><body>"
-        f"{defs()}<div class=\"wrap\"><header><div class=\"meta\"><span>{e(f['run_id'])}</span>"
-        f"<span>{e(when)}</span><span>{e(topo)}{e(rounds)}</span><span>{e(cast)}</span></div>"
-        f"<p class=\"q\"><span class=\"lead\">Q:</span>{e(question)}</p>{asked}</header>"
+        f"<title>Run report · {e(f['run_id'])}</title><style>{css}</style></head><body>"
+        f"{defs()}<div class=\"wrap\">{header}"
         # The owner's pyramid: question, answer, the scorecard and its panels, the deliberation,
         # then the research (what the figures were given; the detail behind one click).
-        f"<section class=\"answer\">{answer}</section>"
         f"<section class=\"card\" id=\"band\" data-view=\"{DEFAULT_VIEW}\" aria-label=\"Scorecard\">"
         f"<div class=\"legend\">{legend}{toggle}</div>"
         f"<div id=\"rings\" class=\"clusters\"{view_hidden['rings']}>{rings}</div>"
@@ -664,10 +716,9 @@ def render(card) -> str:
         f"{''.join(panel(m) for m in measures)}"
         "<div id=\"live\" class=\"sr\" aria-live=\"polite\" style=\"position:absolute;left:-9999px\">"
         "</div>"
-        f"{record_html(card['record'])}"
-        f"{research_html(card['record'].get('research'), card['record'].get('intervention'))}"
+        f"{record}{research}"
         f"<footer>{statements}{inputs}<p>Rendered from the trace by code, with no model call. "
-        f"Rules v{RULES_VERSION}.</p></footer></div><script>{SCRIPT}</script></body></html>\n")
+        f"Rules v{RULES_VERSION}.</p></footer></div><script>{script}</script></body></html>\n")
 
 
 def render_run(run_dir: Path, detective=None, convergence=None, model_pass=None) -> str:

@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self'">
 <title>Deliberation view</title>
 <!--
   One finished run, drawn as a chat (Phase 10a). The server folds the trace up to one event into a
   view (choir/view.py); this page asks for that view at each step and draws it. It joins nothing,
-  infers nothing and adds no line of its own: what is not a value from the trace is a plain label.
+  infers nothing and writes no line: the scripted ones (italic) are choir/veneer.py's, and what is
+  neither those nor a value from the trace is a plain label.
   Every string from the server passes through h() before it joins markup: trace text is model text.
 -->
 <style>
-/* Walls mean "did not hear". Upright serif = the model's words; tinted block = quoted or the author's own text. */
+/* Walls mean "did not hear". Italic = scripted by code. Upright serif = the model's words; tinted block = quoted or the author's own text. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#191313);--ink:light-dark(#241618,#f1e9e8);--soft:light-dark(#6b5759,#b9a6a6);--side:#4a1520;--tint:light-dark(#f7f0ee,#261c1c);--line:light-dark(#e2d4d1,#43312f);--wall:light-dark(#4a1520,#a86b74);--flag:light-dark(#b23a00,#ff9a63);
 --s0:light-dark(#1f4fa3,#8fb4f5);--s1:light-dark(#855600,#e5b454);--s2:light-dark(#0c6b6b,#6fcaca);--s3:light-dark(#6a3fb0,#c3a3f5);
 --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:system-ui,sans-serif}
@@ -45,7 +46,9 @@ h1,h2,h3,p,ul{margin:0}button,select,input{font:inherit;color:inherit}button{cur
 .flash{background:var(--tint);outline:2px solid var(--c)}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts button{border:1px solid var(--line);background:none;border-radius:16px;min-height:32px;padding:3px 12px;font-size:13.5px;text-align:left;line-height:1.25}.acts button:hover{border-color:var(--wall)}
 .acts .ob{display:flex;align-items:center;gap:7px;padding-left:5px}.ob .disc{width:24px;height:24px;border-radius:50%}
-.nar{text-align:center;font-size:14px;color:var(--soft);padding:9px 10px}.nar b{color:var(--ink);font-weight:600}
+.sc{font:italic 400 17px/1.4 var(--serif);color:var(--soft);margin-block:6px 3px}.sc b{font-weight:600;color:var(--c,inherit)}
+.leak{text-decoration:underline wavy var(--flag) 1.5px;text-underline-offset:4px}mark{background:light-dark(#ffe9a8,#6b4d10);color:inherit;border-radius:3px;padding:1px 0}
+.nar.sc{font-size:16px;margin:0}.nar{text-align:center;font-size:14px;color:var(--soft);padding:9px 10px}.nar b{color:var(--ink);font-weight:600}
 .day{display:flex;align-items:center;gap:14px;padding:14px 0 4px;font-weight:600;font-size:14px}.day::before,.day::after{content:"";flex:1;border-top:1px solid var(--line)}
 .rooms{display:grid;grid-template-columns:1fr 1fr;border:6px solid var(--wall);margin-block:8px 10px!important}.rooms .msg{border-radius:0;padding:14px}.rooms .msg:nth-child(even){border-left:6px solid var(--wall)}.rooms .msg:nth-child(n+3){border-top:6px solid var(--wall)}.rooms .v{font-size:16.5px}
 @media(max-width:620px){.rooms{grid-template-columns:minmax(0,1fr)}.rooms .msg:nth-child(even){border-left:0}.rooms .msg+.msg{border-top:6px solid var(--wall)}}
@@ -56,6 +59,10 @@ h1,h2,h3,p,ul{margin:0}button,select,input{font:inherit;color:inherit}button{cur
 #ctl{margin:8px 20px 16px;border:1.5px solid var(--wall);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px 12px}#ctl button,#ctl select{min-height:44px;border:0;border-radius:8px;background:var(--tint);padding:0 14px;font-weight:500}#ctl #play{background:var(--wall);color:var(--bg);min-width:84px}#ctl button:disabled{opacity:.4}#ctl label{flex:1}#step{display:block;width:100%;accent-color:var(--wall);height:24px;margin:0}
 @media(max-width:760px){#ctl{margin:0 10px 10px;flex-wrap:wrap}#ctl label{flex:1 0 100%;order:-1}#ctl select{margin-left:auto}}@media(max-width:480px){#ctl button,#ctl select{padding:0 10px}#ctl #play{min-width:64px}#ctl select{width:104px}}
 
+#full{display:none;grid-template-rows:auto minmax(0,1fr) auto}#full>p{padding:8px 20px}#full iframe{width:100%;height:100%;border:0;border-block:1px solid var(--line)}#full button,#inspect{min-height:44px;border:0;border-radius:8px;background:var(--wall);color:var(--bg);padding:0 16px;font-weight:500}#full>button{margin:10px 20px 14px;justify-self:start}#inspect{width:100%}
+#app.full{grid-template-columns:248px minmax(0,1fr)}#app.full #full{display:grid}#app.full :is(#pane,#log,#ctl,#tabs){display:none}
+@media(max-width:1100px){#app.full{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:760px){#app.full{grid-template-columns:minmax(0,1fr)}}
+.badge{font-size:12px;border:1px solid var(--flag);color:var(--flag);border-radius:9px;padding:0 6px}
 #pane{border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:16px 20px 40px}#pane>header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#pane h2{font:500 23px/1.2 var(--serif)}#close{border:0;background:none;width:44px;height:44px;margin-right:-10px}
 #pane h3{font-size:15px;font-weight:600;margin:22px 0 5px}#pane p{margin-block:7px}#pane .v{font-size:17.5px;line-height:1.47}
 blockquote{margin:8px 0;background:var(--tint);border-radius:8px;padding:12px 14px;font-size:16px;line-height:1.5;white-space:pre-line;max-height:300px;overflow:auto}
@@ -66,8 +73,9 @@ summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">
-<nav id="side" aria-label="Runs and rooms"><h2>Runs</h2><input id="filter" type="search" placeholder="Filter runs" aria-label="Filter runs by question"><div id="runs"><p>Loading the list of runs. The first time takes a few minutes.</p></div><div id="rooms"></div></nav>
+<nav id="side" aria-label="Runs and rooms"><h2>Runs</h2><input id="filter" type="search" placeholder="Filter runs" aria-label="Filter runs by question"><div id="runs"><p>Loading the list of runs. The first time takes a few minutes.</p></div><div id="rooms"></div><p>Italic lines are scripted by code. Upright text is the model’s.</p></nav>
 <main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Deliberation view</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
+<section id="full" aria-label="The full inspection"><p class="small">The whole run</p><div id="frame"></div><button id="back">Back to the chat</button></section>
 <div id="log" tabindex="0" aria-label="The deliberation"></div>
 <div id="ctl"><button id="play" disabled>Play</button><button id="prev" disabled>Back</button><button id="next" disabled>Next</button><label><span class="small" id="lab"></span><input type="range" id="step" min="0" max="0" disabled aria-label="Position in the run"></label><select id="pace" aria-label="Pace"><option value="1">Reading pace</option><option value="2.5" selected>Quick</option><option value="6">Very quick</option></select></div></main>
 <aside id="pane" aria-label="Details"></aside></div>
@@ -88,6 +96,8 @@ const RELATION = {agrees: 'Agrees with', disagrees: 'Disagrees with', builds_on:
 const MOVE = {respond: 'Responds to challenge', close: 'Closes challenge'};
 const DECLARED = {direct_challenge_remains: 'challenge remains', insufficient_corpus_basis: 'texts insufficient'};
 const ORACLE = {waiting: 'Waiting', cannot_bridge: 'No comparison to offer', refused: 'Request refused', failed: 'Did not answer'};
+const EFFORT = {low: 1, medium: 2, high: 3};
+const SEAT = {host: 'Host', figure: 'Figures', oracle: 'Oracle', researcher: 'Researcher', editor: 'Editor', detective: 'Detective'};
 const FAILURE = {ring_turn_invalid: 'turn invalid', contribution_invalid: 'answer invalid', transient_exhausted: 'retries used up', non_transient: 'request rejected', round_trip_cap: 'round-trip limit'};
 const PAUSE = {clarify: 'Clarification', correction: 'Correction', view: 'The asker’s view'};
 const OWN_WORDS = [['direct_answer', 'Answer'], ['clarifying_question', 'Asks'], ['explanation', 'Explains'], ['suggested_question', 'Suggests asking']];
@@ -98,14 +108,16 @@ const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
 // ---- What the page holds: the list, the run's stops, and the one view the server last returned.
 let RUNS = null, ROSTER = [];  // null until the list arrives
-let run = null, loading = false, steps = [], k = 0, V = null, shown = null;
+let run = null, loading = false, steps = [], k = 0, V = null, S = null, models = null, shown = null;  // S: the script, line for line beside V
 let room = null, tab = innerWidth <= 1100 ? null : 'route', sel = null;
 let asked = 0;          // the latest request: a reply to an earlier one is discarded
 let playing = false, timer = 0;
+let found = null;       // the quoted words last jumped to: {key, place}
+let full = null;        // the full inspection is open: the scroll positions to come back to
 
 // ---- Names, colours and pictures. A figure's colour is its place in the cast.
 const person = f => V.cast.find(c => c.figure_id === f);
-const short = f => ({marcus_aurelius: 'Marcus', sun_tzu: 'Sun Tzu', saint_paul: 'Paul'})[f] || String(person(f)?.name ?? f ?? '').split(' ').pop();
+const short = f => S.cast[f]?.short ?? String(f ?? '');
 const col = f => { const i = V.cast.findIndex(c => c.figure_id === f); return i < 0 ? '' : `--c:var(--s${i % 4})`; };
 const initials = name => name.split(' ').map(w => w[0]).filter((_, i, a) => !i || i === a.length - 1).join('');
 const disc = (f, name) => `<span class="disc" style="${col(f)}" aria-hidden="true">${AV.person(f) || h(initials(String(name ?? f)))}</span>`;
@@ -122,13 +134,28 @@ const isNew = (...kinds) => shown === 'new' && kinds.includes(steps[k]?.kind);
 // ---- One turn
 const flag = n => n ? `<p class="small flag">Notice: ${word({}, n.kind)}. ${h(n.reason)}</p>` : '';
 const lab = s => `<p class="lab">${s}</p>`;
-const quoted = ({to, to_name: name, quote, notice: n, quoted_turn: from}, label, more = '') => `<div style="${col(to)}">${lab(`${label} <b>${h(person(to) ? short(to) : name)}</b>`)}${more}${from ? `<button class="ref" data-go="${h(keyOf(from))}"><q>${h(quote)}</q></button>${flag(n)}` : `<div class="ref"><q>${h(quote)}</q>${flag(n)}</div>`}</div>`;
-const passage = c => `<details data-k="${h(c.passage_id)}"><summary>${h(c.locator ?? c.passage_id)}</summary>${c.text == null ? '<p class="flag">The trace holds no text for this passage.</p>' : `<blockquote>${h(c.text)}</blockquote>`}<p class="small">Cited for: ${h(c.supports)}</p></details>`;
-const oracle = t => t.private.oracle.map(q => `<div class="orc">${lab(`Asked the Oracle about “${h(q.concept)}”${q.repeat_of == null ? '' : `, as in request ${h(q.repeat_of)}`}`)}${q.where_encountered ? `<p class="small">Where it came up: ${h(q.where_encountered)}</p>` : ''}<div class="ans">${bot('O')}<div><b>Oracle</b>${q.outcome === 'bridged' ? '' : ` <span class="small">${word(ORACLE, q.outcome)}</span>`}${q.explanation ? `<p class="v pre">${h(q.explanation)}</p>` : ''}${q.anchors.length ? `<p class="small">Explained through: ${h(list(q.anchors))}</p>` : ''}${q.left_out.length ? `<p class="small">Left out: ${h(list(q.left_out))}</p>` : ''}</div></div></div>`).join('');
-const lacking = s => s.insufficiency ? `${lab('Texts insufficient')}<p class="small">Looked for: ${h(s.insufficiency.looked_for)}</p><p class="small">Not found: ${h(s.insufficiency.not_found)}</p>` : '';
+const say = l => !l ? '' : `<p class="sc${l.voice === 'narrator' ? ' nar' : ''}">${l.parts.map(p => p.text != null ? h(p.text) : `<b style="${col(p.figure_id)}">${h(p.name)}</b>`).join('')}</p>`;
+const lines = t => S.turns[V.turns.indexOf(t)];
+function words(t, field, index, text) {  // the figure's words, with its unbridged terms and the found quote marked
+  const at = p => p.field === field && p.index === index;
+  const hits = t.unbridged.flatMap(u => u.places).filter(at).map(p => [p, 'u class="leak"', 'u']);
+  if (found?.key === keyOf(t) && at(found.place)) hits.push([found.place, 'mark', 'mark']);
+  if (!hits.length) return h(text);
+  const c = Array.from(text);  // code points, as the server counts them
+  const cuts = [...new Set([0, c.length, ...hits.flatMap(([p]) => [p.start, p.end])])].sort((a, b) => a - b);
+  return cuts.slice(0, -1).map((a, i) => hits.filter(([p]) => p.start <= a && a < p.end).reduce((o, [, open, tag]) => `<${open}>${o}</${tag}>`, h(c.slice(a, cuts[i + 1]).join('')))).join('');
+}
+function quoted(x, line, label, more = '') {
+  const from = x.quoted_turn, q = `<q>${h(x.quote)}</q>`;
+  return (line ? say(line) : lab(`${label} <b style="${col(x.to)}">${h(x.to_name)}</b>`)) + more + `<div style="${col(x.to)}">${from ? `<button class="ref" data-go="${h(keyOf(from))}" data-place="${h(JSON.stringify(from.place))}">${q}</button>${flag(x.notice)}` : `<div class="ref">${q}${flag(x.notice)}</div>`}</div>`;
+}
+const passage = (t, c, i) => `<details data-k="${h(c.passage_id)}"><summary>${h(c.locator ?? c.passage_id)}</summary>${c.text == null ? '<p class="flag">The trace holds no text for this passage.</p>' : `<blockquote>${h(c.text)}</blockquote>`}<p class="small">Cited for: ${words(t, 'citations', i, c.supports)}</p></details>`;
+const oracle = t => t.private.oracle.map((q, i) => `<div class="orc">${say(lines(t).oracle[i])}<p class="v"><q>${h(q.concept)}</q></p>${q.repeat_of == null ? '' : `<p class="small">Asked before, in request ${h(q.repeat_of)}</p>`}${q.where_encountered ? `<p class="small">Where it came up: ${h(q.where_encountered)}</p>` : ''}<div class="ans">${bot('O')}<div><b>Oracle</b>${q.outcome === 'bridged' ? '' : ` <span class="small">${word(ORACLE, q.outcome)}</span>`}${q.explanation ? `<p class="v pre">${h(q.explanation)}</p>` : ''}${q.anchors.length ? `<p class="small">Explained through: ${h(list(q.anchors))}</p>` : ''}${q.left_out.length ? `<p class="small">Left out: ${h(list(q.left_out))}</p>` : ''}</div></div></div>`).join('');
+const lacking = t => { const x = t.said.insufficiency; return x ? `<p class="small">Looked for: ${words(t, 'insufficiency.looked_for', null, x.looked_for)}</p><p class="small">Not found: ${words(t, 'insufficiency.not_found', null, x.not_found)}</p>` : ''; };
+const declared = s => s.declarations.map(d => word(DECLARED, d)).join(', ');
 
 function ended(t) {  // a turn with no words, or one that failed after them
-  if (t.state === 'failed') return `<p class="flag">Failed: ${word(FAILURE, t.failure_class)}</p>`;
+  if (t.state === 'failed') return say(S.failures.find(l => l.parts[0].figure_id === t.figure_id)) + `<p class="flag">Failed: ${word(FAILURE, t.failure_class)}</p>`;
   if (t.state === 'cancelled') return '<p class="flag">Cancelled</p>';
   if (t.state !== 'working') return '';
   if (over()) return '<p class="flag">Unfinished when the run ended</p>';
@@ -137,22 +164,23 @@ function ended(t) {  // a turn with no words, or one that failed after them
 }
 
 function msg(t, full) {
-  const s = t.said, p = [];
+  const s = t.said, l = lines(t), p = [];
+  if (!full && !(t.round > 1)) p.push(say(S.cast[t.figure_id]?.arrives));
   if (s) {
-    if (s.answer) p.push(lab(`Answers question ${h(s.answer.question_id)}`) + `<p class="v pre">${h(s.answer.text)}</p>` + flag(s.answer.notice));
+    if (s.answer) p.push(say(l.answer) + `<p class="v pre">${words(t, 'answer', null, s.answer.text)}</p>` + flag(s.answer.notice));
     s.missing.forEach(n => p.push(flag(n)));
-    s.withdrawals.forEach(w => p.push(`${lab('Withdraws')}<div class="ref"><q>${h(w.quote)}</q>${flag(w.notice)}</div>`));
-    s.stances.forEach(x => p.push(quoted(x, word(RELATION, x.relation))));
-    if (s.declarations.length) p.push(lab(`Declares: ${s.declarations.map(d => word(DECLARED, d)).join(', ')}`));
-    s.declaration_notices.forEach(n => p.push(flag(n)));
+    s.withdrawals.forEach((w, i) => p.push(`${say(l.withdrawals[i])}<div class="ref"><q>${h(w.quote)}</q>${flag(w.notice)}</div>`));
+    s.stances.forEach((x, i) => p.push(quoted(x, l.stances[i], word(RELATION, x.relation))));
   }
   if (full) p.push(oracle(t));
   if (s) {
-    p.push(`<p class="v pre">${h(s.position)}</p>`, lacking(s));
-    if (s.question) p.push(quoted(s.question, 'Asks', `<p class="v">${h(s.question.text)}</p>`));
-    s.challenges.forEach(c => p.push(quoted(c, 'Challenges', `<p class="v">${h(c.claim)}</p>`)));
+    if (s.declaration_notices.length) p.push(lab(`Declares: ${declared(s)}`), ...s.declaration_notices.map(flag));  // contradictory: no line
+    p.push(say(l.declares), `<p class="v pre">${words(t, 'position', null, s.position)}</p>`, lacking(t), say(l.last));
+    if (s.question) p.push(quoted(s.question, l.question, 'Asks', `<p class="v">${words(t, 'question', null, s.question.text)}</p>`));
+    s.challenges.forEach((c, i) => p.push(quoted(c, l.challenges[i], 'Challenges', `<p class="v">${words(t, 'challenges', i, c.claim)}</p>`)));
     s.challenge_moves.forEach(m => p.push(lab(`${word(MOVE, m.move)} ${h(m.challenge_id)}`) + flag(m.notice)));
   }
+  t.unbridged.forEach(u => p.push(`<p class="small flag">Vocabulary check: “${h(u.surface)}” is beyond ${h(short(t.figure_id))}’s horizon, and nothing supplied carries it.</p>`));
   p.push(ended(t));
   if (full) p.push(`<p class="small">Private to ${h(short(t.figure_id))}: ${count(t.private.opened, 'passage')} opened, ${count(t.private.searches.length, 'search', 'searches')}</p>${t.private.searches.map(q => `<p class="small">Searched for <q>${h(q)}</q></p>`).join('')}`);
   const ob = t.private.oracle.length && !full ? `<button data-turn="${h(keyOf(t))}" data-at="orac" class="ob"><span class="disc" aria-hidden="true">${AV.role('O')}</span>Asked the Oracle</button>` : '';
@@ -180,9 +208,9 @@ function cell(c) {  // one seat of round 1
 }
 
 function roundEnd(r) {
-  const stop = r.stop ? word(WHY, r.stop.reason) : r.hard_fail ? 'stops, two figures failed' : 'no stop check recorded';
+  const l = S.rounds.find(x => x.round === r.round), stop = r.stop ? word(WHY, r.stop.reason) : r.hard_fail ? 'stops, two figures failed' : 'no stop check recorded';
   const added = V.facts?.appended?.after_round === r.round ? nar(`Facts added after round ${h(r.round)}: ${h(V.facts.appended.fact_ids.join(', '))}`) : '';
-  return nar(`<b>Round ${h(r.round)} ended:</b> ${stop}`) + V.checks.filter(c => c.round === r.round && c.intervene).map(c => nar(`<b>Host intervenes:</b> ${h(c.reason)}`)).join('') + added;
+  return (say(l?.ends) || nar(`<b>Round ${h(r.round)} ended:</b> ${stop}`)) + say(l?.rests) + V.checks.filter(c => c.round === r.round && c.intervene).map(c => nar(`<b>Host intervenes:</b> ${h(c.reason)}`)).join('') + added;
 }
 
 function chat() {
@@ -196,13 +224,13 @@ function chat() {
     o += `<div class="rooms">${V.cast.map(cell).join('')}</div>`;
     const last = Math.max(1, ...V.turns.map(t => t.round ?? 1));
     for (let r = 1; r <= last; r++) {
-      if (r > 1) o += day(`Round ${r}`) + V.turns.filter(t => t.round === r).map(t => msg(t)).join('');
+      if (r > 1) o += day(`Round ${r}`) + say(S.rounds.find(x => x.round === r)?.opens) + V.turns.filter(t => t.round === r).map(t => msg(t)).join('');
       o += V.rounds.filter(x => x.round === r).map(roundEnd).join('');
     }
   }
-  const E = V.editor, S = E.synthesis;
-  if (E.state !== 'waiting') o += day('The answer');
-  if (E.state === 'answered') o += card('E', 'Editor', ` <span class="small">${word(DISP, S.disposition)}</span><p class="v pre">${h(S.answer)}</p><div class="acts"><button data-tab="answer">What would change it</button></div>`, isNew('editor_synthesis'));
+  const E = V.editor, A = E.synthesis;
+  if (E.state !== 'waiting') o += day('The answer') + say(S.editor);
+  if (E.state === 'answered') o += card('E', 'Editor', ` <span class="small">${word(DISP, A.disposition)}</span><p class="v pre">${h(A.answer)}</p><div class="acts"><button data-tab="answer">What would change it</button></div>`, isNew('editor_synthesis'));
   if (E.state === 'invalid') o += card('E', 'Editor', '<p class="flag">Output invalid: no answer</p>', isNew('editor_invalid'));
   if (E.state === 'working') o += card('E', 'Editor', over() ? '<p class="flag">Unfinished when the run ended</p>' : `<p class="small">${dots}Working</p>`);
   if (V.detective) o += card('D', 'Detective', detective() + '<div class="acts"><button data-tab="report">Open the report</button></div>', isNew('detective_report', 'detective_skipped'));
@@ -219,14 +247,14 @@ const names = ids => list((ids || []).map(f => h(person(f) ? short(f) : f)));
 const pips = n => `<span class="pip" aria-label="${h(n)} of 2">${[1, 2].map(i => i <= n ? '●' : '○').join('')}</span>`;
 const PANE = {
   answer() {
-    const S = V.editor.synthesis;
-    if (!S) return V.editor.state === 'invalid' ? '<p class="flag">The Editor’s output was invalid: no answer.</p>' : pend();
+    const A = V.editor.synthesis;
+    if (!A) return V.editor.state === 'invalid' ? '<p class="flag">The Editor’s output was invalid: no answer.</p>' : pend();
     const points = (title, a, f) => `<h3>${title}</h3>${(a || []).map(f).join('') || '<p>None recorded.</p>'}`;
-    return `<p class="small">${word(DISP, S.disposition)}</p><p class="v pre">${h(S.answer)}</p>`
-      + points('What would change it', S.what_would_change, c => `<p>${h(c)}</p>`)
-      + points('Where they converge', S.convergence, c => `<p>${h(c.point)} <span class="small">${names(c.figures)}</span></p>`)
-      + points('Left unresolved', S.unresolved, c => `<p>${h(c.point)} <span class="small">${names(c.figures)}</span></p>`)
-      + (S.missing_perspective ? `<h3>Missing perspective</h3><p>${h(S.missing_perspective)}</p>` : '');
+    return `<p class="small">${word(DISP, A.disposition)}</p><p class="v pre">${h(A.answer)}</p>`
+      + points('What would change it', A.what_would_change, c => `<p>${h(c)}</p>`)
+      + points('Where they converge', A.convergence, c => `<p>${h(c.point)} <span class="small">${names(c.figures)}</span></p>`)
+      + points('Left unresolved', A.unresolved, c => `<p>${h(c.point)} <span class="small">${names(c.figures)}</span></p>`)
+      + (A.missing_perspective ? `<h3>Missing perspective</h3><p>${h(A.missing_perspective)}</p>` : '');
   },
   route() {
     const H = V.host;
@@ -252,26 +280,32 @@ const PANE = {
     const F = V.facts, fact = (title, text, ids) => `<h3>${title}</h3><blockquote>${h(text)}</blockquote><p class="small">Facts: ${h(ids.join(', ')) || 'none'}</p>`;
     const facts = F ? (F.view_text != null ? fact('Facts supplied to every figure', F.view_text, F.fact_ids) : '') + (F.appended ? fact(`Facts added after round ${h(F.appended.after_round)}`, F.appended.view_text, F.appended.fact_ids) : '') : '';
     const cited = V.cast.map(c => {
-      const seen = new Map(V.turns.filter(t => t.figure_id === c.figure_id).flatMap(t => t.citations).reverse().map(x => [x.passage_id, x]));
-      return seen.size ? who(c.figure_id, c.name) + [...seen.values()].reverse().map(passage).join('') : '';
+      const seen = new Map(V.turns.filter(t => t.figure_id === c.figure_id).flatMap(t => t.citations.map((x, i) => [x.passage_id, [t, x, i]])).reverse());
+      return seen.size ? who(c.figure_id, c.name) + [...seen.values()].reverse().map(x => passage(...x)).join('') : '';
     }).join('');
     return (cited ? '<h3>Passages cited so far</h3>' + cited : '') + facts || pend();
   },
   report() {
     const R = V.run, voted = V.rounds.filter(r => r.round > 1 && r.stop);
-    return `<h3>Detective</h3>${V.detective ? detective() : pend()}`
+    const done = /^run_/.test(steps.at(-1)?.kind);
+    return (done ? '<button id="inspect">Open the full inspection</button>' : '') + `<h3>Detective</h3>${V.detective ? detective() : pend()}`
       + (voted.length ? `<h3>Who moved</h3>${voted.map(r => `<p class="small">Round ${h(r.round)}</p>${r.stop.votes.map(v => row(h(short(v.figure_id)), word(VOTE, v.vote))).join('')}`).join('')}` : '')
       + (V.checks.length ? `<h3>Host checks</h3>${V.checks.map(c => `${row(`After round ${h(c.round)}`, c.intervene == null ? word({}, c.status) : c.intervene ? 'Intervened' : 'No intervention')}<p class="small">${h(c.reason)}</p>`).join('')}` : '')
+      + (models ? `<h3>Models</h3>${Object.entries(models).map(([r, m]) => row(SEAT[r], `${h(m.level ?? m.model)} ${m.price_multiple > 1 ? `<span class="badge">${h(m.price_multiple)}×</span> ` : ''}${EFFORT[m.effort] ? `<span class="pip" aria-hidden="true">${'●'.repeat(EFFORT[m.effort])}${'○'.repeat(3 - EFFORT[m.effort])}</span> ` : ''}${h(m.effort ?? '')}`)).join('')}` : '')
       + `<h3>This run, so far</h3>${row('Run', h(R.run_id))}${row('Status', word({}, R.status))}${row('Time', R.elapsed_s == null ? '' : `${Math.floor(R.elapsed_s / 60)} min ${Math.floor(R.elapsed_s % 60)} s`)}${row('Cost', `$${R.cost_usd.toFixed(3)}`)}${row('Dossier arm', h(R.arm ?? 'not recorded'))}${row('Host replayed from', h(R.replayed_from ?? 'not a replay'))}`;
   },
   turn() {
     const t = sel && V.turns.find(t => keyOf(t) === sel), s = t.said;
     return `<div class="who">${disc(t.figure_id, t.name)}<div><b>${h(t.name)}</b><br><span class="small">${t.round > 1 ? `Round ${h(t.round)}` : 'Answering alone'}</span></div></div>${ended(t)}`
-      + (s ? `<h3>Reasoning</h3><p class="v pre">${h(s.reasoning)}</p>${lacking(s)}` : '')
+      + (s?.declarations.length ? `<h3>Declared</h3><p>${declared(s)}</p>${s.declaration_notices.map(flag).join('')}` : '')
+      + (s?.answer ? `<h3>Answer to question ${h(s.answer.question_id)}</h3><p class="v pre">${words(t, 'answer', null, s.answer.text)}</p>` : '')
+      + (s ? `<h3>Reasoning</h3><p class="v pre">${words(t, 'reasoning', null, s.reasoning)}</p>${s.insufficiency ? `<h3>Texts insufficient</h3>${lacking(t)}` : ''}` : '')
+      + (s?.question ? `<h3>Question to ${h(s.question.to_name)}</h3><p class="v">${words(t, 'question', null, s.question.text)}</p>` : '')
+      + (s?.challenges.length ? `<h3>Challenges</h3>${s.challenges.map((c, i) => `<p><b>${h(c.to_name)}.</b> <span class="v">${words(t, 'challenges', i, c.claim)}</span></p>`).join('')}` : '')
       + (s?.change_reasons.length ? `<h3>Why the position moved</h3>${s.change_reasons.map(c => `<p><b>${word({}, c.kind)}.</b> ${h(c.detail)}${c.ref ? ` <span class="small">${h(c.ref)}</span>` : ''}</p>`).join('')}` : '')
       + (t.private.oracle.length ? `<h3 id="orac">With the Oracle</h3><p class="small">Private to ${h(short(t.figure_id))}</p>${oracle(t)}` : '')
-      + (s ? `<h3 id="cited">Passages cited</h3>${t.citations.map(passage).join('') || '<p>None.</p>'}${t.fact_citations.length ? `<p class="small">Facts cited: ${h(t.fact_citations.join(', '))}</p>` : ''}` : '')
-      + (s?.extrapolation.length ? `<h3>Where this goes beyond the texts</h3>${s.extrapolation.map(x => `<p>${h(x)}</p>`).join('')}` : '')
+      + (s ? `<h3 id="cited">Passages cited</h3>${t.citations.map((c, i) => passage(t, c, i)).join('') || '<p>None.</p>'}${t.fact_citations.length ? `<p class="small">Facts cited: ${h(t.fact_citations.join(', '))}</p>` : ''}` : '')
+      + (s?.extrapolation.length ? `<h3>Where this goes beyond the texts</h3>${s.extrapolation.map((x, i) => `<p>${words(t, 'extrapolation', i, x)}</p>`).join('')}` : '')
       + `<h3>Searches</h3>${t.private.searches.map(q => `<p class="small">${h(q)}</p>`).join('') || '<p>None.</p>'}`;
   },
 };
@@ -347,7 +381,7 @@ async function go(to, mode) {
   k = Math.min(Math.max(to, 0), steps.length - 1);
   const data = await ask(run, steps[k].seq);
   if (!data) return false;
-  V = data.view; draw(mode);
+  V = data.view; S = data.script; models = data.models; found = null; draw(mode);
   return true;
 }
 async function load(id) {
@@ -357,7 +391,7 @@ async function load(id) {
   loading = false;
   if (!data) { if (V) controls(); return; }
   run = id; room = null; sel = null; if (tab === 'turn') tab = 'answer';
-  V = data.view; steps = data.steps; k = Math.max(0, steps.length - 1);
+  V = data.view; S = data.script; models = data.models; found = null; steps = data.steps; k = Math.max(0, steps.length - 1);
   runList(); draw('jump');
 }
 function stop() { clearTimeout(timer); playing = false; $('play').textContent = 'Play'; document.body.classList.remove('play'); }
@@ -374,23 +408,48 @@ async function play() {
   if (await go(from, from === k ? 'keep' : 'jump') && playing) tick();
 }
 
-function show(key) {  // the turn a quote comes from
+function show(key, place) {  // the turn a quote comes from, and the words in it
   stop();
-  if (room) { room = null; draw('keep'); }
+  room = null; found = place && {key, place};
+  const inside = place && place.field !== 'position';  // not in the chat's text: the turn's detail has it
+  if (inside) { sel = key; tab = 'turn'; }
+  draw('keep');
   const el = $('log').querySelector(`[data-key="${CSS.escape(key)}"]`);
   if (!el) return;
+  el.tabIndex = -1; el.focus({preventScroll: true});
   el.scrollIntoView({block: 'start'}); el.classList.add('flash');
   setTimeout(() => el.classList.remove('flash'), 1600);
+  const mark = (inside ? $('pane') : el).querySelector('mark');
+  if (!mark) return;
+  if (mark.closest('details')) mark.closest('details').open = true;
+  mark.scrollIntoView({block: inside ? 'center' : 'nearest'});
 }
+function inspect() {  // the report of the whole run, in place of the chat and the side panel
+  stop();
+  full = [$('log').scrollTop, $('pane').scrollTop];
+  const f = document.createElement('iframe');
+  f.title = 'Full inspection of this run'; f.setAttribute('sandbox', 'allow-scripts');
+  f.src = `/view/runs/${encodeURIComponent(run)}/report`;
+  $('frame').replaceChildren(f); $('app').classList.add('full'); $('back').focus();
+}
+function leave() {
+  if (!full) return;
+  $('app').classList.remove('full'); $('frame').replaceChildren();
+  [$('log').scrollTop, $('pane').scrollTop] = full; full = null;
+  $('inspect')?.focus({preventScroll: true});
+}
+window.onmessage = e => { if (e.data === 'close-report' && e.source === $('frame').firstChild?.contentWindow) leave(); };
 const hashed = () => location.hash.slice(1);
 
 $('tabs').innerHTML = Object.entries(TABS).map(([t, n]) => `<button data-tab="${t}" aria-pressed="false">${ic(t)}${n}</button>`).join('');
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset, shut = () => $('side').classList.remove('open');
-  if (d.run != null) { if (hashed() === d.run) load(d.run); else location.hash = d.run; shut(); }
-  else if (d.go) show(d.go);
-  else if (d.room != null) { room = d.room || null; draw(room ? 'top' : 'jump'); shut(); }
+  if (d.run != null) { leave(); if (hashed() === d.run) load(d.run); else location.hash = d.run; shut(); }
+  else if (d.go) show(d.go, JSON.parse(d.place));
+  else if (b.id === 'inspect') inspect();
+  else if (b.id === 'back') leave();
+  else if (d.room != null) { leave(); found = null; room = d.room || null; draw(room ? 'top' : 'jump'); shut(); }
   else if (d.tab) { tab = tab === d.tab ? null : d.tab; pane(); }
   else if (d.turn) { sel = d.turn; tab = 'turn'; pane(); $('pane').scrollTop = d.at && $(d.at) ? $(d.at).offsetTop - $('pane').offsetTop - 10 : 0; if (innerWidth <= 1100) $('close').focus(); }
   else if (b.id === 'close') { tab = null; pane(); }
@@ -402,9 +461,10 @@ document.addEventListener('click', e => {
 $('filter').oninput = runList;
 $('step').oninput = e => { stop(); go(+e.target.value, 'jump'); };
 $('pace').onchange = () => { if (playing) tick(); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { tab = null; pane(); $('side').classList.remove('open'); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return;
+  if (full) leave(); else { tab = null; pane(); $('side').classList.remove('open'); } });
 
-window.onhashchange = () => { if (hashed()) load(hashed()); };
+window.onhashchange = () => { leave(); if (hashed()) load(hashed()); };
 pane();
 if (hashed()) load(hashed());  // at once: one run needs no list
 fetch('/view/runs').then(r => r.ok ? r.json() : Promise.reject()).then(data => {

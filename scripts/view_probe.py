@@ -25,6 +25,26 @@ skips it, as absent runs do: a SKIP is never a pass.
     16  the list holds deliberations only: a live run that reached the Host, failed there or not
     17  quoted_turn: the latest earlier turn that holds the quote; null for one capital letter's
         difference, and for words said only in a later turn
+
+10b: the script, the places, the report
+    18  every row of the script's tables: the right line, voice and place
+    19  the same trace gives the same script; every variant is reached as the seq moves
+    20  no template holds a title
+    21  for all 24 addressees the template is the same: only the name differs
+    22  a contradictory declaration gets no line and keeps its notice
+    23  a last word in round 4 only; an early stop gives "rest their cases" and no last word
+    24  the script of a prefix uses nothing after it
+    25  a quote's place: every field, curly quotes, a line break, an astral character before it
+    26  unbridged terms: marked from the reconciliation on, across a line break; none is []
+    27  the report route: 200, 404, 409, a mismatch; nothing written; the standalone bytes as they were
+    28  no module but app.py, choir/view.py and scripts/ imports choir.veneer
+    30  a stance, question or challenge the registry refused as a bad target has no line
+    31  a turn's stop waits for its own records: its notice and its unbridged term show there, and
+        a contradictory declaration has no line at any stop
+    32  no kind of line twice running; a prefix gives each turn it holds the lines of the whole
+    29  historical: every live run's script builds at every step; every place slices to its quote;
+        cases 30 to 32 hold on every live run
+
     14  historical: every finished live run builds at its last event and at each of its steps, and
         a quote has no quoted_turn exactly when the registry gave a notice of it
 """
@@ -32,6 +52,7 @@ skips it, as absent runs do: a SKIP is never a pass.
 import argparse
 import asyncio
 import contextlib
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -40,9 +61,12 @@ import tempfile
 
 import httpx2
 
+from choir import veneer
+from choir.ring import normalise
+from choir.scorecard import build_scorecard
 from choir.view import CODES, STATUS, build_view, load_names, load_view, steps
 from core.trace import TRACES_DIR
-from scripts.run_report import finished_runs, liveness
+from scripts.run_report import finished_runs, liveness, render
 from scripts.skip import Skip, absent, check_tally, closing, tally, verdict
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -575,14 +599,529 @@ def case_17(m):
     view = build_view(r.events, NAMES)
     said = turn(view, B, 2)["said"]
     got = [s["quoted_turn"] for s in said["stances"]]
-    check(got[0] == {"round": 1, "figure_id": A}, f"an earlier turn's words: {got[0]}", m)
+    def source(q):
+        return (q or {}).get("round"), (q or {}).get("figure_id")
+    check(source(got[0]) == (1, A), f"an earlier turn's words: {got[0]}", m)
     check(got[1] is None, f"one capital letter's difference: {got[1]}", m)
     check(got[2] is None, f"words said only later: {got[2]}", m)
-    check(said["challenges"][0]["quoted_turn"] == {"round": 1, "figure_id": C},
+    check(source(said["challenges"][0]["quoted_turn"]) == (1, C),
           "the registry's normalisation of spaces is not used", m)
     check(said["question"]["quoted_turn"] is None, "a question's quote nobody said", m)
     latest = turn(view, C, 3)["said"]["stances"][0]["quoted_turn"]
-    check(latest == {"round": 2, "figure_id": A}, f"not the latest earlier turn: {latest}", m)
+    check(source(latest) == (2, A), f"not the latest earlier turn: {latest}", m)
+
+
+# ---------------------------------------------------------------- 10b
+
+# The brief's own words, written out again: what the script must say, variant by variant.
+MARCUS = "Marcus"
+SAYS = [  # (place, what the figure's turn holds, its variants)
+    ("stances", {"stances": [{"to": A, "relation": "agrees", "quote": "q"}]},
+     ("Marcus, I agree with you here.", "On this I agree with Marcus.",
+      "Marcus is right about this.")),
+    ("stances", {"stances": [{"to": A, "relation": "disagrees", "quote": "q"}]},
+     ("Marcus, I disagree with you here.", "On this I part from Marcus.",
+      "I cannot agree with Marcus on this.")),
+    ("stances", {"stances": [{"to": A, "relation": "builds_on", "quote": "q"}]},
+     ("Marcus, let me build on this.", "I would add to what Marcus says.",
+      "Let me take Marcus’s point further.")),
+    ("question", {"question": {"to": A, "text": "a?", "quote": "q", "from_challenge": None}},
+     ("Marcus, I have a question for you.", "Let me ask Marcus this.")),
+    ("challenges", {"challenges": [{"to": A, "claim": "c", "quote": "q"}]},
+     ("Marcus, I challenge this.", "I put this to Marcus.")),
+    ("answer", {"answer": {"question_id": "q2.1", "text": "t"}},
+     ("To answer the question put to me:", "My answer to the question:")),
+    ("withdrawals", {"withdrawals": [{"quote": "q"}]}, ("I take this back.", "I withdraw this.")),
+    *(("declares", {"declarations": declared}, variants) for declared, variants in (
+        (["changed_position"], ("I have changed my mind.", "My position has changed.")),
+        (["refined_position", "new_evidence"],
+         ("Let me put that more exactly.", "I would refine what I said.",
+          "I have refined my position.")),
+        (["no_material_change", "new_evidence"],
+         ("My position stands, and I have more to bring to it.",
+          "I have not moved, but I bring more.", "I hold to what I said, with something to add.",
+          "I am where I was, but there is more to say.", "I keep my position and add to it.",
+          "My view is unchanged, though I have more to bring.")),
+        (["no_material_change", "new_argument"],
+         ("My position stands, and I have more to bring to it.",
+          "I have not moved, but I bring more.", "I hold to what I said, with something to add.",
+          "I am where I was, but there is more to say.", "I keep my position and add to it.",
+          "My view is unchanged, though I have more to bring.")),
+        (["no_material_change"],
+         ("I have nothing to add. My case rests.", "I rest on what I have said.",
+          "My position stands as it was.")),
+        (["new_argument"], ("I have something to add.", "I bring something new.")),
+        (["new_evidence", "direct_challenge_remains"],
+         ("I have something to add. My challenge stands.",
+          "I bring something new. My challenge stands.")))),
+    ("declares", {"declarations": ["insufficient_corpus_basis"],
+                  "status": "insufficient_corpus_basis"},
+     ("My writings don’t reach this question.", "I find nothing in my writings that settles this.",
+      "I cannot answer this from what I wrote.")),
+]
+LAST_WORDS = ("That is my final position on the matter.", "There I rest my case.",
+              "That is where I stand.")
+ENDINGS = {"round_1_blind": "Round 1 ends. The walls come down.",
+           "no_stop_signal": "Round 2 ends. No reason to stop yet, so it goes on.",
+           "blocked": "Round 2 ends. Someone is still owed a reply, so it goes on.",
+           "all_no_material_change": "Round 2 ends. Nobody moved and nobody brought anything new, "
+                                     "so it stops here.",
+           "persistent_insufficient_basis": "Round 2 ends. Their writings cannot settle it, so it "
+                                            "stops here.",
+           "round_cap": "Round 2 ends. That is the limit."}
+TITLES = ("Mr", "Mrs", "Miss", "Ms", "Dr", "Sir", "Lord", "Lady", "Saint", "St", "Master",
+          "Professor")
+
+
+def text(line) -> str | None:
+    return line and "".join(p.get("text") or p["name"] for p in line["parts"])
+
+
+def one(value):
+    return value[0] if isinstance(value, list) else value
+
+
+def spoken(round=2, pad=0, **more):
+    """(script of Jung's turn, its seq): one turn in this round, after `pad` other events."""
+    r = Run().host()
+    for f in (A, C, D, B) if round > 1 else (A, C, D):
+        r.bind(f)
+        r.speak(f)
+    r.bind(B, round if round > 1 else None, 1)
+    for _ in range(pad):
+        r.emit("corpus_search", "figure", {"query": "q"}, B)
+    seq = r.speak(B, round if round > 1 else None, 1, **more)
+    return veneer.script(build_view(r.events, NAMES))["turns"][-1], seq
+
+
+def case_18(m):
+    for place, said, variants in SAYS:
+        for pad in range(len(variants)):
+            got, seq = spoken(pad=pad, **said)
+            line, want = one(got[place]), variants[seq % len(variants)]
+            check(text(line) == want and (line or {}).get("voice") == "figure",
+                  f"{place} {list(said.values())[0]} at seq {seq}: {text(line)!r}, not {want!r}", m)
+    got, seq = spoken(stances=[{"to": t, "relation": "agrees", "quote": "q"} for t in (A, A)])
+    want = [SAYS[0][2][(seq + i) % 3] for i in range(2)]
+    check([text(s) for s in got["stances"]] == want, "the second stance takes the next variant", m)
+    got, seq = spoken(round=1, status="insufficient_corpus_basis")
+    check(text(got["declares"]) == SAYS[-1][2][seq % 3], f"round 1's status: {text(got['declares'])}", m)
+    got, _ = spoken(round=4, declarations=["no_material_change"])
+    check(text(got["declares"]) == "I have nothing to add.", f"round 4: {text(got['declares'])}", m)
+    run = ring_run().events
+    view = build_view(run, NAMES)
+    got = veneer.script(view)
+    asked = [(o["seq"], text(line)) for t, s in zip(view["turns"], got["turns"])
+             for o, line in zip(t["private"]["oracle"], s["oracle"])]
+    check(len(asked) == 4 and all(line in veneer.ORACLE for _, line in asked), f"Oracle {asked}", m)
+    narrator = [got["cast"][D]["arrives"], *got["failures"], got["rounds"][1]["opens"],
+                got["rounds"][0]["ends"], got["editor"]]
+    want = ["Sun Tzu has arrived.", "Sun Tzu has dropped out.",
+            "Round 2. Jung speaks first. Each now hears everyone who has spoken.",
+            ENDINGS["round_1_blind"], "The Editor weighs what they said."]
+    check([text(x) for x in narrator] == want, f"narrator {[text(x) for x in narrator]}", m)
+    check(all(x["voice"] == "narrator" for x in narrator), "a narrator's line in another voice", m)
+    check(got["rounds"][0]["opens"] is None, "round 1 has an opening line", m)
+    for reason, want in ENDINGS.items():
+        r = Run().host().four()
+        n = 1 if reason == "round_1_blind" else 2
+        if n == 2:
+            r.bind(B, 2, 1)
+            r.speak(B, 2, 1)
+        r.round_end(n, CAST, reason)
+        line = veneer.script(build_view(r.events, NAMES))["rounds"][-1]["ends"]
+        check(text(line) == want, f"{reason}: {text(line)}", m)
+    r = Run().host().four()
+    r.bind(B, 3, 4)
+    r.round_end(3, CAST, "a reason nobody wrote a line for")
+    got = veneer.script(build_view(r.events, NAMES))["rounds"][-1]
+    check((text(got["opens"]), got["ends"]) == ("Round 3. Jung speaks first.", None), f"{got}", m)
+    hard = veneer.script(build_view(ends()["hard fail"][0].events, NAMES))["rounds"][0]["ends"]
+    check(text(hard) == "Round 1 ends. Two figures have failed, so the run stops.", text(hard), m)
+
+
+def case_19(m):
+    run = ring_run().events
+    a, b = (json.dumps(veneer.script(build_view(run, NAMES))) for _ in range(2))
+    check(a == b, "two scripts of the same events differ", m)
+    for place, said, variants in [*SAYS, ("last", {}, LAST_WORDS)]:
+        got = {text(one(spoken(round=4 if place == "last" else 2, pad=pad, **said)[0][place]))
+               for pad in range(len(variants))}
+        check(len(got) == len(variants), f"{place} {said}: only {sorted(map(str, got))}", m)
+
+
+def templates() -> list[str]:
+    """Every written line in choir.veneer."""
+    def walk(value):
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, (tuple, dict)):
+            for v in value.values() if isinstance(value, dict) else value:
+                yield from walk(v)
+    return [t for k, v in vars(veneer).items() if k.isupper() for t in walk(v)]
+
+
+def case_20(m):
+    written = templates()
+    check(len(written) > 40, f"only {len(written)} templates read", m)
+    for t in written:
+        found = [w for w in TITLES if re.search(rf"\b{w}\b", t)]
+        check(not found, f"{t!r}: {found}", m)
+
+
+def case_21(m):
+    for place, said, _ in SAYS[:5]:
+        shapes = set()
+        for to in NAMES:
+            obj = one(said[place])
+            obj = {**obj, "to": to}
+            line = one(spoken(**{place: [obj] if isinstance(said[place], list) else obj})[0][place])
+            people = [p for p in line["parts"] if "name" in p]
+            check([p["figure_id"] for p in people] == [to], f"{place} to {to}: {people}", m)
+            shapes.add("|".join(p.get("text", "{to}") for p in line["parts"]))
+        check(len(shapes) == 1, f"{place}: {len(shapes)} templates over the roster: {shapes}", m)
+
+
+def case_22(m):
+    r = Run().host()
+    r.bind(B, 2, 1)
+    r.speak(B, 2, 1, declarations=["no_material_change", "changed_position"])
+    r.notice(B, 2, "declaration_inconsistent", "declarations")
+    view = build_view(r.events, NAMES)
+    check(veneer.script(view)["turns"][0]["declares"] is None, "a contradiction is given a line", m)
+    said = turn(view, B, 2)["said"]
+    check(len(said["declaration_notices"]) == 1 and len(said["declarations"]) == 2,
+          "the declaration or its notice is lost", m)
+
+
+def case_23(m):
+    for rnd in (1, 2, 3, 4):
+        got, seq = spoken(round=rnd)
+        want = LAST_WORDS[seq % 3] if rnd == 4 else None
+        check(text(got["last"]) == want, f"round {rnd}: last word {text(got['last'])}", m)
+    got, _ = spoken(round=4, status="insufficient_corpus_basis",
+                    declarations=["insufficient_corpus_basis"])
+    check(got["last"] is None, "a last word after texts that do not reach", m)
+    r = Run().host().four()
+    for i, f in enumerate((B, C, D, A), 1):
+        r.bind(f, 2, i)
+        if f == C:
+            r.emit("figure_failed", "figure", {"failure_class": "tool_error", "error": SECRET}, f)
+        else:
+            r.speak(f, 2, i, declarations=["no_material_change"])
+    r.emit("round_complete", "system", {"round": 2, "seat_order": CAST, "hard_fail": False, "stop": {
+        "decision": "stop", "reason": "all_no_material_change", "votes": {}}}, round=2)
+    got = veneer.script(build_view(r.events, NAMES))
+    check(text(got["rounds"][-1]["rests"]) == "Marcus, Jung and Sun Tzu rest their cases.",
+          f"rests {text(got['rounds'][-1]['rests'])}", m)
+    check(not any(t["last"] for t in got["turns"]), "a last word at an early stop", m)
+    check(got["rounds"][0]["rests"] is None, "round 1 rests", m)
+
+
+def case_24(m):
+    for name, run in {"ring": ring_run(), **{k: v[0] for k, v in ends().items()}}.items():
+        for n in range(1, len(run.events) + 1):
+            prefix = run.events[:n]
+            got = veneer.script(build_view(prefix, NAMES))
+
+            def having(kind, key=lambda e: e["figure"]):
+                return {key(e) for e in prefix if e["type"] == kind}
+            facts = {
+                "arrivals": ({f for f, c in got["cast"].items() if c["arrives"]},
+                             having("figure_bound")),
+                "failures": ({line["parts"][0]["figure_id"] for line in got["failures"]},
+                             having("figure_failed")),
+                "rounds ended": ({r["round"] for r in got["rounds"] if r["ends"]},
+                                 having("round_complete", lambda e: e["round"])),
+                "rounds opened": ({r["round"] for r in got["rounds"] if r["opens"]},
+                                  having("figure_bound", lambda e: e["round"]) - {None}),
+                "editor": (got["editor"] is not None, bool(having("editor_bound")))}
+            for what, (shown, held) in facts.items():
+                check(shown == held, f"{name}, first {n}: {what} {shown}, the events hold {held}", m)
+            people = {p["figure_id"] for p in parts(got)}
+            check(people <= strings(prefix), f"{name}, first {n}: names {people}", m)
+
+
+def parts(obj):
+    """Every name part anywhere in a script."""
+    if isinstance(obj, dict):
+        if "name" in obj:
+            yield obj
+        obj = list(obj.values())
+    for v in obj if isinstance(obj, list) else []:
+        yield from parts(v)
+
+
+def case_25(m):
+    def words(field):  # an astral character, curly quotes, a line break and a no-break space
+        return f"\U0001d49c lead. He’d say the “{field}”\n   words\u00a0stand here. And a tail."
+
+    def quote(field):
+        return f"He'd say the \"{field}\" words stand here."
+
+    held = {
+        "position": words("position"), "reasoning": "  " + words("reasoning"),
+        "extrapolation": ["nothing", words("extrapolation")], "status": "insufficient_corpus_basis",
+        "insufficiency": {"looked_for": words("looked"), "not_found": words("missing")},
+        "citations": [{"passage_id": "p", "supports": "x"},
+                      {"passage_id": "p", "supports": words("citations")}],
+        "fact_citations": [{"fact_id": "F1", "supports": words("facts")}],
+        "answer": {"question_id": "q1", "text": words("answer")},
+        "question": {"to": C, "text": words("question"), "quote": "q", "from_challenge": None},
+        "challenges": [{"to": C, "claim": words("challenges"), "quote": "q"}]}
+    wanted = {"position": ("position", None), "reasoning": ("reasoning", None),
+              "extrapolation": ("extrapolation", 1), "looked": ("insufficiency.looked_for", None),
+              "missing": ("insufficiency.not_found", None), "citations": ("citations", 1),
+              "answer": ("answer", None), "question": ("question", None),
+              "challenges": ("challenges", 0), "facts": None}
+    r = Run().host()
+    r.bind(A, 2, 1)
+    r.speak(A, 2, 1, **held)
+    r.bind(B, 3, 1)
+    r.speak(B, 3, 1, stances=[{"to": A, "relation": "agrees", "quote": quote(w)} for w in wanted])
+    view = build_view(r.events, NAMES)
+    for (word, want), s in zip(wanted.items(), turn(view, B, 3)["said"]["stances"]):
+        check(s["quoted_turn"] is not None, f"{word}: the quote was not found", m)
+        place = (s["quoted_turn"] or {}).get("place")
+        check((place and (place["field"], place["index"])) == want, f"{word}: place {place}", m)
+        if place:
+            got = sliced(view, s["quoted_turn"])
+            check(normalise(got) == normalise(s["quote"]), f"{word}: the place holds {got!r}", m)
+
+
+def sliced(view, source) -> str:
+    """The words at a place, as the page slices them: by code point, from the view as sent."""
+    place, t = source["place"], turn(view, source["figure_id"], source["round"])
+    field, _, inner = place["field"].partition(".")
+    value = t["citations"] if field == "citations" else t["said"][field]
+    if place["index"] is not None:
+        value = value[place["index"]]
+    if not isinstance(value, str):
+        value = value[inner or {"citations": "supports", "challenges": "claim"}.get(field, "text")]
+    return value[place["start"]:place["end"]]
+
+
+def case_26(m):
+    r = Run().host()
+    r.bind(A)
+    r.speak(A, position="\U0001d49c My Personal\nBoundaries; impersonal boundaries.",
+            reasoning="A telephone, and personal, boundaries.")
+    before = len(r.events)
+    hits = [{"matched_surface": s, "channels": c} for s, c in (
+        ("personal boundaries", []), ("telephone", ["question"]), ("words nowhere said", []))]
+    r.emit("horizon_reconciliation", "figure", {
+        "hits": hits, "unbridged": [h for h in hits if not h["channels"]]}, A)
+    check(build_view(r.events[:before], NAMES)["turns"][0]["unbridged"] == [],
+          "marked before the reconciliation", m)
+    view = build_view(r.events, NAMES)
+    got = {u["surface"]: [sliced(view, {"figure_id": A, "round": 1, "place": p})
+                          for p in u["places"]] for u in view["turns"][0]["unbridged"]}
+    check(got == {"personal boundaries": ["Personal\nBoundaries", "personal, boundaries"],
+                  "words nowhere said": []}, f"marked {got}", m)
+
+
+# The standalone report of reported()'s run, from scripts/run_report.py as it was before 10b. A
+# change meant to alter the standalone report replaces this.
+STANDALONE_SHA256 = "9437bd77ca03ba542a0a088a168f7d68faa97482eebec3e0a2ff93999716a1a7"
+
+
+def reported(root: Path, n=0, kind="run_complete", **payload) -> Path:
+    """A finished run with what the scorecard reads."""
+    run = Run(f"20260101T00001{n}Z-aaaa").host("hub_and_spoke").four()
+    d = write(root, run.end(kind, **payload))
+    (d / "summary.json").write_text(json.dumps({
+        "run_id": run.run_id, "started_at": "2026-01-01T00:00:10.000Z",
+        "ended_at": "2026-01-01T00:00:40.000Z", "duration_s": 30.0, "annotations": {},
+        "status": STATUS[kind]}), encoding="utf-8")
+    return d
+
+
+async def case_27(m):
+    async with serving() as (_, client, root):
+        whole = reported(root)
+        failed = reported(root, 1, "run_failed", error=SECRET)
+        other = reported(root, 2)
+        (other / "detective.json").write_text(json.dumps({"run": {"run_id": "another run"}}))
+        open_run = write(root, Run("20260101T000013Z-aaaa").host(), finished=False)
+
+        def held():
+            return {str(p): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+        async def get(name):
+            return await client.get(f"/view/runs/{name}/report")
+        before, page = held(), await get(whole.name)
+        check(page.status_code == 200, f"a finished run: {page.status_code}", m)
+        for gone in ("<header>", 'class="answer"', "Read the deliberation"):
+            check(gone not in page.text, f"the embedded report holds {gone}", m)
+        for kept in ('id="rings"', 'id="tiles"', 'class="legend"', 'id="panel-cost"', "<footer>",
+                     "light-dark("):
+            check(kept in page.text, f"the embedded report lacks {kept}", m)
+        policy = page.headers.get("content-security-policy", "")
+        check("default-src 'none'" in policy and "frame-ancestors 'self'" in policy, policy, m)
+        page = await get(failed.name)
+        check(page.status_code == 200 and SECRET not in page.text and "Failed" in page.text,
+              "a failed run's report: no page, or its error text", m)
+        page = await get(other.name)
+        check(page.status_code == 200 and "cannot be drawn" in page.text,
+              f"a mismatch: {page.status_code}", m)
+        for name, want in ((open_run.name, 409), ("20000101T000000Z-0000", 404), ("bad", 404)):
+            page = await get(name)
+            check(page.status_code == want, f"{name}: {page.status_code}, not {want}", m)
+        check(held() == before, "a file was written", m)
+        got = hashlib.sha256(render(build_scorecard(whole)).encode("utf-8")).hexdigest()
+        check(got == STANDALONE_SHA256, f"the standalone report's bytes changed: {got}", m)
+
+
+def case_28(m):
+    allowed = {"app.py", "choir/view.py"}
+    read = 0
+    for top in ("app.py", "choir", "core", "corpus_kit", "demo", "epistemic", "host", "research",
+                "retrieval"):
+        for path in [ROOT / top] if top.endswith(".py") else (ROOT / top).rglob("*.py"):
+            name, read = path.relative_to(ROOT).as_posix(), read + 1
+            source = path.read_text(encoding="utf-8")
+            found = re.search(r"^\s*(from choir\.veneer|import choir\.veneer|from choir import .*veneer)",
+                              source, re.M)
+            check(not found or name in allowed, f"{name} imports choir.veneer", m)
+    check(read > 40, f"only {read} modules read", m)
+
+
+def case_30(m):
+    r = Run().host()
+    r.bind(B, 2, 1)
+    r.speak(B, 2, 1, stances=[{"to": t, "relation": "agrees", "quote": "q"} for t in (B, A)],
+            question={"to": B, "text": "a?", "quote": "q", "from_challenge": None},
+            challenges=[{"to": B, "claim": "c", "quote": "q"}])
+    for ref in ("stances[1]", "q2.1", "c2.1.1"):
+        r.notice(B, 2, "bad_target", ref)
+    got = veneer.script(build_view(r.events, NAMES))["turns"][0]
+    check([s is None for s in got["stances"]] == [True, False], f"stances {got['stances']}", m)
+    check(got["question"] is None and got["challenges"] == [None], "a bad target has a line", m)
+
+
+def case_31(m):
+    r = Run().host().four()
+    r.round_end(1, CAST, "round_1_blind")
+    r.bind(B, 2, 1)
+    r.speak(B, 2, 1, position="A telephone.", declarations=["no_material_change",
+                                                            "changed_position"],
+            stances=[{"to": A, "relation": "agrees", "quote": "q"}])
+    r.emit("citation_check", "figure", {"cited": []}, B, 2)
+    hit = {"matched_surface": "telephone", "channels": []}
+    r.emit("horizon_reconciliation", "figure", {"hits": [hit], "unbridged": [hit]}, B, 2)
+    r.notice(B, 2, "declaration_inconsistent", "declarations")
+    r.notice(B, 2, "anchor_not_found", "stances[1]")
+    settled = r.events[-1]["seq"]
+    r.bind(C, 2, 2)
+    bare = r.speak(C, 2, 2)
+    r.emit("round_trip", "figure", {"est_cost_usd": 0.1}, C)
+    r.round_end(2, [B, C])
+    stops = steps(r.events)
+    at = {(s["figure_id"], s["round"]): s["seq"] for s in stops if s["kind"] == "speaks"}
+    check(at[B, 2] == settled, f"the turn's stop is {at[B, 2]}, its last record {settled}", m)
+    check(at[C, 2] == bare, f"a turn with no records: {at[C, 2]}, not its own {bare}", m)
+    seqs = [s["seq"] for s in stops]
+    check(seqs == sorted(set(seqs)), f"stops out of order or repeated: {seqs}", m)
+    shown = turn(build_view(r.events[:at[B, 2]], NAMES), B, 2)
+    check(shown["said"]["stances"][0]["notice"] is not None and shown["unbridged"] != [],
+          "its notice or its unbridged term is missing at its own stop", m)
+    for s in stops:
+        view = build_view(r.events[:s["seq"]], NAMES)
+        for t, lines in zip(view["turns"], veneer.script(view)["turns"]):
+            check((t["figure_id"], t["round"]) != (B, 2) or lines["declares"] is None,
+                  f"a contradiction has a line at stop {s['seq']}", m)
+
+
+def kinds(view, script):
+    """(kind, seq, place in the turn, the line as a template) of every line with variants."""
+    def shape(line):
+        return line and "".join(p.get("text", "{to}") for p in line["parts"])
+    groups = (*veneer.RELATIONS.values(), veneer.QUESTION, veneer.CHALLENGE, veneer.ANSWER,
+              veneer.WITHDRAWAL, veneer.ORACLE, veneer.INSUFFICIENT, veneer.CHANGED,
+              veneer.REFINED, veneer.HELD_WITH_MORE, veneer.HELD, veneer.MORE, veneer.LAST)
+    for t, lines in zip(view["turns"], script["turns"]):
+        found = [(o["seq"], i, shape(x)) for i, (o, x) in
+                 enumerate(zip(t["private"]["oracle"], lines["oracle"]))]
+        for key, value in lines.items():
+            if key != "oracle":
+                found += [(t["seq"], i, shape(x)) for i, x in
+                          enumerate(value if isinstance(value, list) else [value]) if x]
+        for seq, i, words in found:
+            words = words.removesuffix(" " + veneer.CHALLENGE_STANDS)
+            for group in groups:
+                if words in group:
+                    yield group, seq, i, words
+
+
+def steady(events, name) -> list[str]:
+    """Rule 4 on one run: no kind twice running, and every stop agrees with the whole run."""
+    misses: list[str] = []
+    view = build_view(events, NAMES)
+    whole = veneer.script(view)
+    last: dict[tuple, str] = {}
+    for group, seq, _, words in sorted(kinds(view, whole), key=lambda k: k[1:3]):
+        check(last.get(group) != words, f"{name}: {words!r} twice running, at {seq}", misses)
+        last[group] = words
+    at = {e["seq"]: i for i, e in enumerate(events, 1)}
+    for s in steps(events):
+        part = build_view(events[:at[s["seq"]]], NAMES)
+        for t, mine, full in zip(part["turns"], veneer.script(part)["turns"], whole["turns"]):
+            full = {**full, "oracle": full["oracle"][:len(mine["oracle"])]}
+            same = mine == full if t["said"] else mine["oracle"] == full["oracle"]
+            check(same, f"{name}: {t['figure_id']} round {t['round']} reads otherwise at stop "
+                        f"{s['seq']}", misses)
+    return misses
+
+
+def case_32(m):
+    r = Run().host()
+    for f in CAST:
+        r.bind(f)
+    r.ask(C, 1)
+    r.ask(A, 1)
+    lacking = {"status": "insufficient_corpus_basis"}
+    for pad, f in enumerate((D, B, A, C)):  # spoken in another order than begun, one kind of line
+        for _ in range(2 if pad else 0):    # every turn's seq chooses the same variant
+            r.emit("corpus_search", "figure", {"query": "q"}, f)
+        r.speak(f, **lacking)
+    for n, order in ((2, (B, C, D, A)), (3, (C, D, A, B))):
+        for i, f in enumerate(order, 1):
+            r.bind(f, n, i)
+            for _ in range(3):  # bind, view, three searches and the turn: six events, six variants
+                r.emit("corpus_search", "figure", {"query": "q"}, f)
+            r.speak(f, n, i, declarations=["no_material_change", "new_evidence"], stances=[
+                {"to": t, "relation": "agrees", "quote": "q"} for t in CAST if t != f])
+    chosen = [t["seq"] % 6 for t in build_view(r.events, NAMES)["turns"] if t["round"] > 1]
+    check(len(set(chosen)) == 1, f"the probe's seqs do not all choose one variant: {chosen}", m)
+    m += steady(r.events, "synthetic")
+    m += steady(ring_run().events, "ring")
+
+
+def history_10b(run_dir: Path) -> tuple[list[str], int]:
+    """(misses, scripted lines at the last event): the script at every step, every place checked."""
+    misses: list[str] = []
+    try:
+        loaded = load_view(run_dir)
+        events = [json.loads(line) for line in
+                  (run_dir / "events.jsonl").read_text(encoding="utf-8").splitlines() if line]
+        at = {e["seq"]: i for i, e in enumerate(events, 1)}
+        for s in loaded["steps"]:
+            json.dumps(veneer.script(build_view(events[:at[s["seq"]]], NAMES)))
+        misses += steady(events, run_dir.name)
+        for t, q in quotes(loaded["view"]):
+            if (q["quoted_turn"] or {}).get("place"):
+                got = sliced(loaded["view"], q["quoted_turn"])
+                check(normalise(got) == normalise(q["quote"]),
+                      f"{run_dir.name}: {t['figure_id']} round {t['round']}: {got!r}", misses)
+        for t in loaded["view"]["turns"]:
+            for u in t["unbridged"]:
+                for p in u["places"]:
+                    got = sliced(loaded["view"], {**t, "place": p}).lower()
+                    check(re.findall(r"\w+", got) == re.findall(r"\w+", u["surface"]),
+                          f"{run_dir.name}: {u['surface']!r} marked at {got!r}", misses)
+        return misses, json.dumps(loaded["script"]).count('"voice"')
+    except Exception as error:
+        return [*misses, f"{run_dir.name}: {error!r}"], 0
 
 
 def quotes(view):
@@ -621,13 +1160,17 @@ def case_14(no_history: bool):
     rows = json.loads(MANIFEST.read_text(encoding="utf-8"))["rows"]
     replays = [TRACES_DIR / r["run_id"] for r in rows if r.get("arm")]
     label, label_ab = "14 every finished live run builds", "14 the dossier A/B's 32 replays build"
+    label_10b = "29 every live run's script builds, every place holds its words"
     if no_history:
         why = Skip("--no-history")
-        return [(label, why, []), (label_ab, why, [])]
+        return [(label, why, []), (label_ab, why, []), (label_10b, why, [])]
     live = [d for d in (finished_runs(TRACES_DIR) if TRACES_DIR.is_dir() else [])
             if liveness(d) == "live"]
     out = [(f"{label}: {len(live)}", None, [x for d in live for x in history(d)]) if live
            else (label, Skip("no finished live run in traces/"), [])]
+    done = [history_10b(d) for d in live]
+    out.append((f"{label_10b}: {sum(n for _, n in done)} lines", None, [x for ms, _ in done for x in ms])
+               if live else (label_10b, Skip("no finished live run in traces/"), []))
     gone = absent(*replays)
     if gone:
         return [*out, (label_ab, gone, [])]
@@ -656,6 +1199,20 @@ CASES = [
     ("15 the list's index", case_15),
     ("16 deliberations only", case_16),
     ("17 a quote's source turn", case_17),
+    ("18 every line of the script's tables", case_18),
+    ("19 the same script each time; every variant reached", case_19),
+    ("20 no title", case_20),
+    ("21 the addressee never chooses the line", case_21),
+    ("22 a contradictory declaration is not smoothed", case_22),
+    ("23 a last word in round 4 only", case_23),
+    ("24 the script uses nothing after the prefix", case_24),
+    ("25 a quote's place", case_25),
+    ("26 unbridged terms where they stand", case_26),
+    ("27 the report route", case_27),
+    ("28 no model's code sees a line", case_28),
+    ("30 a bad target has no line", case_30),
+    ("31 a turn's stop waits for its own records", case_31),
+    ("32 no line twice running, and no line changes later", case_32),
 ]
 
 
