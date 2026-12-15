@@ -248,8 +248,8 @@ async def ask(body: AskRequest, sec_fetch_site: Annotated[str | None, Header()] 
 # event loop never waits.
 
 INDEX_FILE = "view_index.json"  # in traces/ (gitignored)
-INDEX_VERSION = 1  # raise it when _row's judgement or its fields change: older indexes are rebuilt
-ROW_FIELDS = {"run_id", "question", "topology", "status", "arm", "outcome"}
+INDEX_VERSION = 2  # raise it when _row's judgement or its fields change: older indexes are rebuilt
+ROW_FIELDS = {"run_id", "question", "topology", "status", "arm", "outcome", "cast"}
 _listed: dict[str, dict[str, Any] | None] = {}  # finished run → its row, or None when not listed
 _listing = Lock()  # two first requests at once: one reads every trace, the other waits for it
 
@@ -289,7 +289,8 @@ def _row(run_dir: Path) -> dict[str, Any] | None:
     host = view["host"] or {}
     return {"run_id": run_dir.name, "question": host.get("asked"), "topology": host.get("topology"),
             "status": view["run"]["status"], "arm": view["run"]["arm"],
-            "outcome": (host.get("triage") or {}).get("outcome")}
+            "outcome": (host.get("triage") or {}).get("outcome"),
+            "cast": [c["figure_id"] for c in host.get("chosen") or []]}
 
 
 @app.get("/view")
@@ -300,6 +301,21 @@ def view_page():
 @app.get("/view/avatars.js")
 def view_avatars():
     return FileResponse(FRONTEND / "avatars.js", media_type="text/javascript")
+
+
+@app.get("/view/scenes.js")
+def view_scenes():
+    return FileResponse(FRONTEND / "scenes.js", media_type="text/javascript")
+
+
+def _roster() -> list[dict[str, str]]:
+    return [{"figure_id": f, "name": name} for f, name in load_names().items()]
+
+
+@app.get("/view/roster")
+def view_roster():
+    """The figures' names alone, for the first screen: the list below can take minutes."""
+    return _roster()
 
 
 @app.get("/view/runs")
@@ -319,8 +335,7 @@ def view_runs():
         if gone or new:
             _write_index()
         rows = [row for d in runs if (row := _listed[d.name]) is not None]
-    return {"runs": rows,
-            "roster": [{"figure_id": f, "name": name} for f, name in load_names().items()]}
+    return {"runs": rows, "roster": _roster()}
 
 
 def _run_dir(run_id: str) -> Path:

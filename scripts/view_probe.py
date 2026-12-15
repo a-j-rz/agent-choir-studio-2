@@ -42,6 +42,16 @@ skips it, as absent runs do: a SKIP is never a pass.
     31  a turn's stop waits for its own records: its notice and its unbridged term show there, and
         a contradictory declaration has no line at any stop
     32  no kind of line twice running; a prefix gives each turn it holds the lines of the whole
+
+10c.2: how far it has got, the first screen, the pictures
+    33  progress at every prefix of a run with research: null until its event, reset by a new host_bound
+    34  two searches at once: each result count and site on its own; nothing from a refusal or an error
+    35  no research, none needed; a failed pass says failed and not why
+    36  a pass after the panel began replaces the earlier one, and says so
+    37  a listed run carries its cast; an index of the version before is rebuilt
+    38  a bio for each of the roster's figures; no code and no prompt reads them
+    39  the drawings reach no other host, and are served
+
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run
 
@@ -58,6 +68,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+from urllib.parse import urlsplit
 
 import httpx2
 
@@ -72,6 +83,7 @@ from scripts.skip import Skip, absent, check_tally, closing, tally, verdict
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "frontend" / "view.html"
 AVATARS = ROOT / "frontend" / "avatars.js"
+SCENES = ROOT / "frontend" / "scenes.js"
 MANIFEST = ROOT / "heldout" / "dossier_ab_manifest.json"
 INVALID_REPLAY = "20261214T214233Z-4f5d"  # the replay whose Editor failed
 NAMES = load_names()
@@ -276,7 +288,11 @@ def strings(obj) -> set[str]:
 
 
 def invented(view, prefix) -> set[str]:
-    return strings(view) - strings(prefix) - set(NAMES.values()) - CODES
+    """Strings with no source: not a value in the events, a roster name or a code, nor the one thing
+    the view derives, the hostname of an address the Researcher opened."""
+    opened = {urlsplit(e["payload"]["url"]).hostname.removeprefix("www.") for e in prefix
+              if e["type"] == "research_fetch"}
+    return strings(view) - strings(prefix) - set(NAMES.values()) - CODES - opened
 
 
 def write(root: Path, run: Run, finished=True, body=None) -> Path:
@@ -311,7 +327,8 @@ def case_1(m):
 
 
 def case_2(m):
-    runs = {"ring": ring_run(), **{k: v[0] for k, v in ends().items()}}
+    runs = {"ring": ring_run(), "researched": researched(),
+            **{k: v[0] for k, v in ends().items()}}
     with tempfile.TemporaryDirectory() as tmp:
         for name, run in runs.items():
             d = write(Path(tmp) / name, run)
@@ -1124,6 +1141,206 @@ def history_10b(run_dir: Path) -> tuple[list[str], int]:
         return [*misses, f"{run_dir.name}: {error!r}"], 0
 
 
+# ---------------------------------------------------------------- 10c.2
+
+WHY = "zebra-quartz-why-it-failed"  # planted in every text that must not be shown
+
+
+def triaged(run, outcome="proceed", gaps=("needs_research",)):
+    run.emit("host_bound", "host", {"prompt_sha256": "hash"})
+    run.emit("host_triage", "host", {"triage": {
+        "outcome": outcome, "reason": "r", "factual_gaps": [{"gap": "g", "kind": k} for k in gaps]}})
+
+
+def scored(run, total, status="final"):
+    run.emit("host_score_bound", "host", {"prompt_sha256": "hash"})
+    run.emit("host_scoring", "host", {"governing_total": total, "score_status": status})
+
+
+def research_pass(run, facts=2, stage=None, fails=False):
+    """Two searches, their results and pages interleaved, with a refusal and a fetch that failed."""
+    def emit(kind, **payload):
+        run.emit(kind, "researcher", {**payload, **({"stage": stage} if stage else {})})
+    emit("research_input", input={"gaps": []})
+    emit("research_query", query_id="Q1", gap_id="G1", query=f"first search {stage}")
+    emit("research_query", query_id="Q2", gap_id="G1", query=f"second search {stage}")
+    emit("research_refused", tool="search", reason="identity_term", detail=WHY,
+         arguments={"gap_id": "G1", "query_sha256": WHY})
+    emit("research_results", query_id="Q1", results=[{"url": "u"}] * 3)
+    emit("research_fetch", query_id="Q2", url="https://www.second.test/a?b=1", status="ok", error=None)
+    emit("research_results", query_id="Q2", results=[])
+    emit("research_fetch", query_id="Q1", url="https://first.test/x", status="fetch_failed",
+         error=WHY, error_class=WHY)
+    if fails:
+        emit("research_invalid", reasons=[WHY], detail=WHY)
+    else:
+        emit("fact_pack", pack={"gaps": [{"gap_id": "G1", "accepted": [{"id": f"F{i}"} for i in
+                                                                       range(facts)]}]})
+
+
+def researched() -> Run:
+    """Researched, then corrected into a question that needs none, then researched mid-run."""
+    run = Run("20260101T000020Z-aaaa")
+    run.emit("run_started", "system", {"note": "probe"})
+    triaged(run, gaps=("user_can_supply", "needs_research"))
+    scored(run, 3, "provisional")
+    research_pass(run)
+    scored(run, 6)
+    triaged(run, gaps=("user_can_supply",))
+    scored(run, 5)
+    run.bind(A)
+    run.speak(A)
+    research_pass(run, facts=1, stage="intervention")
+    run.bind(B)
+    run.speak(B)
+    return run.answer()
+
+
+def case_33(m):
+    run = researched().events
+    at = {}
+    for n in range(1, len(run) + 1):
+        e, p = run[n - 1], build_view(run[:n], NAMES)["progress"]
+        since = run[max((i for i, x in enumerate(run[:n]) if x["type"] == "host_bound"), default=0):n]
+        kinds = [x["type"] for x in since]
+        check((p["outcome"] is not None) == ("host_triage" in kinds), f"first {n}: outcome {p}", m)
+        check((p["research_needed"] is None) == ("host_triage" not in kinds), f"first {n}: needed", m)
+        check((p["governing_total"] is not None) == ("host_scoring" in kinds), f"first {n}: {p}", m)
+        check((p["research"] is not None) == ("research_input" in kinds), f"first {n}: research", m)
+        at.setdefault(e["type"], []).append(p)
+    check(at["host_triage"][0]["research_needed"] is True, "a needs_research gap is not seen", m)
+    check([p["governing_total"] for p in at["host_scoring"]] == [3, 6, 5], "the totals", m)
+    blank = {"outcome": None, "research_needed": None, "governing_total": None, "research": None}
+    check(at["host_bound"] == [blank] * 2, f"at each host_bound: {at['host_bound']}", m)
+    states = [(p["research"]["state"], p["research"]["facts"]) for p in at["fact_pack"]]
+    check(states == [("done", 2), ("done", 1)], f"at the packs: {states}", m)
+    working = at["research_query"][0]["research"]
+    check((working["state"], working["facts"]) == ("working", None), f"while working: {working}", m)
+
+
+def case_34(m):
+    run = Run()
+    triaged(run)
+    research_pass(run)
+    want = [{"query": "first search None", "results": 3,
+             "opened": [{"host": "first.test", "status": "fetch_failed"}]},
+            {"query": "second search None", "results": 0,
+             "opened": [{"host": "second.test", "status": "ok"}]}]
+    got = build_view(run.events, NAMES)["progress"]["research"]["searches"]
+    check(got == want, f"searches {got}", m)
+    both = next(i for i, e in enumerate(run.events, 1) if e["type"] == "research_refused")
+    got = build_view(run.events[:both], NAMES)["progress"]["research"]["searches"]
+    check([(s["results"], s["opened"]) for s in got] == [(None, []), (None, [])], f"{got}", m)
+    failed = Run()
+    triaged(failed)
+    research_pass(failed, fails=True)
+    for label, r in (("done", run), ("failed", failed), ("researched", researched())):
+        check(WHY in json.dumps(r.events), f"{label}: the probe planted nothing", m)
+        for n in range(1, len(r.events) + 1):
+            check(WHY not in json.dumps(build_view(r.events[:n], NAMES)),
+                  f"{label}, first {n}: text from a refusal or an error", m)
+
+
+def case_35(m):
+    for label, outcome, gaps in (("other gaps", "proceed", ("user_can_supply",)),
+                                 ("no gaps", "proceed", ()),
+                                 ("not going ahead", "clarify", ("needs_research",))):
+        run = Run()
+        triaged(run, outcome, gaps)
+        p = build_view(run.events, NAMES)["progress"]
+        check((p["research_needed"], p["research"]) == (False, None), f"{label}: {p}", m)
+    run = Run()
+    triaged(run)
+    research_pass(run, fails=True)
+    run.emit("researcher_failed", "host", {"error": WHY, "reasons": [WHY]})
+    got = build_view(run.events, NAMES)["progress"]["research"]
+    check((got["state"], got["facts"]) == ("failed", None), f"research_invalid: {got}", m)
+    for kind, stage in (("researcher_failed", None), ("intervention_failed", "intervention")):
+        run = Run()
+        triaged(run)
+        run.emit("research_input", "researcher", {"stage": stage} if stage else {})
+        run.emit(kind, "host", {"error": WHY, "reasons": [WHY]})
+        view = build_view(run.events, NAMES)
+        check(view["progress"]["research"]["state"] == "failed", f"{kind}: {view['progress']}", m)
+        check(WHY not in json.dumps(view), f"{kind}: says why", m)
+
+
+def case_36(m):
+    run = researched().events
+    got = [build_view(run[:i], NAMES)["progress"]["research"]
+           for i, e in enumerate(run, 1) if e["type"] == "research_input"]
+    check([g["stage"] for g in got] == ["pre_panel", "intervention"], f"stages {got}", m)
+    check(got[1] == {"stage": "intervention", "state": "working", "searches": [], "facts": None},
+          f"the second pass begins with the first one's: {got[1]}", m)
+    end = build_view(run, NAMES)["progress"]
+    check(end["research"]["stage"] == "intervention" and end["research"]["facts"] == 1
+          and [s["query"] for s in end["research"]["searches"]] == ["first search intervention",
+                                                                    "second search intervention"],
+          f"at the end {end['research']}", m)
+    check(end["research_needed"] is False and end["governing_total"] == 5, f"the Host's {end}", m)
+
+
+async def case_37(m):
+    whole, at_host = called(0), Run("20260101T000002Z-aaaa")
+    at_host.host(outcome="answer_directly", direct_answer="yes")
+    at_host.emit("round_trip", "host", {"est_cost_usd": 0.1, "raw_file": "0001.json"})
+    at_host.end()
+    async with serving() as (server, client, root):
+        for run in (whole, at_host):
+            write(root, run, body=ENVELOPE)
+        # What a server before this change saved: no cast in its rows, and its version beside them.
+        old = [{"run_id": whole.run_id, "question": "an old row", "topology": None,
+                "status": "complete", "arm": None, "outcome": "proceed"}]
+        with_cast = [{**old[0], "cast": []}]
+        for label, rows in (("as it was saved", old), ("with a cast it never judged", with_cast)):
+            (root / server.INDEX_FILE).write_text(json.dumps(
+                {"version": 1, "listed": rows, "not_listed": [at_host.run_id]}))
+            server._listed.clear()
+            reply = await client.get("/view/runs")
+            check(reply.status_code == 200, f"an old index, {label}: {reply.status_code}", m)
+            got = {r["run_id"]: (r["question"], r["cast"]) for r in reply.json()["runs"]}
+            want = {whole.run_id: ("the question as asked", CAST),
+                    at_host.run_id: ("the question as asked", [])}
+            check(got == want, f"{label}: {got}", m)
+            saved = json.loads((root / server.INDEX_FILE).read_text())
+            check(saved["version"] > 1 and len(saved["listed"]) == 2, f"{label}: not rebuilt", m)
+        check((await client.get("/view/roster")).json() == (await client.get("/view/runs")).json()
+              ["roster"], "the roster alone differs from the list's", m)
+
+
+def case_38(m):
+    bios = dict(re.findall(r'^  (\w+): "(.*)",$', SCENES.read_text(encoding="utf-8").split(
+        "const BIO = {", 1)[1].split("};", 1)[0], re.M))
+    check(set(bios) == set(NAMES), f"not the roster: {set(bios) ^ set(NAMES)}", m)
+    check(all(b.strip() for b in bios.values()), "an empty bio", m)
+    serves = {"app.py", "scripts/view_probe.py", "scripts/ask_probe.py"}  # the route, and the probes
+    read = 0
+    for top in ("app.py", "choir", "core", "corpus_kit", "demo", "dossiers", "epistemic", "host",
+                "prompts", "research", "retrieval", "scripts"):
+        for path in [ROOT / top] if top.endswith(".py") else (ROOT / top).rglob("*"):
+            if not path.is_file() or path.suffix not in (".py", ".md", ".json", ".txt"):
+                continue
+            name, read = path.relative_to(ROOT).as_posix(), read + 1
+            if name in serves:
+                continue
+            source = path.read_text(encoding="utf-8", errors="ignore")
+            check("scenes.js" not in source, f"{name} names scenes.js", m)
+            check(not any(b in source for b in bios.values()), f"{name} holds a bio", m)
+    check(read > 100, f"only {read} files read", m)
+
+
+async def case_39(m):
+    source = SCENES.read_text(encoding="utf-8")
+    urls = [u for u in re.findall(r"(?:https?:)?//[\w.-]+\.\w+", source)]
+    check(not urls, f"scenes.js names {urls}", m)
+    check(not re.search(r"\b(fetch|XMLHttpRequest|import|WebSocket|sendBeacon)\b", source),
+          "scenes.js can ask for something", m)
+    async with serving() as (_, client, _root):
+        reply = await client.get("/view/scenes.js")
+        check(reply.status_code == 200 and reply.text == source, f"served: {reply.status_code}", m)
+        check("javascript" in reply.headers["content-type"], reply.headers["content-type"], m)
+
+
 def quotes(view):
     """Every stance, question and challenge in a view, with its turn."""
     for t in view["turns"]:
@@ -1213,6 +1430,13 @@ CASES = [
     ("30 a bad target has no line", case_30),
     ("31 a turn's stop waits for its own records", case_31),
     ("32 no line twice running, and no line changes later", case_32),
+    ("33 progress, event by event", case_33),
+    ("34 each search has its own results and sites", case_34),
+    ("35 research not needed, or failed", case_35),
+    ("36 a pass after the panel began replaces the earlier", case_36),
+    ("37 a listed run's cast; an old index is rebuilt", case_37),
+    ("38 the bios are the roster's, and display only", case_38),
+    ("39 the drawings are served, and reach nowhere", case_39),
 ]
 
 

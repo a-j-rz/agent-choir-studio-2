@@ -10,8 +10,8 @@ Stepping back is the same fold over fewer events, so the page can never show som
 happened. The page joins nothing: every join (a citation to its passage, a notice to its stance, an
 Oracle answer to its request) is made here.
 
-Every string in the view is a value from an event in the prefix, a roster name, or a code from
-CODES. No prose is written here (choir.veneer holds the scripted lines), and a field an earlier
+Every string in the view is a value from an event in the prefix, a roster name, a code from
+CODES, or (in `progress`) the hostname of an address the Researcher opened. No prose is written here (choir.veneer holds the scripted lines), and a field an earlier
 phase did not record is None.
 
 A place is where words sit in what a figure said: {"field", "index", "start", "end"}, the field one
@@ -28,6 +28,7 @@ import json
 import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from choir.detective import events_prefix
 from choir.ring import anchor_valid, normalise, said_fields
@@ -55,12 +56,16 @@ NOW_MARKS = {"host_bound": "triage", "host_score_bound": "scoring", "cast_corpus
              "figure_bound": "deliberating", "editor_bound": "editing",
              "detective_bound": "detecting"}
 NOW = ("waiting", "researching", *dict.fromkeys(NOW_MARKS.values()))
+RESEARCH_STAGES = ("pre_panel", "intervention")
+# How a research pass ends: its own verdict, or the Host's record that it never reached one.
+RESEARCH_ENDS = {"fact_pack": "done", "research_invalid": "failed", "researcher_failed": "failed",
+                 "intervention_failed": "failed"}
 STEP_KINDS = ("host", "arrives", "speaks", *STOPS)
 # What a figure says, as `said` and `citations` name it; a list's index goes beside it.
 FIELDS = ("position", "reasoning", "extrapolation", "insufficiency.looked_for",
           "insufficiency.not_found", "citations", "answer", "question", "challenges")
 CODES = frozenset(("running", *STATUS.values(), *FIGURE_STATES, *ORACLE_OUTCOMES, *EDITOR_STATES,
-                   *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS, *FIELDS, *NOW))
+                   *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS, *FIELDS, *NOW, *RESEARCH_STAGES))
 
 OPENING_TOOLS = ("open_passage", "open_context")
 SAID = ("contribution", "ring_turn")
@@ -110,7 +115,7 @@ def load_models(run_dir: Path) -> dict[str, Any] | None:
 def build_view(events: list[dict[str, Any]], names: dict[str, str]) -> dict[str, Any]:
     turns = _turns(events, names)
     run, pauses = _run(events), _pauses(events, names)
-    return {"run": run, "now": _now(events, run["status"], pauses),
+    return {"run": run, "now": _now(events, run["status"], pauses), "progress": _progress(events),
             "host": _host(events, names), "pauses": pauses,
             "facts": _facts(events), "cast": _cast(events, turns, names), "turns": turns,
             "rounds": _rounds(events), "checks": _checks(events), "editor": _editor(events),
@@ -255,6 +260,57 @@ def _now(events, status, pauses) -> str | None:
         if e["type"] in NOW_MARKS:
             return NOW_MARKS[e["type"]]
     return "triage"  # the first thing every run does
+
+
+def _progress(events) -> dict[str, Any]:
+    """How far the stage in `now` has got. The Host starting again (a clarify answer, a correction)
+    resets it; a research pass made after the panel began stands until another replaces it."""
+    start = max((i for i, e in enumerate(events) if e["type"] == "host_bound"), default=0)
+    since = events[start:]
+    triage = (_last(since, "host_triage") or {}).get("triage") or {}
+    outcome = triage.get("outcome")
+    return {"outcome": outcome,
+            # As host.triage decides it: only a question that goes ahead is researched.
+            "research_needed": None if outcome is None else outcome == "proceed" and any(
+                g.get("kind") == "needs_research" for g in triage.get("factual_gaps") or []),
+            "governing_total": (_last(since, "host_scoring") or {}).get("governing_total"),
+            "research": _research(events, start)}
+
+
+def _research(events, start) -> dict[str, Any] | None:
+    """The latest research pass: the searches sent, each with its own results and the sites opened
+    from it. A refused search, and why anything failed, are left out: they can carry text that was
+    never meant to be shown."""
+    begun = [i for i, e in enumerate(events) if e["type"] == "research_input"
+             and (i >= start or e["payload"].get("stage") == "intervention")]
+    if not begun:
+        return None
+    out = {"stage": events[begun[-1]]["payload"].get("stage") or "pre_panel", "state": "working",
+           "searches": [], "facts": None}
+    by_id: dict[str, dict[str, Any]] = {}  # query_id → its search: results and pages name theirs
+    for e in events[begun[-1]:]:
+        kind, p = e["type"], e["payload"]
+        if kind == "research_query":
+            by_id[p.get("query_id")] = {"query": p.get("query"), "results": None, "opened": []}
+            out["searches"].append(by_id[p.get("query_id")])
+        elif kind == "research_results" and p.get("query_id") in by_id:
+            by_id[p["query_id"]]["results"] = len(p.get("results") or [])
+        elif kind == "research_fetch" and p.get("query_id") in by_id:
+            by_id[p["query_id"]]["opened"].append({"host": _hostname(p.get("url")),
+                                                   "status": p.get("status")})
+        elif kind in RESEARCH_ENDS and out["state"] == "working":
+            out["state"] = RESEARCH_ENDS[kind]
+            if kind == "fact_pack":  # the ids choir_view lists: one per accepted claim
+                out["facts"] = sum(len(g.get("accepted") or [])
+                                   for g in (p.get("pack") or {}).get("gaps") or [])
+    return out
+
+
+def _hostname(url) -> str | None:
+    try:
+        return (urlsplit(url or "").hostname or "").removeprefix("www.") or None
+    except ValueError:
+        return None
 
 
 def _pauses(events, names) -> list[dict[str, Any]]:

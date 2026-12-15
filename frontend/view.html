@@ -20,7 +20,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow:hidden;overflow-wrap:anywhere}
 h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .v,blockquote,q{font-family:var(--serif)}.pre{white-space:pre-line}.small{font-size:13.5px;color:var(--soft)}[hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--s1);outline-offset:1px}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--s1);outline-offset:1px}svg:not(.scene,.scene *){width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .disc{overflow:hidden;flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:500 17px/1 var(--serif);background:var(--c,var(--wall));color:var(--bg)}
 .disc svg{display:block;width:100%;height:100%;stroke-width:0}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px;text-align:center;font-size:11.5px;line-height:1.25;overflow-wrap:normal}.gal .disc{width:100%;height:auto;margin-bottom:4px}
@@ -34,16 +34,15 @@ h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}b
 #side .disc{width:34px;height:34px;border-radius:9px;font-size:12px;color-scheme:dark;background:var(--c);color:#241618}#side .end{margin-left:auto}
 #side p{margin:8px 10px;font-size:13px;color:#d4aeb0}
 #side #askopen{background:#f6e6e4;color:#4a1520;font-weight:600;justify-content:center;margin-bottom:6px}#side #askopen:disabled{opacity:.5;cursor:default}
-#filter{width:calc(100% - 20px);margin:0 10px 6px;min-height:38px;border:1px solid #8a4a56;border-radius:8px;background:#3a0f18;color:#f6e6e4;padding:4px 10px}#filter::placeholder{color:#d4aeb0}
-#runs{max-height:46vh;overflow-y:auto}
+#side .one{min-height:38px}#side .one span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#side .one[aria-current=true]{background:#642230}#side #all{color:#f2c9c6;text-decoration:underline;text-underline-offset:3px}#side #all[aria-pressed=true]{color:#4a1520}
 
-#mid{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-#top{grid-row:1}#log,#down{grid-row:2;grid-column:1}#full{grid-row:2/4}.bar{grid-row:3}
+#mid{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+#top{grid-row:1}#relay{grid-row:2}#log,#down,#home,#lib{grid-row:3;grid-column:1}#full{grid-row:3/5}.bar{grid-row:4}
 #top{border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:12px 18px;align-items:center}#top h1{font:500 21px/1.22 var(--serif);text-wrap:pretty}#top>div:nth-of-type(1){flex:1}
 #menu{display:none;border:0;background:none;width:44px;height:44px}
 #tabs{display:flex;gap:2px}#tabs button{border:0;background:none;border-radius:8px;min-width:54px;min-height:48px;padding:4px 6px;display:grid;justify-items:center;font-size:13px;line-height:1.2;color:var(--soft)}#tabs button:hover{background:var(--tint)}#tabs button[aria-pressed=true]{background:var(--wall);color:var(--bg)}
 @media(max-width:1250px){#top{flex-wrap:wrap}#top>div:nth-of-type(1){flex:1 1 60%}}@media(max-width:760px){#menu{display:grid;place-items:center}#top{padding:8px 12px}#top h1{font-size:18px}#top>div:nth-of-type(1){flex-basis:calc(100% - 70px)}#tabs button{min-width:48px}}
-#log{overflow-y:auto;padding:16px 22px 26px;overscroll-behavior:contain}#log>*{max-width:860px;margin-inline:auto}@media(max-width:760px){#log{padding-inline:12px}}
+#log{overflow-y:auto;padding:16px 22px 26px;overscroll-behavior:contain}#chat>*{max-width:860px;margin-inline:auto}@media(max-width:760px){#log{padding-inline:12px}}
 .msg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;padding:10px 8px;border-radius:10px;scroll-margin:20px}.msg>div>b{color:var(--c)}.msg .v{font-size:18px;line-height:1.42}
 .lab{font-size:14px;color:var(--soft);margin-block:6px 2px}.lab b{font-weight:600;color:var(--c,var(--ink))}
 .ref{border:1px solid var(--line);background:var(--tint);border-radius:8px;padding:7px 12px;margin:3px 0 9px;font-size:14px;line-height:1.4}.ref q{font-size:15.5px}button.ref{display:block;width:100%;text-align:left;color:inherit}button.ref:hover{border-color:var(--c)}
@@ -62,16 +61,43 @@ h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}b
 .dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c,var(--wall));margin-right:4px}body:is(.play,.live) .dots i{animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s!important}.dots i:nth-child(3){animation-delay:.4s!important}@keyframes b{to{translate:0 -5px;opacity:.4}}
 .go,.quiet{min-height:44px;border:0;border-radius:8px;padding:0 16px;font-weight:500;background:var(--wall);color:var(--bg)}.quiet{background:var(--tint);color:var(--ink);border:1px solid var(--line)}.go:disabled,.quiet:disabled{opacity:.4;cursor:default}
 textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 12px;font:17px/1.4 var(--serif)}
-#askbar,#livebar{margin:8px 20px 16px;border:1.5px solid var(--wall);border-radius:12px;padding:12px;display:grid;gap:8px}.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.line .small{flex:1 1 200px}#livebar .line b{color:var(--flag)}#livebar .line span{flex:1}
-@media(max-width:760px){#askbar,#livebar{margin:0 10px 10px}}
+#livebar{margin:8px 20px 16px;border:1.5px solid var(--wall);border-radius:12px;padding:12px;display:grid;gap:8px}.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.line .small{flex:1 1 200px}#livebar .line b{color:var(--flag)}#livebar .line span{flex:1}
+@media(max-width:760px){#livebar{margin:0 10px 10px}}
 #down{align-self:end;justify-self:center;margin-bottom:10px;z-index:2;border:0;border-radius:20px;min-height:40px;padding:0 18px;background:var(--wall);color:var(--bg);font-weight:500;box-shadow:0 2px 12px #0005}
-#app.asking{grid-template-columns:248px minmax(0,1fr)}#app.asking :is(#pane,#tabs,#rooms){display:none}@media(max-width:1100px){#app.asking{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:760px){#app.asking{grid-template-columns:minmax(0,1fr)}}
+#app.alone{grid-template-columns:248px minmax(0,1fr)}#app.alone :is(#pane,#tabs,#rooms,#key,#top>div){display:none!important}#app.alone #top{display:none}@media(max-width:1100px){#app.alone{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:760px){#app.alone{grid-template-columns:minmax(0,1fr)}#app.alone #top{display:flex;border:0;padding:6px 12px 0}}
+/* The first screen, and all past runs */
+#home{overflow-y:auto}#home>div{min-height:100%;display:grid;place-content:center;justify-items:center;gap:22px;padding:30px 20px;grid-template-columns:minmax(0,780px)}#home h1,#lib h1{font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance}#home h1{font-size:clamp(32px,4.6vw,50px);text-align:center}
+.box{width:100%;border:2px solid var(--wall);border-radius:16px;padding:14px 16px;display:grid;gap:8px}.box:focus-within{outline:3px solid var(--s1);outline-offset:2px}.box textarea{border:0;padding:0;resize:none;outline:0;font-size:21px;min-height:92px}.box .go{min-width:88px;font-weight:600}#askstat{width:100%;min-height:22px;text-align:center}#askstat ul{text-align:left;padding-left:20px}#askstat .quiet{margin-top:8px}
+.wait{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;width:100%}.wait .disc{width:100%;height:auto;transition:scale .15s}.wait .disc:is(:hover,:focus-visible){scale:1.12}@media(max-width:760px){.wait{grid-template-columns:repeat(8,minmax(0,1fr))}}
+#lib{overflow-y:auto}#lib>div{max-width:1080px;margin:0 auto;padding:30px 24px}#lib header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px}#lib h1{font-size:34px}#find{border:1px solid var(--line);border-radius:9px;background:var(--bg);min-height:44px;padding:0 14px;width:260px}
+.group{border-top:1px solid var(--line)}.ask1{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px 64px;gap:20px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:13px 10px}.ask1:hover{background:var(--tint)}.ask1 b{font:500 18px/1.3 var(--serif)}.few{display:flex;padding-left:7px}.few .disc{width:36px;height:36px;margin-left:-7px;border:2px solid var(--bg);border-radius:11px}
+.sub{padding:0 10px 12px 26px}.sub button{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:14px;width:100%;min-height:40px;border:0;background:var(--tint);text-align:left;padding:9px 14px;margin-top:3px;border-radius:7px}.sub button:hover{background:var(--line)}#more{margin-top:16px}
+@media(max-width:760px){.ask1{grid-template-columns:minmax(0,1fr) auto}.ask1 .small:nth-of-type(n+2){grid-row:2}.ask1 .small:last-child{justify-self:end}#lib header{display:block}#find{width:100%;margin-top:12px}.sub{padding-left:10px}.sub button{grid-template-columns:minmax(0,1fr) auto}.sub button span:nth-child(2):empty{display:none}}
+/* A figure's one line, beside whatever portrait is pointed at */
+#bio{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:10px 14px;border-radius:10px;width:max-content;max-width:min(250px,calc(100vw - 12px))}#bio b{display:block;font:500 18px/1.25 var(--serif);margin-bottom:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The relay: who has the work */
+#relay{--in:24px;position:relative;margin:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:16px 24px 30px;border-bottom:1px solid var(--line);background:var(--tint)}#relay::before{content:"";position:absolute;bottom:13px;left:calc(24px + (100% - 48px)/10);right:calc(24px + (100% - 48px)/10);border-top:3px solid var(--line)}
+.seat{position:relative;display:grid;justify-items:center;align-content:start;gap:9px;font-size:13.5px;color:var(--soft);text-align:center;line-height:1.25}.seat .disc{width:44px;height:44px;border-radius:11px;filter:grayscale(1);opacity:.45;transition:.5s;background:var(--bg)}.seat.done .disc{filter:none;opacity:1}.seat.on{color:var(--ink);font-weight:600}.seat.on .disc{filter:none;opacity:1}.seat.on>.disc{scale:1.18;box-shadow:0 0 0 3px var(--tint),0 0 0 6px var(--wall)}.seat .halo{display:none}.seat.on .halo{display:block;position:absolute;top:-4px;width:52px;height:52px;border-radius:15px;border:3px solid var(--wall);animation:halo 1.8s infinite}@keyframes halo{to{scale:1.7;opacity:0}}
+.four2{display:flex;flex-wrap:wrap;justify-content:center;min-height:44px;align-content:center}.four2 .disc{width:30px;height:30px;border-radius:8px;margin:1px}.four2 .dash{border:2px dashed var(--soft)}.seat.on .four2 .disc:not(.lit){filter:grayscale(.6);opacity:.5}.seat.on .four2 .lit{box-shadow:0 0 0 2px var(--tint),0 0 0 4px var(--wall);z-index:1}
+.visit{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 5px}.seat .visit .disc{width:20px;height:20px;border-radius:6px;filter:none;opacity:1}
+#baton{position:absolute;bottom:6px;width:17px;height:17px;border-radius:50%;background:var(--flag);transition:left 1s cubic-bezier(.6,0,.3,1);translate:-50% 0;box-shadow:0 0 0 4px var(--tint)}
+@media(max-width:760px){#relay{--in:6px;padding-inline:6px}#relay::before{left:calc(6px + (100% - 12px)/10);right:calc(6px + (100% - 12px)/10)}.seat{font-size:12px}.four2{width:48px}.four2 .disc{width:21px;height:21px;border-radius:6px}}
+/* Who is working now, at the end of the chat; alone, it takes the middle */
+#log.bare{display:grid;align-content:center}#stage{max-width:860px;margin:14px auto 0;width:100%}#card24{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:300px}#pic{min-height:240px;position:relative}#pic>svg{position:absolute;inset:0}
+#words{padding:24px 28px;display:grid;align-content:center;gap:11px}#words h2{font:500 27px/1.15 var(--serif);text-wrap:balance}#words ul{list-style:none;padding:0}#words li{display:flex;gap:10px;align-items:baseline;padding:4px 0}#words li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--wall)}#words li.ok::before{background:var(--wall)}#words li.now{font-weight:600}#words li.now::before{border-top-color:transparent;animation:turn .9s linear infinite}@keyframes turn{to{rotate:1turn}}
+.hit{border-left:3px solid var(--s2);padding:3px 0 3px 12px;font-size:14px}.hit b{display:block;font-weight:600}#words .big{font:500 25px/1.25 var(--serif)}#caption{font:italic 17px/1.4 var(--serif);color:var(--soft);text-align:center;margin-top:12px;min-height:24px}
+.grid24{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:18px;background:var(--side);align-content:center}.grid24 .disc{width:100%;height:auto;aspect-ratio:1;opacity:.32;transition:.35s}.grid24 .lit{opacity:1;scale:1.1}
+@media(max-width:760px){#words{padding:18px}#words h2{font-size:23px}}@media(max-width:560px){#card24{grid-template-columns:minmax(0,1fr)}#pic{min-height:230px}.grid24{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.verdict{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center}.verdict>svg{border-radius:12px;height:auto}.verdict h3{margin:0;font:500 21px/1.2 var(--serif)}@media(max-width:620px){.verdict{grid-template-columns:minmax(0,1fr)}.verdict>svg{max-width:240px}}
+/* The drawings' ink is drawn by its animation: still, it is whole */
+@media(prefers-reduced-motion:reduce){.scene .ink path{stroke-dashoffset:0!important}}
 .card{border:1.5px solid var(--wall);border-radius:12px;padding:14px;margin-block:10px}.card fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}#change{display:grid;gap:10px}.card .v{font-size:21px!important}.card h3{font-size:16px;margin:0}.four{display:flex;flex-wrap:wrap;gap:10px 18px}.four span:not(.disc){display:flex;align-items:center;gap:8px}.four .disc{width:40px;height:40px;border-radius:9px}
 #ctl{margin:8px 20px 16px;border:1.5px solid var(--wall);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px 12px}#ctl button,#ctl select{min-height:44px;border:0;border-radius:8px;background:var(--tint);padding:0 14px;font-weight:500}#ctl #play{background:var(--wall);color:var(--bg);min-width:84px}#ctl button:disabled{opacity:.4}#ctl label{flex:1}#step{display:block;width:100%;accent-color:var(--wall);height:24px;margin:0}
 @media(max-width:760px){#ctl{margin:0 10px 10px;flex-wrap:wrap}#ctl label{flex:1 0 100%;order:-1}#ctl select{margin-left:auto}}@media(max-width:480px){#ctl button,#ctl select{padding:0 10px}#ctl #play{min-width:64px}#ctl select{width:104px}}
 
 #full{display:none;grid-template-rows:auto minmax(0,1fr) auto}#full>p{padding:8px 20px}#full iframe{width:100%;height:100%;border:0;border-block:1px solid var(--line)}#full button,#inspect{min-height:44px;border:0;border-radius:8px;background:var(--wall);color:var(--bg);padding:0 16px;font-weight:500}#full>button{margin:10px 20px 14px;justify-self:start}#inspect{width:100%}
-#app.full{grid-template-columns:248px minmax(0,1fr)}#app.full #full{display:grid}#app.full :is(#pane,#log,#ctl,#tabs){display:none}
+#app.full{grid-template-columns:248px minmax(0,1fr)}#app.full #full{display:grid}#app.full :is(#pane,#log,#ctl,#tabs,#relay){display:none}
 @media(max-width:1100px){#app.full{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:760px){#app.full{grid-template-columns:minmax(0,1fr)}}
 .badge{font-size:12px;border:1px solid var(--flag);color:var(--flag);border-radius:9px;padding:0 6px}
 #pane{border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:16px 20px 40px}#pane>header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#pane h2{font:500 23px/1.2 var(--serif)}#close{border:0;background:none;width:44px;height:44px;margin-right:-10px}
@@ -84,16 +110,18 @@ summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">
-<nav id="side" aria-label="Runs and rooms"><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Runs</h2><input id="filter" type="search" placeholder="Filter runs" aria-label="Filter runs by question"><div id="runs"><p>Loading the list of runs. The first time takes a few minutes.</p></div><div id="rooms"></div><p>Italic lines are scripted by code. Upright text is the model’s.</p></nav>
+<nav id="side" aria-label="Runs and rooms"><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s.</p></nav>
 <main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Deliberation view</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
+<ol id="relay" aria-label="Who is working" hidden></ol>
+<section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><div class="line"><p class="small">A few minutes, a few cents. Closing the tab stops it.</p><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="The twenty-four. Arrow keys move between them." data-rove></div></div></section>
+<section id="lib" aria-label="Past runs" hidden><div><header><h1>Past runs</h1><input id="find" type="search" placeholder="Search questions" aria-label="Search questions"></header><div id="groups"></div><button id="more" class="quiet" hidden>Show more</button></div></section>
 <section id="full" aria-label="The full inspection"><p class="small">The whole run</p><div id="frame"></div><button id="back">Back to the chat</button></section>
-<div id="log" tabindex="0" aria-label="The deliberation"></div>
+<div id="log" tabindex="0" aria-label="The deliberation"><div id="chat"></div><div id="stage" hidden><div id="card24"><div id="pic" aria-hidden="true"></div><div id="words"></div></div><p id="caption" aria-live="polite"></p></div></div>
 <button id="down" hidden>New messages</button>
-<div id="askbar" class="bar" hidden><label for="question">Your question</label><textarea id="question" rows="3" maxlength="4000"></textarea><div class="line"><button id="send" class="go" disabled>Ask</button><p class="small">A run takes a few minutes and costs a few cents. Closing this tab stops it.</p></div><div id="askstat" class="small" role="status"></div></div>
 <div id="livebar" class="bar" hidden><div class="line" id="going"><b>Live</b><span class="small" id="clock"></span><button id="halt" class="quiet">Stop</button></div><div class="line" id="sure" hidden><p class="small">Stop this run? What has been said is kept.</p><button id="halted" class="go">Stop it</button><button id="unhalt" class="quiet">Keep going</button></div></div>
 <div id="ctl" class="bar"><button id="play" disabled>Play</button><button id="prev" disabled>Back</button><button id="next" disabled>Next</button><label><span class="small" id="lab"></span><input type="range" id="step" min="0" max="0" disabled aria-label="Position in the run"></label><select id="pace" aria-label="Pace"><option value="1">Reading pace</option><option value="2.5" selected>Quick</option><option value="6">Very quick</option></select></div></main>
-<aside id="pane" aria-label="Details"></aside></div>
-<script src="/view/avatars.js"></script>
+<aside id="pane" aria-label="Details"></aside></div><div id="bio" aria-hidden="true" hidden></div>
+<script src="/view/avatars.js"></script><script src="/view/scenes.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i);
@@ -121,13 +149,13 @@ const ICON = {answer: '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>', route: '<pat
 const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
 // ---- What the page holds: the list, the run's stops, and the one view the server last returned.
-let RUNS = null, ROSTER = [];  // null until the list arrives
+let RUNS = null, ROSTER = [];  // RUNS is null until the list arrives
 let run = null, loading = false, steps = [], k = 0, V = null, S = null, models = null, shown = null;  // S: the script, line for line beside V
 let room = null, tab = innerWidth <= 1100 ? null : 'route', sel = null;
 let asked = 0;          // the latest request: a reply to an earlier one is discarded
 let playing = false, timer = 0;
 let found = null;       // the quoted words last jumped to: {key, place}
-let asking = false;     // the question box is open
+let screen = null;      // 'home' the question box, 'lib' all past runs, 'run' one run
 let live = null;        // the run asked from this page, while its stream is open
 const gone = {};        // run id → 'stopped' or 'lost', when its stream ended without a last event
 let full = null;        // the full inspection is open: the scroll positions to come back to
@@ -137,7 +165,10 @@ const person = f => V.cast.find(c => c.figure_id === f);
 const short = f => S.cast[f]?.short ?? String(f ?? '');
 const col = f => { const i = V.cast.findIndex(c => c.figure_id === f); return i < 0 ? '' : `--c:var(--s${i % 4})`; };
 const initials = name => name.split(' ').map(w => w[0]).filter((_, i, a) => !i || i === a.length - 1).join('');
-const disc = (f, name) => `<span class="disc" style="${col(f)}" aria-hidden="true">${AV.person(f) || h(initials(String(name ?? f)))}</span>`;
+const fullName = f => ROSTER.find(x => x.figure_id === f)?.name ?? V?.cast.find(c => c.figure_id === f)?.name ?? '';
+// A portrait. Its name is written beside it, so it is hidden from screen readers; alone, it says who it is.
+const face = (f, name, {style = '', alone = false, cls = '', tab = null} = {}) => `<span class="disc${cls}" data-who="${h(f)}" style="${style}" ${alone ? `role="img" aria-label="${h(`${name || fullName(f)}. ${BIO[f] ?? ''}`)}"` : 'aria-hidden="true"'}${tab == null ? '' : ` tabindex="${tab}"`}>${AV.person(f) || h(initials(String(name || f)))}</span>`;
+const disc = (f, name) => face(f, name, {style: col(f)});
 const bot = r => `<span class="disc" aria-hidden="true">${AV.role(r)}</span>`;
 const who = (f, name) => `<div class="who">${disc(f, name)}<b>${h(name)}</b></div>`;
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
@@ -238,7 +269,7 @@ function pauseCard(p) {  // a question to the asker: open, a card to answer; ans
   else if (p.kind === 'view') body = `<p class="v pre">${h(p.asked)}</p>${box('Your view', 'Share', '<button class="quiet" data-reply="skip">Skip</button>')}<p class="small">No figure, and no one else in the run, is shown this. It is kept in the trace.</p>`;
   else {
     const q = p.proposal, open = drafts.correction !== '';
-    body = `<h3>Is this the question you meant?</h3><p class="v pre">${h(q.canonical_question)}</p><p class="small">What would count as an answer: ${h(q.answer_criterion)}</p><p>${word(Object.fromEntries(EXITS), q.topology)}</p><div class="four">${q.cast.map((c, i) => `<span><span class="disc" style="--c:var(--s${i % 4})" aria-hidden="true">${AV.person(c.figure_id) || h(initials(c.name))}</span>${h(c.name)}</span>`).join('')}</div>`
+    body = `<h3>Is this the question you meant?</h3><p class="v pre">${h(q.canonical_question)}</p><p class="small">What would count as an answer: ${h(q.answer_criterion)}</p><p>${word(Object.fromEntries(EXITS), q.topology)}</p><div class="four">${q.cast.map((c, i) => `<span>${face(c.figure_id, c.name, {style: `--c:var(--s${i % 4})`})}${h(c.name)}</span>`).join('')}</div>`
       + `<div class="line"><button class="go" data-reply="accept">Yes, go ahead</button><button class="quiet" id="notquite" aria-expanded="${open}" aria-controls="change">Not quite</button></div><div id="change"${open ? '' : ' hidden'}>${box('What should change?', 'Send')}</div><p class="small">You can correct the question once. The Host chooses who speaks and how.</p>`;
   }
   return `<article class="msg card" id="card" tabindex="-1" aria-label="The Host asks you">${bot('H')}<div><b>Host</b><fieldset>${body}</fieldset><p class="small" id="left"></p><p class="flag" id="cardsays" role="status"></p></div></article>`;
@@ -272,17 +303,105 @@ function chat() {
     }
   }
   const E = V.editor, A = E.synthesis;
-  if (E.state !== 'waiting') o += day('The answer') + say(S.editor);
+  if (E.state !== 'waiting') o += day('The answer') + (watching() && E.state === 'working' ? '' : say(S.editor));  // then it is the card's caption
   if (E.state === 'answered') o += card('E', 'Editor', ` <span class="small">${word(DISP, A.disposition)}</span><p class="v pre">${h(A.answer)}</p><div class="acts"><button data-tab="answer">What would change it</button></div>`, isNew('editor_synthesis'));
   if (E.state === 'invalid') o += card('E', 'Editor', '<p class="flag">Output invalid: no answer</p>', isNew('editor_invalid'));
-  if (E.state === 'working') o += card('E', 'Editor', over() ? '<p class="flag">Unfinished when the run ended</p>' : `<p class="small">${dots}Working</p>`);
-  if (V.detective) o += card('D', 'Detective', detective() + '<div class="acts"><button data-tab="report">Open the report</button></div>', isNew('detective_report', 'detective_skipped'));
-  if (watching() && S.now) o += say(S.now);
+  if (E.state === 'working' && !watching()) o += card('E', 'Editor', over() ? '<p class="flag">Unfinished when the run ended</p>' : `<p class="small">${dots}Working</p>`);
+  if (V.detective) o += card('D', 'Detective', verdict(), isNew('detective_report', 'detective_skipped'));
   if (over()) o += nar(gone[run] === 'lost' ? 'The connection was lost, so the run was stopped.' : `<b>${ENDED[V.run.status] ?? ENDED.aborted}</b>`);
-  return o || nar('Nothing in the trace to draw yet');
+  return o || (watching() ? '' : nar('Nothing in the trace to draw yet'));
 }
 const tally = n => n == null ? 'not assessed' : h(n);
 const detective = () => V.detective.skipped != null ? `<p>Skipped: ${h(V.detective.skipped)}</p>` : `<p>Hard findings: ${tally(V.detective.hard)} · Soft findings: ${tally(V.detective.soft)}</p>`;
+
+const glass = {};  // one drawing per verdict, so the same message is the same markup and goes on playing
+const size = () => ({rows: Math.max(1, ...V.turns.map(t => t.round ?? 1)), cols: V.cast.length || 1});
+function verdict() {  // the Detective's message: what it found, and where only when the trace says where
+  const D = V.detective, report = '<div class="acts"><button data-tab="report">Open the report</button></div>';
+  if (D.skipped != null) return detective() + report;
+  const terms = V.turns.flatMap(t => t.unbridged.map(u => [t, u])), {rows, cols} = size();
+  const at = terms.length ? {row: (terms[0][0].round ?? 1) - 1, col: Math.max(0, V.cast.findIndex(c => c.figure_id === terms[0][0].figure_id))} : null;
+  const picture = glass[`${run}/${rows}/${cols}/${JSON.stringify(at)}`] ??= SC.detective({rows, cols, at});
+  const says = terms.length ? `<h3 class="flag">“${h(terms[0][1].surface)}”</h3><p>${h(short(terms[0][0].figure_id))} used a modern term that nothing supplied carries.${terms.length > 1 ? ` ${terms.length - 1} more like it.` : ''}</p>` : D.hard > 0 || D.soft > 0 ? '' : '<h3>Nothing found.</h3>';
+  return `<div class="verdict">${picture}<div>${says}${detective()}${report}</div></div>`;
+}
+
+// ---- The card of who is working: its picture changes only with the stage, its words when they do
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const facts = R => R.facts ? count(R.facts, 'fact') : 'no facts';
+const list2 = rows => `<ul>${rows.map(([text, state]) => `<li class="${state}">${text}</li>`).join('')}</ul>`;
+function hostList() {  // what the Host has done, each tick from the trace
+  const P = V.progress, R = P.research;
+  return (R?.state === 'done' && R.stage === 'pre_panel' ? `<p>The Researcher found ${facts(R)}.</p>` : '')
+    + list2([['Reading the question', P.outcome != null ? 'ok' : V.now === 'triage' ? 'now' : ''], [`Weighing how hard it is${P.governing_total == null ? '' : `: ${h(P.governing_total)} of 10`}`, P.governing_total != null ? 'ok' : V.now === 'scoring' ? 'now' : '']]);
+}
+const all24 = () => `<div class="grid24">${AV.ids.map(f => face(f, fullName(f))).join('')}</div>`;
+const WORK = {
+  triage: () => ({key: 'host', picture: SC.host, words: `<h2>The Host is thinking</h2>${hostList()}`}),
+  scoring: () => WORK.triage(),
+  casting: () => ({key: 'all24', picture: all24, words: `<h2>The Host is choosing four</h2>${hostList()}`}),
+  gathering: () => ({key: 'all24', picture: all24, lit: V.cast.map(c => c.figure_id), words: `<h2>The four are on their way</h2><p>${h(list(V.cast.map(c => c.name)))}</p>`}),
+  researching() {
+    const site = o => `<br>${o.status === 'ok' ? 'Opened' : 'Could not open'} ${h(o.host ?? 'a page')}`;
+    return {key: 'researcher', picture: SC.researcher, words: `<h2>The Researcher is searching the web</h2><p class="small">Using Exa</p>${(V.progress.research?.searches ?? []).map(q => `<div class="hit"><b>“${h(q.query)}”</b>${q.results == null ? '' : count(q.results, 'result')}${q.opened.map(site).join('')}</div>`).join('')}`};
+  },
+  deliberating() {
+    const w = waiting(); if (!w.length) return null;
+    const [t, q] = w.at(-1), name = h(short(t.figure_id));
+    return {key: `oracle/${t.figure_id}`, picture: () => SC.oracle(t.figure_id), caption: S.asks, words: `<h2>${name} asks the Oracle</h2><p class="small">What is meant by</p><p class="big">“${h(q.concept)}”</p><p class="small">Only ${name} will see the answer.</p>${w.length > 1 ? `<p class="small">${w.length === 2 ? 'and one more' : `and ${w.length - 1} more`}</p>` : ''}`};
+  },
+  editing() {
+    const said = V.turns.filter(t => t.said), by = new Set(said.map(t => t.figure_id));
+    return {key: 'editor', picture: SC.editor, caption: S.editor, words: `<h2>The Editor is writing</h2><p>Weighing ${count(said.length, 'turn')} from ${count(by.size, 'figure')} into one answer.</p>`};
+  },
+  detecting: () => ({key: 'detective', picture: () => SC.detective(size()), words: '<h2>The Detective is inspecting the run</h2><p>Every turn, every citation and the answer itself.</p>'}),
+};
+const waiting = () => V.turns.flatMap(t => t.private.oracle.filter(q => q.outcome === 'waiting').map(q => [t, q])).sort((a, b) => a[1].seq - b[1].seq);
+let pictured = null, passing = 0;
+function stage() {
+  const w = V && watching() && !room && !over() ? WORK[V.now]?.() : null, box = $('stage');
+  box.hidden = !w;
+  $('log').classList.toggle('bare', Boolean(w) && !$('chat').firstElementChild);
+  if (w?.key !== pictured) {
+    clearInterval(passing); passing = 0; pictured = w?.key ?? null;
+    $('pic').innerHTML = w ? w.picture() : '';
+  }
+  if (!w) return redraw($('caption'), '');
+  patch($('words'), w.words);
+  redraw($('caption'), (w.caption ?? S.now)?.parts.map(p => h(p.text ?? p.name)).join('') ?? '');
+  if (w.key !== 'all24') return;
+  const faces = [...$('pic').querySelectorAll('.disc')], light = on => faces.forEach((f, i) => f.classList.toggle('lit', on(f.dataset.who, i)));
+  if (w.lit) { clearInterval(passing); passing = 0; light(f => w.lit.includes(f)); }
+  else if (!passing && !still.matches) {  // lights in passing: somebody is being chosen, not who
+    let n = 0; const pass = () => { n++; light((_, i) => [0, 1, 2].some(j => (n * 7 + j * 5) % 24 === i)); };
+    pass(); passing = setInterval(pass, 330);
+  } else if (!passing) light(() => false);
+}
+
+// ---- The relay: shown while a live run is watched and while a finished one plays
+const SEATS = [['H', 'Host'], ['R', 'Researcher'], [null, 'The four'], ['E', 'Editor'], ['D', 'Detective']];
+const ON = {triage: 0, scoring: 0, casting: 0, gathering: 0, waiting: 0, researching: 1, deliberating: 2, editing: 3, detecting: 4};
+$('relay').innerHTML = SEATS.map(([r, n]) => `<li class="seat">${r ? `<i class="halo"></i>${bot(r)}` : '<span class="four2" role="group" aria-label="The four. Arrow keys move between them." data-rove></span>'}<span class="says"></span></li>`).join('') + '<li id="baton" aria-hidden="true"></li>';
+function relay() {
+  const box = $('relay'), was = box.hidden;
+  box.hidden = !(V && screen === 'run' && (watching() || playing));
+  if (box.hidden) return;
+  const on = ON[V.now] ?? null, P = V.progress, R = P.research, E = V.editor.state, D = V.detective;
+  const spoke = V.turns.some(t => t.said), later = E !== 'waiting' || D !== null && D.skipped == null;
+  const done = [Boolean(V.host || P.outcome != null && on !== 0), R?.state === 'done', V.turns.length > 0 && (later || over() && spoke), E === 'answered', D !== null && D.skipped == null];
+  const failed = [false, R?.state === 'failed', false, E === 'invalid', false];
+  const asks = waiting().at(-1)?.[0].figure_id;
+  [...box.querySelectorAll('.seat')].forEach((el, i) => {
+    const state = i === on ? 'on' : done[i] ? 'done' : '';
+    el.className = `seat ${state}`;
+    const note = i === 0 && V.now === 'waiting' ? 'Waiting for you' : i === 1 && i !== on && !R && P.research_needed === false ? 'Not needed' : i !== on && failed[i] ? 'Failed' : '';
+    redraw(el.querySelector('.says'), i === 2 && asks ? `<span class="visit">${face(asks, short(asks))}<span class="disc" aria-hidden="true">${AV.role('O')}</span>At the Oracle</span>` : `${SEATS[i][1]}${note ? `<br>${note}` : ''}<span class="vh">${state === 'on' && V.now !== 'waiting' ? ', working' : state === 'done' ? ', done' : ''}</span>`);
+  });
+  redraw(box.querySelector('.four2'), V.cast.length ? V.cast.map((c, i) => face(c.figure_id, c.name, {style: col(c.figure_id), alone: true, cls: c.state === 'working' ? ' lit' : '', tab: i ? -1 : 0})).join('') : '<span class="disc dash"></span>'.repeat(4));
+  const rest = [0, 1, 2, 3, 4].filter(i => done[i] || failed[i]).at(-1) ?? 0, at = on ?? rest;
+  const move = () => { $('baton').style.left = `calc(var(--in) + (100% - 2*var(--in))*${(at * 2 + 1) / 10})`; };
+  if (was) { $('baton').style.transition = 'none'; move(); $('baton').offsetWidth; $('baton').style.transition = ''; } else move();
+}
 
 // ---- The right pane
 const pend = () => over() ? '<p>None in this run.</p>' : '<p>Not yet.</p>';
@@ -317,8 +436,8 @@ const PANE = {
     return chosen + (H?.panel_tension ? `<h3>Tension the Host expected</h3><p>${h(H.panel_tension)}</p>` : '')
       + (H?.near_misses.length ? `<h3>Nearly chosen</h3>${H.near_misses.map(n => `<p><b>${h(n.name)}.</b> ${h(n.reason)}</p>`).join('')}` : '')
       + `<h3>The other seats</h3><div class="gal">${[['H', 'Host'], ['R', 'Researcher'], ['O', 'Oracle'], ['E', 'Editor'], ['D', 'Detective']].map(([r, n]) => `<div>${bot(r)}${n}</div>`).join('')}</div>`
-      + (ROSTER.length ? `<h3>All twenty-four</h3><div class="gal">${ROSTER.map((f, i) => `<div style="--c:var(--s${i % 4})"><span class="disc" aria-hidden="true">${AV.person(f.figure_id) || h(initials(f.name))}</span>${h(f.name)}</div>`).join('')}</div>` : '')
-      + '<p class="small">Drawn by code. The likenesses, and the pictures they chose, are invented.</p>';
+      + (ROSTER.length ? `<h3>All twenty-four</h3><div class="gal">${ROSTER.map((f, i) => `<div>${face(f.figure_id, f.name, {style: `--c:var(--s${i % 4})`})}${h(f.name)}</div>`).join('')}</div>` : '')
+      + '<p class="small">Drawn by code. The likenesses, and the pictures they chose, are invented. So are the bios: written by hand, not drawn from their texts.</p>';
   },
   texts() {
     const F = V.facts, fact = (title, text, ids) => `<h3>${title}</h3><blockquote>${h(text)}</blockquote><p class="small">Facts: ${h(ids.join(', ')) || 'none'}</p>`;
@@ -362,6 +481,22 @@ function redraw(el, html) {  // only when it changed, and the focus stays on the
   if (a && a !== el) [...el.querySelectorAll(a.tagName)].find(same)?.focus({preventScroll: true});
   return true;
 }
+const plain = html => html.replace(/ new(?=")/, '').replace(/;animation-delay:-\d+ms/, '');  // a message is the same one after its entrance
+function patch(el, html) {  // a list of blocks: only those that changed are replaced, so a picture in another goes on playing
+  if (el.drawn === html) return false;
+  el.drawn = html;
+  const t = document.createElement('template'); t.innerHTML = html;
+  const next = [...t.content.children], old = [...el.children];
+  const a = el.contains(document.activeElement) ? document.activeElement : null;
+  const same = b => b.id === a.id && JSON.stringify(b.dataset) === JSON.stringify(a.dataset);
+  next.forEach((n, i) => {
+    n.source = plain(n.outerHTML);
+    if (!old[i]) el.append(n); else if (old[i].source !== n.source) old[i].replaceWith(n);
+  });
+  old.slice(next.length).forEach(x => x.remove());
+  if (a && !a.isConnected) [...el.querySelectorAll(a.tagName)].find(same)?.focus({preventScroll: true});
+  return true;
+}
 function pane() {
   if (V && tab === 'turn' && !V.turns.some(t => keyOf(t) === sel)) tab = 'answer';
   const P = $('pane'), same = P.dataset.tab === `${tab}/${sel}`, at = P.scrollTop;
@@ -377,12 +512,31 @@ function pane() {
 
 // ---- The left: runs, then rooms
 const when = id => `${id.slice(0, 4)}-${id.slice(4, 6)}-${id.slice(6, 8)} ${id.slice(9, 11)}:${id.slice(11, 13)} UTC`;
+const arm = a => a === 'D0' ? 'Without dossiers' : a === 'adopted' || a === 'D1' ? 'With dossiers' : '';
+const TOPOLOGY = {token_ring: 'The chat', hub_and_spoke: 'Four private rooms'};
+function grouped() {  // the runs by identical question, newest first; null gathers those with none
+  const by = new Map();
+  (RUNS ?? []).forEach(r => { const q = r.question?.trim() || null; if (!by.has(q)) by.set(q, []); by.get(q).push(r); });
+  return [...by.entries()];
+}
 function runList() {
   side();
-  if (!RUNS) return;
-  const f = $('filter').value.trim().toLowerCase(), hit = RUNS.filter(r => `${r.question ?? ''} ${r.run_id} ${r.arm ?? ''}`.toLowerCase().includes(f));
-  $('runs').innerHTML = hit.slice(0, 30).map(r => `<button data-run="${h(r.run_id)}" aria-pressed="${r.run_id === run}"><span>${h(r.question ?? 'No question recorded')}<small>${[r.arm && `Arm ${h(r.arm)}`, when(h(r.run_id)), r.status !== 'complete' && h(r.status)].filter(Boolean).join(' · ')}</small></span></button>`).join('')
-    + `<p>${hit.length > 30 ? `Newest 30 of ${hit.length}` : hit.length ? count(hit.length, 'run') : 'No runs match'}</p>`;
+  $('all').setAttribute('aria-pressed', screen === 'lib');
+  if (RUNS) redraw($('recent'), grouped().filter(([q]) => q !== null).slice(0, 5).map(([q, rs]) => `<button class="one" data-run="${h(rs[0].run_id)}" title="${h(q)}" aria-current="${screen === 'run' && rs.some(r => r.run_id === run)}"><span>${h(q)}</span></button>`).join('') || '<p>No runs yet.</p>');
+  library();
+}
+const opened = new Set(), PAGE = 30;  // the questions whose runs are listed in place; rows shown at a time
+let showing = PAGE;
+function library() {
+  if (screen !== 'lib') return;
+  if (!RUNS) return redraw($('groups'), '<p class="small">Loading the list of runs. The first time takes a few minutes.</p>');
+  const f = $('find').value.trim().toLowerCase(), hit = grouped().filter(([q]) => (q ?? 'No question recorded').toLowerCase().includes(f));
+  patch($('groups'), hit.slice(0, showing).map(([q, rs]) => {
+    const one = rs.length === 1, key = q ?? '', open = !one && opened.has(key);
+    return `<div class="group"><button class="ask1" ${one ? `data-run="${h(rs[0].run_id)}"` : `data-group="${h(key)}" aria-expanded="${open}"`}><b>${h(q ?? 'No question recorded')}</b><span class="few">${rs[0].cast.map(c => face(c, fullName(c), {alone: true})).join('')}</span><span class="small">${TOPOLOGY[rs[0].topology] ?? ''}</span><span class="small">${count(rs.length, 'run')}</span></button>`
+      + (open ? `<div class="sub">${rs.map(r => `<button data-run="${h(r.run_id)}"><span>${when(h(r.run_id))}</span><span>${r.status === 'complete' ? '' : word({failed: 'Failed', aborted: 'Stopped'}, r.status)}</span><span class="small">${arm(r.arm)}</span></button>`).join('')}</div>` : '') + '</div>';
+  }).join('') || '<p class="small">No questions match.</p>');
+  $('more').hidden = hit.length <= showing;
 }
 function roomList() {  // none when the run ended at the Host
   redraw($('rooms'), !V.cast.length ? '' : `<h2>Rooms</h2><button data-room="" aria-pressed="${!room}">${ic(chatRun() ? 'chat' : 'rooms')}${chatRun() ? 'The chat' : V.cast.length === 1 ? 'The room' : 'All four rooms'}</button>`
@@ -398,7 +552,7 @@ function draw(mode) {
   shown = mode;
   const L = $('log'), low = L.scrollHeight - L.scrollTop - L.clientHeight < 160;
   if (room && !person(room)) room = null;
-  const grew = redraw(L, chat()); pane(); roomList();
+  const grew = patch($('chat'), chat()); stage(); pane(); roomList();
   $('q').textContent = V.host?.asked ?? (watching() ? live.question : null) ?? RUNS?.find(r => r.run_id === run)?.question ?? 'No question recorded';
   const last = Math.max(0, ...V.turns.map(t => t.round ?? 0));
   $('stat').textContent = [chatRun() && last ? `Round ${last} of up to 4` : V.turns.length ? 'Private rooms' : '', V.editor.state === 'answered' ? 'answered' : '', over() && V.run.status !== 'complete' ? V.run.status : ''].filter(Boolean).join(', ');
@@ -410,11 +564,14 @@ function draw(mode) {
     L.scrollTop = n && n.offsetHeight > L.clientHeight ? n.offsetTop - L.offsetTop : L.scrollHeight;
   }
 }
-function bars() {  // the question box, the live bar or the step bar
-  $('askbar').hidden = !asking; $('livebar').hidden = asking || !watching(); $('ctl').hidden = asking || watching();
-  $('app').classList.toggle('asking', asking); document.body.classList.toggle('live', live !== null);
-  $('askopen').disabled = live !== null;
-  if (!watching()) $('down').hidden = true;
+function bars() {  // which screen, and on a run the live bar or the step bar
+  const on = screen === 'run';
+  $('home').hidden = screen !== 'home'; $('lib').hidden = screen !== 'lib'; $('log').hidden = !on;
+  $('livebar').hidden = !on || !watching(); $('ctl').hidden = !on || watching();
+  $('app').classList.toggle('alone', !on); document.body.classList.toggle('live', live !== null);
+  $('askopen').setAttribute('aria-pressed', screen === 'home');
+  if (!on || !watching()) $('down').hidden = true;
+  relay(); if (bioOf && !bioOf.getClientRects().length) hideBio();  // its portrait was redrawn or left
 }
 function controls() {
   bars();
@@ -445,31 +602,39 @@ async function go(to, mode) {
 }
 async function load(id) {
   if (live && id === live.id) return watch();
-  asking = false; stop(); loading = true; bars(); if (V) controls();  // no step of the old run can overtake this
+  leaveLibrary(); screen = 'run'; stop(); loading = true;  // no step of the old run can overtake this
+  if (run !== id) { run = id; V = null; redraw($('chat'), ''); stage(); $('q').textContent = RUNS?.find(r => r.run_id === id)?.question ?? ''; $('stat').textContent = 'Opening'; redraw($('rooms'), ''); pane(); }
+  steps = V ? steps : []; controls(); runList();
   const data = await ask(id);
   if (data === null) return;
   loading = false;
-  if (!data) { if (V) controls(); return; }
+  if (!data) { controls(); return; }
   run = id; room = null; sel = null; if (tab === 'turn') tab = 'answer';
   V = data.view; S = data.script; models = data.models; found = null; steps = data.steps; k = Math.max(0, steps.length - 1);
   runList(); draw('jump');
 }
 
+// ---- The two screens without a run
+function bare(which) {
+  stop(); leave(); leaveLibrary(); ++asked; loading = false; screen = which; run = null; V = null; found = null; room = null;
+  redraw($('chat'), ''); stage(); redraw($('rooms'), ''); bars(); runList();
+}
+let libraryAt = 0;  // its scroll position, kept while a run is open
+function leaveLibrary() { if (screen === 'lib') libraryAt = $('lib').scrollTop; }
+function openLibrary() { bare('lib'); $('lib').scrollTop = libraryAt; }
+
 // ---- Asking: the question box
 let ready = false;
-async function openAsk() {
-  stop(); leave(); ++asked; loading = false; asking = true; run = null; V = null; found = null; room = null;
-  if (hashed()) location.hash = '';
-  $('q').textContent = 'Ask a question'; $('stat').textContent = ''; redraw($('log'), ''); redraw($('rooms'), '');
-  bars(); runList(); $('question').focus();
-  checkReady();
+function openAsk() {
+  bare('home'); $('question').focus({preventScroll: true}); checkReady();
 }
 let checks = 0;  // the latest time this page asked: an earlier answer is discarded
 async function checkReady() {
   const mine = ++checks, get = async u => { const x = await fetch(u); if (!x.ok) throw new Error(x.status); return x.json(); };
   let began = Date.now();
   ready = false; sendable();
-  $('askstat').innerHTML = 'Checking the figures are ready<span id="checked" aria-hidden="true"></span>. This takes a moment after the server starts.';
+  if (live) { $('askstat').textContent = 'A run is live. Only one can run at a time.'; return; }
+  $('askstat').innerHTML = 'Ask waits while the figures are checked<span id="checked" aria-hidden="true"></span>. It takes about a minute after the server starts. You can type meanwhile.';
   const tell = () => { if ($('checked')) $('checked').textContent = `: ${Math.floor((Date.now() - began) / 1000)} s`; };
   const clock = setInterval(tell, 1000);
   get('/ask/ready?wait=false').then(x => { if (x.checking_s != null) began = Date.now() - x.checking_s * 1000; if (mine === checks) tell(); }).catch(() => {});
@@ -520,7 +685,7 @@ function ring(r) {
   if (live.id === null) {
     live.id = r.run_id; live.began = Date.now(); live.timer = setInterval(clock, 1000);
     $('question').value = ''; $('question').disabled = false; $('askstat').textContent = '';
-    if (asking) watch();
+    if (screen === 'home') watch();
     side();
   }
   refresh();
@@ -554,16 +719,16 @@ function arrived() {
 }
 function take(data) { V = data.view; S = data.script; models = data.models; steps = data.steps; k = Math.max(0, steps.length - 1); }
 function watch() {  // open the live run, from the question box or from another run
-  ++asked; stop(); leave(); loading = false; asking = false;
+  ++asked; stop(); leave(); leaveLibrary(); loading = false; screen = 'run';
   run = live.id; room = null; sel = null; found = null; if (innerWidth <= 1100) tab = null; else if (tab === 'turn') tab = 'answer';
   if (hashed() !== run) location.hash = run;
   $('sure').hidden = true; $('going').hidden = false;
   bars(); runList(); clock();
   if (live.data) { take(live.data); draw('jump'); clock(); if (live.pause) $('card')?.focus(); }
-  else { V = null; $('q').textContent = live.question; $('stat').textContent = ''; redraw($('log'), ''); redraw($('rooms'), ''); }
+  else { V = null; $('q').textContent = live.question; $('stat').textContent = ''; redraw($('chat'), ''); stage(); redraw($('rooms'), ''); pane(); }
 }
-function side() {
-  redraw($('livenow'), !live?.id ? '' : `<h2>Live now</h2><button data-run="${h(live.id)}" aria-pressed="${run === live.id && !asking}"><span>${h(live.question)}<small>${live.pause ? 'Waiting for you' : 'Running'}</small></span></button>`);
+function side() {  // 'Live now', first in the left pane
+  redraw($('livenow'), !live?.id ? '' : `<h2>Live now</h2><button data-run="${h(live.id)}" aria-pressed="${run === live.id}"><span>${h(live.question)}<small>${live.pause ? 'Waiting for you' : 'Running'}</small></span></button>`);
 }
 const span = s => `${Math.floor(s / 60)} min ${Math.floor(s % 60)} s`;
 function clock() {
@@ -582,7 +747,7 @@ async function hungUp() {  // the stream is over: ask once more, then it is a ru
   const here = watching();
   live = null; window.onbeforeunload = null; document.title = 'Deliberation view';
   Object.keys(drafts).forEach(x => { drafts[x] = ''; });
-  side(); bars(); sendable();
+  side(); bars(); if (screen === 'home') checkReady(); else sendable();
   if (here && mine.data) { take(mine.data); draw('new'); }
   listRuns();
 }
@@ -601,10 +766,10 @@ async function reply(how) {
   if (status === 422 || status === 0) box.disabled = false;
 }
 
-function stop() { clearTimeout(timer); playing = false; $('play').textContent = 'Play'; document.body.classList.remove('play'); }
+function stop() { clearTimeout(timer); playing = false; $('play').textContent = 'Play'; document.body.classList.remove('play'); relay(); }
 function tick() {  // wait as long as the newest message takes to read, then take the next step
   clearTimeout(timer);
-  if (k >= steps.length - 1) return stop();
+  if (k >= steps.length - 1) { timer = setTimeout(stop, 2500); return; }  // the relay at rest, before it goes
   const s = steps[k], t = s.kind === 'speaks' && V.turns.find(t => t.figure_id === s.figure_id && t.round === s.round);
   const words = t?.said ? String(t.said.position ?? '').split(' ').length + t.said.stances.length * 12 : s.kind === 'editor_synthesis' ? 120 : 8;
   timer = setTimeout(async () => { if (await go(k + 1, 'new') && playing) tick(); }, (1200 + words * 240) / +$('pace').value + (t ? 900 : 0));
@@ -652,7 +817,10 @@ $('tabs').innerHTML = Object.entries(TABS).map(([t, n]) => `<button data-tab="${
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const d = b.dataset, shut = () => $('side').classList.remove('open');
-  if (b.id === 'askopen') { shut(); openAsk(); }
+  if (b.id === 'askopen') { shut(); if (hashed()) location.hash = ''; else openAsk(); }
+  else if (b.id === 'all') { shut(); if (hashed() === 'runs') openLibrary(); else location.hash = 'runs'; }
+  else if (b.id === 'more') { showing += PAGE; library(); }
+  else if (d.group != null) { if (!opened.delete(d.group)) opened.add(d.group); library(); }
   else if (b.id === 'send') send();
   else if (b.id === 'recheck') { checkReady(); $('question').focus(); }
   else if (d.reply) reply(d.reply);
@@ -682,21 +850,58 @@ document.addEventListener('keydown', e => {  // Ctrl or Cmd with Enter sends; En
   if (e.target.id === 'question') { e.preventDefault(); send(); }
   else if (e.target.id === 'reply') { e.preventDefault(); reply('text'); }
 });
-$('filter').oninput = runList;
+$('find').oninput = () => { showing = PAGE; library(); };
 $('step').oninput = e => { stop(); go(+e.target.value, 'jump'); };
 $('pace').onchange = () => { if (playing) tick(); };
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return;
-  if (full) leave(); else { tab = null; pane(); $('side').classList.remove('open'); } });
+  if (!$('bio').hidden) hideBio(); else if (full) leave(); else { tab = null; pane(); $('side').classList.remove('open'); } });
 
-window.onhashchange = () => { if (hashed() && !(watching() && hashed() === run)) { leave(); load(hashed()); } };
-pane();
-if (hashed()) load(hashed());  // at once: one run needs no list
-function listRuns(first) {
-  return fetch('/view/runs').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
-    RUNS = data.runs; ROSTER = data.roster; runList(); pane();
-    if (first && !hashed() && !asking && !live && RUNS.length) load(RUNS[0].run_id);
-  }).catch(() => { $('runs').innerHTML = '<p>The server did not return the list of runs.</p>'; });
+// ---- A figure's one line. One element for the page; it never takes a click from what is under it
+let bioOf = null;  // the portrait it belongs to
+function hideBio() { $('bio').hidden = true; bioOf = null; }
+function showBio(el) {
+  const f = el?.dataset.who, box = $('bio');
+  if (!f || !BIO[f] || !fullName(f)) return hideBio();
+  box.innerHTML = `<b>${h(fullName(f))}</b>${h(BIO[f])}`; box.hidden = false; bioOf = el;
+  const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(), gap = 9, edge = 6;
+  const above = a.top - b.height - gap, top = above >= edge ? above : a.bottom + gap;
+  box.style.left = `${Math.max(edge, Math.min(innerWidth - b.width - edge, a.left + a.width / 2 - b.width / 2))}px`;
+  box.style.top = `${Math.max(edge, Math.min(innerHeight - b.height - edge, top))}px`;
 }
-listRuns(true);
+document.addEventListener('pointerover', e => showBio(e.target.closest?.('[data-who]')));
+document.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hideBio(); });  // a finger lifted has not moved away
+document.addEventListener('scroll', hideBio, true);
+document.addEventListener('focusin', e => {  // by keyboard: a portrait, or a button that holds just one
+  if (!e.target.matches(':focus-visible')) return;
+  const inside = e.target.dataset.who ? [e.target] : e.target.tagName === 'BUTTON' ? [...e.target.querySelectorAll('[data-who]')] : [];
+  if (inside.length === 1) showBio(inside[0]); else hideBio();
+});
+document.addEventListener('keydown', e => {  // a group of portraits is one tab stop, with arrows inside
+  const group = e.target.closest?.('[data-rove]'), by = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key];
+  if (!group || !e.target.dataset.who || !(by || e.key === 'Home' || e.key === 'End')) return;
+  e.preventDefault();
+  const all = [...group.querySelectorAll('[data-who]')], to = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : (all.indexOf(e.target) + by + all.length) % all.length;
+  all.forEach((x, i) => { x.tabIndex = i === to ? 0 : -1; }); all[to].focus();
+});
+
+// ---- Where to open: the address says, and with none, the question box
+function route() {
+  const at = hashed();
+  if (watching() && at === run && screen === 'run') return;
+  leave();
+  if (at === 'runs') openLibrary(); else if (at) load(at); else openAsk();
+}
+window.onhashchange = route;
+document.head.append(Object.assign(document.createElement('style'), {textContent: SC.css}));
+const waits = () => redraw($('wait'), AV.ids.map((f, i) => face(f, fullName(f), {alone: true, tab: i ? -1 : 0})).join(''));
+function named(roster) { ROSTER = roster; waits(); if (V) pane(); }
+waits(); pane(); route();
+fetch('/view/roster').then(r => r.ok ? r.json() : Promise.reject()).then(named).catch(() => {});
+function listRuns() {
+  return fetch('/view/runs').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+    RUNS = data.runs; named(data.roster); runList();
+  }).catch(() => { redraw($('recent'), '<p>The server did not return the list of runs.</p>'); });
+}
+listRuns();
 }
 </script></body></html>

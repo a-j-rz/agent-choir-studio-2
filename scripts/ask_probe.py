@@ -21,6 +21,8 @@ except where it is the thing tested. Traces go to a temporary folder, never to t
     13  readiness: a failure is never kept, a success is
     14  the check starts with the server and holds nothing up; whoever asks meanwhile waits for it,
         and no second one starts; after a failure the next to ask starts another
+    15  through a live run with a Researcher and the Oracle: at each ring `now` and `progress` agree
+        with the events on disk, and no search is there before its own event
 """
 
 import argparse
@@ -512,6 +514,33 @@ async def case_14(http):
     return m
 
 
+async def case_15(http):
+    m = []
+    gaps = {"factual_gaps": probe.TRIAGE_RESEARCH["factual_gaps"]}
+    script([{**triage(), **gaps}], scores=(RING, RING), research=True, delay=0.02)
+    got = await ask(http, ALL)
+    check((await finished(got))["status"] == "complete", "not complete", m)
+    events = events_of(got)
+    for ring, reply in zip(got.rings, got.views):
+        view = reply["view"]
+        disk = build_view(events[:view["run"]["upto_seq"]], NAMES)
+        for key in ("now", "progress"):
+            check(view[key] == disk[key], f"ring {ring['seq']}: {key} {view[key]}, disk {disk[key]}", m)
+        sent = [e["payload"]["query"] for e in events[:view["run"]["upto_seq"]]
+                if e["type"] == "research_query"]
+        shown = [s["query"] for s in (view["progress"]["research"] or {"searches": []})["searches"]]
+        check(shown == sent, f"ring {ring['seq']}: searches {shown}, sent {sent}", m)
+    last = got.views[-1]["view"]["progress"]
+    check(last["research"]["state"] == "done" and last["research"]["facts"] == 2
+          and all(s["results"] is not None and s["opened"] for s in last["research"]["searches"]),
+          f"at the end {last}", m)
+    asked = [v for v in got.views if any(q["outcome"] == "waiting" for t in v["view"]["turns"]
+                                         for q in t["private"]["oracle"])]
+    check(asked and all(v["script"]["asks"] for v in asked), "no request to the Oracle was seen", m)
+    check(got.views[-1]["script"]["asks"] is None, "the Oracle is still asked at the end", m)
+    return m
+
+
 REAL_NOT_READY = server.not_ready
 
 
@@ -600,6 +629,7 @@ async def offline() -> int:
         rows.append(("12 the page never reconnects", None, case_12()))
         await run(("13 readiness: a failure is never kept, a success is",), case_13(http))
         await run(("14 the check starts with the server, and only once",), case_14(http))
+        await run(("15 now and progress, ring by ring",), case_15(http))
     for label, where, misses in rows:
         print(f"{verdict(where, misses)}  {label}"
               + (f"  ·  {where.reason}" if isinstance(where, Skip) else ""))

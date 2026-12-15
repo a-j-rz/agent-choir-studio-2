@@ -81,6 +81,7 @@ NOW = {
     "gathering": "The four are on their way.",
     "detecting": "The Detective goes over every turn.",
 }
+ASKS_ORACLE = "{name} turns to the Oracle."  # while a request waits; the latest, if several do
 
 _SLOT = re.compile(r"(\{\w+\})")
 
@@ -102,7 +103,14 @@ def script(view: dict[str, Any]) -> dict[str, Any]:
         "failures": [_narrator(FAILED, name=[_person(people, t["figure_id"])])
                      for t in view["turns"] if t["state"] == "failed"],
         "editor": None if view["editor"]["state"] == "waiting" else _narrator(EDITOR),
-        "now": _narrator(NOW[view["now"]]) if view["now"] in NOW else None}
+        "now": _narrator(NOW[view["now"]]) if view["now"] in NOW else None,
+        "asks": _asks(view["turns"], people)}
+
+
+def _asks(turns, people) -> dict[str, Any] | None:
+    waiting = [(o["seq"], t["figure_id"]) for t in turns for o in t["private"]["oracle"]
+               if o["outcome"] == "waiting"]
+    return _narrator(ASKS_ORACLE, name=[_person(people, max(waiting)[1])]) if waiting else None
 
 
 # ---------------------------------------------------------------- lines
