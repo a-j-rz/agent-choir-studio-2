@@ -242,6 +242,11 @@ def dossier_block(figure_id: str) -> str | None:
 
 # ---------------------------------------------------------------- the adoption rule (§4)
 
+def _raw(num: int, den: int) -> str | None:
+    """A ratio as its raw counts (P9-D_14): 165/215 = 0.7674, never reduced to 33/43."""
+    return f"{num}/{den} = {num / den:.4f}" if den else None
+
+
 def _g(runs: list[dict[str, Any]]) -> Fraction | None:
     den = sum(r["den"] for r in runs)
     return Fraction(sum(r["num"] for r in runs), den) if den else None
@@ -269,14 +274,19 @@ def adoption(runs: list[dict[str, Any]], turns: list[dict[str, Any]]) -> dict[st
     # Rule 1: grounding.
     by_arm = {arm: [r for r in kept if r["arm"] == arm] for arm in ARMS}
     g = {arm: _g(by_arm[arm]) for arm in ARMS}
-    diffs = []
+    diffs, terms = [], []
     for q in sorted({r["q"] for r in kept}):
         s = {r["sample"]: r for r in by_arm["D0"] if r["q"] == q}
         if 1 in s and 2 in s and s[1]["den"] and s[2]["den"]:
             diffs.append(abs(Fraction(s[1]["num"], s[1]["den"]) - Fraction(s[2]["num"], s[2]["den"])))
+            terms.append(f"q{q} |{s[1]['num']}/{s[1]['den']} - {s[2]['num']}/{s[2]['den']}|")
     band = sum(diffs, Fraction(0)) / len(diffs) if diffs else None
-    inputs["grounding"] = {"G": {a: _show(v) for a, v in g.items()}, "band": _show(band),
-                           "band_questions": len(diffs)}
+    inputs["grounding"] = {
+        "G": {a: _raw(sum(r["num"] for r in by_arm[a]), sum(r["den"] for r in by_arm[a]))
+              for a in ARMS},
+        "band": None if band is None else f"{float(band):.4f}, the mean of {len(diffs)}: "
+                                          + ", ".join(terms),
+        "band_questions": len(diffs)}
     # Rule 4's inputs (owner, P9-D_12 follow-up), computed and shown with rule 1's; judged
     # after rule 2. Detective hard findings, against D0's own spread.
     hard = {arm: sum(r["hard"] for r in by_arm[arm]) for arm in ARMS}
@@ -286,7 +296,8 @@ def adoption(runs: list[dict[str, Any]], turns: list[dict[str, Any]]) -> dict[st
         if 1 in s and 2 in s:
             hdiffs.append(abs(s[1]["hard"] - s[2]["hard"]))
     hband = Fraction(sum(hdiffs), len(hdiffs)) if hdiffs else None
-    inputs["hard"] = {"hard": hard, "hband": _show(hband), "hband_questions": len(hdiffs)}
+    inputs["hard"] = {"hard": hard, "hband": _raw(sum(hdiffs), len(hdiffs)),
+                      "hband_questions": len(hdiffs)}
 
     if g["D0"] is None or g["D1"] is None or band is None:
         return {"verdict": "insufficient", "rule": "rule 1 has no input (an arm with no claims, "
@@ -296,12 +307,13 @@ def adoption(runs: list[dict[str, Any]], turns: list[dict[str, Any]]) -> dict[st
                 "inputs": inputs}
 
     # Rule 2: echo, overall.
-    share = {}
+    share, shown = {}, {}
     for arm in ARMS:
         arm_turns = [t for t in turns if t["arm"] == arm]
-        share[arm] = (Fraction(sum(t["echoes"] for t in arm_turns), len(arm_turns))
-                      if arm_turns else None)
-    inputs["echo"] = {a: _show(v) for a, v in share.items()}
+        echoing = sum(t["echoes"] for t in arm_turns)
+        share[arm] = Fraction(echoing, len(arm_turns)) if arm_turns else None
+        shown[arm] = _raw(echoing, len(arm_turns))
+    inputs["echo"] = shown
     if share["D0"] is None or share["D1"] is None:
         return {"verdict": "insufficient", "rule": "rule 2 has no input (an arm with no turns)",
                 "lost": {}, "inputs": inputs}
@@ -337,10 +349,6 @@ def adoption(runs: list[dict[str, Any]], turns: list[dict[str, Any]]) -> dict[st
                                                          for f, r in lost.items())
                                    if lost else "no figure loses its dossier"))
     return {"verdict": "adopt", "rule": rule, "lost": lost, "inputs": inputs}
-
-
-def _show(value: Fraction | None) -> str | None:
-    return None if value is None else f"{value.numerator}/{value.denominator} = {float(value):.4f}"
 
 
 # ---------------------------------------------------------------- report

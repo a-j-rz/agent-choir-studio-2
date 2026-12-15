@@ -1,0 +1,31 @@
+{
+  "decision": "O80",
+  "adopted": {
+    "marcus_aurelius": "4fda69b1c3b53273475896099e4dc38a5292c2be6695d766ff52db607e1537fd",
+    "plato": "e186cb18008d01c066badd2417e579f88082879f2eea6cbb05b9b55251d67958",
+    "frederick_douglass": "97749c95c228c118059ca4b95473a0be95a2e3ccff6de99cca7041d23af061a4",
+    "charles_darwin": "dc6c0cb5b3aa61da94e9da1bae17d47ee373f01ecad238c678b19aaca06c2d31",
+    "sun_tzu": "60e782113800e2b72990640c923cdb0804dc16f06409575d188d36a41b71af60",
+    "william_shakespeare": "a6bb68696102eec356c00616ced319ecc88efe91ec0b577c0723bf122c05659d",
+    "carl_jung": "8192c695f14332f66bacd6b1cfd9830c46d02fa764f919b02b45316aebb1b1e7",
+    "aristotle": "3a075e739c1753a31ae36e608dec58dffc5839e35e01c909b274d9402e93eb91",
+    "john_stuart_mill": "88d7f491ab1774eb53124812f3dd23e0027ffba326d3cc64d2aae6766d66af01",
+    "mary_wollstonecraft": "b54df6ef6902ff2672e22b19a6ec4721ca0b4a6cbf1f3b7cb408385dc5956b4a",
+    "jane_austen": "5043d9dd067362e5324072474e152e1c500788e7790e9253daf6ef4457086995",
+    "david_hume": "232c0c71e7e32140b68c179855e3cc641c0371cbf21339bb4f02880bc83fae27",
+    "saint_paul": "5085138f1f09322a82ca7da50c36adc72a7ee15a161951e0db36a50b59b9b5ae",
+    "karl_marx": "57a1a1faaa05f7728e2417f992f3a6c51a2e1c585d22b4c5501395fa83873b29",
+    "adam_smith": "3283d01c406e5b24cc837c13ce1a3e824a08bf5f36762c3c9d698e4d0a074f5c",
+    "rene_descartes": "3bd0d75958bcdc2f8b25e6c71d4e59a0ea0e74000cffa503b11df0f3bbaa1f27",
+    "john_locke": "416e2fcb61a623a17cf8588b23dbafad21fecd36826eb1f99602537a6c6a5e66",
+    "immanuel_kant": "d96e027c464d0415cb781e7b4466667e3c77df74b8685ac70f5a6ab3d12e2733",
+    "friedrich_nietzsche": "8c1ecee7fc330cf1abde733ea1cb702a53342d71fa1ab4ef7c4f2c2789c6ff9a",
+    "niccolo_machiavelli": "abcc29f5d297940a6749040afd375f0bde820c5124e674ad435e2bff30c167a5",
+    "thomas_hobbes": "becd3c44dabe1bde20f55e814b4c064305c59e3fef2170ea20839aac986ea65d",
+    "benjamin_franklin": "05a5d959b5c239ee447a5697dd829245aee77a11782b80f7465ebdbdaf9832fb",
+    "william_james": "9b4efdcedf0c2fad8247b344ce56df043cffd6de7d399bf8aeddad3cf177d702"
+  },
+  "not_adopted": {
+    "confucius": "O80: rule 5 of the dossier A/B"
+  }
+}

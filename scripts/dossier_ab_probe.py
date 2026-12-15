@@ -635,7 +635,7 @@ async def case_rule_4_edge():
     r = ab.adoption(runs(even(), hard=h), turns())
     misses = rule_case("rule 4 at equality", r, "adopt")
     check(r["inputs"]["hard"]["hard"] == {"D0": 8, "D1": 9}
-          and r["inputs"]["hard"]["hband"].startswith("1/1"), f"inputs {r['inputs']['hard']}",
+          and r["inputs"]["hard"]["hband"].startswith("8/8"), f"inputs {r['inputs']['hard']}",
           misses)
     return "hard(D1) - hard(D0) = 1 = hband", misses
 
@@ -646,7 +646,7 @@ async def case_rule_4_d0_band():
     h = lambda q, arm, s: (2 if s == 1 else 0) if arm == "D0" else (1 + (1 if q == 1 else 0))
     r = ab.adoption(runs(even(), hard=h), turns())
     misses = rule_case("rule 4 band from D0", r, "adopt")
-    check(r["inputs"]["hard"]["hband"].startswith("2/1"), f"hband {r['inputs']['hard']}", misses)
+    check(r["inputs"]["hard"]["hband"].startswith("16/8"), f"hband {r['inputs']['hard']}", misses)
     return "hband 2 from D0's samples (D1's spread 0)", misses
 
 
@@ -663,7 +663,7 @@ async def case_rule_5():
 async def case_adopt():
     r = ab.adoption(runs(even(d0=(9, 10), d0b=(7, 10), d1=(15, 20))), turns())
     misses = rule_case("adopt", r, "adopt", lost={})
-    check(r["inputs"]["grounding"]["band"].startswith("1/5"), f"band {r['inputs']['grounding']}",
+    check(r["inputs"]["grounding"]["band"].startswith("0.2000"), f"band {r['inputs']['grounding']}",
           misses)
     return "G(D0) 0.8, G(D1) 0.75, band 0.2 (D0's samples): adopt", misses
 

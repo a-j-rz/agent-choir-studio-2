@@ -30,8 +30,8 @@ flowchart TD
     P5 --> P6["6 · Token-ring<br/>+ Detective and scorecard"]:::done
     P6 --> P7["7 · Researcher + fact freezing<br/>+ the one intervention"]:::done
     P7 --> P8["8 · Failure hardening"]:::done
-    P8 --> P9["9 · Scale toward 24 — in progress<br/>cast-steering checkpoint"]:::nextcheck
-    P9 --> P10["10 · The deliberation view"]
+    P8 --> P9["9 · Scale toward 24<br/>cast-steering checkpoint"]:::donecheck
+    P9 --> P10["10 · The deliberation view"]:::next
     P10 --> P11["11 · Regression set +<br/>external trace comparison"]
     P11 --> P12["12 · Behaviour study<br/>a hundred questions"]
     P12 --> P13["13 · Handoff to V3"]
@@ -53,10 +53,11 @@ flowchart TD
     classDef keydone fill:#d4edda,stroke:#2e7d32,color:#1b5e20,stroke-width:3px
     classDef check fill:#f8d7da,stroke:#b02a37,color:#58151c
     classDef nextcheck fill:#fff3cd,stroke:#b02a37,color:#5d4200,stroke-width:3px
+    classDef donecheck fill:#d4edda,stroke:#b02a37,color:#1b5e20,stroke-width:3px
 ```
 
 Green is done (the thick green box is the keystone), amber is the next slice, and red marks the checkpoint
-where cast steering first produces real data; Phase 9 is both, amber with a red border. Phases 1–8 run on the machine-proving four;
+where cast steering first produces real data; Phase 9, done, keeps its red border. Phases 1–8 run on the machine-proving four;
 content scaling waits until the machine can no longer move under it.
 
 ---
@@ -1048,7 +1049,7 @@ exhausting the figures' retries and a round-1 hard fail naming two figures, two 
 counted failed (`9879`). Offline, every row of the matrix (Topology & Steering §14).
 *Carried:* to Phase 11, below (N8).
 
-**Phase 9 — Scale toward twenty-four.**
+**Phase 9 — Scale toward twenty-four.** ✅ **Done 2026-12-15** (Decisions O1–O80).
 Corpora, Manifests, Persona Dossiers, Epistemic Horizons for the remaining figures. Content work,
 parallelisable, the real long pole. **This is the cast-steering activation checkpoint:** the
 moment the roster crosses ~8–10 figures, the Host must genuinely *choose and reject*, and cast
@@ -1154,7 +1155,8 @@ trace evidence, runs whose selected four differ by question, is shown by eight l
 Phase 9 stays open for the Persona Dossiers, designed (O75); their tooling is built offline (O76) and piloted
 on five figures, all accepted, with the render trimming to the cap (O77); the other nineteen are written,
 verified and accepted, a breach term now cutting its claim rather than the figure (O78). The dossier A/B
-is built offline, its rule fixed in code before its questions (O79); its live stage next.
+is built offline, its rule fixed in code before its questions (O79). Live, the dossier changed nothing measured,
+and it is adopted for twenty-three figures, Confucius's not (O80). Phase 9 is done.
 
 **Phase 10 — The deliberation view** (owner, 2026-12-11). *A plan, not a result.* A browser view
 of one run, rendered from its trace by code with no model call, built once the roster of
@@ -1172,6 +1174,13 @@ figures still to build); leaving it to the handoff (it is wanted before the stud
 keep its good elements, make it a front door, move the phase-by-phase history out; a full
 claim-checked docs pass.
 
+**Tree enrichment, between Phases 10 and 11** (owner, 2026-12-14; Decisions O80). *A plan, not a result.*
+The last growth of the lineage tree before Phase 11 freezes its set, since every new sense moves breach
+terms and so what the Detective and reconciliation report. Inputs, in order: the unmapped Oracle lookups
+of the dossier A/B's 40 runs (blind questions, extracted by code); the banked candidates (round 3's
+one-sided senses, Mill's re-terms, the stem false positives "deflate" and "values"); then a fifth class
+round on a register not yet sampled, sized by what the first input shows.
+
 **Phase 11 — Regression set + external analysis.**
 An 8–12 question internal benchmark (both topologies, archetype families, nested/compound,
 clarification-required, quantitative dependency, likely anchoring, likely counterfeit consensus,
@@ -1186,10 +1195,10 @@ swallows. *Recommended here, not yet decided:* switching off the provider's resp
 a `conceptual` factual posture (both carried since Phase 7, M9), since both change behaviour the
 set would measure.
 *Carried from Phase 9 (Decisions O38, O40):* a crash in our own code before the lanes named as
-such, not class `other`, stage `unknown`; the losing lane's exception collected when two lanes hit
-the run cap together (O17's race, which also prints "Task exception was never retrieved");
-`host_probe`'s total reading "all checks FAILED" when one check failed; `oracle_probe` printing a
-case count; `--check`'s "too few passages" also covering too many.
+such, not class `other`, stage `unknown`; `host_probe`'s and `dossier_ab_probe`'s totals reading
+"all checks FAILED" when one check failed; `oracle_probe` printing a
+case count; `--check`'s "too few passages" also covering too many. O17's run-cap race, carried here,
+was fixed with the dossier adoption (O80).
 
 **Phase 12 — Behaviour study: a hundred questions** (owner, 2026-12-02). *A plan, not a result.*
 Phase 11's regression set shows whether the machine breaks; this phase measures how it behaves.

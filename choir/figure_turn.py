@@ -22,6 +22,9 @@ world understood where it touches on later things.
 Persona Dossier in its {dossier} slot, framed as notes that are not evidence. D1 reads
 dossiers/<figure_id>.json and refuses (DossierRefused) when it is missing or its chunks_sha256 is not
 the figure's current chunks.jsonl; it never falls back to D0. The prompt guard runs over the slot too.
+`adopted` (P9-D_14, Decisions O80): the dossier of each figure listed in dossiers/ADOPTED.json, refused
+also when its block's SHA-256 is not the pinned one; an empty slot for a figure not listed, whose
+dossier file is never read.
 """
 
 import asyncio
@@ -51,7 +54,7 @@ RING_PROMPT = PROMPT.parent / "figure_ring.md"  # frozen at 6c (Decisions L7): a
 MAX_ROUND_TRIPS = 10
 ROLE = "figure"  # the seat; the lane says which figure
 Condition = Literal["A", "B"]
-Arm = Literal["D0", "D1"]
+Arm = Literal["D0", "D1", "adopted"]
 DOSSIER_ROOT = REPO  # where dossiers/ and corpora/ are read from; the offline probe sets its own
 DOSSIER_FRAMING = ("The notes below describe how you reason, drawn from your own writings by a "
                    "reader who did not know your name. They are not evidence: rely only on "
@@ -59,12 +62,27 @@ DOSSIER_FRAMING = ("The notes below describe how you reason, drawn from your own
 
 
 class DossierRefused(RuntimeError):
-    """D1 cannot run for this figure: its dossier is missing or stale. Never a fallback to D0."""
+    """The arm cannot run for this figure: its dossier is missing, stale, or (adopted) not the
+    pinned one. Never a fallback to D0."""
 
 
-def load_dossier(figure_id: str) -> str:
+def block_sha256(block: str) -> str:
+    """A rendered block's hash, as dossier_arm records it and dossiers/ADOPTED.json pins it."""
+    return hashlib.sha256(block.encode("utf-8")).hexdigest()
+
+
+def adopted_pins() -> dict[str, str]:
+    """dossiers/ADOPTED.json's adopted map: figure_id → its block's pinned SHA-256."""
+    path = DOSSIER_ROOT / "dossiers" / "ADOPTED.json"
+    if not path.is_file():
+        raise DossierRefused("no dossiers/ADOPTED.json: the adopted arm has no list")
+    return json.loads(path.read_text(encoding="utf-8"))["adopted"]
+
+
+def load_dossier(figure_id: str, pin: str | None = None) -> str:
     """The figure's rendered dossier block, refused when missing or stale (its chunks_sha256 is
-    not the figure's current chunks.jsonl). Paths and hashing are scripts/dossier.py's."""
+    not the figure's current chunks.jsonl), or, given a pin, when the block's hash is not the
+    pin. Paths and hashing are scripts/dossier.py's."""
     from scripts.dossier import paths, read_json, sha256_file
     p = paths(DOSSIER_ROOT, figure_id)
     if not p["dossier"].is_file():
@@ -75,6 +93,9 @@ def load_dossier(figure_id: str) -> str:
         raise DossierRefused(f"{figure_id}: the dossier is stale (chunks_sha256 "
                              f"{str(dossier.get('chunks_sha256'))[:12]}…, chunks.jsonl now "
                              f"{str(current)[:12]}…)")
+    if pin is not None and block_sha256(dossier["block"]) != pin:
+        raise DossierRefused(f"{figure_id}: the dossier's block is not the pinned one (sha256 "
+                             f"{block_sha256(dossier['block'])[:12]}…, pinned {pin[:12]}…)")
     return dossier["block"]
 
 
@@ -84,13 +105,25 @@ def dossier_slot(block: str) -> str:
     return f"{DOSSIER_FRAMING}\n\n{block.rstrip(chr(10))}\n\n"
 
 
-def arm_slot(figure_id: str, arm: Arm) -> str:
-    """The {dossier} slot for this arm: empty in D0; in D1 the figure's dossier, or a refusal."""
+def arm_block(figure_id: str, arm: Arm) -> str | None:
+    """The dossier block this arm gives the figure, or None for no slot (refusals raise).
+    D0: None. D1: its dossier. adopted: its pinned dossier if listed, else None, unread."""
     if arm == "D0":
-        return ""
-    if arm != "D1":
-        raise ValueError(f"arm must be 'D0' or 'D1', got {arm!r}")
-    return dossier_slot(load_dossier(figure_id))
+        return None
+    if arm == "D1":
+        return load_dossier(figure_id)
+    if arm == "adopted":
+        pins = adopted_pins()
+        if figure_id not in pins:
+            return None
+        return load_dossier(figure_id, pin=pins[figure_id])
+    raise ValueError(f"arm must be 'D0', 'D1' or 'adopted', got {arm!r}")
+
+
+def arm_slot(figure_id: str, arm: Arm) -> str:
+    """The {dossier} slot for this arm: empty when arm_block gives None, else the dossier."""
+    block = arm_block(figure_id, arm)
+    return "" if block is None else dossier_slot(block)
 
 
 def year_label(year: int) -> str:

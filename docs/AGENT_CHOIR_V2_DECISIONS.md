@@ -4092,6 +4092,65 @@ clones.
     then 8 Host runs and 32 replays, each once.
   - Design record: `claude/dossier-ab-design.md` (project).
 
+- **O80 — Persona Dossiers: the A/B live; adopted for 23 figures, Confucius not. Phase 9 closes.**
+  **RECORDED 2026-12-14.**
+  - **The live stage:** 8 host-only runs, all `proceed` (one hub-and-spoke, seven token-ring), then 32
+    replays, each once, none re-run; $1.035 against the $3 cap; 2 h 14 min. Questions from an outside
+    model with no project context (owner-supplied), written after O79's commit, unedited
+    (`heldout/questions_9_dossier_ab.txt`); the runs in `heldout/dossier_ab_manifest.json`. One replay
+    failed at the Editor (q8 D1 s1: a citation written as `fn-eh-clever-028/fn-eh-clever-028`, check 6)
+    and was excluded: 1 of 32.
+  - **The answer: the dossier changed nothing measured.**
+    - Groundedness: D0 159/206 = 0.772; D1 165/215 = 0.767; the band, D0's own spread, 0.121.
+    - Echo: 0 of 232 D0 turns; 1 of 216 D1 turns (Confucius reusing "support without reverence does
+      not"); one more in the excluded run (Aristotle, "judge the particular case").
+    - Hard findings: D0 5, D1 2; the band 0.375.
+    - Round-1 convergence, meaning / phrasing excess: D0 0.0188 / 0.0090; D1 0.0199 / 0.0099. The
+      hoped-for gain did not appear.
+    - Each D1 run's dossier hashes were checked against its `dossier_arm` record: the dossiers reached
+      the figures and were almost never repeated.
+  - **The rule's verdict: adopt, Confucius losing his dossier by rule 5** (owner, on Claude's
+    recommendation). "Adopt" means no harm found, not benefit shown.
+  - **Rule 5 fired on a habit, not on the dossier.** Confucius spoke of "the Master" outside his opened
+    passages 60 times in his 16 D1 turns, and 55 times in his 16 D0 turns: the stand-in narrates a
+    corpus of recorded sayings in its compiler's voice, with or without a dossier. The rule had no D0
+    comparison, a check narrower than its purpose. Applied as written, in the cautious direction.
+    *Rejected:* keeping his dossier on the D0 evidence (reopening a frozen rule after its results).
+    *Recorded:* the narrating habit, for the deliberation view (Phase 10) and not-own-voice figures.
+  - **Claude's predictions,** sealed before the runs (seal `dd674476…`, salt
+    `3deb0089c41fd17d2d680d5b0faba0c6`, `claude/dossier-ab-predictions-sealed.md`): 6 of 10 held (the
+    Host's routing, grounding within the band, rule 4 silent, Confucius cast, exclusions, cost). The four
+    about the dossier's influence failed: heavy echo, rejection by rule 2, a figure lost to rule 3, and
+    lower convergence. Claude expected too much influence; there was almost none.
+  - **Recorded, not changed:**
+    - Confucius's three hard findings ("values", "valuing"), in both arms, read as the ordinary verb
+      matched by stem to a modern sense: O78's "deflate" gap again.
+    - Locke's "caregivers", twice, in a D0 run: a modern word with no dossier involved.
+    - The Editor's doubled citation id, a new failure shape: for the next Editor revision (M9).
+  - **Adoption, built offline** (P9-D_14):
+    - `dossiers/ADOPTED.json` pins each adopted dossier's rendered block by SHA-256; the 14 adopted
+      figures cast in the A/B match the hashes their runs recorded.
+    - A third arm, `adopted`, is the default of a plain deliberation run. A listed figure gets its
+      pinned dossier; one that is missing, stale or altered refuses before any model call. Any other
+      figure gets none, and its file is never read. `dossier_arm` records a hash or null per figure.
+    - D0 and D1 are unchanged, so O79's replays reproduce. `dossiers/confucius.json` is kept,
+      unchanged.
+    - `dossier_adopt_probe` 7 cases; five mutations, each failing its own cases, restored by hash. The
+      A/B report now prints ratios as raw counts (`165/215`, not `33/43`).
+  - **O17's run-cap race, fixed** (carried to Phase 11 until now). The new default's timing made
+    `failure_probe` #25 fail every time: when several round-1 lanes hit the cap together, `run_lanes`
+    raised whichever finished lane it met first in an unordered set, and left the others' exceptions
+    unread. It now reads every finished lane's exception and raises the one the trace recorded first.
+    `failure_probe` 70 of 70 in ten runs, with a new case that forces the bad order; restoring
+    set-order selection fails both cases. "Task exception was never retrieved" no longer appears.
+  - **Next, before Phase 11 freezes its set (owner): a tree-enrichment pass,** after Phase 10. Its inputs,
+    in order: the unmapped Oracle lookups of these 40 runs (blind questions, extracted by code); the
+    banked candidates (round 3's one-sided senses, Mill's re-terms, the stem false positives); then a
+    fifth class round on a register not yet sampled, sized by what the first input shows.
+  - **Phase 9 is done:** twenty-four figures built, cast steering choosing among them (O74), and each
+    figure's dossier written, verified and tested live, adopted for twenty-three.
+  - Design record: `claude/dossier-ab-design.md`, `claude/dossier-ab-predictions-sealed.md` (project).
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)

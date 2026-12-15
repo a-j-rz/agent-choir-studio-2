@@ -158,6 +158,24 @@ def _baseline(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
             "cast": list(cast), "figures": figures, "run_outcome": run_outcome}
 
 
+STOP_EVENTS = ("budget_exhausted", "internal_error")  # how a lane records that it stopped the run
+
+
+def first_recorded(trace: RunTrace, stops: list[tuple[str, BaseException]],
+                   cast: list[str]) -> BaseException:
+    """Of the lanes that stopped the run, the exception of the one whose failure event the trace
+    recorded first (lowest seq), read back from events.jsonl (written before each emit returned).
+    Never set or completion order. A lane with no such event goes last, in cast order."""
+    first: dict[str, int] = {}
+    with (trace.dir / "events.jsonl").open(encoding="utf-8") as f:
+        for line in f:
+            event = json.loads(line)
+            if event["type"] in STOP_EVENTS and event.get("figure") is not None:
+                first.setdefault(event["figure"], event["seq"])
+    fid, error = min(stops, key=lambda s: (first.get(s[0], float("inf")), cast.index(s[0])))
+    return error
+
+
 async def run_lanes(trace: RunTrace, choir_input: ChoirInput, cast: list[str], condition: str,
                     model, oracle_cast: list[str] | None = None,
                     arm: Arm = "D0") -> dict[str, dict[str, Any]]:
@@ -173,23 +191,39 @@ async def run_lanes(trace: RunTrace, choir_input: ChoirInput, cast: list[str], c
         pending = set(tasks)
         while pending:
             done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+            stops: list[tuple[str, BaseException]] = []  # lanes that stop the run (8b D1, D2)
+            unexpected: list[BaseException] = []
             for task in done:
                 fid = tasks[task]
                 if task.cancelled():
                     lanes[fid] = {"figure_id": fid, "outcome": "cancelled_by_hard_fail"}
                     continue
-                try:
+                error = task.exception()  # retrieved for every finished lane
+                if error is None:
                     lanes[fid] = task.result()
-                except (BudgetExhausted, FigureInternalError) as stop:
-                    # 8b (D1, D2): the run stops. The other lanes are cancelled, naming why,
-                    # and each records figure_cancelled before the error leaves (no finally).
-                    why = ("budget_exhausted" if isinstance(stop, BudgetExhausted)
-                           else f"internal_error in {fid}")
-                    for other in pending:
-                        other.cancel(f"run stopped: {why}")
-                    if pending:
-                        await asyncio.wait(pending)
-                    raise
+                elif isinstance(error, (BudgetExhausted, FigureInternalError)):
+                    stops.append((fid, error))
+                else:
+                    unexpected.append(error)  # _lane lets nothing else out
+            if unexpected:  # as before, it propagates; every finished lane's was retrieved first
+                raise unexpected[0]
+            if stops:
+                # 8b (D1, D2): the run stops. The other lanes are cancelled, naming why, and each
+                # records figure_cancelled before the error leaves (no finally). The error raised
+                # is the one the trace recorded first (O17's race), never set order.
+                stop = first_recorded(trace, stops, cast)
+                why = ("budget_exhausted" if isinstance(stop, BudgetExhausted)
+                       else f"internal_error in {stop.figure_id}")
+                for other in pending:
+                    other.cancel(f"run stopped: {why}")
+                if pending:
+                    await asyncio.wait(pending)
+                    for task in pending:  # a lane may have stopped too before its cancel landed
+                        if not task.cancelled() and isinstance(
+                                task.exception(), (BudgetExhausted, FigureInternalError)):
+                            stops.append((tasks[task], task.exception()))
+                    stop = first_recorded(trace, stops, cast)
+                raise stop
             failed = [f for f, r in lanes.items() if r["outcome"] == "failed"]
             if len(failed) >= 2 and pending:
                 for task in pending:

@@ -128,7 +128,7 @@ flowchart TD
 
 ## Status
 
-*As of 2026-12-10, during Phase 9.* V2 started greenfield. **Phase 0 is complete:** the repository
+*As of 2026-12-15, after Phase 9.* V2 started greenfield. **Phase 0 is complete:** the repository
 stands up with identity hygiene verified before commit one, a FastAPI skeleton streams
 events to a vanilla page, and a live spike has proven the model → tool → model loop on
 `gpt-6-luna` through the Responses API. Its findings are recorded in the Build Plan.
@@ -159,7 +159,7 @@ stop has since been seen once live; the direct question has not.
 name is induced offline and checked by a probe; a failed run names where it failed and why; a
 spend cap stops a run without counting as a figure's failure; and four failures were induced live,
 each ending as the rules require (Decisions N1–N8).
-**Phase 9 is in progress:** cast steering handles a roster larger than four; Sun Tzu,
+**Phase 9 is complete (2026-12-15):** cast steering handles a roster larger than four; Sun Tzu,
 Shakespeare, Jung and Aristotle are the fifth to eighth figures built, each with a compiled
 Horizon (Decisions O1–O29); one pass over the tree followed, which grew it from 98 to 130 lineages
 (O30–O37). The tree can be browsed in the [senses map](senses/): every lineage against time, each
@@ -173,7 +173,9 @@ fourth class round grew the tree to 152 lineages (O55); Confucius and Saint Paul
 thirteenth and fourteenth figures, followed (O56, O57), then Karl Marx and Adam Smith (O58, O59),
 then René Descartes and John Locke (O63, O64); Immanuel Kant and Friedrich Nietzsche followed by
 O65's delegated method (O66–O68), and Machiavelli, Hobbes, Franklin and William James completed the
-roster of twenty-four by it (O69–O73).
+roster of twenty-four by it (O69–O73). Each figure's Persona Dossier was written blind from its own
+passages, verified claim by claim and tested live against no dossier; it changed nothing measured and
+is adopted for twenty-three figures, Confucius's not (O75–O80).
 The Build Plan carries the live status; this section is a pointer, not a second source of truth.
 
 Every role currently runs on one model, with reasoning effort as the per-role dial and

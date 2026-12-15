@@ -20,10 +20,13 @@ in both topologies: choir.detective_step. A run with nothing to audit (it ended 
 Choir hard-failed, the Editor's output was invalid, or anything else failed first) gets one
 detective_skipped event with the reason, and fails or returns exactly as before.
 
-The dossier A/B (P9-D_12). `arm` (D0, the default: no dossier; D1: each figure's dossier in its
-prompt) reaches every figure turn. Before the first figure turn, one dossier_arm event records the
-arm and, in D1, each cast figure's rendered-block hash; `arm` is annotated. In D1 a missing or stale
-dossier refuses the run before any model call. Two more run bodies:
+The dossier arm (P9-D_12, P9-D_14). `arm` reaches every figure turn: D0 no dossier; D1 each
+figure's dossier (the A/B's arms, kept for its replays); `adopted`, the default (Decisions O80),
+the dossier of each figure in dossiers/ADOPTED.json and none for the others. Before the first figure
+turn, one dossier_arm event records the arm and each cast figure's rendered-block hash (null in
+adopted for a figure not adopted; an empty map in D0); `arm` is annotated. In D1 and adopted a
+missing, stale or (adopted) unpinned dossier refuses the run before any model call. Two more run
+bodies:
 
     host_only_run   the Host with the correction boundary, then the run ends: no view question,
                     no Choir, one detective_skipped with the reason "host-only"
@@ -42,7 +45,7 @@ from typing import Any
 
 from choir.detective_step import detective_step, skip
 from choir.editor import EditorInvalid, run_editor, run_ring_editor
-from choir.figure_turn import Arm, load_dossier
+from choir.figure_turn import Arm, arm_block, block_sha256
 from choir.hub_and_spoke import ChoirHardFail
 from choir.hub_and_spoke import hub_and_spoke
 from choir.token_ring import token_ring
@@ -83,19 +86,23 @@ HOST_ONLY = "host-only"  # the detective_skipped reason that marks a host-only r
 RUN_ID = re.compile(r"^\d{8}T\d{6}Z-[0-9a-f]{4}$")
 
 
+DEFAULT_ARM: Arm = "adopted"  # a plain deliberation run's arm (P9-D_14, Decisions O80)
+
+
 class ReplayRefused(RuntimeError):
     """--replay-host cannot start: the source is not a proceeded host-only run (no model call)."""
 
 
-def dossier_preflight(figure_ids: list[str], arm: Arm) -> dict[str, str]:
-    """D1: every named figure's dossier loads (missing or stale raises DossierRefused); returns
-    {figure_id: SHA-256 of its rendered block}. D0: {}."""
+def dossier_preflight(figure_ids: list[str], arm: Arm) -> dict[str, str | None]:
+    """Every named figure's dossier for this arm loads (a refusal raises DossierRefused); returns
+    {figure_id: SHA-256 of its rendered block, or None when the arm gives it none}. D0: {}."""
     if arm == "D0":
         return {}
-    if arm != "D1":
-        raise ValueError(f"arm must be 'D0' or 'D1', got {arm!r}")
-    return {fid: hashlib.sha256(load_dossier(fid).encode("utf-8")).hexdigest()
-            for fid in figure_ids}
+    out = {}
+    for fid in figure_ids:
+        block = arm_block(fid, arm)
+        out[fid] = None if block is None else block_sha256(block)
+    return out
 
 
 def canonical_sha256(obj: Any) -> str:
@@ -105,7 +112,7 @@ def canonical_sha256(obj: Any) -> str:
 
 
 async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
-                           interactive: bool = False, arm: Arm = "D0") -> dict[str, Any]:
+                           interactive: bool = False, arm: Arm = DEFAULT_ARM) -> dict[str, Any]:
     return await _audited(trace, lambda: _deliberate(trace, question, condition, interactive, arm))
 
 
@@ -223,11 +230,11 @@ async def _replay(trace: RunTrace, source: str, arm: Arm,
 
 
 async def _deliberate(trace: RunTrace, question: str, condition: str,
-                      interactive: bool, arm: Arm = "D0") -> tuple[dict[str, Any], bool]:
+                      interactive: bool, arm: Arm = DEFAULT_ARM) -> tuple[dict[str, Any], bool]:
     """The run as before 6f.5. Returns (what run_complete carries, whether there is a valid
     Editor output to audit)."""
     horizon_preflight()
-    if arm == "D1":  # refuse before any model call, whichever figures the Host casts
+    if arm != "D0":  # refuse before any model call, whichever figures the Host casts
         dossier_preflight([f.figure_id for f in load_roster() if f.corpus == "built"], arm)
     ask = (lambda kind, payload: ask_user(trace, kind, payload)) if interactive else None
     decision = await host_decide(trace, question, ask=ask, boundary=True)
@@ -247,7 +254,7 @@ async def _choir(trace: RunTrace, choir_input: ChoirInput, record: HostDecisionR
     """The Choir once the Host has decided: the arm recorded, fact_pack_shown, the ring or the
     lanes, the Editor. Shared by a deliberation run and a replay."""
     names = {f.figure_id: f.name for f in load_roster()}
-    dossiers = dossier_preflight(cast, arm)  # D1: refused here, before any figure turn
+    dossiers = dossier_preflight(cast, arm)  # refused here, before any figure turn
     trace.annotate("arm", arm)
     trace.emit("dossier_arm", "system", {"arm": arm, "dossiers": dossiers})
     pack = choir_input.fact_pack

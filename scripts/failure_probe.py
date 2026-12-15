@@ -878,6 +878,81 @@ async def row_25_round1():
     return got[2], misses
 
 
+class LateFirst:
+    """hub_and_spoke's asyncio, except that wait() returns its done set as a list with the lane
+    named `late` first: what set iteration may do, made certain. Records each done batch."""
+
+    def __init__(self, late):
+        self.late, self.batches = late, []
+
+    def __getattr__(self, name):
+        return getattr(asyncio, name)
+
+    async def wait(self, fs, **kwargs):
+        done, pending = await asyncio.wait(fs, **kwargs)
+        ordered = sorted(done, key=lambda t: t.get_name() != f"lane:{self.late}")
+        self.batches.append([t.get_name() for t in ordered])
+        return ordered, pending
+
+
+async def row_25_order():
+    """O17's race: two lanes stop the run in one wait. The earlier records budget_exhausted
+    first but raises after the later; wait() hands back the later first. The earlier is named,
+    and no task's exception is left unretrieved."""
+    import gc
+    import choir.hub_and_spoke as hs
+    from core.trace import RunTrace
+    from host.records import ChoirInput
+    misses = []
+    early, late = CAST[0], CAST[1]
+    go = asyncio.Event()
+
+    async def fake_turn(lane, *args, **kwargs):
+        fid = lane.figure_id
+        if fid not in (early, late):
+            await asyncio.sleep(30)  # still running when the run stops: cancelled
+        if fid == late:
+            await asyncio.sleep(0.05)  # records its stop second
+        lane.emit("budget_exhausted", "figure", {"role": "figure", "figure": fid,
+                                                  "spent_usd": 1.0, "cap_usd": 0.2,
+                                                  "source": "run_cap"})
+        if fid == early:
+            await go.wait()  # raises only once the later lane has recorded and raised
+        else:
+            go.set()
+        raise llm.RunBudgetExhausted(f"run cap at {fid}", source="run_cap", role="figure",
+                                     figure=fid, spent_usd=1.0, cap_usd=0.2)
+
+    loop = asyncio.get_running_loop()
+    seen, old_handler = [], loop.get_exception_handler()
+    loop.set_exception_handler(lambda _loop, context: seen.append(str(context.get("message"))))
+    proxy = LateFirst(late)
+    saved = (hs.figure_turn, hs.asyncio)
+    hs.figure_turn, hs.asyncio = fake_turn, proxy
+    trace = RunTrace()
+    raised = None
+    try:
+        await hs.run_lanes(trace, ChoirInput(canonical_question="q", fact_pack=None),
+                           list(CAST), "A", model=None)
+    except llm.BudgetExhausted as error:
+        raised = error
+    finally:
+        hs.figure_turn, hs.asyncio = saved
+        trace.finish("failed")
+    gc.collect()
+    await asyncio.sleep(0)
+    loop.set_exception_handler(old_handler)
+    events = [json.loads(line) for line in (trace.dir / "events.jsonl").open()]
+    order = [e["figure"] for e in events if e["type"] == "budget_exhausted"]
+    check(order == [early, late], f"recorded order {order}", misses)
+    check(any(b[:2] == [f"lane:{late}", f"lane:{early}"] for b in proxy.batches),
+          f"never both in one wait, later first: {proxy.batches}", misses)
+    check(getattr(raised, "figure", None) == early,
+          f"raised {getattr(raised, 'figure', None)} (want {early}, recorded first)", misses)
+    check(not [m for m in seen if "never retrieved" in m], f"unretrieved: {seen}", misses)
+    return trace.dir, misses
+
+
 async def row_25_ring_r3():
     misses = []
     x = tokens_for(0.1, "figure")
@@ -1154,6 +1229,7 @@ ROWS = [
     ("22", "Editor (hub) non_transient", row_22(ring=False)),
     ("24", "abort mid-ring: aborted, no failure", row_24),
     ("25", "run cap: round-1 lanes", row_25_round1),
+    ("25", "run cap: two lanes in one wait, first named", row_25_order),
     ("25", "run cap: ring R3", row_25_ring_r3),
     ("25", "run cap: inside an Oracle request", row_25_oracle),
     ("25", "run cap: Researcher by search spend alone", row_25_researcher),

@@ -8,14 +8,15 @@
                                                           # live, every pause answered by a fixed protocol
     python -m scripts.run_deliberation --host-only "<question>" --scripted-answers "<text>"
                                                           # live: the Host alone, then the run ends
-    python -m scripts.run_deliberation --replay-host RUN_ID --arm D0|D1
+    python -m scripts.run_deliberation --replay-host RUN_ID --arm D0|D1|adopted
                                                           # live: the Choir on a host-only run's decisions
     … [--run-cap USD] [--role-timeout ROLE=SECONDS …]       # 8b: run-scoped fault flags
 
 P9-D_12 (the dossier A/B): --host-only runs choir.deliberation.host_only_run (the Host, the
 correction boundary answered by the script, no Choir); --replay-host runs replay_run on that run's
 frozen Host events (every role-host event but round_trip, re-emitted unchanged), in arm D0 (no
-dossier) or D1 (the figures' dossiers), asking no pause. A plain run stays arm D0.
+dossier) or D1 (the figures' dossiers), asking no pause. A plain run's arm is `adopted` (P9-D_14,
+Decisions O80: the dossiers in dossiers/ADOPTED.json), or the one --arm names.
 
 8b (§4): --run-cap sets this run's spend cap (D1) and --role-timeout one role's request timeout,
 both on the run's own trace (global config is never changed). Every flag used is recorded in the
@@ -44,7 +45,8 @@ import sys
 import time
 from typing import Any
 
-from choir.deliberation import deliberation_run, horizon_preflight, host_only_run, replay_run
+from choir.deliberation import (DEFAULT_ARM, deliberation_run, horizon_preflight, host_only_run,
+                                replay_run)
 from core import pause
 from core.events import Event
 from core.runner import relay
@@ -263,8 +265,14 @@ def parse_role_timeouts(values: list[str] | None) -> dict[str, float]:
     return out
 
 
+def plain_arm(arm: str | None) -> str:
+    """A plain run's arm: the one --arm names, else the default (adopted)."""
+    return arm or DEFAULT_ARM
+
+
 async def live(question: str | None, interactive: bool = True, configure=None,
-               scripted: str | None = None, body=None, note: str | None = None) -> int:
+               scripted: str | None = None, body=None, note: str | None = None,
+               arm: str | None = None) -> int:
     """--check, then exactly one run: a deliberation run, or `body` (host-only, replay). Never a
     retry. `scripted`: the clarify text for --scripted-answers (every pause answered by
     scripted_answer), or None (the terminal)."""
@@ -272,7 +280,8 @@ async def live(question: str | None, interactive: bool = True, configure=None,
         print("no run started: --check failed (0 model calls)")
         return 1
     if body is None:
-        body = partial(deliberation_run, question=question, condition="A", interactive=interactive)
+        body = partial(deliberation_run, question=question, condition="A", interactive=interactive,
+                       arm=plain_arm(arm))
         note = "deliberation run" + ("" if interactive else " (--auto)")
     events, error = [], None
     try:
@@ -364,8 +373,9 @@ def main():
                         help="P9-D_12: the Host alone (with --scripted-answers); no Choir")
     parser.add_argument("--replay-host", metavar="RUN_ID",
                         help="P9-D_12: the Choir on a host-only run's frozen decisions")
-    parser.add_argument("--arm", choices=["D0", "D1"],
-                        help="P9-D_12, with --replay-host: D0 no dossier, D1 the dossiers")
+    parser.add_argument("--arm", choices=["D0", "D1", "adopted"],
+                        help="D0 no dossier, D1 every dossier, adopted those in "
+                             "dossiers/ADOPTED.json (a plain run's default); --replay-host needs it")
     args = parser.parse_args()
     try:
         role_timeouts = parse_role_timeouts(args.role_timeout)
@@ -376,8 +386,11 @@ def main():
     if sum((args.prepare, args.check, args.question is not None,
             args.replay_host is not None)) != 1:
         parser.error("give exactly one of --prepare, --check, a question or --replay-host")
-    if (args.arm is None) != (args.replay_host is None):
-        parser.error("--replay-host and --arm go together")
+    if args.replay_host is not None and args.arm is None:
+        parser.error("--replay-host needs --arm")
+    if args.arm is not None and args.replay_host is None and (args.question is None
+                                                              or args.host_only):
+        parser.error("--arm goes with a question (not --host-only) or with --replay-host")
     if args.replay_host is not None and (args.auto or args.host_only
                                          or args.scripted_answers is not None):
         parser.error("--replay-host asks no pause: not with --auto, --host-only or "
@@ -405,7 +418,7 @@ def main():
         sys.exit(asyncio.run(live(args.question, configure=configure, body=body,
                                   note="host-only run", scripted=args.scripted_answers)))
     sys.exit(asyncio.run(live(args.question, interactive=not args.auto, configure=configure,
-                              scripted=args.scripted_answers)))
+                              scripted=args.scripted_answers, arm=args.arm)))
 
 
 if __name__ == "__main__":
