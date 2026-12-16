@@ -7,12 +7,13 @@
   question opens a stream that is only a doorbell: each ring says "there is more", and the page
   then asks for the same view as ever. A stream that drops is never opened again. The server folds the trace up to one event into a
   view (choir/view.py); this page asks for that view at each step and draws it. It joins nothing,
-  infers nothing and writes no line: the scripted ones (italic) are choir/veneer.py's, and what is
+  infers nothing and writes no line: the scripted ones (italic, or a figure's own printed words in
+  quotation marks with their source) are choir/veneer.py's, and what is
   neither those nor a value from the trace is a plain label.
   Every string from the server passes through h() before it joins markup: trace text is model text.
 -->
 <style>
-/* Walls mean "did not hear". Italic = scripted by code. Upright serif = the model's words; tinted block = quoted or the author's own text. */
+/* Walls mean "did not hear". Italic = scripted by code. Upright serif = the model's words; in quotation marks with a source under it, the figure's own printed words; tinted block = quoted or the author's own text. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#191313);--ink:light-dark(#241618,#f1e9e8);--soft:light-dark(#6b5759,#b9a6a6);--side:#4a1520;--tint:light-dark(#f7f0ee,#261c1c);--line:light-dark(#e2d4d1,#43312f);--wall:light-dark(#4a1520,#a86b74);--flag:light-dark(#b23a00,#ff9a63);
 --s0:light-dark(#1f4fa3,#8fb4f5);--s1:light-dark(#855600,#e5b454);--s2:light-dark(#0c6b6b,#6fcaca);--s3:light-dark(#6a3fb0,#c3a3f5);
 --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:system-ui,sans-serif}
@@ -50,6 +51,7 @@ h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}b
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts button{border:1px solid var(--line);background:none;border-radius:16px;min-height:32px;padding:3px 12px;font-size:13.5px;text-align:left;line-height:1.25}.acts button:hover{border-color:var(--wall)}
 .acts .ob{display:flex;align-items:center;gap:7px;padding-left:5px}.ob .disc{width:24px;height:24px;border-radius:50%}
 .sc{font:italic 400 17px/1.4 var(--serif);color:var(--soft);margin-block:6px 3px}.sc b{font-weight:600;color:var(--c,inherit)}
+.own{margin-block:6px 5px;line-height:1.4}.own .shown{font:600 17px/1.4 var(--serif)}.own .to{font-size:13.5px;color:var(--soft);white-space:nowrap}.own .to b{font-weight:600;color:var(--c,inherit)}.own .src{font-size:12.5px;line-height:1.35;color:var(--soft)}
 .leak{text-decoration:underline wavy var(--flag) 1.5px;text-underline-offset:4px}mark{background:light-dark(#ffe9a8,#6b4d10);color:inherit;border-radius:3px;padding:1px 0}
 .nar.sc{font-size:16px;margin:0}.nar{text-align:center;font-size:14px;color:var(--soft);padding:9px 10px}.nar b{color:var(--ink);font-weight:600}
 .day{display:flex;align-items:center;gap:14px;padding:14px 0 4px;font-weight:600;font-size:14px}.day::before,.day::after{content:"";flex:1;border-top:1px solid var(--line)}
@@ -117,7 +119,7 @@ summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">
-<nav id="side" aria-label="Runs and rooms"><div><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s.</p></div><div id="foot"><button id="aboutopen">About</button><div id="pages"></div></div></nav>
+<nav id="side" aria-label="Runs and rooms"><div><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s. Bold lines in quotation marks are the figure’s own printed words, with their source.</p></div><div id="foot"><button id="aboutopen">About</button><div id="pages"></div></div></nav>
 <main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Agent Choir</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
 <ol id="relay" aria-label="Who is working" hidden></ol>
 <section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><fieldset id="length" role="radiogroup" aria-label="Length of the answer"><div class="stops"></div><p class="small" id="lengthsays" aria-live="polite"></p></fieldset><div class="line"><p class="small">A few minutes, a few cents. Closing the tab stops it.</p><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="The twenty-four. Arrow keys move between them." data-rove></div></div></section>
@@ -206,7 +208,8 @@ const isNew = (...kinds) => age(s => kinds.includes(s.kind));
 // ---- One turn
 const flag = n => n ? `<p class="small flag">Notice: ${word({}, n.kind)}. ${h(n.reason)}</p>` : '';
 const lab = s => `<p class="lab">${s}</p>`;
-const say = l => !l ? '' : `<p class="sc${l.voice === 'narrator' ? ' nar' : ''}">${l.parts.map(p => p.text != null ? h(p.text) : `<b style="${col(p.figure_id)}">${h(p.name)}</b>`).join('')}</p>`;
+const own = o => `<div class="own"><p><span class="shown">“${h(o.shown)}”</span>${o.to ? ` <span class="to">to <b style="${col(o.to.figure_id)}">${h(o.to.name)}</b></span>` : ''}</p><p class="src">${h(o.source)}</p></div>`;  // a figure's own printed words, and where they were printed
+const say = l => !l ? '' : l.own ? own(l.own) + (l.parts.length ? say({...l, own: null}) : '') : `<p class="sc${l.voice === 'narrator' ? ' nar' : ''}">${l.parts.map(p => p.text != null ? h(p.text) : `<b style="${col(p.figure_id)}">${h(p.name)}</b>`).join('')}</p>`;
 const lines = t => S.turns[V.turns.indexOf(t)];
 function words(t, field, index, text) {  // the figure's words, with its unbridged terms and the found quote marked
   const at = p => p.field === field && p.index === index;
@@ -650,7 +653,6 @@ function leaveLibrary() { if (screen === 'lib') libraryAt = $('lib').scrollTop; 
 function openLibrary() { bare('lib'); $('lib').scrollTop = libraryAt; }
 
 // ---- About: four pages of their own, each in a frame. It never leaves this page, so a live run goes on
-// Blind mode (later) must hide portraits and names in these pages too: this is where it would tell them.
 function openAbout(at) {  // an address in ABOUT, or about/<run id>: that run's route on the map
   const [page, id] = at.split('/'), [name, path] = ABOUT[page];
   bare('about');

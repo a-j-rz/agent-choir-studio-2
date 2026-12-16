@@ -1,0 +1,199 @@
+{
+ "schema": "figure-phrases-1",
+ "kinds": ["arrives", "agrees", "disagrees", "builds_on", "asks", "challenges", "answers", "asks_oracle", "holds", "holds_with_more", "refines", "changes", "falls_short", "rests"],
+ "figures": {
+  "marcus_aurelius": {
+   "arrives": {"printed": "we are made for co-operation", "shown": "We are made for co-operation.", "passage_id": "ma-02-001", "source": "Meditations, Book II, 1"},
+   "agrees": {"printed": "Thou sayest well", "shown": "Thou sayest well.", "passage_id": "ma-12-036", "source": "Meditations, Book XII, 36"},
+   "challenges": {"printed": "What is there new in this", "shown": "What is there new in this?", "passage_id": "ma-09-037", "source": "Meditations, Book IX, 37"},
+   "rests": {"printed": "This is enough", "shown": "This is enough.", "passage_id": "ma-08-050", "source": "Meditations, Book VIII, 50"}
+  },
+  "plato": {
+   "arrives": {"printed": "let us begin", "shown": "Let us begin.", "passage_id": "pl-rep02-025", "source": "Socrates, in Republic II, 369B–369D"},
+   "agrees": {"printed": "I quite agree with you", "shown": "I quite agree with you.", "passage_id": "pl-rep03-033", "source": "Glaucon, in Republic III, 401D–402B"},
+   "disagrees": {"printed": "there I do not agree", "shown": "There I do not agree.", "passage_id": "pl-apo-032", "source": "Socrates, in Apology 30"},
+   "builds_on": {"printed": "let me add something more", "shown": "Let me add something more.", "passage_id": "pl-rep02-013", "source": "Adeimantus, in Republic II, 362E–363B"},
+   "asks": {"printed": "this is a question which I should like to ask of you", "shown": "This is a question which I should like to ask of you.", "passage_id": "pl-rep01-004", "source": "Socrates, in Republic I, 328C–328E"},
+   "challenges": {"printed": "are you really prepared to maintain this", "shown": "Are you really prepared to maintain this?", "passage_id": "pl-rep10-031", "source": "Glaucon, in Republic X, 608C–609A"},
+   "answers": {"printed": "I will try and tell you why", "shown": "I will try and tell you why.", "passage_id": "pl-men-044", "source": "Socrates, in Meno 89"},
+   "asks_oracle": {"printed": "I would fain learn if any one would teach me", "shown": "I would fain learn if any one would teach me.", "passage_id": "pl-pho-090", "source": "Socrates, in Phaedo 99"},
+   "holds": {"printed": "I have not changed my mind", "shown": "I have not changed my mind.", "passage_id": "pl-cri-014", "source": "Crito, in Crito 49"},
+   "holds_with_more": {"printed": "I have something more to say", "shown": "I have something more to say.", "passage_id": "pl-apo-032", "source": "Socrates, in Apology 30"},
+   "refines": {"printed": "I will explain myself more clearly", "shown": "I will explain myself more clearly.", "passage_id": "pl-gor-108", "source": "Socrates, in Gorgias 500"},
+   "changes": {"printed": "Now I recognize my error", "shown": "Now I recognize my error.", "passage_id": "pl-phr-034", "source": "Socrates, in Phaedrus"},
+   "falls_short": {"printed": "I have no knowledge of the kind", "shown": "I have no knowledge of the kind.", "passage_id": "pl-apo-008", "source": "Socrates, in Apology 20"},
+   "rests": {"printed": "now I will say no more", "shown": "Now I will say no more.", "passage_id": "pl-phr-033", "source": "Socrates, in Phaedrus"}
+  },
+  "frederick_douglass": {
+   "arrives": {"printed": "I feel exceedingly glad of the opportunity now afforded me", "shown": "I feel exceedingly glad of the opportunity now afforded me.", "passage_id": "fd-a01-001", "source": "My Bondage and My Freedom (1855), Reception Speech, Finsbury Chapel, 12 May 1846"},
+   "disagrees": {"printed": "such is not the state of the case", "shown": "Such is not the state of the case.", "passage_id": "fd-a05-002", "source": "My Bondage and My Freedom (1855), What to the Slave Is the Fourth of July?, Rochester, 5 Jul 1852"},
+   "asks": {"printed": "allow me to ask", "shown": "Allow me to ask.", "passage_id": "fd-a05-001", "source": "My Bondage and My Freedom (1855), What to the Slave Is the Fourth of July?, Rochester, 5 Jul 1852"},
+   "holds": {"printed": "Let me say again", "shown": "Let me say again.", "passage_id": "fd-a04-008", "source": "My Bondage and My Freedom (1855), Inhumanity of Slavery, Rochester, 8 Dec 1850"},
+   "holds_with_more": {"printed": "I have another reason", "shown": "I have another reason.", "passage_id": "fd-a01-023", "source": "My Bondage and My Freedom (1855), Reception Speech, Finsbury Chapel, 12 May 1846"},
+   "refines": {"printed": "Allow me to speak plainly", "shown": "Allow me to speak plainly.", "passage_id": "fd-a01-012", "source": "My Bondage and My Freedom (1855), Reception Speech, Finsbury Chapel, 12 May 1846"},
+   "changes": {"printed": "In this I was mistaken", "shown": "In this I was mistaken.", "passage_id": "fd-ch25-002", "source": "My Bondage and My Freedom (1855), Ch. XXV"}
+  },
+  "charles_darwin": {
+   "agrees": {"printed": "I willingly admit", "shown": "I willingly admit.", "passage_id": "cd-o-06-05-p5", "source": "On the Origin of Species (1872), Ch. VI"},
+   "disagrees": {"printed": "I cannot think so", "shown": "I cannot think so.", "passage_id": "cd-d-15-00-p29", "source": "The Descent of Man (1874), Pt II, Ch. XV"},
+   "builds_on": {"printed": "we may go further than this", "shown": "We may go further than this.", "passage_id": "cd-o-04-05-p1", "source": "On the Origin of Species (1872), Ch. IV"},
+   "refines": {"printed": "I must explain my meaning more fully", "shown": "I must explain my meaning more fully.", "passage_id": "cd-o-14-01-p13", "source": "On the Origin of Species (1872), Ch. XIV"},
+   "falls_short": {"printed": "I cannot satisfactorily answer this question", "shown": "I cannot satisfactorily answer this question.", "passage_id": "cd-d-18-04-p9", "source": "The Descent of Man (1874), Pt II, Ch. XVIII"}
+  },
+  "sun_tzu": {
+   "answers": {"printed": "I should say", "shown": "I should say.", "passage_id": "st-11-002", "source": "The Art of War, XI. The Nine Situations"}
+  },
+  "william_shakespeare": {
+   "arrives": {"printed": "lend me your ears", "shown": "Lend me your ears.", "passage_id": "ws-julius_caesar-009-005", "source": "Antony, in Julius Caesar, III.2"},
+   "agrees": {"printed": "I think so too", "shown": "I think so too.", "passage_id": "ws-othello-009-006", "source": "Othello, in Othello, III.3"},
+   "disagrees": {"printed": "I do not think so", "shown": "I do not think so.", "passage_id": "ws-hamlet-020-009", "source": "Hamlet, in Hamlet, V.2"},
+   "asks": {"printed": "Tell me but this", "shown": "Tell me but this.", "passage_id": "ws-othello-009-018", "source": "Iago, in Othello, III.3"},
+   "answers": {"printed": "this is my answer", "shown": "This is my answer.", "passage_id": "ws-julius_caesar-009-002", "source": "Brutus, in Julius Caesar, III.2"},
+   "asks_oracle": {"printed": "What means this", "shown": "What means this?", "passage_id": "ws-hamlet-009-006", "source": "Ophelia, in Hamlet, III.2"},
+   "holds": {"printed": "I am constant as the northern star", "shown": "I am constant as the northern star.", "passage_id": "ws-julius_caesar-008-003", "source": "Caesar, in Julius Caesar, III.1"},
+   "holds_with_more": {"printed": "One word more", "shown": "One word more.", "passage_id": "ws-hamlet-011-007", "source": "Hamlet, in Hamlet, III.4"},
+   "changes": {"printed": "Now I change my mind", "shown": "Now I change my mind.", "passage_id": "ws-julius_caesar-014-003", "source": "Cassius, in Julius Caesar, V.1"},
+   "falls_short": {"printed": "I know not what to say", "shown": "I know not what to say.", "passage_id": "ws-king_lear-023-003", "source": "Lear, in King Lear, IV.7"},
+   "rests": {"printed": "The rest is silence", "shown": "The rest is silence.", "passage_id": "ws-hamlet-020-015", "source": "Hamlet, in Hamlet, V.2"}
+  },
+  "carl_jung": {
+   "agrees": {"printed": "we are at one", "shown": "We are at one.", "passage_id": "cj-cp-09-iv-00-001", "source": "Collected Papers on Analytical Psychology (1917), Ch. IX — letter to Dr. Loÿ, 1913-02-04"},
+   "disagrees": {"printed": "I cannot entirely agree", "shown": "I cannot entirely agree.", "passage_id": "cj-cp-09-viii-00-003", "source": "Collected Papers on Analytical Psychology (1917), Ch. IX — letter to Dr. Loÿ, 1913-02-18"},
+   "refines": {"printed": "I have expressed myself very vaguely", "shown": "I have expressed myself very vaguely.", "passage_id": "cj-pu-2-08-00-050", "source": "Psychology of the Unconscious (1916), Pt II, Ch. VIII"},
+   "changes": {"printed": "I was wrong in my surmise", "shown": "I was wrong in my surmise.", "passage_id": "cj-cp-02-01-015", "source": "Collected Papers on Analytical Psychology (1917), Ch. II"},
+   "rests": {"printed": "That is all that I can or want to say", "shown": "That is all that I can or want to say.", "passage_id": "cj-cp-14-11-001", "source": "Collected Papers on Analytical Psychology (1917), Ch. XIV"}
+  },
+  "aristotle": {
+   "disagrees": {"printed": "I confess I cannot see much in what they say", "shown": "I confess I cannot see much in what they say.", "passage_id": "ar-eth-10-02-003", "source": "Ethics, Book X, Chapter II"},
+   "builds_on": {"printed": "let me add also", "shown": "Let me add also.", "passage_id": "ar-pol-2-03-002", "source": "Politics, Book II, Chapter III, 1261b"},
+   "asks": {"printed": "here is another question", "shown": "Here is another question.", "passage_id": "ar-pol-2-08-008", "source": "Politics, Book II, Chapter VIII, 1269a"},
+   "holds": {"printed": "to repeat what I have already said", "shown": "To repeat what I have already said.", "passage_id": "ar-pol-8-03-001", "source": "Politics, Book VIII, Chapter III, 1337b"},
+   "refines": {"printed": "Let us explain more clearly what we mean", "shown": "Let us explain more clearly what we mean.", "passage_id": "ar-poe-14-003", "source": "Poetics, ch. 14"},
+   "rests": {"printed": "Let thus much suffice", "shown": "Let thus much suffice.", "passage_id": "ar-eth-01-01-005", "source": "Ethics, Book I, Chapter I"}
+  },
+  "john_stuart_mill": {
+   "arrives": {"printed": "here let me begin", "shown": "Here let me begin.", "passage_id": "jsm-subjection-ch03-005", "source": "Subjection of Women (1869), Ch. III"},
+   "disagrees": {"printed": "Even in this I do not agree", "shown": "Even in this I do not agree.", "passage_id": "jsm-representative-ch10-017", "source": "Representative Government (1861), Ch. X"},
+   "builds_on": {"printed": "I will add", "shown": "I will add.", "passage_id": "jsm-utilitarianism-ch02-021", "source": "Utilitarianism (1861), Ch. II"},
+   "asks": {"printed": "let me then ask", "shown": "Let me then ask.", "passage_id": "jsm-subjection-ch03-022", "source": "Subjection of Women (1869), Ch. III"},
+   "holds": {"printed": "I must again repeat", "shown": "I must again repeat.", "passage_id": "jsm-utilitarianism-ch02-022", "source": "Utilitarianism (1861), Ch. II"},
+   "holds_with_more": {"printed": "there is another and a still deeper consideration", "shown": "There is another and a still deeper consideration.", "passage_id": "jsm-representative-ch10-014", "source": "Representative Government (1861), Ch. X"},
+   "changes": {"printed": "I once thought it conclusive. It now appears to me fallacious", "shown": "I once thought it conclusive. It now appears to me fallacious.", "passage_id": "jsm-representative-ch10-014", "source": "Representative Government (1861), Ch. X"}
+  },
+  "mary_wollstonecraft": {
+   "arrives": {"printed": "I utter my sentiments with freedom", "shown": "I utter my sentiments with freedom.", "passage_id": "mw-woman-dedication-002", "source": "A Vindication of the Rights of Woman (1792), Dedication"},
+   "agrees": {"printed": "I coincide with you in your opinion", "shown": "I coincide with you in your opinion.", "passage_id": "mw-men-letter-104", "source": "A Vindication of the Rights of Men (1790), Letter"},
+   "builds_on": {"printed": "I will go still further", "shown": "I will go still further.", "passage_id": "mw-woman-ch02-023", "source": "A Vindication of the Rights of Woman (1792), Ch. II"},
+   "challenges": {"printed": "I here throw down my gauntlet", "shown": "I here throw down my gauntlet.", "passage_id": "mw-woman-ch03-024", "source": "A Vindication of the Rights of Woman (1792), Ch. III"},
+   "holds": {"printed": "I still insist", "shown": "I still insist.", "passage_id": "mw-woman-ch03-003", "source": "A Vindication of the Rights of Woman (1792), Ch. III"},
+   "refines": {"printed": "I must be allowed to explain myself", "shown": "I must be allowed to explain myself.", "passage_id": "mw-woman-ch06-003", "source": "A Vindication of the Rights of Woman (1792), Ch. VI"}
+  },
+  "jane_austen": {
+   "arrives": {"printed": "I am delighted to find myself in such a circle", "shown": "I am delighted to find myself in such a circle.", "passage_id": "ja-emma-v2-ch14-013", "source": "Mrs Elton, in Emma (1815), Vol. II, Ch. XIV"},
+   "agrees": {"printed": "I perfectly agree with you", "shown": "I perfectly agree with you.", "passage_id": "ja-emma-v3-ch15-004", "source": "Mr Knightley, in Emma (1815), Vol. III, Ch. XV"},
+   "disagrees": {"printed": "I cannot quite agree with you", "shown": "I cannot quite agree with you.", "passage_id": "ja-pride-v1-ch02-003", "source": "Mr Bennet, in Pride and Prejudice (1813), Vol. I, Ch. II"},
+   "holds": {"printed": "I have nothing farther to say. You know my sentiments", "shown": "I have nothing farther to say. You know my sentiments.", "passage_id": "ja-pride-v3-ch14-013", "source": "Elizabeth Bennet, in Pride and Prejudice (1813), Vol. III, Ch. XIV"},
+   "holds_with_more": {"printed": "I have by no means done", "shown": "I have by no means done.", "passage_id": "ja-pride-v3-ch14-013", "source": "Lady Catherine de Bourgh, in Pride and Prejudice (1813), Vol. III, Ch. XIV"},
+   "changes": {"printed": "I had been grossly wrong", "shown": "I had been grossly wrong.", "passage_id": "ja-persuasion-ch23-025", "source": "Captain Wentworth, in Persuasion (1817), Ch. XXIII"},
+   "falls_short": {"printed": "I am quite at a loss", "shown": "I am quite at a loss.", "passage_id": "ja-northanger-ch10-014", "source": "Henry Tilney, in Northanger Abbey (1817), Ch. 10"}
+  },
+  "david_hume": {
+   "arrives": {"printed": "I call upon others to join me", "shown": "I call upon others to join me.", "passage_id": "dh-treatise-b1-p4-s07-002", "source": "A Treatise of Human Nature (1739–40), Bk. I, Pt. IV, Sect. VII"},
+   "disagrees": {"printed": "Though I should allow your premises, I must deny your conclusion", "shown": "Though I should allow your premises, I must deny your conclusion.", "passage_id": "dh-understanding-s11-022", "source": "An Enquiry concerning Human Understanding (1748), Sect. XI"},
+   "builds_on": {"printed": "I shall further add", "shown": "I shall further add.", "passage_id": "dh-dialogues-pt12-005", "source": "Cleanthes, in Dialogues concerning Natural Religion (1779), Pt. 12"},
+   "asks": {"printed": "I would fain ask", "shown": "I would fain ask.", "passage_id": "dh-treatise-b1-p1-s06-001", "source": "A Treatise of Human Nature (1739–40), Bk. I, Pt. I, Sect. VI"},
+   "challenges": {"printed": "Where then is the difficulty", "shown": "Where then is the difficulty?", "passage_id": "dh-dialogues-pt09-005", "source": "Cleanthes, in Dialogues concerning Natural Religion (1779), Pt. 9"},
+   "answers": {"printed": "to this I answer very readily", "shown": "To this I answer very readily.", "passage_id": "dh-treatise-b1-p3-s08-012", "source": "A Treatise of Human Nature (1739–40), Bk. I, Pt. III, Sect. VIII"},
+   "holds": {"printed": "I repeat it", "shown": "I repeat it.", "passage_id": "dh-treatise-b3-p2-s09-002", "source": "A Treatise of Human Nature (1739–40), Bk. III, Pt. II, Sect. IX"},
+   "holds_with_more": {"printed": "Nor is this all", "shown": "Nor is this all.", "passage_id": "dh-treatise-b1-p4-s05-009", "source": "A Treatise of Human Nature (1739–40), Bk. I, Pt. IV, Sect. V"},
+   "refines": {"printed": "I explain myself", "shown": "I explain myself.", "passage_id": "dh-treatise-b1-p3-s08-011", "source": "A Treatise of Human Nature (1739–40), Bk. I, Pt. III, Sect. VIII"},
+   "falls_short": {"printed": "this difficulty is too hard for my understanding", "shown": "This difficulty is too hard for my understanding.", "passage_id": "dh-treatise-appendix-013", "source": "A Treatise of Human Nature (1739–40), Appendix"},
+   "rests": {"printed": "here I stop my inquiry", "shown": "Here I stop my inquiry.", "passage_id": "dh-dialogues-pt04-009", "source": "Cleanthes, in Dialogues concerning Natural Religion (1779), Pt. 4"}
+  },
+  "confucius": {
+   "arrives": {"printed": "Is it not delightful to have friends coming from distant quarters", "shown": "Is it not delightful to have friends coming from distant quarters?", "passage_id": "cf-b01-001", "source": "Analects I.1–5"},
+   "falls_short": {"printed": "I am not equal to it", "shown": "I am not equal to it.", "passage_id": "cf-b14-006", "source": "Analects XIV.30–37"}
+  },
+  "saint_paul": {
+   "arrives": {"printed": "Grace to you and peace", "shown": "Grace to you and peace.", "passage_id": "sp-romans-001", "source": "Romans 1:1–14"},
+   "asks": {"printed": "This only would I learn of you", "shown": "This only would I learn of you.", "passage_id": "sp-galatians-006", "source": "Galatians 2:20–3:7"},
+   "answers": {"printed": "I give my judgment", "shown": "I give my judgment.", "passage_id": "sp-1-corinthians-012", "source": "1 Corinthians 7:23–34"},
+   "holds": {"printed": "As we said before, so say I now again", "shown": "As we said before, so say I now again.", "passage_id": "sp-galatians-001", "source": "Galatians 1:1–10"},
+   "falls_short": {"printed": "now I know in part", "shown": "Now I know in part.", "passage_id": "sp-1-corinthians-024", "source": "1 Corinthians 13:6–14:6"},
+   "rests": {"printed": "think on these things", "shown": "Think on these things.", "passage_id": "sp-philippians-007", "source": "Philippians 3:19–4:9"}
+  },
+  "karl_marx": {
+   "challenges": {"printed": "What does this accusation reduce itself to", "shown": "What does this accusation reduce itself to?", "passage_id": "km-manifesto-s2-013", "source": "Manifesto of the Communist Party (1848, with Engels), Sect. II"}
+  },
+  "adam_smith": {
+   "asks": {"printed": "I should be glad to know", "shown": "I should be glad to know.", "passage_id": "as-tms-p7-s3-c3-012", "source": "Theory of Moral Sentiments (1790 text), Pt. VII, Sect. III, Ch. III"},
+   "falls_short": {"printed": "I cannot pretend to speak with much precision", "shown": "I cannot pretend to speak with much precision.", "passage_id": "as-wn-b4-c05-029", "source": "Wealth of Nations (1776), Bk. IV, Ch. V"},
+   "rests": {"printed": "This is all that I think necessary to be observed at present", "shown": "This is all that I think necessary to be observed at present.", "passage_id": "as-wn-b1-c07-015", "source": "Wealth of Nations (1776), Bk. I, Ch. VII"}
+  },
+  "rene_descartes": {
+   "asks": {"printed": "here I desire to know", "shown": "Here I desire to know.", "passage_id": "rd-answers-o10-001", "source": "Answers to Hobbes's Objections (1641), Answer to Obj. X"},
+   "holds": {"printed": "my Position stands firm", "shown": "My Position stands firm.", "passage_id": "rd-meditations-m2-006", "source": "Meditations (1641), Med. II"},
+   "changes": {"printed": "I have been led to change my opinion", "shown": "I have been led to change my opinion.", "passage_id": "rd-discourse-p6-010", "source": "Discourse on the Method (1637), Pt. VI"},
+   "falls_short": {"printed": "I cannot tell, I dispute it not now", "shown": "I cannot tell, I dispute it not now.", "passage_id": "rd-meditations-m2-006", "source": "Meditations (1641), Med. II"}
+  },
+  "john_locke": {
+   "agrees": {"printed": "This I readily grant", "shown": "This I readily grant.", "passage_id": "jl-essay-b4-c20-015", "source": "Essay concerning Human Understanding (1690), Bk. IV, Ch. XX"},
+   "builds_on": {"printed": "To which let me add", "shown": "To which let me add.", "passage_id": "jl-essay-b1-c04-032", "source": "Essay concerning Human Understanding (1690), Bk. I, Ch. IV"},
+   "asks": {"printed": "I would fain know", "shown": "I would fain know.", "passage_id": "jl-essay-b1-c02-036", "source": "Essay concerning Human Understanding (1690), Bk. I, Ch. II"},
+   "holds_with_more": {"printed": "I have something further to add", "shown": "I have something further to add.", "passage_id": "jl-essay-b1-c03-019", "source": "Essay concerning Human Understanding (1690), Bk. I, Ch. III"},
+   "refines": {"printed": "To explain this a little more particularly", "shown": "To explain this a little more particularly.", "passage_id": "jl-essay-epistle-029", "source": "Essay concerning Human Understanding (1690), The Epistle to the Reader"},
+   "falls_short": {"printed": "I shall readily answer I know not", "shown": "I shall readily answer I know not.", "passage_id": "jl-essay-b2-c13-020", "source": "Essay concerning Human Understanding (1690), Bk. II, Ch. XIII"}
+  },
+  "immanuel_kant": {
+   "asks": {"printed": "I should be glad to know", "shown": "I should be glad to know.", "passage_id": "ik-pro-part1-017", "source": "Prolegomena to Any Future Metaphysics (1783), § 13"},
+   "answers": {"printed": "there is no difficulty in answering this", "shown": "There is no difficulty in answering this.", "passage_id": "ik-cpr-aesthetic-018", "source": "Critique of Pure Reason (1781), Transcendental Æsthetic"},
+   "holds": {"printed": "I have nothing more to add on the subject", "shown": "I have nothing more to add on the subject.", "passage_id": "ik-pro-part3-031", "source": "Prolegomena to Any Future Metaphysics (1783), §§ 54–55"},
+   "holds_with_more": {"printed": "We shall say only one thing more", "shown": "We shall say only one thing more.", "passage_id": "ik-cj-p2-d1-030", "source": "Critique of Judgement (1790), Pt. II, § 67"},
+   "changes": {"printed": "I now retract it", "shown": "I now retract it.", "passage_id": "ik-pro-part1-023", "source": "Prolegomena to Any Future Metaphysics (1783), § 13"},
+   "falls_short": {"printed": "I humbly confess that this is completely beyond my power", "shown": "I humbly confess that this is completely beyond my power.", "passage_id": "ik-cpr-preface-1-006", "source": "Critique of Pure Reason (1781), Preface to the First Edition"},
+   "rests": {"printed": "This is all I require at present", "shown": "This is all I require at present.", "passage_id": "ik-pro-part3-030", "source": "Prolegomena to Any Future Metaphysics (1783), § 54"}
+  },
+  "friedrich_nietzsche": {
+   "arrives": {"printed": "From the crags I gaily greet you", "shown": "From the crags I gaily greet you.", "passage_id": "fn-jw-songs-007", "source": "The Joyful Wisdom (1887), Appendix: Songs of Prince Free-as-a-Bird"},
+   "disagrees": {"printed": "Thou art mistaken", "shown": "Thou art mistaken.", "passage_id": "fn-z-d64-002", "source": "Zarathustra, in Thus Spake Zarathustra (1885), Pt. IV, The Leech"},
+   "asks": {"printed": "let me ask by the way", "shown": "Let me ask by the way.", "passage_id": "fn-jw-b5-090", "source": "The Joyful Wisdom (1887), Book Fifth, §381"},
+   "asks_oracle": {"printed": "I do not understand this", "shown": "I do not understand this.", "passage_id": "fn-jw-b1-052", "source": "A listener, in The Joyful Wisdom (1882), Book First, §§32–34"},
+   "holds": {"printed": "I repeat it once more", "shown": "I repeat it once more.", "passage_id": "fn-jw-b5-045", "source": "The Joyful Wisdom (1887), Book Fifth, §357"},
+   "holds_with_more": {"printed": "one thing more do I know", "shown": "One thing more do I know.", "passage_id": "fn-z-d45-001", "source": "Zarathustra, in Thus Spake Zarathustra (1884), Pt. III, The Wanderer"},
+   "refines": {"printed": "to put it still more precisely", "shown": "To put it still more precisely.", "passage_id": "fn-gm-e3-055", "source": "The Genealogy of Morals (1887), Third Essay, §15"},
+   "falls_short": {"printed": "It is beyond my power", "shown": "It is beyond my power.", "passage_id": "fn-z-d44-002", "source": "Zarathustra, in Thus Spake Zarathustra (1883), Pt. II, The Stillest Hour"}
+  },
+  "niccolo_machiavelli": {
+   "asks_oracle": {"printed": "I confesse that I understand not", "shown": "I confesse that I understand not.", "passage_id": "nm-aow-6-021", "source": "Baptista, in The Art of War (1521), Book VI"},
+   "refines": {"printed": "to make plain what I mean", "shown": "To make plain what I mean.", "passage_id": "nm-disc-1-55-005", "source": "Discourses on the First Decade of Titus Livius (1517), Book I, Chapter LV"}
+  },
+  "thomas_hobbes": {
+   "agrees": {"printed": "I think so too", "shown": "I think so too.", "passage_id": "th-dia-06-012", "source": "The Philosopher, in Dialogue of the Common Laws (1666), Of heresy"},
+   "disagrees": {"printed": "I think otherwise", "shown": "I think otherwise.", "passage_id": "th-ln-letter-002", "source": "Of Liberty and Necessity (1654), To the Lord Marquis of Newcastle"},
+   "asks": {"printed": "I would fain know", "shown": "I would fain know.", "passage_id": "th-bra-answer-127", "source": "Answer to Bishop Bramhall (1668), The Answer"},
+   "answers": {"printed": "Well then, to your question", "shown": "Well then, to your question.", "passage_id": "th-beh-1-077", "source": "Speaker A, in Behemoth (1668), Part I"},
+   "asks_oracle": {"printed": "I do not well understand you", "shown": "I do not well understand you.", "passage_id": "th-beh-3-046", "source": "Speaker B, in Behemoth (1668), Part III"},
+   "refines": {"printed": "I say more plainly", "shown": "I say more plainly.", "passage_id": "th-dc-preface-014", "source": "Philosophical Rudiments (1647), The Author’s Preface to the Reader"},
+   "falls_short": {"printed": "I confess I know not", "shown": "I confess I know not.", "passage_id": "th-hn-c08-003", "source": "Human Nature (1650), Ch. VIII"},
+   "rests": {"printed": "But no more of this", "shown": "But no more of this.", "passage_id": "th-dav-019", "source": "Answer to Davenant's Preface before Gondibert (1650)"}
+  },
+  "benjamin_franklin": {
+   "disagrees": {"printed": "I am rather of the contrary opinion", "shown": "I am rather of the contrary opinion.", "passage_id": "bf-am1-05-005", "source": "The Interest of Great Britain considered"},
+   "answers": {"printed": "I know not whether I can answer it to your satisfaction", "shown": "I know not whether I can answer it to your satisfaction.", "passage_id": "bf-phil-02-019", "source": "Letters and Papers on Philosophical Subjects (1753), Water-Spouts and Whirlwinds compared, to Doctor ---- of Boston"},
+   "holds_with_more": {"printed": "There is a great deal more to be said", "shown": "There is a great deal more to be said.", "passage_id": "bf-am1-05-065", "source": "The Interest of Great Britain considered"},
+   "refines": {"printed": "I must explain my meaning", "shown": "I must explain my meaning.", "passage_id": "bf-phil-44-003", "source": "Letters and Papers on Philosophical Subjects (1765), On the Harmony and Melody of the old Scotch Tunes, to Lord Kaims"},
+   "changes": {"printed": "Experience has convinced me of my error", "shown": "Experience has convinced me of my error.", "passage_id": "bf-phil-35-038", "source": "Letters and Papers on Philosophical Subjects (1785), On the Causes and Cure of Smoky Chimnies, to Dr. Ingenhausz"},
+   "falls_short": {"printed": "I am still at a loss", "shown": "I am still at a loss.", "passage_id": "bf-elec-19-007", "source": "Letters and Papers on Electricity (1755), Differences in the Qualities of Glass, to Dr. L---- at Charles Town"}
+  },
+  "william_james": {
+   "disagrees": {"printed": "I cannot agree", "shown": "I cannot agree.", "passage_id": "wj-pu-appb-022", "source": "A Pluralistic Universe (1905), Appendix B, The Experience of Activity"},
+   "asks": {"printed": "may I ask you", "shown": "May I ask you.", "passage_id": "wj-mt-c15-004", "source": "The Pragmatist, in The Meaning of Truth (1909), Ch. XV, A Dialogue"},
+   "challenges": {"printed": "This, indeed, sounds profound, but I challenge the profundity", "shown": "This, indeed, sounds profound, but I challenge the profundity.", "passage_id": "wj-mt-c06-013", "source": "The Meaning of Truth (1907), Ch. VI, A Word More about Truth"},
+   "holds": {"printed": "Once more, then, I repeat", "shown": "Once more, then, I repeat.", "passage_id": "wj-vre-l16-17-061", "source": "The Varieties of Religious Experience (1902), Lectures XVI and XVII, Mysticism"},
+   "holds_with_more": {"printed": "more remains to be told", "shown": "More remains to be told.", "passage_id": "wj-vre-l16-17-061", "source": "The Varieties of Religious Experience (1902), Lectures XVI and XVII, Mysticism"},
+   "changes": {"printed": "I was bankrupt intellectualistically, and had to change my base", "shown": "I was bankrupt intellectualistically, and had to change my base.", "passage_id": "wj-pu-l07-013", "source": "A Pluralistic Universe (1909), Lecture VII, The Continuity of Experience"},
+   "falls_short": {"printed": "To answer this difficulty fully is impossible at this stage", "shown": "To answer this difficulty fully is impossible at this stage.", "passage_id": "wj-prag-l02-029", "source": "Pragmatism (1907), Lecture II, What Pragmatism Means"},
+   "rests": {"printed": "I say no more: I must leave life to teach the lesson", "shown": "I say no more: I must leave life to teach the lesson.", "passage_id": "wj-pu-l07-013", "source": "A Pluralistic Universe (1909), Lecture VII, The Continuity of Experience"}
+  }
+ }
+}

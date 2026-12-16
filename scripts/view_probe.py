@@ -71,14 +71,31 @@ skips it, as absent runs do: a SKIP is never a pass.
     53  a busy server and one that did not answer are told apart, in the view and in the words
     54  the page is called Agent Choir; the map says what the check and the Detective never see
 
+P10-H: a figure's own printed words (choir/phrases.json). Cases 18, 19, 21 and 23 test our own lines,
+so they run with no phrases
+    55  the file: its hash, the roster's 24, the 14 kinds, and `shown` no more than a raised first letter
+        and an end mark away from `printed`
+    56  every phrase stands in the passage it names, in this machine's corpora; without them, a SKIP
+    57  the first line of a kind is the phrase and the next is ours, for every figure and kind, in both
+        topologies; every other line is the one the run has with no phrases
+    58  a prefix reads as the whole at every event. A turn whose own notices are still being written is
+        left out until its stop, as the page leaves it: a refusal is recorded after the turn it refuses
+    59  the addressee never chooses the phrase, and is never in it
+    60  no phrase holds a roster name or a title
+    61  a refused target and a contradictory declaration have no line, and leave the phrase for later
+    62  no module but the view and the app reaches the veneer, and nothing else reads the file
+    63  the page: the phrase in quotation marks, its source always under it, our words apart (needs a
+        JavaScript engine: without one, a SKIP)
+
     29  historical: every live run's script builds at every step; every place slices to its quote;
-        cases 30 to 32 hold on every live run
+        cases 30 to 32 hold on every live run, and case 57's rule
 
     14  historical: every finished live run builds at its last event and at each of its steps, and
         a quote has no quoted_turn exactly when the registry gave a notice of it
 """
 
 import argparse
+import ast
 import asyncio
 import contextlib
 import hashlib
@@ -721,6 +738,23 @@ def one(value):
     return value[0] if isinstance(value, list) else value
 
 
+@contextlib.contextmanager
+def unphrased():
+    """Our own lines alone: every figure as one with no printed words."""
+    kept, veneer.phrases = veneer.phrases, {}
+    try:
+        yield
+    finally:
+        veneer.phrases = kept
+
+
+def plainly(case):
+    def run(m):
+        with unphrased():
+            case(m)
+    return run
+
+
 def spoken(round=2, pad=0, **more):
     """(script of Jung's turn, its seq): one turn in this round, after `pad` other events."""
     r = Run().host()
@@ -734,6 +768,7 @@ def spoken(round=2, pad=0, **more):
     return veneer.script(build_view(r.events, NAMES))["turns"][-1], seq
 
 
+@plainly
 def case_18(m):
     for place, said, variants in SAYS:
         for pad in range(len(variants)):
@@ -780,6 +815,7 @@ def case_18(m):
     check(text(hard) == "Round 1 ends. Two figures have failed, so the run stops.", text(hard), m)
 
 
+@plainly
 def case_19(m):
     run = ring_run().events
     a, b = (json.dumps(veneer.script(build_view(run, NAMES))) for _ in range(2))
@@ -809,6 +845,7 @@ def case_20(m):
         check(not found, f"{t!r}: {found}", m)
 
 
+@plainly
 def case_21(m):
     for place, said, _ in SAYS[:5]:
         shapes = set()
@@ -834,6 +871,7 @@ def case_22(m):
           "the declaration or its notice is lost", m)
 
 
+@plainly
 def case_23(m):
     for rnd in (1, 2, 3, 4):
         got, seq = spoken(round=rnd)
@@ -1072,9 +1110,33 @@ def case_31(m):
                   f"a contradiction has a line at stop {s['seq']}", m)
 
 
+# kind → the lines of ours its phrase stands in for, written out from the brief's table.
+OURS = {"agrees": [veneer.RELATIONS["agrees"]], "disagrees": [veneer.RELATIONS["disagrees"]],
+        "builds_on": [veneer.RELATIONS["builds_on"]], "asks": [veneer.QUESTION],
+        "challenges": [veneer.CHALLENGE], "answers": [veneer.ANSWER], "asks_oracle": [veneer.ORACLE],
+        "holds": [veneer.HELD, veneer.HELD_AT_THE_END], "holds_with_more": [veneer.HELD_WITH_MORE],
+        "refines": [veneer.REFINED], "changes": [veneer.CHANGED], "falls_short": [veneer.INSUFFICIENT],
+        "rests": [veneer.LAST], "arrives": [(veneer.ARRIVES,)]}
+ADDRESSED = ("agrees", "disagrees", "builds_on", "asks", "challenges")  # our line names someone
+OWN = "\0"
+
+
+def kind_of(line) -> str | None:
+    """The kind of one of our lines, read from its words alone."""
+    shape = "".join(p.get("text", "{to}") for p in line["parts"])
+    if line["voice"] == "narrator":
+        return "arrives" if shape == veneer.ARRIVES.replace("{name}", "{to}") else None
+    shape = shape.removesuffix(" " + veneer.CHALLENGE_STANDS)
+    return next((k for k, groups in OURS.items() for g in groups if shape in g), None)
+
+
 def kinds(view, script):
     """(kind, seq, place in the turn, the line as a template) of every line with variants."""
     def shape(line):
+        if line and line.get("own"):
+            return next(f"{OWN}{kind}|{p['shown']}" for mine in veneer.phrases.values()
+                        for kind, p in mine.items() if p["passage_id"] == line["own"]["passage_id"]
+                        and p["shown"] == line["own"]["shown"])
         return line and "".join(p.get("text", "{to}") for p in line["parts"])
     groups = (*veneer.RELATIONS.values(), veneer.QUESTION, veneer.CHALLENGE, veneer.ANSWER,
               veneer.WITHDRAWAL, veneer.ORACLE, veneer.INSUFFICIENT, veneer.CHANGED,
@@ -1087,6 +1149,10 @@ def kinds(view, script):
                 found += [(t["seq"], i, shape(x)) for i, x in
                           enumerate(value if isinstance(value, list) else [value]) if x]
         for seq, i, words in found:
+            if words.startswith(OWN):
+                kind, words = words.removeprefix(OWN).split("|", 1)
+                yield OURS[kind][0], seq, i, words
+                continue
             words = words.removesuffix(" " + veneer.CHALLENGE_STANDS)
             for group in groups:
                 if words in group:
@@ -1148,6 +1214,7 @@ def history_10b(run_dir: Path) -> tuple[list[str], int]:
         for s in loaded["steps"]:
             json.dumps(veneer.script(build_view(events[:at[s["seq"]]], NAMES)))
         misses += steady(events, run_dir.name)
+        replaced(loaded["view"], run_dir.name, misses)
         for t, q in quotes(loaded["view"]):
             if (q["quoted_turn"] or {}).get("place"):
                 got = sliced(loaded["view"], q["quoted_turn"])
@@ -1819,6 +1886,328 @@ def case_54(m):
     check("The length you chose" in given, f"the Editor: {given}", m)
 
 
+PHRASES = ROOT / "choir" / "phrases.json"
+PHRASES_SHA256 = "26bb6e0d45a040a24f9eef17d0a4c219009ebbfedcbd471601ab92a8a1aa037b"
+
+
+def said_by(view, script):
+    """(figure, line) of every line a phrase may replace, each figure's in the order it said them."""
+    for c in view["cast"]:
+        if script["cast"][c["figure_id"]]["arrives"]:
+            yield c["figure_id"], script["cast"][c["figure_id"]]["arrives"]
+    pairs = list(zip(view["turns"], script["turns"]))
+    asked = [(o["seq"], i, n) for i, (t, _) in enumerate(pairs)
+             for n, o in enumerate(t["private"]["oracle"])]
+    for _, i, n in sorted(asked):
+        t, line = pairs[i][0], pairs[i][1]["oracle"][n]
+        yield t["figure_id"], line
+    for t, s in sorted((p for p in pairs if p[0]["said"]), key=lambda p: p[0]["seq"]):
+        for key in ("answer", "stances", "declares", "last", "question", "challenges"):
+            for line in s[key] if isinstance(s[key], list) else [s[key]]:
+                yield t["figure_id"], line
+
+
+def replaced(view, name, m) -> list[tuple[str, str]]:
+    """Section 2's rule on one view, against the same view's script with no phrases: the (figure, kind)
+    of every phrase shown, and a miss for any other difference."""
+    with unphrased():
+        ours = veneer.script(view)
+    got, shown = veneer.script(view), []
+    was, now = list(said_by(view, ours)), list(said_by(view, got))
+    check(len(was) == len(now), f"{name}: {len(was)} lines, now {len(now)}", m)
+    for (fid, old), (_, new) in zip(was, now):
+        kind = old and kind_of(old)
+        mine = veneer.phrases.get(fid, {}).get(kind)
+        if not mine or (fid, kind) in shown:
+            check(new == old, f"{name}: {fid}: {new}, not {old}", m)
+            continue
+        shown.append((fid, kind))
+        to = next((p for p in old["parts"] if "name" in p), None) if kind in ADDRESSED else None
+        more = [{"text": veneer.CHALLENGE_STANDS}] if text(old).endswith(
+            " " + veneer.CHALLENGE_STANDS) else []
+        check(new == {"voice": "figure", "parts": more, "own": {
+            "shown": mine["shown"], "source": mine["source"], "passage_id": mine["passage_id"],
+            "to": to}}, f"{name}: {fid} {kind}: {new}", m)
+
+    def rest(script):  # all that no phrase may touch
+        return {**script, "cast": {f: c["short"] for f, c in script["cast"].items()},
+                "turns": [t["withdrawals"] for t in script["turns"]]}
+    check(rest(got) == rest(ours), f"{name}: a line outside the table changed", m)
+    return shown
+
+
+def as_figure(run: Run, fid) -> list[dict]:
+    """The run's events with this figure in Jung's seat, and Jung in its own if it had one."""
+    other = {B: fid, fid: B}
+    return json.loads(re.sub(rf'"({B}|{fid})"', lambda x: f'"{other[x.group(1)]}"',
+                             json.dumps(run.events)))
+
+
+def case_55(m):
+    data = PHRASES.read_bytes()
+    check(hashlib.sha256(data).hexdigest() == PHRASES_SHA256, "the file is not the one the owner read", m)
+    held = json.loads(data)
+    figures = held["figures"]
+    check(set(figures) == set(NAMES) and len(figures) == 24, f"figures {sorted(figures)}", m)
+    check(set(held["kinds"]) == set(OURS) and len(held["kinds"]) == 14, f"kinds {held['kinds']}", m)
+    check(sum(map(len, figures.values())) == 145, "not 145 phrases", m)
+    for fid, mine in figures.items():
+        check(set(mine) <= set(OURS), f"{fid}: {sorted(set(mine) - set(OURS))}", m)
+        for kind, p in mine.items():
+            check(set(p) == {"printed", "shown", "passage_id", "source"} and all(p.values()),
+                  f"{fid} {kind}: {p}", m)
+            first, end = p["printed"][0].upper() + p["printed"][1:], p["shown"][-1:]
+            check(p["shown"] == first + end and end in ".?!", f"{fid} {kind}: {p['shown']!r}", m)
+    check(veneer.phrases == figures, "the veneer holds something else", m)
+
+
+def case_56(m):
+    def flat(words):  # as the mining compared them: any run of white space is one space
+        return re.sub(r"\s+", " ", words).strip()
+    figures = json.loads(PHRASES.read_text(encoding="utf-8"))["figures"]
+    files = {f: ROOT / "corpora" / f / "data" / "chunks.jsonl" for f in figures}
+    gone = [f for f, path in files.items() if not path.is_file()]
+    for fid in figures.keys() - set(gone):
+        texts = {c["chunk_id"]: c["text"] for c in map(json.loads, files[fid].open(encoding="utf-8"))}
+        for kind, p in figures[fid].items():
+            check(re.search(rf"(?<!\w){re.escape(flat(p['printed']))}(?!\w)",
+                            flat(texts.get(p["passage_id"], ""))),
+                  f"{fid} {kind}: {p['printed']!r} is not in {p['passage_id']}", m)
+    return Skip(f"no corpus here for {len(gone)} of {len(figures)} figures") if gone else None
+
+
+def usage() -> dict[str, Run]:
+    """Runs in which Jung needs every kind of line, twice where a run allows it."""
+    lacking = {"status": "insufficient_corpus_basis", "declarations": ["insufficient_corpus_basis"]}
+    said = {"changes": {"declarations": ["changed_position", "direct_challenge_remains"]},
+            "refines": {"declarations": ["refined_position"]},
+            "holds": {"declarations": ["no_material_change"]},
+            "holds_with_more": {"declarations": ["no_material_change", "new_argument"]},
+            "falls_short": lacking}
+    runs = {}
+    for kind, more in said.items():
+        r = Run().host()
+        for f in CAST:
+            r.bind(f)
+        for n in (1, 2):
+            r.ask(B, n)
+            r.bridge(B, n)
+        for f in (C, B, A, D):
+            r.speak(f)
+        for n in (2, 3, 4):  # holds: twice within the rounds, then in the last
+            r.bind(B, n, 1)
+            r.speak(B, n, 1, **more, answer={"question_id": "q1", "text": "t"}, stances=[
+                {"to": t, "relation": x, "quote": "q"} for t in (A, C)
+                for x in ("agrees", "disagrees", "builds_on")], withdrawals=[{"quote": "q"}],
+                question={"to": D, "text": "a?", "quote": "q", "from_challenge": None},
+                challenges=[{"to": t, "claim": "c", "quote": "q"} for t in (A, D)])
+        runs[f"token_ring, {kind}"] = r.answer()
+    last = Run().host()
+    last.bind(B, 4, 1)
+    last.speak(B, 4, 1, declarations=["no_material_change"])
+    runs["token_ring, holds in the last round only"] = last
+    hub = Run().host("hub_and_spoke")
+    hub.bind(B)
+    for n in (1, 2):
+        hub.ask(B, n)
+        hub.bridge(B, n)
+    hub.speak(B, status="insufficient_corpus_basis")
+    runs["hub_and_spoke"] = hub
+    return runs
+
+
+def case_57(m):
+    runs, whole = usage(), []
+    for fid, mine in veneer.phrases.items():
+        seen = {"token_ring": set(), "hub_and_spoke": set()}
+        for name, run in runs.items():
+            view = build_view(as_figure(run, fid), NAMES)
+            shown = replaced(view, f"{fid}, {name}", m)
+            seen[name.split(",")[0]] |= {k for f, k in shown if f == fid}
+            with unphrased():
+                asked = [kind_of(x) for f, x in said_by(view, veneer.script(view)) if f == fid and x]
+            once = {k for k in asked if k and asked.count(k) < 2}
+            whole += [(k, name) for k in asked if k]
+            check("last round only" in name or once <= {"arrives", "rests", "falls_short"},
+                  f"{name}: used once only: {once}", m)
+        check(seen["token_ring"] == set(mine), f"{fid}: shown {sorted(seen['token_ring'])}", m)
+        check(seen["hub_and_spoke"] == set(mine) & {"arrives", "asks_oracle", "falls_short"},
+              f"{fid}, hub-and-spoke: {sorted(seen['hub_and_spoke'])}", m)
+    check({k for k, _ in whole} == set(OURS), "the probe's runs do not need every kind", m)
+    own = veneer._Own()  # a figure arrives once in a run, and has one last word: asked twice here
+    for fid, mine in veneer.phrases.items():
+        for kind in OURS:
+            got = [own.line(fid, kind) is not None for _ in range(2)]
+            check(got == [kind in mine, False], f"{fid} {kind}: {got}", m)
+
+
+def prefixes(events, name, m) -> int:
+    """Every event of a run: each line there is the whole run's. How many lines were held back until
+    their turn's own records were in."""
+    whole_view = build_view(events, NAMES)
+    whole, early = veneer.script(whole_view), 0
+    stop = {(s["figure_id"], s["round"]): s["seq"] for s in steps(events) if s["kind"] == "speaks"}
+    for n in range(1, len(events) + 1):
+        view = build_view(events[:n], NAMES)
+        got = veneer.script(view)
+        for fid, c in got["cast"].items():
+            check(c["arrives"] in (None, whole["cast"][fid]["arrives"]),
+                  f"{name}, event {n}: {fid} arrives otherwise", m)
+        for t, mine in zip(view["turns"], got["turns"]):
+            full = whole["turns"][next(i for i, w in enumerate(whole_view["turns"]) if (
+                w["figure_id"], w["round"]) == (t["figure_id"], t["round"]))]
+            asked = mine["oracle"] == full["oracle"][:len(mine["oracle"])]
+            same = {**mine, "oracle": 0} == {**full, "oracle": 0}
+            if t["said"] and not same and events[n - 1]["seq"] < stop.get((t["figure_id"], t["round"]), 0):
+                early, same = early + 1, True
+            check(asked and (same or not t["said"]),
+                  f"{name}, event {n}: {t['figure_id']} round {t['round']} reads otherwise", m)
+    return early
+
+
+def refusals() -> Run:
+    """Jung's first agreement, question and challenge are refused and its first declaration is
+    contradictory; the same four are good a round later."""
+    r = Run().host()
+    for f in CAST:
+        r.bind(f)
+    for f in (D, B, A, C):
+        r.speak(f)
+    for n, to in ((2, B), (3, A)):
+        r.bind(B, n, 1)
+        r.speak(B, n, 1, stances=[{"to": to, "relation": "agrees", "quote": "q"}],
+                question={"to": to, "text": "a?", "quote": "q", "from_challenge": None},
+                challenges=[{"to": to, "claim": "c", "quote": "q"}], declarations=[
+                    "no_material_change", "changed_position"] if n == 2 else ["changed_position"])
+        if n == 2:
+            for ref in ("stances[1]", "q2.1", "c2.1.1"):
+                r.notice(B, 2, "bad_target", ref)
+            r.notice(B, 2, "declaration_inconsistent", "declarations")
+    return r.answer()
+
+
+def case_58(m):
+    runs = {**usage(), "ring": ring_run(), "refusals": refusals()}
+    for fid in ("plato", "william_james", B, "sun_tzu"):  # the most phrases, and the fewest
+        for name, run in runs.items():
+            early = prefixes(as_figure(run, fid), f"{fid}, {name}", m)
+            check(not early or name == "refusals", f"{name}: {early} lines before their records", m)
+
+
+def case_59(m):
+    for place, said, _ in SAYS[:5]:
+        for fid in ("plato", B, "william_james", "john_locke", A):
+            got = set()
+            for to in NAMES:
+                obj = {**one(said[place]), "to": "someone"}  # put in after the speaker is
+                r = Run().host()
+                r.bind(B, 2, 1)
+                r.speak(B, 2, 1, **{place: [obj] if isinstance(said[place], list) else obj})
+                events = json.loads(json.dumps(as_figure(r, fid)).replace('"someone"', f'"{to}"'))
+                line = one(veneer.script(build_view(events, NAMES))["turns"][0][place])
+                kind = {"question": "asks"}.get(place, place)
+                kind = obj.get("relation", kind)
+                check(("own" in line) == (kind in veneer.phrases[fid]), f"{fid} {kind} to {to}: {line}", m)
+                if "own" in line:
+                    check(line["own"]["to"] == {"figure_id": to, "name": veneer.short(to, NAMES[to])}
+                          and line["parts"] == [], f"{fid} {kind} to {to}: {line}", m)
+                    got.add(json.dumps({**line["own"], "to": None}))
+            check(len(got) <= 1, f"{fid} {place}: {len(got)} phrases over the roster", m)
+
+
+def case_60(m):
+    names = {w for f, name in NAMES.items() for w in (*name.split(), veneer.short(f, name))}
+    check(len(names) > 30, f"only {len(names)} names read", m)
+    for fid, mine in veneer.phrases.items():
+        for kind, p in mine.items():
+            found = [w for w in (*names, *TITLES) if re.search(rf"\b{re.escape(w)}\b", p["shown"], re.I)]
+            check(not found, f"{fid} {kind}: {p['shown']!r}: {found}", m)
+
+
+def case_61(m):
+    for fid in ("plato", "william_james", B):
+        mine = veneer.phrases[fid]
+        view = build_view(as_figure(refusals(), fid), NAMES)
+        first, then = [s for t, s in zip(view["turns"], veneer.script(view)["turns"])
+                       if t["figure_id"] == fid and t["round"] > 1]
+        check((first["stances"], first["question"], first["challenges"], first["declares"])
+              == ([None], None, [None], None), f"{fid}: a withheld line is shown: {first}", m)
+        for place, kind in (("stances", "agrees"), ("question", "asks"), ("challenges", "challenges"),
+                            ("declares", "changes")):
+            got = (one(then[place]).get("own") or {}).get("shown")
+            check(got == mine.get(kind, {}).get("shown"), f"{fid} {kind}, the next time: {got}", m)
+
+
+def imports(path: Path) -> set[str]:
+    """Every module a file names in an import, wherever in the file it stands."""
+    out = set()
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            out |= {a.name for a in node.names}
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            out |= {node.module, *(f"{node.module}.{a.name}" for a in node.names)}
+    return out
+
+
+def case_62(m):
+    tops = ("choir", "core", "corpus_kit", "demo", "epistemic", "host", "research", "retrieval")
+    files = {p.relative_to(ROOT).as_posix(): p for top in tops for p in (ROOT / top).rglob("*.py")}
+    files["app.py"] = ROOT / "app.py"
+    names = {name.removesuffix(".py").replace("/", ".").removesuffix(".__init__"): name for name in files}
+    needs = {name: {names[i] for i in imports(p) if i in names} for name, p in files.items()}
+    check(len(files) > 40 and sum(map(len, needs.values())) > 60, f"only {len(files)} modules read", m)
+    reach = {"choir/veneer.py"}
+    while more := {n for n, uses in needs.items() if uses & reach} - reach:
+        reach |= more
+    check(reach == {"choir/veneer.py", "choir/view.py", "app.py"}, f"the veneer is reached by {reach}", m)
+    for name in ("choir/editor.py", "choir/figure_turn.py", "choir/detective_input.py", "core/llm.py"):
+        check(name in files and name not in reach, f"{name} is not here, or reaches the veneer", m)
+    readers = {p.relative_to(ROOT).as_posix() for top in (*tops, "prompts", "frontend", "scripts")
+               for p in (ROOT / top).rglob("*") if p.suffix in (".py", ".md", ".html", ".js", ".json")
+               and "phrases.json" in p.read_text(encoding="utf-8")}
+    readers |= {"app.py"} if "phrases.json" in files["app.py"].read_text(encoding="utf-8") else set()
+    check(readers == {"choir/veneer.py", "scripts/view_probe.py"}, f"the file is named by {readers}", m)
+
+
+def case_63(m):
+    with unphrased():
+        ours = spoken(stances=[{"to": A, "relation": "agrees", "quote": "q"}])[0]["stances"][0]
+    phrase = {"shown": "I <b>agree</b>.", "source": "Mrs <i>Elton</i>, in Emma (1815)", "passage_id": "x"}
+    to = {"figure_id": A, "name": "Mar<cus"}
+    lines = {"ours": ours, "alone": {"voice": "figure", "parts": [], "own": {**phrase, "to": None}},
+             "to": {"voice": "figure", "parts": [], "own": {**phrase, "to": to}},
+             "follows": {"voice": "figure", "parts": [{"text": "My challenge stands."}],
+                         "own": {**phrase, "to": None}}}
+    got = run_js(f"const col=f=>'--c:'+f;\n{page_js('h', 'own', 'say')}\nconst LINES={json.dumps(lines)},"
+                 "OUT={};for(const k in LINES)OUT[k]=say(LINES[k]);")
+    if isinstance(got, Skip):
+        return got
+    got = {k: x.replace("&#60;", "&lt;").replace("&#62;", "&gt;") for k, x in got.items()}
+    source = '<p class="src">Mrs &lt;i&gt;Elton&lt;/i&gt;, in Emma (1815)</p>'
+    shown = '<span class="shown">“I &lt;b&gt;agree&lt;/b&gt;.”</span>'
+    to = f' <span class="to">to <b style="--c:{A}">Mar&lt;cus</b></span>'
+    check(got["alone"] == f'<div class="own"><p>{shown}</p>{source}</div>', f"alone: {got['alone']}", m)
+    check(got["to"] == f'<div class="own"><p>{shown}{to}</p>{source}</div>', f"to: {got['to']}", m)
+    check(got["follows"] == got["alone"] + '<p class="sc">My challenge stands.</p>',
+          f"with ours after it: {got['follows']}", m)
+    check(got["ours"].startswith('<p class="sc">') and "“" not in got["ours"], f"ours: {got['ours']}", m)
+    page = PAGE.read_text(encoding="utf-8")
+    styles = {x: re.search(rf"\.{x}\{{([^}}]*)\}}", page).group(1) for x in ("own .shown", "own .src", "sc")}
+    check("italic" not in styles["own .shown"] and "var(--serif)" in styles["own .shown"]
+          and "italic" in styles["sc"], f"the two are drawn alike: {styles}", m)
+    check(not re.search(r"display:none|visibility|opacity", styles["own .src"])
+          and ".own:hover" not in page, "the source is not always there", m)
+    # The caption and the step list read narrator's lines and their own labels: never a phrase.
+    caption = re.search(r"redraw\(\$\('caption'\), \((.*?)\)\?\.parts", page).group(1)
+    check(caption == "w.caption ?? S.now" and set(re.findall(r"caption: (S\.\w+)", page))
+          == {"S.asks", "S.editor"}, f"the caption shows {caption}", m)
+    label = page[page.index("function stepLabel(s) {"):page.index("function draw(mode) {")]
+    check("S." not in label and "own" not in label, "a step's label reads the script", m)
+    check("are the figure’s own printed words, with their source." in page, "the key does not say so", m)
+    check("lind mode" not in page, "the page still speaks of a blind mode", m)
+    return None
+
+
 def quotes(view):
     """Every stance, question and challenge in a view, with its turn."""
     for t in view["turns"]:
@@ -1929,6 +2318,15 @@ CASES = [
     ("52 the length and the shortfall in the pane, or nothing", case_52),
     ("53 busy, or no answer", case_53),
     ("54 the name, and what the map says is never seen", case_54),
+    ("55 the phrases are the ones the owner read", case_55),
+    ("56 every phrase stands in its passage", case_56),
+    ("57 the first time the phrase, then ours", case_57),
+    ("58 a prefix reads as the whole, at every event", case_58),
+    ("59 the addressee never chooses the phrase", case_59),
+    ("60 no name and no title in a phrase", case_60),
+    ("61 a withheld line uses nothing up", case_61),
+    ("62 no model's input can hold a phrase", case_62),
+    ("63 the phrase and its source on the page", case_63),
 ]
 
 

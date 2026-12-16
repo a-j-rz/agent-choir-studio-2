@@ -10,14 +10,26 @@ variant is taken instead, which depends on what was said earlier and never on wh
 
 A line is {"voice": "figure" | "narrator", "parts": [{"text"} | {"figure_id", "name"}]}. Where the
 fields give no line, it is None and the page shows its plain label.
+
+A figure's own printed words (P10-H; choir/phrases.json, read once, at import). The first time in a
+run that a figure needs a line of a kind it has a phrase for, the line carries `own`: {"shown",
+"source", "passage_id", "to"}, `to` the addressee where our line names one, else None. `parts` then
+holds only words of ours that follow, or nothing: the two never share a string, and no name goes
+inside the printed words. After that, and for every other kind, the line is ours. The speaker, the
+kind and what that speaker has used decide it; the addressee never does.
 """
 
+import json
+from pathlib import Path
 import re
 from typing import Any
 
 from choir.ring import LAST_ROUND
 
 SHORT = {"marcus_aurelius": "Marcus", "sun_tzu": "Sun Tzu", "saint_paul": "Paul"}
+
+# figure → kind → {printed, shown, passage_id, source}. Lower case: these are not lines we wrote.
+phrases = json.loads(Path(__file__).with_name("phrases.json").read_text(encoding="utf-8"))["figures"]
 
 # ---- The figure's voice. {to} is the addressee's short name.
 RELATIONS = {
@@ -92,12 +104,14 @@ def short(figure_id: str, name: str | None) -> str:
 
 def script(view: dict[str, Any]) -> dict[str, Any]:
     people = {c["figure_id"]: short(c["figure_id"], c["name"]) for c in view["cast"]}
-    turns = _turns(view["turns"], people)
+    own = _Own()
+    turns = _turns(view["turns"], people, own)
     return {
         "cast": {c["figure_id"]: {
             "short": people[c["figure_id"]],
             "arrives": None if c["state"] == "not_arrived" else
-            _narrator(ARRIVES, name=[_person(people, c["figure_id"])])} for c in view["cast"]},
+            own.line(c["figure_id"], "arrives")
+            or _narrator(ARRIVES, name=[_person(people, c["figure_id"])])} for c in view["cast"]},
         "turns": turns,
         "rounds": _rounds(view, people),
         "failures": [_narrator(FAILED, name=[_person(people, t["figure_id"])])
@@ -152,6 +166,25 @@ class _Variants:
         return variants[chosen]
 
 
+class _Own:
+    """A figure's own printed words, each kind once in a run. Asked in the order things were said,
+    like _Variants; a line that is withheld never asks."""
+
+    def __init__(self):
+        self.used: set[tuple[str, str]] = set()
+
+    def line(self, figure_id: str, kind: str, to: dict[str, str] | None = None,
+             follows: str = "") -> dict[str, Any] | None:
+        """The line in the figure's own words, `follows` ours after them; None: the line is ours."""
+        phrase = phrases.get(figure_id, {}).get(kind)
+        if phrase is None or (figure_id, kind) in self.used:
+            return None
+        self.used.add((figure_id, kind))
+        return {"voice": "figure", "parts": [{"text": follows}] if follows else [],
+                "own": {"shown": phrase["shown"], "source": phrase["source"],
+                        "passage_id": phrase["passage_id"], "to": to}}
+
+
 def _names(people: list[dict[str, str]]) -> list[dict[str, str]]:
     """Name parts as a list in prose: A, B and C."""
     out: list[dict[str, str]] = []
@@ -165,7 +198,7 @@ def _names(people: list[dict[str, str]]) -> list[dict[str, str]]:
 # ---------------------------------------------------------------- the turns
 
 
-def _turns(turns: list[dict[str, Any]], people: dict[str, str]) -> list[dict[str, Any]]:
+def _turns(turns: list[dict[str, Any]], people: dict[str, str], own: _Own) -> list[dict[str, Any]]:
     """One per turn, in the view's order; chosen in the order spoken. Round 1's lanes finish in any
     order, and an earlier line may not depend on a later one."""
     out = [{"oracle": [], "answer": None, "withdrawals": [], "stances": [], "declares": None,
@@ -174,37 +207,43 @@ def _turns(turns: list[dict[str, Any]], people: dict[str, str]) -> list[dict[str
     asked = sorted((o["seq"], i, n) for i, t in enumerate(turns)
                    for n, o in enumerate(t["private"]["oracle"]))
     for seq, i, n in asked:
-        out[i]["oracle"].append(_line("figure", variants.pick(ORACLE, seq, n)))
+        ours = _line("figure", variants.pick(ORACLE, seq, n))
+        out[i]["oracle"].append(own.line(turns[i]["figure_id"], "asks_oracle") or ours)
     spoken = sorted((t["seq"], i) for i, t in enumerate(turns) if t["said"] is not None)
     for _, i in spoken:
-        out[i].update(_spoken(turns[i], people, variants.pick))
+        out[i].update(_spoken(turns[i], people, variants.pick, own))
     return out
 
 
-def _spoken(turn: dict[str, Any], people: dict[str, str], pick) -> dict[str, Any]:
-    said, seq = turn["said"], turn["seq"]
+def _spoken(turn: dict[str, Any], people: dict[str, str], pick, own: _Own) -> dict[str, Any]:
+    """Our line is picked even where the figure's own words replace it, so that every other line of
+    the run is the one it would have been."""
+    said, seq, speaker = turn["said"], turn["seq"], turn["figure_id"]
     out: dict[str, Any] = {}
 
-    def to(variants, obj, index=0):
+    def to(kind, variants, obj, index=0):
         """None, so the page's plain label, for a target the registry refused: a figure naming
         itself, or nobody in the cast."""
         if not variants or (obj.get("notice") or {}).get("kind") == "bad_target":
             return None
-        return _line("figure", pick(variants, seq, index),
-                     to=[_person(people, obj["to"], obj.get("to_name"))])
+        person = _person(people, obj["to"], obj.get("to_name"))
+        ours = _line("figure", pick(variants, seq, index), to=[person])
+        return own.line(speaker, kind, to=person) or ours
 
     if said["answer"]:
-        out["answer"] = _line("figure", pick(ANSWER, seq))
+        ours = _line("figure", pick(ANSWER, seq))
+        out["answer"] = own.line(speaker, "answers") or ours
     out["withdrawals"] = [_line("figure", pick(WITHDRAWAL, seq, i))
                           for i in range(len(said["withdrawals"]))]
-    out["stances"] = [to(RELATIONS.get(s.get("relation")), s, i)
+    out["stances"] = [to(s.get("relation"), RELATIONS.get(s.get("relation")), s, i)
                       for i, s in enumerate(said["stances"])]
     if said["question"]:
-        out["question"] = to(QUESTION, said["question"])
-    out["challenges"] = [to(CHALLENGE, c, i) for i, c in enumerate(said["challenges"])]
-    out["declares"] = _declares(turn, pick)
+        out["question"] = to("asks", QUESTION, said["question"])
+    out["challenges"] = [to("challenges", CHALLENGE, c, i) for i, c in enumerate(said["challenges"])]
+    out["declares"] = _declares(turn, pick, own)
     if turn["round"] == LAST_ROUND and not _insufficient(said):
-        out["last"] = _line("figure", pick(LAST, seq))
+        ours = _line("figure", pick(LAST, seq))
+        out["last"] = own.line(speaker, "rests") or ours
     return out
 
 
@@ -213,7 +252,7 @@ def _insufficient(said) -> bool:
             or "insufficient_corpus_basis" in said["declarations"])
 
 
-def _declares(turn, pick) -> dict[str, Any] | None:
+def _declares(turn, pick, own: _Own) -> dict[str, Any] | None:
     """The figure's own declarations in one line. None when the registry found them
     contradictory: the page then shows them as declared, with the notice, never smoothed."""
     said = turn["said"]
@@ -222,20 +261,22 @@ def _declares(turn, pick) -> dict[str, Any] | None:
         return None
     more = declared & {"new_evidence", "new_argument"}
     if _insufficient(said):
-        variants = INSUFFICIENT
+        kind, variants = "falls_short", INSUFFICIENT
     elif "changed_position" in declared:
-        variants = CHANGED
+        kind, variants = "changes", CHANGED
     elif "refined_position" in declared:
-        variants = REFINED
+        kind, variants = "refines", REFINED
     elif "no_material_change" in declared:
-        variants = (HELD_WITH_MORE if more else
-                    HELD_AT_THE_END if turn["round"] == LAST_ROUND else HELD)
+        kind, variants = (("holds_with_more", HELD_WITH_MORE) if more else
+                          ("holds", HELD_AT_THE_END if turn["round"] == LAST_ROUND else HELD))
     else:
-        variants = MORE if more else ()
+        kind, variants = None, MORE if more else ()  # no printed words for this one
     words = [pick(variants, turn["seq"])] if variants else []
-    if "direct_challenge_remains" in declared:
-        words.append(CHALLENGE_STANDS)
-    return _line("figure", " ".join(words)) if words else None
+    follows = CHALLENGE_STANDS if "direct_challenge_remains" in declared else ""
+    if follows:
+        words.append(follows)
+    ours = _line("figure", " ".join(words)) if words else None
+    return kind and own.line(turn["figure_id"], kind, follows=follows) or ours
 
 
 # ---------------------------------------------------------------- the rounds
