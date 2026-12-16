@@ -191,13 +191,14 @@ def selftest():
     failures += _case("3 the split recomputes to the committed file; each bank is 1, 2 or 3", ok,
                       f"differs: {differ}" if differ else "")
 
-    names = sorted({w for f in load_roster() for w in re.findall(r"[a-z]+", f.name.lower())}
+    letters = r"[^\W\d_]+"  # "René" is one name: cut at its accent, its "ren" was found in "parenting"
+    names = sorted({w for f in load_roster() for w in re.findall(letters, f.name.lower())}
                    | {f.figure_id for f in load_roster()})
     bad = []
     for stratum, label in strata.items():
         sent = request(label)
         text = json.dumps(sent, ensure_ascii=False).lower()
-        words = set(re.findall(r"[a-z]+", text))
+        words = set(re.findall(letters, text))
         if (sent["instructions"] != "" or sent["input_items"] != [{"role": "user",
                                                                    "content": filled(label)}]
                 or sent["text_format"] != TEXT_FORMAT):

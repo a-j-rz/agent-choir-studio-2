@@ -628,6 +628,9 @@ def record_html(rec) -> str:
             + "".join(parts) + "</details>")
 
 
+SHORTFALL = "What this length asked for and the debate did not give"
+
+
 def render(card, embedded: bool = False) -> str:
     """The report as one HTML document. embedded (Phase 10b): for the deliberation view's frame,
     without what the view already shows (the header, the answer, the deliberation), in the view's
@@ -670,8 +673,12 @@ def render(card, embedded: bool = False) -> str:
              f'<span class="st st-{colour(ind)}">{e(ind["status_word"])}</span></button>')
     ans, host = f["answer"], f.get("host_answer")
     if ans:
+        length = (f'<p class="meta">{e(ans["detail"].replace("_", " ").capitalize())}, '
+                  f'{e(ans["words"])} word{"" if ans["words"] == 1 else "s"}</p>' if ans["detail"] else "")
+        short = (f'<h2 style="margin-top:18px">{SHORTFALL}</h2><p class="a">{e(ans["shortfall"])}</p>'
+                 if (ans["shortfall"] or "").strip() else "")
         answer = (f'<h2>Quality: yours to judge <span class="chip">{e(ans["disposition"])}</span>'
-                  f'</h2><p class="a"><span class="lead">A:</span>{e(ans["answer"])}</p>')
+                  f'</h2>{length}<p class="a"><span class="lead">A:</span>{e(ans["answer"])}</p>{short}')
     elif host:  # the Host ended the run itself: its own words, no disposition chip
         answer = (f'<h2>{e(host["label"])}</h2>'
                   f'<p class="a"><span class="lead">A:</span>{e(host["text"])}</p>'

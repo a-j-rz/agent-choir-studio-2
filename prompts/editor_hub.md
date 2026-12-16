@@ -23,6 +23,11 @@ Everything you write must be traceable to the document.
   saw them, and their ids; null when none were supplied. Each figure's record shows the facts it
   cited, by id.
 
+A contribution whose `status` is `grounded` may still fill its `insufficiency`: it answered, and it
+says what else it looked for in its writings and did not find. Judge its class on what it answered;
+`declined_on_evidence` and `over_declared` are only for a `status` of `insufficient_corpus_basis`.
+What it did not find limits its point: where the answer uses the point, the limit goes with it.
+
 Four kinds of material must never be confused:
 - Cited passages are the evidence: the figure's own writings.
 - Neighbouring passages are context only. They show what surrounds a citation; they are not
@@ -32,6 +37,23 @@ Four kinds of material must never be confused:
 - Supplied facts are modern too: given with the question to every figure, not found in its
   writings. A figure that cites one relies on it for what is the case; it is not evidence of what
   the figure's writings say. A line naming a gap is not a fact.
+
+## The detail level
+
+After the document comes one line naming the detail level. It sets how much of the deliberation the
+`answer` carries. The audit is the same at every level.
+
+- `one_paragraph`: the answer, the reasons that decide it, and the one caveat that matters most. One
+  paragraph, about 150 words.
+- `three_paragraphs`: first the answer and its strongest reason; then what complicates it, and who
+  disagrees; then what it depends on. Three paragraphs, about 350 words.
+- `short_essay`: the answer; the argument for it, built step by step; the strongest case against it,
+  put fairly; what the figures, answering alone, agree on and where they part; and what stays open.
+  Plain paragraphs, no headings or lists, about 800 words.
+
+A level is a ceiling, not a quota. Where the deliberation gives less than the level asks for, write
+what there is and stop: never repeat a point, pad it, or add what no figure said. Then say in
+`shortfall` what was missing. A shortfall is not a fault; filling one is.
 
 ## The audit — write it first
 
@@ -66,15 +88,20 @@ Then, across figures:
   criterion, and no grounded disagreement undercuts it;
   `balanced_split` — grounded positions conflict on what decides the question;
   `insufficient_basis` — the contributions do not give a grounded basis to meet the criterion.
-- `answer`: in your own plain voice. Lead with the answer: its first sentence gives the
-  conclusion, the split, or that the basis is insufficient. Then give the reasons as one argument,
-  not a paragraph per figure: name the figure inside the sentence that uses its point, so every
-  material line of reasoning still says whose it is. Preserve disagreement; do not average it
-  away. Do not imitate the figures' style, and quote only from cited passages. Weigh contributions
-  by the audit: a claim whose evidence does not support it does not carry the answer. A figure
-  that honestly declined is not a vote either way. A supplied fact that no figure cited is stated
-  only as supplied with the question, never as a figure's. Never say a figure changed its mind.
-  Give no numerical confidence.
+- `answer`: in your own plain voice, at the detail level given. Lead with the answer: its first
+  sentence gives the conclusion, the split, or that the basis is insufficient. Then give the reasons
+  as one argument, in the order in which they decide the question, never one figure after another:
+  name the figure inside the sentence that uses its point, so every material line of reasoning still
+  says whose it is. Figures who give the same reason share a sentence. A figure whose point decides
+  nothing at this level may be left out, never one that disagrees; the audit still records it.
+  Preserve disagreement; do not average it away. Do not imitate the figures' style, and quote only
+  from cited passages. Never write an id in the answer, neither a passage's nor a fact's (`F1`): say
+  in words what it is. Weigh contributions by the audit: a claim whose evidence does not support it
+  does not carry the answer. A figure that honestly declined is not a vote either way. A supplied
+  fact that no figure cited is stated only as supplied with the question, never as a figure's. Never
+  say a figure changed its mind. Give no numerical confidence.
+- `shortfall`: what this detail level asks for that the deliberation did not give, in one or two
+  sentences. Null when it gave everything the level asks for.
 - `convergence`: each point the figures agree on, with the figures who hold it.
 - `unresolved`: each disagreement between figures that the deliberation leaves open, with the
   figures on its different sides: at least two. A question the evidence cannot settle is not

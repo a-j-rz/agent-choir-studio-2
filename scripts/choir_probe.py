@@ -439,6 +439,7 @@ def editor_output(editor_input_text, violations=()):
             "consensus": {"note": "probe", "counterfeit": False}},
         "synthesis": {
             "rationale": "probe", "disposition": "balanced_split", "answer": "probe answer",
+            "shortfall": None,
             "convergence": [{"point": "probe", "figures": c_ids[:1]}],
             "unresolved": [{"point": "probe", "figures": c_ids[:2], "kind": "normative"}],
             "historical_citations": [{"figure_id": f["figure_id"],
@@ -509,6 +510,7 @@ def ring_editor_output(editor_input_text, violations=()):
             "topology": {"note": "probe", "value": "little_added"}},
         "synthesis": {
             "rationale": "probe", "disposition": "balanced_split", "answer": "probe answer",
+            "shortfall": None,
             "convergence": [{"point": "probe", "figures": c_ids[:1]}],
             "unresolved": [{"point": "probe", "figures": c_ids[:2], "kind": "normative"}],
             "historical_citations": [{"figure_id": f["figure_id"],
@@ -1082,7 +1084,8 @@ async def case_e1():
     sent = json.loads((run_dir / "raw" / trip.payload["raw_file"]).read_text())["request"] if trip else None
     check(sent and sent["input"][0]["content"] == text, "the request did not carry the file's exact text",
           misses)
-    check(sent and len(sent["input"]) == 1, "the Editor request has more than one input item", misses)
+    check(sent and [i["content"] for i in sent["input"][1:]] == ["Detail level: one_paragraph"],
+          "after the file, the request carries something other than the level's line", misses)
     order = [e.type for e in ed]
     check(order[:3] == ["editor_input", "editor_bound", "round_trip"], f"order {order}", misses)
     return run_dir, misses
@@ -1697,8 +1700,11 @@ async def case_r11():
 PROMPTS_7B2 = {
     "figure_standin.md": "c44a5624220adf736fd123232c877651a1553ca7fe9d5e0c0c4ae44590110887",
     "figure_ring.md": "0639ddcfacd31ca5646f75b690f15d7d4143ee8bfadde005aeade89d7d035288",
-    "editor_hub.md": "82ceadcadb29a21a20d3ca591352bbddd1c19c77eb03935e51bd4f3b1d796cda",
-    "editor_ring.md": "f73b1ac20f3c9350c22b0eb6011c4566b5fc3771a15def7ba8a36c62328b3a5a",
+    # P10-G: the detail level, a grounded turn that says what it did not find, no ids in the answer. Were
+    # 82ceadcadb29a21a20d3ca591352bbddd1c19c77eb03935e51bd4f3b1d796cda (hub) and
+    # f73b1ac20f3c9350c22b0eb6011c4566b5fc3771a15def7ba8a36c62328b3a5a (ring).
+    "editor_hub.md": "a7209938da69278660d9e4c6ae62c3fea3183c6c3e053338a2f72427f1bb6659",
+    "editor_ring.md": "a8abf58ec58f645b581af4aad3baf803fe769594a143671bded91bc30bc3f609",
     "detective.md": "747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c",
     "host_intervention.md": "ced3812d8d0dbbb6b9b091616057d9af7b19a6d8cfe27e14a01185e0920198ae",
     # Phase 9 step 4 (J6 amended): corpus suitability judged with one search's passages

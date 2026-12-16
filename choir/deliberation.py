@@ -20,6 +20,9 @@ in both topologies: choir.detective_step. A run with nothing to audit (it ended 
 Choir hard-failed, the Editor's output was invalid, or anything else failed first) gets one
 detective_skipped event with the reason, and fails or returns exactly as before.
 
+The detail level (P10-G): how much of the deliberation the answer carries. It goes down to the Editor
+alone; an unknown one raises before the trace is touched.
+
 The dossier arm (P9-D_12, P9-D_14). `arm` reaches every figure turn: D0 no dossier; D1 each
 figure's dossier (the A/B's arms, kept for its replays); `adopted`, the default (Decisions O80),
 the dossier of each figure in dossiers/ADOPTED.json and none for the others. Before the first figure
@@ -44,7 +47,8 @@ import re
 from typing import Any
 
 from choir.detective_step import detective_step, skip
-from choir.editor import EditorInvalid, run_editor, run_ring_editor
+from choir.editor import (DEFAULT_DETAIL, DetailLevel, EditorInvalid, check_detail, run_editor,
+                          run_ring_editor)
 from choir.figure_turn import Arm, arm_block, block_sha256
 from choir.hub_and_spoke import ChoirHardFail
 from choir.hub_and_spoke import hub_and_spoke
@@ -112,13 +116,18 @@ def canonical_sha256(obj: Any) -> str:
 
 
 async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
-                           interactive: bool = False, arm: Arm = DEFAULT_ARM) -> dict[str, Any]:
-    return await _audited(trace, lambda: _deliberate(trace, question, condition, interactive, arm))
+                           interactive: bool = False, arm: Arm = DEFAULT_ARM,
+                           detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
+    check_detail(detail)
+    return await _audited(trace, lambda: _deliberate(trace, question, condition, interactive, arm,
+                                                     detail))
 
 
 async def replay_run(trace: RunTrace, source_run_id: str, arm: Arm = "D0",
-                     condition: str = "A") -> dict[str, Any]:
-    return await _audited(trace, lambda: _replay(trace, source_run_id, arm, condition))
+                     condition: str = "A",
+                     detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
+    check_detail(detail)
+    return await _audited(trace, lambda: _replay(trace, source_run_id, arm, condition, detail))
 
 
 async def _audited(trace: RunTrace, work) -> dict[str, Any]:
@@ -206,8 +215,8 @@ def _as_json(obj: Any) -> Any:
     return json.loads(json.dumps(obj, ensure_ascii=False))
 
 
-async def _replay(trace: RunTrace, source: str, arm: Arm,
-                  condition: str) -> tuple[dict[str, Any], bool]:
+async def _replay(trace: RunTrace, source: str, arm: Arm, condition: str,
+                  detail: DetailLevel) -> tuple[dict[str, Any], bool]:
     """The source's frozen Host decisions, then the Choir exactly as _deliberate runs it."""
     horizon_preflight()
     choir_payload, record_payload, notes, host_events = load_host_only(source)
@@ -226,11 +235,11 @@ async def _replay(trace: RunTrace, source: str, arm: Arm,
     trace.annotate("topology", topology)
     returned = {"host_outcome": notes.get("host_outcome"), "topology": topology}
     return await _choir(trace, choir_input, record, list(record.cast.output.selected), topology,
-                        condition, arm, returned)
+                        condition, arm, detail, returned)
 
 
 async def _deliberate(trace: RunTrace, question: str, condition: str,
-                      interactive: bool, arm: Arm = DEFAULT_ARM) -> tuple[dict[str, Any], bool]:
+                      interactive: bool, arm: Arm, detail: DetailLevel) -> tuple[dict[str, Any], bool]:
     """The run as before 6f.5. Returns (what run_complete carries, whether there is a valid
     Editor output to audit)."""
     horizon_preflight()
@@ -245,11 +254,11 @@ async def _deliberate(trace: RunTrace, question: str, condition: str,
     if ask is not None and decision.triaged.output.factual_posture in ("normative", "mixed"):
         await ask("view", {"question": VIEW_QUESTION})  # recorded in the trace; no seat reads it
     return await _choir(trace, decision.choir_input, decision.record, cast, scoring.topology,
-                        condition, arm, decision.returned)
+                        condition, arm, detail, decision.returned)
 
 
 async def _choir(trace: RunTrace, choir_input: ChoirInput, record: HostDecisionRecord,
-                 cast: list[str], topology: str, condition: str, arm: Arm,
+                 cast: list[str], topology: str, condition: str, arm: Arm, detail: DetailLevel,
                  returned: dict[str, Any]) -> tuple[dict[str, Any], bool]:
     """The Choir once the Host has decided: the arm recorded, fact_pack_shown, the ring or the
     lanes, the Editor. Shared by a deliberation run and a replay."""
@@ -263,9 +272,9 @@ async def _choir(trace: RunTrace, choir_input: ChoirInput, record: HostDecisionR
     if topology == "token_ring":
         ring = await token_ring(trace, choir_input, cast, condition, arm=arm)
         # 7c: the ChoirInput the ring ended with, appended facts included if it intervened.
-        editor = await run_ring_editor(trace, ring.choir_input, record, ring, names)
+        editor = await run_ring_editor(trace, ring.choir_input, record, ring, names, detail)
         return {**returned, "choir": ring.summary, "editor": editor}, True
     choir = await hub_and_spoke(trace, choir_input, cast, condition, arm=arm)
     editor = await run_editor(trace, choir_input, record, choir, names,
-                              degraded=choir.summary["run_outcome"] == "degraded")
+                              degraded=choir.summary["run_outcome"] == "degraded", detail=detail)
     return {**returned, "choir": choir.summary, "editor": editor}, True

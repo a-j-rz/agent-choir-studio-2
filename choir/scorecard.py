@@ -260,7 +260,10 @@ def editor_answer(run_dir: Path, events) -> dict[str, Any] | None:
     if not parsed:
         return None
     return {"disposition": parsed["synthesis"]["disposition"],
-            "answer": parsed["synthesis"]["answer"]}
+            "answer": parsed["synthesis"]["answer"],
+            # P10-G: the level asked for, the words written, what the debate did not give; or None
+            "detail": out["payload"].get("detail"), "words": out["payload"].get("answer_words"),
+            "shortfall": parsed["synthesis"].get("shortfall")}
 
 
 HOST_ANSWER_LABELS = {"answered_directly": "Answered directly by the Host",

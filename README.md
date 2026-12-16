@@ -488,6 +488,9 @@ python -m scripts.host_probe "Is beauty subjective or objective?"   # live, ~$0.
 python -m scripts.host_probe --offline                                # 46 canned cases, no calls
 ```
 
+**The answer's length**, for a whole run: `python -m scripts.run_deliberation "<question>" --detail short_essay`
+(live; or `three_paragraphs`; `one_paragraph` is the default).
+
 The probes run offline and cost nothing: `bm25_probe`, `vector_probe` and `retrieval_probe`
 show each retrieval stage on its own. `bm25_probe` and `retrieval_probe` each have a `--selftest`
 with hand-computed answers; `vector_probe --selfcheck` spot-checks that the first, last and a

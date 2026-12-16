@@ -12,7 +12,8 @@ Oracle answer to its request) is made here.
 
 Every string in the view is a value from an event in the prefix, a roster name, a code from
 CODES, or (in `progress`) the hostname of an address the Researcher opened. No prose is written here (choir.veneer holds the scripted lines), and a field an earlier
-phase did not record is None.
+phase did not record is None. `editor.length` ({detail, words}, P10-G) alone is absent rather than
+None when the trace has no level, so the view of an older run is what it was, byte for byte.
 
 A place is where words sit in what a figure said: {"field", "index", "start", "end"}, the field one
 of FIELDS, the index an item's place in a list or None, and code-point offsets into the text as
@@ -43,6 +44,7 @@ FIGURE_STATES = ("not_arrived", "working", "done", "failed", "cancelled")
 ORACLE_OUTCOMES = ("waiting", "bridged", "cannot_bridge", "refused", "failed")
 EDITOR_STATES = ("waiting", "working", "answered", "invalid")
 PAUSE_ANSWERS = ("answered", "skipped", "accepted")
+RETRY_KINDS = ("busy", "no_answer")  # what a seat waiting to try again met
 DIMENSIONS = ("value_conflict", "interpretive_ambiguity", "cross_domain_interaction",
               "challenge_value", "consequence_stakes")
 # An event that is itself a stop, under its own type.
@@ -68,7 +70,7 @@ FIELDS = ("position", "reasoning", "extrapolation", "insufficiency.looked_for",
           "insufficiency.not_found", "citations", "answer", "question", "challenges")
 CODES = frozenset(("running", *STATUS.values(), *FIGURE_STATES, *ORACLE_OUTCOMES, *EDITOR_STATES,
                    *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS, *FIELDS, *NOW, *RESEARCH_STAGES,
-                   *CALLERS))
+                   *CALLERS, *RETRY_KINDS))
 
 OPENING_TOOLS = ("open_passage", "open_context")
 SAID = ("contribution", "ring_turn")
@@ -270,7 +272,8 @@ def _retrying(events, status) -> list[dict[str, Any]] | None:
     """Every seat now waiting to send its request again, in the order the waits began, or None. A
     seat is (role, figure): four figures, or a figure and another's Oracle, can wait at once. The
     wait is over at the seat's next model event, or when its lane or the run ends. What the error
-    said stays in the trace (N8)."""
+    said stays in the trace (N8): `kind` says only whether the server answered that it is busy, or did
+    not answer at all (a timeout or a lost connection: recorded with no HTTP status)."""
     if status != "running":
         return None
     waits: dict[tuple, dict[str, Any]] = {}
@@ -280,7 +283,8 @@ def _retrying(events, status) -> list[dict[str, Any]] | None:
             waits.pop(seat, None)
         if kind == "round_trip_retry":
             waits[seat] = {"role": e["role"], "figure_id": fid, "attempt": p.get("attempt"),
-                           "of": p.get("of"), "wait_s": p.get("wait_s")}
+                           "of": p.get("of"), "wait_s": p.get("wait_s"),
+                           "kind": "no_answer" if p.get("status", 0) is None else "busy"}
         elif kind in (*LANE_FAILURES, "figure_cancelled"):
             waits = {s: w for s, w in waits.items() if s[1] != fid or fid is None}
     return list(waits.values()) or None
@@ -641,7 +645,11 @@ def _editor(events) -> dict[str, Any]:
     kinds = {e["type"] for e in events}
     state = ("answered" if synthesis is not None else "invalid" if "editor_invalid" in kinds
              else "working" if "editor_bound" in kinds else "waiting")
-    return {"state": state, "synthesis": synthesis}
+    out = {"state": state, "synthesis": synthesis}
+    written = _last(events, "editor_output") or {}
+    if written.get("detail"):
+        out["length"] = {"detail": written["detail"], "words": written.get("answer_words")}
+    return out
 
 
 def _detective(events) -> dict[str, Any] | None:

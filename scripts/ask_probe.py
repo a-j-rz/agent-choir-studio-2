@@ -104,11 +104,11 @@ class Asked:
         self.rings, self.views, self.text, self.status = [], [], "", None
 
 
-async def ask(http, answers=None, until=None, fetch=True) -> Asked:
-    """Ask, ring by ring. answers: kind → answer, sent over HTTP when that pause opens. until:
+async def ask(http, answers=None, until=None, fetch=True, **more) -> Asked:
+    """Ask, ring by ring. more: what the body holds beside the question. answers: kind → answer, sent over HTTP when that pause opens. until:
     leave (close the connection) at the first ring for which it is true."""
     got = Asked()
-    async with http.stream("POST", "/ask", json={"question": QUESTION}) as reply:
+    async with http.stream("POST", "/ask", json={"question": QUESTION, **more}) as reply:
         got.status = reply.status_code
         held = ""
         async for chunk in reply.aiter_text():

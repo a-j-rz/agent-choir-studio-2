@@ -27,6 +27,15 @@ named figure cited. The split Editor stays on output schema 1 (SynthesisV1, Ring
 its prompts are 6e's, frozen, and ask for no fact references. Stored schema 1 outputs are read
 with the V1 models (stored_output_model).
 
+Output schema 3, both Editors (P10-G): the synthesis gains `shortfall` after `answer`: what the
+detail level asked for and the deliberation did not give, or null; never a failure. The level
+(DetailLevel) is how much of the deliberation the answer carries. It goes to the Editor as a second
+input item after the frozen document, which it never enters, so one saved input can be answered at
+every level; no other seat is told it. The ids the model writes are enums (editor_request), from the
+facts the checks use: a passage is one this run's figures cited, a figure one of this run's cast.
+Every check stays: no enum can say which figure cited which. The ids the answer prints are recorded
+(ids_in_answer), a measure and never a check.
+
 Input schema 3, both Editors (7c): the facts block gains `appended`, the facts the token-ring
 intervention added after a round ({after_round, view_text, fact_ids}), or null. Check 13 and
 ring_check_facts accept an appended id as a fact the figures were given. The prompts are unchanged.
@@ -41,7 +50,8 @@ import copy
 import hashlib
 import json
 from pathlib import Path
-from typing import Any, Callable, Literal, NamedTuple
+import re
+from typing import Any, Callable, Literal, NamedTuple, get_args
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
@@ -68,10 +78,17 @@ Kind = Literal["empirical", "normative", "mixed"]
 Disposition = Literal["recommended_conclusion", "balanced_split", "insufficient_basis"]
 Fit = Literal["consistent", "declared_no_change_but_shifted", "declared_change_not_visible"]
 TopologyValue = Literal["added_value", "little_added", "poor_routing"]
+DetailLevel = Literal["one_paragraph", "three_paragraphs", "short_essay"]  # the one list of them
+DETAIL_LEVELS: tuple[DetailLevel, ...] = get_args(DetailLevel)
+DEFAULT_DETAIL: DetailLevel = "one_paragraph"
 
 
 class EditorInvalid(Exception):
     """The Editor's output did not parse, failed a check, or the call failed: the run fails."""
+
+
+class UnknownDetail(ValueError):
+    """Not one of DETAIL_LEVELS: refused before anything is recorded or sent."""
 
 
 class AuditSourceRefused(ValueError):
@@ -163,11 +180,26 @@ class SynthesisV1(_Model):
     missing_perspective: str | None
 
 
-class Synthesis(_Model):
+class SynthesisV2(_Model):
     """Output schema 2 (7b.2): schema 1 with fact_references after modern_references."""
     rationale: str
     disposition: Disposition
     answer: str
+    convergence: list[Point]
+    unresolved: list[UnresolvedPoint]
+    historical_citations: list[HistoricalCitation]
+    modern_references: list[ModernReference]
+    fact_references: list[FactReference]
+    what_would_change: list[str]
+    missing_perspective: str | None
+
+
+class Synthesis(_Model):
+    """Output schema 3 (P10-G): schema 2 with shortfall after answer."""
+    rationale: str
+    disposition: Disposition
+    answer: str
+    shortfall: str | None
     convergence: list[Point]
     unresolved: list[UnresolvedPoint]
     historical_citations: list[HistoricalCitation]
@@ -183,8 +215,14 @@ class EditorOutputV1(_Model):
     synthesis: SynthesisV1
 
 
+class EditorOutputV2(_Model):
+    schema_version: Literal[2] = 2
+    audit: Audit
+    synthesis: SynthesisV2
+
+
 class EditorOutput(_Model):
-    schema_version: Literal[2] = 2  # added by our code; the model never writes it
+    schema_version: Literal[3] = 3  # added by our code; the model never writes it
     audit: Audit
     synthesis: Synthesis
 
@@ -218,17 +256,24 @@ class RingEditorOutputV1(_Model):
     synthesis: SynthesisV1
 
 
+class RingEditorOutputV2(_Model):
+    schema_version: Literal[2] = 2
+    audit: RingAudit
+    synthesis: SynthesisV2
+
+
 class RingEditorOutput(_Model):
-    schema_version: Literal[2] = 2  # added by our code; the model never writes it
+    schema_version: Literal[3] = 3  # added by our code; the model never writes it
     audit: RingAudit
     synthesis: Synthesis
 
 
 def stored_output_model(topology: str, schema_version: int) -> type[BaseModel]:
     """The model a stored editor_output.json's `parsed` reads with, by its own schema_version."""
-    return {("hub_and_spoke", 1): EditorOutputV1, ("hub_and_spoke", 2): EditorOutput,
-            ("token_ring", 1): RingEditorOutputV1,
-            ("token_ring", 2): RingEditorOutput}[(topology, schema_version)]
+    return {("hub_and_spoke", 1): EditorOutputV1, ("hub_and_spoke", 2): EditorOutputV2,
+            ("hub_and_spoke", 3): EditorOutput, ("token_ring", 1): RingEditorOutputV1,
+            ("token_ring", 2): RingEditorOutputV2,
+            ("token_ring", 3): RingEditorOutput}[(topology, schema_version)]
 
 
 def _obj(properties: dict[str, Any]) -> dict[str, Any]:
@@ -268,6 +313,7 @@ EDITOR_FORMAT = {
             "rationale": _S,
             "disposition": _enum(Disposition.__args__),
             "answer": _S,
+            "shortfall": {"type": ["string", "null"]},
             "convergence": {"type": "array", "items": _obj({"point": _S, "figures": _IDS})},
             "unresolved": {"type": "array", "items": _obj({
                 "point": _S, "figures": _IDS, "kind": _enum(Kind.__args__)})},
@@ -323,10 +369,11 @@ _drift(EDITOR_RING_FORMAT["schema"], RingEditorOutput)
 
 
 def _schema_1(fmt: dict[str, Any]) -> dict[str, Any]:
-    """A format as it was at output schema 1: the synthesis without fact_references."""
+    """A format as it was at output schema 1: the synthesis without fact_references (schema 2) and
+    shortfall (schema 3)."""
     fmt = copy.deepcopy(fmt)
     synthesis = fmt["schema"]["properties"]["synthesis"]
-    del synthesis["properties"]["fact_references"]
+    del synthesis["properties"]["fact_references"], synthesis["properties"]["shortfall"]
     synthesis["required"] = list(synthesis["properties"])
     return fmt
 
@@ -365,6 +412,63 @@ RING_SYNTHESIS_SPEC = EditorSpec(RING_SYNTHESIS_PROMPT, EDITOR_RING_SYNTHESIS_FO
 def load_prompt(path: Path = PROMPT) -> tuple[str, str]:
     text = path.read_text(encoding="utf-8")
     return text, hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+# ---------------------------------------------------------------- the detail level and the request
+
+def check_detail(detail: str) -> DetailLevel:
+    if detail not in DETAIL_LEVELS:
+        raise UnknownDetail(f"unknown detail level {detail!r}; one of {', '.join(DETAIL_LEVELS)}")
+    return detail
+
+
+def cited_passages(facts: dict[str, Any]) -> list[str]:
+    """Every passage this run's figures cited, once each, in cast order and by id within a figure:
+    from hub_check_facts or ring_check_facts, so from exactly what checks 3 and 6 compare with."""
+    return list(dict.fromkeys(p for fid in facts["cast"] for p in sorted(facts["cited"][fid])))
+
+
+def editor_request(spec: EditorSpec, sent: str, detail: DetailLevel,
+                   facts: dict[str, Any]) -> dict[str, Any]:
+    """What one Editor call sends beside its prompt: the frozen input exactly as it is, then the
+    level on a line of its own; and the format, with two lists from `facts` (hub_check_facts or
+    ring_check_facts), each defined once ($defs, which strict mode allows): every figure id one of
+    the cast, every passage id one that was cited. Nothing cited: passage ids stay plain strings."""
+    fmt = copy.deepcopy(spec.text_format)
+    schema = fmt["schema"]
+    audit, synthesis = (schema["properties"][part]["properties"] for part in ("audit", "synthesis"))
+    figure = {"$ref": "#/$defs/cast_figure"}
+    schema["$defs"] = {"cast_figure": _enum(facts["cast"])}
+    for one in (audit["figures"], synthesis["historical_citations"],
+                synthesis["modern_references"], synthesis["fact_references"]):
+        one["items"]["properties"]["figure_id"] = figure
+    for several in (audit["disagreements"], synthesis["convergence"], synthesis["unresolved"]):
+        several["items"]["properties"]["figures"] = {"type": "array", "items": figure}
+    cited = cited_passages(facts)
+    if cited:
+        for item in (audit["figures"]["items"]["properties"]["evidence"]["items"],
+                     synthesis["historical_citations"]["items"]):
+            item["properties"]["passage_id"] = {"$ref": "#/$defs/cited_passage"}
+        schema["$defs"]["cited_passage"] = _enum(cited)
+    return {"input_items": [{"role": "user", "content": sent},
+                            {"role": "user", "content": f"Detail level: {check_detail(detail)}"}],
+            "text_format": fmt}
+
+
+def measure_answer(answer: str) -> tuple[int, int]:
+    """(words, paragraphs): split on whitespace, and on blank lines. Measures, never checks."""
+    return len(answer.split()), sum(1 for p in re.split(r"\n\s*\n", answer) if p.strip())
+
+
+def ids_in_answer(answer: str, facts: dict[str, Any]) -> list[str]:
+    """The cited passage ids and the fact ids of this run that the answer prints, as whole words, in
+    the order they first appear, each once. A measure, never a check: nothing is taken out. A passage
+    id inside a longer hyphenated one is not a whole word; a fact id may stand beside a hyphen (F1-F3)."""
+    def any_of(ids):  # the longest first, so an id that begins another never stands for it
+        return "|".join(map(re.escape, sorted(ids, key=len, reverse=True))) or r"(?!)"
+    found = re.finditer(rf"(?<![^\W_])(?<!-)(?:{any_of(cited_passages(facts))})(?!-?[^\W_])"
+                        rf"|(?<![^\W_])(?:{any_of(facts['fact_ids'])})(?![^\W_])", answer)
+    return list(dict.fromkeys(match.group() for match in found))
 
 
 # ---------------------------------------------------------------- the frozen input
@@ -766,7 +870,7 @@ def _common_checks(out, cast: list[str], contributed: set[str], cited: dict[str,
 # ---------------------------------------------------------------- the run step
 
 async def run_editor(trace: RunTrace, choir_input, record, choir_result, names: dict[str, str],
-                     degraded: bool) -> dict[str, Any]:
+                     degraded: bool, detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
     """Compile, freeze, call, record, check. Returns the disposition; raises EditorInvalid."""
     baseline = choir_result.baseline
     editor_input = compile_editor_input(choir_input, record, baseline,
@@ -776,11 +880,12 @@ async def run_editor(trace: RunTrace, choir_input, record, choir_result, names: 
     # Exactly what was written is what is sent: read back, never rebuilt.
     sent = (trace.dir / input_file).read_text(encoding="utf-8")
     return await call_editor(trace, sent, input_sha, baseline, list(record.cast.would_reject),
-                             degraded, _fact_ids(choir_input))
+                             degraded, _fact_ids(choir_input), detail=detail)
 
 
 async def run_ring_editor(trace: RunTrace, choir_input, record, ring_result,
-                          names: dict[str, str]) -> dict[str, Any]:
+                          names: dict[str, str],
+                          detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
     """The token-ring Editor (L8): compile, freeze, call, record, check. Raises EditorInvalid."""
     ring = ring_result.ring
     editor_input = compile_ring_editor_input(choir_input, record, ring, ring_result.results, names)
@@ -789,7 +894,7 @@ async def run_ring_editor(trace: RunTrace, choir_input, record, ring_result,
     sent = (trace.dir / input_file).read_text(encoding="utf-8")  # read back, never rebuilt
     return await call_ring_editor(trace, sent, input_sha,
                                   ring_check_facts(ring, _fact_ids(choir_input)),
-                                  list(record.cast.would_reject))
+                                  list(record.cast.would_reject), detail=detail)
 
 
 def _fact_ids(choir_input) -> list[str]:
@@ -801,41 +906,44 @@ def _fact_ids(choir_input) -> list[str]:
 
 async def call_editor(trace: RunTrace, sent: str, input_sha: str, baseline: dict[str, Any],
                       would_reject: list[str], degraded: bool, fact_ids: list[str],
-                      config: RoleConfig | None = None) -> dict[str, Any]:
+                      config: RoleConfig | None = None,
+                      detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
     """Send one frozen hub-and-spoke input (`sent`, already written to the trace) to the Editor;
     record and check. Returns the disposition; raises EditorInvalid. run_editor and the replay
     use it. `config` overrides the Editor's model and effort (the replay's model test)."""
     return await _call(trace, sent, input_sha, HUB_SPEC,
                        lambda out: check_editor_output(out, baseline, would_reject, degraded,
                                                        fact_ids),
-                       config)
+                       config, detail, hub_check_facts(baseline, fact_ids))
 
 
 async def call_ring_editor(trace: RunTrace, sent: str, input_sha: str, facts: dict[str, Any],
-                           would_reject: list[str],
-                           config: RoleConfig | None = None) -> dict[str, Any]:
+                           would_reject: list[str], config: RoleConfig | None = None,
+                           detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
     """As call_editor, for a frozen token-ring input: editor_ring.md, its format and checks."""
     return await _call(trace, sent, input_sha, RING_SPEC,
-                       lambda out: check_ring_editor_output(out, facts, would_reject), config)
+                       lambda out: check_ring_editor_output(out, facts, would_reject), config,
+                       detail, facts)
 
 
 async def _call(trace: RunTrace, sent: str, input_sha: str, spec: EditorSpec,
-                check: Callable[[Any], list[str]], config: RoleConfig | None) -> dict[str, Any]:
+                check: Callable[[Any], list[str]], config: RoleConfig | None,
+                detail: DetailLevel, facts: dict[str, Any]) -> dict[str, Any]:
     """One Editor call on a frozen input: bind, call, write the output, parse (H4), check."""
+    request = editor_request(spec, sent, detail, facts)  # an unknown level stops here
     cfg = config if config is not None else role_config(ROLE)
     prompt, prompt_sha = load_prompt(spec.prompt)
     trace.annotate("editor_prompt_sha256", prompt_sha)
     trace.emit("editor_bound", ROLE, {
         "prompt_file": str(spec.prompt.relative_to(ROOT)), "prompt_sha256": prompt_sha,
         "role_config": cfg.model_dump(), "max_round_trips": MAX_ROUND_TRIPS,
-        "input_sha256": input_sha})
+        "input_sha256": input_sha, "detail": detail})
 
     result, call_error = None, None
     try:
-        result = await call_model(role=ROLE, instructions=prompt,
-                                  input_items=[{"role": "user", "content": sent}], tools=[],
-                                  handlers={}, trace=trace, max_round_trips=MAX_ROUND_TRIPS,
-                                  text_format=spec.text_format, config=config)
+        result = await call_model(role=ROLE, instructions=prompt, tools=[], handlers={},
+                                  trace=trace, max_round_trips=MAX_ROUND_TRIPS, config=config,
+                                  **request)
     except BudgetExhausted:
         raise  # 8b (D1): the run's budget, never EditorInvalid
     except Exception as error:  # transient exhausted, or final: recorded below, then the run fails
@@ -859,8 +967,12 @@ async def _call(trace: RunTrace, sent: str, input_sha: str, spec: EditorSpec,
         "message_texts": texts, "parsed": parsed.model_dump() if parsed else None,
         "stop_reason": result.stop_reason if result else None,
         "call_error": repr(call_error) if call_error else None})
+    words, paragraphs = measure_answer(parsed.synthesis.answer) if parsed else (None, None)
+    printed = ids_in_answer(parsed.synthesis.answer, facts) if parsed else None
     trace.emit("editor_output", ROLE, {"file": out_file, "sha256": out_sha, "valid": valid,
-                                       "parsed": parsed is not None})
+                                       "parsed": parsed is not None, "detail": detail,
+                                       "answer_words": words, "answer_paragraphs": paragraphs,
+                                       "ids_in_answer": printed})
     if not valid:
         trace.emit("editor_invalid", ROLE, {"errors": errors, "violations": violations})
         raise EditorInvalid(f"Editor output invalid: {len(errors)} error(s), "

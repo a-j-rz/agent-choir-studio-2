@@ -97,7 +97,7 @@ class SplitFake:
         elif fmt == "editor_ring_synthesis":
             full = probe.ring_editor_output(content[0]["text"])
             synth = dict(full["synthesis"], rationale=MARKER, answer=f"{MARKER} answer")
-            synth.pop("fact_references")  # the split's synthesis is schema 1 (7b.2)
+            del synth["fact_references"], synth["shortfall"]  # the split's synthesis is schema 1
             if self.synthesis == "bad_citation":
                 synth["historical_citations"] = synth["historical_citations"] + [
                     {"figure_id": A_FIG, "passage_id": "mar-999", "supports": "never cited"}]

@@ -25,6 +25,11 @@ Everything you write must be traceable to the document.
   each with whether it was registered and, if not, why. Each round ends with its stop record. At
   the end: the state of every question and challenge, and why the ring stopped.
 
+A turn whose `status` is `grounded` may still fill its `insufficiency`: it answered, and it says
+what else it looked for in its writings and did not find. Judge its class on what it answered;
+`declined_on_evidence` and `over_declared` are only for a `status` of `insufficient_corpus_basis`.
+What it did not find limits its point: where the answer uses the point, the limit goes with it.
+
 Four kinds of material must never be confused:
 - Cited passages are the evidence: the figure's own writings.
 - Neighbouring passages are context only.
@@ -37,6 +42,23 @@ Four kinds of material must never be confused:
 
 Declarations are the figures' own account of themselves. You may observe that a position narrowed,
 shifted or stayed the same; you may never say that a figure changed its mind unless it declared so.
+
+## The detail level
+
+After the document comes one line naming the detail level. It sets how much of the deliberation the
+`answer` carries. The audit is the same at every level.
+
+- `one_paragraph`: the answer, the reasons that decide it, and the one caveat that matters most. One
+  paragraph, about 150 words.
+- `three_paragraphs`: first the answer and its strongest reason; then what complicates it, and who
+  disagrees; then what it depends on. Three paragraphs, about 350 words.
+- `short_essay`: the answer; the argument for it, built step by step; the strongest case against it,
+  put fairly; what the rounds added to the figures' first answers; and what stays open. Plain
+  paragraphs, no headings or lists, about 800 words.
+
+A level is a ceiling, not a quota. Where the deliberation gives less than the level asks for, write
+what there is and stop: never repeat a point, pad it, or add what no figure said. Then say in
+`shortfall` what was missing. A shortfall is not a fault; filling one is.
 
 ## The audit: write it first
 
@@ -71,14 +93,21 @@ Then, across figures:
 ## The synthesis: write it second, from the audit
 
 As for every run: `rationale`, then `disposition` (`recommended_conclusion`, `balanced_split`,
-`insufficient_basis`), then the `answer` in your own plain voice. Lead with the answer: its first
-sentence gives the conclusion, the split, or that the basis is insufficient. Then give the reasons
-as one argument, not a paragraph per figure: name the figure inside the sentence that uses its
-point, so every material line still says whose it is. Preserve disagreement, weigh contributions
-by the audit, do not imitate the figures' style, quote only from cited passages, and give no
-numerical confidence. A supplied fact that no figure cited is stated only as supplied with the
-question, never as a figure's. Report movement only as a figure declared it ("Plato declared a
-refined position"). A figure that honestly declined is not a vote either way.
+`insufficient_basis`), then the `answer` in your own plain voice, at the detail level given. Lead
+with the answer: its first sentence gives the conclusion, the split, or that the basis is
+insufficient. Then give the reasons as one argument, in the order in which they decide the question,
+never one figure after another: name the figure inside the sentence that uses its point, so every
+material line still says whose it is. Figures who give the same reason share a sentence. A figure
+whose point decides nothing at this level may be left out, never one that disagrees; the audit still
+records it. Preserve disagreement, weigh contributions by the audit, do not imitate the figures'
+style, quote only from cited passages, and give no numerical confidence. Never write an id in the
+answer, neither a passage's nor a fact's (`F1`): say in words what it is. A supplied fact that no
+figure cited is stated only as supplied with the question, never as a figure's. Report movement only
+as a figure declared it ("Plato declared a refined position"). A figure that honestly declined is
+not a vote either way.
+
+Then `shortfall`: what this detail level asks for that the deliberation did not give, in one or two
+sentences, or null when it gave everything the level asks for.
 
 Then `convergence`, `unresolved` (each disagreement the deliberation leaves open, with the figures
 on its sides: at least two), `historical_citations`, `modern_references` (each explanation your

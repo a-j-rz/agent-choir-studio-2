@@ -7,6 +7,7 @@
     python -m scripts.editor_replay <trace_dir> [--check] --split \
         [--audit-model M --audit-effort E | --audit-from <trace_dir>] \
         [--synthesis-model M --synthesis-effort E]        # the split Editor (6e): two calls, or one
+    … [--detail one_paragraph|three_paragraphs|short_essay]  # the answer's length; not with --split
 
 An offline script over a frozen input, as Decisions K1 and K10 intend for the Editor model test:
 nothing from a past run enters a run. --check reads the source trace's editor_input.json and
@@ -16,6 +17,9 @@ replay is a new traced run: it records editor_replay naming the source, writes t
 bytes, and sends them through choir.editor.call_editor, exactly the code a run uses. One call,
 never a retry. --model and --effort override the configured Editor for the replay only (the
 Editor model test, 5d); with neither, the replay is the configured Editor exactly.
+
+--detail (P10-G) is the level the answer is asked for, one_paragraph when not given. It goes beside the
+frozen input, never into it, so one saved input can be replayed at every level.
 
 The input says its topology (host.scoring.topology): a token-ring input (6c) is replayed with
 editor_ring.md, its format and its checks (call_ring_editor), whose facts come from the source
@@ -39,7 +43,7 @@ import sys
 
 from pydantic import ValidationError
 
-from choir.editor import (HUB_SPEC, RING_AUDIT_SPEC, RING_SPEC, RING_SYNTHESIS_SPEC, ROLE, ROOT,
+from choir.editor import (DEFAULT_DETAIL, DETAIL_LEVELS, HUB_SPEC, RING_AUDIT_SPEC, RING_SPEC, RING_SYNTHESIS_SPEC, ROLE, ROOT,
                           AuditSourceRefused, call_editor, call_ring_editor,
                           call_ring_editor_split, load_audit_from, load_prompt, ring_check_facts)
 from core.config import RoleConfig, price_for, role_config
@@ -117,7 +121,8 @@ def editor_config(model: str | None, effort: str | None) -> RoleConfig | None:
     return cfg
 
 
-def check(source: Path, model: str | None = None, effort: str | None = None) -> dict | None:
+def check(source: Path, model: str | None = None, effort: str | None = None,
+          detail: str = DEFAULT_DETAIL) -> dict | None:
     """--check: print what a replay would send, then check: ok. No model calls."""
     try:
         config = editor_config(model, effort)
@@ -142,10 +147,11 @@ def check(source: Path, model: str | None = None, effort: str | None = None) -> 
     print(f"current prompt      {prompt_sha}")
     print(f"model · effort      {cfg.model} · {cfg.reasoning_effort}"
           + (" (override)" if config else " (configured Editor)"))
+    print(f"detail level        {detail}")
     print(f"price per 1M        input ${price.input} · cached ${price.cached_input} · "
           f"cache write ${price.cache_write} · output ${price.output}")
     print("check: ok")
-    return {**loaded, "config": config, "used": cfg}
+    return {**loaded, "config": config, "used": cfg, "detail": detail}
 
 
 def check_split(source: Path, audit: tuple, synthesis: tuple,
@@ -236,10 +242,11 @@ async def replay(trace, loaded: dict) -> dict:
             audit_from=loaded["audit_from"])
     if loaded["topology"] == "token_ring":
         return await call_ring_editor(trace, sent, input_sha, loaded["facts"],
-                                      loaded["would_reject"], config=loaded["config"])
+                                      loaded["would_reject"], config=loaded["config"],
+                                      detail=loaded["detail"])
     return await call_editor(trace, sent, input_sha, loaded["baseline"],
                              loaded["would_reject"], loaded["degraded"], loaded["fact_ids"],
-                             config=loaded["config"])
+                             config=loaded["config"], detail=loaded["detail"])
 
 
 async def live(loaded: dict | None) -> int:
@@ -286,6 +293,7 @@ def main():
     parser.add_argument("--synthesis-model")
     parser.add_argument("--synthesis-effort")
     parser.add_argument("--audit-from", type=Path)
+    parser.add_argument("--detail", choices=DETAIL_LEVELS)
     args = parser.parse_args()
     halves = (args.audit_model, args.audit_effort, args.synthesis_model, args.synthesis_effort,
               args.audit_from)
@@ -293,11 +301,13 @@ def main():
         parser.error("--split takes --audit-*/--synthesis-*, not --model/--effort")
     if not args.split and any(x is not None for x in halves):
         parser.error("--audit-*, --synthesis-* and --audit-from need --split")
+    if args.split and args.detail is not None:
+        parser.error("--detail is for the one-call Editor: the split's prompts (6e) know no level")
     if args.split:
         loaded = check_split(args.trace_dir, (args.audit_model, args.audit_effort),
                              (args.synthesis_model, args.synthesis_effort), args.audit_from)
     else:
-        loaded = check(args.trace_dir, args.model, args.effort)
+        loaded = check(args.trace_dir, args.model, args.effort, args.detail or DEFAULT_DETAIL)
     if args.check:
         sys.exit(0 if loaded else 1)
     sys.exit(asyncio.run(live(loaded)))

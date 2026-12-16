@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from choir.deliberation import RUN_ID, deliberation_run
 from choir.detective import load_events
+from choir.editor import DEFAULT_DETAIL, DetailLevel
 from choir.scorecard import build_scorecard
 from choir.view import load_names, load_view
 from core import pause
@@ -196,8 +197,8 @@ def _ring(event: Event) -> str:
     return f"data: {json.dumps({'run_id': event.run_id, 'seq': event.seq, 'type': event.type})}\n\n"
 
 
-async def _rings(question: str) -> AsyncIterator[str]:
-    body = partial(deliberation_run, question=question, condition="A", interactive=True)
+async def _rings(question: str, detail: DetailLevel) -> AsyncIterator[str]:
+    body = partial(deliberation_run, question=question, condition="A", interactive=True, detail=detail)
     try:
         async for ring in relay(body, "asked from the page", _ring):
             yield ring
@@ -221,6 +222,7 @@ class AskRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
+    detail: DetailLevel = DEFAULT_DETAIL  # how much of the deliberation the answer carries
 
 
 @app.post("/ask")
@@ -241,7 +243,7 @@ async def ask(body: AskRequest, sec_fetch_site: Annotated[str | None, Header()] 
     if problems:
         _asking = False
         raise HTTPException(status_code=503, detail=problems)
-    return Doorbell(_rings(body.question), media_type="text/event-stream",
+    return Doorbell(_rings(body.question, body.detail), media_type="text/event-stream",
                     headers={"Cache-Control": "no-cache"})
 
 

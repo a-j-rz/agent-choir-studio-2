@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self'">
-<title>Deliberation view</title>
+<title>Agent Choir</title>
 <!--
   One run, drawn as a chat (Phase 10a): finished, or live while its file grows (10c). Asking a
   question opens a stream that is only a doorbell: each ring says "there is more", and the page
@@ -67,7 +67,14 @@ textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line);b
 #app.alone{grid-template-columns:248px minmax(0,1fr)}#app.alone :is(#pane,#tabs,#rooms,#key,#top>div){display:none!important}#app.alone #top{display:none}@media(max-width:1100px){#app.alone{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:760px){#app.alone{grid-template-columns:minmax(0,1fr)}#app.alone #top{display:flex;border:0;padding:6px 12px 0}}
 /* The first screen, and all past runs */
 #home{overflow-y:auto}#home>div{min-height:100%;display:grid;place-content:center;justify-items:center;gap:22px;padding:30px 20px;grid-template-columns:minmax(0,780px)}#home h1,#lib h1{font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance}#home h1{font-size:clamp(32px,4.6vw,50px);text-align:center}
-.box{width:100%;border:2px solid var(--wall);border-radius:16px;padding:14px 16px;display:grid;gap:8px}.box:focus-within{outline:3px solid var(--s1);outline-offset:2px}.box textarea{border:0;padding:0;resize:none;outline:0;font-size:21px;min-height:92px}.box .go{min-width:88px;font-weight:600}#askstat{width:100%;min-height:22px;text-align:center}#askstat ul{text-align:left;padding-left:20px}#askstat .quiet{margin-top:8px}
+.box{width:100%;border:2px solid var(--wall);border-radius:16px;padding:14px 16px;display:grid;gap:8px}.box:focus-within{outline:3px solid var(--s1);outline-offset:2px}.box textarea{border:0;padding:0;resize:none;outline:0;font-size:21px;min-height:92px}.box .go{min-width:88px;font-weight:600}/* The answer's length: radio buttons, drawn as stops on a track. The last is not available */
+#length{border:0;margin:0;padding:0;display:grid;gap:4px}#length:disabled{opacity:.55}
+.stops{--at:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.stops:has(label:nth-child(2) input:checked){--at:1}.stops:has(label:nth-child(3) input:checked){--at:2}
+.stops::before,.stops::after{content:"";position:absolute;top:14px;left:12.5%;height:4px;border-radius:2px}.stops::before{width:75%;background:var(--line)}.stops::after{width:calc(var(--at)*25%);background:var(--wall);transition:width .2s}
+.stops label{position:relative;z-index:1;display:grid;justify-items:center;align-content:start;gap:5px;min-height:44px;padding:6px 3px 2px;font-size:13.5px;line-height:1.2;text-align:center;color:var(--soft);cursor:pointer;overflow-wrap:normal}.stops label:has(:checked){color:var(--ink);font-weight:600}
+.stops input{appearance:none;width:20px;height:20px;margin:0;border:3px solid var(--wall);border-radius:50%;background:var(--bg);cursor:inherit}.stops input:checked{background:var(--wall);box-shadow:inset 0 0 0 3px var(--bg)}.stops input:focus-visible{outline-offset:2px}
+.stops .off,#length:disabled label{cursor:not-allowed}.stops .off span{opacity:.75}.stops .off input{border-color:var(--line);background:var(--tint)}@media(max-width:480px){.stops label{font-size:12.5px}}
+#askstat{width:100%;min-height:22px;text-align:center}#askstat ul{text-align:left;padding-left:20px}#askstat .quiet{margin-top:8px}
 .wait{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;width:100%}.wait .disc{width:100%;height:auto;transition:scale .15s}.wait .disc:is(:hover,:focus-visible){scale:1.12}@media(max-width:760px){.wait{grid-template-columns:repeat(8,minmax(0,1fr))}}
 #lib{overflow-y:auto}#lib>div{max-width:1080px;margin:0 auto;padding:30px 24px}#lib header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px}#lib h1{font-size:34px}#find{border:1px solid var(--line);border-radius:9px;background:var(--bg);min-height:44px;padding:0 14px;width:260px}
 .group{border-top:1px solid var(--line)}.ask1{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px 64px;gap:20px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:13px 10px}.ask1:hover{background:var(--tint)}.ask1 b{font:500 18px/1.3 var(--serif)}.few{display:flex;padding-left:7px}.few .disc{width:36px;height:36px;margin-left:-7px;border:2px solid var(--bg);border-radius:11px}
@@ -111,9 +118,9 @@ summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justi
 </style></head>
 <body><div id="app">
 <nav id="side" aria-label="Runs and rooms"><div><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s.</p></div><div id="foot"><button id="aboutopen">About</button><div id="pages"></div></div></nav>
-<main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Deliberation view</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
+<main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Agent Choir</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
 <ol id="relay" aria-label="Who is working" hidden></ol>
-<section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><div class="line"><p class="small">A few minutes, a few cents. Closing the tab stops it.</p><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="The twenty-four. Arrow keys move between them." data-rove></div></div></section>
+<section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><fieldset id="length" role="radiogroup" aria-label="Length of the answer"><div class="stops"></div><p class="small" id="lengthsays" aria-live="polite"></p></fieldset><div class="line"><p class="small">A few minutes, a few cents. Closing the tab stops it.</p><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="The twenty-four. Arrow keys move between them." data-rove></div></div></section>
 <section id="lib" aria-label="Past runs" hidden><div><header><h1>Past runs</h1><input id="find" type="search" placeholder="Search questions" aria-label="Search questions"></header><div id="groups"></div><button id="more" class="quiet" hidden>Show more</button></div></section>
 <section id="about" aria-label="About" hidden></section>
 <section id="full" aria-label="The full inspection"><p class="small">The whole run</p><div id="frame"></div><button id="back">Back to the chat</button></section>
@@ -135,6 +142,11 @@ const EXITS = [['answer_directly', 'Answer it directly', ''], ['clarify', 'Ask w
 const VOTE = {movement: 'Moved', unchanged_with_new_material: 'Held, with new material', no_material_change: 'Held', other: 'Other', failed: 'Failed'};
 const WHY = {round_1_blind: 'continues', no_stop_signal: 'continues', blocked: 'continues, a reply is owed', round_cap: 'stops, four-round limit', all_no_material_change: 'stops, no material change', persistent_insufficient_basis: 'stops, texts insufficient in two rounds'};
 const DISP = {recommended_conclusion: 'A recommended conclusion', balanced_split: 'A balanced split', insufficient_basis: 'Not enough to conclude'};
+const LENGTH = {  // the detail levels the server knows: the stop's name, and the line under it
+  one_paragraph: ['One paragraph', 'The answer, what decides it and the main caveat.'],
+  three_paragraphs: ['Three paragraphs', 'Adds what complicates it, who disagrees and what it depends on.'],
+  short_essay: ['Short essay', 'Builds the argument, then puts the strongest case against it.'],
+};
 const RELATION = {agrees: 'Agrees with', disagrees: 'Disagrees with', builds_on: 'Builds on'};
 const MOVE = {respond: 'Responds to challenge', close: 'Closes challenge'};
 const DECLARED = {direct_challenge_remains: 'challenge remains', insufficient_corpus_basis: 'texts insufficient'};
@@ -216,7 +228,7 @@ const lacking = t => { const x = t.said.insufficiency; return x ? `<p class="sma
 const declared = s => s.declarations.map(d => word(DECLARED, d)).join(', ');
 
 const retries = mine => (V.retrying ?? []).filter(mine);
-const busy = ([r]) => r ? `<p class="small">${dots}The model’s server is busy. Trying again${r.of == null ? '' : `, ${h(r.attempt)} of ${h(r.of)}`}.</p>` : '';
+const busy = ([r]) => !r ? '' : r.kind === 'no_answer' ? `<p class="small">${dots}The model’s server didn’t answer. Trying again…</p>` : `<p class="small">${dots}The model’s server is busy. Trying again${r.of == null ? '' : `, ${h(r.attempt)} of ${h(r.of)}`}.</p>`;
 
 function ended(t) {  // a turn with no words, or one that failed after them
   if (t.state === 'failed') return say(S.failures.find(l => l.parts[0].figure_id === t.figure_id)) + `<p class="flag">Failed: ${word(FAILURE, t.failure_class)}</p>`;
@@ -422,7 +434,9 @@ const PANE = {
     const A = V.editor.synthesis;
     if (!A) return V.editor.state === 'invalid' ? '<p class="flag">The Editor’s output was invalid: no answer.</p>' : pend();
     const points = (title, a, f) => `<h3>${title}</h3>${(a || []).map(f).join('') || '<p>None recorded.</p>'}`;
-    return `<p class="small">${word(DISP, A.disposition)}</p><p class="v pre">${h(A.answer)}</p>`
+    const L = V.editor.length;  // older runs recorded none
+    return `<p class="small">${word(DISP, A.disposition)}</p>${L ? `<p class="small">${LENGTH[L.detail]?.[0] ?? word({}, L.detail)}, ${count(L.words, 'word')}</p>` : ''}<p class="v pre">${h(A.answer)}</p>`
+      + (A.shortfall?.trim() ? `<h3>What this length asked for and the debate did not give</h3><p>${h(A.shortfall)}</p>` : '')
       + points('What would change it', A.what_would_change, c => `<p>${h(c)}</p>`)
       + points('Where they converge', A.convergence, c => `<p>${h(c.point)} <span class="small">${names(c.figures)}</span></p>`)
       + points('Left unresolved', A.unresolved, c => `<p>${h(c.point)} <span class="small">${names(c.figures)}</span></p>`)
@@ -649,8 +663,13 @@ const isAbout = at => Object.hasOwn(ABOUT, at.split('/')[0]);
 
 // ---- Asking: the question box
 let ready = false;
+const level = () => document.querySelector('#length :checked').value;
+function setLevel(to) { document.querySelector(`#length [value=${to}]`).checked = true; $('lengthsays').textContent = LENGTH[to][1]; }
+document.querySelector('.stops').innerHTML = Object.entries(LENGTH).map(([v, [n]]) => `<label><input type="radio" name="detail" value="${v}"><span>${n}</span></label>`).join('')
+  + '<label class="off" title="Not available"><input type="radio" name="detail" value="full_essay" disabled><span>Full essay<span class="vh">. Not available</span></span></label>';
+$('length').onchange = () => setLevel(level());
 function openAsk() {
-  bare('home'); $('question').focus({preventScroll: true}); checkReady();
+  bare('home'); setLevel('one_paragraph'); $('question').focus({preventScroll: true}); checkReady();
 }
 let checks = 0;  // the latest time this page asked: an earlier answer is discarded
 async function checkReady() {
@@ -668,7 +687,7 @@ async function checkReady() {
   } catch { if (mine === checks) problems(['The server did not answer the check.']); }
   clearInterval(clock); sendable();
 }
-const sendable = () => { $('send').disabled = !ready || live !== null || !$('question').value.trim(); };
+const sendable = () => { $('length').disabled = live !== null; $('send').disabled = !ready || live !== null || !$('question').value.trim(); };
 function problems(list) {
   $('askstat').innerHTML = list?.length ? `<p class="flag">The server is not ready, so nothing can be asked:</p><ul>${list.map(p => `<li>${h(p)}</li>`).join('')}</ul><button id="recheck" class="quiet">Check again</button>` : '';
 }
@@ -677,11 +696,12 @@ const REFUSED = {403: 'The server takes questions only from its own page.', 409:
 async function send() {
   const question = $('question').value.trim();
   if ($('send').disabled || !question) return;
+  const detail = level();
   live = {id: null, question, stream: new AbortController(), data: null, born: {}, more: false, final: false, stopped: false, again: false, busy: null, pause: null, began: Date.now()};
   $('question').disabled = true; sendable(); $('askstat').textContent = 'Starting';
   window.onbeforeunload = e => { e.preventDefault(); return ''; };
   try {
-    const reply = await fetch('/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question}), signal: live.stream.signal});
+    const reply = await fetch('/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, detail}), signal: live.stream.signal});
     if (!reply.ok) {
       const detail = reply.status === 503 ? (await reply.json()).detail : null;
       live = null; unasked();
@@ -734,7 +754,7 @@ function arrived() {
   const open = live.data.view.pauses.find(p => p.open) ?? null, first = open && live.pause?.asked_at !== open.asked_at;
   if (first) live.more = true;
   live.pause = open;
-  document.title = `${open ? '● ' : ''}Deliberation view`;
+  document.title = `${open ? '● ' : ''}Agent Choir`;
   side();
   if (!watching()) return;
   if (first && innerWidth <= 1100) tab = null;  // there the side panel would cover the question
@@ -773,7 +793,7 @@ async function hungUp() {  // the stream is over: ask once more, then it is a ru
   await refresh();
   if (!mine.final) gone[mine.id] = mine.stopped ? 'stopped' : 'lost';
   const here = watching();
-  live = null; window.onbeforeunload = null; document.title = 'Deliberation view';
+  live = null; window.onbeforeunload = null; document.title = 'Agent Choir';
   Object.keys(drafts).forEach(x => { drafts[x] = ''; });
   side(); bars(); if (screen === 'home') checkReady(); else sendable();
   if (here && mine.data) { take(mine.data); draw('new'); }

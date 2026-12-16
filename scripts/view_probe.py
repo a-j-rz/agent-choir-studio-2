@@ -62,6 +62,15 @@ skips it, as absent runs do: a SKIP is never a pass.
         every quotation in the view. Needs a JavaScript engine: without one it is a SKIP
     49  the libraries are the bytes recorded beside them
 
+10-G: the answer's length (50, 52 and 53 need a JavaScript engine: without one, a SKIP)
+    50  the question box: four stops, the first three the server's levels and the fourth disabled and
+        "Not available"; the server refuses it; the first screen starts at One paragraph
+    51  the chosen level is what is posted, and the stops are disabled while a run is live
+    52  the Answer pane: the length, the words and the shortfall when the trace holds them; nothing when
+        it does not, and then the view has no new key
+    53  a busy server and one that did not answer are told apart, in the view and in the words
+    54  the page is called Agent Choir; the map says what the check and the Detective never see
+
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run
 
@@ -85,6 +94,7 @@ from urllib.parse import urlsplit
 import httpx2
 
 from choir import veneer
+from choir.editor import DEFAULT_DETAIL, DETAIL_LEVELS
 from choir.ring import normalise
 from choir.scorecard import build_scorecard
 from choir.view import CODES, STATUS, build_view, load_names, load_view, steps
@@ -1403,7 +1413,8 @@ def case_40(m):
     old.bind(A)
     old.emit("round_trip_retry", "figure", {"trip": 1, "wait_s": 2}, A)  # before 10d: no number
     got = build_view(old.events, NAMES)["retrying"]
-    check(got == [{"role": "figure", "figure_id": A, "attempt": None, "of": None, "wait_s": 2}],
+    check(got == [{"role": "figure", "figure_id": A, "attempt": None, "of": None, "wait_s": 2,
+                   "kind": "busy"}],
           f"an older event: {got}", m)
 
 
@@ -1527,24 +1538,28 @@ def case_47(m):
           "the skin draws its portraits or bios from somewhere else", m)
 
 
-def journeys(views):
-    """name → [[stop, text], …], the map's own edges beside them; a Skip without an engine."""
+def run_js(code: str):
+    """What `code` leaves in OUT, or a Skip without an engine."""
     engine = shutil.which("node") or shutil.which("jsc") or (JSC if Path(JSC).is_file() else None)
     if engine is None:
         return Skip("no JavaScript engine here")
-    page = (DOCS / "run" / "index.html").read_text(encoding="utf-8")
-    edges = page[page.index("const E={"):page.index("const TRIPS=")]
-    route = page[page.index("function journey(V){"):page.index("async function own()")]
     with tempfile.TemporaryDirectory() as tmp:
-        file = Path(tmp) / "journey.js"
-        file.write_text(f"{edges}\n{route}\nconst VIEWS={json.dumps(views)},OUT={{}};\n"
-                        "for(const k in VIEWS)OUT[k]=journey(VIEWS[k]);\n"
-                        "(typeof print=='function'?print:console.log)"
-                        "(JSON.stringify([Object.keys(E),OUT]))", encoding="utf-8")
+        file = Path(tmp) / "probe.js"
+        file.write_text(f"{code}\n(typeof print=='function'?print:console.log)(JSON.stringify(OUT))",
+                        encoding="utf-8")
         done = subprocess.run([engine, str(file)], capture_output=True, text=True, timeout=60)
     if done.returncode:
         raise RuntimeError((done.stdout + done.stderr)[-300:])
     return json.loads(done.stdout)
+
+
+def journeys(views):
+    """name → [[stop, text], …], the map's own edges beside them; a Skip without an engine."""
+    page = (DOCS / "run" / "index.html").read_text(encoding="utf-8")
+    edges = page[page.index("const E={"):page.index("const TRIPS=")]
+    route = page[page.index("function journey(V){"):page.index("async function own()")]
+    return run_js(f"{edges}\n{route}\nconst VIEWS={json.dumps(views)},ALL={{}};\n"
+                  "for(const k in VIEWS)ALL[k]=journey(VIEWS[k]);\nconst OUT=[Object.keys(E),ALL];")
 
 
 def journey_runs() -> dict[str, tuple[Run, str, str]]:
@@ -1667,6 +1682,143 @@ def case_49(m):
         check(got == sha, f"{name}: {got}", m)
 
 
+# ---------------------------------------------------------------- 10-G: the answer's length
+
+
+def page_js(*names) -> str:
+    """The page's own definitions of these, as its source has them."""
+    source = PAGE.read_text(encoding="utf-8")
+    return "\n".join(re.search(rf"^const {re.escape(n)} = (?:\{{.*\n(?:  .*\n)+\}};|.*;)(?=.*$)", source,
+                               re.M).group(0) for n in names)
+
+
+async def case_50(m):
+    source = PAGE.read_text(encoding="utf-8")
+    made = re.search(r"querySelector\('\.stops'\)\.innerHTML = (.*\n  \+ .*);\n", source).group(1)
+    stops = run_js(f"{page_js('LENGTH')}\nconst OUT={made};")
+    if isinstance(stops, Skip):
+        return stops
+    got = [(re.search(r'value="(\w+)"', x).group(1), " disabled" in x) for x in
+           re.findall(r"<label.*?</label>", stops)]
+    check(got == [*((level, False) for level in DETAIL_LEVELS), ("full_essay", True)], f"stops {got}", m)
+    check(stops.count('type="radio" name="detail"') == 4, "not four radio buttons of one group", m)
+    last = stops[stops.rindex("<label"):]
+    check('title="Not available"' in last and '<span class="vh">. Not available</span>' in last,
+          f"the last stop does not say so: {last}", m)
+    check('<fieldset id="length" role="radiogroup" aria-label="Length of the answer">' in source,
+          "the group has no name", m)
+    lines = run_js(f"{page_js('LENGTH')}\nconst OUT=LENGTH;")
+    check(list(lines) == list(DETAIL_LEVELS) and lines == {
+        "one_paragraph": ["One paragraph", "The answer, what decides it and the main caveat."],
+        "three_paragraphs": ["Three paragraphs",
+                             "Adds what complicates it, who disagrees and what it depends on."],
+        "short_essay": ["Short essay", "Builds the argument, then puts the strongest case against it."]},
+        f"the lines {lines}", m)
+    check(DEFAULT_DETAIL == "one_paragraph" and "bare('home'); setLevel('one_paragraph');" in source,
+          "the first screen does not start at One paragraph", m)
+    async with serving() as (server, client, _root):
+        reply = await client.post("/ask", json={"question": "q", "detail": "full_essay"})
+        check(reply.status_code == 422 and not server._asking, f"the server: {reply.status_code}", m)
+    return None
+
+
+def case_51(m):
+    source = PAGE.read_text(encoding="utf-8")
+    check("const level = () => document.querySelector('#length :checked').value;" in source
+          and "  const detail = level();\n" in source
+          and "body: JSON.stringify({question, detail})" in source, "the level is not posted", m)
+    check("$('length').disabled = live !== null;" in source, "not disabled while a run is live", m)
+
+
+def answered(output=None, **synthesis) -> dict:
+    run = Run().host("hub_and_spoke").four()
+    run.emit("editor_bound", "editor", {"prompt_sha256": "hash"})
+    if output is not None:
+        run.emit("editor_output", "editor", output)
+    run.emit("editor_synthesis", "editor", {"disposition": "balanced_split", "answer": "One.\n\nTwo.",
+             "convergence": [], "unresolved": [], "what_would_change": ["a change"], **synthesis})
+    return build_view(run.end().events, NAMES)
+
+
+def case_52(m):
+    essay = {"file": "f", "valid": True, "parsed": True, "detail": "short_essay", "answer_words": 612}
+    lack = "Nobody put <b>the case</b> against it."
+    views = {"new": answered(essay, shortfall=lack), "whole": answered(essay, shortfall=None),
+             "blank": answered(essay, shortfall=" "), "one word": answered({**essay, "answer_words": 1}),
+             "old": answered({"file": "f", "valid": True, "parsed": True}), "older": answered()}
+    check(views["new"]["editor"]["length"] == {"detail": "short_essay", "words": 612}, "no length", m)
+    for name in ("old", "older"):
+        check(set(views[name]["editor"]) == {"state", "synthesis"}, f"{name}: {views[name]['editor']}", m)
+    check("short_essay" in strings(views["new"]) and "answer_paragraphs" not in json.dumps(views), "", m)
+    source = PAGE.read_text(encoding="utf-8")
+    pane = source[source.index("  answer() {\n"):source.index("  route() {\n")]
+    got = run_js("let V;const pend=()=>'',names=()=>'';\n" + page_js("h", "word", "DISP", "LENGTH", "count")
+                 + f"\nconst PANE={{{pane}}},VIEWS={json.dumps(views)},OUT={{}};"
+                   "for(const k in VIEWS){V=VIEWS[k];OUT[k]=PANE.answer()}")
+    if isinstance(got, Skip):
+        return got
+    title = "What this length asked for and the debate did not give"
+    for name, html in got.items():
+        check(("Short essay, 612 words" in html) == (name in ("new", "whole", "blank")), f"{name}: {html}", m)
+        check((title in html) == (name == "new"), f"{name}: the shortfall: {html}", m)
+        check('<p class="v pre">One.\n\nTwo.</p>' in html, f"{name}: its paragraphs are lost: {html}", m)
+        check(not re.search(r"undefined|null|NaN", html), f"{name}: {html}", m)
+    check("Short essay, 1 word<" in got["one word"], got["one word"], m)
+    check("<b>the case" not in got["new"] and "the case" in got["new"], "model text as markup", m)
+    check(re.search(r"^\.v,.*\.pre\{white-space:pre-line\}", source, re.M), "pre keeps no line breaks", m)
+    check('<p class="v pre">${h(A.answer)}</p><div class="acts">' in source, "the chat's answer", m)
+    return None
+
+
+def case_53(m):
+    kinds = {}
+    for label, met, want in (
+            ("a timeout", {"error_class": "APITimeoutError", "status": None, "code": None}, "no_answer"),
+            ("a lost connection", {"error_class": "APIConnectionError", "status": None}, "no_answer"),
+            ("a busy server", {"error_class": "InternalServerError", "status": 503}, "busy"),
+            ("a rate limit", {"error_class": "RateLimitError", "status": 429}, "busy"),
+            ("an event that says neither", {}, "busy")):
+        run = Run().host("hub_and_spoke")
+        run.bind(A)
+        run.emit("round_trip_retry", "figure", {"trip": 1, **met, "wait_s": 2, "attempt": 1, "of": 3}, A)
+        view = build_view(run.events, NAMES)
+        kinds[label] = view["retrying"]
+        check([r["kind"] for r in kinds[label]] == [want], f"{label}: {kinds[label]}", m)
+        check("APITimeoutError" not in json.dumps(view), "an error's class in the view", m)
+    got = run_js(page_js("h", "dots", "busy") + f"\nconst R={json.dumps(kinds)},OUT={{none:busy([])}};"
+                 "for(const k in R)OUT[k]=busy(R[k]);")
+    if isinstance(got, Skip):
+        return got
+    for label, html in got.items():
+        said = re.sub(r"<[^>]*>", "", html).strip()
+        want = ("" if label == "none" else "The model’s server didn’t answer. Trying again…"
+                if label in ("a timeout", "a lost connection")
+                else "The model’s server is busy. Trying again, 1 of 3.")
+        check(said == want, f"{label}: {said}", m)
+    return None
+
+
+def case_54(m):
+    source = PAGE.read_text(encoding="utf-8")
+    check("<title>Agent Choir</title>" in source and '<h1 id="q">Agent Choir</h1>' in source
+          and "${open ? '● ' : ''}Agent Choir`" in source and "document.title = 'Agent Choir'" in source
+          and "eliberation view" not in source, "the page is called something else", m)
+    page = (DOCS / "run" / "index.html").read_text(encoding="utf-8")
+
+    def lists(stop):
+        line = re.search(rf"^{stop}:\[.*$", page, re.M).group(0)
+        return [re.findall(r"'([^']*)'", x) for x in re.findall(r"\[((?:'[^']*',?)*)\]", line)]
+    given, never = lists("gap")
+    check(given[-1] == "Any facts already supplied" and never == ["The scores", "Your own words"],
+          f"the check: {given} {never}", m)
+    given, never = lists("detective")
+    check("The code reads the whole trace." in given[0] and never == [
+        "The Host’s scores", "The Editor’s own audit", "Your view, if you gave one"],
+        f"the Detective: {given} {never}", m)
+    given, _ = lists("editor")
+    check("The length you chose" in given, f"the Editor: {given}", m)
+
+
 def quotes(view):
     """Every stance, question and challenge in a view, with its turn."""
     for t in view["turns"]:
@@ -1772,6 +1924,11 @@ CASES = [
     ("47 every figure on the maps has a portrait and a bio", case_47),
     ("48 a run's route on the map", case_48),
     ("49 the libraries as recorded", case_49),
+    ("50 four stops, and the last is not available", case_50),
+    ("51 the chosen length is posted", case_51),
+    ("52 the length and the shortfall in the pane, or nothing", case_52),
+    ("53 busy, or no answer", case_53),
+    ("54 the name, and what the map says is never seen", case_54),
 ]
 
 
