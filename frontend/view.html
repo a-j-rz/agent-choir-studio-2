@@ -154,7 +154,7 @@ const MOVE = {respond: 'Responds to challenge', close: 'Closes challenge'};
 const DECLARED = {direct_challenge_remains: 'challenge remains', insufficient_corpus_basis: 'texts insufficient'};
 const ORACLE = {waiting: 'Waiting', cannot_bridge: 'No comparison to offer', refused: 'Request refused', failed: 'Did not answer'};
 const EFFORT = {low: 1, medium: 2, high: 3};
-const SEAT = {host: 'Host', figure: 'Figures', oracle: 'Oracle', researcher: 'Researcher', editor: 'Editor', detective: 'Detective'};
+const SEAT = {host: 'Host', figure: 'Figures', figure_ring: 'Figures, rounds 2 to 4', oracle: 'Oracle', researcher: 'Researcher', editor: 'Editor', detective: 'Detective'};
 const FAILURE = {ring_turn_invalid: 'turn invalid', contribution_invalid: 'answer invalid', transient_exhausted: 'retries used up', non_transient: 'request rejected', round_trip_cap: 'round-trip limit'};
 const PAUSE = {clarify: 'Clarification', correction: 'Correction', view: 'The asker’s view'};
 const OWN_WORDS = [['direct_answer', 'Answer'], ['clarifying_question', 'Asks'], ['explanation', 'Explains'], ['suggested_question', 'Suggests asking']];
@@ -335,7 +335,9 @@ function chat() {
   return o || (watching() ? '' : nar('Nothing in the trace to draw yet'));
 }
 const tally = n => n == null ? 'not assessed' : h(n);
-const detective = () => V.detective.skipped != null ? `<p>Skipped: ${h(V.detective.skipped)}</p>` : `<p>Hard findings: ${tally(V.detective.hard)} · Soft findings: ${tally(V.detective.soft)}</p>`;
+const claims = L => !L ? '' : `<p>Claims grounded: ${L.counted ? `${h(L.grounded)} of ${h(L.counted)}` : 'not assessed'}</p><p class="small">Beside them: the Editor’s own synthesis ${h(L.synthesis)} · about the debate itself ${h(L.debate)}</p>`;  // ledger version 3
+const ranOn = t => !t.model ? '' : ` · ${h(Object.values(models ?? {}).find(m => m.model === t.model)?.level ?? t.model)}`;  // the model this turn ran on
+const detective = () => V.detective.skipped != null ? `<p>Skipped: ${h(V.detective.skipped)}</p>` : `<p>Hard findings: ${tally(V.detective.hard)} · Soft findings: ${tally(V.detective.soft)}</p>${claims(V.detective.ledger)}`;
 
 const glass = {};  // one drawing per verdict, so the same message is the same markup and goes on playing
 const size = () => ({rows: Math.max(1, ...V.turns.map(t => t.round ?? 1)), cols: V.cast.length || 1});
@@ -481,12 +483,12 @@ const PANE = {
     return (done ? '<button id="inspect">Open the full inspection</button>' : '') + `<h3>Detective</h3>${V.detective ? detective() : pend()}`
       + (voted.length ? `<h3>Who moved</h3>${voted.map(r => `<p class="small">Round ${h(r.round)}</p>${r.stop.votes.map(v => row(h(short(v.figure_id)), word(VOTE, v.vote))).join('')}`).join('')}` : '')
       + (V.checks.length ? `<h3>Host checks</h3>${V.checks.map(c => `${row(`After round ${h(c.round)}`, c.intervene == null ? word({}, c.status) : c.intervene ? 'Intervened' : 'No intervention')}<p class="small">${h(c.reason)}</p>`).join('')}` : '')
-      + (models ? `<h3>Models</h3>${Object.entries(models).map(([r, m]) => row(SEAT[r], `${h(m.level ?? m.model)} ${m.price_multiple > 1 ? `<span class="badge">${h(m.price_multiple)}×</span> ` : ''}${EFFORT[m.effort] ? `<span class="pip" aria-hidden="true">${'●'.repeat(EFFORT[m.effort])}${'○'.repeat(3 - EFFORT[m.effort])}</span> ` : ''}${h(m.effort ?? '')}`)).join('')}` : '')
+      + (models ? `<h3>Models</h3>${Object.entries(models).map(([r, m]) => row(r === 'figure' && models.figure_ring ? 'Figures, round 1' : SEAT[r], `${h(m.level ?? m.model)} ${m.price_multiple > 1 ? `<span class="badge">${h(m.price_multiple)}×</span> ` : ''}${EFFORT[m.effort] ? `<span class="pip" aria-hidden="true">${'●'.repeat(EFFORT[m.effort])}${'○'.repeat(3 - EFFORT[m.effort])}</span> ` : ''}${h(m.effort ?? '')}`)).join('')}` : '')
       + `<h3>This run, so far</h3>${row('Run', h(R.run_id))}${row('Status', word({}, R.status))}${row('Time', R.elapsed_s == null ? '' : `${Math.floor(R.elapsed_s / 60)} min ${Math.floor(R.elapsed_s % 60)} s`)}${row('Cost', `$${R.cost_usd.toFixed(3)}`)}${row('Dossier arm', h(R.arm ?? 'not recorded'))}${row('Host replayed from', h(R.replayed_from ?? 'not a replay'))}`;
   },
   turn() {
     const t = sel && V.turns.find(t => keyOf(t) === sel), s = t.said;
-    return `<div class="who">${disc(t.figure_id, t.name)}<div><b>${h(t.name)}</b><br><span class="small">${t.round > 1 ? `Round ${h(t.round)}` : 'Answering alone'}</span></div></div>${ended(t)}`
+    return `<div class="who">${disc(t.figure_id, t.name)}<div><b>${h(t.name)}</b><br><span class="small">${t.round > 1 ? `Round ${h(t.round)}` : 'Answering alone'}${ranOn(t)}</span></div></div>${ended(t)}`
       + (s?.declarations.length ? `<h3>Declared</h3><p>${declared(s)}</p>${s.declaration_notices.map(flag).join('')}` : '')
       + (s?.answer ? `<h3>Answer to question ${h(s.answer.question_id)}</h3><p class="v pre">${words(t, 'answer', null, s.answer.text)}</p>` : '')
       + (s ? `<h3>Reasoning</h3><p class="v pre">${words(t, 'reasoning', null, s.reasoning)}</p>${s.insufficiency ? `<h3>${settles(t) ? 'What its texts do not settle' : 'Texts insufficient'}</h3>${lacking(t)}` : ''}` : '')

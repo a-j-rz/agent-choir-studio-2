@@ -28,7 +28,7 @@ from pathlib import Path
 import re
 import sys
 
-from choir.scorecard import COLOURS, COST_AMBER_MAX, COST_GREEN_MAX, COST_SCALE, RULES_VERSION, \
+from choir.scorecard import BESIDE, COLOURS, COST_AMBER_MAX, COST_GREEN_MAX, COST_SCALE, RULES_VERSION, \
     InputMismatch, build_scorecard
 from core.trace import TRACES_DIR
 
@@ -253,11 +253,18 @@ def key_row(m) -> str:
             f'<span class="st st-{colour(m)}">{e(m["status_word"])}</span></button>')
 
 
+def beside(m) -> str:
+    """What is counted beside a measure and never in it (ledger version 3's two classes)."""
+    return " · ".join(f"{BESIDE[k]} {n}" for k, n in (m.get("beside") or {}).items())
+
+
 def tile(m) -> str:
     return (f'<button type="button" class="tile c-{colour(m)}" data-m="{e(m["key"])}" '
             f'aria-pressed="false"><span class="head"><span>{e(m["label"])}</span>'
             f'<span class="st st-{colour(m)}">{e(m["status_word"])}</span></span>'
             f'<span class="big" style="display:block">{e(m["display"])}</span>'
+            + (f'<span class="rule" style="display:block">Beside it: {e(beside(m))}</span>'
+               if beside(m) else "") +
             f'<span class="rule" style="display:block">Rule v{RULES_VERSION}: {e(m["rule"])}'
             f'</span></button>')
 
@@ -276,6 +283,7 @@ def panel(m) -> str:
             f'hidden><button type="button" class="close">Close</button>'
             f'<h3>{e(m["label"])}</h3><p class="pv">{e(m["display"])} · '
             f'<span class="st-{colour(m)}">{e(m["status_word"])}</span></p>{reason}'
+            + (f'<p class="note">Beside it, never in it: {e(beside(m))}</p>' if beside(m) else "") +
             f'<p class="note">{e(m["note"])}</p><p class="note">Rule v{RULES_VERSION}: '
             f'{e(m["rule"])}</p>{table}</section>')
 
@@ -364,10 +372,11 @@ def oracle_html(o) -> str:
 def turn_html(t) -> str:
     rnd = "" if t["round"] is None else f' data-round="{e(t["round"])}"'
     seat = "" if t["seat"] is None else f" · seat {e(t['seat'])}"
+    model = f" · {e(t['model'])}" if t.get("model") else ""  # P10-I: the one this turn ran on
     head = (f'<article class="turn" data-figure="{e(t["figure_id"])}"{rnd} '
             f'data-contributed="{"yes" if t["contributed"] else "no"}">'
             f'<p><span class="who">{e(t["name"])}</span>'
-            f'<span class="meta2">{seat}</span></p>')
+            f'<span class="meta2">{seat}{model}</span></p>')
     if not t["contributed"]:
         return head + dl([("Status", "failed"), ("Failure", t["failure"])]) + "</article>"
     rows = [("Status", t["status"])]

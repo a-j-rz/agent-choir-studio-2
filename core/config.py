@@ -60,6 +60,10 @@ PRICES: Mapping[str, ModelPrice] = MappingProxyType(
 ROLES: Mapping[str, RoleConfig] = MappingProxyType(
     {
         "figure": RoleConfig(model=LUNA, reasoning_effort="low"),
+        # P10-I: a figure's turns in rounds 2 to 4, where there are others to contest. Of 16 turns with an
+        # error planted in what another had said, it objected in 14 on Terra, none on Luna as "figure" is,
+        # and in no clean turn on either. Price re-checked 2026-12-16: unchanged.
+        "figure_ring": RoleConfig(model=TERRA, reasoning_effort="low"),
         "oracle": RoleConfig(model=LUNA, reasoning_effort="low"),
         "host": RoleConfig(model=LUNA, reasoning_effort="medium"),
         # 7c: the Host's intervention check after a ring round; the triage role's model and effort.
@@ -191,6 +195,7 @@ class CallsConfig(BaseModel):
     max_retry_wait_s: float  # a Retry-After longer than its step is used, capped at this
     # 8b (D1): a run stops (budget_exhausted) once its estimated spend reaches this, model calls
     # and searches counted alike. A run may set its own (run_deliberation --run-cap) on its trace.
+    # $0.20 until P10-I: a whole chat with rounds 2 to 4 on Terra is estimated at 17 to 19 cents.
     run_cap_usd: float
 
 
@@ -202,7 +207,7 @@ CALLS = CallsConfig(timeout_s=180, role_timeout_s={"editor": 600, "detective": 6
                     retry_wait_s=2,
                     busy_retry_waits_s=(5, 15, 40),
                     max_retry_wait_s=60,
-                    run_cap_usd=0.20)
+                    run_cap_usd=0.50)
 
 
 class PauseConfig(BaseModel):

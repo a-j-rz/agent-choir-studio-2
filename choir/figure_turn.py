@@ -40,7 +40,7 @@ from choir import ring as ring_rules
 from choir.contribution import TEXT_FORMAT, ContributionInvalid, parse_contribution
 from choir.reconcile import reconcile
 from choir.ring_turn import TEXT_FORMAT as RING_TEXT_FORMAT, RingTurnInvalid, parse_ring_turn
-from core.config import ORACLE, RETRIEVAL
+from core.config import ORACLE, RETRIEVAL, RoleConfig, role_config
 from core.llm import call_model
 from core.trace import LaneTrace
 from host.records import ChoirInput, question_message
@@ -53,6 +53,7 @@ PROMPT = REPO / "prompts" / "figure_standin.md"
 RING_PROMPT = PROMPT.parent / "figure_ring.md"  # frozen at 6c (Decisions L7): a template
 MAX_ROUND_TRIPS = 10
 ROLE = "figure"  # the seat; the lane says which figure
+RING_CONFIG = "figure_ring"  # the config role of a turn in rounds 2 to 4; its events keep ROLE (P10-I)
 Condition = Literal["A", "B"]
 Arm = Literal["D0", "D1", "adopted"]
 DOSSIER_ROOT = REPO  # where dossiers/ and corpora/ are read from; the offline probe sets its own
@@ -179,9 +180,10 @@ def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: s
     return text
 
 
-def fill_ring_prompt() -> str:
-    """figure_ring.md filled from choir.ring's constants, read at call time: never literals."""
-    return RING_PROMPT.read_text(encoding="utf-8").format(
+def fill_ring_prompt(prompt: Path | None = None) -> str:
+    """figure_ring.md filled from choir.ring's constants, read at call time: never literals.
+    prompt: another template in its place (scripts.contest_test only)."""
+    return (prompt or RING_PROMPT).read_text(encoding="utf-8").format(
         last_round=ring_rules.LAST_ROUND,
         quote_min=ring_rules.QUOTE_MIN_WORDS,
         quote_max=ring_rules.QUOTE_MAX_WORDS,
@@ -446,15 +448,21 @@ async def ring_figure_turn(
     view: SeatView,
     max_round_trips: int = MAX_ROUND_TRIPS,
     arm: Arm = "D0",
+    ring_prompt: Path | None = None,
+    config: RoleConfig | None = None,
 ) -> dict[str, Any]:
     """A token-ring turn, rounds 2–4: round 1's turn with the seat's view as input and RingTurn
-    as the format. turn_view names the composed input, written to raw first (L5(1))."""
+    as the format, on the model config gives rounds 2 to 4 (RING_CONFIG). turn_view names the composed input, written to raw first (L5(1)).
+
+    ring_prompt and config are scripts.contest_test's alone (P10-I): another ring prompt, another
+    model or effort, for the figure's own calls and never its Oracle's. A run passes neither."""
     figure_id, r = lane.figure_id, view.round
     question = choir_input.canonical_question
     pack = choir_input.fact_pack  # frozen: the same object in every lane and every round
     appended = choir_input.appended_facts  # 7c: set only after the intervention
     figure, ctx, load_ms = await _load(lane, model)
-    instructions = fill_prompt(figure["manifest"], ctx, condition, appendix=fill_ring_prompt(),
+    instructions = fill_prompt(figure["manifest"], ctx, condition,
+                               appendix=fill_ring_prompt(ring_prompt),
                                dossier=arm_slot(figure_id, arm))  # the guard runs on all
     schemas, handlers, turn_state, oracle_state = _bind(
         lane, figure, model, ctx, condition, load_ms, pack, round=r, appended=appended,
@@ -480,6 +488,7 @@ async def ring_figure_turn(
         trace=lane,
         max_round_trips=max_round_trips,
         text_format=RING_TEXT_FORMAT,
+        config=config or role_config(RING_CONFIG),
     )
     if result.stop_reason == "round_trip_cap_reached":
         raise RoundTripCapReached(f"{figure_id}: no answer within {max_round_trips} round trips")

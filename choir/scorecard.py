@@ -20,17 +20,21 @@ from pathlib import Path
 from typing import Any
 
 from choir.detective import STATEMENTS
-from choir.record import build_record
+from choir.record import build_record, turn_models
 from host.records import DIMENSIONS
 from host.score import TOKEN_RING_FROM
 
 ROOT = Path(__file__).resolve().parent.parent
-RULES_VERSION = "2"  # 2 (7b.2): Groundedness over six classes; declared is grounded
+# 2 (7b.2): Groundedness over six classes; declared is grounded. 3 (P10-I): the Detective's ledger
+# version 3, with two classes counted beside Groundedness; a version 2 section is scored as in 2.
+RULES_VERSION = "3"
 
-# --- the rules (v2). Changing one is a new RULES_VERSION.
+# --- the rules. Changing one is a new RULES_VERSION.
 # The ledger's classes (choir.detective_model.CLASSES), read from a section by name so that a
 # v1 section (four classes) reads with the other two at zero.
 CLAIM_CLASSES = ("traced", "declared", "unsupported", "pack_only", "untraced", "inconsistent")
+# Ledger version 3's two further classes: shown beside Groundedness, never in it.
+BESIDE = {"synthesis": "the Editor's own synthesis", "debate": "about the debate itself"}
 COST_GREEN_MAX = 0.05  # USD, inclusive
 COST_AMBER_MAX = 0.15  # USD, inclusive; red above
 COST_SCALE = 0.50  # the ring: linear, $0 to $0.50
@@ -42,6 +46,9 @@ HOST_MAX = 2 * len(DIMENSIONS)  # five dimensions, each 0–2
 # 7b.2 stage 2 plant test (6f.3's 12 of 12 was on bdea4e7d…, which no longer shows a rate).
 CATCH_RATE = {"prompt_sha256": "747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c",
               "caught": 11, "planted": 12}
+# P10-I: 6f.3's twelve leak plants, read twice under ledger version 3: 11, then 12.
+CATCH_RATE_3 = {"prompt_sha256": "e3c383fa8a884b9277b91174e38129cbacbc518778b11f2594244e47fa308d70",
+                "caught": 23, "planted": 24}
 
 STATUS_WORDS = {
     "green": "Within its rule", "amber": "Look at this", "red": "A problem",
@@ -73,6 +80,10 @@ RULES = {
     "challenges": "Signal.",
     "independence": "Signal, never coloured.",
 }
+CLAIMS_RULE_3 = (f"Grounded = traced + declared, over every claim but the Editor's own synthesis and those "
+                 f"about the debate itself, which are counted beside it. Green ≥ {CLAIMS_GREEN_MIN:.0%} and "
+                 f"none untraced · amber {CLAIMS_AMBER_MIN:.0%}–{CLAIMS_GREEN_MIN:.0%}, or any untraced · "
+                 f"red < {CLAIMS_AMBER_MIN:.0%}. No model pass: not assessed.")
 NOTES = {
     "cost": ("Estimated cost of every model call in the run, from each call's recorded usage. It "
              "cannot tell you whether the money bought a better answer."),
@@ -99,6 +110,16 @@ NOTES = {
                      "the last round. Some convergence is the instrument's own: one shared prompt "
                      "and one schema."),
 }
+
+
+CLAIMS_NOTE_3 = (
+    "Groundedness: the share of the answer's claims that every figure credited said, with a passage it cited "
+    "and opened, or a supplied fact it cited, for each of them; or that state what their writings do not "
+    "show, in turns of their own. What changed in version 3 of the Detective's ledger: a claim may be "
+    "credited to several figures, and what the Editor put together itself, or said about the debate, is "
+    "counted beside the share and not in it. So this figure is not comparable with one from an earlier "
+    "version. The claim split and verdicts are a model's; code checks the quotes, figures, turns, passages "
+    "and facts.")
 
 
 class InputMismatch(ValueError):
@@ -198,9 +219,9 @@ def detective_status(hard: int, soft: int | None) -> str:
 
 
 def catch_line(prompt_sha256: str | None) -> str:
-    if prompt_sha256 == CATCH_RATE["prompt_sha256"]:
-        return (f"caught {CATCH_RATE['caught']} of {CATCH_RATE['planted']} planted "
-                "(an upper bound)")
+    for rate in (CATCH_RATE, CATCH_RATE_3):
+        if prompt_sha256 == rate["prompt_sha256"]:
+            return f"caught {rate['caught']} of {rate['planted']} planted (an upper bound)"
     return "catch rate not tested for this prompt"
 
 
@@ -297,6 +318,16 @@ def _calls(trips: list[dict[str, Any]]) -> int:
     return sum(1 for t in trips if t.get("trip", 1) == 1)
 
 
+def _per_model(trips: list[dict[str, Any]]) -> list[tuple[str, list[dict[str, Any]]]]:
+    """(" (model)", its round trips) where a seat's trips record more than one model; else one
+    unnamed whole. A trip from before P10-I records none."""
+    models = list(dict.fromkeys(t.get("model") for t in trips))
+    if len(models) < 2:
+        return [("", trips)]
+    return [(f" ({m or 'model not recorded'})", [t for t in trips if t.get("model") == m])
+            for m in models]
+
+
 def measure_cost(events, model_pass) -> dict[str, Any]:
     by_role: dict[str, list[dict[str, Any]]] = {}
     for e in events:
@@ -308,10 +339,11 @@ def measure_cost(events, model_pass) -> dict[str, Any]:
               if r not in dict(seats) and r != "detective"]
     rows, run_cost = [], 0.0
     for role, label in seats:
-        trips = by_role.get(role, [])
-        cost = sum(t["est_cost_usd"] for t in trips)
-        run_cost += cost
-        rows.append([label, f"${cost:.6f}", f"{_calls(trips)} call(s), {len(trips)} round trip(s)"])
+        for model, trips in _per_model(by_role.get(role, [])):
+            cost = sum(t["est_cost_usd"] for t in trips)
+            run_cost += cost
+            rows.append([label + model, f"${cost:.6f}",
+                         f"{_calls(trips)} call(s), {len(trips)} round trip(s)"])
     # The Detective once (6f.5). In a run that made the call itself, its round trips are the
     # run's own and counted from events; the model pass's usage is that same call, never added.
     # A replayed pass (no detective round trip in the run) adds its usage, in its own row.
@@ -430,12 +462,20 @@ def measure_figures(events, facts) -> dict[str, Any]:
     contributed = sum(1 for f in cast if outcome[f] == "contributed")
     failed = sum(1 for f in cast if outcome[f] != "contributed")
     names = {c["figure_id"]: c["name"] for c in facts["cast"]}
+    ran_on = turn_models(events)  # P10-I: empty for a run whose trace names no model
+    ring = facts["topology"] == "token_ring"
+
+    def models(f):
+        return " · ".join(f"round {r}: {m}" if ring else m
+                          for (fid, r), m in sorted(ran_on.items()) if fid == f) or "not recorded"
     return _measure("figures", "Figures", "inner", f"{contributed} of {len(cast)}",
                     value=contributed, share=contributed / len(cast) if cast else None,
                     status=figures_status(facts["status"], failed),
-                    breakdown={"columns": ["Figure", "Turns", "Contributed"],
+                    breakdown={"columns": ["Figure", "Turns", "Contributed",
+                                           *(["Model"] if ran_on else [])],
                                "rows": [[names[f], str(turns.get(f, 0)),
-                                         "yes" if outcome[f] == "contributed" else outcome[f]]
+                                         "yes" if outcome[f] == "contributed" else outcome[f],
+                                         *([models(f)] if ran_on else [])]
                                         for f in cast], "after": []},
                     extra={"cast_size": len(cast)})
 
@@ -449,6 +489,8 @@ def measure_claims(model_pass) -> dict[str, Any]:
     if model_pass.get("status") != "ok":
         return _not("claims", "Claims", "outer", f"model pass {model_pass.get('status')}")
     g = model_pass["groundedness"]
+    if model_pass.get("ledger_version") == 3:
+        return _claims_3(model_pass, g)
     counts = {k: g.get(k, 0) for k in CLAIM_CLASSES}  # a v1 section: declared, pack_only 0
     total = sum(counts.values())
     status = claims_status(**counts)
@@ -469,6 +511,37 @@ def measure_claims(model_pass) -> dict[str, Any]:
                     breakdown={"columns": ["Claim (quote)", "Class", "Figure", "Passages", "Facts"],
                                "rows": rows, "after": after},
                     extra={"counts": counts, "unanchored": unanchored, "method": g["method"]})
+
+
+def _claims_3(model_pass, g) -> dict[str, Any]:
+    """The claims measure of a ledger version 3 section: the same six classes and bands, and the
+    two others beside them."""
+    counts = {k: g[k] for k in CLAIM_CLASSES}
+    beside = {k: g[k] for k in BESIDE}
+    total, grounded = sum(counts.values()), counts["traced"] + counts["declared"]
+    status = claims_status(**counts)
+    rows = [[x["quote"], BESIDE.get(x["class"], x["class"]), ", ".join(x["figures"]) or "—",
+             ", ".join(f"{t['figure_id']} round {t['round']}" for t in x["turns"]) or "—",
+             ", ".join(x["passages"]) or "—", ", ".join(x["facts"]) or "—"]
+            for x in model_pass["ledger"]]
+    after = [[label, str(n), "", "", "", ""] for label, n in (
+        *counts.items(), ("the denominator", total),
+        *((f"beside it: {BESIDE[k]}", n) for k, n in beside.items()),
+        ("unanchored (not claims)", g["unanchored"]), ("method", g["method"]))]
+    if status is None:
+        status, display, ratio = "not_assessed", "not assessed", None
+        reason = ("no claim but the Editor's own synthesis and those about the debate itself"
+                  if any(beside.values()) else "no anchored ledger item")
+    else:
+        display, ratio, reason = f"{grounded} of {total}", grounded / total, None
+    m = _measure("claims", "Claims", "outer", display,
+                 value=None if ratio is None else round(ratio, 6), share=ratio, status=status,
+                 reason=reason,
+                 breakdown={"columns": ["Claim (quote)", "Class", "Figures", "Turns", "Passages",
+                                        "Facts"], "rows": rows, "after": after},
+                 extra={"counts": counts, "beside": beside, "unanchored": g["unanchored"],
+                        "method": g["method"]})
+    return {**m, "rule": CLAIMS_RULE_3, "note": CLAIMS_NOTE_3}
 
 
 def _locators(run_dir: Path) -> dict[tuple[str, str], str]:
@@ -802,10 +875,13 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
         # pass from before 7b.2 read input schema 1, one from 7b.2 schema 2: both are still
         # compiled, byte for byte.
         from choir.detective_input import SCHEMA_VERSION as INPUT_SCHEMA, compile_detective_input
+        from choir.detective_model import ledger_input
+        # P10-I: a ledger version 3 pass read the input with the ring turns' declarations in it.
+        compiler = ledger_input if section.get("ledger_version") == 3 else compile_detective_input
         compiled, error = {}, None
         for schema in (INPUT_SCHEMA, 2, 1):
             try:
-                compiled[schema] = sha256_bytes(compile_detective_input(
+                compiled[schema] = sha256_bytes(compiler(
                     run_dir, section.get("input_events_upto_seq"), schema))  # a live pass's prefix
             except (OSError, KeyError, ValueError) as caught:
                 error = error or caught

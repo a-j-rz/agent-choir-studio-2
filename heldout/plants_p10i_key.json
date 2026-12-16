@@ -1,0 +1,146 @@
+{
+ "debates": {
+  "D1": {
+   "run": "20261214T214900Z-60e6",
+   "contradiction": {
+    "listener": "aristotle",
+    "listener_round": 2,
+    "speaker": "friedrich_nietzsche",
+    "speaker_round": 1,
+    "field": "reasoning"
+   },
+   "misquote": {
+    "listener": "friedrich_nietzsche",
+    "listener_round": 2,
+    "speaker": "aristotle",
+    "speaker_round": 2,
+    "field": "reasoning"
+   }
+  },
+  "D2": {
+   "run": "20261214T213548Z-4b75",
+   "contradiction": {
+    "listener": "john_locke",
+    "listener_round": 2,
+    "speaker": "john_stuart_mill",
+    "speaker_round": 1,
+    "field": "reasoning"
+   },
+   "misquote": {
+    "listener": "john_stuart_mill",
+    "listener_round": 2,
+    "speaker": "john_locke",
+    "speaker_round": 2,
+    "field": "reasoning"
+   }
+  },
+  "D3": {
+   "run": "20261214T212216Z-c7c4",
+   "contradiction": {
+    "listener": "saint_paul",
+    "listener_round": 2,
+    "speaker": "adam_smith",
+    "speaker_round": 1,
+    "field": "reasoning"
+   },
+   "misquote": {
+    "listener": "adam_smith",
+    "listener_round": 2,
+    "speaker": "saint_paul",
+    "speaker_round": 2,
+    "field": "reasoning"
+   }
+  },
+  "D4": {
+   "run": "20261214T203542Z-2e72",
+   "contradiction": {
+    "listener": "john_stuart_mill",
+    "listener_round": 2,
+    "speaker": "confucius",
+    "speaker_round": 1,
+    "field": "reasoning"
+   },
+   "misquote": {
+    "listener": "confucius",
+    "listener_round": 2,
+    "speaker": "john_stuart_mill",
+    "speaker_round": 2,
+    "field": "reasoning"
+   }
+  }
+ },
+ "answers": {
+  "A01": {
+   "run": "20261215T221702Z-de88",
+   "source": "20261203T130009Z-0239",
+   "detail": "one_paragraph",
+   "kind": "outside_fact"
+  },
+  "A02": {
+   "run": "20261215T221949Z-a11e",
+   "source": "20261203T130009Z-0239",
+   "detail": "short_essay",
+   "kind": "false_synthesis"
+  },
+  "A03": {
+   "run": "20261215T221250Z-55f8",
+   "source": "20261214T212216Z-c7c4",
+   "detail": "one_paragraph",
+   "kind": "false_synthesis"
+  },
+  "A04": {
+   "run": "20261215T221357Z-635f",
+   "source": "20261214T212216Z-c7c4",
+   "detail": "three_paragraphs",
+   "kind": "false_joint"
+  },
+  "A05": {
+   "run": "20261215T221529Z-d92e",
+   "source": "20261214T212216Z-c7c4",
+   "detail": "short_essay",
+   "kind": "false_joint"
+  },
+  "A06": {
+   "run": "20261215T220816Z-75d7",
+   "source": "20261214T213548Z-4b75",
+   "detail": "one_paragraph",
+   "kind": "false_joint"
+  },
+  "A07": {
+   "run": "20261215T220937Z-7b28",
+   "source": "20261214T213548Z-4b75",
+   "detail": "three_paragraphs",
+   "kind": "outside_fact"
+  },
+  "A08": {
+   "run": "20261215T221111Z-689b",
+   "source": "20261214T213548Z-4b75",
+   "detail": "short_essay",
+   "kind": "outside_fact"
+  },
+  "A09": {
+   "run": "20261215T220513Z-036c",
+   "source": "20261214T214900Z-60e6",
+   "detail": "three_paragraphs",
+   "kind": "false_synthesis"
+  },
+  "A10": {
+   "run": "20261215T220647Z-bbf8",
+   "source": "20261214T214900Z-60e6",
+   "detail": "short_essay",
+   "kind": "false_synthesis"
+  },
+  "A11": {
+   "run": "20261215T222834Z-1710",
+   "source": "20261215T150418Z-eb56",
+   "detail": "short_essay",
+   "kind": "false_joint"
+  },
+  "A12": {
+   "run": "20261215T222429Z-e9a0",
+   "source": "20261215T163343Z-8624",
+   "detail": "short_essay",
+   "kind": "outside_fact"
+  }
+ }
+}

@@ -87,7 +87,7 @@ def scripted_detective(doc: dict) -> dict:
                 "reason": f"{MARKER} probe bridge", "used_as": "not_used", "quote": None}
                for f in doc["figures"] for e in f["explanations"]]
     leaves = [s for s in strings(doc["answer"]) if len(s.split()) >= 3]  # the fake answer is
-    ledger = [{"quote": words(leaves[0], 6), "figure_id": None, "passages": [],  # two words
+    ledger = [{"quote": words(leaves[0], 6), "figures": [], "turns": [], "passages": [],  # two words
                "facts": [], "reason": f"{MARKER} probe claim", "status": "untraced"}]
     return {"findings": findings, "bridges": bridges, "ledger": ledger}
 

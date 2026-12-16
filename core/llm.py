@@ -298,6 +298,8 @@ async def call_model(
             role,
             {
                 "trip": trip,
+                "model": cfg.model,  # P10-I: one role may run on two models in one run
+                "reasoning_effort": cfg.reasoning_effort,
                 "started_at": started_at,
                 "latency_s": latency_s,
                 "input_tokens": usage.input_tokens,

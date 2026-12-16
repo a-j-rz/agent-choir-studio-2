@@ -28,8 +28,8 @@ from typing import Any
 
 from choir import convergence
 from choir.detective import build_report, events_prefix, serialise
-from choir.detective_input import compile_detective_input, insufficient_turns
-from choir.detective_model import run_model_pass, with_comparison
+from choir.detective_input import insufficient_turns
+from choir.detective_model import ledger_input, run_model_pass, with_comparison
 from core.trace import RunTrace
 from retrieval import vectors
 
@@ -49,7 +49,7 @@ async def detective_step(trace: RunTrace) -> dict[str, Any]:
 
     # 1–2: the input, then the model pass. Neither failure stops the report.
     try:
-        data = compile_detective_input(run_dir, upto_seq)
+        data = ledger_input(run_dir, upto_seq)
     except Exception as error:  # recorded below as a failed pass
         section: dict[str, Any] = {"status": "failed",
                                    "error": f"the input could not be compiled: {error!r}"}

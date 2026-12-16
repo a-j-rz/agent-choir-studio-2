@@ -4,7 +4,8 @@
 
 It builds synthetic traces in a temporary folder, using real figure ids and real passage ids from
 the local corpora, so the compiler reads real profiles, manifests and chunks. The model is never
-called: run_model_pass is handed a scripted `call`.
+called: run_model_pass is handed a scripted `call`. These cases are ledger version 2's, whose rules still
+read every stored section from before P10-I; version 3's are scripts.planted_probe's.
 
      1  the compiled input is byte-identical across two builds
      2  no forbidden key appears in a compiled input; check_forbidden refuses the Editor's audit
@@ -184,7 +185,8 @@ def scripted(output: dict | None = None, error: Exception | None = None):
 def run_pass(root: Path, data: bytes, call, insufficient=frozenset()) -> dict:
     trace = RunTrace(root=root / "calls")
     try:
-        return asyncio.run(dm.run_model_pass(trace, data, insufficient, call=call))
+        return asyncio.run(dm.run_model_pass(trace, data, insufficient, call=call,
+                                             ledger_version=2))
     finally:
         trace.finish("complete")
 
@@ -465,7 +467,8 @@ def offline() -> int:
             trace = RunTrace(root=out20)
             try:
                 live[it["name"]] = asyncio.run(dm.run_model_pass(trace, it["data"],
-                                                                 it["insufficient"], call=scripted(scripted_out)))
+                                                                 it["insufficient"], call=scripted(scripted_out),
+                                                                 ledger_version=2))
             finally:
                 trace.finish("complete")
         # 7b.2: items carry a group, as main tags them; this pre-7b.2 manifest reads by kind

@@ -165,7 +165,7 @@ def of(events, kind, role=None):
 
 def expect_failure(summary, misses, stage, cls, role=None):
     f = failure(summary)
-    check(summary["status"] == "failed" and summary["schema_version"] == "12",
+    check(summary["status"] == "failed" and summary["schema_version"] == "13",
           f"status {summary['status']} schema {summary['schema_version']}", misses)
     check(f.get("stage") == stage and f.get("class") == cls
           and (role is None or f.get("role") == role) and f.get("error"),
@@ -178,7 +178,7 @@ def expect_failure(summary, misses, stage, cls, role=None):
 async def case_1():
     misses = []
     _, error, run_dir, summary = await run(probe.Scenario())
-    check(summary["status"] == "complete" and summary["schema_version"] == "12"
+    check(summary["status"] == "complete" and summary["schema_version"] == "13"
           and "failure" not in notes(summary) and "degraded_classes" not in notes(summary),
           f"status {summary['status']} {error} annotations {sorted(notes(summary))}", misses)
     return run_dir, misses
@@ -1035,7 +1035,7 @@ def stop_tuple(got, misses, stage, role, figure, cap, *, baseline=False, retries
 
 async def row_25_round1():
     misses = []
-    big = tokens_for(0.3, "figure")
+    big = tokens_for(0.6, "figure")
     with Priced(lambda r: usage_of(big, 10) if fmt_of(r) == "contribution" else None):
         got = await mrun(probe.Scenario())
     stopped = of(got[0], "budget_exhausted")
@@ -1121,7 +1121,7 @@ async def row_25_order():
 
 async def row_25_ring_r3():
     misses = []
-    x = tokens_for(0.1, "figure")
+    x = tokens_for(0.1, "figure_ring")
     with Priced(lambda r: usage_of(x, 0) if fmt_of(r) == "ring_turn" else None):
         got = await mrun(probe.Scenario(scores=RING), ring=rrp_ring_r3(), cap=0.47)
     events = got[0]
@@ -1137,7 +1137,7 @@ async def row_25_ring_r3():
 
 async def row_25_oracle():
     misses = []
-    big = tokens_for(0.3, "figure")
+    big = tokens_for(0.6, "figure")
     rule = lambda r: usage_of(big, 0) if author_of(r) == B and trip_of(r) == 2 else None
     with Priced(rule):
         got = await mrun(probe.Scenario(delay={A: 0.5, C: 0.5, D: 0.5}))
@@ -1148,20 +1148,20 @@ async def row_25_oracle():
 async def row_25_researcher():
     misses = []
     priced = ReplaySearch(probe.RESEARCH_RUN)
-    priced.price_per_request_usd = 0.25  # one search crosses the default cap
+    priced.price_per_request_usd = 0.55  # one search crosses the default cap
     with Priced(lambda r: usage_of(0, 0)), \
             Patched((host_run_mod, "research_backends",
                      lambda: (priced, probe.replay_backends()[1]))):
         got = await mrun(probe.Scenario(research=True))
     f = stop_tuple(got, misses, "researcher", "researcher", None, config.CALLS.run_cap_usd)
-    check(f.get("spent_usd") == 0.25, f"spent {f.get('spent_usd')} (search spend alone)", misses)
+    check(f.get("spent_usd") == 0.55, f"spent {f.get('spent_usd')} (search spend alone)", misses)
     return got[2], misses
 
 
 def slow_last(fmt_wanted=None):
     """D answers last (slow lane); its final trip alone crosses the cap: the next check is the
     stage after round 1."""
-    big = tokens_for(0.3, "figure")
+    big = tokens_for(0.6, "figure")
     return lambda r: usage_of(big, 0) if author_of(r) == D and trip_of(r) == 3 else None
 
 
@@ -1184,7 +1184,7 @@ async def row_25_editor():
 
 async def row_25_detective():
     misses = []
-    big = tokens_for(0.3, "editor")
+    big = tokens_for(0.6, "editor")
     with Priced(lambda r: usage_of(big, 0) if fmt_of(r) == "editor_output" else None):
         got = await mrun(probe.Scenario())
     events, _, run_dir, summary = got
@@ -1213,7 +1213,7 @@ async def row_25_editor_split():
     loaded, _ = esp.quiet(editor_replay.check_split, source, (None, None), (None, None), None)
     if loaded is None:
         return source, ["check_split refused the ring source"]
-    big = tokens_for(0.3, "editor")
+    big = tokens_for(0.6, "editor")
     esp.FAKE.reset()
     CLIENT.split, CLIENT.over_cap, CLIENT.sent = esp.FAKE, [], []
 

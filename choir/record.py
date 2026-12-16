@@ -108,7 +108,21 @@ def _outcome(notices: list[dict[str, Any]], ref: str) -> str | dict[str, Any]:
     return found[0] if found else "registered"
 
 
-def turn_record(turn: dict[str, Any], names, passages, notices) -> dict[str, Any]:
+def turn_models(events: list[dict[str, Any]]) -> dict[tuple[str, int], str]:
+    """(figure, round) → the model that turn's own calls ran on, as its round trips record it (its
+    Oracle's left out). Empty for a run from before they did (P10-I). Hub-and-spoke: round 1."""
+    out: dict[tuple[str, int], str] = {}
+    bound: dict[str, int] = {}
+    for e in events:
+        fid = e.get("figure")
+        if e["type"] == "figure_bound" and fid:
+            bound[fid] = e.get("round") or 1
+        elif e["type"] == "round_trip" and e["role"] == "figure" and e["payload"].get("model"):
+            out.setdefault((fid, bound.get(fid, 1)), e["payload"]["model"])
+    return out
+
+
+def turn_record(turn: dict[str, Any], names, passages, notices, models) -> dict[str, Any]:
     fid, events = turn["figure"], turn["events"]
     said = next((e["payload"] for e in events if e["type"] in ("contribution", "ring_turn")), None)
     failed = next((e["payload"] for e in events if e["type"] in ("figure_failed",
@@ -117,6 +131,8 @@ def turn_record(turn: dict[str, Any], names, passages, notices) -> dict[str, Any
     out: dict[str, Any] = {"figure_id": fid, "name": names.get(fid, fid), "round": turn["round"],
                            "seat": turn["seat"], "contributed": body is not None,
                            "failure": failed}
+    if models.get((fid, turn["round"] or 1)):  # P10-I: absent when the trace does not say
+        out["model"] = models[fid, turn["round"] or 1]
     if body is None:
         return out
     rnd, seat = turn["round"] or 1, turn["seat"]
@@ -200,21 +216,21 @@ def choir_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] 
             notices.setdefault((e["figure"], e.get("round") or 1), []).append(e["payload"])
     stops = {e["payload"]["round"]: e["payload"].get("stop") for e in events
              if e["type"] == "round_complete"}
-    turns = segment_turns(events, topology)
+    turns, models = segment_turns(events, topology), turn_models(events)
     if topology == "token_ring":
         rounds = []
         for rnd in sorted({t["round"] for t in turns}):
             here = sorted((t for t in turns if t["round"] == rnd), key=lambda t: t["seat"] or 0)
             rounds.append({"round": rnd,
                            "turns": [turn_record(t, names, passages, notices.get((t["figure"], rnd),
-                                                                                 []))
+                                                                                 []), models)
                                      for t in here],
                            "stop": stops.get(rnd)})
         return {"topology": topology, "rounds": rounds}
     order = {fid: i for i, fid in enumerate(cast)}
     here = sorted(turns, key=lambda t: order.get(t["figure"], len(order)))
     return {"topology": topology,
-            "contributions": [turn_record(t, names, passages, []) for t in here]}
+            "contributions": [turn_record(t, names, passages, [], models) for t in here]}
 
 
 def editor_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] | None:

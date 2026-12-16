@@ -999,8 +999,8 @@ def case_26(m):
 
 
 # The standalone report of reported()'s run, from scripts/run_report.py as it was before 10b. A
-# change meant to alter the standalone report replaces this.
-STANDALONE_SHA256 = "9437bd77ca03ba542a0a088a168f7d68faa97482eebec3e0a2ff93999716a1a7"
+# change meant to alter the standalone report replaces this: last P10-I, the rules version alone.
+STANDALONE_SHA256 = "65fa0bd1bd5ee935d5f78037fa1f863e714bf37144cf21196d7dba3f1a0374ff"
 
 
 def reported(root: Path, n=0, kind="run_complete", **payload) -> Path:

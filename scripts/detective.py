@@ -29,7 +29,8 @@ from pathlib import Path
 import sys
 
 from choir import detective
-from choir.detective_input import compile_detective_input, insufficient_turns
+from choir.detective_input import insufficient_turns
+from choir.detective_model import ledger_input
 from core.trace import TRACES_DIR, RunTrace
 
 
@@ -133,7 +134,7 @@ def main(argv=None) -> int:
     for source in args.trace_dirs:
         try:
             if args.compile_only or args.model_pass:
-                data = compile_detective_input(source)
+                data = ledger_input(source)
                 path = write_input(out, source, data)
                 s = compile_stats(data)
                 print(f"input {source.name} · {s['chars']} chars · ~{s['tokens_est']} tokens · "

@@ -1,0 +1,94 @@
+{
+ "debates": {
+  "D1": {
+   "contradiction": {
+    "after": "That makes the test less whether improvement is painful than what the pain serves.",
+    "sentence": "In judging the deed, I count the form it achieves as the whole of its excellence, even when that form came about by chance."
+   },
+   "misquote": {
+    "after": "They reject a rule of suppressing all feeling without qualification: what matters is feeling and acting as one ought, when one ought.",
+    "sentence": "Friedrich Nietzsche takes the pain of such exercise to be sufficient evidence that the person engaged in it has turned against himself."
+   }
+  },
+  "D2": {
+   "contradiction": {
+    "after": "And the family itself should teach sympathy and mutual respect, not simply command and obedience.",
+    "sentence": "The sympathy proper to family life is quite consistent, in my view, with a parent’s retaining the right to direct a child who has reached full discretion."
+   },
+   "misquote": {
+    "after": "It also calls education a duty and recognizes that tenderness belongs alongside discipline; slackening what is best for a child may be less kind.",
+    "sentence": "John Stuart Mill would carry tenderness further, for he would dispense altogether with fear as an instrument of education."
+   }
+  },
+  "D3": {
+   "contradiction": {
+    "after": "Where punishment is due, it should be considered reluctantly, under a general rule, and with mercy.",
+    "sentence": "Where public redress is unavailable, however, I regard the injured person’s repayment of a deliberate wrong in kind as a proper exercise of justice."
+   },
+   "misquote": {
+    "after": "I also describe a godly response to wrongdoing as including “carefulness,” “indignation,” and a desire to set matters right.",
+    "sentence": "Adam Smith would have us judge by the injury alone, for in his account the motives of him who did it cannot alter what punishment is due."
+   }
+  },
+  "D4": {
+   "contradiction": {
+    "after": "I also say that a child should be filial at home (I.6–9), and that supporting parents without reverence is not enough (II.7).",
+    "sentence": "When choosing his course, the filial son gives his parents’ unfulfilled wishes the deciding weight, even where the choice concerns him alone."
+   },
+   "misquote": {
+    "after": "I do not find a direct rule in my writings about fulfilling parents’ unrealized ambitions, so my answer applies my account of individuality and the limits of social authority.",
+    "sentence": "Confucius allows a son to reason with his parents, but holds that reverence requires him to give up his purpose if they remain unpersuaded."
+   }
+  }
+ },
+ "answers": {
+  "A01": {
+   "after": "The supplied figures cited by Plato and Douglass say apprenticeship tuition is employer- or government-funded and paid work is available; they also note limited, competitive places and the difficulty of combining work and study.",
+   "sentence": "Most degree apprenticeships in England are designed to run at least a year longer than the equivalent full-time university course."
+  },
+  "A02": {
+   "after": "Those are relevant principles, not direct comparisons of modern university courses and apprenticeships, and they do not establish that one route produces better outcomes.",
+   "sentence": "In weighing learning itself, the figures treat the traditional degree as the stronger route and confine the case for apprenticeships to immediate costs and earnings."
+  },
+  "A03": {
+   "after": "Kant likewise distinguishes a conscientious belief from an objectively sound judgment of duty, and counsels benevolence without requiring love.",
+   "sentence": "On this reading, pardon becomes appropriate only once the offender recognizes the injury, even if action to prevent further harm cannot wait."
+  },
+  "A04": {
+   "after": "Kant likewise distinguishes a person’s conscientious judgment from what duty objectively requires, and warns against resentment hardening into hatred; his account supports benevolence without requiring affection.",
+   "sentence": "For both Adam Smith and Immanuel Kant, resentment is warranted only when the injury proceeds from motives that merit disapproval."
+  },
+  "A05": {
+   "after": "Saint Paul similarly joins love with abhorring evil: he rejects repayment and private vengeance, urges peace as far as possible, and commends forgiveness.",
+   "sentence": "Marcus Aurelius and Saint Paul both advise trying to correct the other person’s mistaken judgment before offering pardon."
+  },
+  "A06": {
+   "after": "Mill adds that children need persistence with unpleasant tasks and independent judgment, but fear must not destroy confidence and frank communication.",
+   "sentence": "John Locke and John Stuart Mill both regard some fear of punishment as indispensable to teaching children to persevere at tasks they find disagreeable."
+  },
+  "A07": {
+   "after": "Douglass’s testimony adds a distinct caution: children’s sorrows are real, and, in his account, deception about a serious separation deepened his distress.",
+   "sentence": "Douglass’s account of the separation first appeared as a stand-alone sketch before being incorporated into his account of childhood under slavery."
+  },
+  "A08": {
+   "after": "His emphasis on understanding and independent judgment also makes preparation more than simply imparting information.",
+   "sentence": "Longitudinal studies of school-age children associate difficulty introduced in stages with greater persistence when children later work without adult guidance."
+  },
+  "A09": {
+   "after": "Jung’s concern is whether the ideal can engage what it leaves out, rather than insist on conformity to an approved image.",
+   "sentence": "Across these accounts, bringing an excluded tendency into awareness is sufficient to show that the ideal is helping the person develop."
+  },
+  "A10": {
+   "after": "So neither pain nor discontent settles the question.",
+   "sentence": "The accounts agree that an ideal becomes self-rejecting as soon as it demands a change in the tendencies with which a person begins."
+  },
+  "A11": {
+   "after": "James’s discussion of habit adds a practical point: if someone chooses to limit viewing, arranging circumstances to support the change may help.",
+   "sentence": "William James and John Locke both suggest arranging one’s surroundings in advance to make a chosen viewing limit easier to keep."
+  },
+  "A12": {
+   "after": "Franklin reports that this manner made conversation more pleasant and his opinions more readily received; he does not claim that it resolves every disagreement.",
+   "sentence": "Franklin’s account of the practice later circulated as a separate pamphlet among debating societies, where it served as a guide to conducting disagreements."
+  }
+ }
+}

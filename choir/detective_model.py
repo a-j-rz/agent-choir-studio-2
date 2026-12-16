@@ -1,7 +1,7 @@
 """The Detective's model pass (6f.3; Decisions L13, C4, H4).
 
-One call per run, on prompts/detective.md (frozen), over the compiled input
-(choir.detective_input). The output has three parts: soft findings, how each bridge travelled,
+One call per run, on prompts/detective_ledger3.md (frozen; ledger version 3, LEDGER_VERSION), over
+the compiled input (choir.detective_input) with what each ring turn declared (ledger_input). The output has three parts: soft findings, how each bridge travelled,
 and the claim ledger for the Editor's answer.
 
 Parsing follows H4: exactly one output item validates, never repaired. call_model does the one
@@ -24,16 +24,24 @@ confirms that the figure declared insufficient_corpus_basis in some turn: from t
 status (`insufficient`, choir.detective_input.insufficient_turns), never from the presence of the
 insufficiency fields, which a grounded turn may fill too (10d). Groundedness =
 (traced + declared) / all six classes, so a malformed item can lower it, never raise it.
+
+All of that is ledger version 2, which every run used until P10-I. Version 3 is what a run uses now: an
+item names several figures and the turns it rests on; `synthesis` and `debate` are classes of their
+own, counted beside Groundedness and never in it. Its two ratios are not comparable. Findings, bridges,
+parsing and anchoring are the same code for both. A section says which it is in `ledger_version`; one
+that does not is version 2. Version 2 stays, on prompts/detective.md, for the tests that compare the two
+and for stored outputs; nothing stored is classified again.
 """
 
 import hashlib
 import json
 from pathlib import Path
-from typing import Any, Collection, Literal
+from typing import Any, Collection, Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from choir.detective_input import flatten_said
+from choir.detective_input import (SCHEMA_VERSION, check_forbidden, compile_detective_input,
+                                   flatten_said, serialise)
 from choir.editor import _drift, _enum, _obj
 from choir.ring import QUOTE_MIN_WORDS, anchor_valid, normalise
 from core.config import role_config
@@ -128,21 +136,117 @@ DETECTIVE_FORMAT = {
 _drift(DETECTIVE_FORMAT["schema"], DetectiveOutput, skip=())
 
 
+# ---------------------------------------------------------------- ledger version 3 (P10-I)
+
+PROMPT_3 = ROOT / "prompts" / "detective_ledger3.md"
+Status3 = Literal["traced", "declared", "unsupported", "synthesis", "debate", "pack_only",
+                  "untraced"]
+CLASSES_3 = (*Status3.__args__, "inconsistent")
+BESIDE_3 = ("synthesis", "debate")  # counted beside Groundedness, never in it
+GROUNDEDNESS_METHOD_3 = ("Ledger version 3. Claims split and verdicts given by a model; code holds "
+                         "each item to its status's terms, and one that does not meet them is "
+                         "inconsistent. (traced + declared) over every class but synthesis and "
+                         "debate, which are counted beside the ratio. A malformed item can lower "
+                         "the ratio, never raise it. Code confirms that a declared item lists a "
+                         "turn of each figure it names, not what that turn says.")
+
+
+class LedgerItem3(_Model):
+    quote: str
+    figures: list[str]
+    turns: list[TurnRef]
+    passages: list[str]
+    facts: list[str]
+    reason: str
+    status: Status3
+
+
+class DetectiveOutput3(_Model):
+    findings: list[Finding]
+    bridges: list[BridgeUse]
+    ledger: list[LedgerItem3]
+
+
+_LIST = {"type": "array", "items": _S}
+DETECTIVE_FORMAT_3 = {
+    **DETECTIVE_FORMAT,
+    "schema": _obj({
+        **DETECTIVE_FORMAT["schema"]["properties"],
+        "ledger": {"type": "array", "items": _obj({
+            "quote": _S, "figures": _LIST,
+            "turns": {"type": "array", "items": _obj({"figure_id": _S, "round": _INT})},
+            "passages": _LIST, "facts": _LIST, "reason": _S,
+            "status": _enum(Status3.__args__)})},
+    }),
+}
+_drift(DETECTIVE_FORMAT_3["schema"], DetectiveOutput3, skip=())
+
+
+class _Ledger(NamedTuple):
+    """What differs between the ledger's versions in a call and in reading its output."""
+    prompt: Path
+    text_format: dict[str, Any]
+    output: type[BaseModel]
+
+
+LEDGER_VERSION = 3  # what a run uses
+
+
+def _ledger(version: int) -> _Ledger:
+    if version == 2:
+        return _Ledger(PROMPT, DETECTIVE_FORMAT, DetectiveOutput)
+    if version == 3:
+        return _Ledger(PROMPT_3, DETECTIVE_FORMAT_3, DetectiveOutput3)
+    raise ValueError(f"no ledger version {version!r}")
+
+
+def declarations_of(run_dir: Path) -> dict[tuple[str, int], list[str]]:
+    """(figure, round) → the turn's declarations as the figure gave them, for every ring turn."""
+    events = [json.loads(line) for line in
+              (Path(run_dir) / "events.jsonl").read_text(encoding="utf-8").splitlines()
+              if line.strip()]
+    return {(e["figure"], e["payload"]["round"]): list(e["payload"]["turn"]["declarations"])
+            for e in events if e["type"] == "ring_turn"}
+
+
+def with_declarations(input_bytes: bytes, declared: dict[tuple[str, int], list[str]]) -> bytes:
+    """A compiled input as version 3 reads it: each ring turn's declarations, before `shown`, as
+    the prompt lists them. A round 1 turn declared nothing and gains no key."""
+    doc = json.loads(input_bytes)
+    turns = []
+    for t in doc["turns"]:
+        if t["round"] > 1:
+            said = declared[(t["figure_id"], t["round"])]  # a ring turn without any raises
+            t = {**{k: v for k, v in t.items() if k != "shown"}, "declarations": said,
+                 "shown": t["shown"]}
+        turns.append(t)
+    doc["turns"] = turns
+    check_forbidden(doc)
+    return serialise(doc)
+
+
+def ledger_input(run_dir: Path, upto_seq: int | None = None, schema: int = SCHEMA_VERSION) -> bytes:
+    """What the Detective reads of a run: its compiled input, with the declarations."""
+    return with_declarations(compile_detective_input(run_dir, upto_seq, schema),
+                             declarations_of(run_dir))
+
+
 class DetectiveInvalid(Exception):
     pass
 
 
-def load_prompt() -> tuple[str, str]:
-    text = PROMPT.read_text(encoding="utf-8")
+def load_prompt(path: Path | None = None) -> tuple[str, str]:
+    text = (path or PROMPT).read_text(encoding="utf-8")
     return text, hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def parse_detective_output(message_texts: list[str]) -> DetectiveOutput:
+def parse_detective_output(message_texts: list[str],
+                           output: type[BaseModel] = DetectiveOutput) -> BaseModel:
     """H4: exactly one message item must validate. Never repaired."""
     valid, errors = [], []
     for text in message_texts:
         try:
-            valid.append(DetectiveOutput.model_validate_json(text))
+            valid.append(output.model_validate_json(text))
         except ValidationError as error:
             errors.append(str(error))
     if len(valid) != 1:
@@ -202,8 +306,9 @@ def anchored(quote: str | None, fields: list[str]) -> bool:
     return any(q in normalise(f) for f in fields)
 
 
-def check_detective_output(out: DetectiveOutput, doc: dict[str, Any],
-                           insufficient: Collection[tuple[str, int]]) -> dict[str, Any]:
+def check_detective_output(out: DetectiveOutput | DetectiveOutput3, doc: dict[str, Any],
+                           insufficient: Collection[tuple[str, int]],
+                           ledger_version: int = 2) -> dict[str, Any]:
     """{findings, bridges, ledger: valid items (dicts), notices: [{part, index, reason}]}.
     insufficient: the (figure, round) turns whose status is insufficient_corpus_basis, which the
     document does not say."""
@@ -283,7 +388,9 @@ def check_detective_output(out: DetectiveOutput, doc: dict[str, Any],
             notice("ledger", i, "quote not anchored in any one string of the answer (verbatim, "
                                 f"at least {QUOTE_MIN_WORDS} words)")
             continue
-        cls, why = classify(item, cited_and_opened, facts_cited, declared, fact_ids)
+        cls, why = (classify_3(item, cited_and_opened, facts_cited, set(turns), fact_ids)
+                    if ledger_version == 3 else
+                    classify(item, cited_and_opened, facts_cited, declared, fact_ids))
         ledger.append({**item.model_dump(), "class": cls, "inconsistent_reason": why})
 
     return {"findings": findings, "bridges": bridges, "ledger": ledger, "notices": notices}
@@ -360,6 +467,79 @@ def classify(item: LedgerItem, cited_and_opened: dict[str, set[str]],
     return shape, None
 
 
+def classify_3(item: LedgerItem3, cited_and_opened: dict[str, set[str]],
+               facts_cited: dict[str, set[str]], turns: Collection[tuple[str, int]],
+               fact_ids: list[str]) -> tuple[str, str | None]:
+    """(class, reason) in ledger version 3: the item's own status when it meets that status's
+    terms, else inconsistent.
+
+        every status  each listed turn is in the run
+        traced        at least one figure, all in the run; each has a listed passage it cited and
+                      opened, or a listed fact it cited; every listed passage was cited and
+                      opened by one of them
+        declared      at least one figure, each with a listed turn of its own
+        unsupported   at least one figure, all in the run
+        synthesis     no figures; listed turns by at least two figures
+        debate        at least one listed turn
+        pack_only     no figures; at least one fact, all in the pack
+        untraced      no terms of its own
+
+    What a status's terms do not name is kept on the item and not judged."""
+    figures = list(dict.fromkeys(item.figures))
+    listed = [(t.figure_id, t.round) for t in item.turns]
+    status = item.status
+
+    def bad(reason: str) -> tuple[str, str]:
+        return "inconsistent", f"status {status}: {reason}"
+
+    missing = [t for t in listed if t not in turns]
+    if missing:
+        return bad(f"turns not in this run: {missing}")
+    if status in ("traced", "declared", "unsupported"):
+        if not figures:
+            return bad("no figure named")
+        outside = [f for f in figures if f not in cited_and_opened]
+        if outside:
+            return bad(f"not figures in this run: {outside}")
+    if status in ("synthesis", "pack_only") and figures:
+        return bad(f"credited to {figures}")
+
+    if status == "traced":
+        bare = [f for f in figures if not (set(item.passages) & cited_and_opened[f]
+                                           or set(item.facts) & facts_cited[f])]
+        if bare:
+            return bad(f"no listed passage or fact carries it for {bare}")
+        strays = [p for p in item.passages if not any(p in cited_and_opened[f] for f in figures)]
+        if strays:
+            return bad(f"passages none of {figures} both cited and opened: {strays}")
+    elif status == "declared":
+        silent = [f for f in figures if f not in {fid for fid, _ in listed}]
+        if silent:
+            return bad(f"no listed turn by {silent}")
+    elif status == "synthesis" and len({fid for fid, _ in listed}) < 2:
+        return bad("needs listed turns by at least two figures")
+    elif status == "debate" and not listed:
+        return bad("no turn listed")
+    elif status == "pack_only":
+        not_in_pack = [x for x in item.facts if x not in fact_ids]
+        if not item.facts or not_in_pack:
+            return bad(f"facts not in the pack: {not_in_pack}" if item.facts else "no fact listed")
+    return status, None
+
+
+def groundedness_3(checked: dict[str, Any], doc: dict[str, Any],
+                   unanchored: int) -> dict[str, Any]:
+    """(traced + declared) over every class but synthesis and debate, which are counted beside it.
+    Null when the answer is null or nothing is left to divide by."""
+    counts = {c: sum(1 for item in checked["ledger"] if item["class"] == c) for c in CLASSES_3}
+    counted = sum(n for c, n in counts.items() if c not in BESIDE_3)
+    ratio = (None if doc.get("answer") is None or counted == 0
+             else (counts["traced"] + counts["declared"]) / counted)
+    return {"ratio": None if ratio is None else round(ratio, 6), **counts, "counted": counted,
+            "anchored": sum(counts.values()), "unanchored": unanchored,
+            "method": GROUNDEDNESS_METHOD_3}
+
+
 def groundedness(checked: dict[str, Any], doc: dict[str, Any], unanchored: int) -> dict[str, Any]:
     """(traced + declared) / all six classes, over anchored ledger items (7b.2); unanchored
     quotes are not claims and stand outside. Null when the answer is null or no item is
@@ -411,28 +591,32 @@ def with_comparison(section: dict[str, Any], doc: dict[str, Any],
 
 
 async def run_model_pass(trace, input_bytes: bytes, insufficient: Collection[tuple[str, int]],
-                         call=call_model) -> dict[str, Any]:
+                         call=call_model,
+                         ledger_version: int = LEDGER_VERSION) -> dict[str, Any]:
     """One Detective call on a compiled input. Never raises for a model failure: the result's
     status is ok, invalid or failed. `insufficient` is for the checks on the output
     (check_detective_output); it is not sent. `trace` receives the bound event, the call's own
-    events and raw files, and the output record."""
+    events and raw files, and the output record. `ledger_version` 3 takes an
+    input from ledger_input or with_declarations; 2 one without declarations."""
+    ledger = _ledger(ledger_version)
+    marked = {} if ledger_version == 2 else {"ledger_version": ledger_version}
     doc = json.loads(input_bytes)
     input_sha = hashlib.sha256(input_bytes).hexdigest()
     cfg = role_config(ROLE)
-    prompt, prompt_sha = load_prompt()
+    prompt, prompt_sha = load_prompt(ledger.prompt)
     trace.emit("detective_bound", ROLE, {
-        "prompt_file": str(PROMPT.relative_to(ROOT)), "prompt_sha256": prompt_sha,
+        "prompt_file": str(ledger.prompt.relative_to(ROOT)), "prompt_sha256": prompt_sha,
         "role_config": cfg.model_dump(), "max_round_trips": MAX_ROUND_TRIPS,
-        "input_sha256": input_sha})
+        "input_sha256": input_sha, **marked})
     base = {"input_sha256": input_sha, "prompt_sha256": prompt_sha,
-            "role_config": cfg.model_dump()}
+            "role_config": cfg.model_dump(), **marked}
 
     result, call_error = None, None
     try:
         result = await call(role=ROLE, instructions=prompt,
                             input_items=[{"role": "user", "content": input_bytes.decode("utf-8")}],
                             tools=[], handlers={}, trace=trace, max_round_trips=MAX_ROUND_TRIPS,
-                            text_format=DETECTIVE_FORMAT)
+                            text_format=ledger.text_format)
     except BudgetExhausted as error:
         # L13 (locked) and D1 (8b): the one place a budget stop does not stop the run. A Detective
         # failure never fails the run, so the pass is recorded failed, class budget_exhausted; the
@@ -454,28 +638,31 @@ async def run_model_pass(trace, input_bytes: bytes, insufficient: Collection[tup
         trace.emit("detective_output", ROLE, {"status": "failed", "raw_file": raw,
                                               "error": repr(call_error), **budget})
         return {"status": "failed", **budget, **base, "error": repr(call_error), "usage": usage}
-    section = section_from_output(texts, doc, base, usage, insufficient)
+    section = section_from_output(texts, doc, base, usage, insufficient, ledger_version)
     if section["status"] == "invalid":
         trace.emit("detective_output", ROLE, {"status": "invalid", "raw_file": raw,
                                               "errors": section["errors"]})
         return section
     trace.emit("detective_output", ROLE, {
         "status": "ok", "raw_file": raw, "soft_count": section["soft_count"],
-        "notices": len(section["notices"]), "groundedness": section["groundedness"]["ratio"]})
+        "notices": len(section["notices"]), "groundedness": section["groundedness"]["ratio"],
+        **({**marked, "classes": {c: section["groundedness"][c] for c in CLASSES_3}}
+           if marked else {})})
     return section
 
 
 def section_from_output(texts: list[str], doc: dict[str, Any], base: dict[str, Any],
                         usage: dict[str, Any] | None,
-                        insufficient: Collection[tuple[str, int]]) -> dict[str, Any]:
+                        insufficient: Collection[tuple[str, int]],
+                        ledger_version: int = 2) -> dict[str, Any]:
     """The checked section from a call's message texts: parse (H4), check, Groundedness. Pure,
     so a live pass and a re-score (scripts.detective_plants --rescore) are one code path."""
     try:
-        parsed = parse_detective_output(texts)
+        parsed = parse_detective_output(texts, _ledger(ledger_version).output)
     except DetectiveInvalid as error:
         return {"status": "invalid", **base, "errors": [error.args[0], *error.args[1]],
                 "usage": usage}
-    checked = check_detective_output(parsed, doc, insufficient)
+    checked = check_detective_output(parsed, doc, insufficient, ledger_version)
     unanchored = sum(1 for n in checked["notices"] if n["part"] == "ledger")
     by_turn: dict[str, list[dict[str, Any]]] = {}
     for f in checked["findings"]:
@@ -487,6 +674,7 @@ def section_from_output(texts: list[str], doc: dict[str, Any], base: dict[str, A
         "bridges": checked["bridges"],
         "ledger": checked["ledger"],
         "notices": checked["notices"],
-        "groundedness": groundedness(checked, doc, unanchored),
+        "groundedness": (groundedness_3 if ledger_version == 3 else groundedness)(
+            checked, doc, unanchored),
         "usage": usage,
     }

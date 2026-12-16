@@ -30,6 +30,9 @@ each plant with its planted sentence and what caught it; and every control in fu
 verdict: its quote says "suppl…", names an F- or G-id, or shares five consecutive words with the
 view text).
 
+--run measures ledger version 2, as every stored result here does, though a run now uses version 3
+(P10-I): for that, scripts.ledger_test --leaks.
+
 Every line is printed with flush=True, so a long live run shows its progress.
 """
 
@@ -184,7 +187,8 @@ async def run_all(items: list[dict], out: Path) -> None:  # stage 2: live
     for n, item in enumerate(items, 1):
         trace = RunTrace(root=out)
         try:
-            item["section"] = await run_model_pass(trace, item["data"], item["insufficient"])
+            item["section"] = await run_model_pass(trace, item["data"], item["insufficient"],
+                                                   ledger_version=2)
         finally:
             trace.finish("complete")
         item["call_dir"] = trace.dir

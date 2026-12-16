@@ -332,7 +332,8 @@ async def one(source: Source, level: str, root: Path, left_usd: float) -> dict[s
         name, sha = trace.write_detective_input(data)
         trace.emit("detective_input", "detective", {"file": name, "sha256": sha,
                                                     "source_run_id": source.loaded["run_id"]})
-        section = await run_model_pass(trace, data, source.insufficient)
+        section = await run_model_pass(trace, data, source.insufficient,
+                                       ledger_version=2)  # as when this test was run
         row["pass"] = section["status"]
         row["stopped"] = section.get("class") == "budget_exhausted"
         if section["status"] == "ok":

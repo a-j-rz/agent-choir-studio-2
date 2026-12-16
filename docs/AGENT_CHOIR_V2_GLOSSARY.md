@@ -173,7 +173,7 @@ the missing perspective. Two or more hard-fail it: no synthesis. A structural ro
 (Host, required Researcher, Editor) also fails the run. Every failed run's `summary.json` names the
 stage, role, figure and class in its `failure` annotation.
 
-**`budget_exhausted`.** The run's spend cap (`--run-cap`, $0.20 by default) or the account's quota
+**`budget_exhausted`.** The run's spend cap (`--run-cap`, $0.50 by default) or the account's quota
 was reached. The run stops; it is never counted as a figure's failure. Inside the Detective, the
 stop is recorded and the run completes.
 

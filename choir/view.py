@@ -13,7 +13,8 @@ Oracle answer to its request) is made here.
 Every string in the view is a value from an event in the prefix, a roster name, a code from
 CODES, or (in `progress`) the hostname of an address the Researcher opened. No prose is written here (choir.veneer holds the scripted lines), and a field an earlier
 phase did not record is None. `editor.length` ({detail, words}, P10-G) alone is absent rather than
-None when the trace has no level, so the view of an older run is what it was, byte for byte.
+None when the trace has no level, so the view of an older run is what it was, byte for byte. So are
+a turn's `model` (the one its own calls ran on) and `detective.ledger` (version 3's counts), both P10-I.
 
 A place is where words sit in what a figure said: {"field", "index", "start", "end"}, the field one
 of FIELDS, the index an item's place in a list or None, and code-point offsets into the text as
@@ -79,7 +80,7 @@ LANE_FAILURES = ("figure_failed", "internal_error", "budget_exhausted")
 # Notices about an answer or a challenge move: their ref is an id another object also carries.
 ANSWER_NOTICES = ("answer_unmatched", "answer_missing")
 MOVE_NOTICES = ("bad_move",)
-SEATS = ("host", "figure", "oracle", "researcher", "editor", "detective")
+SEATS = ("host", "figure", "figure_ring", "oracle", "researcher", "editor", "detective")
 LEVELS = {LUNA: "Luna", TERRA: "Terra", SOL: "Sol"}
 
 
@@ -94,11 +95,12 @@ def load_view(run_dir: Path, upto: int | None = None) -> dict[str, Any]:
     prefix = events if upto is None else events_prefix(run_dir, upto)[0]
     view = build_view(prefix, load_names())
     return {"view": view, "steps": steps(events), "script": script(view),
-            "models": load_models(run_dir)}
+            "models": load_models(run_dir, any(e["type"] == "turn_view" for e in events))}
 
 
-def load_models(run_dir: Path) -> dict[str, Any] | None:
+def load_models(run_dir: Path, rounds: bool = True) -> dict[str, Any] | None:
     """Each seat's model, as this run's own config recorded it. None before the run finishes.
+    figure_ring (P10-I), the figures in rounds 2 to 4, only where the run had such a round.
     price_multiple: the model's output price over Luna's; None for Luna or an unpriced model."""
     try:
         config = json.loads((Path(run_dir) / "summary.json").read_text(encoding="utf-8"))["config"]
@@ -106,7 +108,7 @@ def load_models(run_dir: Path) -> dict[str, Any] | None:
         out = {}
         for seat in SEATS:
             role = roles.get(seat)
-            if role:
+            if role and (rounds or seat != "figure_ring"):
                 model, price = role["model"], PRICES.get(role["model"])
                 out[seat] = {"model": model, "level": LEVELS.get(model),
                              "effort": role.get("reasoning_effort"),
@@ -414,7 +416,9 @@ def _turns(events, names) -> list[dict[str, Any]]:
         turn = current.get(fid)
         if turn is None:
             continue
-        if kind == "turn_view":
+        if kind == "round_trip" and e["role"] == "figure" and p.get("model"):
+            turn["model"] = p["model"]
+        elif kind == "turn_view":
             turn["seat"] = p.get("seat")
         elif kind == "corpus_search":
             turn["private"]["searches"].append(p.get("query"))
@@ -657,5 +661,11 @@ def _detective(events) -> dict[str, Any] | None:
     if report is None and skipped is None:
         return None
     report = report or {}
-    return {"hard": report.get("hard"), "soft": report.get("soft"),
-            "model_pass": report.get("model_pass"), "skipped": (skipped or {}).get("reason")}
+    out = {"hard": report.get("hard"), "soft": report.get("soft"),
+           "model_pass": report.get("model_pass"), "skipped": (skipped or {}).get("reason")}
+    c = (_last(events, "detective_output") or {}).get("classes")
+    if c:
+        beside = {"synthesis": c["synthesis"], "debate": c["debate"]}
+        out["ledger"] = {"grounded": c["traced"] + c["declared"],
+                         "counted": sum(c.values()) - sum(beside.values()), **beside}
+    return out
