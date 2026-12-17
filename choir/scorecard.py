@@ -31,7 +31,7 @@ from choir.record import _passages, build_record, turn_models
 from choir.ring import said_text
 from choir.ring_turn import load_stored_turn
 from core.config import EXA_PRICE_PER_REQUEST_USD
-from host.records import DIMENSIONS
+from host.records import DIMENSIONS, seated
 from host.score import TOKEN_RING_FROM
 from research.factpack import word_count
 from retrieval.bm25 import _CURLY, _TOKEN
@@ -272,8 +272,8 @@ def run_facts(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any]:
     record = (_first(events, "host_decision_record") or {}).get("payload", {})
     choir_input = (_first(events, "choir_input") or {}).get("payload", {})
     cast_event = _first(events, "host_cast")
-    cast = []
-    if cast_event:
+    cast = seated(record)  # who sat, not whom the Host chose first (P10-J)
+    if not cast and cast_event:  # a run that ended before its record
         cast = list(((cast_event["payload"].get("cast") or {}).get("output") or {})
                     .get("selected") or [])
     if not cast and choir.get("figures"):
@@ -567,12 +567,14 @@ def claim_items(run_dir: Path, events, section, record) -> list[dict[str, Any]]:
             rnd = max((t["round"] for t in x.get("turns", []) if t["figure_id"] == fid), default=None)
             own.append({"figure_id": fid, "round": rnd,
                         "lines": (turns.get((fid, rnd)) or {}).get("extrapolation")})
-        found = [next((passages[f, p] for f in figures if (f, p) in passages), None) or
-                 next((v for (_, pid), v in passages.items() if pid == p), {}) for p in x["passages"]]
+        # whose passage it is: one the sentence credits if any of them cited it, else who did
+        owner = {p: next((f for f in [*figures, *(f for f, _ in passages)] if (f, p) in passages), None)
+                 for p in x["passages"]}
         out.append({"quote": x["quote"], "class": x.get("class", x["status"]), "reason": x.get("reason"),
                     "figures": figures, "own": own,
-                    "passages": [{"passage_id": p, "locator": v.get("locator"), "text": v.get("text")}
-                                 for p, v in zip(x["passages"], found)],
+                    "passages": [{"passage_id": p, "figure_id": owner[p],
+                                  **{k: passages.get((owner[p], p), {}).get(k) for k in ("locator", "text")}}
+                                 for p in x["passages"]],
                     "facts": [{"fact_id": f, "claim": claims.get(f)} for f in x.get("facts", [])]})
     return out
 
@@ -804,15 +806,16 @@ def measure_detective(detective, model_pass, failed: bool = False) -> dict[str, 
 
 
 def measure_steering(events) -> dict[str, Any]:
-    scoring = _first(events, "host_scoring")
-    if scoring is None:
+    """The score that stood: the last one. With the Researcher the first was provisional, and after a
+    correction it was another question's."""
+    p = _last(events, "host_scoring")
+    if p is None:
         return _not("steering", "Steering", "outer", "the Host did not score this question")
-    p = scoring["payload"]
     total = p["governing_total"]
     rows = []
-    cls = _first(events, "host_classification")
+    cls = _last(events, "host_classification")
     if cls:
-        units = cls["payload"]["classification"]["units"]
+        units = cls["classification"]["units"]
         unit = units[p.get("governing_unit", 0)]
         rows = [[d.replace("_", " "), f"{unit[d]['score']} of 2", unit[d]["rationale"]]
                 for d in DIMENSIONS if d in unit]
@@ -1125,9 +1128,15 @@ def wording(convergence) -> dict[str, Any] | None:
             for k, name in (("first", "round_1"), ("last", "last_round"))}
 
 
+def _people(figure_ids) -> list[dict[str, str]]:
+    from host.cast import load_roster
+    names = {f.figure_id: f.name for f in load_roster()}
+    return [{"figure_id": f, "name": names.get(f, f)} for f in figure_ids]
+
+
 def what_was_found(run_dir, events, facts, record, convergence) -> dict[str, Any]:
-    """The run's facts that belong to no one measure. The score is the last one given: with the
-    Researcher the first was provisional, and the steering measure still shows that one."""
+    """The run's facts that belong to no one measure. casts (P10-J): the Host's two fours and which was
+    asked, or None where there were not two."""
     decided = (_first(events, "host_decision_record") or {}).get("payload") or {}
     scores = [e["payload"] for e in events if e["type"] == "host_scoring"]
     classified = [e["payload"]["classification"]["units"] for e in events
@@ -1141,7 +1150,13 @@ def what_was_found(run_dir, events, facts, record, convergence) -> dict[str, Any
     needed = None if triage.get("outcome") != "proceed" else any(
         g.get("kind") == "needs_research" for g in triage.get("factual_gaps") or [])
     seen = (record.get("research") or {})
-    return {"ended": how_it_ended(run_dir, events, facts), "research": passes, "research_needed": needed,
+    two = record["host"] and record["host"]["alternates"]
+    said = [e["payload"] for e in events if e["type"] == "user_response"
+            and e["payload"].get("kind") == "correction"]
+    casts = {"asked": record["host"]["cast_asked"], "by_you": bool(said) and said[-1]["via"] in (
+        "http", "terminal") and bool(said[-1]["answer"].get("accept")), "first": _people(record["host"]["selected"]),
+             "alternates": _people(two)} if two else None
+    return {"casts": casts, "ended": how_it_ended(run_dir, events, facts), "research": passes, "research_needed": needed,
             "search_usd": round(sum(len(p["searches"]) for p in passes) * EXA_PRICE_PER_REQUEST_USD, 6),
             "pack_unseen": bool(seen.get("view")) and seen.get("choir_input_schema_version") == "2",
             "stood": score, "provisional": first and {k: first[k] for k in ("governing_total", "topology")},
@@ -1215,8 +1230,6 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
         statements.append(STATEMENTS["not_yet"])
     record = build_record(run_dir, events)  # what was said, for the reader (6f.5c)
     found = what_was_found(run_dir, events, facts, record, conv)
-    if found["stood"]:
-        deliberation[0]["stood_share"] = found["stood"]["governing_total"] / HOST_MAX
     if ran:
         claims["items"] = claim_items(run_dir, events, section, record)
         claims["ledger_version"] = section.get("ledger_version", 2)

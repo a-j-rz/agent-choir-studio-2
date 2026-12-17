@@ -113,7 +113,7 @@ def made(**claims):
             "inputs": {"run": {"file": "events.jsonl", "sha256": "0" * 64}, "detective": None},
             "record": {"host": None, "choir": {"rounds": rounds}, "editor": None, "research": None,
                        "intervention": None},
-            "found": {"ended": None, "research": [], "research_needed": False, "search_usd": 0.0,
+            "found": {"casts": None, "ended": None, "research": [], "research_needed": False, "search_usd": 0.0,
                       "pack_unseen": False, "provisional": None, "dimensions": [
                           {"dimension": "value_conflict", "points": 2, "rationale": "because"}],
                       "stood": {"governing_total": 7, "topology": "token_ring", "status": "final"},
@@ -131,8 +131,9 @@ def shared(gap):
 
 def item(cls, figures=(), quote="A sentence.", reason="Its reason.", passages=(), **more):
     figures = list(figures) or (["plato"] if cls in ("traced", "declared", "unsupported") else [])
+    passages = [{"figure_id": figures[0] if figures else None, **p} for p in passages]
     return {"quote": quote, "class": cls, "reason": reason, "figures": figures, "facts": [],
-            "passages": list(passages), "own": [{"figure_id": f, "round": 3, "lines": [f"{f}'s own"]}
+            "passages": passages, "own": [{"figure_id": f, "round": 3, "lines": [f"{f}'s own"]}
                                                 for f in figures], **more}
 
 
@@ -184,6 +185,14 @@ def case_1(m):
                                                         "Plato, Hume"}, f"two figures: {r['finding']}", m)
     r = row(made(items=[item("unsupported", both), item("unsupported", both)]), "claims")
     check(r["finding"] == "2 sentences aren’t in every text they point to.", r["finding"], m)
+    for names, read in ((["plato"], "Don’t rely on this as Plato’s view."),
+                        (both, "Don’t rely on this as the view of everyone it names.")):
+        for n, words in ((1, "One sentence is credited to someone who didn’t say it."),
+                         (2, "2 sentences are credited to someone who didn’t say them.")):
+            r = row(made(items=[item("untraced", names)] * n), "claims")
+            check(r["finding"] == words and r["items"][0]["read"] == read
+                  and r["tables"][0]["rows"][0]["cells"][1]["text"] == "Credited to someone who didn’t say it",
+                  f"untraced, naming {names}: {r['finding']} {r['tables'][0]['rows'][0]['cells']}", m)
     r = row(made(items=[item("unsupported"), item("untraced"), item("inconsistent"), item("untraced")]), "claims")
     check(r["finding"] == "4 sentences need care.", r["finding"], m)
     r = row(made(items=[item("pack_only"), item("traced")], colour="amber", status="amber"), "claims")
@@ -222,7 +231,16 @@ def case_2(m):
                     "The check itself failed here, so judge this one yourself. It counts against the score."],
           f"how to read: {reads}", m)
     check(r["items"][0]["parts"][3]["passages"] == [{"text": "The passage.", "locator": "Republic I"}]
-          and "doesn’t hold" in r["items"][1]["parts"][4]["passages"][0]["text"], "the passages", m)
+          and "doesn’t hold" in r["items"][1]["parts"][4]["groups"][0]["passages"][0]["text"], "the passages", m)
+    texts_ = [{"passage_id": f"p{n}", "figure_id": f, "locator": f"L{n}", "text": f"T{n}"}
+              for n, f in enumerate(("david_hume", "plato", "david_hume", None))]
+    part = row(made(items=[item("unsupported", ["plato", "david_hume"], passages=texts_)]),
+               "claims")["items"][0]["parts"][4]
+    check([(g["title"], [p["text"] for p in g["passages"]]) for g in part["groups"]] == [
+        ("Plato, 1 passage", ["T1"]), ("Hume, 2 passages", ["T0", "T2"]), ("No figure recorded, 1 passage", ["T3"])],
+        f"whose passages: {part}", m)
+    part = row(made(items=[item("unsupported", ["plato"], passages=texts_[1:2])]), "claims")["items"][0]["parts"][3]
+    check(part["kind"] == "passages", "one passage of one figure folds", m)
     for own, want in (([], "Nothing."), (None, "The run doesn’t hold this turn.")):
         got = row(made(items=[item("unsupported", own=[{"figure_id": "plato", "round": 2, "lines": own}])]),
                   "claims")["items"][0]["parts"][2]["lines"]
@@ -403,6 +421,27 @@ def case_7(m):
     third[3].update(challenges=[{"to": third[0]["figure_id"], "claim": "A late claim", "quote": "some words"}],
                     question={"to": third[1]["figure_id"], "text": "A late question?", "quote": "some words"})
     measure(card, "challenges").update(challenges=2, questions=1, disagrees=1)
+    for acts, want in (
+            ([(0, "question", 1), (0, "disagrees", 1)], "Hume asked Austen a question, and disagreed with Austen."),
+            ([(0, "disagrees", 1), (1, "disagrees", 0)], "Hume and Austen disagreed with each other."),
+            ([(0, "challenge", 1)], "Hume challenged Austen."),
+            ([(0, "challenge", 1), (0, "challenge", 1)], "Hume challenged Austen twice."),
+            ([(0, "disagrees", 1), (1, "disagrees", 0), (2, "question", 0)],
+             "Hume and Austen disagreed with each other. Marx asked Hume a question."),
+            ([(0, "disagrees", 1), (1, "disagrees", 0), (2, "question", 0), (3, "challenge", 0)],
+             "1 challenge and 1 question, and 2 disagreements.")):
+        few = made()
+        said = few["record"]["choir"]["rounds"][1]["turns"]
+        for who, act, whom in acts:
+            to = said[whom]["figure_id"]
+            if act == "disagrees":
+                said[who]["stances"] = [*said[who]["stances"], stance(to, act)]
+            elif act == "question":
+                said[who]["question"] = {"to": to, "text": "t", "quote": "q"}
+            else:
+                said[who]["challenges"] = [*said[who]["challenges"], {"to": to, "claim": "c", "quote": "q"}]
+        check(row(few, "challenges")["finding"] == want and findings(few)["top"]["lines"][0] == want,
+              f"{want}: {row(few, 'challenges')['finding']}", m)
     r = row(card, "challenges")
     a, b, c = (findings(card) and {"plato": "Plato", "david_hume": "Hume", "jane_austen": "Austen",
                                    "karl_marx": "Marx"}[t["figure_id"]] for t in (third[3], third[0], third[1]))
@@ -486,6 +525,14 @@ def nothing(outcome=None, ended=None):
 
 
 def case_9(m):
+    def scored(total, status):  # the Host's two events of one scoring
+        unit = {d: {"score": 0, "rationale": status} for d in DIMENSIONS}
+        return [{"type": "host_classification", "payload": {"classification": {"units": [unit]}}},
+                {"type": "host_scoring", "payload": {"governing_total": total, "governing_unit": 0, "rule": "r",
+                                                     "topology": "token_ring", "score_status": status}}]
+    stood = sc.measure_steering([*scored(5, "provisional"), *scored(6, "final")])
+    check((stood["value"], stood["share"]) == (6, 0.6) and all(
+        r[2] == "final" for r in stood["breakdown"]["rows"]), f"the score that stood: {stood['display']}", m)
     card = made()
     check(row(card, "steering")["finding"] == "Scored 7 of 10, so they debated.", "steering", m)
     check(row(card, "cost")["headline"] == "It cost 5 cents. Most of it went on rounds 2 and 3.",
@@ -504,6 +551,15 @@ def case_9(m):
     r = row(card, "figures")
     check(r["finding"] == "3 of 4 contributed. Hume failed." and r["items"][0]["mark"] == "look"
           and not any("SECRET" in x for x in texts(findings(card))), f"one failed: {r['finding']}", m)
+    for asked, by_you, want in (("alternates", True, "You asked the alternates."),
+                                ("first", True, "You asked the Host’s first choice."),
+                                ("first", False, "The Host’s first choice was asked.")):
+        card = made()
+        card["found"]["casts"] = {"asked": asked, "by_you": by_you, "first": [
+            {"figure_id": "sun_tzu", "name": "Sun Tzu"}], "alternates": card["facts"]["cast"]}
+        r = row(card, "figures")
+        check(r["finding"] == f"All four contributed. {want}" and r["sections"][0]["lines"] == ["Sun Tzu."],
+              f"two casts: {r['finding']}", m)
     card = alone()
     for key in ("challenges", "stop_votes", "independence"):
         check(row(card, key)["finding"] == "Each figure answered alone, so there was no debate.",
@@ -562,8 +618,13 @@ def case_10(m):
     card["found"]["wording"]["last"]["gap"] = 0.2
     card["record"]["intervention"] = {"changed": {"after_round": 1, "fact_ids": ["F1"], "reason": "r"}}
     lines = findings(card)["top"]["lines"]
-    check(len(lines) == 3 and "no chance to reply" in lines[0] and lines[1] == "1 challenge."
-          and lines[2].startswith("In round 3"), f"the lines: {lines}", m)
+    check(len(lines) == 3 and "no chance to reply" in lines[0] and lines[1].startswith("In round 3")
+          and lines[2] == "The figures’ wording grew much more alike.", f"one challenge told twice: {lines}", m)
+    third[0]["stances"] = [stance(third[1]["figure_id"], "disagrees")]
+    lines = findings(card)["top"]["lines"]
+    check("no chance to reply" in lines[0] and lines[1].count("disagreed with") == 1 and "challenged" not in lines[1],
+          f"the other contest: {lines}", m)
+    third[0]["stances"] = []
     third[3]["challenges"] = []
     lines = findings(card)["top"]["lines"]
     check(len(lines) == 3 and lines[2] == "The figures’ wording grew much more alike.", f"the lines: {lines}", m)
@@ -709,8 +770,8 @@ SAVED = {
     "20261217T150853Z-99e2": {"challenges": "Each figure answered alone, so there was no debate.",
                               "claims": "2 sentences aren’t in every text they point to."},
     "20261217T144441Z-abea": {"research": "The figures got 1 fact, and 1 more after round 1.",
-                              "challenges": "1 question, and 1 disagreement."},
-    "20261217T153940Z-e778": {"challenges": "1 challenge.", "claims": "3 sentences need care."},
+                              "challenges": "Kant asked Mill a question, and disagreed with Mill."},
+    "20261217T153940Z-e778": {"challenges": "Wollstonecraft challenged Nietzsche.", "claims": "3 sentences need care."},
     "20261217T143010Z-2f81": {"detective": "One word has no source we can find: “value”."}}
 TOPS = {"0ee0": ["claims"], "94c9": ["cost"], "fcaa": [], "857e": [], "99e2": ["claims", "detective"],
         "e778": ["claims"], "2f81": ["claims", "detective"]}

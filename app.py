@@ -256,7 +256,8 @@ def _row(run_dir: Path) -> dict[str, Any] | None:
     return {"run_id": run_dir.name, "question": host.get("asked"), "topology": host.get("topology"),
             "status": view["run"]["status"], "arm": view["run"]["arm"],
             "outcome": (host.get("triage") or {}).get("outcome"),
-            "cast": [c["figure_id"] for c in host.get("chosen") or []]}
+            # who sat, which need not be the Host's first choice (P10-J)
+            "cast": [c["figure_id"] for c in view["cast"]] if host.get("chosen") else []}
 
 
 @app.get("/view")

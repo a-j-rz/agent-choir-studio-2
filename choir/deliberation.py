@@ -59,7 +59,7 @@ from core.pause import ask_user
 from core.trace import TRACES_DIR, RunTrace
 from epistemic import horizon
 from host.cast import load_roster
-from host.records import ChoirInput, HostDecisionRecord
+from host.records import ChoirInput, HostDecisionRecord, seated
 from host.run import host_decide
 
 
@@ -234,7 +234,7 @@ async def _replay(trace: RunTrace, source: str, arm: Arm, condition: str,
     topology = record.scoring.topology
     trace.annotate("topology", topology)
     returned = {"host_outcome": notes.get("host_outcome"), "topology": topology}
-    return await _choir(trace, choir_input, record, list(record.cast.output.selected), topology,
+    return await _choir(trace, choir_input, record, seated(record), topology,
                         condition, arm, detail, returned)
 
 
@@ -250,7 +250,7 @@ async def _deliberate(trace: RunTrace, question: str, condition: str,
     if decision.choir_input is None:
         return decision.returned, False
     scoring = decision.scored.scoring
-    cast = list(decision.cast.record.output.selected)
+    cast = seated(decision.record)
     if ask is not None and decision.triaged.output.factual_posture in ("normative", "mixed"):
         await ask("view", {"question": VIEW_QUESTION})  # recorded in the trace; no seat reads it
     return await _choir(trace, decision.choir_input, decision.record, cast, scoring.topology,

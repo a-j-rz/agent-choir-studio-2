@@ -9,7 +9,8 @@ before it, on proceed only: the canonical question, and nothing the Host learned
 In a deliberation run (5e; Decisions K8, J7) the asker may be asked, through `ask`: one clarifying
 question from call 1, then call 1 again with the exchange appended; and, with `boundary`, the
 correction boundary after calls 2–3, where a correction re-runs calls 1–3 once (decision_delta
-records before and after) and no second boundary follows. With no `ask` (--auto, the probes) the
+records before and after) and no second boundary follows. The boundary shows the Host's alternates
+beside its first four (P10-J); the asker may accept either, and after a correction the first is asked. With no `ask` (--auto, the probes) the
 boundary is recorded as auto_accepted and a clarify ends the run, as before (J5).
 
 The Researcher (7b.1; Topology & Steering §6, §8): when triage lists a needs_research gap, call 2
@@ -78,7 +79,7 @@ Ask = Callable[[str, dict[str, Any]], Awaitable[Any]]  # (kind, what is asked) -
 def _finish(trace: RunTrace, question: str, t: Triaged, scored: Scored | None,
             cast: Cast | None = None, clarification: Clarification | None = None,
             outcome: str | None = None, path: HostPath | None = None,
-            failed: ResearcherFailed | None = None) -> HostDecision:
+            failed: ResearcherFailed | None = None, cast_asked: str = "first") -> HostDecision:
     out = t.output
     prompts = {"triage": t.prompt_sha256}
     if scored is not None:
@@ -97,7 +98,8 @@ def _finish(trace: RunTrace, question: str, t: Triaged, scored: Scored | None,
         scoring_provisional=provisional.scoring if provisional else None,
         scoring=scored.scoring if scored else None,
         score_change=path.change if path else None,
-        cast=cast.record if cast else None, clarification=clarification)
+        cast=cast.record if cast else None, clarification=clarification,
+        cast_asked=cast_asked if cast else None)
 
     choir_input = None
     if out.outcome == "proceed" and failed is None:
@@ -186,6 +188,7 @@ async def host_decide(trace: RunTrace, question: str, ask: Ask | None = None,
     call1_input, own_words = question, [question]
     asked = answered = correction = None
     outcome = None  # set only when the pauses decide it
+    cast_asked = "first"  # P10-J: the alternates only where the asker says so
     t = await run_triage(trace, call1_input, own_words)
     if t.output.outcome == "clarify" and ask is not None:
         asked = t.output.clarifying_question
@@ -212,7 +215,9 @@ async def host_decide(trace: RunTrace, question: str, ask: Ask | None = None,
                 "canonical_question": t.output.canonical_question,
                 "answer_criterion": t.output.answer_criterion,
                 "topology": scored.scoring.topology, "rule": scored.scoring.rule,
-                "cast": list(cast.record.output.selected)})
+                "cast": list(cast.record.output.selected),
+                "alternates": list(cast.record.alternates)})
+            cast_asked = answer.get("cast", "first")
             if "correction" in answer:  # one correction per run, and no second boundary
                 correction = answer["correction"]
                 before = _snapshot(t, scored, cast)
@@ -222,6 +227,7 @@ async def host_decide(trace: RunTrace, question: str, ask: Ask | None = None,
                 own_words.append(correction)
                 t = await run_triage(trace, call1_input, own_words)
                 scored = cast = path = None
+                cast_asked = "first"  # the Host chooses again, and nobody is asked again
                 if t.output.outcome == "proceed":  # the whole path again, Researcher included
                     try:
                         path = await _score_and_cast(trace, t)
@@ -236,7 +242,8 @@ async def host_decide(trace: RunTrace, question: str, ask: Ask | None = None,
                            {"before": before, "after": _snapshot(t, scored, cast)})
     clarification = (Clarification(question=asked, answer=answered, correction=correction)
                      if asked is not None or correction is not None else None)
-    return _finish(trace, question, t, scored, cast, clarification, outcome, path)
+    return _finish(trace, question, t, scored, cast, clarification, outcome, path,
+                   cast_asked=cast_asked)
 
 
 async def host_run(trace: RunTrace, question: str) -> dict[str, Any]:

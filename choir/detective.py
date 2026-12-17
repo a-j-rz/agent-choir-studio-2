@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Any
 
 from choir.reconcile import METHOD as RECONCILE_METHOD
+from host.records import seated
 
 SCHEMA_VERSION = 2  # 2: the model_pass section (6f.3)
 METHOD_VERSION = "6f.1/1"
@@ -116,7 +117,10 @@ def topology_of(events: list[dict[str, Any]], ring: dict[str, Any] | None) -> st
 def cast_of(events: list[dict[str, Any]], ring: dict[str, Any] | None) -> list[str]:
     if ring is not None:
         return list(ring["cast"])
-    for e in events:
+    for e in events:  # who was seated, not whom the Host chose first (P10-J)
+        if e["type"] == "host_decision_record" and seated(e["payload"]):
+            return seated(e["payload"])
+    for e in events:  # a trace without the Host's record
         if e["type"] == "host_cast":
             return list(e["payload"]["cast"]["output"]["selected"])
     seen = []

@@ -730,9 +730,18 @@ def steady(request) -> str:
 
 
 def unstreamed(request) -> dict:
-    """P10-J: call 3 asks for its reply as it is written. That one field, and only there."""
-    return {k: v for k, v in request.items() if k != "stream"} if (
-        name_of(request) == "host_cast" and request.get("stream") is True) else request
+    """P10-J: call 3 asks for its reply as it is written, and for a second four: one field, one section of
+    its prompt and the last property of its format, and only there."""
+    if name_of(request) != "host_cast" or request.get("stream") is not True:
+        return request
+    out = json.loads(json.dumps({k: v for k, v in request.items() if k != "stream"}))
+    words = out["instructions"]
+    i, j = words.index("## 5. A second four"), words.index("## Every field is present")
+    out["instructions"] = words[:i] + words[j:]
+    schema = out["text"]["format"]["schema"]
+    if list(schema["properties"])[-1] == schema["required"].pop() == "alternates":
+        del schema["properties"]["alternates"]
+    return out
 
 
 def put_back(request) -> dict:

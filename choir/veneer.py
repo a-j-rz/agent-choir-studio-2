@@ -37,9 +37,11 @@ SHORT = {"marcus_aurelius": "Marcus", "sun_tzu": "Sun Tzu", "saint_paul": "Paul"
 # figure → kind → {printed, shown, passage_id, source}. Lower case: these are not lines we wrote.
 phrases = json.loads(Path(__file__).with_name("phrases.json").read_text(encoding="utf-8"))["figures"]
 
-# figure id → full name, for the one line about a figure who is in no cast yet
-FULL = {f["figure_id"]: f["name"] for f in json.loads((Path(__file__).resolve().parent.parent / "host"
-                                                       / "roster.json").read_text(encoding="utf-8"))["figures"]}
+# The roster: full names, for the one line about a figure who is in no cast yet; handles, for the two casts.
+_ROSTER = json.loads((Path(__file__).resolve().parent.parent / "host" / "roster.json").read_text(
+    encoding="utf-8"))["figures"]
+FULL = {f["figure_id"]: f["name"] for f in _ROSTER}
+HANDLES = {f["figure_id"]: f["handle"] for f in _ROSTER}
 
 # ---- The figure's voice. {to} is the addressee's short name.
 RELATIONS = {
@@ -137,6 +139,7 @@ def script(view: dict[str, Any]) -> dict[str, Any]:
     return {
         "cast": {c["figure_id"]: {"short": people[c["figure_id"]], **_arrival(c, people, own)}
                  for c in view["cast"]},
+        "two_casts": _two_casts(view),
         "turns": turns,
         "rounds": _rounds(view, people),
         "failures": [_narrator(FAILED, name=[_person(people, t["figure_id"])])
@@ -144,6 +147,17 @@ def script(view: dict[str, Any]) -> dict[str, Any]:
         "editor": None if view["editor"]["state"] == "waiting" else _narrator(EDITOR),
         "now": _now(view),
         "asks": _asks(view["turns"], people)}
+
+
+def _two_casts(view) -> dict[str, dict[str, str]]:
+    """Everyone in either of the Host's two fours, as their cards call them: {figure id: {short, handle}}.
+    Empty where there were no alternates (P10-J)."""
+    fours = [p["proposal"] for p in view["pauses"] if p["proposal"] and p["proposal"]["alternates"]]
+    people = [c for p in fours for c in (*p["cast"], *p["alternates"])]
+    if view["host"] and view["host"]["alternates"]:
+        people += [*view["host"]["chosen"], *view["host"]["alternates"]]
+    return {c["figure_id"]: {"short": short(c["figure_id"], c["name"]),
+                             "handle": HANDLES.get(c["figure_id"], "")} for c in people}
 
 
 def _arrival(member, people, own: "_Own") -> dict[str, Any]:

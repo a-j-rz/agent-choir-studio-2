@@ -76,7 +76,7 @@ MEASURE_OWN = {"run_cost_usd", "detective_cost_usd", "duration_s", "waiting_s", 
                "disagrees",
                # P10-J: what the report's words are made from
                "items", "ledger_version", "parts", "hard_items", "soft_items", "turns", "pass_status",
-               "catch", "stood_share"}
+               "catch"}
 
 
 def statuses(card) -> list[tuple[str, str]]:

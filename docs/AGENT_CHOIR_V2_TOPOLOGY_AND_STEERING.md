@@ -44,7 +44,8 @@ in code. `clarify` ends the run until the in-run pause exists (Phase 5, J7).
 
 Before the Choir begins, the Host exposes its interpretation and orchestration decisions. The
 user may correct **what they meant, factual premises, or omitted necessary context.** The user
-may **not** override the selected **topology** or **figures.** After a valid correction, the
+may **not** override the selected **topology** or **figures.** They may ask the Host's second four in
+place of its first; they never name a figure. After a valid correction, the
 Host recomputes framing, research decision, scoring, topology and cast from the corrected
 input, and records a visible decision delta: original interpretation, correction, revised
 interpretation, score delta, topology delta, cast delta.

@@ -24,7 +24,7 @@ h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}b
 :focus-visible{outline:3px solid var(--s1);outline-offset:1px}svg:not(.scene,.scene *){width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .disc{overflow:hidden;flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:500 17px/1 var(--serif);background:var(--c,var(--wall));color:var(--bg)}
 .disc svg{display:block;width:100%;height:100%;stroke-width:0}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px;text-align:center;font-size:11.5px;line-height:1.25;overflow-wrap:normal}.gal .disc{width:100%;height:auto;margin-bottom:4px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px;text-align:center;font-size:11.5px;line-height:1.25;overflow-wrap:normal}.gal .disc{width:100%;height:auto;margin-bottom:4px}.gal .small{display:block;font-size:11px}
 #app{height:100%;display:grid;grid-template-columns:248px minmax(0,1fr) 370px;grid-template-rows:minmax(0,1fr)}#app.nopane{grid-template-columns:248px minmax(0,1fr)}#app.nopane #pane{display:none}
 @media(max-width:1100px){#app,#app.nopane{grid-template-columns:220px minmax(0,1fr)}#pane{position:fixed;inset:0 0 0 auto;width:min(390px,100%);z-index:5;box-shadow:-12px 0 40px #0004}}
 @media(max-width:760px){#app,#app.nopane{grid-template-columns:minmax(0,1fr)}#side{position:fixed;inset:0 auto 0 0;width:270px;z-index:6;translate:-100%;visibility:hidden}#side.open{translate:0;visibility:visible}}
@@ -110,6 +110,8 @@ textarea{display:block;width:100%;resize:none;max-height:40vh;border:1px solid v
 .verdict{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center}.verdict>svg{border-radius:12px;height:auto}.verdict h3{margin:0;font:500 21px/1.2 var(--serif)}@media(max-width:620px){.verdict{grid-template-columns:minmax(0,1fr)}.verdict>svg{max-width:240px}}
 /* The drawings' ink is drawn by its animation: still, it is whole */
 @media(prefers-reduced-motion:reduce){.scene .ink path{stroke-dashoffset:0!important}}
+/* The Host's two fours, side by side where there is room for both */
+.casts{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.cast2{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px;align-content:space-between}.cast2 h3{font:500 22px/1.2 var(--serif)!important;margin:0}.cast2 p{margin:0}.cast2.asked{border-color:var(--wall);box-shadow:0 0 0 1px var(--wall)}.heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;text-align:center;overflow-wrap:anywhere}.heads .disc{display:block;width:80px;height:80px;max-width:100%;margin:0 auto 5px;border-radius:50%}.heads b{display:block;font-weight:600;line-height:1.25}.go.alt{background:none;color:var(--ink);border:1px solid var(--wall)}
 .card{border:1.5px solid var(--wall);border-radius:12px;padding:14px;margin-block:10px}.card fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}#change{display:grid;gap:10px}.card .v{font-size:21px!important}.card h3{font-size:16px;margin:0}.four{display:flex;flex-wrap:wrap;gap:10px 18px}.four span:not(.disc){display:flex;align-items:center;gap:8px}.four .disc{width:40px;height:40px;border-radius:9px}
 #ctl{margin:8px 20px 16px;border:1.5px solid var(--wall);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px 12px}#ctl button,#ctl select{min-height:44px;border:0;border-radius:8px;background:var(--tint);padding:0 14px;font-weight:500}#ctl #play{background:var(--wall);color:var(--bg);min-width:84px}#ctl button:disabled{opacity:.4}#ctl label{flex:1}#step{display:block;width:100%;accent-color:var(--wall);height:24px;margin:0}
 @media(max-width:760px){#ctl{margin:0 10px 10px;flex-wrap:wrap}#ctl label{flex:1 0 100%;order:-1}#ctl select{margin-left:auto}}@media(max-width:480px){#ctl button,#ctl select{padding:0 10px}#ctl #play{min-width:64px}#ctl select{width:104px}}
@@ -186,11 +188,11 @@ let full = null;        // the full inspection is open: the scroll positions to 
 
 // ---- Names, colours and pictures. A figure's colour is its place in the cast.
 const person = f => V.cast.find(c => c.figure_id === f);
-const short = f => S.cast[f]?.short ?? String(f ?? '');
+const short = f => S.cast[f]?.short ?? S.two_casts?.[f]?.short ?? String(f ?? '');
 const col = f => { const i = V.cast.findIndex(c => c.figure_id === f); return i < 0 ? '' : `--c:var(--s${i % 4})`; };
 // A figure's id in a model's words, drawn as its short name: whole, in its own lower case, and only a figure
 // of this cast. Done here and never in the view: places count in the text as it was sent.
-const ids = () => new RegExp(`(?<![\\p{L}\\p{N}_])(?:${V.cast.map(c => c.figure_id).join('|')})(?![\\p{L}\\p{N}_])`, 'gu');
+const ids = () => new RegExp(`(?<![\\p{L}\\p{N}_])(?:${[...V.cast.map(c => c.figure_id), ...Object.keys(S.two_casts ?? {})].join('|')})(?![\\p{L}\\p{N}_])`, 'gu');
 const nameIds = s => V?.cast.length ? String(s ?? '').replace(ids(), f => short(f)) : String(s ?? '');
 const hn = s => h(nameIds(s));
 const initials = name => name.split(' ').map(w => w[0]).filter((_, i, a) => !i || i === a.length - 1).join('');
@@ -299,11 +301,17 @@ function msg(t, full) {
 const nar = s => `<p class="nar">${s}</p>`, day = s => `<p class="day">${s}</p>`;
 const card = (role, name, body, ms = null) => `<article ${entry('msg', ms)}>${bot(role)}<div><b>${name}</b>${body}</div></article>`;
 
+function casts(first, alternates, foot) {  // the Host's two fours: its first choice and its alternates, each with what stands under it
+  const four = (title, line, cast, i) => `<section class="cast2${V.host?.cast_asked === ['first', 'alternates'][i] ? ' asked' : ''}" aria-label="${title}"><div><h3>${title}</h3><p class="small">${line}</p></div><div class="heads">${cast.map((c, n) => `<div>${face(c.figure_id, c.name, {style: `--c:var(--s${n % 4})`})}<b>${h(S.two_casts[c.figure_id].short)}</b><span class="small">${h(S.two_casts[c.figure_id].handle)}</span></div>`).join('')}</div>${foot(i)}</section>`;
+  return `<div class="casts">${four('The Host’s first choice', 'The strongest match for your question.', first, 0)}${four('The alternates', 'The Host’s next best four.', alternates, 1)}</div>`;
+}
+const asked2 = i => V.host.cast_asked === ['first', 'alternates'][i] ? '<p><b>These four were asked.</b></p>' : '<p class="small">Not asked.</p>';
+
 function hostCard() {
   const H = V.host, T = H.triage;
   const words = OWN_WORDS.filter(([f]) => T[f]).map(([f, l]) => lab(l) + `<p class="v pre">${hn(T[f])}</p>`).join('');
   const routed = H.topology ? `<p>${word(Object.fromEntries(EXITS), H.topology)}</p><p class="small">Complexity ${h(H.governing_total)} of 10</p>` : `<p>${word(Object.fromEntries(EXITS), T.outcome)}</p>`;
-  const cast = H.chosen.length ? `<p class="small">Cast: ${h(list(H.chosen.map(c => c.name)))}</p>` : '';
+  const cast = H.alternates.length ? casts(H.chosen, H.alternates, asked2) : H.chosen.length ? `<p class="small">Cast: ${h(list(H.chosen.map(c => c.name)))}</p>` : '';
   return card('H', 'Host', routed + cast + words + `<div class="acts"><button data-tab="route">How it was routed</button>${H.chosen.length ? '<button data-tab="cast">Why these figures</button>' : ''}</div>`, isNew('host'));
 }
 
@@ -317,9 +325,10 @@ function pauseCard(p) {  // a question to the asker: open, a card to answer; ans
   if (p.kind === 'clarify') body = `<p class="v pre">${h(p.asked)}</p>${box('Your answer', 'Answer')}`;
   else if (p.kind === 'view') body = `<p class="v pre">${h(p.asked)}</p>${box('Your view', 'Share', '<button class="quiet" data-reply="skip">Skip</button>')}<p class="small">No figure, and no one else in the run, is shown this. It is kept in the trace.</p>`;
   else {
-    const q = p.proposal, open = drafts.correction !== '';
-    body = `<h3>Is this the question you meant?</h3><p class="v pre">${h(q.canonical_question)}</p><p class="small">What would count as an answer: ${h(q.answer_criterion)}</p><p>${word(Object.fromEntries(EXITS), q.topology)}</p><div class="four">${q.cast.map((c, i) => `<span>${face(c.figure_id, c.name, {style: `--c:var(--s${i % 4})`})}${h(c.name)}</span>`).join('')}</div>`
-      + `<div class="line"><button class="go" data-reply="accept">Yes, go ahead</button><button class="quiet" id="notquite" aria-expanded="${open}" aria-controls="change">Not quite</button></div><div id="change"${open ? '' : ' hidden'}>${box('What should change?', 'Send')}</div><p class="small">You can correct the question once. The Host chooses who speaks and how.</p>`;
+    const q = p.proposal, open = drafts.correction !== '', two = q.alternates.length > 0;
+    const ask = i => `<button class="go${i ? ' alt' : ''}" data-reply="${['first', 'alternates'][i]}">${['Ask these four', 'Ask the alternates'][i]}</button>`;
+    body = `<h3>Is this the question you meant?</h3><p class="v pre">${h(q.canonical_question)}</p><p class="small">What would count as an answer: ${h(q.answer_criterion)}</p><p>${word(Object.fromEntries(EXITS), q.topology)}</p>${two ? casts(q.cast, q.alternates, ask) : `<div class="four">${q.cast.map((c, i) => `<span>${face(c.figure_id, c.name, {style: `--c:var(--s${i % 4})`})}${h(c.name)}</span>`).join('')}</div>`}`
+      + `<div class="line">${two ? '' : '<button class="go" data-reply="accept">Yes, go ahead</button>'}<button class="quiet" id="notquite" aria-expanded="${open}" aria-controls="change">Not quite</button></div><div id="change"${open ? '' : ' hidden'}>${box('What should change?', 'Send')}</div><p class="small">You can correct the question once. The Host chooses who ${two ? 'can be asked' : 'speaks'} and how.</p>`;
   }
   return `<article class="msg card" id="card" tabindex="-1" aria-label="The Host asks you">${bot('H')}<div><b>Host</b><fieldset>${body}</fieldset><p class="small" id="left"></p><p class="flag" id="cardsays" role="status"></p></div></article>`;
 }
@@ -578,11 +587,14 @@ const PANE = {
   },
   cast() {
     const H = V.host;
-    const chosen = H?.chosen.length ? H.chosen.map(c => who(c.figure_id, c.name) + `<p>${hn(c.reason)}</p>`).join('') : V.cast.map(c => who(c.figure_id, c.name)).join('') || pend();
+    const two = H?.alternates.length > 0, reasons = four => four.map(c => who(c.figure_id, c.name) + `<p>${hn(c.reason)}</p>`).join('');
+    const four = (title, cast, code) => `<h3>${title}${H.cast_asked === code ? '. Asked' : ''}</h3>${reasons(cast)}`;
+    const mark = f => !two ? '' : H.chosen.some(c => c.figure_id === f) ? '<span class="small">First choice</span>' : H.alternates.some(c => c.figure_id === f) ? '<span class="small">Alternate</span>' : '';
+    const chosen = two ? four('The Host’s first choice', H.chosen, 'first') + four('The alternates', H.alternates, 'alternates') : H?.chosen.length ? reasons(H.chosen) : V.cast.map(c => who(c.figure_id, c.name)).join('') || pend();
     return chosen + (H?.panel_tension ? `<h3>Tension the Host expected</h3><p>${hn(H.panel_tension)}</p>` : '')
       + (H?.near_misses.length ? `<h3>Nearly chosen</h3>${H.near_misses.map(n => `<p><b>${h(n.name)}.</b> ${hn(n.reason)}</p>`).join('')}` : '')
       + `<h3>The other seats</h3><div class="gal">${[['H', 'Host'], ['R', 'Researcher'], ['O', 'Oracle'], ['E', 'Editor'], ['D', 'Detective']].map(([r, n]) => `<div>${bot(r)}${n}</div>`).join('')}</div>`
-      + (ROSTER.length ? `<h3>All twenty-four</h3><div class="gal">${ROSTER.map((f, i) => `<div>${face(f.figure_id, f.name, {style: `--c:var(--s${i % 4})`})}${h(f.name)}</div>`).join('')}</div>` : '')
+      + (ROSTER.length ? `<h3>All twenty-four</h3><div class="gal">${ROSTER.map((f, i) => `<div>${face(f.figure_id, f.name, {style: `--c:var(--s${i % 4})`})}${h(f.name)}${mark(f.figure_id)}</div>`).join('')}</div>` : '')
       + '<p class="small">Drawn by code. The likenesses, and the pictures they chose, are invented. So are the bios: written by hand, not drawn from their texts.</p>';
   },
   texts() {
@@ -948,7 +960,7 @@ async function hungUp() {  // the stream is over: ask once more, then it is a ru
 const ANSWER_REFUSED = {404: 'The run is over, so the answer was not used.', 409: 'The run is not waiting for this answer, or it already has one.', 422: 'The answer could not be used. It may be empty.'};
 async function reply(how) {
   const p = live?.pause, c = $('card'); if (!p || !c) return;
-  const typed = $('reply')?.value ?? '', answer = how === 'accept' ? {accept: true} : how === 'skip' ? '' : p.kind === 'correction' ? {correction: typed} : typed;
+  const typed = $('reply')?.value ?? '', answer = how === 'accept' ? {accept: true} : how === 'first' || how === 'alternates' ? {accept: true, cast: how} : how === 'skip' ? '' : p.kind === 'correction' ? {correction: typed} : typed;
   const box = c.querySelector('fieldset'), says = t => { if ($('cardsays')) $('cardsays').textContent = t; };
   box.disabled = true; says('');
   let status = 0;

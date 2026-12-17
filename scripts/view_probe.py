@@ -117,6 +117,9 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
         a figure has finished speaking or they went elsewhere. A question that opens during it is held, with
         every sign of it, until the fourth has had their turn or a skip; not for a reader who is elsewhere, nor
         with reduced motion; and never for good, with the call broken on purpose. (76, 77: a SKIP without an engine)
+    78  the Host's two fours (P10-J): side by side on its card, each with its button; who sits follows the
+        answer; nobody is known before it; a finished run says which was asked; with one cast, the card, the
+        record and the tab as they were
 
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run, and case 57's rule
@@ -129,6 +132,7 @@ import argparse
 import ast
 import asyncio
 import contextlib
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -1039,8 +1043,8 @@ def case_26(m):
 
 # The standalone report of reported()'s run, from scripts/run_report.py as it was before 10b. A
 # change meant to alter the standalone report replaces this: last P10-J, the report that says what it
-# found (choir.findings).
-STANDALONE_SHA256 = "88e663b92deba922489d0e87f1cc5fa428220cf47c5ba3aca9addc3c648f7de1"
+# found (choir.findings), and the cast read from the Host's record.
+STANDALONE_SHA256 = "02af6c7859280baeb04ffc79f1cf9e014542dc642944a529a8efd70d960ca012"
 
 
 def reported(root: Path, n=0, kind="run_complete", **payload) -> Path:
@@ -2902,6 +2906,81 @@ def case_76(m):
     return None
 
 
+def two_casts(asked="alternates", over=True) -> tuple[Run, list[str]]:
+    """A Host that names a second four, at its card; with `over`, answered for `asked`, its record written."""
+    others = [f for f in NAMES if f not in CAST][:4]
+    run = choosing(ask=True)
+    end = next(n for n, e in enumerate(run.events, 1) if e["type"] == "awaiting_user")
+    later, run.events = run.events[end:], run.events[:end]
+    run.events[-1]["payload"]["asked"]["alternates"] = others
+    if over:
+        for e in copy.deepcopy(later):
+            if e["type"] == "user_response":
+                e["payload"]["answer"] = {"accept": True, "cast": asked}
+            if e["type"] == "host_decision_record":
+                e["payload"]["cast"].update(alternates=others, alternates_fault=None)
+                e["payload"]["cast"]["output"]["candidate_assessments"] += [
+                    {"figure_id": f, "question_fit": {"reason": f"why {f}", "rating": "strong"}} for f in others]
+                e["payload"]["cast_asked"] = asked
+            run.emit(e["type"], e["role"], e["payload"])
+    return run, others
+
+
+def case_78(m):
+    card, others = two_casts(over=False)
+    plain = choosing(ask=True)
+    plain.events = plain.events[:next(n for n, e in enumerate(plain.events, 1) if e["type"] == "awaiting_user")]
+    runs = {"two": card, "one": plain, "first": two_casts("first")[0], "alternates": two_casts()[0],
+            "before": choosing()}
+    views = {k: build_view(r.events, NAMES) for k, r in runs.items()}
+    scripts = {k: veneer.script(v) for k, v in views.items()}
+    check([c["figure_id"] for c in views["alternates"]["cast"]] == others
+          and [c["figure_id"] for c in views["first"]["cast"]] == CAST, "who sits", m)
+    for k, v in views.items():
+        check(bool(scripts[k]["two_casts"]) == (k in ("two", "first", "alternates")), f"{k}: the two casts' names", m)
+    for n in range(1, len(card.events) + 1):
+        check(build_view(card.events[:n], NAMES)["cast"] == [], f"first {n}: the cast is known before the choice", m)
+    got = drawn(f"const VIEWS={json.dumps(views)},SCRIPTS={json.dumps(scripts)},ROSTER=[],OUT={{}};"
+                "const drafts={clarify:'',correction:'',view:''},card=(r,n,b)=>b,bot=r=>r,isNew=()=>null,"
+                "face=(f)=>`[${f}]`,watching=()=>true,over=()=>false,pend=()=>'';const AV={role:r=>r};"
+                "for(const k in VIEWS){V=VIEWS[k];S=SCRIPTS[k];const p=V.pauses.find(p=>p.open);"
+                "OUT[k]=p?pauseCard(p):hostCard();OUT[k+'/tab']=PANE.cast()}",
+                *NAMING, "EXITS", "lab", "who", "disc", "OWN_WORDS", "PANE", "asked2", functions=("casts", "pauseCard", "hostCard"),
+                )
+    if isinstance(got, Skip):
+        return got
+    two = got["two"]
+    halves = re.findall(r'<section class="cast2.*?</section>', two, re.S)
+    check(len(halves) == 2, f"{len(halves)} casts on the card", m)
+    if len(halves) == 2:
+        for half, four, title, line, button, code in (
+                (halves[0], CAST, "The Host’s first choice", "The strongest match for your question.",
+                 "Ask these four", "first"),
+                (halves[1], others, "The alternates", "The Host’s next best four.", "Ask the alternates", "alternates")):
+            check(re.findall(r"\[(\w+)\]", half) == four, f"{title}: {re.findall(r'.(.w+).', half)[:4]}", m)
+            names = [plain_text(x) for x in re.findall(r"<b>(.*?)</b><span class=\"small\">.*?</span>", half)]
+            check(names == [veneer.short(f, NAMES[f]) for f in four], f"{title}: {names}", m)
+            check(all(veneer.HANDLES[f] in half for f in four) and title in half and line in half, f"{title}: words", m)
+            check(re.findall(r'data-reply="(\w+)">([^<]*)<', half) == [(code, button)], f"{title}: its button", m)
+    check("Yes, go ahead" not in two and 'id="notquite"' in two and "the canonical question" not in two, "its line", m)
+    one = got["one"]
+    check('data-reply="accept">Yes, go ahead<' in one and "cast2" not in one and one.count("<span>[") == 4
+          and "The Host chooses who speaks and how." in one, "the card with one cast changed", m)
+    for k, asked in (("first", 0), ("alternates", 1)):
+        halves = re.findall(r'<section class="cast2.*?</section>', got[k], re.S)
+        check([("These four were asked." in x, "Not asked." in x, 'cast2 asked"' in x) for x in halves]
+              == [(n == asked, n != asked, n == asked) for n in (0, 1)], f"{k}: which was asked", m)
+        check("<button class" not in "".join(halves), f"{k}: a button on a finished run", m)
+        tab = got[f"{k}/tab"]
+        check(all(f"why {f}" in plain_text(tab) or f in tab for f in (*CAST, *others))
+              and tab.count(". Asked</h3>") == 1, f"{k}: the Cast tab", m)
+    check("cast2" not in got["before"] and "Cast: " in got["before"] and "The alternates" not in got["before/tab"],
+          "a run from before reads otherwise", m)
+    source = PAGE.read_text(encoding="utf-8")
+    check("how === 'first' || how === 'alternates' ? {accept: true, cast: how}" in source, "what a button sends", m)
+    return None
+
+
 def case_77(m):
     whole, question = choosing(), choosing(ask=True)
     question.emit("awaiting_user", "system", {"kind": "view", "timeout_s": 900, "asked": {"question": "v"}})
@@ -2919,11 +2998,12 @@ def case_77(m):
     failed = choosing()
     failed.events = failed.events[:next(n for n, e in enumerate(failed.events, 1) if e["type"] == "host_cast")]
     failed.end("run_failed", error="x")
+    second, _ = two_casts()
     late = choosing().four()
     alone = choosing()  # the Host alone: complete the moment the four are known
     alone.emit("detective_skipped", "detective", {"reason": "host-only"})
     alone.end()
-    code = f"const ALL={json.dumps({'whole': views(whole), 'refused': views(refused), 'others': others, 'question': views(question), 'failed': views(failed), 'late': views(late), 'alone': views(alone), 'four': CAST})};" + """
+    code = f"const ALL={json.dumps({'whole': views(whole), 'refused': views(refused), 'others': others, 'question': views(question), 'failed': views(failed), 'second': views(second), 'late': views(late), 'alone': views(alone), 'four': CAST})};" + """
 const OUT={};let calling=null,hold=null,at_=0,queue=[],steps=[],k=0,room=null,screen='run',tab=null,shown=null,playing=false;
 let seen=[],signs=[],chatted='',focused=0,inview=0,away=false;const ROSTER=[{figure_id:'x'}],innerWidth=1280;
 const setTimeout=(f,ms)=>{const t={f,at:at_+ms};queue.push(t);return t},clearTimeout=t=>{queue=queue.filter(x=>x!==t)};
@@ -2946,6 +3026,8 @@ const toCard=()=>ALL.question.slice(0,card1+1).forEach(feed),yes=()=>{feed(ALL.q
 const called=()=>seen.map(x=>x[1]).filter(x=>ALL.four.includes(x)||ALL.others.includes(x));
 // the Host's card is there and nobody has said yes: nobody is called, and the card is not held
 begin('y');toCard();OUT.card=signs.at(-1);pass(9000);OUT.unsaid=[called(),signs.at(-1)];yes();ALL.question.slice(card1+2,asking).forEach(feed);pass(9000);OUT.said=called();
+OUT.lit=begin('s')||ALL.second.slice(0,ALL.second.findIndex(v=>v.host)).map(v=>{feed(v);const w=work();return w?.four??[]}).flat();
+ALL.second.slice(ALL.second.findIndex(v=>v.host)).forEach(feed);pass(5000);OUT.secondcalled=called();pass(2000);OUT.secondwall=work()?.four;
 begin('n');ALL.refused.forEach(feed);pass(9000);OUT.refused=called();
 // a run with no question, watched throughout; then opened again, then seen again as it goes on
 begin('a');ALL.whole.forEach(feed);pass(20000);OUT.whole=seen;seen=[];feed(ALL.whole.at(-1));pass(9000);OUT.again=seen;
@@ -3007,6 +3089,9 @@ seen=[];at_=0;let went=null;call(V.cast,()=>{went=at_});pass(20000);OUT.played=[
           f"before the yes: {got['card']} {got['unsaid']}", m)
     check(got["said"] == CAST, f"after it: {got['said']}", m)
     check(got["refused"] == CAST, f"after Not quite: {got['refused']}", m)
+    check(got["lit"] == [], f"lit before the choice: {got['lit']}", m)
+    check(got["secondcalled"] == others == got["secondwall"],
+          f"the alternates asked: {got['secondcalled']} called, {got['secondwall']} on the wall", m)
     check([x for x in got["question"][0] if x[1] in CAST or x[0]] == [*four, [6000, None]]
           and got["question"][1:] == [[6000, *yes], 1],
           f"the question after the fourth: {got['question']}", m)
@@ -3178,6 +3263,7 @@ CASES = [
     ("75 casting from the score that stands, and its lines", case_75),
     ("76 the four steps, the count and the wall", case_76),
     ("77 the call: once, in order, and then the question", case_77),
+    ("78 the two casts", case_78),
 ]
 
 

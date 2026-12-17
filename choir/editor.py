@@ -59,6 +59,7 @@ from choir.ring_turn import load_stored_turn
 from core.config import RoleConfig, role_config
 from core.llm import BudgetExhausted, call_model
 from core.trace import RunTrace
+from host.records import seated
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "prompts" / "editor_hub.md"
@@ -547,6 +548,13 @@ def facts_block(choir_input) -> dict[str, Any] | None:
                 "fact_ids": list(appended.fact_ids)}}
 
 
+def seats_rejected(record) -> list[str]:
+    """Who of those who sit the gate would have rejected: would_reject is about the Host's first four,
+    which need not be the four asked (P10-J)."""
+    seats = seated(record)
+    return [fid for fid in record.cast.would_reject if fid in seats]
+
+
 def _host_block(record, cast: list[str]) -> dict[str, Any]:
     """The Host's classification, scoring and per-figure assessment, as both Editors receive it."""
     cast_record = record.cast
@@ -882,7 +890,7 @@ async def run_editor(trace: RunTrace, choir_input, record, choir_result, names: 
     trace.emit("editor_input", ROLE, {"file": input_file, "sha256": input_sha})
     # Exactly what was written is what is sent: read back, never rebuilt.
     sent = (trace.dir / input_file).read_text(encoding="utf-8")
-    return await call_editor(trace, sent, input_sha, baseline, list(record.cast.would_reject),
+    return await call_editor(trace, sent, input_sha, baseline, seats_rejected(record),
                              degraded, _fact_ids(choir_input), detail=detail)
 
 
@@ -897,7 +905,7 @@ async def run_ring_editor(trace: RunTrace, choir_input, record, ring_result,
     sent = (trace.dir / input_file).read_text(encoding="utf-8")  # read back, never rebuilt
     return await call_ring_editor(trace, sent, input_sha,
                                   ring_check_facts(ring, _fact_ids(choir_input)),
-                                  list(record.cast.would_reject), detail=detail)
+                                  seats_rejected(record), detail=detail)
 
 
 def _fact_ids(choir_input) -> list[str]:

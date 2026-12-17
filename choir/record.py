@@ -9,7 +9,8 @@ Nothing is paraphrased, summarised or joined, and a field that is missing stays 
     host      the question as asked; each pause (a clarification, the correction, and the view,
               as "answered" or "skipped" only: K8 keeps its text in events.jsonl); triage; the
               canonical question; each dimension's points and rationale; the total and the rule;
-              every candidate's assessment, the selection and would_reject
+              every candidate's assessment, the selection and would_reject; the alternates and which
+              of the two fours was asked (P10-J)
     choir     per round (hub-and-spoke: one group, no rounds), one turn per seat: what the
               figure said, field by field; each declared object with its registry outcome (the
               notice that names it, or "registered"); its citations, each with the passage text
@@ -94,6 +95,9 @@ def host_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
         "panel": {k: out.get(k) for k in ("panel_diversity", "panel_redundancy", "panel_tension")
                   if k in out},
         "would_reject": cast.get("would_reject"),
+        # P10-J: the second four, why one could not be offered, and which four sat
+        "alternates": cast.get("alternates") or [], "alternates_fault": cast.get("alternates_fault"),
+        "cast_asked": rec.get("cast_asked"),
     }
 
 

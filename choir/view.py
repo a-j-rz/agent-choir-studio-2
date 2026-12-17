@@ -45,6 +45,7 @@ from choir.ring import anchor_valid, normalise, said_fields
 from choir.ring_turn import load_stored_turn
 from choir.veneer import script
 from core.config import LUNA, PRICES, SOL, TERRA
+from host.records import seated
 
 ROSTER = Path(__file__).resolve().parent.parent / "host" / "roster.json"
 
@@ -55,6 +56,7 @@ EDITOR_STATES = ("waiting", "working", "answered", "invalid")
 PAUSE_ANSWERS = ("answered", "skipped", "accepted")
 CAST_STATES = ("searching", "assessing", "done")
 RETRY_KINDS = ("busy", "no_answer")  # what a seat waiting to try again met
+ASKED = ("first", "alternates")  # which of the Host's two fours sits
 DIMENSIONS = ("value_conflict", "interpretive_ambiguity", "cross_domain_interaction",
               "challenge_value", "consequence_stakes")
 # An event that is itself a stop, under its own type.
@@ -80,7 +82,7 @@ FIELDS = ("position", "reasoning", "extrapolation", "insufficiency.looked_for",
           "insufficiency.not_found", "citations", "answer", "question", "challenges")
 CODES = frozenset(("running", *STATUS.values(), *FIGURE_STATES, *ORACLE_OUTCOMES, *EDITOR_STATES,
                    *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS, *FIELDS, *NOW, *RESEARCH_STAGES,
-                   *CALLERS, *RETRY_KINDS, *CAST_STATES))
+                   *CALLERS, *RETRY_KINDS, *CAST_STATES, *ASKED))
 
 OPENING_TOOLS = ("open_passage", "open_context")
 SAID = ("contribution", "ring_turn")
@@ -208,11 +210,9 @@ def _unbound_round(topology) -> int | None:
 
 
 def _selected(events) -> list[str]:
-    """The cast in seat order of round 1; without a Host, the figures in the order bound."""
-    record = _last(events, "host_decision_record") or {}
-    selected = ((record.get("cast") or {}).get("output") or {}).get("selected")
-    if selected:
-        return list(selected)
+    """Who sits, in seat order of round 1 (host.records.seated); without a Host, the figures in the order bound."""
+    if seats := seated(_last(events, "host_decision_record")):
+        return seats
     return list(dict.fromkeys(fid for e, fid in _with_figure(events)
                               if e["type"] == "figure_bound"))
 
@@ -258,6 +258,10 @@ def _host(events, names) -> dict[str, Any] | None:
                         "rationale": unit[d].get("rationale")} for d in DIMENSIONS if unit.get(d)],
         "chosen": [{"figure_id": f, "name": names.get(f, f), "reason": fit.get(f)}
                    for f in out.get("selected") or []],
+        # P10-J: the Host's second four, where it named one to offer, and which of the two was asked
+        "alternates": [{"figure_id": f, "name": names.get(f, f), "reason": fit.get(f)}
+                       for f in (record.get("cast") or {}).get("alternates") or []],
+        "cast_asked": record.get("cast_asked"),
         "near_misses": [{"figure_id": n["figure_id"], "name": names.get(n["figure_id"],
                                                                         n["figure_id"]),
                          "reason": n.get("reason")} for n in out.get("near_misses") or []],
@@ -407,7 +411,8 @@ def _pauses(events, names) -> list[dict[str, Any]]:
         proposal = None if kind != "correction" else {
             "canonical_question": asked.get("canonical_question"),
             "answer_criterion": asked.get("answer_criterion"), "topology": asked.get("topology"),
-            "cast": [{"figure_id": f, "name": names.get(f, f)} for f in asked.get("cast") or []]}
+            **{four: [{"figure_id": f, "name": names.get(f, f)} for f in asked.get(four) or []]
+               for four in ("cast", "alternates")}}
         out.append({"kind": kind, "asked": asked.get("question") or asked.get("canonical_question"),
                     "proposal": proposal, "open": reply is None and not ended,
                     "asked_at": e["ts"], "timeout_s": e["payload"].get("timeout_s"),

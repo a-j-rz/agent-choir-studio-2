@@ -74,16 +74,23 @@ def open_runs() -> dict[str, str | None]:
     return {run_id: (run.slot.kind if run.slot else None) for run_id, run in _RUNS.items()}
 
 
-def check_answer(kind: str, answer: Any) -> None:
-    """Raises ValueError unless `answer` has the shape `kind` needs."""
+ACCEPTS = ({"accept": True}, {"accept": True, "cast": "first"}, {"accept": True, "cast": "alternates"})
+
+
+def check_answer(kind: str, answer: Any, asked: dict[str, Any] | None = None) -> None:
+    """Raises ValueError unless `answer` has the shape `kind` needs. `asked`: what was asked, since the
+    alternates can be accepted only where some were offered (P10-J)."""
     if kind == "clarify":
         if not isinstance(answer, str) or not answer.strip():
             raise ValueError("a clarify answer is non-empty text")
     elif kind == "correction":
-        if answer != {"accept": True} and not (
+        if answer not in ACCEPTS and not (
                 isinstance(answer, dict) and set(answer) == {"correction"}
                 and isinstance(answer["correction"], str) and answer["correction"].strip()):
-            raise ValueError('a correction answer is {"accept": true} or {"correction": "<text>"}')
+            raise ValueError('a correction answer is {"accept": true}, with "cast": "first" or '
+                             '"alternates" if you like, or {"correction": "<text>"}')
+        if answer.get("cast") == "alternates" and not (asked or {}).get("alternates"):
+            raise ValueError("there are no alternates to ask")
     elif kind == "view":
         if not isinstance(answer, str):
             raise ValueError("a view answer is text, empty to skip")
@@ -107,7 +114,7 @@ def respond(run_id: str, kind: str, answer: Any, via: Via) -> None:
             raise PauseConflict(f"run {run_id} is waiting for {slot.kind!r}, not {kind!r}")
         if slot.answered:
             raise PauseConflict(f"run {run_id}'s {kind!r} was already answered")
-        check_answer(kind, answer)
+        check_answer(kind, answer, slot.asked)
         slot.answered = True
 
     def resolve():

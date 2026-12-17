@@ -1750,8 +1750,9 @@ PROMPTS_7B2 = {
     "editor_ring.md": "20953cbe8bb1af5047d7c6fe864b4a53629759f91067303b97a53a47130959a9",
     "detective.md": "747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c",
     "host_intervention.md": "ced3812d8d0dbbb6b9b091616057d9af7b19a6d8cfe27e14a01185e0920198ae",
-    # Phase 9 step 4 (J6 amended): corpus suitability judged with one search's passages
-    "host_cast.md": "2562d255ca7700476e544614dcf53a6b90cac62a633a25f1b5ec91fef9471f10",
+    # Phase 9 step 4 (J6 amended): corpus suitability judged with one search's passages. P10-J: section 5,
+    # a second four; was 2562d255ca7700476e544614dcf53a6b90cac62a633a25f1b5ec91fef9471f10.
+    "host_cast.md": "1f7d4c63a938fefd3c3935dd3898e442c1a7b5c40f9b755b796ed385ea4ead69",
     # P10-J: the date, and newer evidence where the answer could have changed. Adopted only if its live test
     # passes (scripts.researcher_test); at f23351b it was
     # dfa23ffe8b2b4407a415c74bc6b986602073d6bf7b94ea068f5be81e94c065c6.

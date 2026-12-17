@@ -10,9 +10,9 @@ the trace and the user only.
 
 import copy
 import hashlib
-from typing import Literal
+from typing import Annotated, Any, ClassVar, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, BeforeValidator, ConfigDict, model_serializer
 
 Outcome = Literal["answer_directly", "clarify", "reframe_or_reject", "proceed"]
 
@@ -263,8 +263,30 @@ class NearMiss(BaseModel):
     reason: str
 
 
-class CastOutput(BaseModel):
-    """Field order is generation order: every candidate is assessed before any is selected."""
+def _as_texts(value: Any) -> Any:
+    """Whatever stands where the second four should: a list of texts, for code to check (P10-J). A
+    fault there is recorded and never ends a run, so it must not fail the whole reply."""
+    return [x if isinstance(x, str) else repr(x)
+            for x in (value if isinstance(value, list) else [value])]
+
+
+class _LaterFields(BaseModel):
+    """A record read back from before a field was added says so: the fields named in LATER are left
+    out of its dump when it did not have them, so it is written as it was read, byte for byte."""
+
+    LATER: ClassVar[tuple[str, ...]] = ()
+
+    @model_serializer(mode="wrap")
+    def _as_it_was(self, handler):
+        out = handler(self)
+        return {k: v for k, v in out.items() if k not in self.LATER or k in self.model_fields_set}
+
+
+class CastOutput(_LaterFields):
+    """Field order is generation order: every candidate is assessed before any is selected, and
+    everything about the first four is written before the second (`alternates`, P10-J)."""
+
+    LATER: ClassVar[tuple[str, ...]] = ("alternates",)
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -275,6 +297,8 @@ class CastOutput(BaseModel):
     panel_redundancy: str
     panel_tension: str
     near_misses: list[NearMiss]
+    # P10-J: the Host's second four, as it wrote them; CastRecord.alternates holds the four to offer.
+    alternates: Annotated[list[str], BeforeValidator(_as_texts)] = []
 
 
 def _judged_schema(ratings: list[str]) -> dict:
@@ -321,9 +345,10 @@ CAST_TEXT_FORMAT = {
                     "additionalProperties": False,
                 },
             },
+            "alternates": {"type": "array", "items": {"type": "string"}},
         },
         "required": ["candidate_assessments", "selected", "panel_diversity", "panel_redundancy",
-                     "panel_tension", "near_misses"],
+                     "panel_tension", "near_misses", "alternates"],
         "additionalProperties": False,
     },
 }
@@ -343,12 +368,13 @@ _near = _cast["properties"]["near_misses"]["items"]
 assert list(_near["properties"]) == _near["required"] == list(NearMiss.model_fields)
 
 
-def cast_text_format(figure_ids: list[str]) -> dict:
-    """CAST_TEXT_FORMAT with every figure id (assessed, selected, near miss) an enum of the
+def cast_text_format(figure_ids: list[str], second_four: bool = True) -> dict:
+    """CAST_TEXT_FORMAT with every figure id (assessed, selected, near miss, alternate) an enum of the
     roster's ids, so a strict-schema call cannot name a figure the roster lacks. Built per call
     from the roster, so it still needs no edit when the roster changes. Phase 9 step 4: a live
     cast selected "shakespeare" for william_shakespeare (20261208T110655Z-7666); code's id check
-    stays as a second guard. Never repairs an id (H4)."""
+    stays as a second guard. Never repairs an id (H4). second_four False: the format as it was before
+    P10-J, for the prompt that asks for one four (scripts.cast_replay)."""
     if not figure_ids or len(set(figure_ids)) != len(figure_ids):
         raise ValueError(f"cast_text_format needs distinct figure ids, got {figure_ids}")
     fmt = copy.deepcopy(CAST_TEXT_FORMAT)
@@ -357,11 +383,18 @@ def cast_text_format(figure_ids: list[str]) -> dict:
     props["candidate_assessments"]["items"]["properties"]["figure_id"] = dict(ids)
     props["selected"]["items"] = dict(ids)
     props["near_misses"]["items"]["properties"]["figure_id"] = dict(ids)
+    props["alternates"]["items"] = dict(ids)
+    if not second_four:
+        del props["alternates"]
+        fmt["schema"]["required"].remove("alternates")
     return fmt
 
 
-class CastRecord(BaseModel):
-    """Call 3's output plus what code derives from it. Trace and user only; never the Choir."""
+class CastRecord(_LaterFields):
+    """Call 3's output plus what code derives from it. Trace and user only; never the Choir. Everything
+    about how well the Host chose is about its first four, whichever four were asked (P10-J)."""
+
+    LATER: ClassVar[tuple[str, ...]] = ("alternates", "alternates_fault")
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -377,6 +410,10 @@ class CastRecord(BaseModel):
     # (The default is for records stored before 9S, which pack_cite_probe case 12 and
     # intervention_probe case 10 re-validate from traces.)
     no_viable_panel: bool = False
+    # P10-J: the second four to offer the asker, or empty; and which rule broke if the Host wrote one
+    # that cannot be offered (host.cast.check_alternates). Neither is in a record from before.
+    alternates: list[str] = []
+    alternates_fault: str | None = None
 
 
 class FactPackForChoir(BaseModel):
@@ -470,12 +507,15 @@ class ResearchSummary(BaseModel):
     gaps_by_status: dict[str, int]
 
 
-class HostDecisionRecord(BaseModel):
+class HostDecisionRecord(_LaterFields):
     """What the Host decided and on what input. Trace and user only; never reaches the Choir.
 
     2: classification and scoring (4b). 3: cast (4c). 4: clarification (5e). 5: the Researcher,
-    the provisional scoring and the score change (7b.1).
+    the provisional scoring and the score change (7b.1). cast_asked (P10-J) is in every record since,
+    and absent from those before.
     """
+
+    LATER: ClassVar[tuple[str, ...]] = ("cast_asked",)
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -492,3 +532,16 @@ class HostDecisionRecord(BaseModel):
     score_change: ScoreChange | None  # provisional → final, when the Researcher ran
     cast: CastRecord | None  # call 3; None unless scored
     clarification: Clarification | None  # what the asker added in the run (5e); None if nothing
+    cast_asked: Literal["first", "alternates"] | None = None  # P10-J: which four sit; None: no cast
+
+
+def seated(record: HostDecisionRecord | dict[str, Any] | None) -> list[str]:
+    """Who sits in this run, in seat order: the Host's first four, or its alternates where the asker
+    chose them (P10-J). The one place that says so: whatever concerns who speaks reads it here, and
+    whatever concerns how well the Host chose reads `selected`. From a record or a saved one's payload;
+    empty where there is no cast."""
+    data = record.model_dump() if isinstance(record, HostDecisionRecord) else record or {}
+    cast = data.get("cast") or {}
+    if data.get("cast_asked") == "alternates":
+        return list(cast["alternates"])
+    return list((cast.get("output") or {}).get("selected") or [])

@@ -192,9 +192,8 @@ def ring_svg(cluster, said: dict[str, str]) -> str:
                     f'<circle class="zone" cx="100" cy="100" r="{r}" stroke-width="{STROKE}" '
                     f'stroke="{HEX[name][0]}" stroke-dasharray="{_f((b - a) * c)} {_f(c)}" '
                     f'stroke-dashoffset="{_f(-a * c)}" transform="rotate(-90 100 100)"/>')
-        share = m.get("stood_share", m["share"])  # steering: the score that stood, not the provisional one
-        if share:
-            offset = c * (1 - share)
+        if m["share"]:
+            offset = c * (1 - m["share"])
             parts.append(
                 f'<circle class="arc" cx="100" cy="100" r="{r}" stroke-width="{STROKE}" '
                 f'stroke="url(#g-{colour(m)})" style="--c:{_f(c)};--o:{_f(offset)}" '
@@ -253,6 +252,11 @@ def part_html(p, heading: bool = True) -> str:
     if p["kind"] == "passages":
         return head + "".join(f'<div class="pass" tabindex="0">{e(x["text"])}</div>'
                               f'<p class="src">{e(x["locator"])}</p>' for x in p["passages"])
+    if p["kind"] == "groups":  # several figures' passages: each one's under its name, folded
+        return head + "".join(
+            f"<details><summary>{e(g['title'])}</summary>"
+            + part_html({"title": None, "kind": "passages", "passages": g["passages"]}, False) + "</details>"
+            for g in p["groups"])
     shown = {"quote": '<p class="quote">“{}”</p>', "quotes": "<p>“{}”</p>"}.get(p["kind"], "<p>{}</p>")
     return head + "".join(shown.format(e(x)) for x in p["lines"])
 
@@ -393,6 +397,10 @@ def host_html(h) -> str:
     cands = "".join(f"<h4>Candidate: {e(c.get('figure_id'))}</h4>{kv(c)}"
                     for c in (h["candidates"] or []))
     cast = (dl([("Selected", h["selected"]), ("would_reject", h["would_reject"])]
+               + ([("Alternates", h["alternates"])] if h["alternates"] else [])
+               + ([("No alternates offered", h["alternates_fault"])] if h["alternates_fault"] else [])
+               + ([("Asked", "the alternates" if h["cast_asked"] == "alternates" else "the first choice")]
+                  if h["alternates"] else [])
                + [(k, v) for k, v in h["panel"].items()]) + cands) if h["candidates"] else ""
     return (f'<section class="rec-host"><h3>The Host</h3>{dl(rows)}{score}'
             + (f"<h4>The cast</h4>{cast}" if cast else "") + "</section>")

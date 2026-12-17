@@ -37,7 +37,8 @@ never retried, whatever happens.
 
 A live run is interactive (5e; Decisions K8): when it pauses (a clarifying question, the
 correction boundary, "Before we go on, what do you think?") the question is shown here and the
-answer typed here. At the boundary, Enter accepts and text is a correction; for the view, Enter
+answer typed here. At the boundary, Enter accepts the Host's first four, 2 its second where it named
+one (P10-J), and any other text is a correction; for the view, Enter
 skips. --auto runs unattended: the boundary is recorded auto_accepted, a clarify ends the run.
 """
 
@@ -58,7 +59,7 @@ from core.runner import relay
 from core.trace import TRACES_DIR
 from host.cast import SEARCH_PASSAGES, load_roster, roster_input
 from host.cast import _search_all as cast_search_all
-from host.records import cast_text_format
+from host.records import cast_text_format, seated
 from retrieval import hybrid, vectors
 from retrieval.tools import my_works
 
@@ -182,8 +183,12 @@ def show(asked: dict, kind: str) -> str:
                   f"  question   {asked['canonical_question']}",
                   f"  answered   {asked['answer_criterion']}",
                   f"  topology   {asked['topology']} · {asked['rule']}",
-                  f"  cast       {', '.join(asked['cast'])}", "",
-                  "Enter accepts; or type a correction, then Enter."]
+                  f"  cast       {', '.join(asked['cast'])}"]
+        if asked.get("alternates"):  # P10-J: the Host's second four
+            lines += [f"  2          {', '.join(asked['alternates'])}", "",
+                      "Enter asks the first four; 2 asks the second; or type a correction, then Enter."]
+        else:
+            lines += ["", "Enter accepts; or type a correction, then Enter."]
         prompt = "accept or correct> "
     else:
         lines += [asked["question"], "(recorded in the trace only; no figure reads it. Enter skips.)"]
@@ -207,6 +212,8 @@ async def read_answer(kind: str, asked: dict) -> object:
             return text
         elif not text:
             return {"accept": True}
+        elif text == "2" and asked.get("alternates"):
+            return {"accept": True, "cast": "alternates"}
         else:
             print(f'  your correction: "{text}"')
             confirm = (await asyncio.to_thread(input, "Correct the question with this? [y/N] "))
@@ -331,7 +338,9 @@ async def live(question: str | None, interactive: bool = True, configure=None,
     scoring = (record or {}).get("scoring")
     print(f"topology     {scoring['topology']} · {scoring['rule']}" if scoring else "topology     -")
     cast = (record or {}).get("cast")
-    print(f"cast         {', '.join(cast['output']['selected'])}" if cast else "cast         -")
+    print(f"cast         {', '.join(seated(record))}"
+          + (" (the Host's alternates)" if record.get("cast_asked") == "alternates" else "")
+          if cast else "cast         -")
     if baseline:
         for figure_id, status in baseline["figures"].items():
             extra = f" ({failures[figure_id]})" if figure_id in failures else ""

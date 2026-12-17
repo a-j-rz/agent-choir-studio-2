@@ -1276,7 +1276,8 @@ Grouped by *why* each is out — the reason is what makes the exclusion stick.
 **Would contaminate the experiment's cleanliness:**
 - self-improving / compounding loop (named as a future build, deferred on purpose);
 - cross-run state of any kind (no memory, no cast/topology carryover);
-- user override of cast or topology (the Host's routing is the thing under study).
+- user override of topology, or of the cast beyond choosing between the Host's two fours (its routing is
+  the thing under study, and is judged on its first).
 
 **Would hide the mechanism being learned:**
 - agent frameworks (LangChain, OpenAI Agents SDK, CrewAI, …);

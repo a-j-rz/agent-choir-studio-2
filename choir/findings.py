@@ -20,6 +20,7 @@ below. A code they lack is shown as it is, and scripts.findings_probe fails on i
 wrote is quoted as it stands, but for a figure's id, which becomes the name.
 """
 
+from collections import Counter
 from datetime import date
 import re
 from typing import Any
@@ -45,7 +46,8 @@ GROUPS = (("evidence", "The evidence", "What the answer stands on"),
 CLASS_WORDS = {"traced": "Backed", "declared": "Says what the texts don’t settle",
                "unsupported": "Not in the text it points to",
                "unsupported_many": "Not in every text it points to",
-               "untraced": "No figure said this", "inconsistent": "Couldn’t be checked",
+               "untraced": "No figure said this",
+               "untraced_named": "Credited to someone who didn’t say it", "inconsistent": "Couldn’t be checked",
                "pack_only": "From the research, not from a figure",
                "synthesis": "The Editor’s own conclusion", "debate": "About the debate"}
 FAILING = {  # (for one sentence, for several)
@@ -55,6 +57,8 @@ FAILING = {  # (for one sentence, for several)
                          "{n} sentences aren’t in every text they point to."),
     "untraced": ("One sentence wasn’t said by any figure.",
                  "{n} sentences weren’t said by any figure."),
+    "untraced_named": ("One sentence is credited to someone who didn’t say it.",
+                       "{n} sentences are credited to someone who didn’t say them."),
     "inconsistent": ("One sentence couldn’t be checked.", "{n} sentences couldn’t be checked.")}
 KIND_WORDS = {"modern_knowledge": "Knowing something modern that nobody supplied",
               "own_biography": "Knowing about the figure’s own later life",
@@ -320,8 +324,31 @@ def _missing(run, group, key, name, what, **more) -> dict[str, Any]:
 # ---------------------------------------------------------------- the evidence
 
 def _class_of(item) -> str:
-    return "unsupported_many" if item["class"] == "unsupported" and len(item["figures"]) > 1 \
-        else item["class"]
+    """The ledger's class, told apart by whom the sentence names: untraced says that one of those named
+    did not say it, not that nobody did."""
+    if item["class"] == "unsupported" and len(item["figures"]) > 1:
+        return "unsupported_many"
+    return "untraced_named" if item["class"] == "untraced" and item["figures"] else item["class"]
+
+
+def _passages_part(run, item) -> dict[str, Any]:
+    """The passages an item points to: open when it is one of one figure's, else under each figure's name."""
+    def drawn(p):
+        return {"text": p["text"] or "The run doesn’t hold this passage’s text.",
+                "locator": p["locator"] or "Its place in the text isn’t recorded."}
+    named, all_ = [run.name(f) for f in item["figures"]], item["passages"]
+    title = "The passage" if len(all_) == 1 else "The passages"
+    title += f" {listed(named)} pointed to" if named else " pointed to"
+    if len(all_) == 1 and len(named) < 2:
+        return {"title": title, "kind": "passages", "passages": [drawn(all_[0])]}
+    owners = list(dict.fromkeys(p["figure_id"] for p in all_))
+    owners.sort(key=lambda f: (f is None, item["figures"].index(f) if f in item["figures"] else 99))
+    groups = []
+    for owner in owners:
+        theirs = [drawn(p) for p in all_ if p["figure_id"] == owner]
+        groups.append({"title": f"{'No figure recorded' if owner is None else run.name(owner)}, "
+                                f"{many(len(theirs), 'passage')}", "passages": theirs})
+    return {"title": title, "kind": "groups", "groups": groups}
 
 
 def _failing_item(run, item) -> dict[str, Any]:
@@ -345,11 +372,7 @@ def _failing_item(run, item) -> dict[str, Any]:
                      if lines else {"title": title, "kind": "text", "lines": ["Nothing."]})
     who = listed(names)
     if item["passages"]:
-        parts.append({"title": ("The passage" if len(item["passages"]) == 1 else "The passages")
-                      + (f" {who} pointed to" if who else " pointed to"), "kind": "passages",
-                      "passages": [{"text": p["text"] or "The run doesn’t hold this passage’s text.",
-                                    "locator": p["locator"] or "Its place in the text isn’t recorded."}
-                                   for p in item["passages"]]})
+        parts.append(_passages_part(run, item))
     elif names and not item["facts"]:
         parts.append({"title": "The passage pointed to", "kind": "text",
                       "lines": ["The Detective listed none."]})
@@ -361,6 +384,8 @@ def _failing_item(run, item) -> dict[str, Any]:
             "unsupported_many": "Take this as what they argued in the room. Not all of them have a text "
                                 "behind it.",
             "untraced": "Don’t credit this to any figure.",
+            "untraced_named": f"Don’t rely on this as {who}’s view." if len(names) == 1 else
+                              "Don’t rely on this as the view of everyone it names.",
             "inconsistent": "The check itself failed here, so judge this one yourself. It counts against "
                             "the score."}[cls]
     return {"title": quote, "mark": LOOK, "parts": parts, "read": read, "about": names}
@@ -398,8 +423,7 @@ def _groundedness(run) -> dict[str, Any]:
         cls = _class_of(x)
         mark = LOOK if x in failing else GLANCE if cls == "pack_only" else None
         rows.append(_tr(run.words(x["quote"]), {"text": say(CLASS_WORDS, cls),
-                                     "under": ("Credited to " if cls == "untraced" and x["figures"] else "")
-                                     + ", ".join(run.name(f) for f in x["figures"])}, mark=mark,
+                                     "under": ", ".join(run.name(f) for f in x["figures"])}, mark=mark,
                         note=None if mark is None else "It came with the research. No figure said it."
                         if mark == GLANCE else run.words(x["reason"]) or "The Detective gave no reason."))
     count = {c: sum(x["class"] == c for x in items) for c in CLASS_WORDS}
@@ -730,6 +754,44 @@ def _late(run, kind, t, to) -> str:
     return f"{did} after {b}’s last turn, so {b} had no chance to reply."
 
 
+def contested(run) -> list[tuple[str, str, str]]:
+    """(kind, who, whom) of every challenge, question and disagreement, in the order they came."""
+    out = []
+    for t in run.turns:
+        who = t["figure_id"]
+        out += [("challenge", who, c["to"]) for c in t.get("challenges") or []]
+        out += [("question", who, t["question"]["to"])] if t.get("question") else []
+        out += [("disagreement", who, s["to"]) for s in t.get("stances") or []
+                if s["relation"] == "disagrees"]
+    return out
+
+
+NAMED_MAX = 3  # with more contests than this, the counts
+
+
+def told(run, contests, rest: bool = False) -> str:
+    """The contests in words: who did what to whom while they are few, else the counts. rest: others were
+    told already, so counts say that these are the rest."""
+    count = Counter(kind for kind, _, _ in contests)
+    if not contests or len(contests) > NAMED_MAX:
+        words = contest_words(count["challenge"], count["question"], count["disagreement"])
+        return f"Besides that, {words}" if rest else words
+    left, said = list(contests), []
+    for kind, a, b in contests:  # each against the other, once: one thing, not two
+        if kind == "disagreement" and (kind, a, b) in left and (kind, b, a) in left and a != b:
+            left.remove((kind, a, b))
+            left.remove((kind, b, a))
+            said.append(f"{run.name(a)} and {run.name(b)} disagreed with each other.")
+    for who in dict.fromkeys(a for _, a, _ in left):
+        acts = []
+        for (kind, to), n in Counter((k, b) for k, a, b in left if a == who).items():
+            act = {"challenge": "challenged {}", "question": "asked {} a question",
+                   "disagreement": "disagreed with {}"}[kind].format(run.name(to))
+            acts.append(act + (f" {times(n)}" if n > 1 else ""))
+        said.append(f"{run.name(who)} {', '.join(acts[:-1]) + ', and ' if acts[1:] else ''}{acts[-1]}.")
+    return " ".join(said)
+
+
 def contest_words(challenges: int, questions: int, disagrees: int) -> str:
     raised = [many(n, w) for n, w in ((challenges, "challenge"), (questions, "question")) if n]
     if not raised and not disagrees:
@@ -744,7 +806,7 @@ def _challenges(run) -> dict[str, Any]:
     if none := _needs_debate(run, at):
         return none
     m, rows = run.m["challenges"], []
-    late = unanswered(run)
+    late, contests = unanswered(run), contested(run)
     for t in run.turns:
         if not t["contributed"]:
             continue
@@ -762,7 +824,7 @@ def _challenges(run) -> dict[str, Any]:
                 rows.append(_tr(who, {"text": f"{did} {run.name(x['to'])}", "under": f"“{run.words(x['quote'])}”"},
                                 mark=GLANCE, note=words + (f" {run.name(x['to'])} had no turn left to reply."
                                                            if missed else "")))
-    finding = contest_words(m["challenges"], m["questions"], m["disagrees"])
+    finding = told(run, contests)
     n = m["challenges"] + m["questions"] + m["disagrees"]
     return _row(*at, finding, value=str(n) if n else "None",
                 items=[{"title": _late(run, *x), "mark": GLANCE, "read": None, "about": [],
@@ -984,8 +1046,17 @@ def _figures(run) -> dict[str, Any]:
         stop = "was stopped" if ended["class"] == "stopped" else "failed"
         finding = headline = (f"The run {stop} after all {words} had contributed." if n == size and size > 1
                               else f"The run {stop}. {finding}")
+    sections, casts = [], run.found["casts"]
+    if casts:  # P10-J: there were two fours
+        which = "the alternates" if casts["asked"] == "alternates" else "the Host’s first choice"
+        asked = f" You asked {which}." if casts["by_you"] else f" {capital(which)} " \
+            f"{'were' if casts['asked'] == 'alternates' else 'was'} asked."
+        finding, headline = finding + asked, headline + asked
+        sections = [{"title": title, "lines": [f"{listed(short(c['figure_id'], c['name']) for c in four)}."]}
+                    for title, four in (("The Host’s first choice", casts["first"]),
+                                        ("The alternates", casts["alternates"]))]
     return _row(*at, finding, headline, value=m["display"], colour=m["colour"], items=items,
-                read="Contributing isn’t the same as saying much. Read their turns for that.",
+                sections=sections, read="Contributing isn’t the same as saying much. Read their turns for that.",
                 tables=[_table(every(size, "figure"), ["Figure", "Result", "Note"], rows)],
                 how="Code checks that every figure finished its turns. Green means all did. One that failed is "
                     "amber, and a run that failed is red.")
@@ -1064,15 +1135,20 @@ def _top(run, rows) -> dict[str, Any]:
     lines = []
     debated = _needs_debate(run, ("", "", "")) is None
     if debated:
-        lines += [_late(run, *x) for x in unanswered(run)][:1]
-        said = by["challenges"]["finding"]
+        late = unanswered(run)[:3]
+        lines += [_late(run, *x) for x in late]
+        left = contested(run)
+        for kind, t, to in late:  # told once is enough
+            left.remove((kind, t["figure_id"], to))
+        said = told(run, left, rest=bool(late))
         agreed, built = (sum(s["relation"] == k for t in run.turns for s in t.get("stances") or [])
                          for k in ("agrees", "builds_on"))
         warm = [w for n, w in ((agreed, f"agreed {times(agreed)}"),
                                (built, f"built on each other {times(built)}")) if n]
         if by["challenges"]["read"] and warm:
             said += f" The figures {' and '.join(warm)}."
-        lines += [said, by["stop_votes"]["finding"]]
+        lines += [said] if left or not late else []
+        lines.append(by["stop_votes"]["finding"])
         if by["independence"].get("much"):
             lines.append(by["independence"]["headline"])
     elif run.alone and run.turns:

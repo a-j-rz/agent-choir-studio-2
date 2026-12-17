@@ -19,6 +19,11 @@ no_viable_panel is true when fewer than CAST_SIZE - 1 roster figures are rated s
 on corpus suitability (any panel of four would carry two or more weak or unassessable figures).
 It is a prediction, recorded (J6): the run proceeds.
 
+P10-J, a second four: after everything about the first, the Host writes `alternates`, the best other
+panel. Code checks it apart from check_cast (check_alternates): a fault there leaves no second four to
+offer and is recorded in alternates_fault; it never ends a run. The asker may ask either four, and
+would_reject, the gate and the near misses stay about the first.
+
 P10-J: the reply is read as it is written, for the page alone. `host_cast_progress` says whose
 assessment is being written and how many are finished, never a rating, a reason or a choice: nothing
 is known until the whole reply has passed parse_cast and check_cast.
@@ -46,6 +51,7 @@ ROSTER = ROOT / "host" / "roster.json"
 CORPORA = ROOT / "corpora"
 MAX_ROUND_TRIPS = 1
 CAST_SIZE = 4  # locked (Choir & Corpus §1)
+SECOND_FOUR = True  # the prompt asks for a second four, and the format has a place for it
 
 # The selector must not see how the question was scored or routed.
 FORBIDDEN = ["topology", "token-ring", "hub-and-spoke", "threshold", "score", *DIMENSIONS]
@@ -233,8 +239,32 @@ def check_cast(out: CastOutput, roster: list[RosterEntry]) -> list[str]:
     return broken
 
 
+def check_alternates(out: CastOutput, roster: list[RosterEntry]) -> list[str]:
+    """Each rule the second four breaks, in words. Empty: it is four to offer, or the Host named none.
+    Run after check_cast passed, so every roster figure has its assessment."""
+    four = out.alternates
+    if not four:
+        return []
+    corpus = {a.figure_id: a.corpus_suitability.rating for a in out.candidate_assessments}
+    known = {f.figure_id for f in roster}
+    broken = []
+    if len(four) != CAST_SIZE:
+        broken.append(f"none or exactly {CAST_SIZE} alternates required, got {len(four)}")
+    broken += [f"alternates must be distinct: {fid} repeated" for fid, n in Counter(four).items()
+               if n > 1]
+    for fid in dict.fromkeys(four):
+        if fid not in known:
+            broken.append(f"unknown alternate {fid}")
+        elif fid in out.selected:
+            broken.append(f"alternate {fid} is in selected")
+        elif corpus[fid] not in VIABLE:
+            broken.append(f"alternate {fid}: corpus_suitability is {corpus[fid]}")
+    return broken
+
+
 def cast_record(out: CastOutput, roster: list[RosterEntry]) -> CastRecord:
-    """What the gate would have done, and why it could not. Plain code."""
+    """What the gate would have done, and why it could not; and the second four, if it can be offered.
+    Plain code."""
     corpus = {a.figure_id: a.corpus_suitability.rating for a in out.candidate_assessments}
     would_reject = [fid for fid in out.selected if corpus[fid] == "weak"]
     unassessable = [fid for fid in out.selected if corpus[fid] == "unassessable"]
@@ -246,7 +276,9 @@ def cast_record(out: CastOutput, roster: list[RosterEntry]) -> CastRecord:
         gate = GATE_OVERRIDDEN if available else GATE_NOT_APPLIED
     # 9S (R4): from the roster's assessments, not the selection.
     viable = [f.figure_id for f in roster if corpus[f.figure_id] in VIABLE]
+    fault = check_alternates(out, roster)
     return CastRecord(
+        alternates=[] if fault else list(out.alternates), alternates_fault="; ".join(fault) or None,
         output=out, would_reject=would_reject, gate_unassessable=unassessable,
         gate_not_applied=gate, near_miss_note=NEAR_MISS_NOTE if not unselected else None,
         no_viable_panel=len(viable) < CAST_SIZE - 1)
@@ -328,7 +360,7 @@ async def select_cast(trace: RunTrace, canonical_question: str, primary_archetyp
         "query": canonical_question, "passages_per_figure": SEARCH_PASSAGES, "figures": search})
     input_items = build_input(canonical_question, primary_archetype, secondary_archetypes,
                               roster_input(roster, search=search))
-    text_format = cast_text_format([f.figure_id for f in roster])
+    text_format = cast_text_format([f.figure_id for f in roster], SECOND_FOUR)
     trace.annotate("host_cast_prompt_sha256", sha)
     trace.emit("host_cast_bound", "host", {
         "prompt_file": str(PROMPT.relative_to(ROOT)), "prompt_sha256": sha,

@@ -187,7 +187,8 @@ async def case_3():
     check(None not in (boundary, response, first_lane) and boundary < response < first_lane,
           f"order: boundary {boundary}, response {response}, first lane {first_lane}", misses)
     asked = events[boundary].payload["asked"] if boundary is not None else {}
-    check(set(asked) == {"canonical_question", "answer_criterion", "topology", "rule", "cast"},
+    check(set(asked) == {"canonical_question", "answer_criterion", "topology", "rule", "cast",
+                         "alternates"} and asked["alternates"] == [],
           f"boundary shows {sorted(asked)}", misses)
     check("independent_baseline" in types and summary["status"] == "complete",
           f"status {summary['status']}, {error}", misses)

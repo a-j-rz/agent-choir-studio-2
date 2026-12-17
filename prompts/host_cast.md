@@ -43,6 +43,10 @@ If the roster holds only four figures, all four are selected. Assess them honest
 Name one or two figures you did not select who came closest, each with the reason. If every figure
 on the roster was selected, leave this empty.
 
+## 5. A second four
+
+From the figures you did not select, choose four more: the best other panel for this question, by the same gate and the same standards as the first. It may include your near misses. Never move a figure out of your first choice to strengthen it. If fewer than four of the remaining figures have corpus suitability of `strong` or `adequate`, leave it empty.
+
 ## Every field is present
 
 Write every field the format requires.
