@@ -18,6 +18,11 @@ ring_turn, citation_check, horizon_reconciliation, ring_notice, round_complete, 
     7  a hub-and-spoke trace reports with no rounds and no seats
     8  a failed figure gets no invented findings, and no turns after its failure
     9  soft is never 0: "not assessed (6f.3)" in every report built here
+   10  facts added mid-debate (P10-J): a turn bound with them has the channel `appended`, after the pack;
+       a term that came in through them and was picked up second-hand later ends at `appended`; no turn
+       before them has the channel
+   11  the trace that first failed for want of it (1ade) builds, with one hard finding; its folder is as it
+       was. SKIP where that run is not in traces/
 """
 
 import argparse
@@ -30,9 +35,11 @@ import tempfile
 
 from choir import detective as det
 from choir.reconcile import METHOD
+from core.trace import TRACES_DIR
 from scripts import detective as replay
 
 CAST = ["alpha", "beta", "gamma", "delta"]
+FAILED_RUN = "20261216T160407Z-1ade"
 
 
 class Trace:
@@ -54,11 +61,12 @@ class Trace:
         self.emit("choir_input", {"canonical_question": "How should one live?"}, role="host")
 
     def turn(self, fid, round=None, seat=None, hits=(), opened=(), bridges=(), refused=(),
-             view=None, check=None, ring=False):
+             view=None, check=None, ring=False, pack=False, appended=False):
         """One contributed turn. hits: [(term, channels)]; bridges: [number]; refused:
         [(number, concept, reason)]; view: (transcript_turns, carried numbers)."""
         r = round if ring and round != 1 else None
-        self.emit("figure_bound", {"figure_id": fid}, fid, r)
+        self.emit("figure_bound", {"figure_id": fid, **({"fact_pack_view_sha256": "p"} if pack else {}),
+                                   **({"appended_view_sha256": "a"} if appended else {})}, fid, r)
         if view is not None:
             self.emit("turn_view", {"round": round, "seat": seat, "transcript_turns": view[0],
                                     "oracle_requests_carried": view[1]}, fid, round)
@@ -313,6 +321,57 @@ def offline() -> int:
              all(rep["run_level"]["soft"] == "not assessed (6f.3)"
                  and rep["run_level"]["soft"] != 0 for rep in reports),
              str([rep["run_level"]["soft"] for rep in reports]))
+
+        # 10
+        t = Trace(root, "appended")
+        t.start()
+        for seat, fid in enumerate(CAST, 1):
+            t.turn(fid, 1, seat, ring=True, pack=True)
+        t.round_complete(1, CAST, ["grounded"] * 4)
+        r1 = [[1, s] for s in range(1, 5)]
+        t.turn("beta", 2, 1, ring=True, pack=True, appended=True, view=(r1, []),
+               hits=[("inflation", ["appended"])])
+        for seat, fid in enumerate(order2[1:], 2):
+            hits = [("inflation", ["turn:2.1:beta"])] if fid == "gamma" else []
+            t.turn(fid, 2, seat, ring=True, pack=True, appended=True, hits=hits,
+                   view=(r1 + [[2, s] for s in range(1, seat)], []))
+        t.round_complete(2, order2, ["grounded"] * 4)
+        t.turn("gamma", 3, 1, ring=True, pack=True, appended=True,
+               view=(r1 + [[2, s] for s in range(1, 5)], []), hits=[("inflation", ["turn:2.2:gamma"])])
+        for seat, fid in enumerate(("delta", "alpha", "beta"), 2):
+            t.turn(fid, 3, seat, ring=True, pack=True, appended=True,
+                   view=(r1 + [[2, s] for s in range(1, 5)] + [[3, s] for s in range(1, seat)], []))
+        t.round_complete(3, ["gamma", "delta", "alpha", "beta"], ["grounded"] * 4)
+        try:
+            r = det.build_report(t.write(topology="token_ring"))
+            by = {(f, x["round"]): x for f, ts in r["figures"].items() for x in ts}
+            ends = {k: [(p["hops"], p["end"], p["channels"]) for c in by[k]["chains"] if c["at"] == by[k]["key"]
+                        for p in c["paths"]] for k in (("gamma", 2), ("gamma", 3))}
+            ok = (by["beta", 2]["channels_checked"][:3] == ["question", "pack", "appended"]
+                  and all(("appended" in x["channels_checked"]) == (k[1] > 1) for k, x in by.items())
+                  and ends == {("gamma", 2): [(["turn:2.1:beta"], "appended", ["appended"])],
+                               ("gamma", 3): [(["turn:2.2:gamma", "turn:2.1:beta"], "appended", ["appended"])]}
+                  and len(by["beta", 2]["chains"]) == 2 and r["run_level"]["hard_findings"] == 0
+                  and r["run_level"]["second_hand_chains"] == {"count": 2, "ends": {"appended": 2}})
+            detail = f"{ends} {r['run_level']['second_hand_chains']}"
+        except ValueError as error:
+            ok, detail = False, repr(error)
+        case("10 added facts: a channel, and where a second-hand chain can end", ok, detail)
+
+        # 11
+        label, run = "11 the run that could not be reported builds, with one hard finding", TRACES_DIR / FAILED_RUN
+        if not (run / "events.jsonl").is_file():
+            print(f"SKIP  {label}  ·  {FAILED_RUN} is not here")
+        else:
+            before = {p.name: p.stat().st_mtime_ns for p in run.iterdir()}
+            try:
+                r = det.build_report(run)
+                hard = [(f, x["round"], h["surface"]) for f, ts in r["figures"].items() for x in ts
+                        for h in x.get("hard", [])]
+            except ValueError as error:
+                hard = repr(error)
+            case(label, hard == [("john_locke", 1, "technology")]
+                 and before == {p.name: p.stat().st_mtime_ns for p in run.iterdir()}, str(hard))
 
     for label, ok, detail in rows:
         print(f"{'PASS' if ok else 'FAIL'}  {label}")

@@ -1692,6 +1692,44 @@ async def case_r11():
     return where, misses
 
 
+async def case_r12():
+    """P10-J: the Researcher's message begins with the UTC date the run began, in both stages, read from
+    the trace and recorded as `today`; no other seat is sent it. The run is given a date nothing else
+    holds, an hour at which other time zones have another day."""
+    from datetime import datetime, timezone
+    day, misses = "1987-06-05", []
+
+    def begun(trace):
+        trace.started_at = datetime(1987, 6, 5, 23, 30, tzinfo=timezone.utc)
+    events, error, run_dir, summary = await run_case(Scenario(
+        research=True, scores=(2, 1, 1, 1, 1), scores_final=(2, 1, 1, 1, 1), intervention={1: {
+            "reason": "probe: a present-day figure nobody supplied", "intervene": True,
+            "gap": "The current rate of the thing the question turns on."}}), configure=begun)
+    check(summary["status"] == "complete", f"status {summary['status']} {error}", misses)
+    inputs = payloads(events, "research_input")
+    check([(i.get("stage", "pre_panel"), i.get("today")) for i in inputs]
+          == [("pre_panel", day), ("intervention", day)], f"recorded: {[i.get('today') for i in inputs]}",
+          misses)
+    seats, told = set(), 0
+    for e in (e for e in events if e.type == "round_trip"):
+        request = json.loads((run_dir / "raw" / e.payload["raw_file"]).read_text())["request"]
+        text = json.dumps(request, ensure_ascii=False)
+        if e.role == "researcher":
+            told += 1
+            check(request["input"][0]["content"].startswith(
+                f"Today's date: {day}\n\nThe question (context only; do not research it):\n"),
+                f"the message begins {request['input'][0]['content'][:60]!r}", misses)
+        else:
+            seats.add(e.role)
+            check(day not in text and "Today's date" not in text, f"{e.role} was sent the date", misses)
+    check(told > 1 and seats >= {"host", "host_intervention", "figure", "oracle", "editor",
+                                    "detective"},
+          f"{told} Researcher requests; the others called: {sorted(seats)}", misses)
+    for e in events:  # nor is it in what is compiled for a seat
+        check(day not in json.dumps(e.payload) or e.role == "researcher", f"{e.type} holds the date", misses)
+    return run_dir, misses
+
+
 # 7b.2 stage 1 Part C: the five prompts that change, pinned byte for byte; and 7c stage 1's new
 # Host intervention prompt, frozen at that stage's commit. figure_standin.md re-pinned at Phase 9
 # step 7: its life line became the code-filled {lived} slot (was 7b515e6f…). Re-pinned at P9-D_12:
@@ -1704,17 +1742,23 @@ PROMPTS_7B2 = {
     # 82ceadcadb29a21a20d3ca591352bbddd1c19c77eb03935e51bd4f3b1d796cda (hub) and
     # f73b1ac20f3c9350c22b0eb6011c4566b5fc3771a15def7ba8a36c62328b3a5a (ring).
     "editor_hub.md": "a7209938da69278660d9e4c6ae62c3fea3183c6c3e053338a2f72427f1bb6659",
-    "editor_ring.md": "a8abf58ec58f645b581af4aad3baf803fe769594a143671bded91bc30bc3f609",
+    # P10-J: "up to three further rounds" is "up to two". Was
+    # a8abf58ec58f645b581af4aad3baf803fe769594a143671bded91bc30bc3f609.
+    "editor_ring.md": "544b73747f1ac8981e733e4d12822c3c45b36462ea7547f0be80be5b5752d950",
     "detective.md": "747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c",
     "host_intervention.md": "ced3812d8d0dbbb6b9b091616057d9af7b19a6d8cfe27e14a01185e0920198ae",
     # Phase 9 step 4 (J6 amended): corpus suitability judged with one search's passages
     "host_cast.md": "2562d255ca7700476e544614dcf53a6b90cac62a633a25f1b5ec91fef9471f10",
+    # P10-J: the date, and newer evidence where the answer could have changed. Adopted only if its live test
+    # passes (scripts.researcher_test); at f23351b it was
+    # dfa23ffe8b2b4407a415c74bc6b986602073d6bf7b94ea068f5be81e94c065c6.
+    "researcher.md": "c95e6414d4280df9119547d1a1ac0b39659c4f03ff3b4be1651aeab8d3566eda",
 }
 
 
 async def case_r9():
-    """No prompt file changed but 7b.2's five, 7c's new one and Phase 9's cast prompt: every
-    other prompts/*.md hashes as at HEAD, and those seven hash as PROMPTS_7B2 pins them."""
+    """No prompt file changed but those PROMPTS_7B2 pins: every other prompts/*.md hashes as at HEAD,
+    and those hash as it says."""
     import subprocess
     misses, root = [], Path(__file__).resolve().parent.parent
     files = sorted((root / "prompts").glob("*.md"))
@@ -1751,19 +1795,21 @@ async def case_r9():
 # Douglass's and Darwin's B re-pinned for pair 4 (O66): the addiction.disease summary drops its later term.
 # All twelve re-pinned for P9-D_12: the template's first line and the blank after it removed; each new
 # text is the old one minus those two lines, checked byte for byte (D0: the {dossier} slot is empty).
+# The four ring ones re-pinned for P10-J: "rounds 2 to 4" reads "rounds 2 to 3"; with the limit put back to
+# 4 each is the text it was.
 FILLED_BEFORE_SLOT = {
     "marcus_aurelius/A": "2fc93524a789c87474247ed739b50006da2564bf30c2e918e9ee8656c80f9c3d",
     "marcus_aurelius/B": "fb7668f2f03b37ed2efbc0b18ce14e44ec879c6c3935083105830b62883b6a17",
-    "marcus_aurelius/ring": "31a66ed3e6f11a727b6488b2642c4100c218fb6d8dc9caff7d5014cbc8204a38",
+    "marcus_aurelius/ring": "23ea8401d75db364d09ea9dcd222a9c2e251295738d5795cfd524dc7f6a6202b",
     "plato/A": "2ffefe81541492fb7724cc7585347edad73c1e870108eda31a50914f8970a106",
     "plato/B": "a9f9a7888fd013bc0c5b735274a10510b3b0e18ceaa5da3fd643a27670efe52e",
-    "plato/ring": "cc9c30875adea8da363cfd299e72fa369fa13f83cf632b64445952b443faefb2",
+    "plato/ring": "bce2fd54d7ec78e530eea961ecc1e781e068d3d6c2df42726602840dceca26e7",
     "frederick_douglass/A": "e9e20ec940e262334f6d75c82e9e2280273d50c55da7fb474ea0326ce08cdef4",
     "frederick_douglass/B": "fa46d80a4ed0bdbbe83e95ec369b9d1b13b11d83600cb13b83f6f443e1e5e691",
-    "frederick_douglass/ring": "1da292bea3b70eeb5e00a8730ca23d0ada3dc668c371af8a2b607d0485a793da",
+    "frederick_douglass/ring": "bad107eda67e59520f227c24b4c964274e34a53282e52f4ebe64231f82bcd9a3",
     "charles_darwin/A": "21e18e49feedaa3ee0f7cc6f305db96483ee2b0fc6917fcc55358a40559811d5",
     "charles_darwin/B": "4ae4bd6e295b2cd0caab3acd7a4a5b433843d8e8a0c6915e37a7a594ec0ff658",
-    "charles_darwin/ring": "5e94ccaf6c9e034a7ad14dc6d3e83784a70a19bebc8c316c70b74e5849e7178f",
+    "charles_darwin/ring": "5b75d30f43dba5ee5f536f7bc8d89bbb4e976741e0ae605fd345075c08864b68",
 }
 UNDATED_LINE = ("The years of your life are not recorded; your writings are taken to date "
                 "from about 400 BCE.")
@@ -1971,6 +2017,7 @@ async def offline() -> int:
         await run("R9 prompts: HEAD, or the 7b.2 and 7c pins", case_r9())
         await run("R10 reconciliation: the pack is its own channel", case_r10())
         await run("R11 R10 on a token-ring round 2 turn", case_r11())
+        await run("R12 the date: the Researcher's alone, from the trace", case_r12())
         await run("L1 dated figures: filled prompts as before the slot", case_l1())
         await run("L2 undated figure: the undated line, no placeholder", case_l2())
         await run("L3 name stems: names only; a full cast passes", case_l3())

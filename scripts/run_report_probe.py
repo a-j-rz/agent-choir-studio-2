@@ -132,7 +132,7 @@ def offline(list_file: Path | None) -> int:
              not bad and not re.findall(r"https?://|\b(?:src|href)\s*=", bare), str(bad[:3]))
 
     # 3
-    edges = {0.05: "green", 0.0501: "amber", 0.15: "amber", 0.1501: "red", 0.0: "green"}
+    edges = {0.2: "green", 0.2001: "amber", 0.3: "amber", 0.3001: "red", 0.0: "green"}
     got = {c: sc.cost_status(c) for c in edges}
     shares = [sc.cost_share(0.25), sc.cost_share(0.5), sc.cost_share(0.75)]
     case("3  cost rule at its edges; share = cost / 0.50, capped, over scale above",
@@ -187,12 +187,14 @@ def offline(list_file: Path | None) -> int:
     other = sc.catch_line("0" * 64)
     new = sc.catch_line("747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c")
     old = sc.catch_line("bdea4e7db0dff62dbda896481bd883071a5677f7a49f8f22aba421fbc02c7436")
+    three = sc.catch_line("e3c383fa8a884b9277b91174e38129cbacbc518778b11f2594244e47fa308d70")
     pure7 = ("green" not in combos.values() and combos[(0, 0)] == "signal"
              and combos[(1, 0)] == "red" and combos[(0, 1)] == "amber"
              and new == "caught 11 of 12 planted (an upper bound)"
+             and three == "12 planted leaks, read twice: caught 11, then 12 (an upper bound)"
              and old == "catch rate not tested for this prompt"
              and other == "catch rate not tested for this prompt")
-    detail7 = f"{combos} · new {new!r} · old {old!r}"
+    detail7 = f"{three!r} {combos} · new {new!r} · old {old!r}"
     if (s := absent(*FULL_PATHS)) and pure7:
         skipped(label7, Skip(s.reason + " (the pure catch-rate part passed)"))
     elif s:

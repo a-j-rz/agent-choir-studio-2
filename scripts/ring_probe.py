@@ -5,7 +5,7 @@
 Turns are built by small helpers, never by a model, and applied to choir.ring's registry in seat
 order. The cast is A, B, C, D, as in Topology & Steering §10.
 
-    1  seat order for rounds 1–4 matches the §10 table; every figure in every seat once
+    1  seat order for rounds 1–3 matches the §10 table; every figure in three different seats; no round 4
     2  structural parse failures reject (schema, schema 2's status rule, H4); declaration rules
        do not (6c.1, L9); drift asserts
     3  anchors: verbatim, curly and whitespace variants pass; a paraphrase, 2 and 41 words, a later
@@ -40,7 +40,7 @@ import sys
 
 from pydantic import ValidationError
 
-from choir import ring_turn as rt
+from choir import ring as rules, ring_turn as rt
 from choir.contribution import Contribution
 from choir.ring import (FAILED, RingRegistry, TurnRecord, anchor_valid, said_fields, said_text,
                         seat_order, stop_check)
@@ -143,13 +143,22 @@ def expect(misses, condition, text):
 
 def case_1():
     misses = []
-    table = {1: "ABCD", 2: "BCDA", 3: "CDAB", 4: "DABC"}
+    table = {1: "ABCD", 2: "BCDA", 3: "CDAB"}
+    expect(misses, rules.LAST_ROUND == 3, f"the last round is {rules.LAST_ROUND}")
     for r, row in table.items():
         got = "".join(seat_order(CAST, r))
         expect(misses, got == row, f"round {r}: {got}, expected {row}")
     for seat in range(4):
-        column = {seat_order(CAST, r)[seat] for r in range(1, 5)}
-        expect(misses, column == set(CAST), f"seat {seat + 1} holds {sorted(column)} over 4 rounds")
+        column = [seat_order(CAST, r)[seat] for r in table]
+        expect(misses, len(set(column)) == 3, f"seat {seat + 1} holds {column}: one figure twice")
+    for fig in CAST:  # with three rounds nobody takes every seat: three of the four, none twice
+        seats = [seat_order(CAST, r).index(fig) + 1 for r in table]
+        expect(misses, len(set(seats)) == 3, f"{fig} sits in {seats}")
+    try:
+        seat_order(CAST, 4)
+        misses.append("a fourth round has a seat order")
+    except ValueError:
+        pass
     return misses
 
 
@@ -343,10 +352,8 @@ def case_7():
            and registry.questions["q3.4"].state == "outstanding", "q3.4 not outstanding")
     expect(misses, registry.obligations_for("B")["challenges_raised"]["unresolved"] == 0,
            "an escalated challenge still counts as unresolved")
-    # Round 4: D A B C. A (seat 2) does not answer; B (seat 3) asks again: counted.
-    notices = play(registry, 4, {"B": ring_turn("B", 4, question=question("C"))})
-    expect(misses, ("limit_exceeded", "q4.3") in kinds(notices),
-           f"round 4: {kinds(notices)} (the escalation is B's one question)")
+    own = registry.obligations_for("B")["own_question"]
+    expect(misses, own is not None and own["id"] == "q3.4", f"the escalation is not B's one question: {own}")
     return misses
 
 
@@ -417,17 +424,15 @@ def case_11():
     stops = [stop_check(registry, 2)]
     play(registry, 3)
     stops.append(stop_check(registry, 3))
-    play(registry, 4)
-    stops.append(stop_check(registry, 4))
+    expect(misses, stops[0]["decision"] == "continue", f"round 2: {stops[0]['decision']}")
     for r, stop in zip((2, 3), stops):
-        expect(misses, stop["decision"] == "continue", f"round {r}: {stop['decision']}")
         expect(misses, "strong_pattern_unavailable: D" in stop["signals"],
                f"round {r} signals {stop['signals']}")
         expect(misses, stop["votes"]["D"] == "failed" and list(stop["votes"].values()).count(
             "no_material_change") == 3, f"round {r} votes {stop['votes']}")
-    expect(misses, (stops[2]["decision"], stops[2]["reason"]) == ("stop", "round_cap"),
-           f"round 4: {stops[2]['decision']} · {stops[2]['reason']}")
-    expect(misses, stops[2]["failed"] == {"D": 2}, f"failed {stops[2]['failed']}")
+    expect(misses, (stops[1]["decision"], stops[1]["reason"]) == ("stop", "round_cap"),
+           f"round 3: {stops[1]['decision']} · {stops[1]['reason']}")
+    expect(misses, stops[1]["failed"] == {"D": 2}, f"failed {stops[1]['failed']}")
     return misses
 
 
@@ -450,19 +455,19 @@ def case_12():
     # A challenge D responded to before failing keeps addressed_unresolved; D's own question
     # stays outstanding for its target.
     registry = fresh(1)
-    play(registry, 2, {"B": ring_turn("B", 2, challenges=[challenge("D")])})        # c2.1.1
-    play(registry, 3, {"C": ring_turn("C", 3, challenges=[challenge("D")]),          # c3.1.1
-                       "D": ring_turn("D", 3, question=question("A"),               # q3.2
+    play(registry, 2, {"B": ring_turn("B", 2, challenges=[challenge("D")]),          # c2.1.1
+                       "D": ring_turn("D", 2, question=question("A"),               # q2.3
                                       challenge_moves=[{"challenge_id": "c2.1.1",
                                                         "move": "respond"}])})
-    play(registry, 4, {"D": FAILED})
+    play(registry, 3, {"C": ring_turn("C", 3, challenges=[challenge("D")]),          # c3.1.1
+                       "D": FAILED})
     got = registry.challenge_end_states()
     expect(misses, got == {"c2.1.1": "addressed_unresolved", "c3.1.1": "target_failed"},
            f"end states {got}")
-    expect(misses, registry.questions["q3.2"].state == "outstanding",
-           f"D's own question is {registry.questions['q3.2'].state}")
+    expect(misses, registry.questions["q2.3"].state == "outstanding",
+           f"D's own question is {registry.questions['q2.3'].state}")
     try:
-        registry.mark_failed("A", 4)
+        registry.mark_failed("A", 3)
         misses.append("a second failed figure did not assert")
     except AssertionError:
         pass
@@ -636,7 +641,7 @@ def case_20():
     return misses
 
 
-CASES = [("1  seat order matches §10; every seat once", case_1),
+CASES = [("1  seat order matches §10; three seats each, none twice", case_1),
          ("2  structure rejects; declaration rules do not", case_2),
          ("3  anchors: verbatim/variants pass; the rest fail", case_3),
          ("4  question limit → limit_exceeded, unregistered", case_4),

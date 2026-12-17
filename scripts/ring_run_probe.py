@@ -235,7 +235,7 @@ def reconciliation(events, figure, rnd=None):
 
 async def case_1():
     moving = {(r, f): [[probe.message(turn(f, r, ("new_argument",)))]]
-              for r in (2, 3, 4) for f in CAST}
+              for r in (2, 3) for f in CAST}
     # A small sleep per round 1 response, so the four lanes overlap in time.
     events, error, run_dir, summary = await run(moving, lane_delay={f: 0.05 for f in CAST})
     misses = []
@@ -243,9 +243,11 @@ async def case_1():
     check(summary["annotations"].get("disposition") and "outcome" not in summary["annotations"],
           f"annotations {summary['annotations'].get('outcome')} / no disposition", misses)
     orders = {e.payload["round"]: e.payload["seat_order"] for e in of(events, "round_complete")}
-    want = {r: seat_order(CAST, r) for r in (1, 2, 3, 4)}
+    want = {r: seat_order(CAST, r) for r in (1, 2, 3)}
     check(orders == want, f"seat orders {orders}", misses)
-    check(stops(events)[4]["reason"] == "round_cap", "round 4 not round_cap", misses)
+    check(stops(events)[3]["reason"] == "round_cap", "round 3 not round_cap", misses)
+    limits = [e.payload["last_round"] for e in of(events, "round_complete")]
+    check(limits == [3, 3, 3], f"the limit each round_complete states: {limits}", misses)
     totals = {e.payload["round"]: e.payload["totals"] for e in of(events, "round_complete")}
     check(all({"wall_s", "turn_latency_sum_s"} <= set(t) for t in totals.values()),
           f"round totals lack wall_s / turn_latency_sum_s: {totals}", misses)
@@ -254,7 +256,7 @@ async def case_1():
           f"round 1: wall_s {t1.get('wall_s')} not below the overlapping lanes' sum "
           f"{t1.get('turn_latency_sum_s')}", misses)
     tv = [(e.payload["round"], e.payload["seat"], e.figure) for e in of(events, "turn_view")]
-    check(tv == [(r, s, f) for r in (2, 3, 4) for s, f in enumerate(want[r], 1)],
+    check(tv == [(r, s, f) for r in (2, 3) for s, f in enumerate(want[r], 1)],
           f"turn_view order {tv}", misses)
     # In each lane: between a finished turn (contribution / ring_turn) and the next turn_view,
     # no figure round trip; after each turn_view, a figure round trip before its ring_turn.
@@ -350,13 +352,12 @@ async def case_5():
     failed = of(events, "figure_failed", C)
     check(len(failed) == 1 and failed[0].payload["failure_class"] == "ring_turn_invalid",
           f"C failed {[e.payload for e in failed]}", misses)
-    for r in (3, 4):
-        check(not of(events, "turn_view", C, r), f"C took a turn in round {r}", misses)
+    check(not of(events, "turn_view", C, 3), "C took a turn in round 3", misses)
     s = stops(events)
-    check([s[r]["decision"] for r in (2, 3, 4)] == ["continue", "continue", "stop"]
-          and s[4]["reason"] == "round_cap", f"decisions {[(r, s[r]['reason']) for r in s]}",
+    check(sorted(s) == [1, 2, 3] and [s[r]["decision"] for r in (2, 3)] == ["continue", "stop"]
+          and s[3]["reason"] == "round_cap", f"decisions {[(r, s[r]['reason']) for r in s]}",
           misses)
-    check(all(f"strong_pattern_unavailable: {C}" in s[r]["signals"] for r in (2, 3, 4)),
+    check(all(f"strong_pattern_unavailable: {C}" in s[r]["signals"] for r in (2, 3)),
           "strong_pattern_unavailable missing", misses)
     check(s[3]["votes"][C] == "failed" and list(s[3]["votes"].values()).count(
         "no_material_change") == 3, f"round 3 votes {s[3]['votes']}", misses)
@@ -518,7 +519,7 @@ async def case_13():
         code = show_ring.main([str(run_dir)])
     text = out.getvalue()
     check(code == 0, f"exit {code}", misses)
-    for needle in ("ROUND 4", "STOP CHECK  stop · round_cap", "strong_pattern_unavailable",
+    for needle in ("ROUND 3", "STOP CHECK  stop · round_cap", "strong_pattern_unavailable",
                    "FAILED (ring_turn_invalid)", "void_target_failed", "challenge end states"):
         check(needle in text, f"show_ring output lacks {needle!r}", misses)
     return run_dir, misses
@@ -626,7 +627,7 @@ async def case_16():
     misses = []
     filled = figure_turn.fill_ring_prompt()
     flat = lambda text: " ".join(text.split())  # the template wraps its lines
-    for want in ("rounds 2 to 4.", "exactly: 3 to 40 words", "only 1 open at a time",
+    for want in ("rounds 2 to 3.", "exactly: 3 to 40 words", "only 1 open at a time",
                  "at most 2 open at a time"):
         check(want in flat(filled), f"filled prompt lacks {want!r}", misses)
     check("{" not in filled and "}" not in filled, "an unfilled placeholder remains", misses)
@@ -920,7 +921,8 @@ async def case_23():
     check(s[2]["votes"][B] == "other" and s[2]["decision"] == "continue"
           and s[2]["reason"] == "no_stop_signal", f"round 2 {s[2]['votes']} {s[2]['reason']}",
           misses)
-    check(sorted(s) == [1, 2, 3] and s[3]["reason"] == "all_no_material_change",
+    check(sorted(s) == [1, 2, 3] and s[3]["reason"] == "round_cap"  # the last round: the cap comes first
+          and s[3]["signals"] == ["all_no_material_change"],
           f"stops {[(r, s[r]['reason']) for r in sorted(s)]}", misses)
     if (run_dir / "editor_input.json").exists():
         _, inp, _ = frozen(run_dir)

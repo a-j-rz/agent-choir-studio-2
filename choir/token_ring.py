@@ -3,7 +3,7 @@
     round 1     blind: the four lanes at once, exactly as hub-and-spoke runs them (run_lanes),
                 each turn a Contribution; seat order is the cast order; the registry applies the
                 four in seat order; the independent baseline is written (topology token_ring)
-    rounds 2–4  sequential, seats in seat_order(cast, round); each live figure takes one turn,
+    round 2 on  sequential, to LAST_ROUND: seats in seat_order(cast, round); each live figure takes one turn,
                 shown what L1 allows (figure_turn.SeatView); the registry applies each turn as it
                 lands; after each round, stop_check (never on a hard fail) and round_complete
     end         ring.json written once, named by SHA-256 in ring_complete
@@ -206,9 +206,11 @@ class _Ring:
                                           for t in turns))}
         self.rounds.append({"round": round, "seat_order": order, "turns": entries, "stop": stop,
                             "hard_fail": hard_fail})
+        # last_round (P10-J): the limit this run has, for whoever reads the trace. It is in no record
+        # a model's input is built from (ring.json, the registry).
         self.trace.emit("round_complete", "system", {
-            "round": round, "seat_order": order, "turns": turns, "totals": totals, "stop": stop,
-            "hard_fail": hard_fail}, round=round)
+            "round": round, "last_round": LAST_ROUND, "seat_order": order, "turns": turns,
+            "totals": totals, "stop": stop, "hard_fail": hard_fail}, round=round)
 
     def finish(self, outcome: str) -> dict[str, Any]:
         """ring.json, written once, then ring_complete naming it."""
@@ -288,7 +290,7 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
                             figures={fid: lanes[fid]["failure_class"] for fid in failed_1})
     choir_input, approved = await _after_round(trace, ring, choir_input, 1, stop_1, False)
 
-    # Rounds 2–4: sequential, one turn at a time, each shown what came before it.
+    # Round 2 on: sequential, one turn at a time, each shown what came before it.
     for r in range(2, LAST_ROUND + 1):
         order = seat_order(cast, r)
         entries = []

@@ -1,7 +1,7 @@
-"""A figure's token-ring turn, rounds 2–4 (Decisions L2; Topology & Steering §10, §11).
+"""A figure's token-ring turn, round 2 on (Decisions L2; Topology & Steering §10, §11).
 
 Round 1 is a `Contribution`, as in hub-and-spoke, so the blind baseline compares field for field
-with hub-and-spoke. Rounds 2–4 use `RingTurn`: the Contribution's fields plus what the figure
+with hub-and-spoke. Later rounds use `RingTurn`: the Contribution's fields plus what the figure
 *declares*: its answer, its change of mind and why, withdrawals, stances, at most one question,
 challenges and moves on challenges. Schema 3 (6c) took Contribution schema 2's fields; schema 4
 (7b.2) takes schema 3's, so it gains `fact_citations` after `citations`. Nothing here needs run

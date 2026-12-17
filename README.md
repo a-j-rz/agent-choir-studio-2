@@ -464,9 +464,9 @@ cp .env.example .env          # then add your own API key
 uvicorn app:app --reload      # http://127.0.0.1:8000
 ```
 
-The page has two buttons: a **free test run** (no model calls) and a **live run** — one real
-traced model call as the Editor, costing around $0.0001. Every run writes its trace to
-`traces/<run_id>/`. The same live run from the command line, printing events as they happen:
+The page (`/view`; `/` leads there) asks for a question and runs a whole deliberation on it, which costs
+money, and shows every past run. Every run writes its trace to `traces/<run_id>/`. One real traced model
+call as the Editor, costing around $0.0001, from the command line, printing events as they happen:
 
 ```bash
 python -m scripts.llm_smoke
@@ -514,7 +514,7 @@ the *recipe* for a corpus, never the texts.
 agent-choir-studio-2/
   README.md
   .claude/CLAUDE.md      # standing rules for Claude Code
-  app.py                 # FastAPI: /, /health, /stream (free test run), /stream/live, POST /run/host
+  app.py                 # FastAPI: / (to /view), /health, /view, /ask, /run/<id>/respond, /about
   core/
     events.py            # the Event: trace record and SSE message in one object
     trace.py             # RunTrace: traces/<run_id>/, write-first, live queue, summary
@@ -562,13 +562,13 @@ agent-choir-studio-2/
   epistemic/horizon.py   # Epistemic Horizon: lineages + profile → compiled Horizon
   horizons/              # shared concept lineages, figure profiles, compiled Horizons
     probe_questions/     # blind coverage-probe questions, one write-once file per figure
-  demo/live_demo.py      # labelled fake corpus for the live demo run
+  demo/live_demo.py      # labelled fake corpus for llm_smoke's live run
   scripts/               # llm_smoke, figure_turn, retrieval probes, compile_horizon,
                          # compile_horizon --window, horizon_gate, corpus_survey,
                          # generate_probe_questions, horizon_coverage_probe, oracle_probe,
                          # host_probe, score_stability, choir_probe, editor_smoke,
                          # run_deliberation, editor_replay, editor_blind, pause_probe
-  frontend/index.html    # vanilla page: renders any event type, live
+  frontend/view.html     # vanilla page: ask a question, watch it live, read any past run
   spikes/                # Phase 0 evidence, frozen
     tool_loop.py         # Phase 0 spike: model → tool → model round trip
     spike_log.txt        # its captured output

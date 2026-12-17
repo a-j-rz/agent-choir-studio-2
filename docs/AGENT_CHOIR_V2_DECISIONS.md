@@ -978,7 +978,7 @@ been. Each item is updated with evidence as its slice lands.
   `choir/deliberation.py` runs first in `deliberation_run`, before `host_decide` and before any
   model call: for every figure the roster marks `built`, `horizon.check` must find a current
   compiled Horizon; otherwise it raises `RuntimeError` naming each failing figure and the problem.
-  It makes no model call and writes nothing. Host-only runs (`host_run`, `POST /run/host`) make no
+  It makes no model call and writes nothing. Host-only runs (`host_run`; its route was removed in P10-J) make no
   figure turns and are not guarded. Without it a missing Horizon surfaces as a lane failure after
   the Host's paid calls, and the run is recorded as degraded (K9), so a configuration error looks
   like a figure failure. Offline, `choir_probe` binds the guard to a no-op for its existing cases;

@@ -14,7 +14,7 @@ from typing import Annotated, Any, AsyncIterator
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import (FileResponse, HTMLResponse, RedirectResponse, Response,
                                StreamingResponse)
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from choir.deliberation import RUN_ID, deliberation_run
 from choir.detective import load_events
@@ -24,10 +24,8 @@ from choir.view import load_names, load_view
 from core import pause
 from core.events import Event
 from core.llm import get_client
-from core.runner import relay, stream_run
-from core.trace import TRACES_DIR, RunTrace
-from demo.live_demo import editor_demo
-from host.run import host_run
+from core.runner import relay
+from core.trace import TRACES_DIR
 from retrieval.vectors import get_model, on_model
 from scripts.run_deliberation import find_problems
 from scripts.run_report import finished_runs, liveness, render
@@ -60,50 +58,14 @@ app = FastAPI(title="Agent Choir Studio V2", lifespan=lifespan)
 FRONTEND = Path(__file__).parent / "frontend"
 
 
-async def fake_body(trace: RunTrace) -> dict[str, Any]:
-    """The free test run: three timed test events, no model calls."""
-    for step in range(1, 4):
-        await asyncio.sleep(1)
-        trace.emit("test_event", "system", {"step": step})
-    return {"note": "done"}
-
-
-def sse(events: AsyncIterator[str]) -> StreamingResponse:
-    return StreamingResponse(events, media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
-
-
 @app.get("/")
 def index():
-    return FileResponse(FRONTEND / "index.html")
+    return RedirectResponse("/view")
 
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
-
-
-@app.get("/stream")
-def stream():
-    return sse(stream_run(fake_body, "skeleton run"))
-
-
-@app.get("/stream/live")
-def stream_live():
-    """Costs money: one real call_model() run (demo fixture, ~2 model calls)."""
-    return sse(stream_run(editor_demo, "live demo: editor, fake corpus"))
-
-
-class HostRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    question: str = Field(min_length=1)
-
-
-@app.post("/run/host")
-def run_host(body: HostRequest):
-    """Costs money: up to three Host calls (triage; then scoring and cast on proceed). POST, so
-    a prefetch or link preview cannot fire it."""
-    return sse(stream_run(partial(host_run, question=body.question), "host run (4c)"))
 
 
 class RespondRequest(BaseModel):

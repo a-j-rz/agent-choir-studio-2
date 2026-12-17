@@ -14,7 +14,11 @@ Every string in the view is a value from an event in the prefix, a roster name, 
 CODES, or (in `progress`) the hostname of an address the Researcher opened. No prose is written here (choir.veneer holds the scripted lines), and a field an earlier
 phase did not record is None. `editor.length` ({detail, words}, P10-G) alone is absent rather than
 None when the trace has no level, so the view of an older run is what it was, byte for byte. So are
-a turn's `model` (the one its own calls ran on) and `detective.ledger` (version 3's counts), both P10-I.
+a turn's `model` (the one its own calls ran on) and `detective.ledger` (version 3's counts), both P10-I,
+and `detective.failed`, true where its report was never made (P10-J).
+
+`last_round` is the most rounds this chat may have, from its own round_complete events: known from the
+end of round 1, None before it and in private rooms.
 
 A place is where words sit in what a figure said: {"field", "index", "start", "end"}, the field one
 of FIELDS, the index an item's place in a list or None, and code-point offsets into the text as
@@ -32,7 +36,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-from choir.detective import events_prefix
+from choir.detective import events_prefix, report_failed
 from choir.ring import anchor_valid, normalise, said_fields
 from choir.ring_turn import load_stored_turn
 from choir.veneer import script
@@ -75,6 +79,7 @@ CODES = frozenset(("running", *STATUS.values(), *FIGURE_STATES, *ORACLE_OUTCOMES
 
 OPENING_TOOLS = ("open_passage", "open_context")
 SAID = ("contribution", "ring_turn")
+LAST_ROUND_UNRECORDED = 4  # the limit of every run before P10-J, whose round_complete does not state one
 # How a lane ends without a turn. The last two stop the run (8b); the event's type is the class.
 LANE_FAILURES = ("figure_failed", "internal_error", "budget_exhausted")
 # Notices about an answer or a challenge move: their ref is an id another object also carries.
@@ -100,7 +105,7 @@ def load_view(run_dir: Path, upto: int | None = None) -> dict[str, Any]:
 
 def load_models(run_dir: Path, rounds: bool = True) -> dict[str, Any] | None:
     """Each seat's model, as this run's own config recorded it. None before the run finishes.
-    figure_ring (P10-I), the figures in rounds 2 to 4, only where the run had such a round.
+    figure_ring (P10-I), the figures after round 1, only where the run had such a round.
     price_multiple: the model's output price over Luna's; None for Luna or an unpriced model."""
     try:
         config = json.loads((Path(run_dir) / "summary.json").read_text(encoding="utf-8"))["config"]
@@ -126,7 +131,8 @@ def build_view(events: list[dict[str, Any]], names: dict[str, str]) -> dict[str,
             "retrying": _retrying(events, run["status"]),
             "host": _host(events, names), "pauses": pauses,
             "facts": _facts(events), "cast": _cast(events, turns, names), "turns": turns,
-            "rounds": _rounds(events), "checks": _checks(events), "editor": _editor(events),
+            "rounds": _rounds(events), "last_round": _last_round(events),
+            "checks": _checks(events), "editor": _editor(events),
             "detective": _detective(events)}
 
 
@@ -637,6 +643,11 @@ def _rounds(events) -> list[dict[str, Any]]:
     return out
 
 
+def _last_round(events) -> int | None:
+    ended = _last(events, "round_complete")
+    return None if ended is None else ended.get("last_round", LAST_ROUND_UNRECORDED)
+
+
 def _checks(events) -> list[dict[str, Any]]:
     return [{"round": e["payload"].get("round"), "status": e["payload"].get("status"),
              "intervene": (e["payload"].get("output") or {}).get("intervene"),
@@ -659,7 +670,9 @@ def _editor(events) -> dict[str, Any]:
 def _detective(events) -> dict[str, Any] | None:
     report, skipped = _last(events, "detective_report"), _last(events, "detective_skipped")
     if report is None and skipped is None:
-        return None
+        # A failed report: whatever its model pass did, nothing it found is stated.
+        return {"hard": None, "soft": None, "model_pass": None, "skipped": None,
+                "failed": True} if report_failed(events) else None
     report = report or {}
     out = {"hard": report.get("hard"), "soft": report.get("soft"),
            "model_pass": report.get("model_pass"), "skipped": (skipped or {}).get("reason")}

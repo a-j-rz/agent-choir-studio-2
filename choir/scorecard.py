@@ -19,7 +19,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from choir.detective import STATEMENTS
+from choir.detective import STATEMENTS, report_failed
 from choir.record import build_record, turn_models
 from host.records import DIMENSIONS
 from host.score import TOKEN_RING_FROM
@@ -27,7 +27,9 @@ from host.score import TOKEN_RING_FROM
 ROOT = Path(__file__).resolve().parent.parent
 # 2 (7b.2): Groundedness over six classes; declared is grounded. 3 (P10-I): the Detective's ledger
 # version 3, with two classes counted beside Groundedness; a version 2 section is scored as in 2.
-RULES_VERSION = "3"
+# 4 (P10-J): the cost bands go from $0.05 and $0.15 to $0.20 and $0.30: before P10-I put the later rounds on
+# Terra the median chat cost $0.03; the first five after it cost $0.11 to $0.23.
+RULES_VERSION = "4"
 
 # --- the rules. Changing one is a new RULES_VERSION.
 # The ledger's classes (choir.detective_model.CLASSES), read from a section by name so that a
@@ -35,8 +37,8 @@ RULES_VERSION = "3"
 CLAIM_CLASSES = ("traced", "declared", "unsupported", "pack_only", "untraced", "inconsistent")
 # Ledger version 3's two further classes: shown beside Groundedness, never in it.
 BESIDE = {"synthesis": "the Editor's own synthesis", "debate": "about the debate itself"}
-COST_GREEN_MAX = 0.05  # USD, inclusive
-COST_AMBER_MAX = 0.15  # USD, inclusive; red above
+COST_GREEN_MAX = 0.20  # USD, inclusive
+COST_AMBER_MAX = 0.30  # USD, inclusive; red above
 COST_SCALE = 0.50  # the ring: linear, $0 to $0.50
 TIME_SCALE_S = 600.0  # the ring: linear, 0 to 600 s; time is never coloured
 CLAIMS_GREEN_MIN = 0.80  # and none untraced
@@ -46,9 +48,9 @@ HOST_MAX = 2 * len(DIMENSIONS)  # five dimensions, each 0–2
 # 7b.2 stage 2 plant test (6f.3's 12 of 12 was on bdea4e7d…, which no longer shows a rate).
 CATCH_RATE = {"prompt_sha256": "747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c",
               "caught": 11, "planted": 12}
-# P10-I: 6f.3's twelve leak plants, read twice under ledger version 3: 11, then 12.
+# P10-I: 6f.3's twelve leak plants, read twice under ledger version 3: each reading's count.
 CATCH_RATE_3 = {"prompt_sha256": "e3c383fa8a884b9277b91174e38129cbacbc518778b11f2594244e47fa308d70",
-                "caught": 23, "planted": 24}
+                "caught": (11, 12), "planted": 12}
 
 STATUS_WORDS = {
     "green": "Within its rule", "amber": "Look at this", "red": "A problem",
@@ -219,9 +221,12 @@ def detective_status(hard: int, soft: int | None) -> str:
 
 
 def catch_line(prompt_sha256: str | None) -> str:
-    for rate in (CATCH_RATE, CATCH_RATE_3):
-        if prompt_sha256 == rate["prompt_sha256"]:
-            return f"caught {rate['caught']} of {rate['planted']} planted (an upper bound)"
+    if prompt_sha256 == CATCH_RATE["prompt_sha256"]:
+        return f"caught {CATCH_RATE['caught']} of {CATCH_RATE['planted']} planted (an upper bound)"
+    if prompt_sha256 == CATCH_RATE_3["prompt_sha256"]:
+        first, then = CATCH_RATE_3["caught"]
+        return (f"{CATCH_RATE_3['planted']} planted leaks, read twice: caught {first}, then {then} "
+                "(an upper bound)")
     return "catch rate not tested for this prompt"
 
 
@@ -587,7 +592,13 @@ def measure_citations(run_dir, events, facts) -> dict[str, Any]:
                     extra={"cited": cited, "never_opened": len(never), "outside": len(unknown)})
 
 
-def measure_detective(detective, model_pass) -> dict[str, Any]:
+REPORT_FAILED = "The Detective's report failed. Nothing was checked."
+
+
+def measure_detective(detective, model_pass, failed: bool = False) -> dict[str, Any]:
+    """failed (P10-J): the run's own report was never made (choir.view's `detective.failed`)."""
+    if detective is None and model_pass is None and failed:
+        return _measure("detective", "Detective", "inner", REPORT_FAILED, reason=REPORT_FAILED)
     if detective is None and model_pass is None:
         return _not("detective", "Detective", "inner", "no Detective report and no model pass")
     turns = [t for ts in (detective or {}).get("figures", {}).values() for t in ts]
@@ -905,7 +916,7 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
     run = [measure_cost(events, section), measure_time(events, facts),
            measure_figures(events, facts)]
     evidence = [measure_claims(section), measure_citations(run_dir, events, facts),
-                measure_detective(det, section)]
+                measure_detective(det, section, report_failed(events))]
     deliberation = [measure_steering(events), measure_stop_votes(events, facts),
                     measure_challenges(events, facts)]
     figures = run[2]

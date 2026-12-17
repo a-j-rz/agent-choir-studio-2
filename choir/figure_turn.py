@@ -1,5 +1,5 @@
 """One figure turn: the figure searches its own corpus, may ask the Oracle, then returns a cited
-contribution. In token-ring rounds 2–4, `ring_figure_turn` is the same turn with a different input
+contribution. In token-ring's later rounds, `ring_figure_turn` is the same turn with a different input
 (what the seat is shown: Decisions L1, L4(3)) and RingTurn as the format (L2).
 
 The turn receives a lane (`trace.for_figure(id)`) and a ChoirInput: the canonical question and,
@@ -53,7 +53,7 @@ PROMPT = REPO / "prompts" / "figure_standin.md"
 RING_PROMPT = PROMPT.parent / "figure_ring.md"  # frozen at 6c (Decisions L7): a template
 MAX_ROUND_TRIPS = 10
 ROLE = "figure"  # the seat; the lane says which figure
-RING_CONFIG = "figure_ring"  # the config role of a turn in rounds 2 to 4; its events keep ROLE (P10-I)
+RING_CONFIG = "figure_ring"  # the config role of a turn after round 1; its events keep ROLE (P10-I)
 Condition = Literal["A", "B"]
 Arm = Literal["D0", "D1", "adopted"]
 DOSSIER_ROOT = REPO  # where dossiers/ and corpora/ are read from; the offline probe sets its own
@@ -263,7 +263,7 @@ class RoundTripCapReached(Exception):
 
 
 class SeatView(NamedTuple):
-    """What the runner hands a ring turn (rounds 2–4): what the seat is shown, and its channels."""
+    """What the runner hands a ring turn (round 2 on): what the seat is shown, and its channels."""
 
     round: int
     seat: int
@@ -451,8 +451,8 @@ async def ring_figure_turn(
     ring_prompt: Path | None = None,
     config: RoleConfig | None = None,
 ) -> dict[str, Any]:
-    """A token-ring turn, rounds 2–4: round 1's turn with the seat's view as input and RingTurn
-    as the format, on the model config gives rounds 2 to 4 (RING_CONFIG). turn_view names the composed input, written to raw first (L5(1)).
+    """A token-ring turn, round 2 on: round 1's turn with the seat's view as input and RingTurn
+    as the format, on the model config gives the later rounds (RING_CONFIG). turn_view names the composed input, written to raw first (L5(1)).
 
     ring_prompt and config are scripts.contest_test's alone (P10-I): another ring prompt, another
     model or effort, for the figure's own calls and never its Oracle's. A run passes neither."""

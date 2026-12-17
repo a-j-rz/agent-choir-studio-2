@@ -28,8 +28,8 @@ another for something and get an answer back — like a restaurant menu. You don
 how the kitchen works; you need to know what you can order and what arrives.
 
 **Endpoint.** One specific address an API offers for one kind of request. This project's app
-has four so far: `/` (the page), `/health` (are you alive?), `/stream` (a free test run) and
-`/stream/live` (a run that makes one real, paid model call).
+has several, among them `/view` (the page; `/` leads there), `/health` (are you alive?) and `/ask` (start
+a real, paid run).
 
 **Request / response.** The basic unit of API conversation: something asks, something answers.
 

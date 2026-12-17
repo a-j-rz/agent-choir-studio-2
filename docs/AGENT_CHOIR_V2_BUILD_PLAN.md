@@ -288,7 +288,7 @@ Phase 4 live calls in all: 53, about $0.024.
 reused for clarify and "what do you think?", J7); call 3 caching order; `gate_not_applied` must
 depend on whether an unselected figure was available (Phase 9); a `conceptual` value for factual
 posture (metaphysics is forced into `normative`; Phase 7); first-person canonical questions ("Should
-I…") for the Phase 5 canonical review; `GET /stream/live` still spends money on a GET; an offline
+I…") for the Phase 5 canonical review; a live demo route still spent money on a GET (removed in P10-J); an offline
 **question-bank sweep** — a naive generator ("if you could put any questions to a panel of historical
 figures…"), the Host run over the bank, reporting topology distribution, stability and decomposition,
 **never** used as a calibration reference and never fed back; the **deliberation view** (a chat-like

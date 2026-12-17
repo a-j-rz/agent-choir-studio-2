@@ -30,6 +30,7 @@ import sys
 
 from choir.scorecard import BESIDE, COLOURS, COST_AMBER_MAX, COST_GREEN_MAX, COST_SCALE, RULES_VERSION, \
     InputMismatch, build_scorecard
+from choir.veneer import short
 from core.trace import TRACES_DIR
 
 DEFAULT_VIEW = "rings"
@@ -637,14 +638,35 @@ def record_html(rec) -> str:
             + "".join(parts) + "</details>")
 
 
+def with_names(card) -> dict:
+    """The card's clusters, strip and research with each figure of the cast called by its short name where
+    its id stands, as the deliberation view does it (P10-J): whole words, exact lower case. A copy, for
+    drawing only; a passage's id never holds a figure's."""
+    names = {c["figure_id"]: short(c["figure_id"], c["name"]) for c in card["facts"]["cast"]}
+    if not names:
+        return card
+    ids = re.compile(rf"(?<!\w)(?:{'|'.join(names)})(?!\w)")
+
+    def drawn(x):
+        if isinstance(x, str):
+            return ids.sub(lambda found: names[found[0]], x)
+        if isinstance(x, dict):
+            return {k: v if k == "url" else drawn(v) for k, v in x.items()}  # an address is not words
+        return [drawn(v) for v in x] if isinstance(x, (list, tuple)) else x
+    record = {**card["record"], **{k: drawn(card["record"].get(k)) for k in ("research", "intervention")}}
+    return {**card, "clusters": drawn(card["clusters"]), "independence": drawn(card["independence"]),
+            "record": record}
+
+
 SHORTFALL = "What this length asked for and the debate did not give"
 
 
 def render(card, embedded: bool = False) -> str:
     """The report as one HTML document. embedded (Phase 10b): for the deliberation view's frame,
     without what the view already shows (the header, the answer, the deliberation), in the view's
-    colours. A source is then its domain with the URL on hover, never a link: the frame may reach
-    no other host. Nor does it carry an error's text, which can hold part of a key (Decisions N8)."""
+    colours and with its short names for the figures' ids. A source is then its domain with the URL on
+    hover, never a link: the frame may reach no other host. Nor does it carry an error's text, which can
+    hold part of a key (Decisions N8)."""
     f = card["facts"]
     if embedded:
         run = card["clusters"][0]
@@ -655,6 +677,7 @@ def render(card, embedded: bool = False) -> str:
         card = {**card, "record": record, "clusters": [
             {**run, "centre": [str(f["status"]).capitalize(), *run["centre"][1:]]},
             *card["clusters"][1:]]}
+        card = with_names(card)
     measures = [m for c in card["clusters"] for m in c["measures"]] + [card["independence"]]
     when = f["started_at"].replace("T", " ")[:16] + " UTC"
     topo = (f["topology"] or "no topology").replace("_", "-")

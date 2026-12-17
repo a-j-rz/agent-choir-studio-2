@@ -78,7 +78,7 @@ import scripts.choir_probe as probe
 import scripts.ring_run_probe as rrp
 from scripts import finally_guard, offline_traces
 from scripts.offline_traces import run_folder
-from scripts.run_deliberation import fault_configure
+from scripts.run_deliberation import fault_configure, parse_role_timeouts
 
 ROOT = Path(__file__).resolve().parent.parent
 CAST = probe.CAST
@@ -1288,6 +1288,11 @@ async def row_flags():
     timeouts = {t for fmt, t in CLIENT.sent if fmt == "contribution"}
     check(timeouts == {7.0}, f"figure request timeouts {timeouts}", misses)
     check(fault_configure() is None, "fault_configure() with no flags is not None", misses)
+    check(parse_role_timeouts(["figure=7"]) == {"figure": 7.0}, "figure is refused", misses)
+    try:  # P10-J: no call is made as figure_ring, so a timeout for it would do nothing
+        misses.append(f"figure_ring is accepted: {parse_role_timeouts(['figure_ring=7'])}")
+    except ValueError as error:
+        check("use figure, which covers every round" in str(error), f"figure_ring: {error}", misses)
     clean = await mrun(probe.Scenario(), flags=fault_configure())
     m = notes(clean[3])
     check("fault_injection" not in m and m.get("run_cap_source") == "config"

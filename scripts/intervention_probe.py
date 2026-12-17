@@ -70,9 +70,9 @@ RUNS: dict[str, tuple] = {}
 
 
 def moving(extra=None):
-    """Ring turns that keep the ring going to round 4; extra: {(round, fid): fields}."""
+    """Ring turns that keep the ring going to round 3; extra: {(round, fid): fields}."""
     out = {}
-    for r in (2, 3, 4):
+    for r in (2, 3):
         for f in CAST:
             fields = (extra or {}).get((r, f), {})
             out[(r, f)] = [[probe.message(rrp.turn(f, r, ("new_argument",), **fields))]]
@@ -147,7 +147,7 @@ async def case_1():
     misses = []
     stop, go = {"decision": "stop"}, {"decision": "continue"}
     table = {"after round 1": iv.eligible("token_ring", 1, False, go, False),
-             "after the last round": iv.eligible("token_ring", 4, False, go, False),
+             "after the last round": iv.eligible("token_ring", 3, False, go, False),
              "after a stop": iv.eligible("token_ring", 2, False, stop, False),
              "after a hard fail": iv.eligible("token_ring", 2, True, None, False),
              "hub-and-spoke": iv.eligible("hub_and_spoke", 1, False, go, False),
@@ -161,7 +161,7 @@ async def case_1():
           f"yes after 1 and 2: checks {check_rounds(ev_yes)}", misses)
     ev_no, _, _, _ = await no_run()
     rounds = [e["payload"]["round"] for e in of(ev_no, "round_complete")]
-    check(rounds == [1, 2, 3, 4] and check_rounds(ev_no) == [(1, "ok"), (2, "ok"), (3, "ok")],
+    check(rounds == [1, 2, 3] and check_rounds(ev_no) == [(1, "ok"), (2, "ok")],
           f"all no: rounds {rounds} checks {check_rounds(ev_no)}", misses)
     ev_stop, _, _, _ = await scenario_run("stop")  # no_material_change: the ring stops at 2
     stops = [(e["payload"]["round"], (e["payload"]["stop"] or {}).get("decision"))

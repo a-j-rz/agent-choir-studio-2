@@ -1,7 +1,7 @@
-"""DEMO FIXTURE for GET /stream/live — not part of the runtime core.
+"""DEMO FIXTURE for scripts/llm_smoke.py — not part of the runtime core.
 
 One real `call_model()` run as the `editor` role against a three-passage FAKE corpus, so the live
-view can be watched end to end. scripts/llm_smoke.py runs it too: this is the only fake corpus.
+relay can be watched end to end. This is the only fake corpus.
 The passages are invented placeholders, not real texts; real corpora arrive in Phase 2. Costs a
 fraction of a cent (~2 model calls).
 """

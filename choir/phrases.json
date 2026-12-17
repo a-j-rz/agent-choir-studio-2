@@ -9,7 +9,7 @@
    "rests": {"printed": "This is enough", "shown": "This is enough.", "passage_id": "ma-08-050", "source": "Meditations, Book VIII, 50"}
   },
   "plato": {
-   "arrives": {"printed": "let us begin", "shown": "Let us begin.", "passage_id": "pl-rep02-025", "source": "Socrates, in Republic II, 369B–369D"},
+   "arrives": {"printed": "Hail, friends", "shown": "Hail, friends.", "passage_id": "pl-sym-082", "source": "Alcibiades, in Symposium ¶142–143"},
    "agrees": {"printed": "I quite agree with you", "shown": "I quite agree with you.", "passage_id": "pl-rep03-033", "source": "Glaucon, in Republic III, 401D–402B"},
    "disagrees": {"printed": "there I do not agree", "shown": "There I do not agree.", "passage_id": "pl-apo-032", "source": "Socrates, in Apology 30"},
    "builds_on": {"printed": "let me add something more", "shown": "Let me add something more.", "passage_id": "pl-rep02-013", "source": "Adeimantus, in Republic II, 362E–363B"},
@@ -25,7 +25,7 @@
    "rests": {"printed": "now I will say no more", "shown": "Now I will say no more.", "passage_id": "pl-phr-033", "source": "Socrates, in Phaedrus"}
   },
   "frederick_douglass": {
-   "arrives": {"printed": "I feel exceedingly glad of the opportunity now afforded me", "shown": "I feel exceedingly glad of the opportunity now afforded me.", "passage_id": "fd-a01-001", "source": "My Bondage and My Freedom (1855), Reception Speech, Finsbury Chapel, 12 May 1846"},
+   "arrives": {"printed": "FRIENDS AND FELLOW-CITIZENS", "shown": "Friends and fellow-citizens.", "passage_id": "fd-adr1886-001", "source": "Three Addresses (1886), Washington"},
    "disagrees": {"printed": "such is not the state of the case", "shown": "Such is not the state of the case.", "passage_id": "fd-a05-002", "source": "My Bondage and My Freedom (1855), What to the Slave Is the Fourth of July?, Rochester, 5 Jul 1852"},
    "asks": {"printed": "allow me to ask", "shown": "Allow me to ask.", "passage_id": "fd-a05-001", "source": "My Bondage and My Freedom (1855), What to the Slave Is the Fourth of July?, Rochester, 5 Jul 1852"},
    "holds": {"printed": "Let me say again", "shown": "Let me say again.", "passage_id": "fd-a04-008", "source": "My Bondage and My Freedom (1855), Inhumanity of Slavery, Rochester, 8 Dec 1850"},
@@ -44,7 +44,7 @@
    "answers": {"printed": "I should say", "shown": "I should say.", "passage_id": "st-11-002", "source": "The Art of War, XI. The Nine Situations"}
   },
   "william_shakespeare": {
-   "arrives": {"printed": "lend me your ears", "shown": "Lend me your ears.", "passage_id": "ws-julius_caesar-009-005", "source": "Antony, in Julius Caesar, III.2"},
+   "arrives": {"printed": "My noble lords and cousins all, good morrow", "shown": "My noble lords and cousins all, good morrow.", "passage_id": "ws-king_richard_iii-012-001", "source": "Richard, in King Richard III, III.4"},
    "agrees": {"printed": "I think so too", "shown": "I think so too.", "passage_id": "ws-othello-009-006", "source": "Othello, in Othello, III.3"},
    "disagrees": {"printed": "I do not think so", "shown": "I do not think so.", "passage_id": "ws-hamlet-020-009", "source": "Hamlet, in Hamlet, V.2"},
    "asks": {"printed": "Tell me but this", "shown": "Tell me but this.", "passage_id": "ws-othello-009-018", "source": "Iago, in Othello, III.3"},
@@ -57,6 +57,7 @@
    "rests": {"printed": "The rest is silence", "shown": "The rest is silence.", "passage_id": "ws-hamlet-020-015", "source": "Hamlet, in Hamlet, V.2"}
   },
   "carl_jung": {
+   "arrives": {"printed": "Good morning. How are you getting on", "shown": "Good morning. How are you getting on?", "passage_id": "cj-cp-13-1-00-034", "source": "Collected Papers on Analytical Psychology (1917), Ch. XIII"},
    "agrees": {"printed": "we are at one", "shown": "We are at one.", "passage_id": "cj-cp-09-iv-00-001", "source": "Collected Papers on Analytical Psychology (1917), Ch. IX — letter to Dr. Loÿ, 1913-02-04"},
    "disagrees": {"printed": "I cannot entirely agree", "shown": "I cannot entirely agree.", "passage_id": "cj-cp-09-viii-00-003", "source": "Collected Papers on Analytical Psychology (1917), Ch. IX — letter to Dr. Loÿ, 1913-02-18"},
    "refines": {"printed": "I have expressed myself very vaguely", "shown": "I have expressed myself very vaguely.", "passage_id": "cj-pu-2-08-00-050", "source": "Psychology of the Unconscious (1916), Pt II, Ch. VIII"},
@@ -81,7 +82,7 @@
    "changes": {"printed": "I once thought it conclusive. It now appears to me fallacious", "shown": "I once thought it conclusive. It now appears to me fallacious.", "passage_id": "jsm-representative-ch10-014", "source": "Representative Government (1861), Ch. X"}
   },
   "mary_wollstonecraft": {
-   "arrives": {"printed": "I utter my sentiments with freedom", "shown": "I utter my sentiments with freedom.", "passage_id": "mw-woman-dedication-002", "source": "A Vindication of the Rights of Woman (1792), Dedication"},
+   "arrives": {"printed": "gentle reader, male or female, do not alarm thyself", "shown": "Gentle reader, male or female, do not alarm thyself.", "passage_id": "mw-woman-ch09-011", "source": "A Vindication of the Rights of Woman (1792), Ch. IX"},
    "agrees": {"printed": "I coincide with you in your opinion", "shown": "I coincide with you in your opinion.", "passage_id": "mw-men-letter-104", "source": "A Vindication of the Rights of Men (1790), Letter"},
    "builds_on": {"printed": "I will go still further", "shown": "I will go still further.", "passage_id": "mw-woman-ch02-023", "source": "A Vindication of the Rights of Woman (1792), Ch. II"},
    "challenges": {"printed": "I here throw down my gauntlet", "shown": "I here throw down my gauntlet.", "passage_id": "mw-woman-ch03-024", "source": "A Vindication of the Rights of Woman (1792), Ch. III"},
@@ -89,7 +90,7 @@
    "refines": {"printed": "I must be allowed to explain myself", "shown": "I must be allowed to explain myself.", "passage_id": "mw-woman-ch06-003", "source": "A Vindication of the Rights of Woman (1792), Ch. VI"}
   },
   "jane_austen": {
-   "arrives": {"printed": "I am delighted to find myself in such a circle", "shown": "I am delighted to find myself in such a circle.", "passage_id": "ja-emma-v2-ch14-013", "source": "Mrs Elton, in Emma (1815), Vol. II, Ch. XIV"},
+   "arrives": {"printed": "How do you do? How do you all do", "shown": "How do you do? How do you all do?", "passage_id": "ja-emma-v3-ch02-008", "source": "Miss Bates, in Emma (1815), Vol. III, Ch. II"},
    "agrees": {"printed": "I perfectly agree with you", "shown": "I perfectly agree with you.", "passage_id": "ja-emma-v3-ch15-004", "source": "Mr Knightley, in Emma (1815), Vol. III, Ch. XV"},
    "disagrees": {"printed": "I cannot quite agree with you", "shown": "I cannot quite agree with you.", "passage_id": "ja-pride-v1-ch02-003", "source": "Mr Bennet, in Pride and Prejudice (1813), Vol. I, Ch. II"},
    "holds": {"printed": "I have nothing farther to say. You know my sentiments", "shown": "I have nothing farther to say. You know my sentiments.", "passage_id": "ja-pride-v3-ch14-013", "source": "Elizabeth Bennet, in Pride and Prejudice (1813), Vol. III, Ch. XIV"},
@@ -178,6 +179,7 @@
    "rests": {"printed": "But no more of this", "shown": "But no more of this.", "passage_id": "th-dav-019", "source": "Answer to Davenant's Preface before Gondibert (1650)"}
   },
   "benjamin_franklin": {
+   "arrives": {"printed": "Friends and Countrymen", "shown": "Friends and Countrymen.", "passage_id": "bf-auto-3-087", "source": "The Autobiography (1788), Part III"},
    "disagrees": {"printed": "I am rather of the contrary opinion", "shown": "I am rather of the contrary opinion.", "passage_id": "bf-am1-05-005", "source": "The Interest of Great Britain considered"},
    "answers": {"printed": "I know not whether I can answer it to your satisfaction", "shown": "I know not whether I can answer it to your satisfaction.", "passage_id": "bf-phil-02-019", "source": "Letters and Papers on Philosophical Subjects (1753), Water-Spouts and Whirlwinds compared, to Doctor ---- of Boston"},
    "holds_with_more": {"printed": "There is a great deal more to be said", "shown": "There is a great deal more to be said.", "passage_id": "bf-am1-05-065", "source": "The Interest of Great Britain considered"},
@@ -186,6 +188,7 @@
    "falls_short": {"printed": "I am still at a loss", "shown": "I am still at a loss.", "passage_id": "bf-elec-19-007", "source": "Letters and Papers on Electricity (1755), Differences in the Qualities of Glass, to Dr. L---- at Charles Town"}
   },
   "william_james": {
+   "arrives": {"printed": "Let me confess to the diffidence with which I find myself standing here to-day", "shown": "Let me confess to the diffidence with which I find myself standing here to-day.", "passage_id": "wj-wtb-e04-001", "source": "The Will to Believe (1881), Reflex Action and Theism"},
    "disagrees": {"printed": "I cannot agree", "shown": "I cannot agree.", "passage_id": "wj-pu-appb-022", "source": "A Pluralistic Universe (1905), Appendix B, The Experience of Activity"},
    "asks": {"printed": "may I ask you", "shown": "May I ask you.", "passage_id": "wj-mt-c15-004", "source": "The Pragmatist, in The Meaning of Truth (1909), Ch. XV, A Dialogue"},
    "challenges": {"printed": "This, indeed, sounds profound, but I challenge the profundity", "shown": "This, indeed, sounds profound, but I challenge the profundity.", "passage_id": "wj-mt-c06-013", "source": "The Meaning of Truth (1907), Ch. VI, A Word More about Truth"},

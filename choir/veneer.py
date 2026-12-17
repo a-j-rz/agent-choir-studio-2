@@ -11,6 +11,13 @@ variant is taken instead, which depends on what was said earlier and never on wh
 A line is {"voice": "figure" | "narrator", "parts": [{"text"} | {"figure_id", "name"}]}. Where the
 fields give no line, it is None and the page shows its plain label.
 
+An arrival (P10-J) is two things: the narrator's line, `arrives`, always; and under it `greets`, the
+figure's greeting: its own printed words where phrases.json has them, else a line of GREETINGS, which
+is a figure's line with a `gloss` (a few words of English, or None), else None.
+
+The last words, the line before them and "rest their cases" wait for the last round, which is the run's
+own (view["last_round"]), never today's.
+
 A figure's own printed words (P10-H; choir/phrases.json, read once, at import). The first time in a
 run that a figure needs a line of a kind it has a phrase for, the line carries `own`: {"shown",
 "source", "passage_id", "to"}, `to` the addressee where our line names one, else None. `parts` then
@@ -23,8 +30,6 @@ import json
 from pathlib import Path
 import re
 from typing import Any
-
-from choir.ring import LAST_ROUND
 
 SHORT = {"marcus_aurelius": "Marcus", "sun_tzu": "Sun Tzu", "saint_paul": "Paul"}
 
@@ -64,6 +69,20 @@ MORE = ("I have something to add.", "I bring something new.")
 CHALLENGE_STANDS = "My challenge stands."
 LAST = ("That is my final position on the matter.", "There I rest my case.",
         "That is where I stand.")
+# figure id → {"text", "gloss"}: a greeting for a figure with no printed one, in its voice; gloss None or
+# a few words of English. Approved by the owner, line by line (P10-J).
+GREETINGS: dict[str, dict[str, str | None]] = {
+    "aristotle": {"text": "Χαίρετε.", "gloss": "Greetings, in Greek"},
+    "sun_tzu": {"text": "諸君。", "gloss": "Gentlemen, in Chinese"},
+    "niccolo_machiavelli": {"text": "Buongiorno. I come in peace.", "gloss": None},
+    "rene_descartes": {"text": "Bonjour. I think.", "gloss": None},
+    "thomas_hobbes": {"text": "Good morrow. I shall be brief.", "gloss": None},
+    "john_locke": {"text": "Good day. I come with no preconceptions.", "gloss": None},
+    "adam_smith": {"text": "Guid day tae ye.", "gloss": "Good day to you, in Scots"},
+    "immanuel_kant": {"text": "Guten Tag. I am punctual, as ever.", "gloss": None},
+    "karl_marx": {"text": "Guten Tag, comrades.", "gloss": None},
+    "charles_darwin": {"text": "How do you do? I came by slow degrees.", "gloss": None},
+}
 
 # ---- The narrator's voice.
 ARRIVES = "{name} has arrived."
@@ -105,13 +124,10 @@ def short(figure_id: str, name: str | None) -> str:
 def script(view: dict[str, Any]) -> dict[str, Any]:
     people = {c["figure_id"]: short(c["figure_id"], c["name"]) for c in view["cast"]}
     own = _Own()
-    turns = _turns(view["turns"], people, own)
+    turns = _turns(view["turns"], people, own, view["last_round"])
     return {
-        "cast": {c["figure_id"]: {
-            "short": people[c["figure_id"]],
-            "arrives": None if c["state"] == "not_arrived" else
-            own.line(c["figure_id"], "arrives")
-            or _narrator(ARRIVES, name=[_person(people, c["figure_id"])])} for c in view["cast"]},
+        "cast": {c["figure_id"]: {"short": people[c["figure_id"]], **_arrival(c, people, own)}
+                 for c in view["cast"]},
         "turns": turns,
         "rounds": _rounds(view, people),
         "failures": [_narrator(FAILED, name=[_person(people, t["figure_id"])])
@@ -119,6 +135,16 @@ def script(view: dict[str, Any]) -> dict[str, Any]:
         "editor": None if view["editor"]["state"] == "waiting" else _narrator(EDITOR),
         "now": _narrator(NOW[view["now"]]) if view["now"] in NOW else None,
         "asks": _asks(view["turns"], people)}
+
+
+def _arrival(member, people, own: "_Own") -> dict[str, Any]:
+    figure_id = member["figure_id"]
+    if member["state"] == "not_arrived":
+        return {"arrives": None, "greets": None}
+    ours = GREETINGS.get(figure_id)
+    greeting = {"voice": "figure", "parts": [{"text": ours["text"]}], "gloss": ours["gloss"]} if ours else None
+    return {"arrives": _narrator(ARRIVES, name=[_person(people, figure_id)]),
+            "greets": own.line(figure_id, "arrives") or greeting}
 
 
 def _asks(turns, people) -> dict[str, Any] | None:
@@ -198,7 +224,8 @@ def _names(people: list[dict[str, str]]) -> list[dict[str, str]]:
 # ---------------------------------------------------------------- the turns
 
 
-def _turns(turns: list[dict[str, Any]], people: dict[str, str], own: _Own) -> list[dict[str, Any]]:
+def _turns(turns: list[dict[str, Any]], people: dict[str, str], own: _Own,
+           last_round: int | None) -> list[dict[str, Any]]:
     """One per turn, in the view's order; chosen in the order spoken. Round 1's lanes finish in any
     order, and an earlier line may not depend on a later one."""
     out = [{"oracle": [], "answer": None, "withdrawals": [], "stances": [], "declares": None,
@@ -211,14 +238,16 @@ def _turns(turns: list[dict[str, Any]], people: dict[str, str], own: _Own) -> li
         out[i]["oracle"].append(own.line(turns[i]["figure_id"], "asks_oracle") or ours)
     spoken = sorted((t["seq"], i) for i, t in enumerate(turns) if t["said"] is not None)
     for _, i in spoken:
-        out[i].update(_spoken(turns[i], people, variants.pick, own))
+        out[i].update(_spoken(turns[i], people, variants.pick, own, last_round))
     return out
 
 
-def _spoken(turn: dict[str, Any], people: dict[str, str], pick, own: _Own) -> dict[str, Any]:
+def _spoken(turn: dict[str, Any], people: dict[str, str], pick, own: _Own,
+            last_round: int | None) -> dict[str, Any]:
     """Our line is picked even where the figure's own words replace it, so that every other line of
     the run is the one it would have been."""
     said, seq, speaker = turn["said"], turn["seq"], turn["figure_id"]
+    at_the_end = turn["round"] is not None and turn["round"] == last_round
     out: dict[str, Any] = {}
 
     def to(kind, variants, obj, index=0):
@@ -240,8 +269,8 @@ def _spoken(turn: dict[str, Any], people: dict[str, str], pick, own: _Own) -> di
     if said["question"]:
         out["question"] = to("asks", QUESTION, said["question"])
     out["challenges"] = [to("challenges", CHALLENGE, c, i) for i, c in enumerate(said["challenges"])]
-    out["declares"] = _declares(turn, pick, own)
-    if turn["round"] == LAST_ROUND and not _insufficient(said):
+    out["declares"] = _declares(turn, pick, own, at_the_end)
+    if at_the_end and not _insufficient(said):
         ours = _line("figure", pick(LAST, seq))
         out["last"] = own.line(speaker, "rests") or ours
     return out
@@ -252,7 +281,7 @@ def _insufficient(said) -> bool:
             or "insufficient_corpus_basis" in said["declarations"])
 
 
-def _declares(turn, pick, own: _Own) -> dict[str, Any] | None:
+def _declares(turn, pick, own: _Own, at_the_end: bool) -> dict[str, Any] | None:
     """The figure's own declarations in one line. None when the registry found them
     contradictory: the page then shows them as declared, with the notice, never smoothed."""
     said = turn["said"]
@@ -268,7 +297,7 @@ def _declares(turn, pick, own: _Own) -> dict[str, Any] | None:
         kind, variants = "refines", REFINED
     elif "no_material_change" in declared:
         kind, variants = (("holds_with_more", HELD_WITH_MORE) if more else
-                          ("holds", HELD_AT_THE_END if turn["round"] == LAST_ROUND else HELD))
+                          ("holds", HELD_AT_THE_END if at_the_end else HELD))
     else:
         kind, variants = None, MORE if more else ()  # no printed words for this one
     words = [pick(variants, turn["seq"])] if variants else []
@@ -300,5 +329,5 @@ def _rounds(view, people) -> list[dict[str, Any]]:
                                                    first=[_person(people, first)]),
             "ends": template and _narrator(template, n=n),
             "rests": _narrator(RESTS, names=_names(live))
-            if stop.get("decision") == "stop" and n < LAST_ROUND else None})
+            if stop.get("decision") == "stop" and n < view["last_round"] else None})
     return out

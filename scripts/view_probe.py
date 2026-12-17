@@ -32,7 +32,7 @@ skips it, as absent runs do: a SKIP is never a pass.
     20  no template holds a title
     21  for all 24 addressees the template is the same: only the name differs
     22  a contradictory declaration gets no line and keeps its notice
-    23  a last word in round 4 only; an early stop gives "rest their cases" and no last word
+    23  a last word in the last round only; an early stop gives "rest their cases" and no last word
     24  the script of a prefix uses nothing after it
     25  a quote's place: every field, curly quotes, a line break, an astral character before it
     26  unbridged terms: marked from the reconciliation on, across a line break; none is []
@@ -74,7 +74,7 @@ skips it, as absent runs do: a SKIP is never a pass.
 P10-H: a figure's own printed words (choir/phrases.json). Cases 18, 19, 21 and 23 test our own lines,
 so they run with no phrases
     55  the file: its hash, the roster's 24, the 14 kinds, and `shown` no more than a raised first letter
-        and an end mark away from `printed`
+        and an end mark away from `printed`, or in ordinary case where that is all capitals
     56  every phrase stands in the passage it names, in this machine's corpora; without them, a SKIP
     57  the first line of a kind is the phrase and the next is ours, for every figure and kind, in both
         topologies; every other line is the one the run has with no phrases
@@ -86,6 +86,26 @@ so they run with no phrases
     62  no module but the view and the app reaches the veneer, and nothing else reads the file
     63  the page: the phrase in quotation marks, its source always under it, our words apart (needs a
         JavaScript engine: without one, a SKIP)
+
+P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
+    64  the last words, the line before them and "rest their cases" follow the run's own limit: three now,
+        four for a run whose trace states none; known at every event from round 1's end; what the page and
+        the map say
+    65  a failed Detective report is said to have failed, in the view, the page, the progress bar, the map
+        and the report; a convergence error alone is not one
+    66  an id in a model's words is drawn as its short name, whole words of this cast only; the view's text
+        is as it was said, and the marks land on the right words after it
+    67  / leads to /view; the old page and its three routes are gone, and respond and health are not
+    68  the box's order; no sentence under the slider; Return asks, Shift+Return does not, nor does one that
+        confirms an input method's word; an empty box asks nothing
+    69  the Host's steps: a tick when done, the spinner when at it again, the score beside a tick only; the
+        searches in a list of their own; the words for who is at work
+    70  the progress bar at every stage: a tick where it worked, none where it failed, was not needed, or is
+        at it again
+    71  "has arrived" for every figure; under it its printed words, else a scripted greeting, else nothing
+    72  the side pane's heading row stays at its top
+    73  each of the 24 has exactly one greeting, printed or scripted; the scripted ones as approved, never as
+        printed words (planted_probe 18: in no request)
 
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run, and case 57's rule
@@ -215,10 +235,12 @@ class Run:
             "status": status, "explanation": f"{fid} explanation {number}",
             "anchors": [f"{fid} anchor {number}"], "left_out": []}}, fid)
 
-    def round_end(self, n, order, reason="no_stop_signal", hard=False):
+    def round_end(self, n, order, reason="no_stop_signal", hard=False, last=3, decision="continue"):
+        """last: the limit the event states; None as before P10-J, when none did and it was four."""
         self.emit("round_complete", "system", {
-            "round": n, "seat_order": order, "hard_fail": hard, "stop": None if hard else {
-                "decision": "continue", "reason": reason, "votes": {f: "other" for f in order}}},
+            "round": n, **({"last_round": last} if last else {}), "seat_order": order, "hard_fail": hard,
+            "stop": None if hard else {
+                "decision": decision, "reason": reason, "votes": {f: "other" for f in order}}},
             round=n)
 
     def answer(self):
@@ -755,12 +777,15 @@ def plainly(case):
     return run
 
 
-def spoken(round=2, pad=0, **more):
-    """(script of Jung's turn, its seq): one turn in this round, after `pad` other events."""
+def spoken(round=2, pad=0, last=3, **more):
+    """(script of Jung's turn, its seq): one turn in this round, after `pad` other events, in a chat
+    whose limit is `last` (round_end)."""
     r = Run().host()
     for f in (A, C, D, B) if round > 1 else (A, C, D):
         r.bind(f)
         r.speak(f)
+    if round > 1:
+        r.round_end(1, CAST, "round_1_blind", last=last)
     r.bind(B, round if round > 1 else None, 1)
     for _ in range(pad):
         r.emit("corpus_search", "figure", {"query": "q"}, B)
@@ -781,8 +806,8 @@ def case_18(m):
     check([text(s) for s in got["stances"]] == want, "the second stance takes the next variant", m)
     got, seq = spoken(round=1, status="insufficient_corpus_basis")
     check(text(got["declares"]) == SAYS[-1][2][seq % 3], f"round 1's status: {text(got['declares'])}", m)
-    got, _ = spoken(round=4, declarations=["no_material_change"])
-    check(text(got["declares"]) == "I have nothing to add.", f"round 4: {text(got['declares'])}", m)
+    got, _ = spoken(round=3, declarations=["no_material_change"])
+    check(text(got["declares"]) == "I have nothing to add.", f"round 3: {text(got['declares'])}", m)
     run = ring_run().events
     view = build_view(run, NAMES)
     got = veneer.script(view)
@@ -821,7 +846,7 @@ def case_19(m):
     a, b = (json.dumps(veneer.script(build_view(run, NAMES))) for _ in range(2))
     check(a == b, "two scripts of the same events differ", m)
     for place, said, variants in [*SAYS, ("last", {}, LAST_WORDS)]:
-        got = {text(one(spoken(round=4 if place == "last" else 2, pad=pad, **said)[0][place]))
+        got = {text(one(spoken(round=3 if place == "last" else 2, pad=pad, **said)[0][place]))
                for pad in range(len(variants))}
         check(len(got) == len(variants), f"{place} {said}: only {sorted(map(str, got))}", m)
 
@@ -873,11 +898,12 @@ def case_22(m):
 
 @plainly
 def case_23(m):
-    for rnd in (1, 2, 3, 4):
-        got, seq = spoken(round=rnd)
-        want = LAST_WORDS[seq % 3] if rnd == 4 else None
-        check(text(got["last"]) == want, f"round {rnd}: last word {text(got['last'])}", m)
-    got, _ = spoken(round=4, status="insufficient_corpus_basis",
+    for limit, rounds in ((3, (1, 2, 3)), (None, (1, 2, 3, 4))):  # today's, and a run saved before it
+        for rnd in rounds:
+            got, seq = spoken(round=rnd, last=limit)
+            want = LAST_WORDS[seq % 3] if rnd == (limit or 4) else None
+            check(text(got["last"]) == want, f"limit {limit}, round {rnd}: last word {text(got['last'])}", m)
+    got, _ = spoken(round=3, status="insufficient_corpus_basis",
                     declarations=["insufficient_corpus_basis"])
     check(got["last"] is None, "a last word after texts that do not reach", m)
     r = Run().host().four()
@@ -907,6 +933,8 @@ def case_24(m):
             facts = {
                 "arrivals": ({f for f, c in got["cast"].items() if c["arrives"]},
                              having("figure_bound")),
+                "greetings": ({f for f, c in got["cast"].items() if c["greets"]},
+                              having("figure_bound")),
                 "failures": ({line["parts"][0]["figure_id"] for line in got["failures"]},
                              having("figure_failed")),
                 "rounds ended": ({r["round"] for r in got["rounds"] if r["ends"]},
@@ -999,8 +1027,9 @@ def case_26(m):
 
 
 # The standalone report of reported()'s run, from scripts/run_report.py as it was before 10b. A
-# change meant to alter the standalone report replaces this: last P10-I, the rules version alone.
-STANDALONE_SHA256 = "65fa0bd1bd5ee935d5f78037fa1f863e714bf37144cf21196d7dba3f1a0374ff"
+# change meant to alter the standalone report replaces this: last P10-J, the rules
+# version, the cost bands and the zones drawn from them.
+STANDALONE_SHA256 = "b359bb86d7ebcd7fee89cb0f24b0dc635f85354e22bb87b684b11fee1acd2174"
 
 
 def reported(root: Path, n=0, kind="run_complete", **payload) -> Path:
@@ -1776,11 +1805,8 @@ async def case_50(m):
           "the group has no name", m)
     lines = run_js(f"{page_js('LENGTH')}\nconst OUT=LENGTH;")
     check(list(lines) == list(DETAIL_LEVELS) and lines == {
-        "one_paragraph": ["One paragraph", "The answer, what decides it and the main caveat."],
-        "three_paragraphs": ["Three paragraphs",
-                             "Adds what complicates it, who disagrees and what it depends on."],
-        "short_essay": ["Short essay", "Builds the argument, then puts the strongest case against it."]},
-        f"the lines {lines}", m)
+        "one_paragraph": "One paragraph", "three_paragraphs": "Three paragraphs",
+        "short_essay": "Short essay"}, f"the names {lines}", m)
     check(DEFAULT_DETAIL == "one_paragraph" and "bare('home'); setLevel('one_paragraph');" in source,
           "the first screen does not start at One paragraph", m)
     async with serving() as (server, client, _root):
@@ -1819,7 +1845,8 @@ def case_52(m):
     check("short_essay" in strings(views["new"]) and "answer_paragraphs" not in json.dumps(views), "", m)
     source = PAGE.read_text(encoding="utf-8")
     pane = source[source.index("  answer() {\n"):source.index("  route() {\n")]
-    got = run_js("let V;const pend=()=>'',names=()=>'';\n" + page_js("h", "word", "DISP", "LENGTH", "count")
+    got = run_js("let V;const S={cast:{}},pend=()=>'',names=()=>'';\n"
+                 + page_js("h", "word", "DISP", "LENGTH", "count", "short", "ids", "nameIds", "hn")
                  + f"\nconst PANE={{{pane}}},VIEWS={json.dumps(views)},OUT={{}};"
                    "for(const k in VIEWS){V=VIEWS[k];OUT[k]=PANE.answer()}")
     if isinstance(got, Skip):
@@ -1833,7 +1860,7 @@ def case_52(m):
     check("Short essay, 1 word<" in got["one word"], got["one word"], m)
     check("<b>the case" not in got["new"] and "the case" in got["new"], "model text as markup", m)
     check(re.search(r"^\.v,.*\.pre\{white-space:pre-line\}", source, re.M), "pre keeps no line breaks", m)
-    check('<p class="v pre">${h(A.answer)}</p><div class="acts">' in source, "the chat's answer", m)
+    check('<p class="v pre">${hn(A.answer)}</p><div class="acts">' in source, "the chat's answer", m)
     return None
 
 
@@ -1887,11 +1914,12 @@ def case_54(m):
 
 
 PHRASES = ROOT / "choir" / "phrases.json"
-PHRASES_SHA256 = "26bb6e0d45a040a24f9eef17d0a4c219009ebbfedcbd471601ab92a8a1aa037b"
+PHRASES_SHA256 = "6f3b33dc77dfc6d14e8db2060a028ad488f0f1045a1d1345f33b5102edb728fe"
 
 
 def said_by(view, script):
-    """(figure, line) of every line a phrase may replace, each figure's in the order it said them."""
+    """(figure, line) of every line a phrase may replace, each figure's in the order it said them; and the
+    narrator's line of its arrival, under which its phrase is shown."""
     for c in view["cast"]:
         if script["cast"][c["figure_id"]]["arrives"]:
             yield c["figure_id"], script["cast"][c["figure_id"]]["arrives"]
@@ -1918,7 +1946,13 @@ def replaced(view, name, m) -> list[tuple[str, str]]:
     for (fid, old), (_, new) in zip(was, now):
         kind = old and kind_of(old)
         mine = veneer.phrases.get(fid, {}).get(kind)
-        if not mine or (fid, kind) in shown:
+        if kind == "arrives":  # the narrator's line stays, and the phrase comes under it
+            check(new == old, f"{name}: {fid} arrives: {new}", m)
+            new = got["cast"][fid]["greets"]
+            if mine is None:  # ours, or none: the same with no phrases
+                check(new == ours["cast"][fid]["greets"], f"{name}: {fid} greets: {new}", m)
+                continue
+        elif not mine or (fid, kind) in shown:
             check(new == old, f"{name}: {fid}: {new}, not {old}", m)
             continue
         shown.append((fid, kind))
@@ -1943,6 +1977,17 @@ def as_figure(run: Run, fid) -> list[dict]:
                              json.dumps(run.events)))
 
 
+def ordinary(printed, shown) -> bool:
+    """`shown` is `printed` with an end mark and its first letter raised, and no more; but words printed wholly
+    in capitals, as a heading is, may be in ordinary case."""
+    raised = printed[0].upper() + printed[1:]
+    if shown[-1:] not in tuple(".?!"):
+        return False
+    if printed.isupper():  # every letter of it
+        return shown[:-1].casefold() == raised.casefold() and shown[0] == raised[0]
+    return shown[:-1] == raised
+
+
 def case_55(m):
     data = PHRASES.read_bytes()
     check(hashlib.sha256(data).hexdigest() == PHRASES_SHA256, "the file is not the one the owner read", m)
@@ -1950,14 +1995,19 @@ def case_55(m):
     figures = held["figures"]
     check(set(figures) == set(NAMES) and len(figures) == 24, f"figures {sorted(figures)}", m)
     check(set(held["kinds"]) == set(OURS) and len(held["kinds"]) == 14, f"kinds {held['kinds']}", m)
-    check(sum(map(len, figures.values())) == 145, "not 145 phrases", m)
+    check(sum(map(len, figures.values())) == 148, "not 148 phrases", m)
     for fid, mine in figures.items():
         check(set(mine) <= set(OURS), f"{fid}: {sorted(set(mine) - set(OURS))}", m)
         for kind, p in mine.items():
             check(set(p) == {"printed", "shown", "passage_id", "source"} and all(p.values()),
                   f"{fid} {kind}: {p}", m)
-            first, end = p["printed"][0].upper() + p["printed"][1:], p["shown"][-1:]
-            check(p["shown"] == first + end and end in ".?!", f"{fid} {kind}: {p['shown']!r}", m)
+            check(ordinary(p["printed"], p["shown"]), f"{fid} {kind}: {p['shown']!r}", m)
+    for printed, shown, want in (
+            ("FELLOW-CITIZENS ALL", "Fellow-citizens all.", True), ("FELLOW-CITIZENS ALL", "FELLOW-CITIZENS ALL.", True),
+            ("FELLOW-CITIZENS ALL", "fellow-citizens all.", False), ("FELLOW-CITIZENS ALL", "Fellow-citizens.", False),
+            ("Friends and Countrymen", "Friends and countrymen.", False), ("let us begin", "Let Us Begin.", False),
+            ("let us begin", "Let us begin.", True), ("let us begin", "Let us begin", False)):
+        check(ordinary(printed, shown) == want, f"{printed!r} shown as {shown!r}: {not want}", m)
     check(veneer.phrases == figures, "the veneer holds something else", m)
 
 
@@ -1994,7 +2044,8 @@ def usage() -> dict[str, Run]:
             r.bridge(B, n)
         for f in (C, B, A, D):
             r.speak(f)
-        for n in (2, 3, 4):  # holds: twice within the rounds, then in the last
+        r.round_end(1, CAST, "round_1_blind")
+        for n in (2, 3):  # holds: once within the rounds, then in the last
             r.bind(B, n, 1)
             r.speak(B, n, 1, **more, answer={"question_id": "q1", "text": "t"}, stances=[
                 {"to": t, "relation": x, "quote": "q"} for t in (A, C)
@@ -2003,8 +2054,9 @@ def usage() -> dict[str, Run]:
                 challenges=[{"to": t, "claim": "c", "quote": "q"} for t in (A, D)])
         runs[f"token_ring, {kind}"] = r.answer()
     last = Run().host()
-    last.bind(B, 4, 1)
-    last.speak(B, 4, 1, declarations=["no_material_change"])
+    last.round_end(1, CAST, "round_1_blind")
+    last.bind(B, 3, 1)
+    last.speak(B, 3, 1, declarations=["no_material_change"])
     runs["token_ring, holds in the last round only"] = last
     hub = Run().host("hub_and_spoke")
     hub.bind(B)
@@ -2051,7 +2103,8 @@ def prefixes(events, name, m) -> int:
         view = build_view(events[:n], NAMES)
         got = veneer.script(view)
         for fid, c in got["cast"].items():
-            check(c["arrives"] in (None, whole["cast"][fid]["arrives"]),
+            check((c["arrives"], c["greets"]) in ((None, None), (whole["cast"][fid]["arrives"],
+                                                                  whole["cast"][fid]["greets"])),
                   f"{name}, event {n}: {fid} arrives otherwise", m)
         for t, mine in zip(view["turns"], got["turns"]):
             full = whole["turns"][next(i for i, w in enumerate(whole_view["turns"]) if (
@@ -2208,6 +2261,491 @@ def case_63(m):
     return None
 
 
+# ---------------------------------------------------------------- P10-J
+
+
+def page_fn(*names) -> str:
+    """The page's own functions of these names, as its source has them: on one line, or to a } of its own."""
+    source = PAGE.read_text(encoding="utf-8")
+    return "\n".join(re.search(rf"^function {n}\((?:.*\}}$|(?s:.*?)^\}})", source, re.M).group(0) for n in names)
+
+
+def drawn(code: str, *names, functions=()):
+    """run_js over the page's own pieces, with the little of a browser that they touch."""
+    return run_js("let V=null,S={cast:{}},models=null,limit=null,live=null,run='r',found=null;const gone={};\n"
+                  + page_js(*names) + "\n" + (page_fn(*functions) if functions else "") + "\n" + code)
+
+
+NAMING = ("h", "word", "count", "list", "person", "short", "col", "ids", "nameIds", "hn", "keyOf", "dots")
+
+
+def plain_text(html) -> str:
+    return re.sub(r"<[^>]*>", "", html).replace("&#39;", "'").strip()
+
+
+def limited(last, rounds, reason="round_cap") -> Run:
+    """A chat that speaks in every round up to `rounds`, where it stops."""
+    r = Run().host().four()
+    r.round_end(1, CAST, "round_1_blind", last=last)
+    for n in range(2, rounds + 1):
+        for i, f in enumerate(CAST, 1):
+            r.bind(f, n, i)
+            r.speak(f, n, i, declarations=["no_material_change"])
+        r.round_end(n, CAST, reason if n == rounds else "no_stop_signal", last=last,
+                    decision="stop" if n == rounds else "continue")
+    return r
+
+
+def case_64(m):
+    from choir.ring import LAST_ROUND
+    check(LAST_ROUND == 3, f"a chat has {LAST_ROUND} rounds", m)
+    for name, last, limit in (("new", 3, 3), ("saved before", None, 4)):
+        r = limited(last, limit)
+        view = build_view(r.events, NAMES)
+        with unphrased():
+            script = veneer.script(view)
+        check(view["last_round"] == limit, f"{name}: the view's limit is {view['last_round']}", m)
+        ends = {t["round"] for t, s in zip(view["turns"], script["turns"]) if s["last"]}
+        check(ends == {limit}, f"{name}: last words in rounds {ends}", m)
+        before = {t["round"] for t, s in zip(view["turns"], script["turns"])
+                  if text(s["declares"]) == "I have nothing to add."}
+        check(before == {limit}, f"{name}: the line before them in rounds {before}", m)
+        check(not any(x["rests"] for x in script["rounds"]), f"{name}: they rest their cases at the cap", m)
+        with unphrased():
+            early = veneer.script(build_view(limited(last, limit - 1, "all_no_material_change").events, NAMES))
+        check(early["rounds"][-1]["rests"] and not any(t["last"] for t in early["turns"]),
+              f"{name}: a stop in round {limit - 1} reads as the last", m)
+        ended = next(i for i, e in enumerate(r.events, 1) if e["type"] == "round_complete")
+        for n in range(1, len(r.events) + 1):
+            got = build_view(r.events[:n], NAMES)["last_round"]
+            check(got == (limit if n >= ended else None), f"{name}, first {n}: the limit is {got}", m)
+        prefixes(r.events, name, m)
+    check(build_view(Run().host("hub_and_spoke").four().answer().events, NAMES)["last_round"] is None,
+          "private rooms have a limit", m)
+    source = PAGE.read_text(encoding="utf-8")
+    views = {str(n): {"last_round": n, "cast": [], "turns": [], "checks": [], "facts": None} for n in (3, 4)}
+    got = drawn(f"const VIEWS={json.dumps(views)},OUT={{}};S={{rounds:[],cast:{{}}}};const nar=s=>s,say=()=>'';"
+                "for(const k in VIEWS){V=VIEWS[k];OUT[k]=roundEnd({round:+k,stop:{reason:'round_cap'}})}",
+                "h", "word", "short", "ids", "nameIds", "hn", "WHY", functions=("roundEnd",))
+    if not isinstance(got, Skip):
+        check("stops, three-round limit" in got["3"] and "stops, four-round limit" in got["4"],
+              f"the page's stop reason: {got}", m)
+    check("figure_ring: 'Figures, later rounds'" in source and "of up to ${V.last_round ?? limit}" in source
+          and "rounds 2 to 4" not in source and "up to 4" not in source and "four-round" not in source,
+          "the page states a limit of its own", m)
+    the_map = (DOCS / "run" / "index.html").read_text(encoding="utf-8")
+    check(the_map.count("'Later rounds'") == 2 and "or at the last round." in the_map
+          and "'3 rounds at most." in the_map and not re.search(r"ounds 2 to 4|round 4|4 rounds", the_map),
+          "the map's rounds", m)
+    return got if isinstance(got, Skip) else None
+
+
+WORDS_FAILED = "The Detective’s report failed. Nothing was checked."
+
+
+def undetected(*stages, report=False) -> Run:
+    run = Run().host("hub_and_spoke").four()
+    run.emit("editor_bound", "editor", {"prompt_sha256": "hash"})
+    run.emit("editor_synthesis", "editor", {"disposition": "balanced_split", "answer": "One.",
+             "convergence": [], "unresolved": [], "what_would_change": []})
+    run.emit("detective_output", "detective", {"classes": {"traced": 1, "declared": 0, "synthesis": 0, "debate": 0}})
+    if report:
+        run.emit("detective_report", "detective", {"hard": 0, "soft": 0, "model_pass": "ok"})
+    for stage in stages:
+        run.emit("detective_error", "detective", {"stage": stage, "error": SECRET})
+    return run.end()
+
+
+def case_65(m):
+    failed = {"hard": None, "soft": None, "model_pass": None, "skipped": None, "failed": True}
+    runs = {"report": (undetected("report"), True), "step": (undetected("step"), True),
+            "both": (undetected("report", "convergence"), True),
+            "convergence": (undetected("convergence"), False),
+            "a report, then convergence": (undetected("convergence", report=True), False)}
+    views = {k: build_view(r.events, NAMES) for k, (r, _) in runs.items()}
+    for k, (_, says) in runs.items():
+        got = views[k]["detective"]
+        check((got == failed) == says and SECRET not in json.dumps(views[k]), f"{k}: {got}", m)
+    check(views["convergence"]["detective"] is None and "failed" not in
+          views["a report, then convergence"]["detective"], "a convergence error is a failed report", m)
+    with tempfile.TemporaryDirectory() as tmp:
+        for i, (k, (run, says)) in enumerate(runs.items()):
+            run.run_id = f"20260101T00003{i}Z-aaaa"
+            for e in run.events:
+                e["run_id"] = run.run_id
+            d = write(Path(tmp), run)
+            (d / "summary.json").write_text(json.dumps({
+                "run_id": run.run_id, "started_at": "2026-01-01T00:00:10.000Z", "status": "complete",
+                "ended_at": "2026-01-01T00:00:40.000Z", "duration_s": 30.0, "annotations": {}}))
+            card = build_scorecard(d)
+            for embedded in (False, True):
+                page = render(card, embedded)
+                said = page.count("The Detective&#x27;s report failed. Nothing was checked.")
+                check((said >= 3) == says and (says or said == 0), f"{k}: the report says it {said} times", m)
+                check(("no Detective report and no model pass" in page) == (not says),
+                      f"{k}: the report shows an absence", m)
+    got = drawn(f"const VIEWS={json.dumps(views)},OUT={{}};const SC={{detective:()=>''}};"
+                "for(const k in VIEWS){V=VIEWS[k];OUT[k]=V.detective?[verdict(),detective(),stations().map(s=>s.note)]:null}",
+                *NAMING, "tally", "claims", "detective", "glass", "size", "SEATS", "ON", functions=("verdict", "stations"))
+    if isinstance(got, Skip):
+        return got
+    for k, (_, says) in runs.items():
+        if says:
+            check(all(plain_text(x).startswith(WORDS_FAILED) for x in got[k][:2]) and got[k][2][4] == "Failed",
+                  f"{k}: the page says {got[k]}", m)
+    check(got["convergence"] is None and WORDS_FAILED not in json.dumps(got["a report, then convergence"]),
+          "the page calls a convergence error a failed report", m)
+    edges, routes = journeys({"failed": views["report"]})
+    check(routes["failed"][-1] == ["detective", WORDS_FAILED] and "editor>detective" in edges,
+          f"the map: {routes['failed'][-1]}", m)
+    return None
+
+
+def marks(html, tag) -> list[str]:
+    return [re.sub(r"<[^>]*>", "", x).replace("&#39;", "'") for x in re.findall(rf"<{tag}(?: [^>]*)?>(.*?)</{tag}>", html)]
+
+
+def case_66(m):
+    said = ("\U0001d49c As carl_jung and sun_tzu's men say, a telephone is no use; carl_jung's telephone, "
+            "not CARL_JUNG, my_carl_jung, carl_jungs or plato. I agree with saint_paul entirely.")
+    r = Run().host()
+    r.bind(A)
+    r.speak(A, position=said, reasoning="plato and carl_jung")
+    hit = {"matched_surface": "telephone", "channels": []}
+    r.emit("horizon_reconciliation", "figure", {"hits": [hit], "unbridged": [hit]}, A)
+    r.bind(B, 2, 1)
+    quotes_ = ["use; carl_jung's telephone", "agree with saint_paul entirely"]
+    r.speak(B, 2, 1, stances=[{"to": A, "relation": "agrees", "quote": q} for q in quotes_])
+    view = build_view(r.events, NAMES)
+    check(view["turns"][0]["said"]["position"] == said, "the view's text is not as it was said", m)
+    stances = view["turns"][1]["said"]["stances"]
+    got = drawn(f"V={json.dumps(view)};S={json.dumps(veneer.script(view))};const t=V.turns[0],OUT={{}};"
+                "const at=p=>{found=p&&{key:keyOf(t),place:p};return words(t,'position',null,t.said.position)};"
+                f"OUT.plain=at(null);OUT.found={json.dumps([s['quoted_turn']['place'] for s in stances])}.map(at);"
+                "OUT.other=words(t,'reasoning',null,t.said.reasoning);"
+                "OUT.quote=quoted(V.turns[1].said.stances[1],null,'Agrees with');"
+                # a mark that begins inside an id takes in the whole name, and one round it stays as it is
+                "t.unbridged=[];const c=t.said.position.indexOf('carl_jung');"
+                "const cp=Array.from(t.said.position.slice(0,c)).length;"
+                "OUT.inside=at({field:'position',index:null,start:cp+5,end:cp+13});"
+                "V={...V,cast:[]};OUT.nobody=hn('carl_jung & plato');",
+                *NAMING, "flag", "lab", functions=("words", "quoted"))
+    if isinstance(got, Skip):
+        return got
+    want = ("\U0001d49c As Jung and Sun Tzu's men say, a telephone is no use; Jung's telephone, not CARL_JUNG, "
+            "my_carl_jung, carl_jungs or plato. I agree with Paul entirely.")
+    check(plain_text(got["plain"]) == want, f"drawn: {plain_text(got['plain'])}", m)
+    check(marks(got["plain"], "u") == ["telephone", "telephone"], f"the term's marks: {marks(got['plain'], 'u')}", m)
+    found = ["".join(marks(x, "mark")) for x in got["found"]]
+    check(found == ["use; Jung's telephone", "agree with Paul entirely"], f"the quotes' marks: {found}", m)
+    check(all(plain_text(x) == want for x in got["found"]), "a mark changes the words", m)
+    check(marks(got["inside"], "mark") == ["Jung and"], f"a mark from inside an id: {marks(got['inside'], 'mark')}", m)
+    check(plain_text(got["other"]) == "plato and Jung", f"no figure of the cast: {got['other']}", m)
+    check("agree with Paul entirely" in plain_text(got["quote"]) and "saint_paul</" not in got["quote"],
+          f"a quote: {got['quote']}", m)
+    check(got["nobody"] == "carl_jung &#38; plato", f"with no cast: {got['nobody']}", m)
+    source = PAGE.read_text(encoding="utf-8")  # every place that prints a model's words draws names
+    raw = re.findall(r"\$\{h\(((?:\w+\.)*(?:quote|point|detail|reason|rationale|explanation|concept|answer|"
+                     r"shortfall|missing_perspective|panel_tension|canonical_question|answer_criterion|"
+                     r"where_encountered))\)\}", source)
+    check(raw == ["q.canonical_question", "q.answer_criterion"],  # the proposal: no cast to name yet
+          f"printed as it was written: {raw}", m)
+    with tempfile.TemporaryDirectory() as tmp:
+        d = reported(Path(tmp))
+        card = build_scorecard(d)
+        cell = {"columns": ["Claim (quote)"], "rows": [["carl_jung says so", "in carl_jungs"]], "after": []}
+        card["clusters"][1]["measures"][0]["breakdown"] = cell
+        card["facts"]["cast"] = [{"figure_id": f, "name": NAMES[f]} for f in CAST]
+        kept = json.dumps(card, default=str)
+        check("<td>Jung says so</td><td>in carl_jungs</td>" in render(card, embedded=True),
+              "the full inspection prints an id in a claim", m)
+        check("<td>carl_jung says so</td>" in render(card) and json.dumps(card, default=str) == kept,
+              "the report by itself, or the card, changed", m)
+    return None
+
+
+async def case_67(m):
+    async with serving() as (server, client, _root):
+        reply = await client.get("/", follow_redirects=False)
+        check(reply.status_code in (302, 303, 307) and reply.headers["location"] == "/view",
+              f"/: {reply.status_code} {reply.headers.get('location')}", m)
+        for path in ("/stream", "/stream/live", "/run/host"):
+            for send in (client.get, client.post):
+                reply = await send(path)
+                check(reply.status_code == 404, f"{path}: {reply.status_code}", m)
+        reply = await client.post("/run/20260101T000000Z-aaaa/respond", json={"kind": "view", "answer": ""})
+        check(reply.status_code == 404 and "detail" in reply.json() and reply.json()["detail"] != "Not Found",
+              f"respond: {reply.status_code} {reply.text}", m)
+        check((await client.get("/health")).json() == {"status": "ok"}, "/health", m)
+        check(not any(hasattr(server, x) for x in ("fake_body", "HostRequest", "editor_demo", "host_run")),
+              "what only those routes used is still there", m)
+    check(not (ROOT / "frontend" / "index.html").exists(), "the old page is still there", m)
+
+
+def case_68(m):
+    source = PAGE.read_text(encoding="utf-8")
+    box = source[source.index('<div class="box">'):source.index('<div id="askstat"')]
+    order = [box.index(x) for x in ("<textarea", "<hr>", '<fieldset id="length"', '<button id="send"')]
+    check(order == sorted(order) and "<p" not in box, f"the box: {order}", m)
+    check(re.search(r"#home h1\{[^}]*font-style:italic", source), "the heading is not in italic", m)
+    for gone_ in ("lengthsays", "A few minutes, a few cents", "Closing the tab stops it", "main caveat"):
+        check(gone_ not in source, f"still there: {gone_}", m)
+    check("window.onbeforeunload = e => { e.preventDefault(); return ''; };" in source,
+          "the browser's own warning is gone", m)
+    check(re.search(r"^textarea\{[^}]*resize:none;max-height:40vh", source, re.M)
+          and "if ($('reply')) grow($('reply'))" in source, "a long text does not grow the box", m)
+    handler = re.search(r"document\.addEventListener\('keydown', (e => \{\n  if \(!sends\(e\).*?\n\})\);", source,
+                        re.S).group(1)
+    keys = {"Return": {}, "Shift": {"shiftKey": True}, "Ctrl": {"ctrlKey": True}, "Cmd": {"metaKey": True},
+            "composing": {"isComposing": True}, "composing, Safari": {"keyCode": 229}, "a letter": {"key": "a"}}
+    got = run_js("let did=[];const send=()=>did.push('send'),reply=x=>did.push('reply '+x);\n" + page_js("sends")
+                 + f"\nconst on={handler};const OUT={{}};for(const [k,x] of Object.entries({json.dumps(keys)}))"
+                   "for(const id of ['question','reply','find'])for(const value of ['words',' ']){did=[];"
+                   "on({key:'Enter',keyCode:13,...x,target:{id,value},preventDefault(){did.push('kept')}});"
+                   "OUT[[k,id,value].join('/')]=did.join(' ')}")
+    if isinstance(got, Skip):
+        return got
+    for k in keys:
+        sends = k in ("Return", "Ctrl", "Cmd")
+        want = {"question/words": "kept send", "reply/words": "kept reply text", "question/ ": "kept",
+                "reply/ ": "kept"} if sends else {}
+        for where in ("question/words", "question/ ", "reply/words", "reply/ ", "find/words", "find/ "):
+            check(got[f"{k}/{where}"] == want.get(where, ""), f"{k} in {where}: {got[f'{k}/{where}']!r}", m)
+    check("if ($('send').disabled || !question) return;" in source, "Return asks while Ask is disabled", m)
+    return None
+
+
+def at_each(events):
+    """type → the views right after each event of it."""
+    out: dict[str, list] = {}
+    for n, e in enumerate(events, 1):
+        out.setdefault(e["type"], []).append(build_view(events[:n], NAMES))
+    return out
+
+
+def asked_and_researched() -> Run:
+    """Vague; answered; read again; scored, researched, scored again; the chat; a fact looked up; a report."""
+    run = Run("20260101T000021Z-aaaa")
+    run.emit("run_started", "system", {"note": "probe"})
+    triaged(run, "clarify", gaps=())
+    run.emit("awaiting_user", "system", {"kind": "clarify", "asked": {"question": "which?"}})
+    run.emit("user_response", "system", {"kind": "clarify", "answer": "that", "via": "http"})
+    triaged(run)
+    scored(run, 3, "provisional")
+    research_pass(run)
+    scored(run, 6)
+    run.emit("cast_corpus_search", "host", {})
+    for e in Run().host().events[2:]:
+        run.emit(e["type"], e["role"], e["payload"])
+    for f in CAST:
+        run.bind(f)
+    for f in CAST:
+        run.speak(f)
+    run.round_end(1, CAST, "round_1_blind")
+    research_pass(run, facts=1, stage="intervention")
+    run.bind(B, 2, 1)
+    run.speak(B, 2, 1)
+    run.round_end(2, [B], "all_no_material_change", decision="stop")
+    run.emit("editor_bound", "editor", {"prompt_sha256": "hash"})
+    run.emit("editor_synthesis", "editor", {"disposition": "balanced_split", "answer": "One."})
+    run.emit("detective_bound", "detective", {})
+    run.emit("detective_report", "detective", {"hard": 0, "soft": 0, "model_pass": "ok"})
+    return run.end()
+
+
+def case_69(m):
+    at = at_each(asked_and_researched().events)
+    views = {"reading": at["host_bound"][0], "reading, after the answer": at["host_bound"][1],
+             "the answer is in": at["user_response"][0], "scoring": at["host_score_bound"][0],
+             "scoring again": at["host_score_bound"][1], "casting": at["cast_corpus_search"][0]}
+    got = drawn(f"const VIEWS={json.dumps(views)},OUT={{}};for(const k in VIEWS){{V=VIEWS[k];OUT[k]=hostList()}}",
+                "h", "count", "facts", "list2", functions=("hostList",))
+    if isinstance(got, Skip):
+        return got
+    rows = {k: [(c, plain_text(x)) for c, x in re.findall(r'<li class="(\w*)">(.*?)</li>', v)]
+            for k, v in got.items()}
+    read, hard = "Reading the question", "Weighing how hard it is"
+    want = {"reading": [("now", f"{read}, working"), ("", hard)],
+            "reading, after the answer": [("now", f"{read}, working"), ("", hard)],
+            "the answer is in": [("now", f"{read}, working"), ("", hard)],
+            "scoring": [("ok", f"{read}, done"), ("now", f"{hard}, working")],
+            "scoring again": [("ok", f"{read}, done"), ("now", f"{hard}, working")],
+            "casting": [("ok", f"{read}, done"), ("ok", f"{hard}: 6 of 10, done")]}
+    for k in want:
+        check(rows[k] == want[k], f"{k}: {rows[k]}", m)
+    source = PAGE.read_text(encoding="utf-8")
+    ok = re.search(r"#words li\.ok::before\{([^}]*)\}", source).group(1)
+    check("var(--ok)" in ok and "rotate:45deg" in ok and re.search(r"--ok:light-dark\(#\w+,#\w+\)", source),
+          f"a finished step's mark: {ok}", m)
+    views = {"first": at["research_query"][0], "third": at["research_results"][1], "second pass":
+             at["research_query"][2]}
+    work = re.search(r"  researching\(\) \{\n.*?\n  \},\n", source, re.S).group(0)
+    got = drawn(f"const VIEWS={json.dumps(views)},OUT={{}},SC={{}},WORK={{{work}}};"
+                "for(const k in VIEWS){V=VIEWS[k];OUT[k]=WORK.researching().words}", *NAMING)
+    lists = {k: re.search(r'<div class="hits" data-list="(\w+)" tabindex="0" role="region" aria-label="[^"]+">',
+                          v) for k, v in got.items()}
+    check(all(lists.values()) and [lists[k].group(1) for k in views] == ["pre_panel", "pre_panel", "intervention"],
+          f"the searches' own scrolling list: {got}", m)
+    check(got["first"].count('class="hit"') == 1 and got["third"].count('class="hit"') == 2
+          and got["first"].index("Using Exa") < got["first"].index('class="hits"'), f"its searches: {got}", m)
+    css = {x: re.search(rf"{re.escape(x)}\{{([^}}]*)\}}", source).group(1) for x in
+           ("#card24.fixed", "#card24.fixed #words", ".hits")}
+    check(re.search(r"(?:^|;)height:\d+px;grid-template-rows:minmax\(0,1fr\)", css["#card24.fixed"]) and "overflow-y:auto" in css[".hits"]
+          and css["#card24.fixed #words"].startswith("grid-template-rows:auto auto minmax(0,1fr)")
+          and "classList.toggle('fixed', w?.key === 'researcher')" in source, f"the card grows: {css}", m)
+    check("if (follows) o.scrollTop = o.scrollHeight;" in page_fn("patch"), "the newest is not kept in view", m)
+    one_turn = Run().host()
+    one_turn.bind(A)
+    before = build_view(one_turn.events, NAMES)
+    one_turn.emit("corpus_search", "figure", {"query": "what carl_jung said"}, A)
+    got = drawn(f"const OUT=[{json.dumps(before)},{json.dumps(build_view(one_turn.events, NAMES))}].map(v=>{{V=v;"
+                f"S={json.dumps(veneer.script(before))};return ended(V.turns[0])}});",
+                *NAMING, "FAILURE", "over", "retries", "busy", functions=("ended",))
+    check([plain_text(x) for x in got] == ["Considering", "Reading about what Jung said"], f"at work: {got}", m)
+    check("${dots}Writing</p>" in source and "Searched for <q>" in source
+          and not re.search(r"\$\{dots\}Working|'Working'|Searching for", source), "the words at work", m)
+    return None
+
+
+def case_70(m):
+    run = asked_and_researched()
+    at = at_each(run.events)
+    failed = Run()
+    triaged(failed)
+    scored(failed, 3, "provisional")
+    research_pass(failed, fails=True)
+    failed.emit("host_decision_record", "host", {"original_question": "q", "triage": {"outcome": "proceed"},
+                "classification": None, "scoring": None, "cast": None})
+    hard, invalid = ends()["hard fail"][0], ends()["editor invalid"][0]
+    H, R, F, E, D = range(5)
+    views = {  # name → (the view, the stops with a tick, the one at work, the notes)
+        "reading": (at["host_bound"][0], [], H, {}),
+        "waiting": (at["awaiting_user"][0], [], H, {H: "Waiting for you", R: "Not needed"}),
+        "reading again": (at["host_bound"][1], [], H, {}),
+        "researching": (at["research_input"][0], [H], R, {}),
+        "scoring again": (at["host_score_bound"][1], [R], H, {}),
+        "casting": (at["cast_corpus_search"][0], [R], H, {}),
+        "deliberating": (at["figure_bound"][0], [H, R], F, {}),
+        "researching again": (at["research_input"][1], [H], R, {}),
+        "a second round": (at["figure_bound"][4], [H, R], F, {}),
+        "writing": (at["editor_bound"][0], [H, R, F], E, {}),
+        "written": (at["editor_synthesis"][0], [H, R, F, E], None, {}),
+        "inspecting": (at["detective_bound"][0], [H, R, F, E], D, {}),
+        "reported": (at["detective_report"][0], [H, R, F, E, D], None, {}),
+        "over": (at["run_complete"][0], [H, R, F, E, D], None, {}),
+        "the research failed": (build_view(failed.end("run_failed").events, NAMES), [], None, {R: "Failed"}),
+        "two figures failed": (build_view(hard.events, NAMES), [H], None, {}),
+        "the Editor failed": (build_view(invalid.events, NAMES), [H, F], None, {E: "Failed"}),
+        "the report failed": (build_view(undetected("report").events, NAMES), [H, F, E], None, {D: "Failed"}),
+        "no report": (build_view(undetected("report").events[:-1], NAMES), [H, F, E], None, {D: "Failed"})}
+    asks_view = Run().host()  # its decision is made, so it has a record, and it is at work again
+    asks_view.emit("awaiting_user", "system", {"kind": "view", "asked": {"question": "what do you think?"}})
+    views["gathering the four"] = (at["host_decision_record"][0], [R], H, {})
+    views["asking for a view"] = (build_view(asks_view.events, NAMES), [], H, {H: "Waiting for you"})
+    none_needed = Run()
+    triaged(none_needed, gaps=())
+    scored(none_needed, 3)
+    views["no research"] = (build_view(none_needed.events, NAMES), [], H, {R: "Not needed"})
+    got = drawn(f"const VIEWS={json.dumps({k: v[0] for k, v in views.items()})},OUT={{}};"
+                "for(const k in VIEWS){V=VIEWS[k];OUT[k]=stations()}", "SEATS", "ON", functions=("stations",))
+    if isinstance(got, Skip):
+        return got
+    for k, (_, ticks, on, notes) in views.items():
+        state = [x["state"] for x in got[k]]
+        check([i for i, x in enumerate(state) if x == "done"] == ticks, f"{k}: ticks {state}, not {ticks}", m)
+        check([i for i, x in enumerate(state) if x == "on"] == ([] if on is None else [on]), f"{k}: at work {state}", m)
+        check({i: x["note"] for i, x in enumerate(got[k]) if x["note"]} == notes, f"{k}: {got[k]}", m)
+    source = PAGE.read_text(encoding="utf-8")
+    tick = re.search(r"^const TICK = '(.*)';$", source, re.M).group(1)
+    check("<path d=" in tick and source.count("${TICK}") == 1, "the tick is not a shape, once a stop", m)
+    check(".seat.done .tick{display:block}" in source and re.search(r"\.pic \.tick\{display:none", source)
+          and ".pic .tick circle{fill:var(--ok)}" in source, "when the tick shows", m)
+    check("state === 'done' ? ', done' : ''" in page_fn("relay"), "the hidden text does not say it", m)
+    return None
+
+
+def case_71(m):
+    check(veneer.GREETINGS == {} or all(set(x) == {"text", "gloss"} for x in veneer.GREETINGS.values()),
+          f"the greetings: {veneer.GREETINGS}", m)
+    quiet = next(f for f in CAST if "arrives" not in veneer.phrases[f])
+    printed = next((f for f in NAMES if "arrives" in veneer.phrases[f]), None)
+    kept, veneer.GREETINGS = veneer.GREETINGS, {
+        quiet: {"text": "Hail <all>.", "gloss": "good <day>"}, printed: {"text": "never shown", "gloss": None}}
+    try:
+        r = Run().host()
+        r.bind(quiet)
+        script = veneer.script(build_view(r.events, NAMES))
+        mine = veneer.script(build_view(as_figure_of(printed), NAMES))["cast"][printed]
+        veneer.GREETINGS[quiet] = {**veneer.GREETINGS[quiet], "gloss": None}
+        bare = veneer.script(build_view(r.events, NAMES))["cast"][quiet]
+    finally:
+        veneer.GREETINGS = kept
+    ours = script["cast"][quiet]
+    check(ours["greets"] == {"voice": "figure", "parts": [{"text": "Hail <all>."}], "gloss": "good <day>"}
+          and "own" not in ours["greets"], f"a scripted greeting: {ours['greets']}", m)
+    for who, c in ((quiet, ours), (printed, mine)):
+        check(text(c["arrives"]) == f"{veneer.short(who, NAMES[who])} has arrived."
+              and c["arrives"]["voice"] == "narrator", f"{who}: {c['arrives']}", m)
+    check((mine["greets"].get("own") or {}).get("shown") == veneer.phrases[printed]["arrives"]["shown"],
+          f"its own printed words come first: {mine['greets']}", m)
+    check(all(c["arrives"] is None and c["greets"] is None for f, c in script["cast"].items() if f != quiet),
+          "a figure not yet here", m)
+    without = veneer.script(build_view(r.events, NAMES))["cast"][quiet]
+    check(without["arrives"] and (without["greets"] is None) == (quiet not in veneer.GREETINGS),
+          f"with no greeting: {without}", m)
+    lines = {"scripted": ours["greets"], "no gloss": bare["greets"], "printed": mine["greets"]}
+    got = run_js("const col=f=>'';\n" + page_js("h", "own", "say")
+                 + f"\nconst LINES={json.dumps(lines)},OUT={{}};for(const k in LINES)OUT[k]=say(LINES[k]);")
+    if isinstance(got, Skip):
+        return got
+    check(got["scripted"] == '<p class="sc">Hail &#60;all&#62;. <span class="gloss">good &#60;day&#62;</span></p>',
+          f"drawn: {got['scripted']}", m)
+    check(got["no gloss"] == '<p class="sc">Hail &#60;all&#62;.</p>', f"with no gloss: {got['no gloss']}", m)
+    check('class="shown">“' in got["printed"] and 'class="src"' in got["printed"], got["printed"], m)
+    source = PAGE.read_text(encoding="utf-8")
+    check("p.push(say(S.cast[t.figure_id]?.arrives), say(S.cast[t.figure_id]?.greets));" in source
+          and re.search(r"\.gloss\{font:13px", source), "the page draws them in another order, or the gloss large", m)
+    return None
+
+
+# SHA-256 of veneer.GREETINGS as JSON, as the owner approved it.
+GREETINGS_SHA256 = "d436ae99f6b3b521315678713034600fd7a6fc86bb504bbeeaf12e0c1dfd2417"
+
+
+def case_73(m):
+    held = json.dumps(veneer.GREETINGS, ensure_ascii=False, sort_keys=True)
+    check(hashlib.sha256(held.encode()).hexdigest() == GREETINGS_SHA256, "not the lines the owner approved", m)
+    for fid in NAMES:
+        printed, ours = veneer.phrases[fid].get("arrives"), veneer.GREETINGS.get(fid)
+        check((printed is None) != (ours is None), f"{fid}: printed {printed}, scripted {ours}", m)
+        line = veneer.script(build_view(as_figure_of(fid), NAMES))["cast"][fid]["greets"]
+        if printed:
+            check((line.get("own") or {}).get("shown") == printed["shown"] and "gloss" not in line, f"{fid}: {line}", m)
+        elif ours:
+            check(line == {"voice": "figure", "parts": [{"text": ours["text"]}], "gloss": ours["gloss"]},
+                  f"{fid}: drawn as printed words, or not as approved: {line}", m)
+    check(len(NAMES) == 24 and set(veneer.GREETINGS) <= set(NAMES), "not the roster", m)
+    said = {x["text"] for x in veneer.GREETINGS.values()}
+    for path in (ROOT / "prompts").glob("*.md"):
+        check(not any(x in path.read_text(encoding="utf-8") for x in said), f"{path.name} holds a greeting", m)
+
+
+def as_figure_of(fid) -> list[dict]:
+    r = Run().host()
+    r.bind(B)
+    return as_figure(r, fid)
+
+
+def case_72(m):
+    source = PAGE.read_text(encoding="utf-8")
+    pane, head = (re.search(rf"{re.escape(x)}\{{([^}}]*)\}}", source).group(1) for x in
+                  ("\n#pane", "#pane>header"))
+    check("position:sticky;top:0" in head and "background:var(--bg)" in head and "z-index:1" in head,
+          f"its heading row scrolls away, or is seen through: {head}", m)
+    check("padding:0 20px 40px" in pane and "overflow-y:auto" in pane, f"a gap above the heading: {pane}", m)
+    check(source.count('<button id="close"') == 1 and "redraw(P, `<header>" in source, "not in every view of it", m)
+
+
 def quotes(view):
     """Every stance, question and challenge in a view, with its turn."""
     for t in view["turns"]:
@@ -2288,7 +2826,7 @@ CASES = [
     ("20 no title", case_20),
     ("21 the addressee never chooses the line", case_21),
     ("22 a contradictory declaration is not smoothed", case_22),
-    ("23 a last word in round 4 only", case_23),
+    ("23 a last word in the last round only", case_23),
     ("24 the script uses nothing after the prefix", case_24),
     ("25 a quote's place", case_25),
     ("26 unbridged terms where they stand", case_26),
@@ -2327,6 +2865,16 @@ CASES = [
     ("61 a withheld line uses nothing up", case_61),
     ("62 no model's input can hold a phrase", case_62),
     ("63 the phrase and its source on the page", case_63),
+    ("64 a run's own limit: the last words, and what the page says", case_64),
+    ("65 a Detective whose report failed says so", case_65),
+    ("66 names, not ids, and the marks still land", case_66),
+    ("67 the front door", case_67),
+    ("68 the question box, and Return", case_68),
+    ("69 the Host's steps, the searches, the words at work", case_69),
+    ("70 a tick on each stop that worked", case_70),
+    ("71 an arrival and its greeting", case_71),
+    ("72 the pane's heading row stays", case_72),
+    ("73 one greeting each, printed or scripted", case_73),
 ]
 
 

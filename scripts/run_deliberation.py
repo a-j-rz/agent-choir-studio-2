@@ -265,14 +265,17 @@ def fault_configure(run_cap: float | None = None,
 
 
 def parse_role_timeouts(values: list[str] | None) -> dict[str, float]:
-    """ROLE=SECONDS, repeatable; an unknown role or a non-positive time is refused."""
+    """ROLE=SECONDS, repeatable; an unknown role, figure_ring (which no call is made as) or a
+    non-positive time is refused."""
     from core.config import ROLES
     out = {}
     for value in values or []:
         role, sep, seconds = value.partition("=")
         if not sep or role not in ROLES:
             raise ValueError(f"--role-timeout {value!r}: want ROLE=SECONDS, ROLE one of "
-                             f"{', '.join(ROLES)}")
+                             f"{', '.join(r for r in ROLES if r != 'figure_ring')}")
+        if role == "figure_ring":  # a config role only: every figure turn is called as "figure"
+            raise ValueError(f"--role-timeout {value!r}: use figure, which covers every round")
         out[role] = float(seconds)
         if out[role] <= 0:
             raise ValueError(f"--role-timeout {value!r}: seconds must be positive")

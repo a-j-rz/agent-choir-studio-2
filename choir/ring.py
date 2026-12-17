@@ -1,7 +1,7 @@
 """Token-ring's rules as pure functions over turn records (Decisions L1–L3; Topology §10–§12).
 
 No runner, no prompts, no events, no model: 6b wires these in. A turn record is
-(round, seat, figure_id, turn), where turn is a Contribution (round 1), a RingTurn (rounds 2–4)
+(round, seat, figure_id, turn), where turn is a Contribution (round 1), a RingTurn (round 2 on)
 or FAILED; records are applied in (round, seat) order.
 
     seat_order(cast, round)         who speaks in which seat
@@ -23,7 +23,7 @@ from choir.ring_turn import (CONTRIBUTION, MOVEMENT, RingTurn, declaration_breac
 FAILED = "failed"
 QUESTION_LIMIT = 1   # outstanding questions per figure (§11)
 CHALLENGE_LIMIT = 2  # unresolved challenges per figure (§11)
-LAST_ROUND = 4
+LAST_ROUND = 3  # 4 until P10-J; a run's own limit is in its round_complete events
 QUOTE_MIN_WORDS = 3  # a quote anchor's length, in words (L2); figure_ring.md is filled from these
 QUOTE_MAX_WORDS = 40
 
@@ -36,7 +36,7 @@ class TurnRecord(NamedTuple):
 
 
 def seat_order(cast: list[str], round: int) -> list[str]:
-    """The cast rotated left by round - 1: R1 ABCD, R2 BCDA, R3 CDAB, R4 DABC (§10)."""
+    """The cast rotated left by round - 1: R1 ABCD, R2 BCDA, R3 CDAB (§10)."""
     if not 1 <= round <= LAST_ROUND:
         raise ValueError(f"round {round} is outside 1–{LAST_ROUND}")
     shift = (round - 1) % len(cast)
@@ -167,7 +167,7 @@ class RingRegistry:
         if isinstance(turn, Contribution):
             assert round == 1, "a Contribution is a round 1 turn"
             return []
-        assert isinstance(turn, RingTurn) and round >= 2, "a RingTurn is a round 2–4 turn"
+        assert isinstance(turn, RingTurn) and round >= 2, "a RingTurn is a turn of round 2 or later"
 
         at = (round, seat)
         notices: list[dict] = []

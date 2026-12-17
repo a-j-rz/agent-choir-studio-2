@@ -14,7 +14,7 @@
 -->
 <style>
 /* Walls mean "did not hear". Italic = scripted by code. Upright serif = the model's words; in quotation marks with a source under it, the figure's own printed words; tinted block = quoted or the author's own text. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#191313);--ink:light-dark(#241618,#f1e9e8);--soft:light-dark(#6b5759,#b9a6a6);--side:#4a1520;--tint:light-dark(#f7f0ee,#261c1c);--line:light-dark(#e2d4d1,#43312f);--wall:light-dark(#4a1520,#a86b74);--flag:light-dark(#b23a00,#ff9a63);
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191313);--ink:light-dark(#241618,#f1e9e8);--soft:light-dark(#6b5759,#b9a6a6);--side:#4a1520;--tint:light-dark(#f7f0ee,#261c1c);--line:light-dark(#e2d4d1,#43312f);--wall:light-dark(#4a1520,#a86b74);--flag:light-dark(#b23a00,#ff9a63);--ok:light-dark(#2e7d32,#66bb6a);
 --s0:light-dark(#1f4fa3,#8fb4f5);--s1:light-dark(#855600,#e5b454);--s2:light-dark(#0c6b6b,#6fcaca);--s3:light-dark(#6a3fb0,#c3a3f5);
 --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -50,7 +50,7 @@ h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}b
 .flash{background:var(--tint);outline:2px solid var(--c)}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts button{border:1px solid var(--line);background:none;border-radius:16px;min-height:32px;padding:3px 12px;font-size:13.5px;text-align:left;line-height:1.25}.acts button:hover{border-color:var(--wall)}
 .acts .ob{display:flex;align-items:center;gap:7px;padding-left:5px}.ob .disc{width:24px;height:24px;border-radius:50%}
-.sc{font:italic 400 17px/1.4 var(--serif);color:var(--soft);margin-block:6px 3px}.sc b{font-weight:600;color:var(--c,inherit)}
+.sc{font:italic 400 17px/1.4 var(--serif);color:var(--soft);margin-block:6px 3px}.sc b{font-weight:600;color:var(--c,inherit)}.gloss{font:13px var(--sans);margin-left:6px}
 .own{margin-block:6px 5px;line-height:1.4}.own .shown{font:600 17px/1.4 var(--serif)}.own .to{font-size:13.5px;color:var(--soft);white-space:nowrap}.own .to b{font-weight:600;color:var(--c,inherit)}.own .src{font-size:12.5px;line-height:1.35;color:var(--soft)}
 .leak{text-decoration:underline wavy var(--flag) 1.5px;text-underline-offset:4px}mark{background:light-dark(#ffe9a8,#6b4d10);color:inherit;border-radius:3px;padding:1px 0}
 .nar.sc{font-size:16px;margin:0}.nar{text-align:center;font-size:14px;color:var(--soft);padding:9px 10px}.nar b{color:var(--ink);font-weight:600}
@@ -62,14 +62,14 @@ h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}b
 .new{animation:in .35s both}@keyframes in{from{opacity:0;translate:0 8px}}
 .dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c,var(--wall));margin-right:4px}body:is(.play,.live) .dots i{animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s!important}.dots i:nth-child(3){animation-delay:.4s!important}@keyframes b{to{translate:0 -5px;opacity:.4}}
 .go,.quiet{min-height:44px;border:0;border-radius:8px;padding:0 16px;font-weight:500;background:var(--wall);color:var(--bg)}.quiet{background:var(--tint);color:var(--ink);border:1px solid var(--line)}.go:disabled,.quiet:disabled{opacity:.4;cursor:default}
-textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 12px;font:17px/1.4 var(--serif)}
+textarea{display:block;width:100%;resize:none;max-height:40vh;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 12px;font:17px/1.4 var(--serif)}
 #livebar{margin:8px 20px 16px;border:1.5px solid var(--wall);border-radius:12px;padding:12px;display:grid;gap:8px}.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.line .small{flex:1 1 200px}#livebar .line b{color:var(--flag)}#livebar .line span{flex:1}
 @media(max-width:760px){#livebar{margin:0 10px 10px}}
 #down{align-self:end;justify-self:center;margin-bottom:10px;z-index:2;border:0;border-radius:20px;min-height:40px;padding:0 18px;background:var(--wall);color:var(--bg);font-weight:500;box-shadow:0 2px 12px #0005}
 #app.alone{grid-template-columns:248px minmax(0,1fr)}#app.alone :is(#pane,#tabs,#rooms,#key,#top>div){display:none!important}#app.alone #top{display:none}@media(max-width:1100px){#app.alone{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:760px){#app.alone{grid-template-columns:minmax(0,1fr)}#app.alone #top{display:flex;border:0;padding:6px 12px 0}}
 /* The first screen, and all past runs */
-#home{overflow-y:auto}#home>div{min-height:100%;display:grid;place-content:center;justify-items:center;gap:22px;padding:30px 20px;grid-template-columns:minmax(0,780px)}#home h1,#lib h1{font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance}#home h1{font-size:clamp(32px,4.6vw,50px);text-align:center}
-.box{width:100%;border:2px solid var(--wall);border-radius:16px;padding:14px 16px;display:grid;gap:8px}.box:focus-within{outline:3px solid var(--s1);outline-offset:2px}.box textarea{border:0;padding:0;resize:none;outline:0;font-size:21px;min-height:92px}.box .go{min-width:88px;font-weight:600}/* The answer's length: radio buttons, drawn as stops on a track. The last is not available */
+#home{overflow-y:auto}#home>div{min-height:100%;display:grid;place-content:center;justify-items:center;gap:22px;padding:30px 20px;grid-template-columns:minmax(0,780px)}#home h1,#lib h1{font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance}#home h1{font-size:clamp(32px,4.6vw,50px);font-style:italic;text-align:center}
+.box{width:100%;border:2px solid var(--wall);border-radius:16px;padding:16px 18px;display:grid;gap:14px}.box:focus-within{outline:3px solid var(--s1);outline-offset:2px}.box textarea{border:0;padding:0;resize:none;outline:0;font-size:21px;min-height:150px}.box hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}.box .go{min-width:88px;font-weight:600;margin-left:auto}/* The answer's length: radio buttons, drawn as stops on a track. The last is not available */
 #length{border:0;margin:0;padding:0;display:grid;gap:4px}#length:disabled{opacity:.55}
 .stops{--at:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.stops:has(label:nth-child(2) input:checked){--at:1}.stops:has(label:nth-child(3) input:checked){--at:2}
 .stops::before,.stops::after{content:"";position:absolute;top:14px;left:12.5%;height:4px;border-radius:2px}.stops::before{width:75%;background:var(--line)}.stops::after{width:calc(var(--at)*25%);background:var(--wall);transition:width .2s}
@@ -85,19 +85,20 @@ textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line);b
 /* A figure's one line, beside whatever portrait is pointed at */
 #bio{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:10px 14px;border-radius:10px;width:max-content;max-width:min(250px,calc(100vw - 12px))}#bio b{display:block;font:500 18px/1.25 var(--serif);margin-bottom:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* The relay: who has the work */
+/* The relay: who has the work, and a tick on each who has done it */
+.pic{position:relative}.pic .tick{display:none;position:absolute;top:-8px;right:-9px;width:21px;height:21px;stroke:var(--tint);stroke-width:2.6}.pic .tick circle{fill:var(--ok)}.seat.done .tick{display:block}
 #relay{--in:24px;position:relative;margin:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:16px 24px 30px;border-bottom:1px solid var(--line);background:var(--tint)}#relay::before{content:"";position:absolute;bottom:13px;left:calc(24px + (100% - 48px)/10);right:calc(24px + (100% - 48px)/10);border-top:3px solid var(--line)}
-.seat{position:relative;display:grid;justify-items:center;align-content:start;gap:9px;font-size:13.5px;color:var(--soft);text-align:center;line-height:1.25}.seat .disc{width:44px;height:44px;border-radius:11px;filter:grayscale(1);opacity:.45;transition:.5s;background:var(--bg)}.seat.done .disc{filter:none;opacity:1}.seat.on{color:var(--ink);font-weight:600}.seat.on .disc{filter:none;opacity:1}.seat.on>.disc{scale:1.18;box-shadow:0 0 0 3px var(--tint),0 0 0 6px var(--wall)}.seat .halo{display:none}.seat.on .halo{display:block;position:absolute;top:-4px;width:52px;height:52px;border-radius:15px;border:3px solid var(--wall);animation:halo 1.8s infinite}@keyframes halo{to{scale:1.7;opacity:0}}
+.seat{position:relative;display:grid;justify-items:center;align-content:start;gap:9px;font-size:13.5px;color:var(--soft);text-align:center;line-height:1.25}.seat .disc{width:44px;height:44px;border-radius:11px;filter:grayscale(1);opacity:.45;transition:.5s;background:var(--bg)}.seat.done .disc{filter:none;opacity:1}.seat.on{color:var(--ink);font-weight:600}.seat.on .disc{filter:none;opacity:1}.seat.on .pic>.disc{scale:1.18;box-shadow:0 0 0 3px var(--tint),0 0 0 6px var(--wall)}.seat .halo{display:none}.seat.on .halo{display:block;position:absolute;top:-4px;width:52px;height:52px;border-radius:15px;border:3px solid var(--wall);animation:halo 1.8s infinite}@keyframes halo{to{scale:1.7;opacity:0}}
 .four2{display:flex;flex-wrap:wrap;justify-content:center;min-height:44px;align-content:center}.four2 .disc{width:30px;height:30px;border-radius:8px;margin:1px}.four2 .dash{border:2px dashed var(--soft)}.seat.on .four2 .disc:not(.lit){filter:grayscale(.6);opacity:.5}.seat.on .four2 .lit{box-shadow:0 0 0 2px var(--tint),0 0 0 4px var(--wall);z-index:1}
 .visit{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 5px}.seat .visit .disc{width:20px;height:20px;border-radius:6px;filter:none;opacity:1}
 #baton{position:absolute;bottom:6px;width:17px;height:17px;border-radius:50%;background:var(--flag);transition:left 1s cubic-bezier(.6,0,.3,1);translate:-50% 0;box-shadow:0 0 0 4px var(--tint)}
 @media(max-width:760px){#relay{--in:6px;padding-inline:6px}#relay::before{left:calc(6px + (100% - 12px)/10);right:calc(6px + (100% - 12px)/10)}.seat{font-size:12px}.four2{width:48px}.four2 .disc{width:21px;height:21px;border-radius:6px}}
 /* Who is working now, at the end of the chat; alone, it takes the middle */
 #log.bare{display:grid;align-content:center}#stage{max-width:860px;margin:14px auto 0;width:100%}#card24{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:300px}#pic{min-height:240px;position:relative}#pic>svg{position:absolute;inset:0}
-#words{padding:24px 28px;display:grid;align-content:center;gap:11px}#words h2{font:500 27px/1.15 var(--serif);text-wrap:balance}#words ul{list-style:none;padding:0}#words li{display:flex;gap:10px;align-items:baseline;padding:4px 0}#words li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--wall)}#words li.ok::before{background:var(--wall)}#words li.now{font-weight:600}#words li.now::before{border-top-color:transparent;animation:turn .9s linear infinite}@keyframes turn{to{rotate:1turn}}
-.hit{border-left:3px solid var(--s2);padding:3px 0 3px 12px;font-size:14px}.hit b{display:block;font-weight:600}#words .big{font:500 25px/1.25 var(--serif)}#caption{font:italic 17px/1.4 var(--serif);color:var(--soft);text-align:center;margin-top:12px;min-height:24px}
+#words{padding:24px 28px;display:grid;align-content:center;gap:11px}#words h2{font:500 27px/1.15 var(--serif);text-wrap:balance}#words ul{list-style:none;padding:0}#words li{display:flex;gap:10px;align-items:baseline;padding:4px 0}#words li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--wall)}#words li.ok::before{width:7px;height:13px;margin:0 2px;border:solid var(--ok);border-width:0 2.5px 2.5px 0;border-radius:0;rotate:45deg}#words li.now{font-weight:600}#words li.now::before{border-top-color:transparent;animation:turn .9s linear infinite}@keyframes turn{to{rotate:1turn}}
+#card24.fixed{height:330px;grid-template-rows:minmax(0,1fr)}#card24.fixed #words{grid-template-rows:auto auto minmax(0,1fr);align-content:stretch}.hits{overflow-y:auto;overscroll-behavior:contain}.hit+.hit{margin-top:11px}.hit{border-left:3px solid var(--s2);padding:3px 0 3px 12px;font-size:14px}.hit b{display:block;font-weight:600}#words .big{font:500 25px/1.25 var(--serif)}#caption{font:italic 17px/1.4 var(--serif);color:var(--soft);text-align:center;margin-top:12px;min-height:24px}
 .grid24{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:18px;background:var(--side);align-content:center}.grid24 .disc{width:100%;height:auto;aspect-ratio:1;opacity:.32;transition:.35s}.grid24 .lit{opacity:1;scale:1.1}
-@media(max-width:760px){#words{padding:18px}#words h2{font-size:23px}}@media(max-width:560px){#card24{grid-template-columns:minmax(0,1fr)}#pic{min-height:230px}.grid24{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:760px){#words{padding:18px}#words h2{font-size:23px}}@media(max-width:560px){#card24{grid-template-columns:minmax(0,1fr)}#card24.fixed{height:560px;grid-template-rows:230px minmax(0,1fr)}#pic{min-height:230px}.grid24{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .verdict{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center}.verdict>svg{border-radius:12px;height:auto}.verdict h3{margin:0;font:500 21px/1.2 var(--serif)}@media(max-width:620px){.verdict{grid-template-columns:minmax(0,1fr)}.verdict>svg{max-width:240px}}
 /* The drawings' ink is drawn by its animation: still, it is whole */
 @media(prefers-reduced-motion:reduce){.scene .ink path{stroke-dashoffset:0!important}}
@@ -109,7 +110,7 @@ textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line);b
 #app.full{grid-template-columns:248px minmax(0,1fr)}#app.full #full{display:grid}#app.full :is(#pane,#log,#ctl,#tabs,#relay){display:none}
 @media(max-width:1100px){#app.full{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:760px){#app.full{grid-template-columns:minmax(0,1fr)}}
 .badge{font-size:12px;border:1px solid var(--flag);color:var(--flag);border-radius:9px;padding:0 6px}
-#pane{border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:16px 20px 40px}#pane>header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#pane h2{font:500 23px/1.2 var(--serif)}#close{border:0;background:none;width:44px;height:44px;margin-right:-10px}
+#pane{border-left:1px solid var(--line);background:var(--bg);overflow-y:auto;padding:0 20px 40px;scroll-padding-top:70px}#pane>header{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -20px 4px;padding:12px 20px 6px}#pane h2{font:500 23px/1.2 var(--serif)}#close{border:0;background:none;width:44px;height:44px;margin-right:-10px}
 #pane h3{font-size:15px;font-weight:600;margin:22px 0 5px}#pane p{margin-block:7px}#pane .v{font-size:17.5px;line-height:1.47}
 blockquote{margin:8px 0;background:var(--tint);border-radius:8px;padding:12px 14px;font-size:16px;line-height:1.5;white-space:pre-line;max-height:300px;overflow:auto}
 summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
@@ -122,7 +123,7 @@ summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justi
 <nav id="side" aria-label="Runs and rooms"><div><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s. Bold lines in quotation marks are the figure’s own printed words, with their source.</p></div><div id="foot"><button id="aboutopen">About</button><div id="pages"></div></div></nav>
 <main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Agent Choir</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
 <ol id="relay" aria-label="Who is working" hidden></ol>
-<section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><fieldset id="length" role="radiogroup" aria-label="Length of the answer"><div class="stops"></div><p class="small" id="lengthsays" aria-live="polite"></p></fieldset><div class="line"><p class="small">A few minutes, a few cents. Closing the tab stops it.</p><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="The twenty-four. Arrow keys move between them." data-rove></div></div></section>
+<section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><hr><fieldset id="length" role="radiogroup" aria-label="Length of the answer"><div class="stops"></div></fieldset><div class="line"><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="The twenty-four. Arrow keys move between them." data-rove></div></div></section>
 <section id="lib" aria-label="Past runs" hidden><div><header><h1>Past runs</h1><input id="find" type="search" placeholder="Search questions" aria-label="Search questions"></header><div id="groups"></div><button id="more" class="quiet" hidden>Show more</button></div></section>
 <section id="about" aria-label="About" hidden></section>
 <section id="full" aria-label="The full inspection"><p class="small">The whole run</p><div id="frame"></div><button id="back">Back to the chat</button></section>
@@ -142,19 +143,15 @@ const word = (map, code) => map[code] ?? h(String(code ?? 'not recorded').replac
 const DIM = {value_conflict: 'Values in conflict', interpretive_ambiguity: 'Open to interpretation', cross_domain_interaction: 'Crosses fields', challenge_value: 'Worth challenging', consequence_stakes: 'What is at stake'};
 const EXITS = [['answer_directly', 'Answer it directly', ''], ['clarify', 'Ask what you mean', ''], ['reframe_or_reject', 'Reframe or decline it', ''], ['hub_and_spoke', 'Four private rooms', '0 to 4'], ['token_ring', 'The chat', '5 to 10']];
 const VOTE = {movement: 'Moved', unchanged_with_new_material: 'Held, with new material', no_material_change: 'Held', other: 'Other', failed: 'Failed'};
-const WHY = {round_1_blind: 'continues', no_stop_signal: 'continues', blocked: 'continues, a reply is owed', round_cap: 'stops, four-round limit', all_no_material_change: 'stops, no material change', persistent_insufficient_basis: 'stops, texts insufficient in two rounds'};
+const WHY = {round_1_blind: 'continues', no_stop_signal: 'continues', blocked: 'continues, a reply is owed', all_no_material_change: 'stops, no material change', persistent_insufficient_basis: 'stops, texts insufficient in two rounds'};
 const DISP = {recommended_conclusion: 'A recommended conclusion', balanced_split: 'A balanced split', insufficient_basis: 'Not enough to conclude'};
-const LENGTH = {  // the detail levels the server knows: the stop's name, and the line under it
-  one_paragraph: ['One paragraph', 'The answer, what decides it and the main caveat.'],
-  three_paragraphs: ['Three paragraphs', 'Adds what complicates it, who disagrees and what it depends on.'],
-  short_essay: ['Short essay', 'Builds the argument, then puts the strongest case against it.'],
-};
+const LENGTH = {one_paragraph: 'One paragraph', three_paragraphs: 'Three paragraphs', short_essay: 'Short essay'};  // the detail levels the server knows
 const RELATION = {agrees: 'Agrees with', disagrees: 'Disagrees with', builds_on: 'Builds on'};
 const MOVE = {respond: 'Responds to challenge', close: 'Closes challenge'};
 const DECLARED = {direct_challenge_remains: 'challenge remains', insufficient_corpus_basis: 'texts insufficient'};
 const ORACLE = {waiting: 'Waiting', cannot_bridge: 'No comparison to offer', refused: 'Request refused', failed: 'Did not answer'};
 const EFFORT = {low: 1, medium: 2, high: 3};
-const SEAT = {host: 'Host', figure: 'Figures', figure_ring: 'Figures, rounds 2 to 4', oracle: 'Oracle', researcher: 'Researcher', editor: 'Editor', detective: 'Detective'};
+const SEAT = {host: 'Host', figure: 'Figures', figure_ring: 'Figures, later rounds', oracle: 'Oracle', researcher: 'Researcher', editor: 'Editor', detective: 'Detective'};
 const FAILURE = {ring_turn_invalid: 'turn invalid', contribution_invalid: 'answer invalid', transient_exhausted: 'retries used up', non_transient: 'request rejected', round_trip_cap: 'round-trip limit'};
 const PAUSE = {clarify: 'Clarification', correction: 'Correction', view: 'The asker’s view'};
 const OWN_WORDS = [['direct_answer', 'Answer'], ['clarifying_question', 'Asks'], ['explanation', 'Explains'], ['suggested_question', 'Suggests asking']];
@@ -167,6 +164,7 @@ const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 // ---- What the page holds: the list, the run's stops, and the one view the server last returned.
 let RUNS = null, ROSTER = [];  // RUNS is null until the list arrives
 let run = null, loading = false, steps = [], k = 0, V = null, S = null, models = null, shown = null;  // S: the script, line for line beside V
+let limit = null;       // the most rounds the open run may have: a step in round 1 cannot say it yet
 let room = null, tab = innerWidth <= 1100 ? null : 'route', sel = null;
 let asked = 0;          // the latest request: a reply to an earlier one is discarded
 let playing = false, timer = 0;
@@ -181,6 +179,11 @@ let full = null;        // the full inspection is open: the scroll positions to 
 const person = f => V.cast.find(c => c.figure_id === f);
 const short = f => S.cast[f]?.short ?? String(f ?? '');
 const col = f => { const i = V.cast.findIndex(c => c.figure_id === f); return i < 0 ? '' : `--c:var(--s${i % 4})`; };
+// A figure's id in a model's words, drawn as its short name: whole, in its own lower case, and only a figure
+// of this cast. Done here and never in the view: places count in the text as it was sent.
+const ids = () => new RegExp(`(?<![\\p{L}\\p{N}_])(?:${V.cast.map(c => c.figure_id).join('|')})(?![\\p{L}\\p{N}_])`, 'gu');
+const nameIds = s => V?.cast.length ? String(s ?? '').replace(ids(), f => short(f)) : String(s ?? '');
+const hn = s => h(nameIds(s));
 const initials = name => name.split(' ').map(w => w[0]).filter((_, i, a) => !i || i === a.length - 1).join('');
 const fullName = f => ROSTER.find(x => x.figure_id === f)?.name ?? V?.cast.find(c => c.figure_id === f)?.name ?? '';
 // A portrait. Its name is written beside it, so it is hidden from screen readers; alone, it says who it is.
@@ -206,26 +209,36 @@ const entry = (cls, ms, style = '') => `class="${cls}${ms == null ? '' : ' new'}
 const isNew = (...kinds) => age(s => kinds.includes(s.kind));
 
 // ---- One turn
-const flag = n => n ? `<p class="small flag">Notice: ${word({}, n.kind)}. ${h(n.reason)}</p>` : '';
+const flag = n => n ? `<p class="small flag">Notice: ${word({}, n.kind)}. ${hn(n.reason)}</p>` : '';
 const lab = s => `<p class="lab">${s}</p>`;
 const own = o => `<div class="own"><p><span class="shown">“${h(o.shown)}”</span>${o.to ? ` <span class="to">to <b style="${col(o.to.figure_id)}">${h(o.to.name)}</b></span>` : ''}</p><p class="src">${h(o.source)}</p></div>`;  // a figure's own printed words, and where they were printed
-const say = l => !l ? '' : l.own ? own(l.own) + (l.parts.length ? say({...l, own: null}) : '') : `<p class="sc${l.voice === 'narrator' ? ' nar' : ''}">${l.parts.map(p => p.text != null ? h(p.text) : `<b style="${col(p.figure_id)}">${h(p.name)}</b>`).join('')}</p>`;
+const say = l => !l ? '' : l.own ? own(l.own) + (l.parts.length ? say({...l, own: null}) : '') : `<p class="sc${l.voice === 'narrator' ? ' nar' : ''}">${l.parts.map(p => p.text != null ? h(p.text) : `<b style="${col(p.figure_id)}">${h(p.name)}</b>`).join('')}${l.gloss ? ` <span class="gloss">${h(l.gloss)}</span>` : ''}</p>`;
 const lines = t => S.turns[V.turns.indexOf(t)];
 function words(t, field, index, text) {  // the figure's words, with its unbridged terms and the found quote marked
   const at = p => p.field === field && p.index === index;
   const hits = t.unbridged.flatMap(u => u.places).filter(at).map(p => [p, 'u class="leak"', 'u']);
   if (found?.key === keyOf(t) && at(found.place)) hits.push([found.place, 'mark', 'mark']);
-  if (!hits.length) return h(text);
+  if (!hits.length) return hn(text);
   const c = Array.from(text);  // code points, as the server counts them
+  for (const m of text.matchAll(ids())) {  // an id's first place holds the whole name and its others nothing
+    const a = Array.from(text.slice(0, m.index)).length;
+    c.fill('', a, a + m[0].length); c[a] = short(m[0]);
+  }
+  hits.forEach(hit => {  // a mark that begins or ends inside an id takes in the whole name
+    let {start, end} = hit[0];
+    while (c[start] === '') start--;
+    while (c[end] === '') end++;
+    hit[0] = {start, end};
+  });
   const cuts = [...new Set([0, c.length, ...hits.flatMap(([p]) => [p.start, p.end])])].sort((a, b) => a - b);
   return cuts.slice(0, -1).map((a, i) => hits.filter(([p]) => p.start <= a && a < p.end).reduce((o, [, open, tag]) => `<${open}>${o}</${tag}>`, h(c.slice(a, cuts[i + 1]).join('')))).join('');
 }
 function quoted(x, line, label, more = '') {
-  const from = x.quoted_turn, q = `<q>${h(x.quote)}</q>`;
+  const from = x.quoted_turn, q = `<q>${hn(x.quote)}</q>`;
   return (line ? say(line) : lab(`${label} <b style="${col(x.to)}">${h(x.to_name)}</b>`)) + more + `<div style="${col(x.to)}">${from ? `<button class="ref" data-go="${h(keyOf(from))}" data-place="${h(JSON.stringify(from.place))}">${q}</button>${flag(x.notice)}` : `<div class="ref">${q}${flag(x.notice)}</div>`}</div>`;
 }
 const passage = (t, c, i) => `<details data-k="${h(c.passage_id)}"><summary>${h(c.locator ?? c.passage_id)}</summary>${c.text == null ? '<p class="flag">The trace holds no text for this passage.</p>' : `<blockquote>${h(c.text)}</blockquote>`}<p class="small">Cited for: ${words(t, 'citations', i, c.supports)}</p></details>`;
-const oracle = t => t.private.oracle.map((q, i) => `<div class="orc">${say(lines(t).oracle[i])}<p class="v"><q>${h(q.concept)}</q></p>${q.repeat_of == null ? '' : `<p class="small">Asked before, in request ${h(q.repeat_of)}</p>`}${q.where_encountered ? `<p class="small">Where it came up: ${h(q.where_encountered)}</p>` : ''}<div class="ans">${bot('O')}<div><b>Oracle</b>${q.outcome === 'bridged' ? '' : ` <span class="small">${word(ORACLE, q.outcome)}</span>`}${q.explanation ? `<p class="v pre">${h(q.explanation)}</p>` : ''}${q.anchors.length ? `<p class="small">Explained through: ${h(list(q.anchors))}</p>` : ''}${q.left_out.length ? `<p class="small">Left out: ${h(list(q.left_out))}</p>` : ''}</div></div></div>`).join('');
+const oracle = t => t.private.oracle.map((q, i) => `<div class="orc">${say(lines(t).oracle[i])}<p class="v"><q>${hn(q.concept)}</q></p>${q.repeat_of == null ? '' : `<p class="small">Asked before, in request ${h(q.repeat_of)}</p>`}${q.where_encountered ? `<p class="small">Where it came up: ${hn(q.where_encountered)}</p>` : ''}<div class="ans">${bot('O')}<div><b>Oracle</b>${q.outcome === 'bridged' ? '' : ` <span class="small">${word(ORACLE, q.outcome)}</span>`}${q.explanation ? `<p class="v pre">${hn(q.explanation)}</p>` : ''}${q.anchors.length ? `<p class="small">Explained through: ${hn(list(q.anchors))}</p>` : ''}${q.left_out.length ? `<p class="small">Left out: ${hn(list(q.left_out))}</p>` : ''}</div></div></div>`).join('');
 const settles = t => Boolean(t.said.insufficiency) && t.said.status === 'grounded';  // an answer, and what its texts leave open
 const lacking = t => { const x = t.said.insufficiency; return x ? `<p class="small">Looked for: ${words(t, 'insufficiency.looked_for', null, x.looked_for)}</p><p class="small">Not found: ${words(t, 'insufficiency.not_found', null, x.not_found)}</p>` : ''; };
 const declared = s => s.declarations.map(d => word(DECLARED, d)).join(', ');
@@ -240,16 +253,16 @@ function ended(t) {  // a turn with no words, or one that failed after them
   if (over()) return '<p class="flag">Unfinished when the run ended</p>';
   const again = busy(retries(r => r.role === 'figure' && r.figure_id === t.figure_id)); if (again) return again;
   const q = t.private.searches.at(-1);
-  return `<p class="small">${dots}${q == null ? 'Working' : `Searching for <q>${h(q)}</q>`}</p>`;
+  return `<p class="small">${dots}${q == null ? 'Considering' : `Reading about <q>${hn(q)}</q>`}</p>`;
 }
 
 function msg(t, full) {
   const s = t.said, l = lines(t), p = [];
-  if (!full && !(t.round > 1)) p.push(say(S.cast[t.figure_id]?.arrives));
+  if (!full && !(t.round > 1)) p.push(say(S.cast[t.figure_id]?.arrives), say(S.cast[t.figure_id]?.greets));
   if (s) {
     if (s.answer) p.push(say(l.answer) + `<p class="v pre">${words(t, 'answer', null, s.answer.text)}</p>` + flag(s.answer.notice));
     s.missing.forEach(n => p.push(flag(n)));
-    s.withdrawals.forEach((w, i) => p.push(`${say(l.withdrawals[i])}<div class="ref"><q>${h(w.quote)}</q>${flag(w.notice)}</div>`));
+    s.withdrawals.forEach((w, i) => p.push(`${say(l.withdrawals[i])}<div class="ref"><q>${hn(w.quote)}</q>${flag(w.notice)}</div>`));
     s.stances.forEach((x, i) => p.push(quoted(x, l.stances[i], word(RELATION, x.relation))));
   }
   if (full) p.push(oracle(t));
@@ -262,7 +275,7 @@ function msg(t, full) {
   }
   t.unbridged.forEach(u => p.push(`<p class="small flag">Vocabulary check: “${h(u.surface)}” is beyond ${h(short(t.figure_id))}’s horizon, and nothing supplied carries it.</p>`));
   p.push(ended(t));
-  if (full) p.push(`<p class="small">Private to ${h(short(t.figure_id))}: ${count(t.private.opened, 'passage')} opened, ${count(t.private.searches.length, 'search', 'searches')}</p>${t.private.searches.map(q => `<p class="small">Searched for <q>${h(q)}</q></p>`).join('')}`);
+  if (full) p.push(`<p class="small">Private to ${h(short(t.figure_id))}: ${count(t.private.opened, 'passage')} opened, ${count(t.private.searches.length, 'search', 'searches')}</p>${t.private.searches.map(q => `<p class="small">Searched for <q>${hn(q)}</q></p>`).join('')}`);
   const ob = t.private.oracle.length && !full ? `<button data-turn="${h(keyOf(t))}" data-at="orac" class="ob"><span class="disc" aria-hidden="true">${AV.role('O')}</span>Asked the Oracle</button>` : '';
   if (s) p.push(`<div class="acts"><button data-turn="${h(keyOf(t))}">Reasoning</button><button data-turn="${h(keyOf(t))}" data-at="cited">${count(t.citations.length, 'passage')} cited</button>${ob}</div>`);
   else if (ob) p.push(`<div class="acts">${ob}</div>`);
@@ -276,7 +289,7 @@ const card = (role, name, body, ms = null) => `<article ${entry('msg', ms)}>${bo
 
 function hostCard() {
   const H = V.host, T = H.triage;
-  const words = OWN_WORDS.filter(([f]) => T[f]).map(([f, l]) => lab(l) + `<p class="v pre">${h(T[f])}</p>`).join('');
+  const words = OWN_WORDS.filter(([f]) => T[f]).map(([f, l]) => lab(l) + `<p class="v pre">${hn(T[f])}</p>`).join('');
   const routed = H.topology ? `<p>${word(Object.fromEntries(EXITS), H.topology)}</p><p class="small">Complexity ${h(H.governing_total)} of 10</p>` : `<p>${word(Object.fromEntries(EXITS), T.outcome)}</p>`;
   const cast = H.chosen.length ? `<p class="small">Cast: ${h(list(H.chosen.map(c => c.name)))}</p>` : '';
   return card('H', 'Host', routed + cast + words + `<div class="acts"><button data-tab="route">How it was routed</button>${H.chosen.length ? '<button data-tab="cast">Why these figures</button>' : ''}</div>`, isNew('host'));
@@ -304,9 +317,9 @@ function cell(c) {  // one seat of round 1
 }
 
 function roundEnd(r) {
-  const l = S.rounds.find(x => x.round === r.round), stop = r.stop ? word(WHY, r.stop.reason) : r.hard_fail ? 'stops, two figures failed' : 'no stop check recorded';
+  const l = S.rounds.find(x => x.round === r.round), stop = r.stop ? r.stop.reason === 'round_cap' ? `stops, ${{3: 'three', 4: 'four'}[V.last_round] ?? h(V.last_round)}-round limit` : word(WHY, r.stop.reason) : r.hard_fail ? 'stops, two figures failed' : 'no stop check recorded';
   const added = V.facts?.appended?.after_round === r.round ? nar(`Facts added after round ${h(r.round)}: ${h(V.facts.appended.fact_ids.join(', '))}`) : '';
-  return (say(l?.ends) || nar(`<b>Round ${h(r.round)} ended:</b> ${stop}`)) + say(l?.rests) + V.checks.filter(c => c.round === r.round && c.intervene).map(c => nar(`<b>Host intervenes:</b> ${h(c.reason)}`)).join('') + added;
+  return (say(l?.ends) || nar(`<b>Round ${h(r.round)} ended:</b> ${stop}`)) + say(l?.rests) + V.checks.filter(c => c.round === r.round && c.intervene).map(c => nar(`<b>Host intervenes:</b> ${hn(c.reason)}`)).join('') + added;
 }
 
 function chat() {
@@ -327,9 +340,9 @@ function chat() {
   }
   const E = V.editor, A = E.synthesis;
   if (E.state !== 'waiting') o += day('The answer') + (watching() && E.state === 'working' ? '' : say(S.editor));  // then it is the card's caption
-  if (E.state === 'answered') o += card('E', 'Editor', ` <span class="small">${word(DISP, A.disposition)}</span><p class="v pre">${h(A.answer)}</p><div class="acts"><button data-tab="answer">What would change it</button></div>`, isNew('editor_synthesis'));
+  if (E.state === 'answered') o += card('E', 'Editor', ` <span class="small">${word(DISP, A.disposition)}</span><p class="v pre">${hn(A.answer)}</p><div class="acts"><button data-tab="answer">What would change it</button></div>`, isNew('editor_synthesis'));
   if (E.state === 'invalid') o += card('E', 'Editor', '<p class="flag">Output invalid: no answer</p>', isNew('editor_invalid'));
-  if (E.state === 'working' && !watching()) o += card('E', 'Editor', over() ? '<p class="flag">Unfinished when the run ended</p>' : `<p class="small">${dots}Working</p>`);
+  if (E.state === 'working' && !watching()) o += card('E', 'Editor', over() ? '<p class="flag">Unfinished when the run ended</p>' : `<p class="small">${dots}Writing</p>`);
   if (V.detective) o += card('D', 'Detective', verdict(), isNew('detective_report', 'detective_skipped'));
   if (over()) o += nar(gone[run] === 'lost' ? 'The connection was lost, so the run was stopped.' : `<b>${ENDED[V.run.status] ?? ENDED.aborted}</b>`);
   return o || (watching() ? '' : nar('Nothing in the trace to draw yet'));
@@ -337,13 +350,13 @@ function chat() {
 const tally = n => n == null ? 'not assessed' : h(n);
 const claims = L => !L ? '' : `<p>Claims grounded: ${L.counted ? `${h(L.grounded)} of ${h(L.counted)}` : 'not assessed'}</p><p class="small">Beside them: the Editor’s own synthesis ${h(L.synthesis)} · about the debate itself ${h(L.debate)}</p>`;  // ledger version 3
 const ranOn = t => !t.model ? '' : ` · ${h(Object.values(models ?? {}).find(m => m.model === t.model)?.level ?? t.model)}`;  // the model this turn ran on
-const detective = () => V.detective.skipped != null ? `<p>Skipped: ${h(V.detective.skipped)}</p>` : `<p>Hard findings: ${tally(V.detective.hard)} · Soft findings: ${tally(V.detective.soft)}</p>${claims(V.detective.ledger)}`;
+const detective = () => V.detective.failed ? '<p class="flag">The Detective’s report failed. Nothing was checked.</p>' : V.detective.skipped != null ? `<p>Skipped: ${h(V.detective.skipped)}</p>` : `<p>Hard findings: ${tally(V.detective.hard)} · Soft findings: ${tally(V.detective.soft)}</p>${claims(V.detective.ledger)}`;
 
 const glass = {};  // one drawing per verdict, so the same message is the same markup and goes on playing
 const size = () => ({rows: Math.max(1, ...V.turns.map(t => t.round ?? 1)), cols: V.cast.length || 1});
 function verdict() {  // the Detective's message: what it found, and where only when the trace says where
   const D = V.detective, report = '<div class="acts"><button data-tab="report">Open the report</button></div>';
-  if (D.skipped != null) return detective() + report;
+  if (D.failed || D.skipped != null) return detective() + report;
   const terms = V.turns.flatMap(t => t.unbridged.map(u => [t, u])), {rows, cols} = size();
   const at = terms.length ? {row: (terms[0][0].round ?? 1) - 1, col: Math.max(0, V.cast.findIndex(c => c.figure_id === terms[0][0].figure_id))} : null;
   const picture = glass[`${run}/${rows}/${cols}/${JSON.stringify(at)}`] ??= SC.detective({rows, cols, at, rest: !at});  // its work is over: the glass roams only while it is at it
@@ -354,11 +367,12 @@ function verdict() {  // the Detective's message: what it found, and where only 
 // ---- The card of who is working: its picture changes only with the stage, its words when they do
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 const facts = R => R.facts ? count(R.facts, 'fact') : 'no facts';
-const list2 = rows => `<ul>${rows.map(([text, state]) => `<li class="${state}">${text}</li>`).join('')}</ul>`;
-function hostList() {  // what the Host has done, each tick from the trace
-  const P = V.progress, R = P.research;
+const list2 = rows => `<ul>${rows.map(([text, state]) => `<li class="${state}"><span>${text}<span class="vh">${{ok: ', done', now: ', working'}[state] ?? ''}</span></span></li>`).join('')}</ul>`;
+function hostList() {  // what the Host has done, each tick from the trace; what it is at now has none, though it was done before
+  const P = V.progress, R = P.research, total = P.governing_total;
+  const read = V.now === 'triage' ? 'now' : P.outcome != null ? 'ok' : '', weighed = V.now === 'scoring' ? 'now' : V.now !== 'triage' && total != null ? 'ok' : '';
   return (R?.state === 'done' && R.stage === 'pre_panel' ? `<p>The Researcher found ${facts(R)}.</p>` : '')
-    + list2([['Reading the question', P.outcome != null ? 'ok' : V.now === 'triage' ? 'now' : ''], [`Weighing how hard it is${P.governing_total == null ? '' : `: ${h(P.governing_total)} of 10`}`, P.governing_total != null ? 'ok' : V.now === 'scoring' ? 'now' : '']]);
+    + list2([['Reading the question', read], [`Weighing how hard it is${weighed === 'ok' ? `: ${h(total)} of 10` : ''}`, weighed]]);
 }
 const all24 = () => `<div class="grid24">${AV.ids.map(f => face(f, fullName(f))).join('')}</div>`;
 const WORK = {
@@ -368,19 +382,20 @@ const WORK = {
   gathering: () => ({key: 'all24', picture: all24, lit: V.cast.map(c => c.figure_id), words: `<h2>The four are on their way</h2><p>${h(list(V.cast.map(c => c.name)))}</p>`}),
   researching() {
     const site = o => `<br>${o.status === 'ok' ? 'Opened' : 'Could not open'} ${h(o.host ?? 'a page')}`;
-    return {key: 'researcher', picture: SC.researcher, words: `<h2>The Researcher is searching the web</h2><p class="small">Using Exa</p>${(V.progress.research?.searches ?? []).map(q => `<div class="hit"><b>“${h(q.query)}”</b>${q.results == null ? '' : count(q.results, 'result')}${q.opened.map(site).join('')}</div>`).join('')}`};
+    return {key: 'researcher', picture: SC.researcher, words: `<h2>The Researcher is searching the web</h2><p class="small">Using Exa</p><div class="hits" data-list="${h(V.progress.research?.stage ?? 'searches')}" tabindex="0" role="region" aria-label="Its searches">${(V.progress.research?.searches ?? []).map(q => `<div class="hit"><b>“${hn(q.query)}”</b>${q.results == null ? '' : count(q.results, 'result')}${q.opened.map(site).join('')}</div>`).join('')}</div>`};
   },
   deliberating() {
     const w = waiting();
     if (!w.length) return retries(r => r.role === 'host_intervention').length ? {key: 'host', picture: SC.host, words: '<h2>The Host is checking the round</h2>'} : null;
     const [t, q] = w.at(-1), name = h(short(t.figure_id));
-    return {key: `oracle/${t.figure_id}`, picture: () => SC.oracle(t.figure_id), caption: S.asks, words: `<h2>${name} asks the Oracle</h2><p class="small">What is meant by</p><p class="big">“${h(q.concept)}”</p><p class="small">Only ${name} will see the answer.</p>${w.length > 1 ? `<p class="small">${w.length === 2 ? 'and one more' : `and ${w.length - 1} more`}</p>` : ''}`};
+    return {key: `oracle/${t.figure_id}`, picture: () => SC.oracle(t.figure_id), caption: S.asks, words: `<h2>${name} asks the Oracle</h2><p class="small">What is meant by</p><p class="big">“${hn(q.concept)}”</p><p class="small">Only ${name} will see the answer.</p>${w.length > 1 ? `<p class="small">${w.length === 2 ? 'and one more' : `and ${w.length - 1} more`}</p>` : ''}`};
   },
   editing() {
+    if (V.editor.state !== 'working') return null;  // its result is in: the chat shows it, and the card would say otherwise
     const said = V.turns.filter(t => t.said), by = new Set(said.map(t => t.figure_id));
     return {key: 'editor', picture: SC.editor, caption: S.editor, words: `<h2>The Editor is writing</h2><p>Weighing ${count(said.length, 'turn')} from ${count(by.size, 'figure')} into one answer.</p>`};
   },
-  detecting: () => ({key: 'detective', picture: () => SC.detective(size()), words: '<h2>The Detective is inspecting the run</h2><p>Every turn, every citation and the answer itself.</p>'}),
+  detecting: () => V.detective ? null : ({key: 'detective', picture: () => SC.detective(size()), words: '<h2>The Detective is inspecting the run</h2><p>Every turn, every citation and the answer itself.</p>'}),
 };
 const waiting = () => V.turns.flatMap(t => t.private.oracle.filter(q => q.outcome === 'waiting').map(q => [t, q])).sort((a, b) => a[1].seq - b[1].seq);
 let pictured = null, passing = 0;
@@ -388,6 +403,7 @@ function stage() {
   const w = V && watching() && !room && !over() ? WORK[V.now]?.() : null, box = $('stage');
   box.hidden = !w;
   $('log').classList.toggle('bare', Boolean(w) && !$('chat').firstElementChild);
+  $('card24').classList.toggle('fixed', w?.key === 'researcher');  // one size, whatever it has found
   if (w?.key !== pictured) {
     clearInterval(passing); passing = 0; pictured = w?.key ?? null;
     $('pic').innerHTML = w ? w.picture() : '';
@@ -407,24 +423,30 @@ function stage() {
 // ---- The relay: shown while a live run is watched and while a finished one plays
 const SEATS = [['H', 'Host'], ['R', 'Researcher'], [null, 'The four'], ['E', 'Editor'], ['D', 'Detective']];
 const ON = {triage: 0, scoring: 0, casting: 0, gathering: 0, waiting: 0, researching: 1, deliberating: 2, editing: 3, detecting: 4};
-$('relay').innerHTML = SEATS.map(([r, n]) => `<li class="seat">${r ? `<i class="halo"></i>${bot(r)}` : '<span class="four2" role="group" aria-label="The four. Arrow keys move between them." data-rove></span>'}<span class="says"></span></li>`).join('') + '<li id="baton" aria-hidden="true"></li>';
+const TICK = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.5 3.5 6.5-7.5"/></svg>';
+$('relay').innerHTML = SEATS.map(([r, n]) => `<li class="seat">${r ? '<i class="halo"></i>' : ''}<span class="pic">${r ? bot(r) : '<span class="four2" role="group" aria-label="The four. Arrow keys move between them." data-rove></span>'}${TICK}</span><span class="says"></span></li>`).join('') + '<li id="baton" aria-hidden="true"></li>';
+function stations() {  // each stop of the relay: 'on' it is working, 'done' it worked and is not at it again, or neither; and a note
+  const P = V.progress, R = P.research, E = V.editor.state, D = V.detective, H = V.host, at = ON[V.now] ?? null;
+  const told = [false, false, false, E === 'answered' || E === 'invalid', D !== null];  // its result is in, though nobody else has begun
+  const on = at !== null && told[at] ? null : at;
+  const worked = [H ? H.triage.outcome !== 'proceed' || H.chosen.length > 0 : at === 1 && P.outcome != null,
+    R?.state === 'done', E !== 'waiting', E === 'answered', D !== null && D.skipped == null && !D.failed];
+  const failed = [false, R?.state === 'failed', false, E === 'invalid', Boolean(D?.failed)];
+  return SEATS.map((_, i) => ({state: i === on ? 'on' : worked[i] ? 'done' : '', failed: i !== on && failed[i],
+    note: i === 0 && V.now === 'waiting' ? 'Waiting for you' : i === 1 && i !== on && !R && P.research_needed === false ? 'Not needed' : i !== on && failed[i] ? 'Failed' : ''}));
+}
 function relay() {
   const box = $('relay'), was = box.hidden;
   box.hidden = !(V && screen === 'run' && (watching() || playing));
   if (box.hidden) return;
-  const on = ON[V.now] ?? null, P = V.progress, R = P.research, E = V.editor.state, D = V.detective;
-  const spoke = V.turns.some(t => t.said), later = E !== 'waiting' || D !== null && D.skipped == null;
-  const done = [Boolean(V.host || P.outcome != null && on !== 0), R?.state === 'done', V.turns.length > 0 && (later || over() && spoke), E === 'answered', D !== null && D.skipped == null];
-  const failed = [false, R?.state === 'failed', false, E === 'invalid', false];
-  const asks = waiting().at(-1)?.[0].figure_id;
+  const now = stations(), asks = waiting().at(-1)?.[0].figure_id;
   [...box.querySelectorAll('.seat')].forEach((el, i) => {
-    const state = i === on ? 'on' : done[i] ? 'done' : '';
+    const {state, note} = now[i];
     el.className = `seat ${state}`;
-    const note = i === 0 && V.now === 'waiting' ? 'Waiting for you' : i === 1 && i !== on && !R && P.research_needed === false ? 'Not needed' : i !== on && failed[i] ? 'Failed' : '';
     redraw(el.querySelector('.says'), i === 2 && asks ? `<span class="visit">${face(asks, short(asks))}<span class="disc" aria-hidden="true">${AV.role('O')}</span>At the Oracle</span>` : `${SEATS[i][1]}${note ? `<br>${note}` : ''}<span class="vh">${state === 'on' && V.now !== 'waiting' ? ', working' : state === 'done' ? ', done' : ''}</span>`);
   });
   redraw(box.querySelector('.four2'), V.cast.length ? V.cast.map((c, i) => face(c.figure_id, c.name, {style: col(c.figure_id), alone: true, cls: c.state === 'working' ? ' lit' : '', tab: i ? -1 : 0})).join('') : '<span class="disc dash"></span>'.repeat(4));
-  const rest = [0, 1, 2, 3, 4].filter(i => done[i] || failed[i]).at(-1) ?? 0, at = on ?? rest;
+  const on = now.findIndex(s => s.state === 'on'), at = on >= 0 ? on : Math.max(0, now.findLastIndex(s => s.state === 'done' || s.failed));
   const move = () => { $('baton').style.left = `calc(var(--in) + (100% - 2*var(--in))*${(at * 2 + 1) / 10})`; };
   if (was) { $('baton').style.transition = 'none'; move(); $('baton').offsetWidth; $('baton').style.transition = ''; } else move();
 }
@@ -440,12 +462,12 @@ const PANE = {
     if (!A) return V.editor.state === 'invalid' ? '<p class="flag">The Editor’s output was invalid: no answer.</p>' : pend();
     const points = (title, a, f) => `<h3>${title}</h3>${(a || []).map(f).join('') || '<p>None recorded.</p>'}`;
     const L = V.editor.length;  // older runs recorded none
-    return `<p class="small">${word(DISP, A.disposition)}</p>${L ? `<p class="small">${LENGTH[L.detail]?.[0] ?? word({}, L.detail)}, ${count(L.words, 'word')}</p>` : ''}<p class="v pre">${h(A.answer)}</p>`
-      + (A.shortfall?.trim() ? `<h3>What this length asked for and the debate did not give</h3><p>${h(A.shortfall)}</p>` : '')
-      + points('What would change it', A.what_would_change, c => `<p>${h(c)}</p>`)
-      + points('Where they converge', A.convergence, c => `<p>${h(c.point)} <span class="small">${names(c.figures)}</span></p>`)
-      + points('Left unresolved', A.unresolved, c => `<p>${h(c.point)} <span class="small">${names(c.figures)}</span></p>`)
-      + (A.missing_perspective ? `<h3>Missing perspective</h3><p>${h(A.missing_perspective)}</p>` : '');
+    return `<p class="small">${word(DISP, A.disposition)}</p>${L ? `<p class="small">${LENGTH[L.detail] ?? word({}, L.detail)}, ${count(L.words, 'word')}</p>` : ''}<p class="v pre">${hn(A.answer)}</p>`
+      + (A.shortfall?.trim() ? `<h3>What this length asked for and the debate did not give</h3><p>${hn(A.shortfall)}</p>` : '')
+      + points('What would change it', A.what_would_change, c => `<p>${hn(c)}</p>`)
+      + points('Where they converge', A.convergence, c => `<p>${hn(c.point)} <span class="small">${names(c.figures)}</span></p>`)
+      + points('Left unresolved', A.unresolved, c => `<p>${hn(c.point)} <span class="small">${names(c.figures)}</span></p>`)
+      + (A.missing_perspective ? `<h3>Missing perspective</h3><p>${hn(A.missing_perspective)}</p>` : '');
   },
   route() {
     const H = V.host;
@@ -455,15 +477,15 @@ const PANE = {
     const lit = H.topology ?? H.triage.outcome;
     const score = H.governing_total == null ? '' : `<p>Complexity ${h(H.governing_total)} of 10</p><div id="scale" aria-hidden="true">${Array.from({length: 10}, (_, i) => `<i class="${i < H.governing_total ? 'on' : ''}"></i>`).join('')}</div>`;
     return onmap + score + EXITS.map(([c, l, at]) => `<div class="ex${c === lit ? ' lit' : ''}"><span>${l}</span><span>${at}</span></div>`).join('')
-      + `<h3>Triage</h3><p>${h(H.triage.reason)}</p>`
-      + (H.dimensions.length ? `<h3>What the score is made of</h3>${H.dimensions.map(d => `<details data-k="${h(d.dimension)}"><summary>${word(DIM, d.dimension)} ${pips(d.score)}</summary><p class="small">${h(d.rationale)}</p></details>`).join('')}` : '')
-      + (H.canonical_question ? `<h3>The question as the Host framed it</h3><p>${h(H.canonical_question)}</p><p class="small">${h(H.answer_criterion)}</p>` : '') + pauses;
+      + `<h3>Triage</h3><p>${hn(H.triage.reason)}</p>`
+      + (H.dimensions.length ? `<h3>What the score is made of</h3>${H.dimensions.map(d => `<details data-k="${h(d.dimension)}"><summary>${word(DIM, d.dimension)} ${pips(d.score)}</summary><p class="small">${hn(d.rationale)}</p></details>`).join('')}` : '')
+      + (H.canonical_question ? `<h3>The question as the Host framed it</h3><p>${hn(H.canonical_question)}</p><p class="small">${hn(H.answer_criterion)}</p>` : '') + pauses;
   },
   cast() {
     const H = V.host;
-    const chosen = H?.chosen.length ? H.chosen.map(c => who(c.figure_id, c.name) + `<p>${h(c.reason)}</p>`).join('') : V.cast.map(c => who(c.figure_id, c.name)).join('') || pend();
-    return chosen + (H?.panel_tension ? `<h3>Tension the Host expected</h3><p>${h(H.panel_tension)}</p>` : '')
-      + (H?.near_misses.length ? `<h3>Nearly chosen</h3>${H.near_misses.map(n => `<p><b>${h(n.name)}.</b> ${h(n.reason)}</p>`).join('')}` : '')
+    const chosen = H?.chosen.length ? H.chosen.map(c => who(c.figure_id, c.name) + `<p>${hn(c.reason)}</p>`).join('') : V.cast.map(c => who(c.figure_id, c.name)).join('') || pend();
+    return chosen + (H?.panel_tension ? `<h3>Tension the Host expected</h3><p>${hn(H.panel_tension)}</p>` : '')
+      + (H?.near_misses.length ? `<h3>Nearly chosen</h3>${H.near_misses.map(n => `<p><b>${h(n.name)}.</b> ${hn(n.reason)}</p>`).join('')}` : '')
       + `<h3>The other seats</h3><div class="gal">${[['H', 'Host'], ['R', 'Researcher'], ['O', 'Oracle'], ['E', 'Editor'], ['D', 'Detective']].map(([r, n]) => `<div>${bot(r)}${n}</div>`).join('')}</div>`
       + (ROSTER.length ? `<h3>All twenty-four</h3><div class="gal">${ROSTER.map((f, i) => `<div>${face(f.figure_id, f.name, {style: `--c:var(--s${i % 4})`})}${h(f.name)}</div>`).join('')}</div>` : '')
       + '<p class="small">Drawn by code. The likenesses, and the pictures they chose, are invented. So are the bios: written by hand, not drawn from their texts.</p>';
@@ -482,7 +504,7 @@ const PANE = {
     const done = /^run_/.test(steps.at(-1)?.kind);
     return (done ? '<button id="inspect">Open the full inspection</button>' : '') + `<h3>Detective</h3>${V.detective ? detective() : pend()}`
       + (voted.length ? `<h3>Who moved</h3>${voted.map(r => `<p class="small">Round ${h(r.round)}</p>${r.stop.votes.map(v => row(h(short(v.figure_id)), word(VOTE, v.vote))).join('')}`).join('')}` : '')
-      + (V.checks.length ? `<h3>Host checks</h3>${V.checks.map(c => `${row(`After round ${h(c.round)}`, c.intervene == null ? word({}, c.status) : c.intervene ? 'Intervened' : 'No intervention')}<p class="small">${h(c.reason)}</p>`).join('')}` : '')
+      + (V.checks.length ? `<h3>Host checks</h3>${V.checks.map(c => `${row(`After round ${h(c.round)}`, c.intervene == null ? word({}, c.status) : c.intervene ? 'Intervened' : 'No intervention')}<p class="small">${hn(c.reason)}</p>`).join('')}` : '')
       + (models ? `<h3>Models</h3>${Object.entries(models).map(([r, m]) => row(r === 'figure' && models.figure_ring ? 'Figures, round 1' : SEAT[r], `${h(m.level ?? m.model)} ${m.price_multiple > 1 ? `<span class="badge">${h(m.price_multiple)}×</span> ` : ''}${EFFORT[m.effort] ? `<span class="pip" aria-hidden="true">${'●'.repeat(EFFORT[m.effort])}${'○'.repeat(3 - EFFORT[m.effort])}</span> ` : ''}${h(m.effort ?? '')}`)).join('')}` : '')
       + `<h3>This run, so far</h3>${row('Run', h(R.run_id))}${row('Status', word({}, R.status))}${row('Time', R.elapsed_s == null ? '' : `${Math.floor(R.elapsed_s / 60)} min ${Math.floor(R.elapsed_s % 60)} s`)}${row('Cost', `$${R.cost_usd.toFixed(3)}`)}${row('Dossier arm', h(R.arm ?? 'not recorded'))}${row('Host replayed from', h(R.replayed_from ?? 'not a replay'))}`;
   },
@@ -494,11 +516,11 @@ const PANE = {
       + (s ? `<h3>Reasoning</h3><p class="v pre">${words(t, 'reasoning', null, s.reasoning)}</p>${s.insufficiency ? `<h3>${settles(t) ? 'What its texts do not settle' : 'Texts insufficient'}</h3>${lacking(t)}` : ''}` : '')
       + (s?.question ? `<h3>Question to ${h(s.question.to_name)}</h3><p class="v">${words(t, 'question', null, s.question.text)}</p>` : '')
       + (s?.challenges.length ? `<h3>Challenges</h3>${s.challenges.map((c, i) => `<p><b>${h(c.to_name)}.</b> <span class="v">${words(t, 'challenges', i, c.claim)}</span></p>`).join('')}` : '')
-      + (s?.change_reasons.length ? `<h3>Why the position moved</h3>${s.change_reasons.map(c => `<p><b>${word({}, c.kind)}.</b> ${h(c.detail)}${c.ref ? ` <span class="small">${h(c.ref)}</span>` : ''}</p>`).join('')}` : '')
+      + (s?.change_reasons.length ? `<h3>Why the position moved</h3>${s.change_reasons.map(c => `<p><b>${word({}, c.kind)}.</b> ${hn(c.detail)}${c.ref ? ` <span class="small">${h(c.ref)}</span>` : ''}</p>`).join('')}` : '')
       + (t.private.oracle.length ? `<h3 id="orac">With the Oracle</h3><p class="small">Private to ${h(short(t.figure_id))}</p>${oracle(t)}` : '')
       + (s ? `<h3 id="cited">Passages cited</h3>${t.citations.map((c, i) => passage(t, c, i)).join('') || '<p>None.</p>'}${t.fact_citations.length ? `<p class="small">Facts cited: ${h(t.fact_citations.join(', '))}</p>` : ''}` : '')
       + (s?.extrapolation.length ? `<h3>Where this goes beyond the texts</h3>${s.extrapolation.map((x, i) => `<p>${words(t, 'extrapolation', i, x)}</p>`).join('')}` : '')
-      + `<h3>Searches</h3>${t.private.searches.map(q => `<p class="small">${h(q)}</p>`).join('') || '<p>None.</p>'}`;
+      + `<h3>Searches</h3>${t.private.searches.map(q => `<p class="small">${hn(q)}</p>`).join('') || '<p>None.</p>'}`;
   },
 };
 
@@ -519,8 +541,16 @@ function patch(el, html) {  // a list of blocks: only those that changed are rep
   const a = el.contains(document.activeElement) ? document.activeElement : null;
   const same = b => b.id === a.id && JSON.stringify(b.dataset) === JSON.stringify(a.dataset);
   next.forEach((n, i) => {
+    const o = old[i];
+    if (n.dataset.list && o?.dataset.list === n.dataset.list) {  // a list that scrolls: it stays, its items are patched
+      const follows = o.scrollHeight - o.scrollTop - o.clientHeight < 24;  // at its end; scrolled up, it is not moved
+      patch(o, n.innerHTML);
+      if (follows) o.scrollTop = o.scrollHeight;
+      return;
+    }
     n.source = plain(n.outerHTML);
-    if (!old[i]) el.append(n); else if (old[i].source !== n.source) old[i].replaceWith(n);
+    if (!o) el.append(n); else if (o.source !== n.source) o.replaceWith(n); else return;
+    if (n.dataset.list) { const items = n.innerHTML; n.replaceChildren(); patch(n, items); n.scrollTop = n.scrollHeight; }
   });
   old.slice(next.length).forEach(x => x.remove());
   if (a && !a.isConnected) [...el.querySelectorAll(a.tagName)].find(same)?.focus({preventScroll: true});
@@ -537,6 +567,10 @@ function pane() {
   P.dataset.tab = `${tab}/${sel}`;
   P.querySelectorAll('details').forEach(d => { d.open = open.includes(d.dataset.k); });
   P.scrollTop = same ? at : 0;  // stepping never loses the reader's place
+}
+function toPart(id) {  // a part of the pane, just under its heading row
+  const P = $('pane'), part = $(id);
+  P.scrollTop = part ? P.scrollTop + part.getBoundingClientRect().top - P.getBoundingClientRect().top - P.firstElementChild.offsetHeight - 6 : 0;
 }
 
 // ---- The left: runs, then rooms
@@ -581,10 +615,10 @@ function draw(mode) {
   shown = mode;
   const L = $('log'), low = L.scrollHeight - L.scrollTop - L.clientHeight < 160;
   if (room && !person(room)) room = null;
-  const grew = patch($('chat'), chat()); stage(); pane(); roomList();
+  const grew = patch($('chat'), chat()); if ($('reply')) grow($('reply')); stage(); pane(); roomList();
   $('q').textContent = V.host?.asked ?? (watching() ? live.question : null) ?? RUNS?.find(r => r.run_id === run)?.question ?? 'No question recorded';
   const last = Math.max(0, ...V.turns.map(t => t.round ?? 0));
-  $('stat').textContent = [chatRun() && last ? `Round ${last} of up to 4` : V.turns.length ? 'Private rooms' : '', V.editor.state === 'answered' ? 'answered' : '', over() && V.run.status !== 'complete' ? V.run.status : ''].filter(Boolean).join(', ');
+  $('stat').textContent = [chatRun() && last ? `Round ${last}${V.last_round ?? limit ? ` of up to ${V.last_round ?? limit}` : ''}` : V.turns.length ? 'Private rooms' : '', V.editor.state === 'answered' ? 'answered' : '', over() && V.run.status !== 'complete' ? V.run.status : ''].filter(Boolean).join(', ');
   controls();
   if (mode === 'top') L.scrollTop = 0;
   else if (mode === 'live' && !low) { if (grew && live.more) $('down').hidden = false; }  // scrolled up: told, not moved
@@ -641,7 +675,7 @@ async function load(id) {
   loading = false;
   if (!data) { controls(); return; }
   run = id; room = null; sel = null; if (tab === 'turn') tab = 'answer';
-  V = data.view; S = data.script; models = data.models; found = null; steps = data.steps; k = Math.max(0, steps.length - 1);
+  V = data.view; S = data.script; models = data.models; found = null; steps = data.steps; k = Math.max(0, steps.length - 1); limit = V.last_round;
   runList(); draw('jump');
 }
 
@@ -668,12 +702,11 @@ const isAbout = at => Object.hasOwn(ABOUT, at.split('/')[0]);
 // ---- Asking: the question box
 let ready = false;
 const level = () => document.querySelector('#length :checked').value;
-function setLevel(to) { document.querySelector(`#length [value=${to}]`).checked = true; $('lengthsays').textContent = LENGTH[to][1]; }
-document.querySelector('.stops').innerHTML = Object.entries(LENGTH).map(([v, [n]]) => `<label><input type="radio" name="detail" value="${v}"><span>${n}</span></label>`).join('')
+function setLevel(to) { document.querySelector(`#length [value=${to}]`).checked = true; }
+document.querySelector('.stops').innerHTML = Object.entries(LENGTH).map(([v, n]) => `<label><input type="radio" name="detail" value="${v}"><span>${n}</span></label>`).join('')
   + '<label class="off" title="Not available"><input type="radio" name="detail" value="full_essay" disabled><span>Full essay<span class="vh">. Not available</span></span></label>';
-$('length').onchange = () => setLevel(level());
 function openAsk() {
-  bare('home'); setLevel('one_paragraph'); $('question').focus({preventScroll: true}); checkReady();
+  bare('home'); setLevel('one_paragraph'); grow($('question')); $('question').focus({preventScroll: true}); checkReady();
 }
 let checks = 0;  // the latest time this page asked: an earlier answer is discarded
 async function checkReady() {
@@ -732,7 +765,7 @@ function ring(r) {
   live.final = r.type.startsWith('run_') && r.type !== 'run_started';
   if (live.id === null) {
     live.id = r.run_id; live.began = Date.now(); live.timer = setInterval(clock, 1000);
-    $('question').value = ''; $('question').disabled = false; $('askstat').textContent = '';
+    $('question').value = ''; grow($('question')); $('question').disabled = false; $('askstat').textContent = '';
     if (screen === 'home') watch();
     side();
   }
@@ -765,7 +798,7 @@ function arrived() {
   take(live.data); draw('live'); clock();
   if (first && $('card')) { $('card').focus({preventScroll: true}); $('card').scrollIntoView({block: 'nearest'}); }
 }
-function take(data) { V = data.view; S = data.script; models = data.models; steps = data.steps; k = Math.max(0, steps.length - 1); }
+function take(data) { limit = null; V = data.view; S = data.script; models = data.models; steps = data.steps; k = Math.max(0, steps.length - 1); }
 function watch() {  // open the live run, from the question box or from another run
   if (!watching()) {  // a live run starts with the side panel closed
     if (innerWidth > 1100) shelved ??= tab === 'turn' ? 'answer' : tab;
@@ -882,7 +915,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'send') send();
   else if (b.id === 'recheck') { checkReady(); $('question').focus(); }
   else if (d.reply) reply(d.reply);
-  else if (b.id === 'notquite') { const c = $('change'); c.hidden = !c.hidden; b.setAttribute('aria-expanded', !c.hidden); if (!c.hidden) $('reply').focus(); }
+  else if (b.id === 'notquite') { const c = $('change'); c.hidden = !c.hidden; b.setAttribute('aria-expanded', !c.hidden); if (!c.hidden) { grow($('reply')); $('reply').focus(); } }
   else if (b.id === 'halt') { $('going').hidden = true; $('sure').hidden = false; $('halted').focus(); }
   else if (b.id === 'unhalt') { $('sure').hidden = true; $('going').hidden = false; $('halt').focus(); }
   else if (b.id === 'halted') { live.stopped = true; live.stream.abort(); }
@@ -893,20 +926,30 @@ document.addEventListener('click', e => {
   else if (b.id === 'back') leave();
   else if (d.room != null) { leave(); found = null; room = d.room || null; draw(room ? 'top' : 'jump'); shut(); }
   else if (d.tab) { tab = tab === d.tab ? null : d.tab; pane(); }
-  else if (d.turn) { sel = d.turn; tab = 'turn'; pane(); $('pane').scrollTop = d.at && $(d.at) ? $(d.at).offsetTop - $('pane').offsetTop - 10 : 0; if (innerWidth <= 1100) $('close').focus(); }
+  else if (d.turn) { sel = d.turn; tab = 'turn'; pane(); toPart(d.at); if (innerWidth <= 1100) $('close').focus({preventScroll: true}); }
   else if (b.id === 'close') { tab = null; pane(); }
   else if (b.id === 'menu') $('side').classList.toggle('open');
   else if (b.id === 'prev') { stop(); go(k - 1, 'jump'); }
   else if (b.id === 'next') { stop(); go(k + 1, 'new'); }
   else if (b.id === 'play') playing ? stop() : play();
 });
-$('question').oninput = sendable;
-$('log').oninput = e => { if (e.target.id === 'reply') drafts[e.target.dataset.kind] = e.target.value; };
+function grow(t) {  // as tall as its text, up to its max-height; then it scrolls
+  const around = t.closest('#log, #home'), at = around.scrollTop;
+  t.style.height = 'auto';
+  if (t.scrollHeight) t.style.height = `${t.scrollHeight + t.offsetHeight - t.clientHeight}px`;  // 0: not on screen
+  around.scrollTop = at;
+}
+$('question').oninput = e => { grow(e.target); sendable(); };
+$('log').oninput = e => { if (e.target.id === 'reply') { drafts[e.target.dataset.kind] = e.target.value; grow(e.target); } };
+window.addEventListener('resize', () => ['question', 'reply'].forEach(i => { if ($(i)) grow($(i)); }));
 $('log').onscroll = () => { const L = $('log'); if (L.scrollHeight - L.scrollTop - L.clientHeight < 160) $('down').hidden = true; };
-document.addEventListener('keydown', e => {  // Ctrl or Cmd with Enter sends; Enter alone is a new line
-  if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey)) return;
-  if (e.target.id === 'question') { e.preventDefault(); send(); }
-  else if (e.target.id === 'reply') { e.preventDefault(); reply('text'); }
+// Return sends; with Shift it is a new line, and while an input method is composing it is that method's (229: Safari's way to say so).
+const sends = e => e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && (e.ctrlKey || e.metaKey || !e.shiftKey);
+document.addEventListener('keydown', e => {
+  if (!sends(e) || (e.target.id !== 'question' && e.target.id !== 'reply')) return;
+  e.preventDefault();
+  if (!e.target.value.trim()) return;
+  if (e.target.id === 'question') send(); else reply('text');
 });
 $('find').oninput = () => { showing = PAGE; library(); };
 $('step').oninput = e => { stop(); go(+e.target.value, 'jump'); };

@@ -24,7 +24,9 @@ ResearchFailed identity_terms_missing. The model's own tool call still carries t
 core.llm's round-trip raw file and tool_result event hold it (the guard stops the send only). Fetched bytes and text go to raw/; search responses never do, only the kept fields.
 
 research() composes the prompt and one input message, runs call_model, parses the output (H4:
-exactly one message item must validate), runs verify(), and emits the pack and its Choir view.
+exactly one message item must validate), runs verify(), and emits the pack and its Choir view. The
+message begins with the UTC date the run began (P10-J: the trace's started_at; recorded as `today` in
+research_input; given to no other seat).
 An invalid output emits research_invalid and raises ResearchFailed: no repair, no guess.
 
 Stages (7c): research() runs before the panel (`pre_panel`, the default) and at most once more,
@@ -232,10 +234,12 @@ class _Staged:
         return getattr(self._trace, name)
 
 
-def compose(research_input: ResearchInput) -> tuple[str, list[dict[str, Any]]]:
-    """(instructions, input items): the prompt, then one message: the question as context, the gaps."""
+def compose(research_input: ResearchInput, today: str) -> tuple[str, list[dict[str, Any]]]:
+    """(instructions, input items): the prompt, then one message: the date, the question as context,
+    the gaps. today (P10-J): YYYY-MM-DD, given and never read from a clock here."""
     gaps = "\n".join(f"{g.gap_id}: {g.text}" for g in research_input.gaps)
-    message = (f"The question (context only; do not research it):\n"
+    message = (f"Today's date: {today}\n\n"
+               f"The question (context only; do not research it):\n"
                f"{research_input.canonical_question}\n\nThe gaps:\n{gaps}")
     return PROMPT.read_text(encoding="utf-8"), [{"role": "user", "content": message}]
 
@@ -264,7 +268,8 @@ async def research(research_input: ResearchInput, trace, search_backend,
         raise ValueError(f"unknown research stage {stage!r}; stages: {', '.join(STAGES)}")
     if stage != "pre_panel":
         trace = _Staged(trace, stage)
-    trace.emit("research_input", ROLE, {"input": research_input.model_dump(),
+    today = trace.started_at.date().isoformat()  # the UTC date the run began, in both stages
+    trace.emit("research_input", ROLE, {"input": research_input.model_dump(), "today": today,
                                         "machine_label": os.environ.get("MACHINE_LABEL") or None,
                                         "source_run_id": source_run_id})
     terms = load_terms(terms_path())
@@ -276,7 +281,7 @@ async def research(research_input: ResearchInput, trace, search_backend,
         raise failure
     tools, handlers, state = bind_research(research_input, trace, search_backend, fetch_backend,
                                            identity_terms=terms)
-    instructions, items = compose(research_input)
+    instructions, items = compose(research_input, today)
     result = await call_model(role=ROLE, instructions=instructions, input_items=items,
                               tools=tools, handlers=handlers, trace=trace,
                               max_round_trips=RESEARCH_MAX_ROUND_TRIPS, text_format=TEXT_FORMAT)

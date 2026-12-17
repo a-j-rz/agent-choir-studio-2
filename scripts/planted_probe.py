@@ -15,17 +15,23 @@ real saved runs, and only reads them. No model calls.
      7  every class of ledger version 3: an item that earns it, and the nearest that does not
      8  Groundedness leaves synthesis and debate out; with nothing else there it is null
      9  caught and not caught, for each class a plant can get; the ledger test, whole
-    10  a normal run's requests are what 62b2e66 sent, but for the model of rounds 2 to 4 and the Detective's
-        prompt, format and declarations: with those put back, byte for byte
+    10  a normal run's requests are what 62b2e66 sent, but for the model of the later rounds and the
+        Detective's prompt, format and declarations (P10-I), and the limit of four rounds that run had
+        (P10-J; `four_rounds` sets it again here): with those put back, byte for byte
     11  the choosers: the arms asked for, the leaks alone, and nothing else is called
 
 What the tests led to (P10-I, adopted):
 
-    12  rounds 2 to 4 ask for Terra; round 1, private rooms and the Oracle for Luna
+    12  rounds 2 and 3 ask for Terra; round 1, private rooms and the Oracle for Luna
     13  the model each turn states is the one it used: the view, the report, the scorecard
     14  a new run's Detective is ledger version 3, its hash recorded; an old section reads as before
     15  synthesis and debate are shown beside the ratio and never in it
     16  the cap
+
+The three-round limit (P10-J):
+
+    17  round_complete states the limit, and no request of any seat is different for it
+    18  no scripted greeting is in any request, though a figure that has one is in the cast
 """
 
 import argparse
@@ -45,16 +51,18 @@ from types import SimpleNamespace
 import httpx2
 import openai
 
-from choir import deliberation, detective_model as dm, detective_step
+from choir import deliberation, detective_model as dm, detective_step, ring, token_ring
 from choir.detective_input import compile_detective_input
 from choir.figure_turn import RING_PROMPT, fill_ring_prompt
 from choir.ring import TurnRecord, said_text
 from choir.ring_turn import RingTurn
 from choir.scorecard import RULES, build_scorecard, measure_claims
+from choir.veneer import GREETINGS
 from choir.view import load_view
 from core import config
 import core.llm as llm
 from core.trace import TRACES_DIR, RunTrace
+from host import intervention
 from scripts import contest_test, detail_test, ledger_test, offline_traces
 import scripts.choir_probe as probe
 import scripts.run_deliberation as cli
@@ -721,8 +729,12 @@ def steady(request) -> str:
 
 
 def put_back(request) -> dict:
-    """A request with what P10-I changed on purpose undone: the model of a turn in rounds 2 to 4; the
-    Detective's prompt, its format and the declarations in its input. Anything else is left to show."""
+    """A request with what P10-I changed on purpose undone: the model of a turn after round 1; the
+    Detective's prompt, its format and the declarations in its input; and the Editor's sentence that P10-J
+    changed. Anything else is left to show."""
+    if name_of(request) == "editor_ring_output":
+        return {**request, "instructions": request["instructions"].replace(
+            "over up to two\nfurther rounds", "over up to three\nfurther rounds")}
     if name_of(request) == "ring_turn" and request["model"] == "gpt-6.1-terra":
         return {**request, "model": "gpt-6-luna"}
     if name_of(request) == "detective_output" and request["instructions"] == dm.PROMPT_3.read_text(
@@ -743,11 +755,28 @@ def hashes(requests) -> dict[str, str]:
     return {k: hashlib.sha256("\n".join(sorted(v)).encode()).hexdigest() for k, v in by.items()}
 
 
+@contextlib.contextmanager
+def four_rounds():
+    """The limit a run had before P10-J, for a comparison with one of then: the constant, in each module
+    that holds it."""
+    modules = (ring, token_ring, intervention)
+    kept = [module.LAST_ROUND for module in modules]
+    for module in modules:
+        module.LAST_ROUND = 4
+    try:
+        yield
+    finally:
+        for module, was in zip(modules, kept):
+            module.LAST_ROUND = was
+
+
 async def case_10(m):
-    changed = {"hub_and_spoke": {"detective_output"}, "token_ring": {"detective_output", "ring_turn"}}
+    changed = {"hub_and_spoke": {"detective_output"}, "token_ring": {"detective_output", "ring_turn",
+                                                                       "editor_ring_output"}}
     for topology, was in AT_HEAD.items():
         REQUESTS.clear()
-        await deliberate(topology)
+        with four_rounds():
+            await deliberate(topology)
         got, back = hashes(REQUESTS), hashes(put_back(r) for r in REQUESTS)
         check({k for k in {**was, **got} if got.get(k) != was.get(k)} == changed[topology],
               f"{topology}: changed {[k for k in {**was, **got} if got.get(k) != was.get(k)]}", m)
@@ -855,7 +884,7 @@ def ran_on(request) -> tuple[str, str]:
 
 
 async def adopted() -> dict:
-    """A new chat of four rounds, every figure asking its Oracle in each, and a new run in rooms, both
+    """A new chat of three rounds, every figure asking its Oracle in each, and a new run in rooms, both
     with a version 3 ledger of every kind. Each as (its folder, the requests it sent)."""
     if "new" not in MADE:
         SCRIPT.update(answer=True, ledger=every_kind,
@@ -899,9 +928,9 @@ async def case_12(m):
         if topology == "hub_and_spoke":
             check("ring_turn" not in kinds and not rounds, "rooms had a later round", m)
             continue
-        check(sorted(set(rounds)) == [2, 3, 4] and len(kinds["ring_turn"]) == 24
-              and len(kinds["oracle_answer"]) == 4 + 12, f"the chat: rounds {rounds}", m)
-        check(set(kinds["ring_turn"]) == {TERRA_LOW}, f"rounds 2 to 4 on {set(kinds['ring_turn'])}", m)
+        check(sorted(set(rounds)) == [2, 3] and len(kinds["ring_turn"]) == 16
+              and len(kinds["oracle_answer"]) == 4 + 8, f"the chat: rounds {rounds}", m)
+        check(set(kinds["ring_turn"]) == {TERRA_LOW}, f"rounds 2 and 3 on {set(kinds['ring_turn'])}", m)
         seats = {e["role"] for e in events if e["type"] == "round_trip"}
         check("figure" in seats and not any("ring" in s for s in seats), f"the events' roles: {seats}", m)
 
@@ -927,7 +956,7 @@ async def case_13(m):
     for topology, (folder, _) in (await adopted()).items():
         true, loaded, card = truly(folder), load_view(folder), build_scorecard(folder)
         ring = topology == "token_ring"
-        check(len(true) == (16 if ring else 4) and len(set(true.values())) == (2 if ring else 1),
+        check(len(true) == (12 if ring else 4) and len(set(true.values())) == (2 if ring else 1),
               f"{topology}: {true}", m)
         stated = {(t["figure_id"], t["round"] or 1): t.get("model") for t in loaded["view"]["turns"]}
         check(stated == true, f"{topology}: the view states {stated}", m)
@@ -1021,7 +1050,7 @@ async def case_15(m):
         for words in ("the Editor&#x27;s own synthesis 1", "about the debate itself 2"):
             check(page.count(words) == 2, f"{topology}: the report does not say {words!r} twice", m)
         check("not comparable with one from an earlier version" in claims["note"]
-              and card["rules_version"] == "3", f"{topology}: the explanation", m)
+              and card["rules_version"] == "4", f"{topology}: the explanation", m)
         rows = claims["breakdown"]["rows"]
         check(rows[0][2] == f"{FIRST}, {SECOND}" and rows[2][1] == "the Editor's own synthesis",
               f"{topology}: the rows {rows}", m)
@@ -1058,6 +1087,55 @@ async def case_16(m):
     check(f"`--run-cap`, ${config.CALLS.run_cap_usd:.2f} by default" in said, "the glossary's cap", m)
 
 
+# ---------------------------------------------------------------- 17
+
+
+async def case_17(m):
+    """The same chat with the field left out, and with another number in it: what every seat is sent is
+    the same, but for what differs between any two runs (steady)."""
+    real, sent = RunTrace.emit, {}
+    SCRIPT.update(answer=True, ledger=every_kind, say=lambda _: reply(declarations=["new_argument"]))
+
+    def emitting(put):
+        def emit(self, type, role, payload=None, **more):
+            if type == "round_complete":
+                check(payload.get("last_round") == 3, f"round_complete says {payload.get('last_round')}", m)
+                payload = put(dict(payload))
+            return real(self, type, role, payload, **more)
+        return emit
+    try:
+        for name, put in (("as it is", lambda p: p), ("without it", lambda p: p.pop("last_round") and p),
+                          ("another", lambda p: {**p, "last_round": 987654})):
+            REQUESTS.clear()
+            RunTrace.emit = emitting(put)
+            folder = await deliberate("token_ring")
+            sent[name] = hashes(REQUESTS)
+            check("987654" not in json.dumps(REQUESTS), f"{name}: the limit is in a request", m)
+            rounds = [e["payload"].get("last_round") for e in detail_test.events_of(folder)
+                      if e["type"] == "round_complete"]
+            check(len(rounds) == 3, f"{name}: {len(rounds)} rounds", m)
+    finally:
+        RunTrace.emit = real
+        SCRIPT.update(answer=False, ledger=None, say=None)
+    seats = set(sent["as it is"])
+    check({"host_triage", "host_intervention", "contribution", "ring_turn", "oracle_answer",
+           "editor_ring_output", "detective_output"} <= seats, f"only {sorted(seats)} were called", m)
+    for name in ("without it", "another"):
+        check(sent[name] == sent["as it is"], f"{name}: other requests: "
+              f"{[k for k in seats if sent[name].get(k) != sent['as it is'][k]]}", m)
+
+
+async def case_18(m):
+    check(any(f in GREETINGS for f in probe.CAST), "nobody in the cast has a scripted greeting", m)
+    for topology, (folder, requests) in (await adopted()).items():
+        sent = json.dumps(requests, ensure_ascii=False)
+        check(probe.QUESTION in sent, f"{topology}: these are not the run's requests", m)
+        for fid, line in GREETINGS.items():
+            check(line["text"] not in sent, f"{topology}: {fid}'s greeting is in a request", m)
+        script = load_view(folder)["script"]["cast"]
+        check(any(c["greets"] and "own" not in c["greets"] for c in script.values()), f"{topology}: none shown", m)
+
+
 REAL_KEY = contest_test.load_key
 CASES = [("1 a rebuilt view is the saved one", case_1),
          ("2 the plant: transcript, registry, channels, once each", case_2),
@@ -1070,11 +1148,13 @@ CASES = [("1 a rebuilt view is the saved one", case_1),
          ("9 caught and not caught; the ledger test, whole", case_9),
          ("10 a normal run sends what it sent at 62b2e66, but for P10-I", case_10),
          ("11 the chosen arms and sets, and nothing else", case_11),
-         ("12 rounds 2 to 4 on Terra, the rest on Luna", case_12),
+         ("12 rounds 2 and 3 on Terra, the rest on Luna", case_12),
          ("13 each turn states the model it used", case_13),
          ("14 the Detective is version 3; an old section as before", case_14),
          ("15 synthesis and debate beside the ratio", case_15),
-         ("16 the cap", case_16)]
+         ("16 the cap", case_16),
+         ("17 the limit is in the trace and in no request", case_17),
+         ("18 no scripted greeting is in a request", case_18)]
 
 
 async def offline() -> int:

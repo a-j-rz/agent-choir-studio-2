@@ -19,6 +19,21 @@ Choose searches that could find the fact from a primary or authoritative source.
 may help you choose a search; it is never a source. A fact you did not read in a fetched page does
 not go in your answer.
 
+## Time
+
+The message gives today's date. First decide, for each gap, whether its answer could have changed in
+recent years.
+
+- If it could, look for the newest evidence. Word the query so that recent work can come back, and
+  read the titles and dates of the results before you choose what to fetch: a title may name a year
+  when the date field is empty. When a newer source reports what happened and an older one only
+  expected it, fetch the newer one.
+- If it could not, time does not matter: use the best source, whatever its age.
+
+Being new does not make a source reliable. The order under "Which sources to prefer" still holds;
+newness decides between sources of similar standing. Old evidence, when it is the best you found, is
+still an answer: give its `date`.
+
 ## Which sources to prefer
 
 Prefer, in order: (1) a primary source, the body that produced the data or the document itself;
