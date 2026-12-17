@@ -1,4 +1,4 @@
-"""A figure's token-ring turn, round 2 on (Decisions L2; Topology & Steering §10, §11).
+"""A figure's token-ring turn, round 2 on (Decisions L2).
 
 Round 1 is a `Contribution`, as in hub-and-spoke, so the blind baseline compares field for field
 with hub-and-spoke. Later rounds use `RingTurn`: the Contribution's fields plus what the figure

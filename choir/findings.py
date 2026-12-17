@@ -260,6 +260,15 @@ def site(url: str | None) -> str:
         return "no address"
 
 
+def roster_names() -> dict[str, str]:
+    """figure_id → display name, from host/roster.json; empty when it can't be read, as the scorecard's."""
+    try:
+        from host.cast import load_roster
+        return {f.figure_id: f.name for f in load_roster()}
+    except (OSError, ValueError):
+        return {}
+
+
 # ---------------------------------------------------------------- what every row reads
 
 class _Run:
@@ -277,6 +286,11 @@ class _Run:
             else list(choir.get("contributions") or [])
         for t in self.turns:
             self.names.setdefault(t["figure_id"], short(t["figure_id"], t["name"]))
+        if not self.facts["cast"] and self.facts["host_outcome"] is None:
+            # A run with no Host step (P10-J: single turns made by a test) has no cast to name its figures:
+            # each takes its name from the roster, as a run with a Host step's does. The page's words only.
+            for figure_id, name in roster_names().items():
+                self.names.setdefault(figure_id, short(figure_id, name))
         self._ids = re.compile(rf"(?<!\w)(?:{'|'.join(map(re.escape, self.names))})(?!\w)") \
             if self.names else None
         self.alone = self.facts["topology"] == "hub_and_spoke"

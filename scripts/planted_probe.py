@@ -1126,8 +1126,8 @@ async def case_16(m):
     except llm.RunBudgetExhausted as error:
         check(error.cap_usd == 0.5, f"stopped at {error.cap_usd}", m)
     trace.finish("failed")
-    said = (dm.ROOT / "docs" / "AGENT_CHOIR_V2_GLOSSARY.md").read_text(encoding="utf-8")
-    check(f"`--run-cap`, ${config.CALLS.run_cap_usd:.2f} by default" in said, "the glossary's cap", m)
+    said = (dm.ROOT / "docs" / "HOW_IT_WORKS.md").read_text(encoding="utf-8")
+    check(f"| Spending reaches {round(config.CALLS.run_cap_usd * 100)} cents |" in said, "How it works' cap", m)
 
 
 # ---------------------------------------------------------------- 17

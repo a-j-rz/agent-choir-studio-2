@@ -1,4 +1,4 @@
-"""Horizon reconciliation after a figure turn: deterministic, no model (Leakage & Detective §5).
+"""Horizon reconciliation after a figure turn: deterministic, no model (Decisions K19).
 
 List A: post-horizon terms the figure actually used (find_breaches over its contribution).
 List B: the sanctioned channels that could account for each — the question; from 7b.2 the fact

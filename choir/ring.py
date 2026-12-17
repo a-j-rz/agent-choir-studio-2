@@ -1,4 +1,4 @@
-"""Token-ring's rules as pure functions over turn records (Decisions L1–L3; Topology §10–§12).
+"""Token-ring's rules as pure functions over turn records (Decisions L1–L3).
 
 No runner, no prompts, no events, no model: 6b wires these in. A turn record is
 (round, seat, figure_id, turn), where turn is a Contribution (round 1), a RingTurn (round 2 on)

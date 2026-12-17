@@ -1,4 +1,4 @@
-"""The Researcher (Phase 7a; Topology & Steering §8): two bound tools, one call, then verify().
+"""The Researcher (Phase 7a; Decisions M2): two bound tools, one call, then verify().
 
     tools, handlers, state = bind_research(research_input, trace, search_backend, fetch_backend)
     pack = await research(research_input, trace, search_backend, fetch_backend)

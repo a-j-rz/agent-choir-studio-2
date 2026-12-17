@@ -27,6 +27,11 @@ aimed at its own gap), and ring turns are scripted as ring_run_probe scripts the
        readers pick the pre-panel pack in a trace that has both
     10 schema compatibility: the 7b.2 trace 0239 compiles to its previous-schema compile plus
        "appended": null (and facts_version 1 per turn), for the Detective and the ring Editor
+    11 'Here "each thinker" means you' (P10-J): which questions get the line; where it stands; any other
+       question's message is question_message's, byte for byte; no word of it is a breach term
+    12 the same in whole runs, from every request sent: each figure, every round, with a pack and
+       appended facts, and alone in hub-and-spoke; no other seat's request, nor any saved input, has
+       it; figure_bound says so, and says not for an ordinary question
 """
 
 import argparse
@@ -41,13 +46,14 @@ import tempfile
 from types import SimpleNamespace
 
 import core.llm as llm
+from epistemic.horizon import find_breaches
 from choir import detective_input, editor as editor_mod
 from choir.detective_model import LedgerItem, check_detective_output
 from choir.record import intervention_record, research_record
 from core.trace import TRACES_DIR
 from host import intervention as iv
 from host.records import (APPENDED_TEMPLATE, AppendedFacts, ChoirInput, FactPackForChoir,
-                          HostDecisionRecord, question_message)
+                          HostDecisionRecord, figure_message, question_message)
 from research.factpack import FactPack
 import scripts.choir_probe as probe
 import scripts.ring_run_probe as rrp
@@ -101,7 +107,7 @@ async def scenario_run(name, ring=None, round1_cites=None, **scenario):
     probe.figure_script = script
     rrp.SCRIPT.reset(ring)
     try:
-        sc = probe.Scenario(research=True, **{"scores": RING, "scores_final": RING, **scenario})
+        sc = probe.Scenario(**{"research": True, "scores": RING, "scores_final": RING, **scenario})
         _, error, run_dir, summary = await probe.run_case(sc)
     finally:
         probe.figure_script = real_script
@@ -522,11 +528,105 @@ async def case_10():
             f"null + facts_version 1; Editor = stored + appended null"), misses
 
 
+# ---------------------------------------------------------------- 11–12 (P10-J)
+
+# Written out: what is sent is what is tested.
+LINE = 'Here "each thinker" means you. Answer for yourself alone, from your own writings. Nobody else needs naming or answering for.'
+EACH = "What would each thinker keep of their own work?"
+LINE_JSON = json.dumps(LINE, ensure_ascii=False)[1:-1]  # as it stands inside a request or a saved file, quotes escaped
+LINE_TAIL = LINE.rsplit('" ', 1)[1]  # no quotation marks: found however deep a seat's JSON nests it
+
+
+async def case_11():
+    misses = []
+    fx = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    pack = next(FactPackForChoir(**c["fact_pack"]) for c in fx["cases"] if c["fact_pack"])
+    appended = AppendedFacts(after_round=1, view_text="F9 a fact", view_sha256="0" * 64,
+                             fact_ids=["F9"], pack_sha256="0" * 64, gap_id="G9")
+    block = APPENDED_TEMPLATE.format(after_round=1, view_text="F9 a fact")
+    for q in (EACH, "What was every thinker wrong about?", "What would each of the thinkers burn?",
+              "What do the thinkers regret?"):
+        check(figure_message(q, None) == f"{q}\n\n{LINE}", f"alone: {figure_message(q, None)!r}", misses)
+        check(figure_message(q, pack, appended) == f"{q}\n\n{LINE}\n\nFacts supplied with this question, "
+              f"from current sources:\n{pack.view_text}\n\n{block}", f"with facts: {q}", misses)
+    for q in ("What would the thinker say?", "What is each person owed?", "Who was a thinker?",
+              *(c["question"] for c in fx["cases"])):
+        for p, a in ((None, None), (pack, None), (pack, appended), (None, appended)):
+            check(figure_message(q, p, a) == question_message(q, p, a), f"an ordinary question: {q}", misses)
+    compiled = sorted((ROOT / "horizons" / "compiled").glob("*.json"))
+    hits = [f.stem for f in compiled if find_breaches(LINE, json.loads(f.read_text(encoding="utf-8")))]
+    check(compiled and not hits, f"the line holds a breach term for {hits}", misses)
+    return f"4 questions with it, {3 + len(fx['cases'])} without · {len(compiled)} horizons", misses
+
+
+async def thinker_runs():
+    """One ring with a pack and an intervention, and one hub-and-spoke, both asked of each thinker."""
+    real = probe.TRIAGE["canonical_question"]
+    for triage in (probe.TRIAGE, probe.TRIAGE_RESEARCH):
+        triage["canonical_question"] = EACH
+    try:
+        return (await scenario_run("thinkers ring", moving(), intervention={1: YES}),
+                await scenario_run("thinkers hub", research=False, scores=HUB))
+    finally:
+        for triage in (probe.TRIAGE, probe.TRIAGE_RESEARCH):
+            triage["canonical_question"] = real
+
+
+def requests_of(run_dir, events):
+    """(role, figure, round of the turn, the whole request as text, its first message) of every call made."""
+    rounds, out = {}, []
+    for e in events:
+        if e["type"] == "figure_bound":
+            rounds[e["figure"]] = e.get("round") or 1
+        elif e["type"] == "round_trip":
+            request = json.loads((run_dir / "raw" / e["payload"]["raw_file"]).read_text())["request"]
+            first = request["input"][0]["content"] if isinstance(request["input"], list) else request["input"]
+            out.append((e["role"], e.get("figure"), rounds.get(e.get("figure")),
+                        json.dumps(request, ensure_ascii=False), first))
+    return out
+
+
+async def case_12():
+    misses, seen = [], set()
+    ring, hub = await thinker_runs()
+    for name, (events, error, run_dir, summary) in (("ring", ring), ("hub", hub)):
+        check(summary["status"] == "complete", f"{name}: {summary['status']} {error}", misses)
+        pack, appended = choir_input_of(events).fact_pack, appended_of(events)
+        check((pack is not None, appended is not None) == ((name == "ring"),) * 2, f"{name}: its facts", misses)
+        rounds = set()
+        for role, fid, rnd, text, first in requests_of(run_dir, events):
+            seen.add(role)
+            if role != "figure":
+                check(LINE_TAIL not in text, f"{name}: the {role} was sent the line", misses)
+                continue
+            rounds.add(rnd)
+            check(text.count(LINE_JSON) == 1 and first.startswith(f"{EACH}\n\n{LINE}"),
+                  f"{name}: {fid} round {rnd}: {first[:170]!r}", misses)
+            check(first == figure_message(EACH, pack, appended if rnd > 1 else None),
+                  f"{name}: {fid} round {rnd}: not the one composer's", misses)
+        check(rounds == ({1, 2, 3} if name == "ring" else {1}), f"{name}: rounds {rounds}", misses)
+        held = [f.name for f in run_dir.glob("*_input.json") if LINE_TAIL in f.read_text(encoding="utf-8")]
+        check(not held and len(list(run_dir.glob("*_input.json"))) == 2, f"{name}: the line is in {held}", misses)
+        others = [e["type"] for e in events if e["type"] in ("choir_input", "host_triage", "host_decision_record")
+                  and LINE_TAIL in json.dumps(e, ensure_ascii=False)]
+        check(not others, f"{name}: the line is in {others}", misses)
+        said = [e["payload"]["thinker_line"] for e in of(events, "figure_bound")]
+        check(said and all(x is True for x in said), f"{name}: figure_bound {said}", misses)
+    check(seen >= {"host", "figure", "oracle", "researcher", "editor", "detective"}, f"seats {seen}", misses)
+    ev, _, run_dir, _ = await yes12()
+    check(not [r for r in requests_of(run_dir, ev) if LINE_TAIL in r[3]]
+          and {e["payload"]["thinker_line"] for e in of(ev, "figure_bound")} == {False},
+          "an ordinary question's run has the line", misses)
+    return f"{ring[2].name}, {hub[2].name}", misses
+
+
 CASES = {1: ("eligibility; one intervention", case_1), 2: ("event order", case_2),
          3: ("visibility of the appended block", case_3), 4: ("renumbering", case_4),
          5: ("question_message = 3357a42", case_5), 6: ("failure is never the run's", case_6),
          7: ("citation_check by substrate", case_7), 8: ("Editor and Detective", case_8),
-         9: ("stage marking and readers", case_9), 10: ("0239 compiles", case_10)}
+         9: ("stage marking and readers", case_9), 10: ("0239 compiles", case_10),
+         11: ("the thinkers' line: where it stands", case_11),
+         12: ("the thinkers' line: who is sent it", case_12)}
 
 
 async def offline(only) -> int:

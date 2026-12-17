@@ -1,5 +1,10 @@
 # Agent Choir Studio V2 — Build Plan
 
+> **This is a notebook, not a guide.** It is the phase-by-phase record, plans and results together, and
+> parts of it are out of date. For the short version read the [History](HISTORY.md); for what comes next,
+> the [Roadmap](ROADMAP.md). It cites older design pages that are now only in the repository's history,
+> last at `1ac5f95`.
+
 *The phased, vertical-slice build. Started greenfield; **Phases 0–1 completed 2026-11-12; Phase 2, the keystone, completed
 2026-11-21; Phase 3, the Oracle, completed 2026-11-25; Phase 4, the Host, completed 2026-11-26.** Build in
 thin, observable slices — each proved by trace evidence before the next begins. This is guidance with
@@ -1158,7 +1163,8 @@ verified and accepted, a breach term now cutting its claim rather than the figur
 is built offline, its rule fixed in code before its questions (O79). Live, the dossier changed nothing measured,
 and it is adopted for twenty-three figures, Confucius's not (O80). Phase 9 is done.
 
-**Phase 10 — The deliberation view** (owner, 2026-12-11). *A plan, not a result.* A browser view
+**Phase 10 — The deliberation view** (owner, 2026-12-11). *The plan as written; what was built, and what it
+changed, is in Decisions Q1 to Q20.* A browser view
 of one run, rendered from its trace by code with no model call, built once the roster of
 twenty-four is complete and before the regression set is frozen. It gathers what was parked for
 it: the chat-like layout (Phase 4's parked item: hub-and-spoke as four private rooms, token-ring's

@@ -6,12 +6,15 @@ evidence-bounded historical agents, topology effects and epistemic leakage. Not 
 
 ## Where things live
 
-- **Intent and design:** `docs/` — start at `docs/AGENT_CHOIR_V2_INDEX.md`. The non-technical
-  glossary is in `docs/` too. Read the docs a brief points you to before writing anything.
+- **Intent and design:** the plain pages in `docs/`: `WHY.md`, `HOW_IT_WORKS.md`, `THE_FIGURES.md`,
+  `FINDING_LEAKS.md`, `RUN_RECORD.md`, `ADD_A_FIGURE.md`, `GLOSSARY.md`. They say what is true now: when
+  behaviour changes, rewrite the sentence, never append to it. Read the docs a brief points you to
+  before writing anything.
 - **Behaviour:** the code. If code and docs disagree on behaviour, the code is the truth; on
   intent, the docs are.
-- **Status:** `docs/AGENT_CHOIR_V2_BUILD_PLAN.md` — phases, and what "done" means for each.
-- **Settled decisions:** `docs/AGENT_CHOIR_V2_DECISIONS.md`. Don't reopen anything not marked OPEN.
+- **Status:** `docs/ROADMAP.md`, and `docs/AGENT_CHOIR_V2_BUILD_PLAN.md` for what "done" means.
+- **Settled decisions:** `docs/WHAT_STANDS.md` in short, `docs/AGENT_CHOIR_V2_DECISIONS.md` in full.
+  Don't reopen anything not marked OPEN.
 
 ## How to work
 
@@ -43,7 +46,8 @@ The owner runs named tabs (New Figure §3; Decisions O53). A prompt's first line
 
 - **No agent frameworks** (LangChain, OpenAI Agents SDK, CrewAI, …), **no MCP for corpus
   retrieval, no hosted vector stores.** The orchestration and retrieval loops are the lesson.
-- **Out of scope:** self-improving loops, cross-run state, user override of cast or topology,
+- **Out of scope:** self-improving loops, cross-run state, user override of topology or of
+  the cast (beyond choosing between the Host's two fours),
   cross-checking-LLM passes, production hardening, real system integration. See the Build Plan.
 - **Every run is stateless.** Nothing from one run may reach another.
 - **No identifying information** in any file you write: no employer or personal names, no email addresses, no hostnames, no absolute paths from this machine. The project-owned domain named in Decisions G4 is known and accepted — don't flag it.

@@ -121,7 +121,7 @@ class RetrievalConfig(BaseModel):
     preview_chars: int  # characters of text shown per search result
 
 
-# Corpus-tool limits per figure per turn (CHOIR_AND_CORPUS §6).
+# Corpus-tool limits per figure per turn (docs/HOW_IT_WORKS.md).
 RETRIEVAL = RetrievalConfig(
     rrf_k=60,
     # Decided from the 2e depth measurement: with 8 results per search, RRF gives each list
@@ -148,7 +148,7 @@ class OracleConfig(BaseModel):
     concept_max_words: int
 
 
-# The Oracle's per-turn limits (CHOIR_AND_CORPUS §6; System §7).
+# The Oracle's per-turn limits (Decisions C5, L4).
 ORACLE = OracleConfig(requests_per_turn=3, where_encountered_max_chars=300, concept_max_words=6)
 
 
@@ -199,7 +199,7 @@ class CallsConfig(BaseModel):
     run_cap_usd: float
 
 
-# Retries, every one logged, for every role (Topology & Steering §14; Decisions K9, amended in 10d):
+# Retries, every one logged, for every role (Decisions K9, amended in 10d):
 # a busy server up to three, so a minute in all; a timeout one, since it has already cost 180 s or 600.
 # The Editor starts at 600 s: 0fe6's took 94.5 s on 12,133 input tokens, and a ring's input is
 # several times that (L5(4)). The Detective reads a whole run in one call: 600 s too (6f.3).

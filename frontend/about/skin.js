@@ -1,7 +1,8 @@
 {
-const face=f=>AV.person(f),pb=document.getElementById('pb'),chart=document.getElementById('chart'),works=!document.getElementById('fig');
-document.body.classList.add(works?'works':'senses');
 addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&a.origin!==location.origin){a.target='_blank';a.rel='noopener'}},true);  // another site never opens inside the app
+const face=f=>AV.person(f),pb=document.getElementById('pb'),chart=document.getElementById('chart'),works=!document.getElementById('fig');
+if(!pb)document.body.classList.add('built');else{  // the architecture page has no figures to draw
+document.body.classList.add(works?'works':'senses');
 const tip=document.body.appendChild(document.createElement('div'));tip.id='who';tip.hidden=true;
 document.addEventListener('pointerover',e=>{const b=e.target.closest('[data-face]');if(!b){tip.hidden=true;return}tip.innerHTML=`<b>${b.dataset.name}</b>${BIO[b.dataset.face]}`;tip.hidden=false;const a=b.getBoundingClientRect(),w=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-w.width-6,a.left+a.width/2-w.width/2))+'px';tip.style.top=(a.top<w.height+12?a.bottom+9:a.top-w.height-9)+'px'});
 const picked=()=>document.querySelector('#ftab tr.sel')?.dataset.f;
@@ -19,5 +20,6 @@ if(works){
  new MutationObserver(fill).observe(sel,{childList:true});fill();
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;sel.value=sel.value===b.dataset.face?'':b.dataset.face;sel.dispatchEvent(new Event('change',{bubbles:true}))};
  new MutationObserver(mark).observe(document.getElementById('ftab'),{subtree:true,attributes:true,attributeFilter:['class']});
+}
 }
 }

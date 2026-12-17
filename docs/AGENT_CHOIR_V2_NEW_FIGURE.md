@@ -1,7 +1,9 @@
 # Agent Choir Studio V2 — New Figure
 
+> **Builder's notes.** For the short version, read [How to add a figure](ADD_A_FIGURE.md).
+
 *How a figure goes from chosen to `built`: the procedure, in order, the standard every corpus
-recipe meets, and the working protocol every step runs under (§3). The corpus standard itself (what may enter a corpus) is Choir & Corpus §4; the
+recipe meets, and the working protocol every step runs under (§3). What may enter a corpus is §4; the
 decisions behind the tools are Decisions K11.*
 
 ---
@@ -196,7 +198,7 @@ flowchart TD
 
 **Every recipe meets the same mechanical requirements.** The kit (`corpus_kit/`) provides the
 mechanics; what stays in the recipe is the figure's judgement. What may enter a corpus at all is
-Choir & Corpus §4 ([Corpus standard](AGENT_CHOIR_V2_CHOIR_AND_CORPUS.md#4-corpus-standard)); this
+§4; this
 part covers recipe mechanics only.
 
 | Requirement | The kit provides | Stays figure judgement |
@@ -288,3 +290,20 @@ lines is a file named by its tag, with its SHA-256; the inline block moves it in
 the hash and runs it (`bash _tmp/<tag>.sh`); a script starts with
 `cd "$(git rev-parse --show-toplevel)"`. A block that depends on another tab's step names that
 step and says to wait for it: figure 12's split was written while Tab VERIFY ran (Decisions O54).
+
+---
+
+## 4. The corpus standard
+
+Runtime corpora contain **primary authored material only** — books, essays, letters,
+notebooks, speeches, sermons/epistles, plays, poems, fiction, scientific papers, treatises.
+Authored-but-unpublished material counts (Marcus's notes, Paul's letters). Secondary
+scholarship may assist curation and builder understanding but **never enters the runtime
+corpus.** If a work is not in a figure's Corpus Manifest, the runtime figure may not use it.
+Use one approved public-domain English translation per non-English work, recording translator
+and edition.
+
+**Corpus texts and built indexes are NOT committed to the public repository** — only the
+Manifests, chunking config and build/acquisition scripts are (a reproducible recipe; see
+Decisions). This keeps the repo the source of truth for *behaviour* without making it a
+redistribution of translations that may not be cleared everywhere.

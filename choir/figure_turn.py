@@ -4,8 +4,9 @@ contribution. In token-ring's later rounds, `ring_figure_turn` is the same turn 
 
 The turn receives a lane (`trace.for_figure(id)`) and a ChoirInput: the canonical question and,
 from 7b.1, the frozen fact pack — nothing else from the Host (Decisions J4, K9). Both reach the
-model as one message, composed by host.records.question_message: round 1 and every ring round
-alike. figure_bound records the pack's view hash (null without one). From 7c, a ring turn after
+model as one message, composed by host.records.figure_message: round 1 and every ring round
+alike. Where the question is asked of each thinker, it tells the figure that it is one of them, and
+figure_bound's thinker_line is true (P10-J). figure_bound records the pack's view hash (null without one). From 7c, a ring turn after
 the one intervention also receives the appended facts, in the same message after a blank line;
 figure_bound records their view hash (appended_view_sha256, null before the intervention), and
 the citation check and reconciliation count them for that turn only. The Oracle never sees the
@@ -43,7 +44,7 @@ from choir.ring_turn import TEXT_FORMAT as RING_TEXT_FORMAT, RingTurnInvalid, pa
 from core.config import ORACLE, RETRIEVAL, RoleConfig, role_config
 from core.llm import call_model
 from core.trace import LaneTrace
-from host.records import ChoirInput, question_message
+from host.records import ChoirInput, each_thinker, figure_message
 from epistemic.horizon import find_breaches
 from retrieval import hybrid, vectors
 from retrieval.tools import bind_corpus_tools
@@ -278,7 +279,7 @@ class SeatView(NamedTuple):
 
 def compose_ring_input(question: str, view: SeatView) -> list[dict[str, Any]]:
     """A ring turn's input items, in order: the question message (as round 1, pack included:
-    question_message), then three JSON documents (neutral structure; 6c owns the wording): the
+    figure_message), then three JSON documents (neutral structure; 6c owns the wording): the
     transcript, its own Oracle answers, its obligations."""
     def doc(obj):
         return {"role": "user", "content": json.dumps(obj, ensure_ascii=False)}
@@ -304,7 +305,7 @@ async def _load(lane: LaneTrace, model):
     return figure, ctx, round((time.perf_counter() - started) * 1000, 1)
 
 
-def _bind(lane, figure, model, ctx, condition, load_ms, pack, round=None, appended=None,
+def _bind(lane, figure, model, ctx, condition, load_ms, pack, question, round=None, appended=None,
           **oracle_kwargs):
     corpus_schemas, corpus_handlers, turn_state = bind_corpus_tools(figure, model, lane)
     oracle_schema, ask_oracle, oracle_state = oracle.bind_oracle(lane.figure_id, lane, ctx=ctx,
@@ -326,7 +327,8 @@ def _bind(lane, figure, model, ctx, condition, load_ms, pack, round=None, append
         # 7c: the appended facts' view hash from the round after the intervention, else null: the
         # substrate version every turn ran on.
         "appended_view_sha256": (hashlib.sha256(appended.view_text.encode("utf-8")).hexdigest()
-                                 if appended else None)}, round=round)
+                                 if appended else None),
+        "thinker_line": each_thinker(question)}, round=round)  # P10-J: as figure_message has it
     return schemas, handlers, turn_state, oracle_state
 
 
@@ -411,12 +413,12 @@ async def figure_turn(
     instructions = fill_prompt(figure["manifest"], ctx, condition,
                                dossier=arm_slot(figure_id, arm))  # guard runs here
     schemas, handlers, turn_state, oracle_state = _bind(lane, figure, model, ctx, condition,
-                                                        load_ms, pack, cast=oracle_cast)
+                                                        load_ms, pack, question, cast=oracle_cast)
 
     result = await call_model(
         role="figure",
         instructions=instructions,
-        input_items=[{"role": "user", "content": question_message(question, pack)}],
+        input_items=[{"role": "user", "content": figure_message(question, pack)}],
         tools=schemas,
         handlers=handlers,
         trace=lane,
@@ -465,10 +467,10 @@ async def ring_figure_turn(
                                appendix=fill_ring_prompt(ring_prompt),
                                dossier=arm_slot(figure_id, arm))  # the guard runs on all
     schemas, handlers, turn_state, oracle_state = _bind(
-        lane, figure, model, ctx, condition, load_ms, pack, round=r, appended=appended,
+        lane, figure, model, ctx, condition, load_ms, pack, question, round=r, appended=appended,
         cast=view.cast, carried=view.carried, first_number=view.first_number)
 
-    items = compose_ring_input(question_message(question, pack, appended), view)
+    items = compose_ring_input(figure_message(question, pack, appended), view)
     composed = {"instructions": instructions, "input": items}
     # Evidence first, then the event that names it. No `await` between these two.
     input_file = lane.write_raw(f"turn-view-r{r}", composed)

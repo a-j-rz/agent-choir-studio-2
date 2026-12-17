@@ -348,7 +348,8 @@ def view_report(run_id: str):
 
 
 # The About screen (Phase 10). One source each: the maps are the files GitHub Pages serves, the
-# README is the repository's. The two older maps get the app's look as they are served.
+# README is the repository's, and so are its pictures. The senses and works maps and the architecture
+# page get the app's look as they are served.
 
 ROOT = Path(__file__).parent
 ABOUT = {  # every path under /about/, and the one file each gives
@@ -358,16 +359,22 @@ ABOUT = {  # every path under /about/, and the one file each gives
     "senses/data.json": ROOT / "docs" / "senses" / "data.json",
     "works/": ROOT / "docs" / "works" / "index.html",
     "works/data.json": ROOT / "docs" / "works" / "data.json",
+    "built/": ROOT / "docs" / "built" / "index.html",
+    "built/data.json": ROOT / "docs" / "built" / "data.json",
+    "built/built.svg": ROOT / "docs" / "built" / "built.svg",
     "readme": FRONTEND / "about" / "readme.html",
     "README.md": ROOT / "README.md",
+    **{f"docs/{name}": ROOT / "docs" / name for name in (  # the README's pictures, by their own links
+        "images/debate.png", "built/built.svg", "images/report.png")},
     "skin.css": FRONTEND / "about" / "skin.css",
     "skin.js": FRONTEND / "about" / "skin.js",
     **{f"lib/{name}": FRONTEND / "about" / "lib" / name for name in (
         "marked.min.js", "mermaid.min.js", "LICENSE-marked.txt", "LICENSE-mermaid.txt")},
 }
-SKINNED = ("senses/", "works/")
+SKINNED = ("senses/", "works/", "built/")
 ABOUT_TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
-               ".json": "application/json", ".md": "text/markdown", ".txt": "text/plain"}
+               ".json": "application/json", ".md": "text/markdown", ".txt": "text/plain",
+               ".png": "image/png", ".svg": "image/svg+xml"}
 ABOUT_HEADERS = {"Content-Security-Policy": "default-src 'self' 'unsafe-inline'; "
                                             "img-src 'self' data:; frame-ancestors 'self'"}
 SKIN = ('<link rel="stylesheet" href="/about/skin.css"><script src="/view/avatars.js"></script>'

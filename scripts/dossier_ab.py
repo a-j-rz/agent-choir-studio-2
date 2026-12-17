@@ -152,20 +152,23 @@ def run_turns(run_dir: Path, events: list[dict[str, Any]]) -> list[dict[str, Any
     """Every figure turn that produced a turn, in event order. For each: what it said
     (choir.ring.said_text of the contribution or ring_turn event), what it received (input items:
     round 1's question message, rebuilt from the run's choir_input event by
-    host.records.question_message; a ring turn's, from its turn_view raw file), every tool result
+    host.records.figure_message; a ring turn's, from its turn_view raw file), every tool result
     in that turn (tool_result events in the figure's lane since its previous turn), and the text
     of the passages it opened (open_passage and open_context results)."""
     from choir.contribution import Contribution
     from choir.ring import said_text
     from choir.ring_turn import RingTurn
-    from host.records import FactPackForChoir, question_message
+    from host.records import FactPackForChoir, figure_message, question_message
 
     choir_input = next((e["payload"] for e in events if e["type"] == "choir_input"), None)
     round_1 = []
+    # What the run sent, not what one would send now: P10-J's line only where figure_bound says so.
+    lined = any(e["type"] == "figure_bound" and e["payload"].get("thinker_line") for e in events)
     if choir_input is not None:
         pack = choir_input.get("fact_pack")
-        round_1 = [question_message(choir_input["canonical_question"],
-                                    FactPackForChoir.model_validate(pack) if pack else None)]
+        compose = figure_message if lined else question_message
+        round_1 = [compose(choir_input["canonical_question"],
+                           FactPackForChoir.model_validate(pack) if pack else None)]
     state: dict[str, dict[str, Any]] = {}
     out = []
     for e in events:

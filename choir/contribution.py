@@ -1,4 +1,4 @@
-"""A figure's structured contribution (CHOIR_AND_CORPUS §7; Decisions D2).
+"""A figure's structured contribution (Decisions D2, H4).
 
 The model writes JSON against TEXT_FORMAT; we validate it into Contribution, which adds
 schema_version itself (the model is never asked to echo a constant). Parsing never repairs

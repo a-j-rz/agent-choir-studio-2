@@ -69,7 +69,7 @@ from core.runner import run_work
 from core.trace import TRACES_DIR, RunTrace
 from epistemic import horizon
 from host.cast import load_roster
-from host.records import ChoirInput, question_message
+from host.records import ChoirInput, figure_message, question_message
 from retrieval import hybrid, vectors
 from scripts.detail_test import events_of, folder_sha256, sha256
 
@@ -338,9 +338,13 @@ def rebuild_unit(unit: Unit, plant: dict[str, str] | None) -> tuple[_Ring, SeatV
 
 
 def input_items(saved: Debate, view: SeatView) -> list[dict[str, Any]]:
-    """The turn's input, composed as ring_figure_turn composes it."""
+    """The turn's input, composed as ring_figure_turn composes it: with P10-J's line about the thinkers only
+    where the saved run's own figure_bound says it was sent, so a run from before it rebuilds as it was."""
     c = saved.choir_input
-    return compose_ring_input(question_message(c.canonical_question, c.fact_pack, c.appended_facts),
+    lined = any(e["type"] == "figure_bound" and e["payload"].get("thinker_line")
+                for t in saved.turns for e in t["events"])
+    compose = figure_message if lined else question_message
+    return compose_ring_input(compose(c.canonical_question, c.fact_pack, c.appended_facts),
                               view)
 
 

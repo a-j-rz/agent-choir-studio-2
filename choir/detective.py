@@ -1,4 +1,4 @@
-"""The deterministic Detective (6f.1; Leakage & Detective §§4–7; Decisions C4, K19, L12).
+"""The deterministic Detective (6f.1; Decisions C4, K19, L12).
 
     build_report(run_dir, model_pass=None) -> dict
 

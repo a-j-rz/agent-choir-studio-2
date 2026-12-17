@@ -1,4 +1,4 @@
-"""Host call 1: triage and framing, as a run body (System §3; Topology & Steering §1, §3, §8).
+"""Host call 1: triage and framing, as a run body (Decisions J1, J4, J5).
 
 The model sees the original question, verbatim, and nothing else; after a pause (5e), the asker's
 answer or correction follows it as plain text. It judges; code enforces:

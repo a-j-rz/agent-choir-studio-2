@@ -13,7 +13,7 @@ records before and after) and no second boundary follows. The boundary shows the
 beside its first four (P10-J); the asker may accept either, and after a correction the first is asked. With no `ask` (--auto, the probes) the
 boundary is recorded as auto_accepted and a clarify ends the run, as before (J5).
 
-The Researcher (7b.1; Topology & Steering §6, §8): when triage lists a needs_research gap, call 2
+The Researcher (7b.1; Decisions M3): when triage lists a needs_research gap, call 2
 scores provisionally, the Researcher runs on those gaps, call 2 scores again with the pack (its
 input: the question, then the pack block; the prompt is unchanged), and the topology comes from
 that final score. The pack is frozen into ChoirInput. A correction at the boundary repeats the

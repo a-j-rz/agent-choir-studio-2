@@ -41,6 +41,7 @@ import sys
 from core.runner import relay
 from core.trace import TRACES_DIR
 from host import triage
+from host.records import each_thinker
 from host.run import host_triage_only
 
 OLD_COMMIT = "462e577"
@@ -53,7 +54,6 @@ SAMPLES, AT_ONCE = 2, 4
 # prompt's OTHER have a second person. Of SAVED to the saved others, at least PROCEED proceed.
 THINKER, ASKED, OTHER, STRAYED, MORE, SAVED, PROCEED = 18, 16, 30, 1, 2, 14, 13
 SECOND_PERSON = re.compile(r"\b(?:you|your|yours|yourself|yourselves)\b", re.IGNORECASE)
-EACH_THINKER = re.compile(r"\b(?:each thinker|every thinker|each of the thinkers|the thinkers)\b", re.IGNORECASE)
 ANY_THINKER = re.compile(r"\bthinkers?\b", re.IGNORECASE)
 
 PROMPT_TEXT: ContextVar[str] = ContextVar("the triage prompt of this call's arm")
@@ -61,11 +61,6 @@ PROMPT_TEXT: ContextVar[str] = ContextVar("the triage prompt of this call's arm"
 
 def second_person(text: str | None) -> bool:
     return bool(text and SECOND_PERSON.search(text))
-
-
-def each_thinker(text: str | None) -> bool:
-    """Whether it is asked of all of them: "the thinker" alone is one imagined person again."""
-    return bool(text and EACH_THINKER.search(text))
 
 
 def load_prompts() -> dict[str, str]:

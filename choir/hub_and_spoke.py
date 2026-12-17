@@ -1,5 +1,4 @@
-"""Hub-and-spoke: four figure turns at once, isolated, each in its own lane (Topology §9, §14;
-Decisions K9).
+"""Hub-and-spoke: four figure turns at once, isolated, each in its own lane (Decisions K9).
 
     get the embedding model (worker thread)
     → one task per figure, in cast order: figure_turn in its lane; the lane catches its own error,
@@ -43,7 +42,8 @@ class ChoirResult(NamedTuple):
 
 
 class ChoirHardFail(Exception):
-    """Two or more figures failed: the run hard-fails, with no synthesis (Topology §14).
+    """Two or more figures failed: the run hard-fails, with no synthesis (Decisions,
+    locked product behaviour).
     figures (8a): every failed figure → its failure_class, for summary.json's `failure`; a lane
     cancelled by the hard fail is not a failed figure."""
 

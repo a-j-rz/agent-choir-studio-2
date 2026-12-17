@@ -167,7 +167,7 @@ const FAILURE = {ring_turn_invalid: 'turn invalid', contribution_invalid: 'answe
 const PAUSE = {clarify: 'Clarification', correction: 'Correction', view: 'The asker’s view'};
 const OWN_WORDS = [['direct_answer', 'Answer'], ['clarifying_question', 'Asks'], ['explanation', 'Explains'], ['suggested_question', 'Suggests asking']];
 const ENDED = {complete: 'Run complete', failed: 'Run failed', aborted: 'Run aborted'};
-const ABOUT = {'about': ['How a run works', 'run/'], 'about-senses': ['Senses map', 'senses/'], 'about-works': ['Works map', 'works/'], 'about-readme': ['README', 'readme']};  // address → its name and its page
+const ABOUT = {'about': ['How a run works', 'run/'], 'about-senses': ['Senses map', 'senses/'], 'about-works': ['Works map', 'works/'], 'about-built': ['How it is built', 'built/'], 'about-readme': ['README', 'readme']};  // address → its name and its page
 const TABS = {answer: 'Answer', route: 'Routing', cast: 'Cast', texts: 'Texts', report: 'Report'};
 const ICON = {answer: '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>', route: '<path d="M5 5v6a4 4 0 0 0 4 4h10M5 11v8M16 12l3 3-3 3"/>', cast: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3 2.700 3 5.500"/>', texts: '<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', report: '<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', chat: '<circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="4.500" r="1.500" fill="currentColor"/><circle cx="12" cy="19.500" r="1.500" fill="currentColor"/><circle cx="4.500" cy="12" r="1.500" fill="currentColor"/><circle cx="19.500" cy="12" r="1.500" fill="currentColor"/>', rooms: '<path d="M4 4h16v16H4zM12 4v16M4 12h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'};
 const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -798,7 +798,7 @@ let libraryAt = 0;  // its scroll position, kept while a run is open
 function leaveLibrary() { if (screen === 'lib') libraryAt = $('lib').scrollTop; }
 function openLibrary() { bare('lib'); $('lib').scrollTop = libraryAt; }
 
-// ---- About: four pages of their own, each in a frame. It never leaves this page, so a live run goes on
+// ---- About: five pages of their own, each in a frame. It never leaves this page, so a live run goes on
 function openAbout(at) {  // an address in ABOUT, or about/<run id>: that run's route on the map
   const [page, id] = at.split('/'), [name, path] = ABOUT[page];
   bare('about');
@@ -1020,7 +1020,7 @@ function leave() {
 }
 window.onmessage = e => {
   if (e.data === 'close-report' && e.source === $('frame').firstChild?.contentWindow) leave();
-  const to = {run: 'about', senses: 'about-senses', works: 'about-works'}, frame = $('about').firstChild;  // the README's links to the maps
+  const to = {run: 'about', senses: 'about-senses', works: 'about-works', built: 'about-built'}, frame = $('about').firstChild;  // the README's links to the maps
   if (frame && e.source === frame.contentWindow && Object.hasOwn(to, e.data?.go)) location.hash = to[e.data.go];
 };
 const hashed = () => location.hash.slice(1);

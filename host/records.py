@@ -1,4 +1,4 @@
-"""The Host's records (System §3; Topology & Steering §1–3, §8).
+"""The Host's records (Decisions J1–J4).
 
 TriageOutput is call 1's output, validated against TEXT_FORMAT; ClassificationOutput is call 2's,
 validated against SCORE_TEXT_FORMAT; CastOutput is call 3's, validated against CAST_TEXT_FORMAT.
@@ -10,6 +10,7 @@ the trace and the user only.
 
 import copy
 import hashlib
+import re
 from typing import Annotated, Any, ClassVar, Literal
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, model_serializer
@@ -95,7 +96,7 @@ assert _gap["properties"]["kind"]["enum"] == list(FactualGap.model_fields["kind"
 
 # ---------------------------------------------------------------- call 2: classification and scoring
 
-# Exactly as written in prompts/host_score.md (Topology & Steering §5).
+# Exactly as written in prompts/host_score.md.
 Archetype = Literal["Moral / Ethical", "Strategic / Competitive", "Political / Institutional",
                     "Economic / Systemic", "Psychological / Interpersonal", "Scientific / Epistemic",
                     "Personal / Existential", "Social / Cultural"]
@@ -189,7 +190,7 @@ assert _score["properties"]["decomposition"]["enum"] == list(
 
 
 class Scoring(BaseModel):
-    """Computed by code from ClassificationOutput (Topology & Steering §4, §6). Never by a model."""
+    """Computed by code from ClassificationOutput (Decisions J1). Never by a model."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -215,8 +216,8 @@ class DimensionChange(BaseModel):
 
 
 class ScoreChange(BaseModel):
-    """Provisional → final, computed in code (Topology & Steering §6: "the reason for any
-    change"). dimensions is empty when the unit counts differ; note then says so."""
+    """Provisional → final, computed in code (Decisions M3). dimensions is empty when the unit
+    counts differ; note then says so."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -429,7 +430,7 @@ class FactPackForChoir(BaseModel):
 
 
 class AppendedFacts(BaseModel):
-    """Facts added mid-run by the one token-ring intervention (7c; Topology & Steering §8): the
+    """Facts added mid-run by the one token-ring intervention (7c; Decisions M8): the
     renumbered pack's choir_view() and its hashes, its fact ids, and the gap it answered."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -453,9 +454,9 @@ APPENDED_BLOCK_SHA256 = hashlib.sha256(APPENDED_TEMPLATE.encode("utf-8")).hexdig
 def question_message(canonical_question: str, fact_pack: "FactPackForChoir | None",
                      appended: "AppendedFacts | None" = None) -> str:
     """The question as a model receives it: the canonical question alone, byte for byte, or with
-    the pack block. The one composer for the score call, round 1 and every ring round. With
-    `appended` (7c: ring rounds after the intervention only; never round 1 or the score call),
-    that same text, a blank line, then the appended block."""
+    the pack block. The one composer for the score call and, through figure_message, for round 1
+    and every ring round. With `appended` (7c: ring rounds after the intervention only; never round 1
+    or the score call), that same text, a blank line, then the appended block."""
     if fact_pack is None:
         message = canonical_question
     else:
@@ -466,12 +467,34 @@ def question_message(canonical_question: str, fact_pack: "FactPackForChoir | Non
                                                          view_text=appended.view_text)
 
 
+# P10-J: a question put to the figures themselves is asked of "each thinker", and a figure read that as
+# other people: nothing told it that it is one of them.
+EACH_THINKER = re.compile(r"\b(?:each thinker|every thinker|each of the thinkers|the thinkers)\b", re.IGNORECASE)
+THINKER_LINE = ('Here "each thinker" means you. Answer for yourself alone, from your own writings. Nobody else '
+                "needs naming or answering for.")
+
+
+def each_thinker(text: str | None) -> bool:
+    """Whether it is asked of all of them: "the thinker" alone is one imagined person again."""
+    return bool(text and EACH_THINKER.search(text))
+
+
+def figure_message(canonical_question: str, fact_pack: "FactPackForChoir | None",
+                   appended: "AppendedFacts | None" = None) -> str:
+    """question_message as a figure is sent it, in every round. Where the question asks it of each
+    thinker, THINKER_LINE follows the question, after a blank line and before any facts; for any other
+    question the two are the same bytes. Figures only: no other seat's message is composed here."""
+    asked = (f"{canonical_question}\n\n{THINKER_LINE}" if each_thinker(canonical_question)
+             else canonical_question)
+    return question_message(asked, fact_pack, appended)
+
+
 class ChoirInput(BaseModel):
     """Everything a figure is given about the question. The only type Phase 5 hands a figure.
 
     It carries the canonical question and, from Phase 7 (7b.1), the frozen fact pack; from 7c, in
     token-ring, any facts appended by the one intervention — nothing else.
-    It must never carry (Topology & Steering §3): the original wording, the clarification
+    It must never carry (Decisions J4): the original wording, the clarification
     exchange, the user's own view, archetype labels, complexity scores or rationale, cast
     rationale, or near-miss candidates. Those stay in HostDecisionRecord and the trace.
     """
@@ -487,7 +510,7 @@ class ChoirInput(BaseModel):
 
 class Clarification(BaseModel):
     """What the asker added in the run (5e): the clarify exchange and any correction. Trace, user
-    and the Editor's read-only block only (K7); never the Choir (Topology & Steering §3)."""
+    and the Editor's read-only block only (K7); never the Choir (Decisions J4)."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 

@@ -1,4 +1,4 @@
-"""The hub-and-spoke Editor: a frozen input, one call, checked output (System §5; Decisions K10).
+"""The hub-and-spoke Editor: a frozen input, one call, checked output (Decisions K10).
 
     after the baseline:
     compile the Editor input from the decision record, the baseline and the cited passages

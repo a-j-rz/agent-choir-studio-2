@@ -1,4 +1,4 @@
-"""The exceptional token-ring intervention (7c; Topology & Steering §8; owner decisions D1–D4).
+"""The exceptional token-ring intervention (7c; Decisions M8, owner decisions D1–D4).
 
     eligible(topology, round, hard_fail, stop, approved) -> bool
     check = await run_check(trace, choir_input, round, records)    # D1: one Host call

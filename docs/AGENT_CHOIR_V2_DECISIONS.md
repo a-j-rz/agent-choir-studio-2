@@ -1,5 +1,10 @@
 # Agent Choir Studio V2 — Decisions
 
+> **This is a notebook, not a guide.** It is the log of every choice, in the order it was made, and later
+> entries amend earlier ones. For what is true today, read [What stands](WHAT_STANDS.md). It cites older design pages
+> by name and section (System, Topology & Steering, Choir & Corpus and others). They were replaced when
+> Phase 10 closed (Q19) and are in the repository's history, last at `1ac5f95`.
+
 *The decision record. Every resolved implementation and hygiene choice as decision + rationale
 + rejected alternative, so a cold reader (or a helpful collaborator) does not relitigate a
 settled call. The "deliberately not open" locks from the source design also live here. Genuine
@@ -4153,7 +4158,89 @@ clones.
 
 ---
 
+## Q. Phase 10 — the page you ask from
+
+*(There is no section P: the phase's build stages are tagged "P10-…", and an entry called P10 would be
+mistaken for one.)* Written 2026-12-17 from the commits named, each checked against the code.
+
+- **Q1 — One way to draw a run.** **RESOLVED 2026-12-15** (`c4263f4`, `e763363`, `736c184`). Code folds
+  the trace into a view, and the page only draws it: a live run, a finished one and a step back all go
+  through the same fold. The live stream carries run id, sequence number and type, never an event's
+  contents. One run at a time, and only after the same check the command line makes. Closing the page
+  stops the run. *Rejected:* sending events to the page as they happen (two ways to build a view).
+- **Q2 — Lines no model wrote.** **RESOLVED 2026-12-15 to 12-17** (`f4f21de`, `62b2e66`, `7eccf86`,
+  `1164fbc`; amends K23). Arrivals, lead-ins and sign-offs are chosen by code, for display only, and
+  reach no model. Where a figure has a fitting line in its own books it is used, in quotation marks
+  with its source, each checked word for word. Every figure greets on arrival, 14 in their own words.
+- **Q3 — Figures stay in memory** (`e763363`; amends K9). Loaded once while the program runs, with their
+  files hashed at every use. 120 real searches were identical fresh and kept.
+- **Q4 — Two turns that should not have been lost.** **RESOLVED 2026-12-15** (`47f3155`; extends L9,
+  amends K9). A grounded turn may also say what its texts don't settle. A busy server is retried up to
+  three times, at 5, 15 and 40 seconds; a timeout or a dropped connection once.
+- **Q5 — One file the identity scan doesn't open** (`3207fbd`; amends G8). The vendored mermaid library
+  contains a listed term by chance. Its contents are skipped only at its recorded hash, and the scan
+  says so each time.
+- **Q6 — The asker chooses the length.** **RESOLVED 2026-12-16** (`c30c525`). One paragraph (the
+  default), three, or a short essay. A level is a ceiling; only the Editor is told it. *Evidence:* 17 of
+  18 answers valid on six saved inputs; Groundedness 0.79 at one paragraph, 0.67 at three, 0.58 for an
+  essay. The owner, blind, preferred the new one-paragraph answer in three pairs of six: no worse, not
+  shown better.
+- **Q7 — The later rounds run on Terra.** **RESOLVED 2026-12-16** (`f23351b`; by H1's rule; amends N2).
+  With a false sentence planted in another figure's turn, figures objected in 0 of 16 turns on Luna as
+  it was, 2 to 10 with other wording or more effort, and 14 on Terra at low effort. None objected on a
+  clean turn. The pass mark, set beforehand, was 12. The run cap went from $0.20 to $0.50. *Not shown:*
+  that real debates change. *Seen since:* fifteen debates, one challenge.
+- **Q8 — Ledger version 3** (`f23351b`). The Editor's own conclusions and statements about the debate are
+  classes of their own, beside Groundedness and never in it. Not comparable with earlier versions.
+- **Q9 — Three rounds, not four; agreement is a finding.** **RESOLVED 2026-12-17 (owner)** (`7eccf86`;
+  amends L3). In the three chats of five that reached a fourth round, it brought no new passage and no
+  change of position. Nobody is pushed to disagree. *Rejected:* giving figures a side.
+- **Q10 — The Researcher** (`7eccf86`, `9e8a911`; qualifies H4). It is told the date and asked for recent
+  evidence: newer sources on two of three saved inputs, too few to say how often. A slip in its form no
+  longer ends a chat: code drops what can't be trusted, always giving the figures less, and records it.
+  *Why here only:* a chat had died on one.
+- **Q11 — The report says what it found.** **RESOLVED 2026-12-17** (`9e8a911`, `462e577`, `1ac5f95`). It
+  opens with what needs a look, in fixed wordings chosen by code. "Claims" became "Groundedness". Cost
+  is green to $0.20 and red above $0.30. It says who moved in any round, by their own account, since
+  code doesn't check a change of mind.
+- **Q12 — The choice of four is shown as it happens** (`1164fbc`). Only the Host's cast call streams, and
+  only its progress: no rating is shown before the end, and nothing from the stream reaches a model.
+- **Q13 — A challenge nobody could answer** is `no_turn_left`, not ignored, and the Editor is told what
+  that means (`9e8a911`). *Open:* whether to give a right of reply after the last round.
+- **Q14 — Two casts.** **RESOLVED 2026-12-17 (owner)** (`462e577`; amends the rule against overriding the
+  cast). The Host names a second four after its first, and the asker picks one. They never name a
+  figure, no model is told there was a choice, and the Host is judged on its first. *Evidence:* over 32
+  calls, two choices from the old prompt shared 3.25 of four figures and an old and a new one 3.27.
+- **Q15 — Run ids end in eight characters, not four** (`1ac5f95`). Old ids still work.
+- **Q16 — The Detective is shown what each figure was told.** **RESOLVED 2026-12-17** (`1ac5f95`). Ledger
+  version 4 adds each figure's edition note, reading rule and dossier. *Evidence:* 12 of 12 old plants
+  and 8 of 8 new (version 3: 12 and 7); neither of two planted lines the figure had been told (version
+  3 reported both). The plants and the prompt have one author, so it's an upper bound.
+- **Q17 — A question about the panel is asked of "each thinker".** **RESOLVED 2026-12-17** (`1ac5f95`).
+  *Tried first and taken out:* keeping "you", which failed its fixed test. The second passed, 18 of 18
+  with one stray in 30. *Then found in the one whole chat:* in round 1 three of the four figures took "each
+  thinker" to be other people. The test had checked only the Host's wording. 
+  *A line for figures, first try:* with it 3 of 12 opening turns still misread, without it 11 of 12; the
+  rule allowed 1, so it came out. *Second try* (P10-J_17), a line that says "each thinker" means the figure: over 12 opening turns on new questions each, it misread in 0, the first line in 2 and no line in 11, so it stays by the rule's first part (at most 1 of 12).
+- **Q18 — Four more figures.** **RESOLVED 2026-12-17 (owner; reopens the roster of twenty-four).**
+  Montessori, Murasaki Shikibu, Nightingale and Goldman, making 28: after Phase 10, before Phase 11
+  freezes its set. *Why:* the roster is 22 men and 2 women, and in fourteen chats women got 5 of 56
+  first-choice seats.
+- **Q19 — The docs: a short set that is rewritten, and a notebook that isn't.** **RESOLVED 2026-12-17
+  (owner; replaces I1's layout).** Eleven plain pages say what is true now. This file and the Build Plan
+  stay as the record. *Rejected:* patching the old pages; rewriting this one.
+- **Q20 — The architecture page and the books command.** **RESOLVED 2026-12-17** (P10-J_15). `docs/built/`
+  draws every part, AI models above the line and software below; its numbers are filled from the code, and
+  a script refuses it when they no longer match. `scripts/build_books.py` builds every figure's books on a
+  fresh clone: all 24 matched their hashes from copied texts, and two were fetched for real. The kit still
+  holds no network code (K14): each fetch is the figure's own `fetch.sh`, and only a person runs it.
+
+---
+
 ## Locked product behaviour (do not reopen during implementation)
+
+*Amended in Phase 10: three rounds, not four (Q9); the asker may choose between the Host's two fours
+(Q14); a roster of twenty-eight is decided, not yet built (Q18).*
 
 Carried from the source design as settled: exactly four figures per run; roster of twenty-four;
 Host / Choir / Editor naming (+ Detective added in V2); Researcher and Oracle as utilities; only

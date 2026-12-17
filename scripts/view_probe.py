@@ -53,7 +53,7 @@ skips it, as absent runs do: a SKIP is never a pass.
     39  the drawings reach no other host, and are served
 
 10-F: the About screen
-    43  every /about/ route has its type and the policy header; anything else there is 404
+    43  every /about/ route has its type and the policy header, the README's pictures among them; anything else is 404
     44  the served maps hold the skin once and no other host in a link, script or img; docs/ unchanged
     45  docs/run/avatars.js is frontend/avatars.js, byte for byte
     46  a map with no place for the skin, or two, is refused and not served
@@ -123,6 +123,8 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
 
     79  a run's id ends in eight characters, or four for a run from before P10-J (P10-J): both are listed, in
         order, opened, stepped through, reported on and looked up for a replay; no other length is
+    80  the docs hold together (P10-J): every relative link in the README and docs/*.md leads to a file that
+        exists, and to a heading there when it names one; no code names a page that doesn't exist
 
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run, and case 57's rule
@@ -1560,7 +1562,7 @@ def case_41(m):
 # ---------------------------------------------------------------- 10-F: the About screen
 
 DOCS, ABOUT = ROOT / "docs", ROOT / "frontend" / "about"
-MAPS = ("senses", "works")
+MAPS = ("senses", "works", "built")
 POLICY = ("default-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'self'")
 SKIN_FILES = ("/about/skin.css", "/view/avatars.js", "/view/scenes.js", "/about/skin.js")
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc"
@@ -1569,19 +1571,25 @@ JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Help
 async def case_43(m):
     types = {"run/": "text/html", "run/avatars.js": "text/javascript", "senses/": "text/html",
              "senses/data.json": "application/json", "works/": "text/html",
-             "works/data.json": "application/json", "readme": "text/html",
+             "works/data.json": "application/json", "built/": "text/html",
+             "built/data.json": "application/json", "built/built.svg": "image/svg+xml", "readme": "text/html",
+             "docs/images/debate.png": "image/png", "docs/built/built.svg": "image/svg+xml",
+             "docs/images/report.png": "image/png",
              "README.md": "text/markdown", "skin.css": "text/css", "skin.js": "text/javascript",
              "lib/marked.min.js": "text/javascript", "lib/mermaid.min.js": "text/javascript",
              "lib/LICENSE-marked.txt": "text/plain", "lib/LICENSE-mermaid.txt": "text/plain"}
     async with serving() as (server, client, _):
         check(set(server.ABOUT) == set(types), f"routes {set(server.ABOUT) ^ set(types)}", m)
+        # The README's pictures, by the links it has, resolve from /about/readme to a route here.
+        pictures = re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", (ROOT / "README.md").read_text(encoding="utf-8"))
+        check(len(pictures) == 3 and all(p in server.ABOUT for p in pictures), f"README pictures {pictures}", m)
         for path, kind in types.items():
             reply = await client.get(f"/about/{path}")
             got = reply.status_code, reply.headers.get("content-type", "").split(";")[0]
             check(got == (200, kind), f"{path}: {got}", m)
             check(reply.headers.get("content-security-policy") == POLICY, f"{path}: no policy", m)
             check((await client.post(f"/about/{path}")).status_code == 405, f"{path}: takes a POST", m)
-        for path in ("run", "senses", "works"):
+        for path in ("run", "senses", "works", "built"):
             reply = await client.get(f"/about/{path}?run=x")
             got = reply.status_code, reply.headers.get("location")
             check(got == (307, f"/about/{path}/?run=x"), f"{path}: {got}", m)
@@ -1589,7 +1597,8 @@ async def case_43(m):
         # The first three name files that exist, from frontend/about/ or from the root.
         for path in ("lib/README.md", "%2e%2e/view.html", "%2e%2e/%2e%2e/app.py", "..%2fview.html",
                      "run/%2e%2e/%2e%2e/%2e%2e/app.py", "run/index.html", "senses/index.html",
-                     "readme.html", "", "nothing", "skin.css/", "%2fetc%2fhosts", "lib/"):
+                     "readme.html", "", "nothing", "skin.css/", "%2fetc%2fhosts", "lib/", "docs/images/",
+                     "docs/LICENSE", "built/components.json", "docs/built/index.html"):
             reply = await client.get(f"/about/{path}")
             check(reply.status_code == 404, f"/about/{path}: {reply.status_code}", m)
 
@@ -1797,6 +1806,62 @@ def case_49(m):
     for name, sha in recorded.items():
         got = hashlib.sha256((lib / name).read_bytes()).hexdigest()
         check(got == sha, f"{name}: {got}", m)
+
+
+# ---------------------------------------------------------------- P10-J: the docs hold together
+
+LINK = re.compile(r"!?\[(?:[^\[\]]|\[[^\]]*\])*\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)")
+PAGE_NAME = re.compile(r"(?:docs/[\w./-]+\.md|\b[A-Z][A-Z0-9_]+\.md)\b")
+
+
+def slugs(text: str) -> set[str]:
+    """GitHub's heading anchors: lower case, punctuation out but - and _, spaces to -, repeats numbered."""
+    seen: dict[str, int] = {}
+    out, fenced = set(), False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        heading = re.match(r"#{1,6}\s+(.*?)\s*#*\s*$", line)
+        if fenced or not heading:
+            continue
+        words = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading.group(1))
+        words = re.sub(r"<[^>]+>", "", words).replace("`", "").replace("*", "")
+        slug = re.sub(r"[^\w\- ]", "", words.lower()).replace(" ", "-")
+        n = seen.get(slug, 0)
+        seen[slug] = n + 1
+        out.add(slug if n == 0 else f"{slug}-{n}")
+    return out
+
+
+def case_80(m):
+    pages = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
+    links = 0
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        bare = re.sub(r"(?ms)^```.*?^```", "", text)
+        for target in LINK.findall(bare):
+            if re.match(r"[a-z][a-z0-9+.-]*:", target):
+                continue  # another site, or mail
+            links += 1
+            path, _, anchor = target.partition("#")
+            file = (page.parent / path).resolve() if path else page
+            where = f"{page.relative_to(ROOT)} → {target}"
+            if not file.exists() or ROOT not in file.parents:  # a folder is a page on GitHub too
+                m.append(f"{where}: no such file")
+            elif anchor and file.suffix == ".md" and anchor not in slugs(file.read_text(encoding="utf-8")):
+                m.append(f"{where}: no such heading")
+    homes = [ROOT, ROOT / "docs", ROOT / ".claude", ROOT / "frontend" / "about" / "lib"]
+    code = [f for f in ROOT.rglob("*") if f.is_file() and f.suffix in (".py", ".js", ".html", ".sh", ".css")
+            and not {"spikes", ".venv", "_tmp", "traces", "data", ".git", "node_modules"} & set(f.relative_to(ROOT).parts)]
+    code += [*(ROOT / "prompts").glob("*.md"), ROOT / ".claude" / "CLAUDE.md"]
+    named = 0
+    for f in code:
+        for name in PAGE_NAME.findall(f.read_text(encoding="utf-8", errors="replace")):
+            named += 1
+            ok = (ROOT / name).is_file() if "/" in name else any((h / name).is_file() for h in homes)
+            check(ok, f"{f.relative_to(ROOT)} names {name}, which doesn't exist", m)
+    check(links > 30 and named > 10, f"only {links} links and {named} names: the reader is broken", m)
+    return f"{links} links in {len(pages)} pages · {named} page names in {len(code)} files"
 
 
 # ---------------------------------------------------------------- 10-G: the answer's length
@@ -3312,6 +3377,7 @@ CASES = [
     ("77 the call: once, in order, and then the question", case_77),
     ("78 the two casts", case_78),
     ("79 a run's id, old and new", case_79),
+    ("80 every link in the docs leads somewhere", case_80),
 ]
 
 

@@ -1,4 +1,4 @@
-"""One figure's corpus tools, bound fresh per turn (CHOIR_AND_CORPUS §6; Decisions B5).
+"""One figure's corpus tools, bound fresh per turn (Decisions B5).
 
 `bind_corpus_tools` closes over one loaded figure and one set of budget counters. The model
 sees passage ids and text, never a path or a figure id, so it has no route to another corpus.

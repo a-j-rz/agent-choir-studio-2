@@ -6,6 +6,9 @@ not live specification. Nothing here needs re-deriving — it is recorded so V2 
 on it without assuming the V1 repository or its documents are reachable. Skip this file
 if you already know V1.*
 
+> **Written from the owner's own record of version one.** Its code and documents are not in this
+> repository, so most of what this page says about V1 can't be checked here.
+
 ---
 
 ## 1. What V1 was
@@ -230,13 +233,14 @@ But specific judgement carried across:
   the Detective's leakage report carries a mandatory self-limitation clause precisely
   because a clean-looking audit *feels* like proof of boundedness and is not — the same trap,
   one level up.
-- **The round-cap lesson, applied.** V2 locks a **four-round** token-ring cap directly on
-  V1's finding that three was too tight for the lighter tier.
+- **The round-cap lesson, applied.** V2 began with a **four-round** token-ring cap, on
+  V1's finding that three was too tight for the lighter tier. Phase 10 brought it back to three, on
+  V2's own evidence (Decisions Q9).
 - **The failure-masking trap, guarded.** V2's stop logic must treat a failed figure as
   *not* a "no material change" vote, so a silenced dropout can never be counted as agreement —
   a direct remedy for the V1 observation.
 - **The iron triangle**, extended. V1's Speed / Cost / Quality becomes, in V2, part of a
-  wider seven-observable frame (see the Experimental Frame document).
+  wider seven-observable frame (Decisions A2).
 
 ---
 

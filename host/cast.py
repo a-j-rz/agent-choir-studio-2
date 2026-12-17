@@ -1,4 +1,4 @@
-"""Host call 3: cast assessment and selection (Topology & Steering §7; Choir & Corpus §1–2, §5).
+"""Host call 3: cast assessment and selection (Decisions J1, J2, J6).
 
 The model sees exactly three things: the canonical question, the archetypes from call 2, and the
 roster metadata (with a manifest summary where a corpus is built, and the passages one search of
@@ -50,7 +50,7 @@ PROMPT = ROOT / "prompts" / "host_cast.md"
 ROSTER = ROOT / "host" / "roster.json"
 CORPORA = ROOT / "corpora"
 MAX_ROUND_TRIPS = 1
-CAST_SIZE = 4  # locked (Choir & Corpus §1)
+CAST_SIZE = 4  # locked (Decisions, locked product behaviour)
 SECOND_FOUR = True  # the prompt asks for a second four, and the format has a place for it
 
 # The selector must not see how the question was scored or routed.

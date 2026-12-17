@@ -1,4 +1,4 @@
-"""The fact pack (Phase 7a; Topology & Steering §8): its schemas, verify() and the Choir view.
+"""The fact pack (Phase 7a; Decisions M2): its schemas, verify() and the Choir view.
 
     gap → query → result list → fetched page (hashed) → extract (verbatim) → claim (numbers) → pack
 

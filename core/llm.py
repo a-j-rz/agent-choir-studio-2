@@ -5,7 +5,7 @@ request/response to raw/, then emits a `round_trip` event naming that file; per 
 emits a `tool_result` event. It never stops silently: the loop ends either `answered` or with a
 `round_trip_cap_reached` event.
 
-Retry (Topology & Steering §14; Decisions K9, amended in 10d): a request the server turned away
+Retry (Decisions K9, amended in 10d): a request the server turned away
 because it is busy (5xx, or a 429 other than insufficient_quota) is retried up to three times, after
 the waits in config; a timeout or a connection error once. Each error is judged by its own kind, and
 no request is sent more than four times. Every retry is logged as `round_trip_retry`, before its

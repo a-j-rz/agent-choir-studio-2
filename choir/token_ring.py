@@ -1,4 +1,4 @@
-"""Token-ring: four figures deliberate in rounds (Topology & Steering §10–§12; Decisions L1–L5).
+"""Token-ring: four figures deliberate in rounds (Decisions L1–L5).
 
     round 1     blind: the four lanes at once, exactly as hub-and-spoke runs them (run_lanes),
                 each turn a Contribution; seat order is the cast order; the registry applies the
@@ -17,7 +17,7 @@ in RingResult, for the Editor.
 
 The rules are choir.ring's (6a); this module only runs them. A failure is permanent (L3): the
 first failed figure is marked and its seat is empty thereafter; a second is the run's hard fail
-(Topology §14), decided here *before* a second mark_failed, so 6a's assertion stays an invariant.
+(Decisions, locked product behaviour), decided here *before* a second mark_failed, so 6a's assertion stays an invariant.
 An aborted run writes no ring.json: the turn in flight is cancelled with the run, and nothing
 here awaits in a `finally`.
 """

@@ -1,4 +1,4 @@
-"""Host call 2: classification and scoring (Topology & Steering §4–6).
+"""Host call 2: classification and scoring (Decisions J1, J2).
 
 The model sees the canonical question only: not the original wording, not call 1's reasoning,
 not the roster. It decomposes, assigns archetypes, and scores five dimensions per unit, each with
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "prompts" / "host_score.md"
 MAX_ROUND_TRIPS = 1  # no tools: one round trip is the whole call
 
-# The locked threshold (Topology & Steering §6): 0–4 hub_and_spoke, 5–10 token_ring. No override.
+# The locked threshold (Decisions J1; locked product behaviour): 0–4 hub_and_spoke, 5–10 token_ring. No override.
 TOKEN_RING_FROM = 5
 
 # The routing must stay invisible to the scorer.
