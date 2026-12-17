@@ -10,6 +10,10 @@ host.triage, host.score and host.cast. Each patch records how often it was calle
 same round_trip event call_model would, with zero tokens and cost, marked offline_canned. Every
 run that makes call 3 also has its recorded request inspected: exactly the question, archetypes
 and roster, with no score, topology or original wording.
+
+P10-J, whose assessment is being written: a whole reply cut at every possible place gives the same 25
+events; none of the words that look like one is one; a retry starts again; and an event holds nothing
+but the attempt, two counts and a figure's id.
 """
 
 import asyncio
@@ -155,7 +159,10 @@ async def fake_search_corpora(question, roster):
 
 def fake_call_model(texts: list[str], calls: list):
     async def call_model(*, role, instructions, input_items, tools, handlers, trace,
-                         max_round_trips=8, text_format=None):
+                         max_round_trips=8, text_format=None, on_text=None):
+        whole = "".join(texts)
+        for end in range(0, len(whole) + 60, 60) if on_text else ():
+            on_text(whole[:end], 1)
         calls.append(text_format["name"])
         cfg = role_config(role)
         request = {"model": cfg.model, "instructions": instructions, "input": list(input_items),
@@ -438,7 +445,8 @@ def check_cast_request(c, events, run_dir) -> list[str]:
     question, call 2's archetypes and the roster, and carries no score, topology or original."""
     types = [e.type for e in events]
     bound = events[types.index("host_cast_bound")]
-    trip = events[types.index("host_cast_bound") + 1]
+    trip = next(e for e in events[types.index("host_cast_bound") + 1:]
+                if e.type != "host_cast_progress")  # P10-J: the reply, as it was written
     if trip.type != "round_trip":
         return ["no round_trip after host_cast_bound"]
     request = json.loads((run_dir / "raw" / trip.payload["raw_file"]).read_text())["request"]
@@ -648,9 +656,104 @@ async def offline() -> int:
               f"{status:<8} {outcome or '-':<22} {topology or '-':<13} call2×{n2} call3×{n3}"
               + (f"  {misses}" if misses else ""))
     manifest_ok = check_built_manifests()
-    ok = ok and manifest_ok
-    print(f"\n{len(rows)} runs + built-manifest check · all checks {'passed' if ok else 'FAILED'}")
+    ok = check_progress() and ok and manifest_ok
+    print(f"\n{len(rows)} runs + built-manifest check + progress check · all checks {'passed' if ok else 'FAILED'}")
     return 0 if ok else 1
+
+
+def check_progress() -> bool:
+    """P10-J: AssessmentReader on replies that try to fool it, and the events of a real select_cast."""
+    misses, ids = [], [f.figure_id for f in host_cast.load_roster()]
+
+    def assessment(fid, reason="fits"):
+        rated = {"reason": reason, "rating": "strong"}
+        return {"figure_id": fid, "archetype_relevance": rated, "question_fit": rated,
+                "corpus_suitability": rated}
+
+    def events(text, cuts, attempts=(1,)):
+        got = []
+        reader = host_cast.AssessmentReader(ids, got.append)
+        for attempt in attempts:
+            for end in cuts:
+                reader(text[:end], attempt)
+        return got
+
+    def expected(written, attempt=1):
+        return [*({"attempt": attempt, "written": n, "of": 24, "writing": f} for n, f in enumerate(written)),
+                {"attempt": attempt, "written": len(written), "of": 24, "writing": None}]
+    tricks = ['"figure_id": "plato"', '"selected": [', 'a " quote, a \\ and a \\" too', "}]},{[",
+              '{"candidate_assessments": [{"figure_id": "plato"}]}', "\n\t“é” \U0001f600"]
+    reply = {"candidate_assessments": [assessment(f, tricks[i % len(tricks)]) for i, f in enumerate(ids)],
+             "selected": ids[:4], "near_misses": [{"figure_id": ids[5], "reason": tricks[0]}],
+             "panel_tension": tricks[1]}
+    for name, text in (("plain", json.dumps(reply, ensure_ascii=False)), ("indented, escaped", json.dumps(
+            reply, indent=2)), ("an id in escapes", json.dumps(reply).replace('"plato"', '"pl\\u0061to"'))):
+        want, size = expected(ids), len(text)
+        for cut in range(size + 1):  # the reply in two pieces, at every place there is
+            if events(text, (cut, size)) != want:
+                misses.append(f"{name}: cut at {cut} gives other events")
+                break
+        for step in (1, 2, 3, 7, 50):
+            if events(text, [*range(0, size, step), size]) != want:
+                misses.append(f"{name}: pieces of {step} give other events")
+        if events(text, (size // 3,), (1,)) + events(text, (size,), (2,)) != [
+                e for e in events(text, (size // 3,), (1,))] + expected(ids, 2):
+            misses.append(f"{name}: an attempt number")
+        reader_got = []
+        reader = host_cast.AssessmentReader(ids, reader_got.append)
+        reader(text[:size // 3], 1)
+        reader(text, 2)
+        if reader_got[-25:] != expected(ids, 2) or len(reader_got) == 25:
+            misses.append(f"{name}: a retry does not start again from 0")
+    odd = {"near_misses": [{"figure_id": ids[7], "reason": "r"}], "candidate_assessments": [
+        assessment(ids[0]), assessment("nobody"), assessment(ids[0]), assessment(ids[1])],
+        "notes": [{"figure_id": ids[8]}], "selected": []}
+    text = json.dumps(odd)
+    if events(text, range(len(text) + 1)) != expected(ids[:2]):
+        misses.append(f"an unknown id, one given twice, others elsewhere: {events(text, (len(text),))}")
+
+    async def through_the_sdk():  # the real call, streamed, and dropped once
+        import core.llm as llm
+        from core.trace import RunTrace
+        from scripts import fake_stream as fs
+        picked = {**reply, "panel_diversity": "d", "panel_redundancy": "r"}
+        for key in ("archetype_relevance", "question_fit", "corpus_suitability"):
+            for a in picked["candidate_assessments"]:
+                a[key] = {"reason": a[key]["reason"], "rating": "strong"}
+        text = json.dumps(picked)
+        pieces = [fs.delta(text[i:i + 37]) for i in range(0, len(text), 37)]
+        trace, kept = RunTrace(), (llm._client, host_cast.search_corpora)
+        async with fs.sdk_client(lambda n, r: fs.Answer(pieces[:len(pieces) // 2]) if n == 1 else fs.Answer(
+                [*pieces, fs.final(fs.response(text))])) as (client, sent):
+            llm._client, host_cast.search_corpora = client, fake_search_corpora
+            try:
+                cast = await host_cast.select_cast(trace, "a question", "a", [])
+            finally:
+                llm._client, host_cast.search_corpora = kept
+                trace.finish("complete")
+        return cast, sent, [json.loads(x) for x in (trace.dir / "events.jsonl").read_text().splitlines()]
+    cast, sent, trail = asyncio.run_coroutine_threadsafe(through_the_sdk(), _side_loop()).result(60)
+    got = [e["payload"] for e in trail if e["type"] == "host_cast_progress"]
+    first = [p for p in got if p["attempt"] == 1]
+    if got[len(first):] != expected(ids, 2) or first != expected(ids)[:len(first)] or not 5 < len(first) < 24:
+        misses.append(f"through the SDK: {len(first)} events, then {len(got) - len(first)}")
+    if any(set(p) != {"attempt", "written", "of", "writing"} for p in got):
+        misses.append(f"an event holds more than it may: {got[0]}")
+    if cast.record.output.selected != ids[:4] or [r.get("stream") for r in sent] != [True, True]:
+        misses.append("the cast, or a request that was not streamed")
+    if trail[-1]["type"] != "host_cast" or {e["role"] for e in trail} != {"host"}:
+        misses.append(f"the events' order: {trail[-1]['type']}")
+    print(f"{'PASS' if not misses else 'FAIL'}  progress check: three replies cut at every place, {len(got)} events "
+          "through the SDK" + (f"  {misses}" if misses else ""))
+    return not misses
+
+
+def _side_loop():
+    """A loop on a thread of its own: the checks above are plain functions inside a running one."""
+    import threading
+    loop = asyncio.new_event_loop()
+    threading.Thread(target=loop.run_forever, daemon=True).start()
+    return loop
 
 
 def check_built_manifests() -> bool:

@@ -18,6 +18,10 @@ none did ("roster exhausted"); near misses are required whenever anyone is unsel
 no_viable_panel is true when fewer than CAST_SIZE - 1 roster figures are rated strong or adequate
 on corpus suitability (any panel of four would carry two or more weak or unassessable figures).
 It is a prediction, recorded (J6): the run proceeds.
+
+P10-J: the reply is read as it is written, for the page alone. `host_cast_progress` says whose
+assessment is being written and how many are finished, never a rating, a reason or a choice: nothing
+is known until the whole reply has passed parse_cast and check_cast.
 """
 
 from collections import Counter
@@ -25,7 +29,7 @@ from pathlib import Path
 import hashlib
 import json
 import time
-from typing import Literal, NamedTuple
+from typing import Any, Callable, Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
@@ -248,6 +252,72 @@ def cast_record(out: CastOutput, roster: list[RosterEntry]) -> CastRecord:
         no_viable_panel=len(viable) < CAST_SIZE - 1)
 
 
+class AssessmentReader:
+    """Finds, in a reply still being written, whose assessment has begun: call 3's on_text.
+
+    A small reader of JSON that keeps its place between pieces, so a piece may end anywhere. It knows
+    where it is (which key of which object), so the same words in a reason, or a near miss's
+    figure_id, are nothing to it. A new attempt is a new reply and starts again. `tell` gets each
+    host_cast_progress payload."""
+
+    def __init__(self, figure_ids: list[str], tell: Callable[[dict[str, Any]], None]):
+        self._ids, self._tell, self._attempt = figure_ids, tell, None
+
+    def __call__(self, text: str, attempt: int) -> None:
+        if attempt != self._attempt:
+            self._attempt, self._at = attempt, 0
+            self._open: list[list] = []  # per open { or [: [which, the key now being given a value]
+            self._string: list[str] | None = None  # the characters of a string not yet closed
+            self._escaped = self._over = False
+            self._seen: set[str] = set()
+            self._written, self._writing = 0, None
+        for character in text[self._at:]:
+            self._read(character)
+        self._at = len(text)
+
+    def _read(self, c: str) -> None:
+        if self._string is not None:
+            if c == '"' and not self._escaped:
+                word, self._string = json.loads(f'"{"".join(self._string)}"', strict=False), None
+                self._word(word)
+                return
+            self._escaped = c == "\\" and not self._escaped
+            self._string.append(c)
+        elif c == '"':
+            self._string = []
+        elif c in "{[":
+            self._open.append([c, None])
+        elif c in "}]" and self._open:
+            if self._in_assessment() and self._writing is not None:
+                self._written, self._writing = self._written + 1, None
+            self._open.pop()
+        elif c == "," and self._open:
+            self._open[-1][1] = None  # what comes next in an object is a key
+
+    def _in_assessment(self) -> bool:
+        return ([which for which, _ in self._open] == ["{", "[", "{"]
+                and self._open[0][1] == "candidate_assessments")
+
+    def _word(self, word: str) -> None:
+        if not self._open:
+            return
+        which, key = self._open[-1]
+        if which == "{" and key is None:
+            self._open[-1][1] = word
+            if word == "selected" and len(self._open) == 1 and not self._over:
+                self._over = True
+                self._say(None)
+        elif (key == "figure_id" and self._in_assessment() and word in self._ids
+                and word not in self._seen and not self._over):
+            self._seen.add(word)
+            self._writing = word
+            self._say(word)
+
+    def _say(self, writing: str | None) -> None:
+        self._tell({"attempt": self._attempt, "written": self._written, "of": len(self._ids),
+                    "writing": writing})
+
+
 async def select_cast(trace: RunTrace, canonical_question: str, primary_archetype: str,
                       secondary_archetypes: list[str]) -> Cast:
     """Call 3. Raises (run failed) on invalid output."""
@@ -263,7 +333,7 @@ async def select_cast(trace: RunTrace, canonical_question: str, primary_archetyp
     trace.emit("host_cast_bound", "host", {
         "prompt_file": str(PROMPT.relative_to(ROOT)), "prompt_sha256": sha,
         "role_config": role_config("host").model_dump(), "max_round_trips": MAX_ROUND_TRIPS,
-        "input_items": input_items,
+        "input_items": input_items, "streamed": True,
         "figure_id_enum": text_format["schema"]["properties"]["selected"]["items"]["enum"]})
 
     result = await call_model(
@@ -275,6 +345,8 @@ async def select_cast(trace: RunTrace, canonical_question: str, primary_archetyp
         trace=trace,
         max_round_trips=MAX_ROUND_TRIPS,
         text_format=text_format,
+        on_text=AssessmentReader([f.figure_id for f in roster],
+                                 lambda progress: trace.emit("host_cast_progress", "host", progress)),
     )
 
     try:

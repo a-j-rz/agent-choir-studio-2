@@ -39,7 +39,7 @@ from choir.deliberation import deliberation_run
 from core.config import CALLS, EMBEDDING
 from core.runner import relay
 from core.trace import RunTrace
-from scripts import offline_traces
+from scripts import fake_stream, offline_traces
 from scripts.offline_traces import run_folder
 from epistemic import horizon
 from host.cast import load_roster
@@ -369,7 +369,9 @@ class FakeRaw:
         self.text = json.dumps(body)
         self._body, self._request = body, request
 
-    def parse(self):
+    def parse(self, to=None):
+        if self._request.get("stream"):  # P10-J: call 3 is read as it is written
+            return fake_stream.Stream(fake_stream.of_body(self._body, usage(self._request)))
         texts = ["".join(p["text"] for p in item["content"]) for item in self._body["output"]
                  if item["type"] == "message"]
         return SimpleNamespace(usage=usage(self._request), output_text="".join(texts))

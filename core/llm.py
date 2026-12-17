@@ -12,6 +12,13 @@ no request is sent more than four times. Every retry is logged as `round_trip_re
 wait; the last failure, or any final error, as `round_trip_failed`, and raised. The retry wraps only
 the request: once a response has arrived, nothing is retried.
 
+Reading as it is written (P10-J): given `on_text`, the request asks the API to stream, and
+on_text(text_so_far, attempt) hears the reply grow; without it nothing here differs. The response the
+API sends at the end is the only result: the text heard on the way is never used, and
+`stream_text_differs` says when it was not the same. A stream that breaks, or ends with no final
+response, is a connection error; the role's time limit covers the whole reply. on_text may not harm the
+call: the first time it raises, `on_text_failed` says so and it is not called again.
+
 Budget (8b, D1): the run's spend (est_cost_usd of every round trip, and the Researcher's searches)
 is counted on the trace, and checked before every request, its retry included: at or over the run's
 cap it emits budget_exhausted and raises RunBudgetExhausted. A 429 insufficient_quota emits the same
@@ -24,14 +31,17 @@ and FileNotFoundError, which pass through unwrapped. Each emits tool_failed firs
 """
 
 import asyncio
+import hashlib
 import inspect
 import json
 import time
 from typing import Any, Callable, Literal, Mapping
 
 from dotenv import load_dotenv
+import httpx2
 import openai
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, AsyncStream
+from openai.types.responses import Response
 from pydantic import BaseModel
 
 from core.config import CALLS, ModelPrice, RoleConfig, price_for, role_config, timeout_for
@@ -43,6 +53,7 @@ StopReason = Literal["answered", "round_trip_cap_reached"]
 # A tool handler takes the model's arguments as keywords and returns anything JSON-encodable.
 # It may be sync or async (an Oracle handler will itself call a model).
 ToolHandler = Callable[..., Any]
+OnText = Callable[[str, int], None]  # (the reply's text so far, the attempt it belongs to)
 
 _client: AsyncOpenAI | None = None
 
@@ -99,6 +110,14 @@ class ToolError(Exception):
     def __init__(self, tool: str):
         super().__init__(f"tool {tool!r} raised")
         self.tool = tool
+
+
+class NoUsage(openai.OpenAIError):
+    """A streamed call's final response states no usage: it cannot be priced, so it is no result."""
+
+    def __init__(self, status: str | None, code: str | None):
+        super().__init__(f"the final response (status {status!r}) holds no usage")
+        self.code = code
 
 
 def _budget_event(trace, role: str, source: str) -> dict[str, Any]:
@@ -161,8 +180,78 @@ def _retry_wait(error: Exception, step: float) -> tuple[float, str]:
     return step, "config"
 
 
+FINAL_EVENTS = ("response.completed", "response.failed", "response.incomplete")
+
+
+class _Listener:
+    """on_text, kept from harming the call it listens to: one exception and it is not called again."""
+
+    def __init__(self, on_text: OnText, trace: RunTrace, role: str):
+        self._on_text, self._trace, self._role = on_text, trace, role
+        self.trip = self.attempt = 1
+
+    def hear(self, text: str) -> None:
+        if self._on_text is None:
+            return
+        try:
+            self._on_text(text, self.attempt)
+        except Exception as error:
+            self._on_text = None
+            self._trace.emit("on_text_failed", self._role, {
+                "trip": self.trip, "attempt": self.attempt, "error": repr(error)})
+
+
+class _Streamed:
+    """A reply read as it was written. text and parse() are the final response's, as a raw response
+    gives them; `gathered` is what the pieces added up to, which is only ever compared."""
+
+    def __init__(self, body: dict[str, Any], gathered: str):
+        self.text, self._body, self.gathered = json.dumps(body), body, gathered
+
+    def parse(self) -> Response:
+        return Response.construct(**self._body)
+
+
+async def _read_stream(client, request: dict[str, Any], timeout: float,
+                       listener: _Listener) -> _Streamed:
+    """One streamed request, read to its final response. The SDK says nothing when a stream simply
+    ends, and hands an `error` event over like any other: both are a broken connection here, as is an
+    event that cannot be read. An HTTP error before the stream passes through as it is."""
+    asked = httpx2.Request("POST", "/responses")  # the SDK's connection errors must name a request
+
+    def broken(why: str) -> openai.APIConnectionError:
+        return openai.APIConnectionError(message=f"stream broken: {why}", request=asked)
+    gathered = ""
+    try:
+        async with asyncio.timeout(timeout):  # the whole reply; the client's own is per gap
+            raw = await client.responses.with_raw_response.create(**request, timeout=timeout)
+            # [object]: each event as the dict that was sent, so raw/ holds the response unchanged.
+            async with raw.parse(to=AsyncStream[object]) as stream:
+                async for event in stream:
+                    kind = event["type"]
+                    if kind == "response.output_text.delta":
+                        gathered += event["delta"]
+                        listener.hear(gathered)
+                    elif kind == "error":
+                        raise broken(f"error event, code {event.get('code')!r}")
+                    elif kind in FINAL_EVENTS:
+                        body = event["response"]
+                        if body.get("usage") is None:
+                            raise NoUsage(body.get("status"), (body.get("error") or {}).get("code"))
+                        return _Streamed(body, gathered)
+    except TimeoutError as error:
+        raise openai.APITimeoutError(request=asked) from error
+    except (openai.APIConnectionError, openai.APIStatusError):
+        raise
+    except openai.APIError as error:  # the SDK's reading of an event that carries an `error`
+        raise broken(f"error event, code {error.code!r}") from error
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        raise broken(f"unreadable event ({type(error).__name__})") from error
+    raise broken("it ended with no final response")
+
+
 async def _create(client, request: dict[str, Any], trace: RunTrace, role: str, trip: int,
-                  timeout: float):
+                  timeout: float, listener: _Listener | None = None):
     """The request, with its logged retries on a transient error. Raises after logging.
     `timeout` is the client's per-request option (the role's, Decisions L5(4)): not part of the
     request body, so raw/ records it on the round_trip event instead."""
@@ -171,6 +260,9 @@ async def _create(client, request: dict[str, Any], trace: RunTrace, role: str, t
     for attempt in range(1, most + 2):
         check_budget(trace, role)  # 8b (D1): before every request, every retry included
         try:
+            if listener is not None:
+                listener.trip, listener.attempt = trip, attempt
+                return await _read_stream(client, request, timeout, listener)
             return await client.responses.with_raw_response.create(**request, timeout=timeout)
         except Exception as error:
             kind, waits = _retry_rule(error)
@@ -246,6 +338,7 @@ async def call_model(
     max_round_trips: int = 8,
     text_format: dict[str, Any] | None = None,
     config: RoleConfig | None = None,
+    on_text: OnText | None = None,
 ) -> LLMResult:
     if max_round_trips < 1:
         raise ValueError(f"max_round_trips must be at least 1, got {max_round_trips}")
@@ -254,6 +347,7 @@ async def call_model(
     timeout = timeout_for(role, getattr(trace, "role_timeouts", None))  # 8b: the run's own first
     client = get_client()
     items = list(input_items)  # our own copy: the caller's list is never mutated
+    listener = None if on_text is None else _Listener(on_text, trace, role)
     totals = dict(input=0, cached=0, cache_write=0, output=0, reasoning=0)
     cost = 0.0
 
@@ -267,9 +361,11 @@ async def call_model(
         }
         if text_format is not None:
             request["text"] = {"format": text_format}  # part of the request, so raw/ records it
+        if listener is not None:
+            request["stream"] = True
         started_at = utc_iso()
         t0 = time.monotonic()
-        raw = await _create(client, request, trace, role, trip, timeout)
+        raw = await _create(client, request, trace, role, trip, timeout, listener)
         latency_s = round(time.monotonic() - t0, 3)
         body = json.loads(raw.text)  # the HTTP body exactly as returned
         response = raw.parse()  # the SDK's typed view of the same body
@@ -313,6 +409,10 @@ async def call_model(
                 "raw_file": raw_file,
             },
         )
+        if listener is not None and raw.gathered != response.output_text:
+            trace.emit("stream_text_differs", role, {"trip": trip, **{
+                which: {"chars": len(text), "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+                for which, text in (("gathered", raw.gathered), ("final", response.output_text))}})
 
         if not calls:
             return _result(response.output_text, body, "answered", trip, totals, cost)

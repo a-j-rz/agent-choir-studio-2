@@ -106,6 +106,15 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
     72  the side pane's heading row stays at its top
     73  each of the 24 has exactly one greeting, printed or scripted; the scripted ones as approved, never as
         printed words (planted_probe 18: in no request)
+    74  progress.cast at every event: searching, assessing, done; a retry counts from 0 again; a run whose
+        reply was read whole has no counts; a progress event is not a step
+    75  `now` is casting from the score that stands, never after a first one; the line at each stage
+    76  the card: four steps from the first, each with its mark; the count; the 24 in the roster's order, and
+        which of them are lit, also where the Host wrote in another order. One size throughout
+    77  the call, on the page's own code with a clock of the probe's: who shows when, live and in a replay; never
+        twice, nor to one who comes later; a failure and a skip. A question that opens during it is held, with
+        every sign of it, until the fourth has had their turn or a skip; not for a reader who is elsewhere, nor
+        with reduced motion; and never for good, with the call broken on purpose. (76, 77: a SKIP without an engine)
 
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run, and case 57's rule
@@ -859,7 +868,7 @@ def templates() -> list[str]:
         elif isinstance(value, (tuple, dict)):
             for v in value.values() if isinstance(value, dict) else value:
                 yield from walk(v)
-    return [t for k, v in vars(veneer).items() if k.isupper() for t in walk(v)]
+    return [t for k, v in vars(veneer).items() if k.isupper() and k != "FULL" for t in walk(v)]  # names
 
 
 def case_20(m):
@@ -1329,7 +1338,8 @@ def case_33(m):
         at.setdefault(e["type"], []).append(p)
     check(at["host_triage"][0]["research_needed"] is True, "a needs_research gap is not seen", m)
     check([p["governing_total"] for p in at["host_scoring"]] == [3, 6, 5], "the totals", m)
-    blank = {"outcome": None, "research_needed": None, "governing_total": None, "research": None}
+    blank = {"outcome": None, "research_needed": None, "governing_total": None, "research": None,
+             "cast": None}
     check(at["host_bound"] == [blank] * 2, f"at each host_bound: {at['host_bound']}", m)
     states = [(p["research"]["state"], p["research"]["facts"]) for p in at["fact_pack"]]
     check(states == [("done", 2), ("done", 1)], f"at the packs: {states}", m)
@@ -1645,7 +1655,7 @@ def run_js(code: str):
                         encoding="utf-8")
         done = subprocess.run([engine, str(file)], capture_output=True, text=True, timeout=60)
     if done.returncode:
-        raise RuntimeError((done.stdout + done.stderr)[-300:])
+        raise RuntimeError((done.stdout + done.stderr)[-900:])
     return json.loads(done.stdout)
 
 
@@ -2231,7 +2241,7 @@ def case_63(m):
              "to": {"voice": "figure", "parts": [], "own": {**phrase, "to": to}},
              "follows": {"voice": "figure", "parts": [{"text": "My challenge stands."}],
                          "own": {**phrase, "to": None}}}
-    got = run_js(f"const col=f=>'--c:'+f;\n{page_js('h', 'own', 'say')}\nconst LINES={json.dumps(lines)},"
+    got = run_js(f"const col=f=>'--c:'+f;\n{page_js('h', 'own', 'parts', 'say')}\nconst LINES={json.dumps(lines)},"
                  "OUT={};for(const k in LINES)OUT[k]=say(LINES[k]);")
     if isinstance(got, Skip):
         return got
@@ -2256,7 +2266,9 @@ def case_63(m):
           == {"S.asks", "S.editor"}, f"the caption shows {caption}", m)
     label = page[page.index("function stepLabel(s) {"):page.index("function draw(mode) {")]
     check("S." not in label and "own" not in label, "a step's label reads the script", m)
-    check("are the figure’s own printed words, with their source." in page, "the key does not say so", m)
+    key = re.search(r'<p id="key">(.*?)</p>', page).group(1)
+    check(key == "Italic lines are scripted by code. Upright text is the model’s. Bold lines with a source are the "
+          "figure’s own printed words. A greeting without a source is ours.", f"the key: {key}", m)
     check("lind mode" not in page, "the page still speaks of a blind mode", m)
     return None
 
@@ -2571,8 +2583,8 @@ def case_69(m):
             "scoring": [("ok", f"{read}, done"), ("now", f"{hard}, working")],
             "scoring again": [("ok", f"{read}, done"), ("now", f"{hard}, working")],
             "casting": [("ok", f"{read}, done"), ("ok", f"{hard}: 6 of 10, done")]}
-    for k in want:
-        check(rows[k] == want[k], f"{k}: {rows[k]}", m)
+    for k in want:  # the third and fourth steps: case 76
+        check(rows[k][:2] == want[k] and len(rows[k]) == 4, f"{k}: {rows[k]}", m)
     source = PAGE.read_text(encoding="utf-8")
     ok = re.search(r"#words li\.ok::before\{([^}]*)\}", source).group(1)
     check("var(--ok)" in ok and "rotate:45deg" in ok and re.search(r"--ok:light-dark\(#\w+,#\w+\)", source),
@@ -2646,7 +2658,7 @@ def case_70(m):
     triaged(none_needed, gaps=())
     scored(none_needed, 3)
     views["no research"] = (build_view(none_needed.events, NAMES), [], H, {R: "Not needed"})
-    got = drawn(f"const VIEWS={json.dumps({k: v[0] for k, v in views.items()})},OUT={{}};"
+    got = drawn(f"const VIEWS={json.dumps({k: v[0] for k, v in views.items()})},OUT={{}},held=()=>false;"
                 "for(const k in VIEWS){V=VIEWS[k];OUT[k]=stations()}", "SEATS", "ON", functions=("stations",))
     if isinstance(got, Skip):
         return got
@@ -2665,24 +2677,20 @@ def case_70(m):
 
 
 def case_71(m):
-    check(veneer.GREETINGS == {} or all(set(x) == {"text", "gloss"} for x in veneer.GREETINGS.values()),
-          f"the greetings: {veneer.GREETINGS}", m)
     quiet = next(f for f in CAST if "arrives" not in veneer.phrases[f])
     printed = next((f for f in NAMES if "arrives" in veneer.phrases[f]), None)
-    kept, veneer.GREETINGS = veneer.GREETINGS, {
-        quiet: {"text": "Hail <all>.", "gloss": "good <day>"}, printed: {"text": "never shown", "gloss": None}}
+    kept, veneer.GREETINGS = veneer.GREETINGS, {quiet: "Hail <all>.", printed: "never shown"}
     try:
         r = Run().host()
         r.bind(quiet)
         script = veneer.script(build_view(r.events, NAMES))
         mine = veneer.script(build_view(as_figure_of(printed), NAMES))["cast"][printed]
-        veneer.GREETINGS[quiet] = {**veneer.GREETINGS[quiet], "gloss": None}
-        bare = veneer.script(build_view(r.events, NAMES))["cast"][quiet]
+        veneer.GREETINGS = {}
+        without = veneer.script(build_view(r.events, NAMES))["cast"][quiet]
     finally:
         veneer.GREETINGS = kept
     ours = script["cast"][quiet]
-    check(ours["greets"] == {"voice": "figure", "parts": [{"text": "Hail <all>."}], "gloss": "good <day>"}
-          and "own" not in ours["greets"], f"a scripted greeting: {ours['greets']}", m)
+    check(ours["greets"] == {"voice": "figure", "parts": [{"text": "Hail <all>."}]}, f"ours: {ours['greets']}", m)
     for who, c in ((quiet, ours), (printed, mine)):
         check(text(c["arrives"]) == f"{veneer.short(who, NAMES[who])} has arrived."
               and c["arrives"]["voice"] == "narrator", f"{who}: {c['arrives']}", m)
@@ -2690,26 +2698,35 @@ def case_71(m):
           f"its own printed words come first: {mine['greets']}", m)
     check(all(c["arrives"] is None and c["greets"] is None for f, c in script["cast"].items() if f != quiet),
           "a figure not yet here", m)
-    without = veneer.script(build_view(r.events, NAMES))["cast"][quiet]
-    check(without["arrives"] and (without["greets"] is None) == (quiet not in veneer.GREETINGS),
-          f"with no greeting: {without}", m)
-    lines = {"scripted": ours["greets"], "no gloss": bare["greets"], "printed": mine["greets"]}
-    got = run_js("const col=f=>'';\n" + page_js("h", "own", "say")
-                 + f"\nconst LINES={json.dumps(lines)},OUT={{}};for(const k in LINES)OUT[k]=say(LINES[k]);")
+    check(without["arrives"] and without["greets"] is None, f"with no greeting: {without}", m)
+    casts = {"ours": ours, "printed": mine, "none": without, "not here": {"arrives": None, "greets": None}}
+    got = run_js("const col=f=>'';\n" + page_js("h", "parts", "arrival")
+                 + f"\nconst C={json.dumps(casts)},OUT={{}};for(const k in C)OUT[k]=arrival(C[k]);")
     if isinstance(got, Skip):
         return got
-    check(got["scripted"] == '<p class="sc">Hail &#60;all&#62;. <span class="gloss">good &#60;day&#62;</span></p>',
-          f"drawn: {got['scripted']}", m)
-    check(got["no gloss"] == '<p class="sc">Hail &#60;all&#62;.</p>', f"with no gloss: {got['no gloss']}", m)
-    check('class="shown">“' in got["printed"] and 'class="src"' in got["printed"], got["printed"], m)
+
+    def line(who):
+        return f'<p class="arr"><b style="">{veneer.short(who, NAMES[who])}</b> has arrived.</p>'
+    phrase = {k: "".join(f"&#{ord(c)};" if c in "&<>\"'" else c for c in v)
+              for k, v in veneer.phrases[printed]["arrives"].items() if k in ("shown", "source")}
+    check(got["ours"] == line(quiet) + '<p class="greet">Hail &#60;all&#62;.</p>', f"ours: {got['ours']}", m)
+    check(got["printed"] == f'{line(printed)}<p class="greet">{phrase["shown"]}</p><p class="src">{phrase["source"]}</p>',
+          f"printed: {got['printed']}", m)
+    check((got["none"], got["not here"]) == (line(quiet), ""), f"none: {got}", m)
     source = PAGE.read_text(encoding="utf-8")
-    check("p.push(say(S.cast[t.figure_id]?.arrives), say(S.cast[t.figure_id]?.greets));" in source
-          and re.search(r"\.gloss\{font:13px", source), "the page draws them in another order, or the gloss large", m)
+    check("p.push(arrival(S.cast[t.figure_id]));" in source and "gloss" not in source, "how the page draws them", m)
+    greet, arr = (re.search(rf"\.{x}\{{([^}}]*)\}}", source).group(1) for x in ("greet", "arr"))
+    check(greet == "font:600 18px/1.35 var(--serif)" and "italic" in arr and "center" not in arr
+          and ".nar{text-align:center" in source, f"their looks: {greet} / {arr}", m)
+    said = "A greeting with a reference is the figure’s own printed words. One without is ours."
+    the_map = (DOCS / "run" / "index.html").read_text(encoding="utf-8")
+    check(the_map.count(said) == 2 and all(said in re.search(rf"^{x}:\[.*$", the_map, re.M).group(0)
+                                           for x in ("r1", "rooms")), "the map does not say whose they are", m)
     return None
 
 
-# SHA-256 of veneer.GREETINGS as JSON, as the owner approved it.
-GREETINGS_SHA256 = "d436ae99f6b3b521315678713034600fd7a6fc86bb504bbeeaf12e0c1dfd2417"
+# SHA-256 of veneer.GREETINGS as JSON: the words the owner approved, without the glosses they then dropped.
+GREETINGS_SHA256 = "0996acf403935a69c1896d02f83a825f5faafef281dee781b10cb8694f7ffee9"
 
 
 def case_73(m):
@@ -2720,12 +2737,12 @@ def case_73(m):
         check((printed is None) != (ours is None), f"{fid}: printed {printed}, scripted {ours}", m)
         line = veneer.script(build_view(as_figure_of(fid), NAMES))["cast"][fid]["greets"]
         if printed:
-            check((line.get("own") or {}).get("shown") == printed["shown"] and "gloss" not in line, f"{fid}: {line}", m)
+            check((line.get("own") or {}).get("shown") == printed["shown"], f"{fid}: {line}", m)
         elif ours:
-            check(line == {"voice": "figure", "parts": [{"text": ours["text"]}], "gloss": ours["gloss"]},
+            check(line == {"voice": "figure", "parts": [{"text": ours}]},
                   f"{fid}: drawn as printed words, or not as approved: {line}", m)
     check(len(NAMES) == 24 and set(veneer.GREETINGS) <= set(NAMES), "not the roster", m)
-    said = {x["text"] for x in veneer.GREETINGS.values()}
+    said = set(veneer.GREETINGS.values())
     for path in (ROOT / "prompts").glob("*.md"):
         check(not any(x in path.read_text(encoding="utf-8") for x in said), f"{path.name} holds a greeting", m)
 
@@ -2744,6 +2761,258 @@ def case_72(m):
           f"its heading row scrolls away, or is seen through: {head}", m)
     check("padding:0 20px 40px" in pane and "overflow-y:auto" in pane, f"a gap above the heading: {pane}", m)
     check(source.count('<button id="close"') == 1 and "redraw(P, `<header>" in source, "not in every view of it", m)
+
+
+def choosing(order=None, retry=False, streamed=True, first_score=False, ask=False) -> Run:
+    """The Host alone, to its record. order: whom it writes of, in turn; retry: the first reply is lost."""
+    order = list(NAMES) if order is None else order
+    run = Run("20260101T000022Z-aaaa")
+    run.emit("run_started", "system", {"note": "probe"})
+    triaged(run, gaps=("needs_research",) if first_score else ())
+    if first_score:
+        scored(run, 3, "provisional")
+        research_pass(run)
+    scored(run, 5)
+    run.emit("cast_corpus_search", "host", {})
+    run.emit("host_cast_bound", "host", {"figure_id_enum": list(NAMES), **({"streamed": True} if streamed else {})})
+
+    def write(attempt, names):
+        for n, f in enumerate(names):
+            run.emit("host_cast_progress", "host", {"attempt": attempt, "written": n, "of": 24, "writing": f})
+    if streamed and retry:
+        write(1, order[:9])
+        run.emit("round_trip_retry", "host", {"attempt": 1, "of": 1, "status": None})
+    if streamed:
+        write(1 + retry, order)
+        run.emit("host_cast_progress", "host", {"attempt": 1 + retry, "written": len(order), "of": 24, "writing": None})
+    run.emit("round_trip", "host", {})
+    run.emit("host_cast", "host", {})
+    if ask:
+        run.emit("awaiting_user", "system", {"kind": "correction", "timeout_s": 900, "asked": {
+            "canonical_question": "q", "answer_criterion": "c", "topology": "token_ring", "cast": CAST}})
+        run.emit("user_response", "system", {"kind": "correction", "answer": {"accept": True}, "via": "http"})
+    for e in Run().host().events[2:]:
+        run.emit(e["type"], e["role"], e["payload"])
+    return run
+
+
+def case_74(m):
+    for name, run in {"as it goes": choosing(), "a retry": choosing(retry=True), "read whole": choosing(streamed=False),
+                      "researched": choosing(first_score=True)}.items():
+        streamed, seen, kinds = name != "read whole", [], []
+        for n, e in enumerate(run.events, 1):
+            kinds.append(e["type"])
+            got = build_view(run.events[:n], NAMES)["progress"]["cast"]
+            stands = any(x["type"] == "host_scoring" and x["payload"]["score_status"] == "final" for x in run.events[:n])
+            state = (None if not stands else "done" if "host_cast" in kinds else
+                     "assessing" if "cast_corpus_search" in kinds else "searching")
+            check((got or {}).get("state") == state, f"{name}, first {n}: {got}, not {state}", m)
+            counts = {k: v for k, v in (got or {}).items() if k != "state"}
+            if not streamed or "host_cast_bound" not in kinds:
+                check(not any(v is not None for v in counts.values()), f"{name}, first {n}: counts {counts}", m)
+            elif e["type"] == "host_cast_progress":
+                check(counts == e["payload"], f"{name}, first {n}: {counts}", m)
+                seen.append((counts["attempt"], counts["written"]))
+            elif e["type"] in ("host_cast_bound", "round_trip_retry"):
+                check(counts == {"attempt": 1 + (e["type"] == "round_trip_retry"), "written": 0, "of": 24,
+                                 "writing": None}, f"{name}, first {n}: {counts}", m)
+        check(seen == ([(1, n) for n in range(9)] if name == "a retry" else [])
+              + ([(1 + (name == "a retry"), n) for n in range(25)] if streamed else []), f"{name}: {seen}", m)
+        check([s["kind"] for s in steps(run.events)] == ["host"], f"{name}: steps {steps(run.events)}", m)
+    again = choosing().events
+    again = again + [{**e, "seq": e["seq"] + len(again)} for e in choosing().events[1:4]]
+    check(build_view(again, NAMES)["progress"]["cast"] is None, "a new reading of the question keeps the old count", m)
+
+
+def case_75(m):
+    def said(events):
+        view = build_view(events, NAMES)
+        line = veneer.script(view)["now"]
+        return view["now"], "".join(p.get("text") or p["name"] for p in line["parts"]) if line else None
+    look, reads = "The Host looks for four who can speak to it.", "The Host reads what came back."
+    for name, run in {"as it goes": choosing(), "a retry": choosing(retry=True)}.items():
+        for n, e in enumerate(run.events, 1):
+            now, line = said(run.events[:n])
+            want = {"host_scoring": look, "cast_corpus_search": look, "host_cast_bound": reads,
+                    "round_trip_retry": reads, "host_cast": "The Host names its four."}.get(e["type"])
+            if e["type"] == "host_cast_progress":
+                who = e["payload"]["writing"]
+                want = f"The Host is considering {NAMES[who]}." if who else "The Host names its four."
+            if want:
+                check((now, line) == ("casting", want), f"{name}, first {n}: {now}, {line}", m)
+    whole = choosing(streamed=False).events
+    got = [said(whole[:n]) for n in range(1, len(whole) + 1)]
+    check({x for x in got if x[0] == "casting"} == {("casting", look)}, f"read whole: {set(got)}", m)
+    events = choosing(first_score=True).events
+    stages = [said(events[:n])[0] for n in range(1, len(events) + 1)]
+    check(list(dict.fromkeys(stages)) == ["triage", "scoring", "researching", "casting", "gathering"]
+          and stages.index("casting") > max(i for i, s in enumerate(stages) if s == "researching"),
+          f"with research: {stages}", m)
+    first = next(n for n, e in enumerate(events, 1) if e["type"] == "host_scoring")
+    check(said(events[:first])[0] == "scoring", "a first score begins the choosing", m)
+
+
+def case_76(m):
+    other = list(reversed(NAMES))
+    runs = {"order": choosing().events, "retry": choosing(retry=True).events, "whole": choosing(streamed=False).events,
+            "other": choosing(order=other).events}
+    views = {k: [build_view(e[:n], NAMES) for n in range(1, len(e) + 1)] for k, e in runs.items()}
+    roster = [{"figure_id": f, "name": n} for f, n in NAMES.items()]
+    got = drawn(f"const VIEWS={json.dumps(views)},ROSTER={json.dumps(roster)},AV={{ids:['x']}},OUT={{}},face=f=>f;let wrote={{key:'',ids:[]}};"
+                "for(const k in VIEWS){run=k;OUT[k]=VIEWS[k].map(v=>{V=v;return [hostList(),counted(),judged()]})}"
+                "OUT.wall=all24();", "h", "count", "facts", "list2", "order", "fullName", "all24",
+                functions=("hostList", "counted", "judged"))
+    if isinstance(got, Skip):
+        return got
+    check(got["wall"] == f'<div class="grid24">{"".join(NAMES)}</div>', f"the wall's order: {got['wall']}", m)
+    names = ["Reading the question", "Weighing how hard it is", "Searching all 24 libraries", "Assessing who fits"]
+    for k, events in runs.items():
+        for e, (html, counted, judged) in zip(events, got[k]):
+            rows = [(c, plain_text(x)) for c, x in re.findall(r'<li class="(\w*)">(.*?)</li>', html)]
+            check([t.split(",")[0].split(":")[0] for _, t in rows] == names, f"{k}, {e['type']}: {rows}", m)
+            marks = [c for c, _ in rows]
+            want = {"host_bound": ["now", "", "", ""], "host_score_bound": ["ok", "now", "", ""],
+                    "host_scoring": ["ok", "ok", "now", ""], "cast_corpus_search": ["ok", "ok", "ok", "now"],
+                    "host_cast_bound": ["ok", "ok", "ok", "now"], "host_cast_progress": ["ok", "ok", "ok", "now"],
+                    "host_cast": ["ok"] * 4, "host_decision_record": ["ok"] * 4}.get(e["type"])
+            check(want is None or marks == want, f"{k}, {e['type']}: {marks}", m)
+            p = e["payload"]
+            if e["type"] == "round_trip":  # all are written, and the choice is not checked yet
+                check(counted == ("" if k == "whole" else ": 24 of 24"), f"{k}, at the end: {counted}", m)
+                continue
+            if e["type"] != "host_cast_progress":
+                check(counted == "", f"{k}, {e['type']}: counts {counted}", m)
+                continue
+            check(counted == f": {p['written']} of 24", f"{k}: {counted} at {p}", m)
+            order = other if k == "other" else list(NAMES)
+            check(sorted(judged) == sorted(order[:p["written"]]), f"{k}: lit {judged} at {p}", m)
+    check(all(not judged for _, _, judged in got["whole"]), "lights with no count", m)
+    source = PAGE.read_text(encoding="utf-8")
+    check("passing" not in source and "setInterval(pass" not in source, "the lights in passing are still there", m)
+    check("#card24.host{height:330px" in source and "#card24.host{height:366px" in source
+          and "classList.toggle('host', w?.key === 'host' || w?.key === 'all24')" in source, "the card's size", m)
+    work = re.search(r"^const WORK = \{\n(.*?)^\};", source, re.M | re.S).group(1)
+    check("key: 'host', picture: SC.host" in work and "scoring: () => WORK.triage()" in work
+          and "gathering: () => wall(V.cast)" in work and work.count("hostList()") == 2, "which cards have the list", m)
+    check('<p id="caption"></p>' in source and '<p id="told" class="vh" aria-live="polite"></p>' in source
+          and "told: 'The Host is choosing four'" in source, "a screen reader hears every figure", m)
+    return None
+
+
+def case_77(m):
+    whole, question = choosing(), choosing(ask=True)
+
+    def views(run):
+        return [build_view(run.events[:n], NAMES) for n in range(1, len(run.events) + 1)]
+    failed = choosing()
+    failed.events = failed.events[:next(n for n, e in enumerate(failed.events, 1) if e["type"] == "host_cast")]
+    failed.end("run_failed", error="x")
+    late = choosing().four()
+    alone = choosing()  # the Host alone: complete the moment the four are known
+    alone.emit("detective_skipped", "detective", {"reason": "host-only"})
+    alone.end()
+    code = f"const ALL={json.dumps({'whole': views(whole), 'question': views(question), 'failed': views(failed), 'late': views(late), 'alone': views(alone), 'four': CAST})};" + """
+const OUT={};let calling=null,hold=null,at_=0,queue=[],steps=[],k=0,room=null,screen='run',tab=null,shown=null,playing=false;
+let seen=[],signs=[],chatted='',focused=0,inview=0,away=false;const ROSTER=[{figure_id:'x'}],innerWidth=1280;
+const setTimeout=(f,ms)=>{const t={f,at:at_+ms};queue.push(t);return t},clearTimeout=t=>{queue=queue.filter(x=>x!==t)};
+const still={matches:false},document={title:'',get hidden(){return away},hasFocus:()=>!away},performance={now:()=>at_};
+const SC={},AV={ids:[]},face=f=>f,nar=x=>x,day=x=>x,say=()=>'',hostCard=()=>'',cell=()=>'',msg=()=>'',roundEnd=()=>'',side=()=>{},clock=()=>{};
+const pauseCard=p=>p.open?'ASKS':'asked',dom={stage:{},card24:{scrollIntoView(){inview++}}},card={focus(){focused++},scrollIntoView(){}};
+const $=i=>i==='card'?(chatted.includes('ASKS')?card:null):dom[i]??=({});
+const picture=()=>{const w=V&&!room?work():null;$('stage').hidden=!w;return !w?null:calling&&calling.at<4?calling.cast[calling.at].figure_id:w.four?'wall':w.key};
+function stage(){if(!V&&calling)hush();const p=picture();if(seen.at(-1)?.[1]!==p)seen.push([at_,p])}
+// every sign of the question at once: the card, the tab's mark, the bar's note, what the pane and the left column read
+function look(){const x=[chatted.includes('ASKS'),document.title.startsWith('●'),stations()[0].note==='Waiting for you',pauses().some(p=>p.open),Boolean(live?.pause)];
+  if(JSON.stringify(signs.at(-1)?.slice(1))!==JSON.stringify(x))signs.push([at_,...x])}
+function draw(){chatted=chat();stage();inView();look()}
+const pass=ms=>{const end=at_+ms;for(;;){queue.sort((a,b)=>a.at-b.at);if(!queue.length||queue[0].at>end)break;const t=queue.shift();at_=t.at;try{t.f()}catch(e){broken++}}at_=end};
+let broken=0,oops=0;
+const begin=id=>{at_=0;queue=[];seen=[];signs=[];chatted='';oops+=broken;focused=inview=broken=0;away=false;run=id;live={id,data:null,born:{}};V=null;calling=null;hold=null;document.title=''};
+const feed=view=>{live.data={view,steps:[],models:null,script:{rounds:[],cast:{}}};try{arrived()}catch(e){broken++}};  // as refresh() does
+const asking=ALL.question.findIndex(v=>v.now==='waiting'),toAsk=()=>ALL.question.slice(0,asking+1).forEach(feed);
+// a run with no question, watched throughout; then opened again, then seen again as it goes on
+begin('a');ALL.whole.forEach(feed);pass(20000);OUT.whole=seen;seen=[];feed(ALL.whole.at(-1));pass(9000);OUT.again=seen;
+// the question arrives at the same moment as the four: held until the fourth has had their turn; then answered, and the run goes on
+begin('b');toAsk();OUT.held=[signs.at(-1),focused,inview,V.now];pass(5999);OUT.before=[signs.length,focused,inview];pass(20000);
+OUT.question=[[...seen],signs.at(-1),focused];ALL.question.slice(asking+1).forEach(feed);OUT.answered=[signs.at(-1),picture()];
+// it opens later, during the third; then skipped
+begin('b2');ALL.question.slice(0,asking).forEach(feed);ALL.whole.slice(-1).forEach(feed);pass(3100);feed(ALL.question[asking]);OUT.midway=signs.at(-1);skip();OUT.skip=[signs.at(-1),focused,picture()];pass(20000);OUT.skiplater=focused;
+// nobody at the page when it comes; and one who leaves during the call for another run
+begin('b3');away=true;toAsk();OUT.away=[signs.at(-1),seen.some(x=>ALL.four.includes(x[1]))];pass(9000);
+begin('b4');toAsk();pass(1000);run='other';release();OUT.left=[document.title.startsWith('●'),Boolean(live.pause)];
+// reduced motion: no call, nothing held
+still.matches=true;begin('b5');toAsk();OUT.stillasks=[signs.at(-1),focused];still.matches=false;
+// the run ends while the question is held: nothing is held any more, and nothing is asked
+begin('b6');toAsk();pass(1000);feed(ALL.failed.at(-1));OUT.ended=[held(),picture(),signs.at(-1)];pass(9000);OUT.endedlater=focused;
+// the call broken on purpose: its drawing fails, at once or at the second; its own clock is lost
+{OUT.oops=oops+broken;const real=stage;stage=()=>{if(calling)throw Error('broken');real()};begin('b7');toAsk();pass(5999);const was=focused;pass(2);OUT.broken=[was,signs.at(-1),focused,broken>0];
+begin('b8');stage=()=>{if(calling?.at===1)throw Error('broken');real()};toAsk();pass(6001);OUT.broken2=[signs.at(-1),focused,broken>0];stage=real}
+begin('b9');toAsk();clearTimeout(calling.timer);pass(5999);OUT.lost=[focused];pass(2);OUT.lost.push(signs.at(-1),focused,picture());
+// skipped in the second; a skip on the wall does nothing
+begin('c');ALL.whole.forEach(feed);pass(2000);OUT.shouting=shouting();skip();OUT.after=shouting();pass(9000);OUT.skipped=seen;
+// the run fails as the four are known, and during the call
+begin('d');ALL.failed.forEach(feed);pass(9000);OUT.failed=seen;
+begin('e');ALL.whole.forEach(feed);pass(1600);feed(ALL.failed.at(-1));pass(9000);OUT.fails=seen;
+// a figure has spoken during the call: the view is the newest, and the call ends by itself
+begin('f');for(const v of ALL.late){feed(v)}OUT.spoken=V.turns.filter(t=>t.said).length;pass(20000);OUT.late=seen;
+// the run is complete at once, and its stream is over: told only of the end, the page still calls them
+begin('j');ALL.alone.filter(v=>v.now).slice(0,-2).forEach(feed);feed(ALL.alone.at(-1));live=null;pass(20000);OUT.alone=seen;
+// elsewhere when they were chosen, back afterwards
+begin('g');run='other';ALL.whole.forEach(feed);run='g';feed(ALL.whole.at(-1));pass(9000);OUT.elsewhere=seen;
+// reduced motion
+still.matches=true;begin('h');ALL.whole.forEach(feed);pass(9000);OUT.still=seen;still.matches=false;
+// a finished run: opened at its last step; stepped to the choice by hand; played, twice
+live=null;steps=[{kind:'host'},{kind:'arrives'}];const at=ALL.whole.at(-1);
+at_=0;seen=[];run='i';V=ALL.late.at(-1);k=1;stage();OUT.opened=seen;seen=[];V=at;k=0;stage();pass(9000);OUT.hand=seen;
+seen=[];at_=0;let went=null;call(V.cast,()=>{went=at_});pass(20000);OUT.played=[seen,went];OUT.twice=call(V.cast,()=>{});
+"""
+    got = drawn("const VIEWS=0;" + code, *NAMING, "over", "watching", "pauses", "held", "here", "chatRun", "stepId",
+                "SEATS", "ON", "ENDED", "retries", "busy", "facts", "list2", "order",
+                "fullName", "all24", "WORK", "waiting", "size", "shouting", "broke", "CALL_MS",
+                functions=("hostList", "wall", "call", "onward", "hush", "chosen", "work", "inView", "release", "skip", "arrived", "question",
+                           "present", "take", "chat", "stations"))
+    if isinstance(got, Skip):
+        return got
+    four = [[1500 * i, f] for i, f in enumerate(CAST)]
+    run = [["host"], ["all24"], *[[f] for f in CAST], ["wall"]]
+    check([x[1:] for x in got["whole"]] == run and got["whole"][2:] == [*four, [6000, "wall"]], f"{got['whole']}", m)
+    check([p for _, p in got["again"]] == ["wall"], f"shown again: {got['again']}", m)
+    check(got["oops"] == 0, f"{got['oops']} errors where nothing was broken", m)
+    no, yes = [False] * 5, [True] * 5
+    check(got["held"][0][1:] == no and got["held"][1] == 0 and got["held"][2] > 0 and got["held"][3] == "waiting",
+          f"the question shows during the call: {got['held']}", m)
+    check(got["before"][0] == 1 and got["before"][1] == 0 and got["before"][2] >= 4, f"before the end: {got['before']}", m)
+    check(got["question"] == [[[0, "host"], [0, "all24"], *four, [6000, None]], [6000, *yes], 1],
+          f"the question after the fourth: {got['question']}", m)
+    check(got["answered"][0][1:] == no and got["answered"][1] == "wall", f"answered: {got['answered']}", m)
+    check(got["midway"][1:] == no and got["skip"] == [[3100, *yes], 1, None] and got["skiplater"] == 1,
+          f"a skip: {got['midway']} {got['skip']}", m)
+    check(got["away"] == [[0, *yes], False], f"nobody at the page: {got['away']}", m)
+    check(got["left"] == [True, True], f"gone to another run: {got['left']}", m)
+    check(got["stillasks"] == [[0, *yes], 1], f"reduced motion: {got['stillasks']}", m)
+    check(got["ended"][:2] == [False, None] and got["ended"][2][1:] == no and got["endedlater"] == 0,
+          f"the run ends: {got['ended']}", m)
+    check(got["broken"] == [0, [6000, *yes], 1, True], f"a call that cannot be drawn: {got['broken']}", m)
+    check(got["broken2"] == [[6000, *yes], 1, True], f"one that fails at the second: {got['broken2']}", m)
+    check(got["lost"] == [0, [6000, *yes], 1, None], f"one whose clock is lost: {got['lost']}", m)
+    check([got["shouting"], got["after"]] == [True, False] and got["skipped"][2:] == [*four[:2], [2000, "wall"]],
+          f"skipped: {got['skipped']}", m)
+    check(got["failed"][-1][1] is None and not {p for _, p in got["failed"]} & set(CAST), f"failed: {got['failed']}", m)
+    check(got["fails"][2:] == [*four[:2], [1600, None]], f"fails during it: {got['fails']}", m)
+    check(got["spoken"] == 4 and got["late"][2:] == [*four, [6000, "wall"], [8000, None]], f"moved on: {got['late']}", m)
+    check([p for _, p in got["alone"]][-6:] == [*CAST, "wall", None], f"complete at once: {got['alone']}", m)
+    check([p for _, p in got["elsewhere"]] == ["wall"], f"elsewhere: {got['elsewhere']}", m)
+    check([p for _, p in got["still"]] == ["host", "all24", "wall"], f"reduced motion: {got['still']}", m)
+    check(got["opened"] == [[0, None]] and [p for _, p in got["hand"]] == ["wall"], f"{got['opened']} {got['hand']}", m)
+    check(got["played"] == [[*four, [6000, "wall"]], 8000] and got["twice"] is False, f"played: {got['played']}", m)
+    source = PAGE.read_text(encoding="utf-8")
+    check("if (s.kind === 'host' && call(V.cast, next)) return;" in source
+          and "if (calling) return;  // the next step waits for it" in source, "what begins it", m)
+    check('<div id="call" aria-hidden="true" hidden></div></div><p id="caption">' in source
+          and "told: `Chosen: ${names}`" in source, "what a screen reader hears", m)
+    check("if (shout) redraw($('caption'), '');" in source, "the caption names the four before they are called", m)
+    check(not re.search(r"fetch|reply\(", "".join(page_fn(x) for x in ("call", "onward", "release", "skip", "question"))), "it reaches the run", m)
+    return None
 
 
 def quotes(view):
@@ -2875,6 +3144,10 @@ CASES = [
     ("71 an arrival and its greeting", case_71),
     ("72 the pane's heading row stays", case_72),
     ("73 one greeting each, printed or scripted", case_73),
+    ("74 how far the choosing has got", case_74),
+    ("75 casting from the score that stands, and its lines", case_75),
+    ("76 the four steps, the count and the wall", case_76),
+    ("77 the call: once, in order, and then the question", case_77),
 ]
 
 

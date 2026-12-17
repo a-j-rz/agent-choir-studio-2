@@ -7,13 +7,13 @@
   question opens a stream that is only a doorbell: each ring says "there is more", and the page
   then asks for the same view as ever. A stream that drops is never opened again. The server folds the trace up to one event into a
   view (choir/view.py); this page asks for that view at each step and draws it. It joins nothing,
-  infers nothing and writes no line: the scripted ones (italic, or a figure's own printed words in
-  quotation marks with their source) are choir/veneer.py's, and what is
+  infers nothing and writes no line: the scripted ones (italic; bold with a source under it where they are
+  the figure's own printed words; bold without one where a greeting is ours) are choir/veneer.py's, and what is
   neither those nor a value from the trace is a plain label.
   Every string from the server passes through h() before it joins markup: trace text is model text.
 -->
 <style>
-/* Walls mean "did not hear". Italic = scripted by code. Upright serif = the model's words; in quotation marks with a source under it, the figure's own printed words; tinted block = quoted or the author's own text. */
+/* Walls mean "did not hear". Italic = scripted by code. Upright serif = the model's words. Bold with a source under it = the figure's own printed words; a greeting without a source is ours. Tinted block = quoted or the author's own text. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#191313);--ink:light-dark(#241618,#f1e9e8);--soft:light-dark(#6b5759,#b9a6a6);--side:#4a1520;--tint:light-dark(#f7f0ee,#261c1c);--line:light-dark(#e2d4d1,#43312f);--wall:light-dark(#4a1520,#a86b74);--flag:light-dark(#b23a00,#ff9a63);--ok:light-dark(#2e7d32,#66bb6a);
 --s0:light-dark(#1f4fa3,#8fb4f5);--s1:light-dark(#855600,#e5b454);--s2:light-dark(#0c6b6b,#6fcaca);--s3:light-dark(#6a3fb0,#c3a3f5);
 --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:system-ui,sans-serif}
@@ -50,7 +50,8 @@ h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}b
 .flash{background:var(--tint);outline:2px solid var(--c)}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts button{border:1px solid var(--line);background:none;border-radius:16px;min-height:32px;padding:3px 12px;font-size:13.5px;text-align:left;line-height:1.25}.acts button:hover{border-color:var(--wall)}
 .acts .ob{display:flex;align-items:center;gap:7px;padding-left:5px}.ob .disc{width:24px;height:24px;border-radius:50%}
-.sc{font:italic 400 17px/1.4 var(--serif);color:var(--soft);margin-block:6px 3px}.sc b{font-weight:600;color:var(--c,inherit)}.gloss{font:13px var(--sans);margin-left:6px}
+.sc{font:italic 400 17px/1.4 var(--serif);color:var(--soft);margin-block:6px 3px}.sc b{font-weight:600;color:var(--c,inherit)}
+.arr{font:italic 17px/1.4 var(--serif);color:var(--soft);margin-block:2px 0}.arr b{font-weight:600;color:var(--ink)}.greet{font:600 18px/1.35 var(--serif)}.greet+.src{font-size:13px;line-height:1.4;color:var(--soft)}.src+.small,.greet+.small{margin-top:8px}
 .own{margin-block:6px 5px;line-height:1.4}.own .shown{font:600 17px/1.4 var(--serif)}.own .to{font-size:13.5px;color:var(--soft);white-space:nowrap}.own .to b{font-weight:600;color:var(--c,inherit)}.own .src{font-size:12.5px;line-height:1.35;color:var(--soft)}
 .leak{text-decoration:underline wavy var(--flag) 1.5px;text-underline-offset:4px}mark{background:light-dark(#ffe9a8,#6b4d10);color:inherit;border-radius:3px;padding:1px 0}
 .nar.sc{font-size:16px;margin:0}.nar{text-align:center;font-size:14px;color:var(--soft);padding:9px 10px}.nar b{color:var(--ink);font-weight:600}
@@ -95,10 +96,17 @@ textarea{display:block;width:100%;resize:none;max-height:40vh;border:1px solid v
 @media(max-width:760px){#relay{--in:6px;padding-inline:6px}#relay::before{left:calc(6px + (100% - 12px)/10);right:calc(6px + (100% - 12px)/10)}.seat{font-size:12px}.four2{width:48px}.four2 .disc{width:21px;height:21px;border-radius:6px}}
 /* Who is working now, at the end of the chat; alone, it takes the middle */
 #log.bare{display:grid;align-content:center}#stage{max-width:860px;margin:14px auto 0;width:100%}#card24{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:300px}#pic{min-height:240px;position:relative}#pic>svg{position:absolute;inset:0}
-#words{padding:24px 28px;display:grid;align-content:center;gap:11px}#words h2{font:500 27px/1.15 var(--serif);text-wrap:balance}#words ul{list-style:none;padding:0}#words li{display:flex;gap:10px;align-items:baseline;padding:4px 0}#words li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--wall)}#words li.ok::before{width:7px;height:13px;margin:0 2px;border:solid var(--ok);border-width:0 2.5px 2.5px 0;border-radius:0;rotate:45deg}#words li.now{font-weight:600}#words li.now::before{border-top-color:transparent;animation:turn .9s linear infinite}@keyframes turn{to{rotate:1turn}}
+#words{padding:24px 28px;display:grid;align-content:center;gap:11px}#words h2{font:500 27px/1.15 var(--serif);text-wrap:balance}#words ul{list-style:none;padding:0}#words li{display:flex;gap:10px;align-items:baseline;padding:4px 0}#words li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--line)}#words li.ok::before{width:7px;height:13px;margin:0 2px;border:solid var(--ok);border-width:0 2.5px 2.5px 0;border-radius:0;rotate:45deg}#words li.now{font-weight:600}#words li.now::before{border-color:var(--wall);border-top-color:transparent;animation:turn .9s linear infinite}@keyframes turn{to{rotate:1turn}}
 #card24.fixed{height:330px;grid-template-rows:minmax(0,1fr)}#card24.fixed #words{grid-template-rows:auto auto minmax(0,1fr);align-content:stretch}.hits{overflow-y:auto;overscroll-behavior:contain}.hit+.hit{margin-top:11px}.hit{border-left:3px solid var(--s2);padding:3px 0 3px 12px;font-size:14px}.hit b{display:block;font-weight:600}#words .big{font:500 25px/1.25 var(--serif)}#caption{font:italic 17px/1.4 var(--serif);color:var(--soft);text-align:center;margin-top:12px;min-height:24px}
-.grid24{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:18px;background:var(--side);align-content:center}.grid24 .disc{width:100%;height:auto;aspect-ratio:1;opacity:.32;transition:.35s}.grid24 .lit{opacity:1;scale:1.1}
-@media(max-width:760px){#words{padding:18px}#words h2{font-size:23px}}@media(max-width:560px){#card24{grid-template-columns:minmax(0,1fr)}#card24.fixed{height:560px;grid-template-rows:230px minmax(0,1fr)}#pic{min-height:230px}.grid24{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.grid24{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:18px;background:var(--side);align-content:center}.grid24 .disc{width:100%;height:auto;aspect-ratio:1;opacity:.3;transition:opacity .35s,scale .35s,box-shadow .2s}.grid24 .seen{opacity:.82}.grid24 .at{opacity:.6;box-shadow:0 0 0 3px #f3c9b8}
+.grid24 .four{opacity:1;scale:1.1;box-shadow:0 0 0 3px #fff;z-index:1;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{0%{scale:.9}45%{scale:1.42}100%{scale:1.1}}
+/* From the Host's first step to the wall of the four the card is one size. Over it, the call: each of the four in turn */
+#card24{position:relative}#card24.host{height:330px;grid-template-rows:minmax(0,1fr)}#card24.host #words{gap:9px;overflow-y:auto}.count{font-variant-numeric:tabular-nums}
+#call{position:absolute;inset:0;z-index:3;overflow:hidden;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;background:#4a1520;color:#fff;cursor:pointer}
+#call::before{content:"";position:absolute;left:20%;top:50%;width:1800px;height:1800px;margin:-900px;background:repeating-conic-gradient(#6d2231 0 9deg,#4a1520 9deg 18deg);animation:spin 14s linear infinite}@keyframes spin{to{rotate:1turn}}
+#called{position:relative;justify-self:center;width:min(74%,230px);aspect-ratio:1;border-radius:28px;overflow:hidden;box-shadow:0 0 0 7px #fff,0 18px 40px #0007;animation:land .42s cubic-bezier(.2,1.5,.4,1)}#called svg{display:block;width:100%;height:100%;stroke-width:0}@keyframes land{from{scale:.2;rotate:-14deg}}
+#shout{position:relative;padding:0 26px 0 10px;font:italic 700 clamp(30px,6vw,54px)/1.02 var(--serif);text-wrap:balance;overflow-wrap:normal;animation:shout .42s .1s cubic-bezier(.2,1.4,.4,1) backwards}#shout b{display:block;color:#ffd58a}@keyframes shout{from{translate:70px 0;opacity:0}}
+@media(max-width:760px){#words{padding:18px}#words h2{font-size:23px}}@media(max-width:560px){#card24{grid-template-columns:minmax(0,1fr)}#card24.fixed{height:560px;grid-template-rows:230px minmax(0,1fr)}#pic{min-height:230px}.grid24{grid-template-columns:repeat(8,minmax(0,36px));justify-content:center;padding:14px}#card24.host{height:366px;grid-template-rows:150px minmax(0,1fr)}#card24.host #pic{min-height:0}#card24.host #words{padding-block:10px}#card24.host li{padding:3px 0}#call{grid-template-columns:minmax(0,1fr);align-content:center;gap:22px;text-align:center}#call::before{left:50%;top:38%}#called{width:150px}#shout{padding:0 16px}}
 .verdict{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center}.verdict>svg{border-radius:12px;height:auto}.verdict h3{margin:0;font:500 21px/1.2 var(--serif)}@media(max-width:620px){.verdict{grid-template-columns:minmax(0,1fr)}.verdict>svg{max-width:240px}}
 /* The drawings' ink is drawn by its animation: still, it is whole */
 @media(prefers-reduced-motion:reduce){.scene .ink path{stroke-dashoffset:0!important}}
@@ -120,14 +128,15 @@ summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">
-<nav id="side" aria-label="Runs and rooms"><div><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s. Bold lines in quotation marks are the figure’s own printed words, with their source.</p></div><div id="foot"><button id="aboutopen">About</button><div id="pages"></div></div></nav>
+<nav id="side" aria-label="Runs and rooms"><div><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s. Bold lines with a source are the figure’s own printed words. A greeting without a source is ours.</p></div><div id="foot"><button id="aboutopen">About</button><div id="pages"></div></div></nav>
 <main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Agent Choir</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
 <ol id="relay" aria-label="Who is working" hidden></ol>
 <section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><hr><fieldset id="length" role="radiogroup" aria-label="Length of the answer"><div class="stops"></div></fieldset><div class="line"><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="The twenty-four. Arrow keys move between them." data-rove></div></div></section>
 <section id="lib" aria-label="Past runs" hidden><div><header><h1>Past runs</h1><input id="find" type="search" placeholder="Search questions" aria-label="Search questions"></header><div id="groups"></div><button id="more" class="quiet" hidden>Show more</button></div></section>
 <section id="about" aria-label="About" hidden></section>
 <section id="full" aria-label="The full inspection"><p class="small">The whole run</p><div id="frame"></div><button id="back">Back to the chat</button></section>
-<div id="log" tabindex="0" aria-label="The deliberation"><div id="chat"></div><div id="stage" hidden><div id="card24"><div id="pic" aria-hidden="true"></div><div id="words"></div></div><p id="caption" aria-live="polite"></p></div></div>
+<div id="log" tabindex="0" aria-label="The deliberation"><div id="chat"></div><div id="stage" hidden><div id="card24"><div id="pic" aria-hidden="true"></div><div id="words"></div><div id="call" aria-hidden="true" hidden></div></div><p id="caption"></p></div></div>
+<p id="told" class="vh" aria-live="polite"></p>
 <button id="down" hidden>New messages</button>
 <div id="livebar" class="bar" hidden><div class="line" id="going"><b>Live</b><span class="small" id="clock"></span><button id="halt" class="quiet">Stop</button></div><div class="line" id="sure" hidden><p class="small">Stop this run? What has been said is kept.</p><button id="halted" class="go">Stop it</button><button id="unhalt" class="quiet">Keep going</button></div></div>
 <div id="ctl" class="bar"><button id="play" disabled>Play</button><button id="prev" disabled>Back</button><button id="next" disabled>Next</button><label><span class="small" id="lab"></span><input type="range" id="step" min="0" max="0" disabled aria-label="Position in the run"></label><select id="pace" aria-label="Pace"><option value="1">Reading pace</option><option value="2.5" selected>Quick</option><option value="6">Very quick</option></select></div></main>
@@ -212,7 +221,10 @@ const isNew = (...kinds) => age(s => kinds.includes(s.kind));
 const flag = n => n ? `<p class="small flag">Notice: ${word({}, n.kind)}. ${hn(n.reason)}</p>` : '';
 const lab = s => `<p class="lab">${s}</p>`;
 const own = o => `<div class="own"><p><span class="shown">“${h(o.shown)}”</span>${o.to ? ` <span class="to">to <b style="${col(o.to.figure_id)}">${h(o.to.name)}</b></span>` : ''}</p><p class="src">${h(o.source)}</p></div>`;  // a figure's own printed words, and where they were printed
-const say = l => !l ? '' : l.own ? own(l.own) + (l.parts.length ? say({...l, own: null}) : '') : `<p class="sc${l.voice === 'narrator' ? ' nar' : ''}">${l.parts.map(p => p.text != null ? h(p.text) : `<b style="${col(p.figure_id)}">${h(p.name)}</b>`).join('')}${l.gloss ? ` <span class="gloss">${h(l.gloss)}</span>` : ''}</p>`;
+const parts = l => l.parts.map(p => p.text != null ? h(p.text) : `<b style="${col(p.figure_id)}">${h(p.name)}</b>`).join('');
+const say = l => !l ? '' : l.own ? own(l.own) + (l.parts.length ? say({...l, own: null}) : '') : `<p class="sc${l.voice === 'narrator' ? ' nar' : ''}">${parts(l)}</p>`;
+// An arrival: the narrator's line, and the greeting under it. Only a greeting in the figure's own printed words has a source.
+const arrival = c => !c?.arrives ? '' : `<p class="arr">${parts(c.arrives)}</p>` + (!c.greets ? '' : c.greets.own ? `<p class="greet">${h(c.greets.own.shown)}</p><p class="src">${h(c.greets.own.source)}</p>` : `<p class="greet">${parts(c.greets)}</p>`);
 const lines = t => S.turns[V.turns.indexOf(t)];
 function words(t, field, index, text) {  // the figure's words, with its unbridged terms and the found quote marked
   const at = p => p.field === field && p.index === index;
@@ -258,7 +270,7 @@ function ended(t) {  // a turn with no words, or one that failed after them
 
 function msg(t, full) {
   const s = t.said, l = lines(t), p = [];
-  if (!full && !(t.round > 1)) p.push(say(S.cast[t.figure_id]?.arrives), say(S.cast[t.figure_id]?.greets));
+  if (!full && !(t.round > 1)) p.push(arrival(S.cast[t.figure_id]));
   if (s) {
     if (s.answer) p.push(say(l.answer) + `<p class="v pre">${words(t, 'answer', null, s.answer.text)}</p>` + flag(s.answer.notice));
     s.missing.forEach(n => p.push(flag(n)));
@@ -297,6 +309,7 @@ function hostCard() {
 
 const drafts = {clarify: '', correction: '', view: ''};  // what is typed in a card, kept over a redraw
 const record = p => `<p><b>${word(PAUSE, p.kind)}.</b> ${h(p.asked)}</p><p class="small">${p.open && !over() ? 'Waiting for a reply' : p.answer == null && p.correction == null ? 'No reply recorded' : `Reply: ${h(p.correction ?? p.answer)}`}</p>`;
+const pauses = () => V.pauses.filter(p => !(p.open && held()));  // a question held back during the call is not there yet
 function pauseCard(p) {  // a question to the asker: open, a card to answer; answered, its record
   if (!p.open || !watching()) return card('H', 'Host', record(p));
   const box = (label, send, more = '') => `<label for="reply">${label}</label><textarea id="reply" rows="3" data-kind="${p.kind}">${h(drafts[p.kind])}</textarea><div class="line"><button class="go" data-reply="text">${send}</button>${more}</div>`;
@@ -327,7 +340,7 @@ function chat() {
     const mine = V.turns.filter(t => t.figure_id === room);
     return nar(`<b>${h(person(room)?.name ?? room)}, private room</b>`) + (mine.map(t => msg(t, true)).join('') || nar('Nothing yet'));
   }
-  const asks = late => V.pauses.filter(p => (p.kind === 'view') === late).map(pauseCard).join('');
+  const asks = late => pauses().filter(p => (p.kind === 'view') === late).map(pauseCard).join('');
   let o = asks(false) + (V.host ? hostCard() : '') + asks(true);
   if (V.turns.length) {
     o += day(chatRun() ? 'Round 1, behind walls' : V.cast.length > 1 ? 'Four private rooms' : 'One private room');
@@ -369,17 +382,39 @@ const still = matchMedia('(prefers-reduced-motion:reduce)');
 const facts = R => R.facts ? count(R.facts, 'fact') : 'no facts';
 const list2 = rows => `<ul>${rows.map(([text, state]) => `<li class="${state}"><span>${text}<span class="vh">${{ok: ', done', now: ', working'}[state] ?? ''}</span></span></li>`).join('')}</ul>`;
 function hostList() {  // what the Host has done, each tick from the trace; what it is at now has none, though it was done before
-  const P = V.progress, R = P.research, total = P.governing_total;
+  const P = V.progress, R = P.research, C = P.cast, total = P.governing_total;
   const read = V.now === 'triage' ? 'now' : P.outcome != null ? 'ok' : '', weighed = V.now === 'scoring' ? 'now' : V.now !== 'triage' && total != null ? 'ok' : '';
   return (R?.state === 'done' && R.stage === 'pre_panel' ? `<p>The Researcher found ${facts(R)}.</p>` : '')
-    + list2([['Reading the question', read], [`Weighing how hard it is${weighed === 'ok' ? `: ${h(total)} of 10` : ''}`, weighed]]);
+    + list2([['Reading the question', read], [`Weighing how hard it is${weighed === 'ok' ? `: ${h(total)} of 10` : ''}`, weighed],
+      ['Searching all 24 libraries', C?.state === 'searching' ? 'now' : C ? 'ok' : ''],
+      ['Assessing who fits<span class="count"></span>', C?.state === 'assessing' ? 'now' : C?.state === 'done' ? 'ok' : '']]);
 }
-const all24 = () => `<div class="grid24">${AV.ids.map(f => face(f, fullName(f))).join('')}</div>`;
+function counted() {  // beside the last step; apart from the list, so that its spinner turns on undisturbed
+  const C = V.progress.cast;
+  return C?.state === 'assessing' && (C.writing || C.written) ? `: ${h(C.written)} of ${h(C.of)}` : '';
+}
+const order = () => ROSTER.length ? ROSTER.map(f => f.figure_id) : AV.ids;  // the roster's, which the Host follows
+const all24 = () => `<div class="grid24">${order().map(f => face(f, fullName(f))).join('')}</div>`;
+let wrote = {key: '', ids: []};
+function judged() {  // whose assessment is written. The view says how many, and who is next: in the roster's order that says who
+  const C = V.progress.cast, key = `${run}/${V.pauses.length}/${C?.attempt}`, all = order();
+  if (wrote.key !== key) wrote = {key, ids: []};
+  if (C?.written == null) return [];
+  const known = C.writing ? all[C.written] === C.writing : C.written === all.length;
+  const ids = known ? all.slice(0, C.written) : wrote.ids;  // in another order: only those this page was told of
+  wrote.ids = [...new Set([...ids, C.writing].filter(Boolean))];
+  return ids.filter(f => f !== C.writing);
+}
+function wall(cast) {  // the four, and everyone else dim
+  const names = list(cast.map(c => c.name));
+  return {key: 'all24', picture: all24, four: cast.map(c => c.figure_id), caption: {parts: [{text: `${names}.`}]},
+    told: `Chosen: ${names}`, words: `<h2>The four are on their way</h2>${hostList()}`};
+}
 const WORK = {
   triage: () => ({key: 'host', picture: SC.host, words: `<h2>The Host is thinking</h2>${hostList()}`}),
   scoring: () => WORK.triage(),
-  casting: () => ({key: 'all24', picture: all24, words: `<h2>The Host is choosing four</h2>${hostList()}`}),
-  gathering: () => ({key: 'all24', picture: all24, lit: V.cast.map(c => c.figure_id), words: `<h2>The four are on their way</h2><p>${h(list(V.cast.map(c => c.name)))}</p>`}),
+  casting: () => ({key: 'all24', picture: all24, told: 'The Host is choosing four', words: `<h2>The Host is choosing four</h2>${hostList()}`}),
+  gathering: () => wall(V.cast),
   researching() {
     const site = o => `<br>${o.status === 'ok' ? 'Opened' : 'Could not open'} ${h(o.host ?? 'a page')}`;
     return {key: 'researcher', picture: SC.researcher, words: `<h2>The Researcher is searching the web</h2><p class="small">Using Exa</p><div class="hits" data-list="${h(V.progress.research?.stage ?? 'searches')}" tabindex="0" role="region" aria-label="Its searches">${(V.progress.research?.searches ?? []).map(q => `<div class="hit"><b>“${hn(q.query)}”</b>${q.results == null ? '' : count(q.results, 'result')}${q.opened.map(site).join('')}</div>`).join('')}</div>`};
@@ -398,26 +433,85 @@ const WORK = {
   detecting: () => V.detective ? null : ({key: 'detective', picture: () => SC.detective(size()), words: '<h2>The Detective is inspecting the run</h2><p>Every turn, every citation and the answer itself.</p>'}),
 };
 const waiting = () => V.turns.flatMap(t => t.private.oracle.filter(q => q.outcome === 'waiting').map(q => [t, q])).sort((a, b) => a[1].seq - b[1].seq);
-let pictured = null, passing = 0;
+
+// ---- The call: each of the four fills the card in turn, then the wall with all four. The page's own: nothing waits for it
+// but a replay being played, and a question to the reader: that is held until the fourth has had their turn. Once for a run, ever.
+const CALL_MS = 1500, WALL_MS = 2000, hailed = new Set();  // the runs whose four have been called
+let hold = null;  // the one timer that lets a held question go, whatever becomes of the call; null when nothing is held
+const held = () => hold !== null && watching() && !broke();
+const here = () => !document.hidden && document.hasFocus();  // the reader is at this page, not in another tab or window
+let calling = null;  // {run, live, cast, at: 0 to 3 whose turn it is, 4 the wall, timer, then}
+function call(cast, then = null) {
+  if (hailed.has(run) || !cast.length) return false;
+  hailed.add(run);
+  clearTimeout(hold);
+  hold = watching() && here() && !still.matches ? setTimeout(release, CALL_MS * cast.length) : null;  // before anything that can fail
+  calling = {run, live: watching(), cast, at: still.matches ? cast.length : 0, then};
+  calling.timer = setTimeout(onward, calling.at < cast.length ? CALL_MS : WALL_MS);
+  stage(); inView();
+  return true;
+}
+function onward(to = calling.at + 1) {
+  const {cast, then} = calling;
+  clearTimeout(calling.timer);
+  if (to > cast.length) { calling = null; stage(); then?.(); return; }
+  calling.at = to;
+  calling.timer = setTimeout(onward, to < cast.length ? CALL_MS : WALL_MS);
+  stage(); inView();
+}
+function inView() { if (shouting()) $('card24').scrollIntoView({block: 'nearest'}); }
+function release() {  // the question, if one is held, takes the place of the call and its wall
+  clearTimeout(hold); hold = null;
+  if (!live?.data) return;
+  const first = question();
+  if (first) { hush(); present(first); }
+}
+function skip() {
+  release();
+  if (calling) onward(calling.cast.length);
+}
+const broke = () => run in gone || V.run.status === 'failed' || V.run.status === 'aborted';  // a run that is complete has not
+function hush() { clearTimeout(calling?.timer); calling = null; }
+const shouting = () => calling !== null && calling.at < calling.cast.length && !$('stage').hidden;
+function chosen() {  // a live run's four are known: from the Host's record, or from the question that comes before it
+  const view = live.data.view;
+  if (view.progress.cast?.state !== 'done' || hailed.has(live.id)) return;
+  const cast = view.cast.length ? view.cast : view.pauses.findLast(p => p.proposal)?.proposal.cast ?? [];
+  const asks = view.pauses.some(p => p.open);
+  if (!watching() || broke() || asks && !here()) hailed.add(live.id); else call(cast);  // elsewhere when it happened: not shown later
+}
+function work() {
+  if (calling && (calling.run !== run || calling.live && broke())) hush();
+  if (calling) return wall(calling.cast);
+  if (watching()) return over() ? null : WORK[V.now]?.();
+  return steps[k]?.kind === 'host' && V.cast.length ? WORK.gathering() : null;  // a finished run, stopped at the choice
+}
+let pictured = null;
 function stage() {
-  const w = V && watching() && !room && !over() ? WORK[V.now]?.() : null, box = $('stage');
+  if (!V && calling) hush();
+  const w = V && !room ? work() : null, box = $('stage');
   box.hidden = !w;
   $('log').classList.toggle('bare', Boolean(w) && !$('chat').firstElementChild);
   $('card24').classList.toggle('fixed', w?.key === 'researcher');  // one size, whatever it has found
-  if (w?.key !== pictured) {
-    clearInterval(passing); passing = 0; pictured = w?.key ?? null;
-    $('pic').innerHTML = w ? w.picture() : '';
-  }
-  if (!w) return redraw($('caption'), '');
+  $('card24').classList.toggle('host', w?.key === 'host' || w?.key === 'all24');
+  const drawing = w && (w.key === 'all24' ? `${w.key}/${ROSTER.length}` : w.key);
+  if (drawing !== pictured) { pictured = drawing; $('pic').innerHTML = w ? w.picture() : ''; }
+  const shout = w && calling?.cast[calling.at];
+  $('call').hidden = !shout;
+  redraw($('call'), shout ? `<div id="called">${AV.person(shout.figure_id)}</div><p id="shout"><b>${h(shout.name)}!</b>You are chosen!</p>` : '');
+  if (!w) { redraw($('told'), ''); return redraw($('caption'), ''); }
   patch($('words'), w.words + busy(retries(r => r.role !== 'figure')));
-  redraw($('caption'), (w.caption ?? S.now)?.parts.map(p => h(p.text ?? p.name)).join('') ?? '');
+  if (shout) redraw($('caption'), ''); else redraw($('caption'), (w.caption ?? S.now)?.parts.map(p => h(p.text ?? p.name)).join('') ?? '');
+  redraw($('told'), h(w.told ?? $('caption').textContent));  // the caption follows every figure considered: a screen reader is told once
   if (w.key !== 'all24') return;
-  const faces = [...$('pic').querySelectorAll('.disc')], light = on => faces.forEach((f, i) => f.classList.toggle('lit', on(f.dataset.who, i)));
-  if (w.lit) { clearInterval(passing); passing = 0; light(f => w.lit.includes(f)); }
-  else if (!passing && !still.matches) {  // lights in passing: somebody is being chosen, not who
-    let n = 0; const pass = () => { n++; light((_, i) => [0, 1, 2].some(j => (n * 7 + j * 5) % 24 === i)); };
-    pass(); passing = setInterval(pass, 330);
-  } else if (!passing) light(() => false);
+  const count = $('words').querySelector('.count');
+  if (count) redraw(count, counted());
+  const seen = w.four ? [] : judged(), at = w.four ? null : V.progress.cast?.writing;
+  $('pic').querySelectorAll('.disc').forEach(f => {
+    const who = f.dataset.who;
+    f.classList.toggle('four', !shout && Boolean(w.four?.includes(who)));
+    f.classList.toggle('seen', seen.includes(who)); f.classList.toggle('at', who === at);
+  });
 }
 
 // ---- The relay: shown while a live run is watched and while a finished one plays
@@ -433,7 +527,7 @@ function stations() {  // each stop of the relay: 'on' it is working, 'done' it 
     R?.state === 'done', E !== 'waiting', E === 'answered', D !== null && D.skipped == null && !D.failed];
   const failed = [false, R?.state === 'failed', false, E === 'invalid', Boolean(D?.failed)];
   return SEATS.map((_, i) => ({state: i === on ? 'on' : worked[i] ? 'done' : '', failed: i !== on && failed[i],
-    note: i === 0 && V.now === 'waiting' ? 'Waiting for you' : i === 1 && i !== on && !R && P.research_needed === false ? 'Not needed' : i !== on && failed[i] ? 'Failed' : ''}));
+    note: i === 0 && V.now === 'waiting' && !held() ? 'Waiting for you' : i === 1 && i !== on && !R && P.research_needed === false ? 'Not needed' : i !== on && failed[i] ? 'Failed' : ''}));
 }
 function relay() {
   const box = $('relay'), was = box.hidden;
@@ -443,7 +537,7 @@ function relay() {
   [...box.querySelectorAll('.seat')].forEach((el, i) => {
     const {state, note} = now[i];
     el.className = `seat ${state}`;
-    redraw(el.querySelector('.says'), i === 2 && asks ? `<span class="visit">${face(asks, short(asks))}<span class="disc" aria-hidden="true">${AV.role('O')}</span>At the Oracle</span>` : `${SEATS[i][1]}${note ? `<br>${note}` : ''}<span class="vh">${state === 'on' && V.now !== 'waiting' ? ', working' : state === 'done' ? ', done' : ''}</span>`);
+    redraw(el.querySelector('.says'), i === 2 && asks ? `<span class="visit">${face(asks, short(asks))}<span class="disc" aria-hidden="true">${AV.role('O')}</span>At the Oracle</span>` : `${SEATS[i][1]}${note ? `<br>${note}` : ''}<span class="vh">${state === 'on' && (V.now !== 'waiting' || held()) ? ', working' : state === 'done' ? ', done' : ''}</span>`);
   });
   redraw(box.querySelector('.four2'), V.cast.length ? V.cast.map((c, i) => face(c.figure_id, c.name, {style: col(c.figure_id), alone: true, cls: c.state === 'working' ? ' lit' : '', tab: i ? -1 : 0})).join('') : '<span class="disc dash"></span>'.repeat(4));
   const on = now.findIndex(s => s.state === 'on'), at = on >= 0 ? on : Math.max(0, now.findLastIndex(s => s.state === 'done' || s.failed));
@@ -471,15 +565,15 @@ const PANE = {
   },
   route() {
     const H = V.host;
-    const pauses = V.pauses.length ? `<h3>Pauses for the asker</h3>${V.pauses.map(record).join('')}` : '';
+    const asked = pauses(), paused = asked.length ? `<h3>Pauses for the asker</h3>${asked.map(record).join('')}` : '';
     const onmap = /^run_/.test(steps.at(-1)?.kind) ? '<button id="onmap">See its route on the map</button>' : '';
-    if (!H) return onmap + pend() + pauses;
+    if (!H) return onmap + pend() + paused;
     const lit = H.topology ?? H.triage.outcome;
     const score = H.governing_total == null ? '' : `<p>Complexity ${h(H.governing_total)} of 10</p><div id="scale" aria-hidden="true">${Array.from({length: 10}, (_, i) => `<i class="${i < H.governing_total ? 'on' : ''}"></i>`).join('')}</div>`;
     return onmap + score + EXITS.map(([c, l, at]) => `<div class="ex${c === lit ? ' lit' : ''}"><span>${l}</span><span>${at}</span></div>`).join('')
       + `<h3>Triage</h3><p>${hn(H.triage.reason)}</p>`
       + (H.dimensions.length ? `<h3>What the score is made of</h3>${H.dimensions.map(d => `<details data-k="${h(d.dimension)}"><summary>${word(DIM, d.dimension)} ${pips(d.score)}</summary><p class="small">${hn(d.rationale)}</p></details>`).join('')}` : '')
-      + (H.canonical_question ? `<h3>The question as the Host framed it</h3><p>${hn(H.canonical_question)}</p><p class="small">${hn(H.answer_criterion)}</p>` : '') + pauses;
+      + (H.canonical_question ? `<h3>The question as the Host framed it</h3><p>${hn(H.canonical_question)}</p><p class="small">${hn(H.answer_criterion)}</p>` : '') + paused;
   },
   cast() {
     const H = V.host;
@@ -626,6 +720,7 @@ function draw(mode) {
     const n = L.querySelector('.new');
     L.scrollTop = n && n.offsetHeight > L.clientHeight ? n.offsetTop - L.offsetTop : L.scrollHeight;
   }
+  inView();
 }
 function bars() {  // which screen, and on a run the live bar or the step bar
   const on = screen === 'run';
@@ -670,6 +765,7 @@ async function load(id) {
   leaveLibrary(); screen = 'run'; stop(); loading = true;  // no step of the old run can overtake this
   if (run !== id) { run = id; V = null; redraw($('chat'), ''); stage(); $('q').textContent = RUNS?.find(r => r.run_id === id)?.question ?? ''; $('stat').textContent = 'Opening'; redraw($('rooms'), ''); pane(); }
   steps = V ? steps : []; controls(); runList();
+  if (hold !== null) release();
   const data = await ask(id);
   if (data === null) return;
   loading = false;
@@ -683,6 +779,7 @@ async function load(id) {
 function bare(which) {
   stop(); leave(); leaveLibrary(); ++asked; loading = false; screen = which; run = null; V = null; found = null; room = null;
   redraw($('chat'), ''); stage(); redraw($('rooms'), ''); bars(); runList();
+  if (hold !== null) release();  // the reader has left the call
 }
 let libraryAt = 0;  // its scroll position, kept while a run is open
 function leaveLibrary() { if (screen === 'lib') libraryAt = $('lib').scrollTop; }
@@ -788,14 +885,22 @@ function arrived() {
   const now = performance.now();
   live.more = false;
   live.data.steps.forEach(s => { if (!(stepId(s) in live.born)) { live.born[stepId(s)] = now; live.more = true; } });
-  const open = live.data.view.pauses.find(p => p.open) ?? null, first = open && live.pause?.asked_at !== open.asked_at;
-  if (first) live.more = true;
+  if (watching()) take(live.data);
+  chosen();  // it may begin the call, and then the question is held
+  present(question());
+}
+function question() {  // the question now open to the reader, unless it is held; true when it is a new one
+  const open = held() ? null : live.data.view.pauses.find(p => p.open) ?? null, first = Boolean(open) && live.pause?.asked_at !== open.asked_at;
   live.pause = open;
   document.title = `${open ? '● ' : ''}Agent Choir`;
   side();
+  return first;
+}
+function present(first) {
+  if (first) live.more = true;
   if (!watching()) return;
   if (first && innerWidth <= 1100) tab = null;  // there the side panel would cover the question
-  take(live.data); draw('live'); clock();
+  draw('live'); clock();
   if (first && $('card')) { $('card').focus({preventScroll: true}); $('card').scrollIntoView({block: 'nearest'}); }
 }
 function take(data) { limit = null; V = data.view; S = data.script; models = data.models; steps = data.steps; k = Math.max(0, steps.length - 1); }
@@ -830,6 +935,7 @@ async function hungUp() {  // the stream is over: ask once more, then it is a ru
   await refresh();
   if (!mine.final) gone[mine.id] = mine.stopped ? 'stopped' : 'lost';
   const here = watching();
+  clearTimeout(hold); hold = null;
   live = null; window.onbeforeunload = null; document.title = 'Agent Choir';
   Object.keys(drafts).forEach(x => { drafts[x] = ''; });
   side(); bars(); if (screen === 'home') checkReady(); else sendable();
@@ -851,16 +957,20 @@ async function reply(how) {
   if (status === 422 || status === 0) box.disabled = false;
 }
 
-function stop() { clearTimeout(timer); playing = false; $('play').textContent = 'Play'; document.body.classList.remove('play'); relay(); }
+function stop() { clearTimeout(timer); playing = false; $('play').textContent = 'Play'; document.body.classList.remove('play'); relay(); if (calling && !watching()) { hush(); stage(); } }
 function tick() {  // wait as long as the newest message takes to read, then take the next step
   clearTimeout(timer);
+  if (calling) return;  // the next step waits for it
   if (k >= steps.length - 1) { timer = setTimeout(stop, 2500); return; }  // the relay at rest, before it goes
   const s = steps[k], t = s.kind === 'speaks' && V.turns.find(t => t.figure_id === s.figure_id && t.round === s.round);
   const words = t?.said ? String(t.said.position ?? '').split(' ').length + t.said.stances.length * 12 : s.kind === 'editor_synthesis' ? 120 : 8;
-  timer = setTimeout(async () => { if (await go(k + 1, 'new') && playing) tick(); }, (1200 + words * 240) / +$('pace').value + (t ? 900 : 0));
+  const next = async () => { if (await go(k + 1, 'new') && playing) tick(); };
+  if (s.kind === 'host' && call(V.cast, next)) return;
+  timer = setTimeout(next, (1200 + words * 240) / +$('pace').value + (t ? 900 : 0));
 }
 async function play() {
   const from = k >= steps.length - 1 ? 0 : k;
+  hush();  // a live run's own, if it has only just ended
   playing = true; $('play').textContent = 'Pause'; document.body.classList.add('play');
   if (await go(from, from === k ? 'keep' : 'jump') && playing) tick();
 }
@@ -951,6 +1061,13 @@ document.addEventListener('keydown', e => {
   if (!e.target.value.trim()) return;
   if (e.target.id === 'question') send(); else reply('text');
 });
+$('call').onclick = () => { if (shouting()) skip(); };
+document.addEventListener('visibilitychange', () => { if (document.hidden && hold !== null) release(); });  // left during the call
+document.addEventListener('keydown', e => {  // skips the call, unless the key belongs to what has the focus
+  if (!shouting() || !['Enter', ' ', 'Escape'].includes(e.key)) return;
+  if (e.key !== 'Escape' && e.target.id !== 'play' && e.target.closest?.('input,textarea,select,button,a,summary')) return;
+  e.preventDefault(); e.stopImmediatePropagation(); skip();
+}, true);
 $('find').oninput = () => { showing = PAGE; library(); };
 $('step').oninput = e => { stop(); go(+e.target.value, 'jump'); };
 $('pace').onchange = () => { if (playing) tick(); };

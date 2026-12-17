@@ -20,6 +20,10 @@ and `detective.failed`, true where its report was never made (P10-J).
 `last_round` is the most rounds this chat may have, from its own round_complete events: known from the
 end of round 1, None before it and in private rooms.
 
+`progress.cast` (P10-J) is how far the choosing of the four has got: {"state", "attempt", "written",
+"of", "writing"}. The last four are None where the reply was not read as it was written, and for a
+run from before it could be. A host_cast_progress event is not a step.
+
 A place is where words sit in what a figure said: {"field", "index", "start", "end"}, the field one
 of FIELDS, the index an item's place in a list or None, and code-point offsets into the text as
 sent.
@@ -49,6 +53,7 @@ FIGURE_STATES = ("not_arrived", "working", "done", "failed", "cancelled")
 ORACLE_OUTCOMES = ("waiting", "bridged", "cannot_bridge", "refused", "failed")
 EDITOR_STATES = ("waiting", "working", "answered", "invalid")
 PAUSE_ANSWERS = ("answered", "skipped", "accepted")
+CAST_STATES = ("searching", "assessing", "done")
 RETRY_KINDS = ("busy", "no_answer")  # what a seat waiting to try again met
 DIMENSIONS = ("value_conflict", "interpretive_ambiguity", "cross_domain_interaction",
               "challenge_value", "consequence_stakes")
@@ -75,7 +80,7 @@ FIELDS = ("position", "reasoning", "extrapolation", "insufficiency.looked_for",
           "insufficiency.not_found", "citations", "answer", "question", "challenges")
 CODES = frozenset(("running", *STATUS.values(), *FIGURE_STATES, *ORACLE_OUTCOMES, *EDITOR_STATES,
                    *PAUSE_ANSWERS, *DIMENSIONS, *STEP_KINDS, *FIELDS, *NOW, *RESEARCH_STAGES,
-                   *CALLERS, *RETRY_KINDS))
+                   *CALLERS, *RETRY_KINDS, *CAST_STATES))
 
 OPENING_TOOLS = ("open_passage", "open_context")
 SAID = ("contribution", "ring_turn")
@@ -271,9 +276,16 @@ def _now(events, status, pauses) -> str | None:
             return "researching"
         if e["type"] == "host_decision_record" and not e["payload"].get("cast"):
             continue  # the run ends at the Host: nobody is on their way
+        if _stands(e):
+            return "casting"  # the libraries are searched next, and say so only when it is over
         if e["type"] in NOW_MARKS:
             return NOW_MARKS[e["type"]]
     return "triage"  # the first thing every run does
+
+
+def _stands(e) -> bool:
+    """The score the route is taken from: not a first one, which the Researcher's work will follow."""
+    return e["type"] == "host_scoring" and e["payload"].get("score_status") != "provisional"
 
 
 def _retrying(events, status) -> list[dict[str, Any]] | None:
@@ -310,7 +322,32 @@ def _progress(events) -> dict[str, Any]:
             "research_needed": None if outcome is None else outcome == "proceed" and any(
                 g.get("kind") == "needs_research" for g in triage.get("factual_gaps") or []),
             "governing_total": (_last(since, "host_scoring") or {}).get("governing_total"),
-            "research": _research(events, start)}
+            "research": _research(events, start), "cast": _choosing(since)}
+
+
+def _choosing(since) -> dict[str, Any] | None:
+    """The choosing of the four, from the score that stands to host_cast. A request sent again starts
+    a new reply, so what the lost one had written counts for nothing."""
+    begun = next((i for i, e in enumerate(since) if _stands(e)), None)
+    if begun is None:
+        return None
+    out = {"state": "searching", "attempt": None, "written": None, "of": None, "writing": None}
+    for e in since[begun:]:
+        kind, p = e["type"], e["payload"]
+        if kind == "cast_corpus_search":
+            out["state"] = "assessing"
+        elif kind == "host_cast_bound":
+            out["state"] = "assessing"
+            if p.get("streamed"):
+                out.update(attempt=1, written=0, of=len(p.get("figure_id_enum") or []))
+        elif kind == "host_cast_progress":
+            out.update({k: p.get(k) for k in ("attempt", "written", "of", "writing")})
+        elif (kind == "round_trip_retry" and e["role"] == "host" and out["state"] == "assessing"
+                and out["attempt"] is not None):
+            out.update(attempt=p["attempt"] + 1, written=0, writing=None)
+        elif kind == "host_cast":
+            out["state"] = "done"
+    return out
 
 
 def _research(events, start) -> dict[str, Any] | None:

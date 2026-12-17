@@ -45,6 +45,17 @@ usage; #13/14 the Oracle fails; #15/16 the Host; #17 the Researcher; #19/20 the 
     20 Retry-After 1, 30 and 600 against the first step: 5, 30 and 60 s; unreadable ones: the step
     21 an offline probe that passes leaves traces/ as it was; a failing one keeps its folder and
        prints it; every probe that makes runs goes through scripts.offline_traces
+
+P10-J: one model call read as it is written, through the real SDK over a local transport
+    22 without on_text: the request, the result and the events are as ever, and nothing is streamed;
+       with it: the same request and `stream`, and the same result, events and raw/ body
+    23 the final response is the result, not the text gathered on the way; a difference is an event
+    24 the role's time limit covers the whole reply, though every gap is short: a timeout, one retry
+    25 a dropped connection, no final response, an error event of either shape, an event that cannot be
+       read: one retry, the next attempt number; twice: failed. An HTTP error first: as ever
+    26 response.failed and response.incomplete: as the same body unstreamed; with no usage, failed,
+       final, and no cost
+    27 on_text raises: one event, not called again, not on the retry either, and the call goes on
 """
 
 import argparse
@@ -67,6 +78,7 @@ import openai
 import choir.deliberation as deliberation
 import choir.figure_turn as figure_turn
 import core.config as config
+from core.failure import _call_class
 import core.llm as llm
 from core.trace import RunTrace
 from epistemic import horizon
@@ -76,7 +88,7 @@ from research.search import ReplaySearch
 from retrieval import hybrid
 import scripts.choir_probe as probe
 import scripts.ring_run_probe as rrp
-from scripts import finally_guard, offline_traces
+from scripts import fake_stream as fs, finally_guard, offline_traces
 from scripts.offline_traces import run_folder
 from scripts.run_deliberation import fault_configure, parse_role_timeouts
 
@@ -1414,6 +1426,177 @@ ROWS = [
 ]
 
 
+# ---------------------------------------------------------------- P10-J: a reply read as it is written
+
+TEXT = '{"a": "one two three"}'
+PIECES = [fs.delta(TEXT[i:i + 4]) for i in range(0, len(TEXT), 4)]
+WHOLE = fs.Answer([*PIECES, fs.final(fs.response(TEXT))])
+UNSTEADY = ("started_at", "latency_s", "raw_file")
+
+
+async def one_call(serve, on_text=None, timeout=None):
+    """One model call through the real SDK. (result or error, its events, the requests sent, its trace)"""
+    trace, kept = RunTrace(), llm._client
+    if timeout:
+        trace.set_role_timeout("host", timeout)
+    async with fs.sdk_client(serve) as (client, sent):
+        llm._client = client
+        try:
+            got = await llm.call_model(role="host", instructions="i", tools=[], handlers={}, trace=trace,
+                                       input_items=[{"role": "user", "content": "q"}], max_round_trips=1,
+                                       text_format={"type": "json_schema", "name": "probe", "schema": {}},
+                                       **({"on_text": on_text} if on_text else {}))
+        except Exception as error:
+            got = error
+        finally:
+            llm._client = kept
+            trace.finish("complete")
+    events = [json.loads(x) for x in (trace.dir / "events.jsonl").read_text().splitlines()]
+    return got, events, sent, trace
+
+
+def told(events):
+    return [(e["type"], {k: v for k, v in e["payload"].items() if k not in UNSTEADY}) for e in events]
+
+
+def raw_of(events, trace):
+    name = next(e["payload"]["raw_file"] for e in events if e["type"] == "round_trip")
+    return json.loads((trace.dir / "raw" / name).read_text())
+
+
+def whole(body):
+    return fs.Answer([json.dumps(body).encode()], content_type="application/json")
+
+
+async def case_22():
+    misses, heard, body = [], [], fs.response(TEXT)
+    got, events, sent, trace = await one_call(lambda n, r: whole(body))
+    request = {"model": config.role_config("host").model, "instructions": "i", "tools": [],
+               "input": [{"role": "user", "content": "q"}],
+               "reasoning": {"effort": config.role_config("host").reasoning_effort},
+               "text": {"format": {"type": "json_schema", "name": "probe", "schema": {}}}}
+    check(sent == [request], f"without on_text it sent {sent}", misses)
+    check([e["type"] for e in events] == ["round_trip"], f"events {told(events)}", misses)
+    check(raw_of(events, trace) == {"request": request, "response": body}, "its raw file", misses)
+    got2, events2, sent2, trace2 = await one_call(lambda n, r: WHOLE, lambda t, a: heard.append((t, a)))
+    check(sent2 == [{**request, "stream": True}], f"with it: {sent2}", misses)
+    check(got2 == got and got.text == TEXT and got.cost_usd > 0, f"results {got} {got2}", misses)
+    check(told(events2) == told(events), f"events {told(events2)}", misses)
+    check(raw_of(events2, trace2) == {"request": {**request, "stream": True}, "response": body},
+          "raw/ is not the request and the response as sent", misses)
+    check(heard == [(TEXT[:n + 4], 1) for n in range(0, len(TEXT), 4)], f"heard {heard}", misses)
+    check(trace2.spent_usd == trace.spent_usd > 0, "the spend", misses)
+    return "", misses
+
+
+async def case_23():
+    misses = []
+    other = fs.Answer([fs.delta("something "), fs.delta("else"), fs.final(fs.response(TEXT))])
+    got, events, _, trace = await one_call(lambda n, r: other, lambda t, a: None)
+    check(getattr(got, "text", None) == TEXT and got.message_texts == [TEXT], f"the result is {got}", misses)
+    check([e["type"] for e in events] == ["round_trip", "stream_text_differs"], f"{told(events)}", misses)
+    p = events[-1]["payload"]
+    check((p["gathered"]["chars"], p["final"]["chars"]) == (14, len(TEXT)), f"{p}", misses)
+    return "", misses
+
+
+async def case_24():
+    misses, heard = [], []
+    slow = [part for piece in PIECES for part in (0.06, piece)] + [fs.final(fs.response(TEXT))]
+    got, events, sent, _ = await one_call(lambda n, r: fs.Answer(slow) if n == 1 else WHOLE,
+                                          lambda t, a: heard.append(a), timeout=0.2)
+    check([e["type"] for e in events] == ["round_trip_retry", "round_trip"], f"{told(events)}", misses)
+    p = events[0]["payload"]
+    check((p["error_class"], p["attempt"], p["of"]) == ("APITimeoutError", 1, 1), f"{p}", misses)
+    check(got.text == TEXT and set(heard) == {1, 2}, f"then {got}, heard {heard}", misses)
+    got, events, sent, _ = await one_call(lambda n, r: fs.Answer(slow), lambda t, a: None, timeout=0.2)
+    check(isinstance(got, llm.TransientExhausted) and len(sent) == 2, f"twice: {got!r}, {len(sent)}", misses)
+    return "", misses
+
+
+async def case_25():
+    import httpx2
+    misses = []
+    cut = PIECES[:3]
+    breaks = {"dropped": [*cut, httpx2.RemoteProtocolError("peer closed")], "no final response": cut,
+              "error": [*cut, {"type": "error", "code": "server_error", "message": "m", "param": None}],
+              "nested error": [*cut, {"type": "error", "error": {"code": "x", "message": "m"}}],
+              "unreadable": [*cut, b'event: x\ndata: {"type": "resp\n\n']}
+    for name, parts in breaks.items():
+        heard = []
+        got, events, sent, _ = await one_call(lambda n, r: fs.Answer(parts) if n == 1 else WHOLE,
+                                              lambda t, a: heard.append(a))
+        check(getattr(got, "text", None) == TEXT and len(sent) == 2 and sent[0] == sent[1],
+              f"{name}: {got!r}, {len(sent)} requests", misses)
+        check([e["type"] for e in events] == ["round_trip_retry", "round_trip"], f"{name}: {told(events)}", misses)
+        p = events[0]["payload"]
+        check((p["error_class"], p["attempt"], p["of"], p["wait_s"]) == (
+            "APIConnectionError", 1, 1, config.CALLS.retry_wait_s), f"{name}: {p}", misses)
+        check(heard == [1] * 3 + [2] * len(PIECES), f"{name}: attempts {heard}", misses)
+        got, events, sent, trace = await one_call(lambda n, r: fs.Answer(parts), lambda t, a: None)
+        check(isinstance(got, llm.TransientExhausted) and len(sent) == 2 and trace.spent_usd == 0
+              and events[-1]["type"] == "round_trip_failed" and events[-1]["payload"]["transient"],
+              f"{name}, twice: {got!r}, {told(events)}", misses)
+    busy = fs.Answer([b'{"error": {"message": "m"}}'], 503, "application/json")
+    for hear in (None, lambda t, a: None):
+        got, events, _, _ = await one_call(
+            lambda n, r: busy if n < 3 else WHOLE if hear else whole(fs.response(TEXT)), hear)
+        p = [e["payload"] for e in events if e["type"] == "round_trip_retry"]
+        check(got.text == TEXT and [(x["status"], x["attempt"], x["of"]) for x in p] == [(503, 1, 3), (503, 2, 3)],
+              f"503, {'streamed' if hear else 'not'}: {p}", misses)
+        refused = fs.Answer([b'{"error": {"message": "m"}}'], 400, "application/json")
+        got, events, sent, _ = await one_call(lambda n, r: refused, hear)
+        check(isinstance(got, openai.BadRequestError) and len(sent) == 1
+              and events[-1]["payload"]["transient"] is False, f"400: {got!r}", misses)
+    return "", misses
+
+
+async def case_26():
+    misses = []
+    for status in ("failed", "incomplete"):
+        for text in ("", TEXT[:9]):
+            body = fs.response(text, status)
+            plain = await one_call(lambda n, r: whole(body))
+            got = await one_call(lambda n, r: fs.Answer([*([fs.delta(text)] if text else []), fs.final(
+                body, f"response.{status}")]), lambda t, a: None)
+            check(got[0] == plain[0] and told(got[1]) == told(plain[1]) and got[0].cost_usd > 0,
+                  f"{status}: {got[0]} {told(got[1])}, unstreamed {plain[0]}", misses)
+        for kind, body in ((f"response.{status}", fs.response("", status, None, error={
+                "code": "server_error", "message": "m"})), ("response.completed", fs.response(TEXT, usage=None))):
+            got, events, sent, trace = await one_call(lambda n, r: fs.Answer([fs.final(body, kind)]), lambda t, a: None)
+            p = events[-1]["payload"]
+            check(isinstance(got, llm.NoUsage) and len(sent) == 1 and trace.spent_usd == 0
+                  and [e["type"] for e in events] == ["round_trip_failed"] and p["transient"] is False,
+                  f"{kind}, no usage: {got!r} {told(events)}", misses)
+            check(_call_class(got) == "non_transient", f"{kind}: its class", misses)
+    return "", misses
+
+
+async def case_27():
+    misses, calls = [], []
+    for wrong in (ValueError("probe"), RuntimeError("probe"), TimeoutError("probe")):
+        def always(text, attempt):
+            raise wrong
+        got, events, sent, _ = await one_call(lambda n, r: WHOLE, always)
+        check(getattr(got, "text", None) == TEXT and len(sent) == 1
+              and [e["type"] for e in events] == ["on_text_failed", "round_trip"],
+              f"{wrong!r}: {got!r}, {len(sent)} requests, {told(events)}", misses)
+
+    def on_text(text, attempt):
+        calls.append(attempt)
+        if len(calls) == 2:
+            raise ValueError("probe")
+    cut = fs.Answer(PIECES[:3])
+    got, events, _, _ = await one_call(lambda n, r: cut if n == 1 else WHOLE, on_text)
+    check(getattr(got, "text", None) == TEXT, f"the call: {got!r}", misses)
+    check([e["type"] for e in events] == ["on_text_failed", "round_trip_retry", "round_trip"],
+          f"{told(events)}", misses)
+    check(calls == [1, 1], f"called {calls}", misses)
+    check(events[0]["payload"] == {"trip": 1, "attempt": 1, "error": "ValueError('probe')"},
+          f"{events[0]['payload']}", misses)
+    return "", misses
+
+
 CASES = [("1  clean hub: complete, no failure", case_1),
          ("2  degraded hub: degraded_classes", case_2),
          ("3  degraded ring: ring_turn_invalid", case_3),
@@ -1434,7 +1617,13 @@ CASES = [("1  clean hub: complete, no failure", case_1),
          ("18 each error by its kind; never a fifth request", case_18),
          ("19 the cap reached while waiting to retry", case_19),
          ("20 Retry-After against the first step", case_20),
-         ("21 traces/ is left as it was", case_21)]
+         ("21 traces/ is left as it was", case_21),
+         ("22 streamed only when asked, and otherwise the same", case_22),
+         ("23 the final response is the only result", case_23),
+         ("24 the time limit covers the whole reply", case_24),
+         ("25 a broken stream is a connection error", case_25),
+         ("26 a response that failed or is incomplete", case_26),
+         ("27 on_text cannot harm the call", case_27)]
 
 
 async def offline() -> int:

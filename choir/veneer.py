@@ -1,6 +1,7 @@
 """The scripted veneer (Phase 10b; Decisions K23): the short lines around the model's words.
 
-    script(view) -> dict     pure and deterministic; reads choir.view.build_view's output only
+    script(view) -> dict     pure and deterministic; reads choir.view.build_view's output, and
+                             the roster for a full name
 
 The one place that holds written lines. Display only: no model's input ever carries one. A line
 says only what a field says and never reads the prose. Among a field's variants the event's seq
@@ -12,8 +13,8 @@ A line is {"voice": "figure" | "narrator", "parts": [{"text"} | {"figure_id", "n
 fields give no line, it is None and the page shows its plain label.
 
 An arrival (P10-J) is two things: the narrator's line, `arrives`, always; and under it `greets`, the
-figure's greeting: its own printed words where phrases.json has them, else a line of GREETINGS, which
-is a figure's line with a `gloss` (a few words of English, or None), else None.
+figure's greeting: its own printed words where phrases.json has them, else a line of GREETINGS, else
+None. Only the first carries `own`.
 
 The last words, the line before them and "rest their cases" wait for the last round, which is the run's
 own (view["last_round"]), never today's.
@@ -35,6 +36,10 @@ SHORT = {"marcus_aurelius": "Marcus", "sun_tzu": "Sun Tzu", "saint_paul": "Paul"
 
 # figure → kind → {printed, shown, passage_id, source}. Lower case: these are not lines we wrote.
 phrases = json.loads(Path(__file__).with_name("phrases.json").read_text(encoding="utf-8"))["figures"]
+
+# figure id → full name, for the one line about a figure who is in no cast yet
+FULL = {f["figure_id"]: f["name"] for f in json.loads((Path(__file__).resolve().parent.parent / "host"
+                                                       / "roster.json").read_text(encoding="utf-8"))["figures"]}
 
 # ---- The figure's voice. {to} is the addressee's short name.
 RELATIONS = {
@@ -69,19 +74,19 @@ MORE = ("I have something to add.", "I bring something new.")
 CHALLENGE_STANDS = "My challenge stands."
 LAST = ("That is my final position on the matter.", "There I rest my case.",
         "That is where I stand.")
-# figure id → {"text", "gloss"}: a greeting for a figure with no printed one, in its voice; gloss None or
-# a few words of English. Approved by the owner, line by line (P10-J).
-GREETINGS: dict[str, dict[str, str | None]] = {
-    "aristotle": {"text": "Χαίρετε.", "gloss": "Greetings, in Greek"},
-    "sun_tzu": {"text": "諸君。", "gloss": "Gentlemen, in Chinese"},
-    "niccolo_machiavelli": {"text": "Buongiorno. I come in peace.", "gloss": None},
-    "rene_descartes": {"text": "Bonjour. I think.", "gloss": None},
-    "thomas_hobbes": {"text": "Good morrow. I shall be brief.", "gloss": None},
-    "john_locke": {"text": "Good day. I come with no preconceptions.", "gloss": None},
-    "adam_smith": {"text": "Guid day tae ye.", "gloss": "Good day to you, in Scots"},
-    "immanuel_kant": {"text": "Guten Tag. I am punctual, as ever.", "gloss": None},
-    "karl_marx": {"text": "Guten Tag, comrades.", "gloss": None},
-    "charles_darwin": {"text": "How do you do? I came by slow degrees.", "gloss": None},
+# figure id → a greeting for a figure with no printed one, in its voice. Approved by the owner, line by
+# line (P10-J).
+GREETINGS = {
+    "aristotle": "Χαίρετε.",
+    "sun_tzu": "諸君。",
+    "niccolo_machiavelli": "Buongiorno. I come in peace.",
+    "rene_descartes": "Bonjour. I think.",
+    "thomas_hobbes": "Good morrow. I shall be brief.",
+    "john_locke": "Good day. I come with no preconceptions.",
+    "adam_smith": "Guid day tae ye.",
+    "immanuel_kant": "Guten Tag. I am punctual, as ever.",
+    "karl_marx": "Guten Tag, comrades.",
+    "charles_darwin": "How do you do? I came by slow degrees.",
 }
 
 # ---- The narrator's voice.
@@ -112,6 +117,10 @@ NOW = {
     "gathering": "The four are on their way.",
     "detecting": "The Detective goes over every turn.",
 }
+# While the Host chooses and its reply is read as it is written (P10-J); until then, NOW's line.
+READS = "The Host reads what came back."
+CONSIDERS = "The Host is considering {name}."  # the full name: nobody is in the room yet
+NAMES_FOUR = "The Host names its four."
 ASKS_ORACLE = "{name} turns to the Oracle."  # while a request waits; the latest, if several do
 
 _SLOT = re.compile(r"(\{\w+\})")
@@ -133,7 +142,7 @@ def script(view: dict[str, Any]) -> dict[str, Any]:
         "failures": [_narrator(FAILED, name=[_person(people, t["figure_id"])])
                      for t in view["turns"] if t["state"] == "failed"],
         "editor": None if view["editor"]["state"] == "waiting" else _narrator(EDITOR),
-        "now": _narrator(NOW[view["now"]]) if view["now"] in NOW else None,
+        "now": _now(view),
         "asks": _asks(view["turns"], people)}
 
 
@@ -142,9 +151,21 @@ def _arrival(member, people, own: "_Own") -> dict[str, Any]:
     if member["state"] == "not_arrived":
         return {"arrives": None, "greets": None}
     ours = GREETINGS.get(figure_id)
-    greeting = {"voice": "figure", "parts": [{"text": ours["text"]}], "gloss": ours["gloss"]} if ours else None
+    greeting = _line("figure", ours) if ours else None
     return {"arrives": _narrator(ARRIVES, name=[_person(people, figure_id)]),
             "greets": own.line(figure_id, "arrives") or greeting}
+
+
+def _now(view) -> dict[str, Any] | None:
+    if view["now"] not in NOW:
+        return None
+    choosing = view["progress"]["cast"] if view["now"] == "casting" else None
+    if choosing is None or choosing["written"] is None:  # still searching, or the reply is read whole
+        return _narrator(NOW[view["now"]])
+    if choosing["writing"]:
+        return _narrator(CONSIDERS, name=[{
+            "figure_id": choosing["writing"], "name": FULL.get(choosing["writing"], choosing["writing"])}])
+    return _narrator(NAMES_FOUR if choosing["written"] else READS)
 
 
 def _asks(turns, people) -> dict[str, Any] | None:

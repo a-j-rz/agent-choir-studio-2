@@ -32,6 +32,7 @@ The three-round limit (P10-J):
 
     17  round_complete states the limit, and no request of any seat is different for it
     18  no scripted greeting is in any request, though a figure that has one is in the cast
+    19  the Host's progress events are in no request: left out, or marked, every seat is sent the same
 """
 
 import argparse
@@ -728,10 +729,17 @@ def steady(request) -> str:
     return re.sub(r'(events_sha256\\": \\")[0-9a-f]{64}', r"\1SHA", text)
 
 
+def unstreamed(request) -> dict:
+    """P10-J: call 3 asks for its reply as it is written. That one field, and only there."""
+    return {k: v for k, v in request.items() if k != "stream"} if (
+        name_of(request) == "host_cast" and request.get("stream") is True) else request
+
+
 def put_back(request) -> dict:
     """A request with what P10-I changed on purpose undone: the model of a turn after round 1; the
     Detective's prompt, its format and the declarations in its input; and the Editor's sentence that P10-J
     changed. Anything else is left to show."""
+    request = unstreamed(request)
     if name_of(request) == "editor_ring_output":
         return {**request, "instructions": request["instructions"].replace(
             "over up to two\nfurther rounds", "over up to three\nfurther rounds")}
@@ -742,6 +750,8 @@ def put_back(request) -> dict:
         doc = json.loads(request["input"][0]["content"])
         for turn in doc["turns"]:
             turn.pop("declarations", None)
+        # P10-J: the number of the last event it read counts the Host's progress events too.
+        doc["provenance"]["upto_seq"] -= len(probe.MACHINE_FOUR) + 1
         return {**request, "instructions": dm.PROMPT.read_text(encoding="utf-8"),
                 "text": {"format": json.loads(json.dumps(dm.DETECTIVE_FORMAT))},
                 "input": [{"role": "user", "content": detail_test.serialise(doc).decode()}]}
@@ -771,8 +781,8 @@ def four_rounds():
 
 
 async def case_10(m):
-    changed = {"hub_and_spoke": {"detective_output"}, "token_ring": {"detective_output", "ring_turn",
-                                                                       "editor_ring_output"}}
+    changed = {"hub_and_spoke": {"detective_output", "host_cast"},
+               "token_ring": {"detective_output", "ring_turn", "editor_ring_output", "host_cast"}}
     for topology, was in AT_HEAD.items():
         REQUESTS.clear()
         with four_rounds():
@@ -1131,9 +1141,41 @@ async def case_18(m):
         sent = json.dumps(requests, ensure_ascii=False)
         check(probe.QUESTION in sent, f"{topology}: these are not the run's requests", m)
         for fid, line in GREETINGS.items():
-            check(line["text"] not in sent, f"{topology}: {fid}'s greeting is in a request", m)
+            check(line not in sent, f"{topology}: {fid}'s greeting is in a request", m)
         script = load_view(folder)["script"]["cast"]
         check(any(c["greets"] and "own" not in c["greets"] for c in script.values()), f"{topology}: none shown", m)
+
+
+async def case_19(m):
+    """The same run with the progress events left out, and with a mark in each: every seat is sent the same."""
+    real, sent = RunTrace.emit, {}
+
+    def emitting(mark):
+        def emit(self, type, role, payload=None, **more):
+            if type == "host_cast_progress":
+                if mark is None:
+                    return None
+                payload = {**payload, "writing": mark}
+            return real(self, type, role, payload, **more)
+        return emit
+    for topology in ("hub_and_spoke", "token_ring"):
+        for name, mark in (("left out", None), ("marked", "zqx-progress-mark")):
+            REQUESTS.clear()
+            RunTrace.emit = emitting(mark)
+            try:
+                folder = await deliberate(topology)
+            finally:
+                RunTrace.emit = real
+            sent[name] = hashes({**r, "input": [{**i, "content": re.sub(r'("upto_seq": )\d+', r"\1N", i["content"])}
+                                                for i in r["input"]]} if name_of(r) == "detective_output" else r
+                                for r in REQUESTS)  # the number of the last event read: more events, a higher one
+            held = sum(e["type"] == "host_cast_progress" for e in detail_test.events_of(folder))
+            check(held == (0 if mark is None else len(probe.MACHINE_FOUR) + 1), f"{topology}, {name}: {held} events", m)
+            text = json.dumps(REQUESTS)
+            check("host_cast_progress" not in text and "zqx-progress-mark" not in text,
+                  f"{topology}: a progress event is in a request", m)
+        check(sent["left out"] == sent["marked"] and {"host_cast", "contribution", "detective_output"}
+              <= set(sent["marked"]), f"{topology}: other requests, or too few seats: {set(sent['marked'])}", m)
 
 
 REAL_KEY = contest_test.load_key
@@ -1154,7 +1196,8 @@ CASES = [("1 a rebuilt view is the saved one", case_1),
          ("15 synthesis and debate beside the ratio", case_15),
          ("16 the cap", case_16),
          ("17 the limit is in the trace and in no request", case_17),
-         ("18 no scripted greeting is in a request", case_18)]
+         ("18 no scripted greeting is in a request", case_18),
+         ("19 no model hears of the Host's progress", case_19)]
 
 
 async def offline() -> int:
