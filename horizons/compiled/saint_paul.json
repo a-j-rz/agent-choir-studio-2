@@ -20833,7 +20833,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -23641,5 +23642,5 @@
   ],
   "oracle_epoch": "An educated person of the eastern Roman Empire in the mid-first century CE.",
   "schema_version": "3",
-  "sources_sha256": "690ec3e00f7d419dbb8f39944f888ff6b4b5e5283b5fe6a7a5b70bad175e45ef"
+  "sources_sha256": "ce1b3139a6d6c4ed47440f96cf2065608d0a7003e2d10acc6eff158d7dc15d74"
 }

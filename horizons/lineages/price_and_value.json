@@ -65,7 +65,8 @@
       ],
       "prerequisites": [],
       "terms": [
-        "price"
+        "price",
+        "value"
       ],
       "markers": [],
       "hazards": [

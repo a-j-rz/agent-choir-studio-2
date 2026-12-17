@@ -1,5 +1,6 @@
 """The run report (6f.4): one self-contained HTML file rendered from one run folder, with no model
-call. The facts and rules are choir.scorecard's; this module only draws them.
+call. The facts and rules are choir.scorecard's and the words are choir.findings'; this module only
+draws them: what to look at first, three rings, then one list of measures, each opening in place.
 
     python -m scripts.run_report traces/<run_id> [--detective FILE] [--convergence FILE]
                                                  [--model-pass FILE] [--out FILE]
@@ -20,7 +21,6 @@ and aborted ones marked.
 """
 
 import argparse
-from collections import Counter
 from html import escape
 import json
 import math
@@ -28,99 +28,95 @@ from pathlib import Path
 import re
 import sys
 
-from choir.scorecard import BESIDE, COLOURS, COST_AMBER_MAX, COST_GREEN_MAX, COST_SCALE, RULES_VERSION, \
-    InputMismatch, build_scorecard
-from choir.veneer import short
+from choir.findings import findings
+from choir.scorecard import COLOURS, COST_AMBER_MAX, COST_GREEN_MAX, COST_SCALE, InputMismatch, \
+    build_scorecard
 from core.trace import TRACES_DIR
 
-DEFAULT_VIEW = "rings"
 RADII = {"outer": 86, "middle": 68, "inner": 50}
 STROKE = 13
 HEX = {"green": ("#2e7d32", "#66bb6a"), "amber": ("#b26a00", "#f2a93b"),
        "red": ("#c62828", "#ef5350"), "grey": ("#7b818a", "#b9bec6")}
 
 CSS = """
-:root{--ink:#1d2430;--muted:#5f6773;--line:#e3e6ea;--bg:#f4f5f7;--card:#fff;
---green:#2e7d32;--amber:#b26a00;--red:#c62828;--grey:#7b818a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,
-"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 48px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191313);--ink:light-dark(#241618,#f1e9e8);
+--muted:light-dark(#6b5759,#b9a6a6);--tint:light-dark(#f7f0ee,#261c1c);--line:light-dark(#e2d4d1,#43312f);
+--care:light-dark(#fdf1dc,#38270d);--green:light-dark(#2e7d32,#66bb6a);
+--amber:light-dark(#9a5a00,#f2a93b);--red:light-dark(#c62828,#ff8a80);--grey:light-dark(#6b7079,#b9bec6);
+--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;
+overflow-wrap:anywhere}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid light-dark(#855600,#e5b454);outline-offset:2px}
+[hidden]{display:none!important}
+h1{font:500 29px/1.15 var(--serif);margin:0}h2,h3,h4{margin:0}
 .meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px}
-.q{font-size:28px;line-height:1.3;margin:14px 0 4px;font-weight:600}
+.q{font-size:26px;line-height:1.3;margin:14px 0 4px;font-weight:600}
 .q .lead,.a .lead{color:var(--grey);font-weight:600;margin-right:8px}
 .asked{color:var(--muted);font-style:italic;margin:0 0 22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:13px;
-color:var(--muted);margin-bottom:14px}
-.legend .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;
-vertical-align:-1px}
-.toggle{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:8px;
-overflow:hidden}
-.toggle button{border:0;background:#fff;padding:5px 12px;font:inherit;color:var(--muted);
-cursor:pointer}
-.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.clusters{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.cluster h2{font-size:16px;margin:0}.cluster .sub{color:var(--muted);font-size:13px;margin:0 0 8px}
-.ring svg{width:100%;max-width:240px;display:block;margin:0 auto}
-.track{fill:none;stroke:#eef0f3}.zone{fill:none;opacity:.16}
+.answer{margin:22px 0 36px}.answer h2{font-size:16px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.a{white-space:pre-wrap;margin:0}
+.chip{font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:2px 10px;
+color:var(--muted);background:none}
+.small,.sub{font-size:14px;color:var(--muted)}
+.look{display:grid;gap:4px;width:100%;text-align:left;border:0;border-radius:12px;padding:18px 20px;
+margin-top:14px;background:var(--care)}
+.look i{font-style:normal;font-weight:600;font-size:14px;color:var(--amber)}
+.look b{font:500 21px/1.25 var(--serif)}.look span{font-size:14px}
+.know{list-style:none;padding:0;margin:16px 0 0}.know li{padding:5px 0}
+.top>p{margin:8px 0 0}
+.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.ring{margin:0;text-align:center}.ring figcaption{font:500 20px var(--serif)}
+.ring svg{width:100%;max-width:230px}
+.track{fill:none;stroke:light-dark(#eef0f3,#33282a)}.zone{fill:none;opacity:.16}
 .arc{fill:none;stroke-linecap:round;stroke-dasharray:var(--c);stroke-dashoffset:var(--o);
 transition:stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1)}
 .pre .arc{stroke-dashoffset:var(--c)}
 @media (prefers-reduced-motion:reduce){.arc{transition:none}}
-.centre1{font-size:14px;font-weight:600;fill:var(--ink)}.centre2{font-size:9.5px;fill:var(--muted)}
+.centre1{font-size:15px;font-weight:600;fill:var(--ink)}.centre2{font-size:9.5px;fill:var(--muted)}
 .tick{stroke:var(--ink);stroke-width:2}
-.key{display:flex;width:100%;gap:8px;align-items:baseline;border:0;border-top:1px solid
-var(--line);background:none;padding:7px 2px;font:inherit;font-size:13px;text-align:left;
-cursor:pointer;color:var(--ink)}
-.key:hover,.tile:hover,.strip:hover{background:#f8f9fb}
-.key[aria-pressed="true"],.tile[aria-pressed="true"],.strip[aria-pressed="true"]{background:#eef2f8}
-.key .pos{color:var(--muted);font-size:11px;letter-spacing:.04em;min-width:52px}
-.key .val{color:var(--muted)}.key .st{margin-left:auto;font-weight:600;white-space:nowrap}
-.fills{color:var(--muted);font-size:12px;margin:6px 2px 0}
-.st-green{color:var(--green)}.st-amber{color:var(--amber)}.st-red{color:var(--red)}
-.st-grey{color:var(--grey)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tile{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid
-var(--line);border-top:4px solid var(--grey);border-radius:10px;padding:10px 12px;margin:0 0 10px;
-cursor:pointer;color:var(--ink)}
-.tile.c-green{border-top-color:var(--green)}.tile.c-amber{border-top-color:var(--amber)}
-.tile.c-red{border-top-color:var(--red)}
-.tile .head{display:flex;font-size:13px}.tile .head .st{margin-left:auto;font-weight:600}
-.tile .big{font-size:22px;font-weight:600;margin:4px 0}.tile .rule{color:var(--muted);font-size:12px}
-.strip{display:flex;gap:12px;align-items:baseline;width:100%;margin-top:16px;border:1px solid
-var(--line);border-radius:10px;background:#fff;padding:10px 14px;font:inherit;text-align:left;
-cursor:pointer;color:var(--ink)}
-.strip .st{margin-left:auto;font-weight:600}
-[hidden]{display:none!important}
-.panel{margin-top:16px}
-.panel h3{margin:0;font-size:18px}.panel .pv{font-size:15px;margin:2px 0 8px}
-.panel .note{color:var(--muted);margin:6px 0}
-.panel table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-.panel th,.panel td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;
-vertical-align:top}
-.panel th{color:var(--muted);font-weight:600}
-.panel tr.after td{background:#fafbfc}
-.close{float:right;border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;
-font:inherit;cursor:pointer}
-.answer{margin:22px 0 32px}
-.answer h2{font-size:16px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
-.chip{font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;
-padding:2px 10px;color:var(--muted)}
-.a{font-size:16px;white-space:pre-wrap;margin:0}
-footer{margin-top:26px;color:var(--muted);font-size:12px}
-footer p{margin:6px 0}footer code{font-size:11px}
-.research{margin-top:18px;overflow-wrap:anywhere}.research h2{font-size:16px;margin:0 0 6px}
-.research h3{font-size:14px;margin:12px 0 4px}.research .line{margin:4px 0;font-size:14px}
-.research .meta2{color:var(--muted);font-size:12px}
-.research ul.given{margin:4px 0;padding-left:0;list-style:none}
-.research ul.given li{margin:4px 0;font-size:14px;line-height:1.45}
-.research .fid{font-weight:600;margin-right:4px}.research .gap{color:var(--muted)}
-.research .dispute{margin:2px 0 0 22px;font-size:13px;color:var(--muted)}
-.research .research-detail table{border-collapse:collapse;font-size:13px;margin:4px 0;width:100%}
-.research .research-detail th,.research .research-detail td{border-top:1px solid var(--line);
-padding:4px 6px;text-align:left;vertical-align:top;width:auto}
-.research details.rejected{font-size:13px;margin:4px 0}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:14px 0 0;font-size:13px;
+color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.grp{font:500 21px/1.3 var(--serif);margin:30px 0 8px}.grp .small{margin-left:8px;font-family:system-ui,sans-serif}
+.row{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 14px;width:100%;text-align:left;
+background:none;border:0;border-top:1px solid var(--line);padding:11px 8px;min-height:46px}
+.row:hover,.row[aria-expanded=true]{background:var(--tint)}.row b{font-weight:600}
+.row em{font-style:normal;font-size:14px;font-weight:600;text-align:right}
+.row small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.st-green{color:var(--green)}.st-amber{color:var(--amber)}.st-red{color:var(--red)}.st-grey{color:var(--grey)}
+.panel{padding:20px 8px 26px}.panel p{margin:0}.panel p+p{margin-top:8px}
+.panel h3{font:500 25px/1.2 var(--serif);text-wrap:balance}
+.panel h4{font:600 14px system-ui,sans-serif;color:var(--muted);margin:18px 0 5px}
+.quote{font:500 20px/1.4 var(--serif)}
+.pass{background:var(--tint);border-radius:10px;padding:14px 16px;font:16px/1.55 var(--serif);
+max-height:230px;overflow:auto;white-space:pre-wrap}
+.src{font-size:14px;color:var(--muted);margin:6px 0 12px!important}
+.read{border-radius:10px;padding:14px 16px;margin-top:18px!important;background:var(--care)}
+.read.plain{background:var(--tint)}
+.sum{display:grid;gap:4px;margin:22px 0 0;padding:0;list-style:none}
+.sum li{display:grid;grid-template-columns:34px 1fr;align-items:baseline}.sum b{font:500 21px var(--serif)}
+.facts{padding:0;list-style:none;display:grid;gap:8px;margin:8px 0 0}
+.facts li{border:1px solid var(--line);border-radius:10px;padding:11px 14px}.facts .glance{background:var(--tint)}
+.panel details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.panel summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px}
+.item>summary{font:500 18px/1.35 var(--serif)}
+.full{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;margin-top:8px}
+.full td,.full th{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--line)}
+.full th:nth-child(1){width:44%}.full th:nth-child(2){width:22%}
+.full.wide th:nth-child(1){width:22%}.full.wide th:nth-child(2){width:30%}
+.under{display:block;font-size:13px;color:var(--muted)}
+.full .look-row td{background:var(--care);border-top:2px solid var(--amber);border-bottom:2px solid var(--amber)}
+.full .glance td{background:var(--tint)}
+.tag{display:block;font-size:13px;font-weight:600;color:var(--amber)}.glance .tag{color:var(--muted)}
+.line{font-size:14px;color:var(--muted);margin-top:12px!important}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row>span{grid-column:1/-1;grid-row:2}
+.rings{grid-template-columns:minmax(0,1fr)}
+.full thead{display:none}.full tr{display:block;border-top:1px solid var(--line);padding:8px 0}
+.full td{display:block;border:0!important;padding:3px 10px}.full td:empty{display:none}
+.full .look-row{border:2px solid var(--amber);border-radius:8px;background:var(--care)}}
 .boundary{margin:10px 0;padding:6px 10px;border-left:3px solid var(--line);font-size:14px}
 .record{margin-top:22px}.record>summary{cursor:pointer;font-weight:600;font-size:16px}
 .record h3{font-size:15px;margin:18px 0 6px}.record h4{font-size:14px;margin:12px 0 4px}
@@ -135,60 +131,28 @@ padding:4px 6px;text-align:left;vertical-align:top;width:auto}
 .record table{border-collapse:collapse;font-size:13px;margin:4px 0;width:100%}
 .record td,.record th{border-top:1px solid var(--line);padding:4px 6px;text-align:left;
 vertical-align:top}.record th{color:var(--muted);font-weight:600;width:170px}
-@media (max-width:860px){.clusters,.tiles{grid-template-columns:1fr}}
+@media(max-width:560px){.record th{width:34%}.record dl{grid-template-columns:minmax(0,1fr)}}
+footer{margin-top:26px;color:var(--muted);font-size:13px}
 """
 
-# The embedded report (Phase 10b): the deliberation view's colours and type over the report's own,
-# dark theme included. What each colour means does not change.
-EMBEDDED_CSS = """
-:root{color-scheme:light dark;--ink:light-dark(#241618,#f1e9e8);--muted:light-dark(#6b5759,#b9a6a6);
---line:light-dark(#e2d4d1,#43312f);--bg:light-dark(#fff,#191313);--card:light-dark(#fff,#191313);
---tint:light-dark(#f7f0ee,#261c1c);--wall:light-dark(#4a1520,#a86b74);
---green:light-dark(#2e7d32,#66bb6a);--amber:light-dark(#b26a00,#f2a93b);
---red:light-dark(#c62828,#ef5350);--grey:light-dark(#6b7079,#b9bec6)}
-body{font-family:system-ui,sans-serif;overflow-wrap:break-word}
-.wrap{padding:16px 20px 40px}
-.cluster h2,.panel h3,.research h2{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
-font-weight:500;font-size:20px}
-.tile,.strip,.close,.toggle button{background:var(--bg)}
-.toggle button,.close,.key,.tile,.strip{min-height:36px}
-.toggle button[aria-pressed="true"]{background:var(--wall);color:var(--bg)}
-.key:hover,.tile:hover,.strip:hover,.panel tr.after td{background:var(--tint)}
-.key[aria-pressed="true"],.tile[aria-pressed="true"],.strip[aria-pressed="true"]{
-background:var(--tint);box-shadow:inset 3px 0 var(--wall)}
-.track{stroke:light-dark(#eef0f3,#33282a)}
-:focus-visible{outline:3px solid light-dark(#855600,#e5b454);outline-offset:1px}
-@media (max-width:860px){.panel,.research{overflow-x:auto}}
-@media (max-width:500px){.wrap{padding:12px 10px 30px}.card{padding:12px}.strip{flex-wrap:wrap}}
-"""
 # Inside the page's sandboxed frame the keyboard is the frame's: Escape is passed on.
 EMBEDDED_SCRIPT = """
 addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('close-report','*');});
 """
-_LINK = re.compile(r'<a href="(https?:[^"]*)" rel="noopener">(.*?)</a>')
 
+# One row open at a time. A card opens its row and goes to it.
 SCRIPT = """
 (function(){
 var b=document.body;b.classList.add('pre');
 requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.remove('pre');});});
-var band=document.getElementById('band'),live=document.getElementById('live'),open=null;
-function view(v){band.setAttribute('data-view',v);
- document.getElementById('rings').hidden=(v!=='rings');document.getElementById('tiles').hidden=(v!=='tiles');
- [].forEach.call(document.querySelectorAll('.toggle button'),function(t){
-  t.setAttribute('aria-pressed',t.getAttribute('data-v')===v?'true':'false');});}
-[].forEach.call(document.querySelectorAll('.toggle button'),function(t){
- t.addEventListener('click',function(){view(t.getAttribute('data-v'));});});
-function show(m){
- [].forEach.call(document.querySelectorAll('.panel'),function(p){p.hidden=true;});
- [].forEach.call(document.querySelectorAll('[data-m]'),function(x){x.setAttribute('aria-pressed','false');});
- if(m===null||m===open){open=null;live.textContent='Breakdown closed';return;}
- open=m;var p=document.getElementById('panel-'+m);p.hidden=false;
- [].forEach.call(document.querySelectorAll('[data-m="'+m+'"]'),function(x){x.setAttribute('aria-pressed','true');});
- live.textContent='Breakdown open: '+p.getAttribute('data-title');}
-[].forEach.call(document.querySelectorAll('[data-m]'),function(x){
- x.addEventListener('click',function(){show(x.getAttribute('data-m'));});});
-[].forEach.call(document.querySelectorAll('.close'),function(x){
- x.addEventListener('click',function(){show(null);});});
+function open(key,on){[].forEach.call(document.querySelectorAll('.row'),function(r){
+ var yes=on&&r.getAttribute('data-row')===key;r.setAttribute('aria-expanded',yes?'true':'false');
+ document.getElementById('panel-'+r.getAttribute('data-row')).hidden=!yes;});}
+document.addEventListener('click',function(e){
+ var r=e.target.closest('.row'),c=e.target.closest('[data-open]');
+ if(r)open(r.getAttribute('data-row'),r.getAttribute('aria-expanded')!=='true');
+ if(c){var key=c.getAttribute('data-open'),to=document.getElementById('row-'+key);open(key,true);
+  to.focus({preventScroll:true});to.scrollIntoView({block:'start'});}});
 })();
 """
 
@@ -214,7 +178,8 @@ def defs() -> str:
             f"<defs>{grads}</defs></svg>")
 
 
-def ring_svg(cluster) -> str:
+def ring_svg(cluster, said: dict[str, str]) -> str:
+    """said: each measure's name and finding, for a reader who does not see the ring."""
     parts = []
     for m in cluster["measures"]:
         r = RADII[m["ring"]]
@@ -227,8 +192,9 @@ def ring_svg(cluster) -> str:
                     f'<circle class="zone" cx="100" cy="100" r="{r}" stroke-width="{STROKE}" '
                     f'stroke="{HEX[name][0]}" stroke-dasharray="{_f((b - a) * c)} {_f(c)}" '
                     f'stroke-dashoffset="{_f(-a * c)}" transform="rotate(-90 100 100)"/>')
-        if m["share"]:
-            offset = c * (1 - m["share"])
+        share = m.get("stood_share", m["share"])  # steering: the score that stood, not the provisional one
+        if share:
+            offset = c * (1 - share)
             parts.append(
                 f'<circle class="arc" cx="100" cy="100" r="{r}" stroke-width="{STROKE}" '
                 f'stroke="url(#g-{colour(m)})" style="--c:{_f(c)};--o:{_f(offset)}" '
@@ -240,53 +206,132 @@ def ring_svg(cluster) -> str:
             parts.append(f'<line class="tick" x1="{_f(x1)}" y1="{_f(y1)}" x2="{_f(x2)}" '
                          f'y2="{_f(y2)}"/>')
     one, two = (cluster["centre"] + ["", ""])[:2]
-    label = "; ".join(f"{m['label']}: {m['display']}, {m['status_word']}"
-                      for m in cluster["measures"])
+    label = " ".join(said[m["key"]] for m in cluster["measures"])
     return (f'<svg viewBox="0 0 200 200" role="img" aria-label="{e(label)}">{"".join(parts)}'
-            f'<text class="centre1" x="100" y="100" text-anchor="middle">{e(one)}</text>'
-            f'<text class="centre2" x="100" y="114" text-anchor="middle">{e(two)}</text></svg>')
+            f'<text class="centre1" x="100" y="101" text-anchor="middle">{e(one)}</text>'
+            f'<text class="centre2" x="100" y="115" text-anchor="middle">{e(two)}</text></svg>')
 
 
-def key_row(m) -> str:
-    return (f'<button type="button" class="key" data-m="{e(m["key"])}" aria-pressed="false">'
-            f'<span class="pos">{e(m["ring"].upper())}</span><span>{e(m["label"])}</span>'
-            f'<span class="val">{e(m["display"])}</span>'
-            f'<span class="st st-{colour(m)}">{e(m["status_word"])}</span></button>')
+# ---------------------------------------------------------------- what choir.findings says, drawn
+
+TAGS = {"look": "Look at this", "glance": "Worth a glance"}
 
 
-def beside(m) -> str:
-    """What is counted beside a measure and never in it (ledger version 3's two classes)."""
-    return " · ".join(f"{BESIDE[k]} {n}" for k, n in (m.get("beside") or {}).items())
+def source(text, url, links: bool) -> str:
+    """Words that stand for a page: a link in the stand-alone file; in the view's frame, which may reach
+    no other host, the address on hover."""
+    if not re.match(r"https?://", url or ""):
+        return e(text)
+    return (f'<a href="{e(url)}" rel="noopener">{e(text)}</a>' if links
+            else f'<span title="{e(url)}">{e(text)}</span>')
 
 
-def tile(m) -> str:
-    return (f'<button type="button" class="tile c-{colour(m)}" data-m="{e(m["key"])}" '
-            f'aria-pressed="false"><span class="head"><span>{e(m["label"])}</span>'
-            f'<span class="st st-{colour(m)}">{e(m["status_word"])}</span></span>'
-            f'<span class="big" style="display:block">{e(m["display"])}</span>'
-            + (f'<span class="rule" style="display:block">Beside it: {e(beside(m))}</span>'
-               if beside(m) else "") +
-            f'<span class="rule" style="display:block">Rule v{RULES_VERSION}: {e(m["rule"])}'
-            f'</span></button>')
+def cell(x, links: bool) -> str:
+    if not isinstance(x, dict):
+        return e(x)
+    under = source(x["under"], x.get("url"), links) if x.get("under") else ""
+    return e(x["text"]) + (f'<span class="under">{under}</span>' if under else "")
 
 
-def panel(m) -> str:
-    b = m["breakdown"]
-    head = "".join(f"<th>{e(c)}</th>" for c in b["columns"])
-    body = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in row) + "</tr>"
-                   for row in b["rows"])
-    after = "".join('<tr class="after">' + "".join(f"<td>{e(c)}</td>" for c in row) + "</tr>"
-                    for row in b["after"])
-    table = (f"<table><thead><tr>{head}</tr></thead><tbody>{body}{after}</tbody></table>"
-             if (b["rows"] or b["after"]) else '<p class="note">No rows.</p>')
-    reason = f'<p class="note">Why: {e(m["reason"])}</p>' if m.get("reason") else ""
-    return (f'<section class="card panel" id="panel-{e(m["key"])}" data-title="{e(m["label"])}" '
-            f'hidden><button type="button" class="close">Close</button>'
-            f'<h3>{e(m["label"])}</h3><p class="pv">{e(m["display"])} · '
-            f'<span class="st-{colour(m)}">{e(m["status_word"])}</span></p>{reason}'
-            + (f'<p class="note">Beside it, never in it: {e(beside(m))}</p>' if beside(m) else "") +
-            f'<p class="note">{e(m["note"])}</p><p class="note">Rule v{RULES_VERSION}: '
-            f'{e(m["rule"])}</p>{table}</section>')
+def table_html(t, links: bool) -> str:
+    marked = sum(r["mark"] is not None for r in t["rows"])
+    body = ""
+    for r in t["rows"]:
+        cells = [cell(c, links) for c in (r["cells"] + ["", "", ""])[:3]]
+        if r["mark"]:
+            cells[2] = f'<b class="tag">{TAGS[r["mark"]]}</b>{e(r["note"])}'
+        body += (f'<tr{ {"look": " class=look-row", "glance": " class=glance"}.get(r["mark"], "")}>'
+                 + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+    return (f'<details><summary>{e(t["title"])}{f", {marked} marked" if marked else ""}</summary>'
+            f'<table class="full{" wide" if t["wide"] else ""}"><thead><tr>'
+            + "".join(f"<th>{e(h)}</th>" for h in t["heads"]) + f"</tr></thead><tbody>{body}</tbody></table>"
+            "</details>")
+
+
+def part_html(p, heading: bool = True) -> str:
+    head = f"<h4>{e(p['title'])}</h4>" if heading else ""
+    if p["kind"] == "passages":
+        return head + "".join(f'<div class="pass" tabindex="0">{e(x["text"])}</div>'
+                              f'<p class="src">{e(x["locator"])}</p>' for x in p["passages"])
+    shown = {"quote": '<p class="quote">“{}”</p>', "quotes": "<p>“{}”</p>"}.get(p["kind"], "<p>{}</p>")
+    return head + "".join(shown.format(e(x)) for x in p["lines"])
+
+
+def read_html(text, look: bool) -> str:
+    return (f'<p class="read{"" if look else " plain"}"><b>How to read it.</b> {e(text)}</p>' if text else "")
+
+
+def items_html(items) -> str:
+    """What needs a look. One stands open; of several the first is open and the rest fold."""
+    def body(i, folded):
+        return "".join(part_html(p, not folded or p["title"] != i["title"]) for p in i["parts"]) + \
+            read_html(i["read"], True)
+    if len(items) == 1:
+        return f'<div class="item">{body(items[0], False)}</div>'
+    return "".join(f'<details class="item"{" open" if n == 0 else ""}><summary>{e(i["title"])}</summary>'
+                   f"{body(i, True)}</details>" for n, i in enumerate(items))
+
+
+def facts_html(facts, links: bool) -> str:
+    return '<ul class="facts">' + "".join(
+        f'<li{" class=glance" if f["mark"] else ""}>{cell(f, links)}'
+        + (f'<span class="under">Disputed: {e(f["disputed"])}</span>' if f["disputed"] else "")
+        + (f'<b class="tag">{TAGS[f["mark"]]}</b>{e(f["note"])}' if f["mark"] else "") + "</li>"
+        for f in facts) + "</ul>"
+
+
+def panel_html(r, links: bool) -> str:
+    sections = "".join(
+        (f"<h4>{e(s['title'])}</h4>" if s["title"] else "")
+        + (facts_html(s["facts"], links) if "facts" in s else "".join(f"<p>{e(x)}</p>" for x in s["lines"]))
+        for s in r["sections"])
+    summary = "".join(f"<li><b>{e(n)}</b><span>{e(words)}</span></li>" for n, words in r["summary"])
+    return (f"<h3>{e(r['headline'])}</h3>{items_html(r['items']) if r['items'] else ''}{sections}"
+            f"{read_html(r['read'], False)}"
+            + (f'<ul class="sum">{summary}</ul>' if summary else "")
+            + "".join(table_html(t, links) for t in r["tables"])
+            + (f'<p class="line">{e(r["line"])}</p>' if r["line"] else "")
+            + (f'<details><summary>How this is measured</summary><p class="small">{e(r["how"])}</p></details>'
+               if r["how"] else ""))
+
+
+def row_html(r, links: bool) -> str:
+    key = e(r["key"])
+    marked = f"<small>{r['marked']} marked</small>" if r["marked"] else ""
+    return (f'<button type="button" class="row" id="row-{key}" data-row="{key}" aria-expanded="false" '
+            f'aria-controls="panel-{key}"><b>{e(r["name"])}</b><span>{e(r["finding"])}</span>'
+            f'<em class="st-{r["colour"]}">{e(r["value"])}{marked}</em></button>'
+            f'<section class="panel" id="panel-{key}" aria-labelledby="row-{key}" hidden>'
+            f"{panel_html(r, links)}</section>")
+
+
+def card_html(key, label, text, about) -> str:
+    return (f'<button type="button" class="look" data-open="{e(key)}"><i>{e(label)}</i><b>{e(text)}</b>'
+            f"<span>{e(about)}</span></button>")
+
+
+def report_html(card, links: bool) -> str:
+    """What to look at, the rings, the list: the same in the view's frame and in the stand-alone file."""
+    found = findings(card)
+    top, rows = found["top"], {r["key"]: r for g in found["groups"] for r in g["rows"]}
+    said = {k: f"{r['name']}: {r['headline']}" for k, r in rows.items()}
+    cards = card_html(top["ended"]["key"], "Look at this", top["ended"]["text"], top["ended"]["why"]) \
+        if top["ended"] else ""
+    cards += "".join(card_html(c["key"], c["label"], c["text"], c["about"]) for c in top["cards"])
+    rings = "".join(f'<figure class="ring"><figcaption>{e(c["title"])}</figcaption>{ring_svg(c, said)}'
+                    "</figure>" for c in card["clusters"])
+    legend = "".join(f'<span><i style="background:var(--{x["colour"]})"></i>{e(x["word"])}</span>'
+                     for x in card["legend"])
+    groups = "".join(
+        f'<h2 class="grp">{e(g["title"])}'
+        + (f' <span class="small">{e(g["subtitle"])}</span>' if g["subtitle"] else "") + "</h2>"
+        + "".join(row_html(r, links) for r in g["rows"]) for g in found["groups"])
+    return (f'<section class="top"><h1>{e(top["title"])}</h1>{cards}'
+            + (f"<p>{e(top['none'])}</p>" if top["none"] else "")
+            + (f'<ul class="know">{"".join(f"<li>{e(x)}</li>" for x in top["lines"])}</ul>'
+               if top["lines"] else "")
+            + (f'<p class="small">{e(top["rest"])}</p>' if top["rest"] else "")
+            + f'</section><div class="rings">{rings}</div><p class="legend">{legend}</p>{groups}')
 
 
 # ---------------------------------------------------------------- the deliberation record (6f.5c)
@@ -436,23 +481,7 @@ def stop_html(stop) -> str:
                ("Failed", [f"{k}: {v}" for k, v in (stop.get("failed") or {}).items()])])
 
 
-PACK_CAVEAT = ("7b.1: the deterministic Horizon reconciliation knows the fact pack: a modern term "
-               "the pack supplied counts as given with the question, not as a breach. The "
-               "Detective's model pass and the Editor did not receive the pack; their verdicts "
-               "on statements a figure took from it are not meaningful in this run.")
-
-
-def _domain(url: str) -> str:
-    from urllib.parse import urlparse
-    return urlparse(url).netloc or url[:40]
-
-
-def _source(url: str) -> str:
-    """A source as its domain, linked to the full URL: no URL is printed in full in the body."""
-    return f'<a href="{e(url)}" rel="noopener">{e(_domain(url))}</a>'
-
-
-CAVEAT_CHIP = '<a class="chip" href="#caveat-7b1">7b.1</a>'
+CAVEAT_CHIP = '<button type="button" class="chip" data-open="limits">7b.1</button>'
 
 
 def pack_caveat(research) -> bool:
@@ -461,128 +490,6 @@ def pack_caveat(research) -> bool:
     its own channel, so the caveat would be false."""
     return bool((research or {}).get("view")) and \
         (research or {}).get("choir_input_schema_version") == "2"
-
-
-def added_html(iv) -> str:
-    """7c: the facts the token-ring intervention appended, under "Added after round r", with the
-    Host's reason; or the intervention's failure. The view's own lines, exactly as figures saw."""
-    if not iv:
-        return ""
-    ch, failed = iv.get("changed"), iv.get("failed")
-    if ch:
-        lines = "".join(f"<li>{e(line)}</li>" for line in ch["view_text"].split("\n"))
-        c = iv["cost"]
-        return (f'<h3>Added after round {e(ch["after_round"])}</h3>'
-                f'<p class="line">The Host: {e(ch["reason"])}</p>'
-                f'<p class="line meta2">Gap {e(ch["gap_id"])}: {e(ch["gap"])} · ids renumbered '
-                f'{e(", ".join(f"{k}→{v}" for k, v in ch["id_mapping"].items()) or "none")} · '
-                f'{e(c["searches"])} searches · ${e(f"{c['openai_usd'] + c['exa_usd_est']:.4f}")}'
-                f'</p><ul class="given">{lines}</ul>')
-    if failed:
-        return (f'<h3>An intervention after round {e(failed["round"])} failed</h3>'
-                f'<p class="line">{e(", ".join(failed.get("reasons") or []))}: the figures '
-                f"kept the facts they had.</p>")
-    return ""
-
-
-def research_html(r, iv=None) -> str:
-    """The Researcher's part of the run (7b.1): a compact card, always visible, between the
-    scorecard and the answer (what the figures were given, then what they concluded), and the
-    detail behind one click, "Read the research". From 7c, the facts added mid-run (added_html),
-    in the same card; a run whose only research was the intervention gets a card with that."""
-    added = added_html(iv)
-    if r is None:
-        return (f'<section class="card research" aria-label="Research"><h2>Research</h2>'
-                f"{added}</section>") if added else ""
-    c, sp, sf, ch = r["cost"], r["scoring_provisional"], r["scoring"], r["score_change"]
-    gaps = r["gaps"] or []
-    statuses = Counter(f["status"] for f in r["fetches"])
-    ok_first = ["ok", "fetch_blocked", "fetch_challenged", "fetch_empty", "fetch_failed",
-                "fetch_unsupported", "fetch_too_large"]
-    pages = ", ".join(f"{statuses[k]} {k.replace('fetch_', '')}" for k in ok_first if statuses[k])
-    facts = sum(len(g["accepted"]) for g in gaps)
-    rejected = sum(len(g["rejected"]) for g in gaps)
-    cost = c["openai_usd"] + c["exa_usd_est"]
-    lines = [f'<p class="line">Research: {e(c["searches"])} searches · {len(r["fetches"])} pages'
-             + (f" ({e(pages)})" if pages else "") + f" · {facts} facts, {rejected} rejected · "
-             f"${e(f'{cost:.4f}')}</p>"]
-    if r["failure"]:
-        lines.append(f'<p class="line">The Researcher failed: '
-                     f'{e(", ".join(r["failure"].get("reasons") or []) or r["failure"].get("error"))}'
-                     "</p>")
-    if sf or sp:
-        if ch:
-            changed = ", ".join(f"{d['dimension'].replace('_', ' ')} {d['score'][0]}→{d['score'][1]}"
-                                for d in ch["dimensions"]) or (
-                "units changed" if ch["note"] else "unchanged")
-        else:
-            changed = "not rescored"
-        line = (f"Score {val(sp['governing_total']) if sp else '–'} → "
-                f"{val(sf['governing_total']) if sf else '–'} · "
-                f"{e((sf or sp)['topology'].replace('_', '-'))} · changed: {e(changed)}")
-        lines.append(f'<p class="line">{line}</p>')
-    given = []
-    for g in gaps:
-        for a in g["accepted"]:
-            chip = f"tier {a['tier']} · {a['date'] or 'undated'}"
-            given.append(f'<li><span class="fid">{e(a["id"])}</span> {e(a["claim"])} '
-                         f'<span class="chip">{e(chip)}</span>'
-                         + (f'<div class="dispute">Disputed: {e(a["contestation"])}</div>'
-                            if a.get("contestation") else "") + "</li>")
-        if not g["accepted"]:
-            word = {"searched_not_found": "Searched, not found", "not_searched": "Not searched",
-                    "claims_rejected": "Claims did not pass checks"}.get(g["status"], g["status"])
-            given.append(f'<li class="gap"><span class="fid">{e(g["gap_id"])}</span> '
-                         f'{e(word)}: {e(g["text"])}</li>')
-    if given:
-        lines.append(f'<h3>What the figures were given</h3><ul class="given">{"".join(given)}</ul>')
-    if pack_caveat(r):
-        lines.append(f'<p class="line meta2">The Editor and Detective did not see this pack '
-                     f'(7b.1). {CAVEAT_CHIP}</p>')
-    if added:
-        lines.append(added)
-
-    detail = []
-    for g in gaps:
-        rows = "".join(f"<tr><td>{e(a['id'])}</td><td>tier {e(a['tier'])}</td>"
-                       f"<td>{val(a['date'], 'undated')}</td><td>{val(a['matched_on'])}</td>"
-                       f"<td>{_source(a['url'])}</td><td>{e(a['claim'])}</td></tr>"
-                       for a in g["accepted"])
-        head = ("<tr><th>id</th><th>tier</th><th>date</th><th>matched on</th><th>source</th>"
-                "<th>claim</th></tr>")
-        rej = "".join(f"<li>{e(x['id'])}: {e(', '.join(x['reasons']))} — {e(x['claim'])}</li>"
-                      for x in g["rejected"])
-        detail.append(f"<h4>{e(g['gap_id'])} · {e(g['status'])}: {e(g['text'])}</h4>"
-                      + (f"<table>{head}{rows}</table>" if rows else "")
-                      + (f'<details class="rejected"><summary>{len(g["rejected"])} rejected '
-                         f"claim(s)</summary><ul>{rej}</ul></details>" if rej else ""))
-    if r["queries"]:
-        detail.append("<h4>Queries</h4><table><tr><th>query</th><th>gap</th><th>results</th></tr>"
-                      + "".join(f"<tr><td>{e(q['query_id'])} · {e(q['query'])}</td>"
-                                f"<td>{e(q['gap_id'])}</td><td>{e(q['results'])}</td></tr>"
-                                for q in r["queries"]) + "</table>")
-    if r["refusals"]:
-        detail.append("<h4>Refused</h4><table><tr><th>tool</th><th>reason</th></tr>"
-                      + "".join(f"<tr><td>{e(x['tool'])}</td><td>{e(x['reason'])}</td></tr>"
-                                for x in r["refusals"]) + "</table>")
-    if r["fetches"]:
-        detail.append("<h4>Fetches</h4><table><tr><th>source</th><th>status</th>"
-                      "<th>error class</th><th>size</th></tr>"
-                      + "".join(f"<tr><td>{_source(f['url'])}</td><td>{e(f['status'])}</td>"
-                                f"<td>{val(f['error_class'] or f['challenge_marker'], '–')}</td>"
-                                f"<td>{val(f['byte_count'], '–')} bytes</td></tr>"
-                                for f in r["fetches"]) + "</table>")
-    for d in (ch or {}).get("dimensions", []):
-        detail.append(f"<h4>Unit {e(d['unit'])} · {e(d['dimension'].replace('_', ' '))}: "
-                      f"{e(d['score'][0])} → {e(d['score'][1])}</h4>"
-                      + dl([("Before", d["rationale"][0]), ("After", d["rationale"][1])]))
-    openai_usd, exa_usd = c["openai_usd"], c["exa_usd_est"]
-    detail.append(f"<p>Cost: {e(c['round_trips'])} Researcher round trips, ${openai_usd:.6f} · "
-                  f"{e(c['searches'])} searches, est. ${exa_usd:.3f}</p>")
-    fold = ('<details class="record research-detail"><summary>Read the research</summary>'
-            + "".join(detail) + "</details>")
-    return (f'<section class="card research" aria-label="Research"><h2>Research</h2>'
-            f'{"".join(lines)}{fold}</section>')
 
 
 def check_html(iv, round) -> str:
@@ -638,126 +545,56 @@ def record_html(rec) -> str:
             + "".join(parts) + "</details>")
 
 
-def with_names(card) -> dict:
-    """The card's clusters, strip and research with each figure of the cast called by its short name where
-    its id stands, as the deliberation view does it (P10-J): whole words, exact lower case. A copy, for
-    drawing only; a passage's id never holds a figure's."""
-    names = {c["figure_id"]: short(c["figure_id"], c["name"]) for c in card["facts"]["cast"]}
-    if not names:
-        return card
-    ids = re.compile(rf"(?<!\w)(?:{'|'.join(names)})(?!\w)")
-
-    def drawn(x):
-        if isinstance(x, str):
-            return ids.sub(lambda found: names[found[0]], x)
-        if isinstance(x, dict):
-            return {k: v if k == "url" else drawn(v) for k, v in x.items()}  # an address is not words
-        return [drawn(v) for v in x] if isinstance(x, (list, tuple)) else x
-    record = {**card["record"], **{k: drawn(card["record"].get(k)) for k in ("research", "intervention")}}
-    return {**card, "clusters": drawn(card["clusters"]), "independence": drawn(card["independence"]),
-            "record": record}
-
-
 SHORTFALL = "What this length asked for and the debate did not give"
 
 
 def render(card, embedded: bool = False) -> str:
-    """The report as one HTML document. embedded (Phase 10b): for the deliberation view's frame,
-    without what the view already shows (the header, the answer, the deliberation), in the view's
-    colours and with its short names for the figures' ids. A source is then its domain with the URL on
-    hover, never a link: the frame may reach no other host. Nor does it carry an error's text, which can
-    hold part of a key (Decisions N8)."""
+    """The report as one HTML document. embedded (Phase 10b): for the deliberation view's frame, without
+    what the view already shows (the header, the answer, the deliberation). A source is then its site
+    with the address on hover, never a link: the frame may reach no other host. No error's text is in
+    either one's findings (Decisions N8); the stand-alone file's deliberation holds the trace's own."""
     f = card["facts"]
-    if embedded:
-        run = card["clusters"][0]
-        record, research = card["record"], card["record"].get("research")
-        if (research or {}).get("failure"):
-            record = {**record, "research": {**research, "failure": {**research["failure"],
-                                                                     "error": None}}}
-        card = {**card, "record": record, "clusters": [
-            {**run, "centre": [str(f["status"]).capitalize(), *run["centre"][1:]]},
-            *card["clusters"][1:]]}
-        card = with_names(card)
-    measures = [m for c in card["clusters"] for m in c["measures"]] + [card["independence"]]
-    when = f["started_at"].replace("T", " ")[:16] + " UTC"
-    topo = (f["topology"] or "no topology").replace("_", "-")
-    rounds = f" · {f['rounds']} rounds" if f["rounds"] else ""
-    cast = " · ".join(c["name"] for c in f["cast"]) or "no cast"
-    question = f["question"] or f["original_question"] or "(no question recorded)"
-    asked = (f'<p class="asked">Asked as: "{e(f["original_question"])}"</p>'
-             if f["original_question"] else '<p class="asked">Asked as: not recorded</p>')
-    legend = "".join(f'<span><span class="sw" style="background:var(--{x["colour"]})"></span>'
-                     f'{e(x["word"])}</span>' for x in card["legend"])
-    toggle = ('<span class="toggle" role="group" aria-label="View">'
-              + "".join(f'<button type="button" data-v="{v}" aria-pressed='
-                        f'"{"true" if v == DEFAULT_VIEW else "false"}">{v.capitalize()}</button>'
-                        for v in ("rings", "tiles")) + "</span>")
-    rings = "".join(
-        f'<div class="cluster"><h2>{e(c["title"])}</h2><p class="sub">{e(c["subtitle"])}</p>'
-        f'<div class="ring">{ring_svg(c)}</div>{"".join(key_row(m) for m in c["measures"])}'
-        f'<p class="fills">{e(c["fills"])}</p></div>' for c in card["clusters"])
-    tiles = "".join(
-        f'<div class="cluster"><h2>{e(c["title"])}</h2><p class="sub">{e(c["subtitle"])}</p>'
-        f'{"".join(tile(m) for m in c["measures"])}</div>' for c in card["clusters"])
-    ind = card["independence"]
-    strip = (f'<button type="button" class="strip" data-m="independence" aria-pressed="false">'
-             f'<strong>Independence</strong><span>{e(ind["display"])}</span>'
-             f'<span class="st st-{colour(ind)}">{e(ind["status_word"])}</span></button>')
+    header = record = ""
+    if not embedded:
+        when = f["started_at"].replace("T", " ")[:16] + " UTC"
+        topo = (f["topology"] or "no topology").replace("_", "-")
+        rounds = f" · {f['rounds']} rounds" if f["rounds"] else ""
+        cast = " · ".join(c["name"] for c in f["cast"]) or "no cast"
+        question = f["question"] or f["original_question"] or "(no question recorded)"
+        asked = (f'<p class="asked">Asked as: "{e(f["original_question"])}"</p>'
+                 if f["original_question"] else '<p class="asked">Asked as: not recorded</p>')
+        header = (
+            f"<header><div class=\"meta\"><span>{e(f['run_id'])}</span>"
+            f"<span>{e(when)}</span><span>{e(topo)}{e(rounds)}</span><span>{e(cast)}</span></div>"
+            f"<p class=\"q\"><span class=\"lead\">Q:</span>{e(question)}</p>{asked}</header>"
+            f"<section class=\"answer\">{answer_html(f)}</section>")
+        record = record_html(card["record"])
+    return (
+        "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+        f"<title>Run report · {e(f['run_id'])}</title><style>{CSS}</style></head><body>"
+        # The owner's pyramid: question, answer, what to look at, the measures, the deliberation.
+        f"{defs()}<div class=\"wrap\">{header}{report_html(card, links=not embedded)}{record}"
+        f"<footer>Built from the saved run by code, with no model call.</footer></div>"
+        f"<script>{SCRIPT}{EMBEDDED_SCRIPT if embedded else ''}</script></body></html>\n")
+
+
+def answer_html(f) -> str:
     ans, host = f["answer"], f.get("host_answer")
     if ans:
         length = (f'<p class="meta">{e(ans["detail"].replace("_", " ").capitalize())}, '
                   f'{e(ans["words"])} word{"" if ans["words"] == 1 else "s"}</p>' if ans["detail"] else "")
         short = (f'<h2 style="margin-top:18px">{SHORTFALL}</h2><p class="a">{e(ans["shortfall"])}</p>'
                  if (ans["shortfall"] or "").strip() else "")
-        answer = (f'<h2>Quality: yours to judge <span class="chip">{e(ans["disposition"])}</span>'
-                  f'</h2>{length}<p class="a"><span class="lead">A:</span>{e(ans["answer"])}</p>{short}')
-    elif host:  # the Host ended the run itself: its own words, no disposition chip
-        answer = (f'<h2>{e(host["label"])}</h2>'
-                  f'<p class="a"><span class="lead">A:</span>{e(host["text"])}</p>'
-                  + (f'<p class="asked">Suggested question: "{e(host["suggested_question"])}"</p>'
-                     if host.get("suggested_question") else ""))
-    else:
-        answer = ('<h2>Quality: yours to judge</h2><p class="a"><span class="lead">A:</span>'
-                  'No Editor answer in this run.</p>')
-    inputs = "".join(
-        f"<p>Input · {e(name)}: {e(ref['file'])} · <code>{e(ref['sha256'])}</code>"
-        + (f" · {e(ref['used'])}" if ref.get("used") else "") + "</p>"
-        if ref else f"<p>Input · {e(name)}: not given</p>"
-        for name, ref in card["inputs"].items())
-    statements = "".join(f"<p>{e(s)}</p>" for s in card["statements"])
-    if pack_caveat(card["record"].get("research")):  # 7b.1: beside the Detective's
-        statements += f'<p id="caveat-7b1"><strong>{e(PACK_CAVEAT)}</strong></p>'
-    view_hidden = {"rings": "" if DEFAULT_VIEW == "rings" else " hidden",
-                   "tiles": "" if DEFAULT_VIEW == "tiles" else " hidden"}
-    header = (
-        f"<header><div class=\"meta\"><span>{e(f['run_id'])}</span>"
-        f"<span>{e(when)}</span><span>{e(topo)}{e(rounds)}</span><span>{e(cast)}</span></div>"
-        f"<p class=\"q\"><span class=\"lead\">Q:</span>{e(question)}</p>{asked}</header>"
-        f"<section class=\"answer\">{answer}</section>")
-    record = record_html(card["record"])
-    research = research_html(card["record"].get("research"), card["record"].get("intervention"))
-    css, script = CSS, SCRIPT
-    if embedded:
-        header = record = ""
-        research = _LINK.sub(r'<span title="\1">\2</span>', research)
-        css, script = CSS + EMBEDDED_CSS, SCRIPT + EMBEDDED_SCRIPT
-    return (
-        "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
-        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-        f"<title>Run report · {e(f['run_id'])}</title><style>{css}</style></head><body>"
-        f"{defs()}<div class=\"wrap\">{header}"
-        # The owner's pyramid: question, answer, the scorecard and its panels, the deliberation,
-        # then the research (what the figures were given; the detail behind one click).
-        f"<section class=\"card\" id=\"band\" data-view=\"{DEFAULT_VIEW}\" aria-label=\"Scorecard\">"
-        f"<div class=\"legend\">{legend}{toggle}</div>"
-        f"<div id=\"rings\" class=\"clusters\"{view_hidden['rings']}>{rings}</div>"
-        f"<div id=\"tiles\" class=\"tiles\"{view_hidden['tiles']}>{tiles}</div>{strip}</section>"
-        f"{''.join(panel(m) for m in measures)}"
-        "<div id=\"live\" class=\"sr\" aria-live=\"polite\" style=\"position:absolute;left:-9999px\">"
-        "</div>"
-        f"{record}{research}"
-        f"<footer>{statements}{inputs}<p>Rendered from the trace by code, with no model call. "
-        f"Rules v{RULES_VERSION}.</p></footer></div><script>{script}</script></body></html>\n")
+        return (f'<h2>Quality: yours to judge <span class="chip">{e(ans["disposition"])}</span>'
+                f'</h2>{length}<p class="a"><span class="lead">A:</span>{e(ans["answer"])}</p>{short}')
+    if host:  # the Host ended the run itself: its own words, no disposition chip
+        return (f'<h2>{e(host["label"])}</h2>'
+                f'<p class="a"><span class="lead">A:</span>{e(host["text"])}</p>'
+                + (f'<p class="asked">Suggested question: "{e(host["suggested_question"])}"</p>'
+                   if host.get("suggested_question") else ""))
+    return ('<h2>Quality: yours to judge</h2><p class="a"><span class="lead">A:</span>'
+            'No Editor answer in this run.</p>')
 
 
 def render_run(run_dir: Path, detective=None, convergence=None, model_pass=None) -> str:

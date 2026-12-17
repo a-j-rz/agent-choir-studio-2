@@ -305,8 +305,14 @@ class RingRegistry:
                                    if c.to == figure and c.state == "open"],
         }
 
+    def no_turn_left(self, to: str, at: tuple[int, int]) -> bool:
+        """The figure finished no turn after `at`: whatever was put to it then, it could not answer."""
+        spoke = self.last_spoke(to)
+        return spoke is None or spoke <= at
+
     def challenge_end_states(self) -> dict[str, str]:
-        """Read from moves, never inferred (L2)."""
+        """Read from moves, never inferred (L2). `ignored` only where the target had a turn to respond in;
+        an open challenge that came after its last one is `no_turn_left` (P10-J)."""
         states = {}
         for c in self.challenges.values():
             if c.state == "closed":
@@ -314,8 +320,15 @@ class RingRegistry:
             elif c.state in ("escalated", "target_failed"):
                 states[c.id] = c.state
             else:
-                states[c.id] = "addressed_unresolved" if c.responded else "ignored"
+                states[c.id] = ("addressed_unresolved" if c.responded else
+                                "no_turn_left" if self.no_turn_left(c.to, c.at) else "ignored")
         return states
+
+    def question_end_states(self) -> dict[str, str]:
+        """As the Editor is told them (P10-J): the registry's own state, but for an outstanding question
+        that came after its target's last turn."""
+        return {q.id: "no_turn_left" if q.state == "outstanding" and self.no_turn_left(q.to, q.at)
+                else q.state for q in self.questions.values()}
 
     def blockers(self) -> list[dict]:
         """Every outstanding question; every open challenge whose target has not spoken since."""
@@ -324,8 +337,7 @@ class RingRegistry:
         for c in self.challenges.values():
             if c.state != "open" or c.to in self.failed:
                 continue
-            spoke = self.last_spoke(c.to)
-            if spoke is None or spoke <= c.at:
+            if self.no_turn_left(c.to, c.at):
                 found.append({"kind": "challenge", "id": c.id, "from": c.raiser, "to": c.to})
         return found
 

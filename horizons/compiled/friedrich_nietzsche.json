@@ -18821,7 +18821,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -20663,5 +20664,5 @@
   ],
   "oracle_epoch": "An educated person in the German-speaking lands, Switzerland and Italy in the late nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "8dc2760a0d4aa0da054bf84bcf6b7c6594e9c65c9116b29ae7ca2d959ad3b44e"
+  "sources_sha256": "41f893bf52e38ace82dde70f7c962b9a82e2db1e1c98838de1e60eded4531766"
 }

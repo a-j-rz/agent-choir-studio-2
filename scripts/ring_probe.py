@@ -373,6 +373,7 @@ def case_8():
                        challenge_moves=[{"challenge_id": "c2.2.1", "move": "close"}]),
         "D": FAILED,
         "A": ring_turn("A", 3, question=question("B", from_challenge="c2.4.1"))})
+    # A spoke after c2.1.1 and did not respond; nobody who spoke after their challenge is no_turn_left.
     want = {"c2.1.1": "ignored", "c2.1.2": "addressed_unresolved", "c2.2.1": "resolved",
             "c2.2.2": "target_failed", "c2.4.1": "escalated"}
     got = registry.challenge_end_states()
@@ -408,6 +409,8 @@ def case_10():
     expect(misses, (stop["decision"], stop["reason"]) == ("continue", "blocked")
            and [b["id"] for b in stop["blockers"]] == ["c2.4.1"],
            f"challenge: {stop['decision']} · {stop['reason']} · {stop['blockers']}")
+    expect(misses, registry.challenge_end_states() == {"c2.4.1": "no_turn_left"},  # P10-J: so far
+           f"before B's turn: {registry.challenge_end_states()}")
     play(registry, 3)  # B speaks (without responding): the challenge stops blocking
     stop = stop_check(registry, 3)
     expect(misses, (stop["decision"], stop["blockers"]) == ("stop", []),
@@ -520,8 +523,22 @@ def case_15():
     expect(misses, kinds(notices) == [], f"round 3: {kinds(notices)}")
     expect(misses, "c3.4.1" in registry.challenges, "B's new challenge did not register")
     expect(misses, registry.challenge_end_states() == {
-        "c2.1.1": "ignored", "c2.1.2": "target_failed", "c3.4.1": "ignored"},
+        "c2.1.1": "ignored", "c2.1.2": "target_failed", "c3.4.1": "no_turn_left"},
         f"end states {registry.challenge_end_states()}")
+    # P10-J: the target spoke for the last time before it: no turn left. One it responded to is not.
+    registry = fresh(1)
+    play(registry, 2, {"B": ring_turn("B", 2, challenges=[challenge("A")]),       # c2.1.1
+                       "A": ring_turn("A", 2, challenge_moves=[{"challenge_id": "c2.1.1",
+                                                                "move": "respond"}])})
+    play(registry, 3, {"C": ring_turn("C", 3, question=question("D")),            # q3.1: D is still to speak
+                       "A": ring_turn("A", 3, question=question("C")),            # q3.3: C has spoken
+                       "B": ring_turn("B", 3, ("direct_challenge_remains",), challenges=[challenge("C")])})
+    expect(misses, registry.challenge_end_states() == {"c2.1.1": "addressed_unresolved",
+                                                       "c3.4.1": "no_turn_left"},
+           f"end states {registry.challenge_end_states()}")
+    expect(misses, registry.question_end_states() == {"q3.1": "outstanding", "q3.3": "no_turn_left"}
+           and {q.state for q in registry.questions.values()} == {"outstanding"},
+           f"questions {registry.question_end_states()}")
     return misses
 
 

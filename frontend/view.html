@@ -440,12 +440,13 @@ const CALL_MS = 1500, WALL_MS = 2000, hailed = new Set();  // the runs whose fou
 let hold = null;  // the one timer that lets a held question go, whatever becomes of the call; null when nothing is held
 const held = () => hold !== null && watching() && !broke();
 const here = () => !document.hidden && document.hasFocus();  // the reader is at this page, not in another tab or window
+const onscreen = () => live.data.view.pauses.some(p => p.open && p.asked_at === live.pause?.asked_at);  // a question is before the reader already: it is not taken away
 let calling = null;  // {run, live, cast, at: 0 to 3 whose turn it is, 4 the wall, timer, then}
 function call(cast, then = null) {
   if (hailed.has(run) || !cast.length) return false;
   hailed.add(run);
   clearTimeout(hold);
-  hold = watching() && here() && !still.matches ? setTimeout(release, CALL_MS * cast.length) : null;  // before anything that can fail
+  hold = watching() && here() && !still.matches && !onscreen() ? setTimeout(release, CALL_MS * cast.length) : null;  // before anything that can fail
   calling = {run, live: watching(), cast, at: still.matches ? cast.length : 0, then};
   calling.timer = setTimeout(onward, calling.at < cast.length ? CALL_MS : WALL_MS);
   stage(); inView();
@@ -473,13 +474,13 @@ function skip() {
 const broke = () => run in gone || V.run.status === 'failed' || V.run.status === 'aborted';  // a run that is complete has not
 function hush() { clearTimeout(calling?.timer); calling = null; }
 const shouting = () => calling !== null && calling.at < calling.cast.length && !$('stage').hidden;
-function chosen() {  // a live run's four are known: from the Host's record, or from the question that comes before it
+function chosen() {  // a live run's four are final: the Host's record is written once the reader has accepted them, or at once where nobody asks
   const view = live.data.view;
-  if (view.progress.cast?.state !== 'done' || hailed.has(live.id)) return;
-  const cast = view.cast.length ? view.cast : view.pauses.findLast(p => p.proposal)?.proposal.cast ?? [];
-  const asks = view.pauses.some(p => p.open);
-  if (!watching() || broke() || asks && !here()) hailed.add(live.id); else call(cast);  // elsewhere when it happened: not shown later
+  if (!view.host?.chosen.length || hailed.has(live.id)) return;
+  if (!watching() || broke() || view.turns.some(t => t.state === 'done')) hailed.add(live.id);  // too late, or elsewhere in the page: never
+  else if (here()) call(view.cast);  // else it waits for the reader to come back
 }
+const back = () => { if (live?.data && here()) chosen(); };
 function work() {
   if (calling && (calling.run !== run || calling.live && broke())) hush();
   if (calling) return wall(calling.cast);
@@ -886,7 +887,7 @@ function arrived() {
   live.more = false;
   live.data.steps.forEach(s => { if (!(stepId(s) in live.born)) { live.born[stepId(s)] = now; live.more = true; } });
   if (watching()) take(live.data);
-  chosen();  // it may begin the call, and then the question is held
+  chosen();  // it may begin the call, and then the question that follows is held
   present(question());
 }
 function question() {  // the question now open to the reader, unless it is held; true when it is a new one
@@ -1062,7 +1063,8 @@ document.addEventListener('keydown', e => {
   if (e.target.id === 'question') send(); else reply('text');
 });
 $('call').onclick = () => { if (shouting()) skip(); };
-document.addEventListener('visibilitychange', () => { if (document.hidden && hold !== null) release(); });  // left during the call
+document.addEventListener('visibilitychange', () => { if (document.hidden && hold !== null) release(); else back(); });  // left during the call; or back
+window.addEventListener('focus', back);
 document.addEventListener('keydown', e => {  // skips the call, unless the key belongs to what has the focus
   if (!shouting() || !['Enter', ' ', 'Escape'].includes(e.key)) return;
   if (e.key !== 'Escape' && e.target.id !== 'play' && e.target.closest?.('input,textarea,select,button,a,summary')) return;

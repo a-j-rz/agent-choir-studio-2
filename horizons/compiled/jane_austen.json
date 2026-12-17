@@ -19596,7 +19596,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -21813,5 +21814,5 @@
   ],
   "oracle_epoch": "An educated person in England in the early nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "103dc5a7236c56f97c728e88282d9615ed6c0db91fa10ca1a1d531ae3300cea3"
+  "sources_sha256": "e2bb10cd129503ceebe543790dbcee5d90213710f9039b29582361651778980f"
 }

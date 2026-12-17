@@ -20277,7 +20277,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -22762,5 +22763,5 @@
   ],
   "oracle_epoch": "An educated person in France and the Netherlands in the first half of the seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "68bdb8c8a8388ffdf6ef1ce540bc07d3cc5d14aad9a78ec08ea5e90e9e070477"
+  "sources_sha256": "a17be6524a577de12a08de1dcaca82243d67a24267d412de08d78ba79d2e82e2"
 }

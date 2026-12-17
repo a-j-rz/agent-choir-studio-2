@@ -415,14 +415,6 @@ def reasons_for(claim_changes: dict, gap2=BASE[1]) -> list[str]:
     return next((r.reasons for r in pack.gaps[0].rejected if r.claim.id == changed), [])
 
 
-def invalid_reasons(*gaps) -> list[str]:
-    try:
-        verify(out(*gaps), V_INPUT, V_PAGES)
-    except ResearchFailed as failure:
-        return failure.reasons
-    return []
-
-
 PLACEHOLDER_TERM = "zqxresearcherprobeterm"
 
 
@@ -449,25 +441,54 @@ class placeholder_terms:
         self.dir.cleanup()
 
 
-async def invalid_via_research(trace, output: ResearcherOutput):
-    """Run research() with a model that returns `output` and no tool call. Returns (what was
-    raised, its reasons, the research_invalid event's reasons): anything else is visible as such."""
+def _since(trace, seen: int) -> list[dict]:
+    return [json.loads(x) for x in (trace.dir / "events.jsonl").read_text().splitlines()[seen:]]
+
+
+async def settled_via_research(trace, output: ResearcherOutput):
+    """Run research() with a model that returns `output`: ([(status, accepted ids, [(id, reasons)]) per
+    gap], the faults its event names or None without one, the reasons it failed for or None)."""
     real = researcher.call_model
     researcher.call_model = scripted_model([], output.model_dump(exclude={"schema_version"}))
-    seen = sum(1 for _ in (trace.dir / "events.jsonl").read_text().splitlines())
+    stub = StubFetch({})
+    seen = len((trace.dir / "events.jsonl").read_text().splitlines())
+    real_bind = researcher.bind_research
+
+    def opened(*args, **kwargs):  # as if the pages the claims quote had been read
+        tools, handlers, state = real_bind(*args, **kwargs)
+        return tools, handlers, lambda: {**state(), "fetched_ok": dict(V_PAGES)}
+    researcher.bind_research = opened
     try:
         with placeholder_terms():  # 8b (§5): never the owner's real terms file
-            await researcher.research(V_INPUT, trace, StubSearch({}), StubFetch({}))
-        raised, reasons = "nothing", None
+            await researcher.research(V_INPUT, trace, StubSearch({}), stub)
+        why = None
     except ResearchFailed as failure:
-        raised, reasons = "ResearchFailed", failure.reasons
-    except Exception as error:  # e.g. a KeyError when the guard is gone
-        raised, reasons = repr(error), None
+        why = failure.reasons
+    finally:
+        researcher.call_model, researcher.bind_research = real, real_bind
+    events = _since(trace, seen)
+    pack = next((e["payload"]["pack"] for e in events if e["type"] == "fact_pack"), {"gaps": []})
+    faults = [[f["fault"] for f in e["payload"]["faults"]] for e in events if e["type"] == "research_faults"]
+    return ([(x["status"], [c["id"] for c in x["accepted"]],
+              [(r["claim"]["id"], r["reasons"]) for r in x["rejected"]]) for x in pack["gaps"]],
+            faults[0] if faults else None, why)
+
+
+async def raised_via_research(trace, reply):
+    """What research() raises when its model call gives `reply`, or raises it."""
+    async def fake(**_):
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+    real, researcher.call_model = researcher.call_model, fake
+    try:
+        with placeholder_terms():
+            await researcher.research(V_INPUT, trace, StubSearch({}), StubFetch({}))
+        return "nothing", None
+    except Exception as error:  # noqa: BLE001 — whatever it is, it is what is checked
+        return type(error).__name__, getattr(error, "reasons", None)
     finally:
         researcher.call_model = real
-    lines = (trace.dir / "events.jsonl").read_text().splitlines()[seen:]
-    invalid = [json.loads(x)["payload"]["reasons"] for x in lines if '"research_invalid"' in x]
-    return raised, reasons, invalid[0] if invalid else None
 
 
 async def section3():
@@ -512,22 +533,55 @@ async def section3():
               reasons_for({"contestation": "F7 disagrees on the total"}))
         check("contestation_number", ["contestation_number"],
               reasons_for({"contestation": "F2 gives 990,000 for 2025"}))
-        for label, gaps, want in [
-                ("gap_missing", (BASE[0],), ("ResearchFailed", ["gap_missing"], ["gap_missing"])),
-                ("found_without_claims", (BASE[0], g("G2", "found")),
-                 ("ResearchFailed", ["found_without_claims"], ["found_without_claims"]))]:
-            check(f"invalid through research(): {label} (raised, reasons, research_invalid)",
-                  want, await invalid_via_research(trace, out(*gaps)))
-        for label, gaps, want in [
-                ("gap_unknown", (*BASE, g("G9", "not_searched")), ["gap_unknown"]),
-                ("gap_duplicated", (*BASE, BASE[1]), ["gap_duplicated"]),
-                ("too_many_claims", (g("G1", "found", F1, F2, {**F1, "id": "F3"},
-                                       {**F1, "id": "F4"}), BASE[1]), ["too_many_claims"]),
-                ("claims_on_unfound", (BASE[0], g("G2", "searched_not_found", {**F1, "id": "F3"})),
-                 ["claims_on_unfound"]),
-                ("duplicate_claim_id", (g("G1", "found", F1, {**F2, "id": "F1"}), BASE[1]),
-                 ["duplicate_claim_id"])]:
-            check(f"invalid: {label}", want, invalid_reasons(*gaps))
+        # P10-J: a fault in the form is settled towards giving less, named, and never ends the chat.
+        f3, f4 = {**F2, "id": "F3", "contestation": None}, {**F1, "id": "F4"}
+        plain = {**F2, "contestation": None}
+        none = ("searched_not_found", [], [])
+        for label, gaps, want, faults in [
+                ("claims under an unfound gap", (BASE[0], g("G2", "searched_not_found", f3)),
+                 [("found", ["F1", "F2"], []),
+                  ("searched_not_found", [], [("F3", ["claim_on_unfound_gap"])])], ["claims_on_unfound_gap"]),
+                ("found with no claims", (BASE[0], g("G2", "found")),
+                 [("found", ["F1", "F2"], []), none], ["found_without_claims"]),
+                ("a gap left out", (BASE[0],),
+                 [("found", ["F1", "F2"], []), ("not_searched", [], [])], ["gap_left_out"]),
+                ("a gap not asked for", (*BASE, g("G9", "found", f3)),
+                 [("found", ["F1", "F2"], []), none], ["gap_not_asked_for"]),
+                ("a gap given twice", (g("G1", "found", F1), g("G1", "found", plain), BASE[1]),
+                 [("claims_rejected", [], [("F1", ["duplicated"]), ("F2", ["duplicated"])]), none],
+                 ["gap_given_twice"]),
+                ("an empty gap given twice", (*BASE, g("G2", "not_searched")),
+                 [("found", ["F1", "F2"], []), none], ["gap_given_twice"]),
+                ("a claim id used twice", (g("G1", "found", F1, {**plain, "id": "F1"}, f3), BASE[1]),
+                 [("found", ["F3"], [("F1", ["duplicated"]), ("F1", ["duplicated"])]), none],
+                 ["claim_id_used_twice"]),
+                ("more claims than allowed", (g("G1", "found", F1, plain, f3, f4), BASE[1]),
+                 [("found", ["F1", "F2", "F3"], [("F4", ["over_the_limit"])]), none], ["over_the_limit"])]:
+            got = await settled_via_research(trace, out(*gaps))
+            check(f"settled through research(): {label}", (want, faults, None), got)
+        lone = verify(out(g("G1", "found", {**plain, "corroborated_by": ["F1"]}),
+                          g("G2", "searched_not_found", F1)), V_INPUT, V_PAGES)
+        check("a claim rejected for its form supports no other", (["F2"], [], ["F1: rejected (corroborated_by)"]),
+              ([c.id for c in lone.gaps[0].accepted], lone.gaps[0].accepted[0].corroborated_by,
+               lone.gaps[0].accepted[0].references_dropped))
+        check("no fault: no research_faults event, the pack as verify() makes it",
+              ([("found", ["F1", "F2"], []), none], None, None), await settled_via_research(trace, out(*BASE)))
+        from host.intervention import check_namespace, renumber  # the same holds for facts added mid-debate
+        twice, mapping, _ = renumber(verify(out(g("G1", "found", F1, {**plain, "id": "F1"}, f3), BASE[1]),
+                                            V_INPUT, V_PAGES), 5)
+        check_namespace(twice, mapping, ["F1"])
+        check("an id used twice is renumbered once", {"F3": "F6", "F1": "F7"}, mapping)
+        for label, reply, want in (
+                ("a reply that cannot be read", LLMResult(
+                    text="no", stop_reason="answered", round_trips=1, input_tokens=0, cached_input_tokens=0,
+                    cache_write_tokens=0, output_tokens=0, reasoning_tokens=0, cost_usd=0.0,
+                    message_texts=["no"]), ("ResearchFailed", ["unparseable"])),
+                ("a model call that stops short", LLMResult(
+                    text="", stop_reason="round_trip_cap_reached", round_trips=1, input_tokens=0,
+                    cached_input_tokens=0, cache_write_tokens=0, output_tokens=0, reasoning_tokens=0,
+                    cost_usd=0.0, message_texts=[]), ("ResearchFailed", ["round_trip_cap_reached"])),
+                ("a model call that fails", RuntimeError("the call"), ("RuntimeError", None))):
+            check(f"still ends the chat: {label}", want, await raised_via_research(trace, reply))
         bad = verify(out(g("G1", "found", {**F1, "url": "https://elsewhere.test/c"},
                            {**F2, "extract": F2["extract"] + " extra"}), BASE[1]),
                      V_INPUT, V_PAGES)

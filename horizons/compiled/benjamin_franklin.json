@@ -19820,7 +19820,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -22083,5 +22084,5 @@
   ],
   "oracle_epoch": "An educated person in Philadelphia, London and Paris in the later eighteenth century.",
   "schema_version": "3",
-  "sources_sha256": "a07018d1623dae147c0a52e93503007967891557382c16011cf95d43adeddc64"
+  "sources_sha256": "27d72c1f9cf59d88b86dc7dc2b230f9a6a63b4848b93a7c483d5d3949d388ab9"
 }

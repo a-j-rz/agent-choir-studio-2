@@ -18722,7 +18722,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -20519,5 +20520,5 @@
   ],
   "oracle_epoch": "An educated person in the United States in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "9fc30b8d494024ba3c9bc59276fe24b9b6b89e622c9e2555818f356c32ce059c"
+  "sources_sha256": "ee053fb43f749f8cedd36cae864c7f12cc2c142add10b32118c322070658609b"
 }

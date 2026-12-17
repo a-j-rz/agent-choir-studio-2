@@ -11,18 +11,30 @@ The rules are versioned constants (RULES_VERSION). There is no overall status, n
 and nothing summed across measures (A3, L12). A missing input is never an error: the measures that
 need it read "not assessed". Every number, quote and label comes from the inputs or from the
 constants here.
+
+What the report words from (P10-J) is here too, as data: each claim's evidence (`items`), each turn as
+the Detective left it (`turns`, `hard_items`, `soft_items`), the parts of the cost and the time
+(`parts`), and `found`: how the run ended, the research, the score that stood, the wording's numbers.
+choir.findings puts them into words; nothing in them is a verdict of its own. A thing the run's files
+lack is None.
 """
 
 from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
+import re
 from typing import Any
 
 from choir.detective import STATEMENTS, report_failed
-from choir.record import build_record, turn_models
+from choir.record import _passages, build_record, turn_models
+from choir.ring import said_text
+from choir.ring_turn import load_stored_turn
+from core.config import EXA_PRICE_PER_REQUEST_USD
 from host.records import DIMENSIONS
 from host.score import TOKEN_RING_FROM
+from research.factpack import word_count
+from retrieval.bm25 import _CURLY, _TOKEN
 
 ROOT = Path(__file__).resolve().parent.parent
 # 2 (7b.2): Groundedness over six classes; declared is grounded. 3 (P10-I): the Detective's ledger
@@ -140,6 +152,11 @@ def load_events(run_dir: Path) -> list[dict[str, Any]]:
         return [json.loads(line) for line in f if line.strip()]
 
 
+def _last(events, kind) -> dict[str, Any] | None:
+    """The payload of the last event of this type, or None."""
+    return next((e["payload"] for e in reversed(events) if e["type"] == kind), None)
+
+
 def _ts(value: str) -> datetime:
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
@@ -218,6 +235,16 @@ def detective_status(hard: int, soft: int | None) -> str:
     if soft:
         return "amber"
     return "signal"
+
+
+def catch_rate(prompt_sha256: str | None) -> dict[str, Any] | None:
+    """{"caught": one count per reading, "planted"} for a prompt that was measured, else None."""
+    for rate in (CATCH_RATE, CATCH_RATE_3):
+        if prompt_sha256 == rate["prompt_sha256"]:
+            caught = rate["caught"]
+            return {"caught": list(caught) if isinstance(caught, tuple) else [caught],
+                    "planted": rate["planted"]}
+    return None
 
 
 def catch_line(prompt_sha256: str | None) -> str:
@@ -333,6 +360,31 @@ def _per_model(trips: list[dict[str, Any]]) -> list[tuple[str, list[dict[str, An
             for m in models]
 
 
+def cost_parts(events, detective_usd: float | None) -> list[dict[str, Any]]:
+    """What each part of the run cost, in the order it first called a model: {seat, rounds, models,
+    usd}. The figures' own calls are round 1 and the later rounds under token-ring, else one part."""
+    parts: dict[tuple, dict[str, Any]] = {}
+    bound: dict[str, int | None] = {}
+    ring = any(e["type"] in ("round_complete", "turn_view") for e in events)
+    for e in events:
+        if e["type"] == "figure_bound":
+            bound[e.get("figure")] = e.get("round") or 1
+        if e["type"] != "round_trip" or e["role"] == "detective":
+            continue
+        rnd = bound.get(e.get("figure")) if ring and e["role"] == "figure" else None
+        seat = "figures" if e["role"] == "figure" else e["role"]
+        part = parts.setdefault((seat, None if rnd is None else rnd > 1),
+                                {"seat": seat, "rounds": [], "models": [], "usd": 0.0})
+        part["usd"] += e["payload"]["est_cost_usd"]
+        for key, value in (("rounds", rnd), ("models", e["payload"].get("model"))):
+            if value is not None and value not in part[key]:
+                part[key].append(value)
+    out = list(parts.values())
+    if detective_usd is not None:
+        out.append({"seat": "detective", "rounds": [], "models": [], "usd": detective_usd})
+    return [{**p, "rounds": sorted(p["rounds"]), "usd": round(p["usd"], 8)} for p in out]
+
+
 def measure_cost(events, model_pass) -> dict[str, Any]:
     by_role: dict[str, list[dict[str, Any]]] = {}
     for e in events:
@@ -375,7 +427,8 @@ def measure_cost(events, model_pass) -> dict[str, Any]:
                                           "run calls" + (" + Detective" if detective_cost
                                                          is not None else "")]]},
                     extra={"run_cost_usd": round(run_cost, 8),
-                           "detective_cost_usd": detective_cost})
+                           "detective_cost_usd": detective_cost,
+                           "parts": cost_parts(events, detective_cost)})
 
 
 def waits(events) -> list[dict[str, Any]]:
@@ -424,7 +477,7 @@ def measure_time(events, facts) -> dict[str, Any]:
     ws = waits(events)
     waiting = round(sum(w["seconds"] for w in ws), 3)
     machine = round(facts["duration_s"] - waiting, 3)
-    rows = []
+    rows, parts = [], []
     for n, s in enumerate(stages(events, facts)):
         elapsed = (s["to"] - s["from"]).total_seconds()
         # A wait belongs to the stage it starts in; a stage ends at its closing event,
@@ -434,6 +487,8 @@ def measure_time(events, facts) -> dict[str, Any]:
                      and _ts(w["from"]) <= s["to"])
         rows.append([s["stage"], f"{elapsed:.3f} s", f"{inside:.3f} s",
                      f"{elapsed - inside:.3f} s"])
+        parts.append({"stage": s["stage"], "machine_s": round(elapsed - inside, 3),
+                      "waiting_s": round(inside, 3)})
     after = [["Machine time", f"{machine:.3f} s",
               f"duration {facts['duration_s']:.3f} s − waits {waiting:.3f} s", ""]]
     after += [[f"Wait for the asker ({w['kind']})", f"{w['seconds']:.3f} s",
@@ -446,7 +501,7 @@ def measure_time(events, facts) -> dict[str, Any]:
                     breakdown={"columns": ["Stage", "Elapsed", "Waiting", "Machine"],
                                "rows": rows, "after": after},
                     extra={"duration_s": facts["duration_s"], "waiting_s": waiting,
-                           "waits": ws})
+                           "waits": ws, "parts": parts})
 
 
 def measure_figures(events, facts) -> dict[str, Any]:
@@ -488,11 +543,45 @@ def measure_figures(events, facts) -> dict[str, Any]:
 # ---------------------------------------------------------------- the evidence cluster
 
 
+def claim_items(run_dir: Path, events, section, record) -> list[dict[str, Any]]:
+    """Every item of the ledger, in the order of the answer, with its evidence from the run's own files:
+    the Detective's reason; each passage's text and locator; each fact's claim; and, for each figure
+    credited, what it marked as extrapolation in the last listed turn of its own (`lines` None when the
+    run has no such turn, `round` None when the item lists none: ledger version 2 never does)."""
+    passages, choir = _passages(Path(run_dir)), record["choir"] or {}
+    turns = {(t["figure_id"], t["round"] or 1): t for r in choir.get("rounds", []) for t in r["turns"]}
+    turns |= {(t["figure_id"], 1): t for t in choir.get("contributions", [])}
+    claims = {}
+    for e in events:  # renumbered ids are read from the view the figures saw, not from this pack
+        if e["type"] == "fact_pack" and "stage" not in e["payload"]:
+            claims.update({c["id"]: c["claim"] for g in e["payload"]["pack"]["gaps"]
+                           for c in g["accepted"]})
+    added = ((record["intervention"] or {}).get("changed") or {}).get("view_text") or ""
+    claims.update(re.findall(r"^(F\d+) \[[^\]]*\] (.*)$", added, re.M))
+    out = []
+    for x in section["ledger"]:
+        figures = list(dict.fromkeys(x["figures"] if "figures" in x else [x["figure_id"]]
+                                     if x.get("figure_id") else []))
+        own = []
+        for fid in figures:
+            rnd = max((t["round"] for t in x.get("turns", []) if t["figure_id"] == fid), default=None)
+            own.append({"figure_id": fid, "round": rnd,
+                        "lines": (turns.get((fid, rnd)) or {}).get("extrapolation")})
+        found = [next((passages[f, p] for f in figures if (f, p) in passages), None) or
+                 next((v for (_, pid), v in passages.items() if pid == p), {}) for p in x["passages"]]
+        out.append({"quote": x["quote"], "class": x.get("class", x["status"]), "reason": x.get("reason"),
+                    "figures": figures, "own": own,
+                    "passages": [{"passage_id": p, "locator": v.get("locator"), "text": v.get("text")}
+                                 for p, v in zip(x["passages"], found)],
+                    "facts": [{"fact_id": f, "claim": claims.get(f)} for f in x.get("facts", [])]})
+    return out
+
+
 def measure_claims(model_pass) -> dict[str, Any]:
     if model_pass is None:
-        return _not("claims", "Claims", "outer", "no model pass given")
+        return _not("claims", "Groundedness", "outer", "no model pass given")
     if model_pass.get("status") != "ok":
-        return _not("claims", "Claims", "outer", f"model pass {model_pass.get('status')}")
+        return _not("claims", "Groundedness", "outer", f"model pass {model_pass.get('status')}")
     g = model_pass["groundedness"]
     if model_pass.get("ledger_version") == 3:
         return _claims_3(model_pass, g)
@@ -500,7 +589,7 @@ def measure_claims(model_pass) -> dict[str, Any]:
     total = sum(counts.values())
     status = claims_status(**counts)
     if status is None:
-        return _not("claims", "Claims", "outer", "no anchored ledger item")
+        return _not("claims", "Groundedness", "outer", "no anchored ledger item")
     grounded = counts["traced"] + counts["declared"]
     ratio = grounded / total
     rows = [[item["quote"], item.get("class", item["status"]), item["figure_id"] or "—",
@@ -511,7 +600,7 @@ def measure_claims(model_pass) -> dict[str, Any]:
     after += [["anchored (the denominator)", str(total), "", "", ""],
               ["unanchored (not claims)", str(unanchored), "", "", ""],
               ["method", g["method"], "", "", ""]]
-    return _measure("claims", "Claims", "outer", f"{grounded} of {total}",
+    return _measure("claims", "Groundedness", "outer", f"{grounded} of {total}",
                     value=round(ratio, 6), share=ratio, status=status,
                     breakdown={"columns": ["Claim (quote)", "Class", "Figure", "Passages", "Facts"],
                                "rows": rows, "after": after},
@@ -539,7 +628,7 @@ def _claims_3(model_pass, g) -> dict[str, Any]:
                   if any(beside.values()) else "no anchored ledger item")
     else:
         display, ratio, reason = f"{grounded} of {total}", grounded / total, None
-    m = _measure("claims", "Claims", "outer", display,
+    m = _measure("claims", "Groundedness", "outer", display,
                  value=None if ratio is None else round(ratio, 6), share=ratio, status=status,
                  reason=reason,
                  breakdown={"columns": ["Claim (quote)", "Class", "Figures", "Turns", "Passages",
@@ -590,6 +679,66 @@ def measure_citations(run_dir, events, facts) -> dict[str, Any]:
                                "after": [["distinct passages cited", str(cited), "", "", ""],
                                          ["opened every time cited", str(opened_n), "", "", ""]]},
                     extra={"cited": cited, "never_opened": len(never), "outside": len(unknown)})
+
+
+def _sentence(body: dict[str, Any] | None, hit: dict[str, Any], kind: str) -> str | None:
+    """The sentence of what a figure said that holds the matched words, found at the place the
+    reconciliation recorded (start_token, in ring.said_text); None when it is not there."""
+    try:
+        text = said_text(load_stored_turn(kind, body))
+    except (ValueError, TypeError, AttributeError, KeyError):
+        return None
+    at = list(_TOKEN.finditer(text.translate(_CURLY)))
+    words = hit["surface"].split()
+    here = at[hit["start_token"]:hit["start_token"] + len(words)]
+    if [m.group(0).lower() for m in here] != words:
+        return None
+    start = max((m.end() for m in _SENTENCE_END.finditer(text, 0, here[0].start())), default=0)
+    stop = _SENTENCE_END.search(text, here[-1].end())
+    return text[start:stop.start() if stop else len(text)].strip()
+
+
+# A line's end, or a full stop, question or exclamation mark (and any closing quote) before a space.
+_SENTENCE_END = re.compile(r"\n|(?<=[.!?])\s+|(?<=[.!?][\"'”’)])\s+")
+
+
+def detective_evidence(events, detective, model_pass) -> dict[str, Any]:
+    """The Detective's findings with their evidence, and each turn as it left it."""
+    ran = model_pass is not None and model_pass.get("status") == "ok"
+    bodies: dict[tuple[str, int], tuple[str, dict[str, Any]]] = {}
+    for e in events:
+        if e["type"] in ("contribution", "ring_turn"):
+            p = e["payload"]
+            bodies[e.get("figure"), p.get("round") or 1] = (e["type"], p.get("turn") or p.get("contribution"))
+    used = {(b["figure_id"], b["round"], b["number"]): b["used_as"]
+            for b in (model_pass or {}).get("bridges") or []}
+    soft_by = ((model_pass or {}).get("soft_findings_by_turn") or {}) if ran else {}
+    hard, soft, turns = [], [], []
+    for fid, ts in (detective or {}).get("figures", {}).items():
+        for t in ts:
+            rnd = t["round"] or 1
+            kind, body = bodies.get((fid, rnd), ("contribution", None))
+            for h in t.get("hard", []):
+                hard.append({"figure_id": fid, "round": t["round"], "surface": h["surface"],
+                             "lineages": h["lineages"], "sentence": _sentence(body, h, kind)})
+            # The reading's own verdict on an explanation where there is one, else code's signal.
+            unused = [b["concept"] for b in t.get("signals", {}).get("bridges_unused", [])
+                      if used.get((fid, rnd, b["number"]), "not_used") == "not_used"]
+            turns.append({"figure_id": fid, "round": t["round"], "seat": t["seat"],
+                          "checked": bool(t.get("reconciled")),
+                          "hard": [h["surface"] for h in t.get("hard", [])],
+                          "soft": len(soft_by.get(f"{fid}:{rnd}", [])) if ran else None,
+                          "refused": [q["concept"] for q in
+                                      t.get("questions_sent_to_oracle", {}).get("items", [])],
+                          "unused": unused,
+                          "extra_opened": len(t.get("signals", {}).get("opened_not_surfaced", []))})
+    for found in soft_by.values():
+        soft += [{"figure_id": f["turn"]["figure_id"], "round": f["turn"]["round"],
+                  **{k: f[k] for k in ("quote", "kind", "confidence", "reason")}} for f in found]
+    return {"hard_items": hard, "soft_items": soft,
+            "turns": sorted(turns, key=lambda t: (t["round"] or 1, t["seat"] or 0)),
+            "pass_status": (model_pass or {}).get("status", "not_run"),
+            "catch": catch_rate(model_pass.get("prompt_sha256")) if ran else None}
 
 
 REPORT_FAILED = "The Detective's report failed. Nothing was checked."
@@ -846,19 +995,158 @@ def _check_run(data: dict[str, Any] | None, facts: dict[str, Any], label: str,
                             "events.jsonl" + (f" (up to seq {upto})" if upto is not None else ""))
 
 
+STAGE_SHORT = {"preflight": "before the start", "host_triage": "at the Host", "host_score": "at the Host",
+               "host_cast": "at the Host", "researcher": "at the research", "intervention": "at the research",
+               "choir": "at the figures", "editor": "at the Editor", "detective": "at the Detective",
+               "unknown": "place unknown"}
+
+
+def run_centre(facts, figures, ended) -> list[str]:
+    """The centres: one short figure, and two or three small words under it, always inside the hole."""
+    if ended:
+        return ["Stopped" if ended["class"] == "stopped" else "Failed", STAGE_SHORT[ended["stage"]]]
+    return [str(facts["status"] or "Unfinished").capitalize(),
+            f"{figures['value']} of {figures['cast_size']} figures" if figures.get("cast_size")
+            else "no figures"]
+
+
+def evidence_centre(claims) -> list[str]:
+    return ["–", "not assessed"] if claims["status"] == "not_assessed" else [claims["display"],
+                                                                            "claims grounded"]
+
+
 def deliberation_centre(challenges: dict[str, Any]) -> list[str]:
-    """The deliberation cluster's headline. "No contest" only when the ring raised no challenge,
-    no direct question and no disagreeing stance; otherwise the counts. Never "None": a run with
-    no topology, or no ring turn, reads "not assessed"."""
+    """Every challenge, direct question and disagreeing stance, as one number; the list says which."""
     if challenges["status"] == "not_in_topology":
-        return ["not in this topology", ""]
+        return ["Alone", "no debate"]
     if challenges["status"] == "not_assessed":
-        return ["not assessed", ""]
-    c, q, d = challenges["challenges"], challenges["questions"], challenges["disagrees"]
-    if c + q + d == 0:
-        return ["No contest", ""]
-    line = f"{c} challenges · {d} disagrees"
-    return [line + (f" · {q} questions" if q else ""), ""]
+        return ["–", "no debate"]
+    n = challenges["challenges"] + challenges["questions"] + challenges["disagrees"]
+    return [str(n), "contest raised" if n == 1 else "contests raised"]
+
+
+# ---------------------------------------------------------------- what the report's words need (P10-J)
+
+# A run from before the `failure` annotation (8a) names its failure only by the exception's class.
+_STAGE_OF = {"HostTriageInvalid": ("host_triage", "invalid"), "HostScoreInvalid": ("host_score", "invalid"),
+             "HostCastInvalid": ("host_cast", "invalid"), "EditorInvalid": ("editor", "invalid"),
+             "ResearcherFailed": ("researcher", "researcher_failed"), "ChoirHardFail": ("choir", "hard_fail")}
+# Where a run had got to: the latest of these events, for one that was stopped.
+_STAGE_AT = {"host_bound": "host_triage", "host_score_bound": "host_score", "host_cast_bound": "host_cast",
+             "research_input": "researcher", "intervention_bound": "intervention", "figure_bound": "choir",
+             "editor_bound": "editor", "detective_bound": "detective"}
+
+
+def how_it_ended(run_dir: Path, events, facts) -> dict[str, Any] | None:
+    """{stage, class, figures, reasons} of a run that failed or was stopped, else None. Codes only: an
+    error's text is never in it (Decisions N8)."""
+    if facts["status"] not in ("failed", "aborted"):
+        return None
+    if facts["status"] == "aborted":
+        at = [_STAGE_AT[e["type"]] for e in events if e["type"] in _STAGE_AT]
+        return {"stage": at[-1] if at else "unknown", "class": "stopped", "figures": {}, "reasons": []}
+    summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+    named = (summary.get("annotations") or {}).get("failure") or {}
+    raised = re.match(r"\w*", str(facts["failure"] or "")).group(0)
+    stage, cls = _STAGE_OF.get(raised, ("unknown", "other"))
+    figures = named.get("figures")
+    if figures is None and (named.get("class") or cls) == "hard_fail":
+        figures = {e["figure"]: e["payload"].get("failure_class") for e in events
+                   if e["type"] == "figure_failed" and e.get("figure")}
+    return {"stage": named.get("stage") or stage, "class": named.get("class") or cls,
+            "figures": figures or {},
+            "reasons": list((_first(events, "researcher_failed") or {}).get("payload", {})
+                            .get("reasons") or [])}
+
+
+def research_passes(events) -> list[dict[str, Any]]:
+    """Each pass the Researcher made that the figures' facts came from: the last before the panel (a
+    corrected question is researched again) and the one after a round. Sources, dates and quotes'
+    lengths as the pack holds them; the gaps' texts from its input when it made no pack."""
+    passes: list[dict[str, Any]] = []
+    for e in (e for e in events if e["role"] == "researcher"):
+        kind, p = e["type"], e["payload"]
+        if kind == "research_input":
+            passes.append({"stage": p.get("stage") or "pre_panel", "searches": [], "pages": [],
+                           "refused": [], "usd": 0.0, "titles": {},
+                           "gaps": [{"text": g["text"], "status": None, "accepted": [], "rejected": []}
+                                    for g in p["input"]["gaps"]]})
+        if not passes:
+            continue
+        now = passes[-1]
+        if kind == "round_trip":
+            now["usd"] += p["est_cost_usd"]
+        elif kind == "research_query":
+            now["searches"].append({"id": p["query_id"], "query": p["query"], "results": None})
+            now["usd"] += EXA_PRICE_PER_REQUEST_USD
+        elif kind == "research_results":
+            for s in now["searches"]:
+                if s["id"] == p["query_id"]:
+                    s["results"] = len(p.get("results") or [])
+            now["titles"].update({r["url"]: r.get("title") for r in p.get("results") or [] if "url" in r})
+        elif kind == "research_refused":
+            now["refused"].append(p["reason"])
+        elif kind == "research_fetch":
+            now["pages"].append({"url": p["url"], "title": now["titles"].get(p["url"]),
+                                 "status": p["status"]})
+        elif kind == "fact_pack":
+            now["gaps"] = [{"text": g["text"], "status": g["status"],
+                            "accepted": [_fact(c) for c in g["accepted"]],
+                            "rejected": [{**_fact(r["claim"]), "reasons": r["reasons"]}
+                                         for r in g["rejected"]]} for g in p["pack"]["gaps"]]
+    before = [p for p in passes if p["stage"] == "pre_panel"][-1:]
+    kept = before + [p for p in passes if p["stage"] != "pre_panel"]
+    return [{**{k: v for k, v in p.items() if k != "titles"}, "usd": round(p["usd"], 8)} for p in kept]
+
+
+def _fact(c) -> dict[str, Any]:
+    return {"claim": c["claim"], "url": c["url"], "date": c.get("date"),
+            "contestation": c.get("contestation"), "extract_words": word_count(c["extract"])}
+
+
+def wording(convergence) -> dict[str, Any] | None:
+    """{first, last}: each snapshot's shared wording as the means over the pairs, the gap between them,
+    and the phrase most figures share; `last` None when there was one round."""
+    if convergence is None:
+        return None
+
+    def snapshot(s):
+        if s is None:
+            return None
+
+        def mean(field):
+            values = [p[field] for p in s["phrasing"]["pairs"] if p[field] is not None]
+            return sum(values) / len(values) if values else None
+        best = (s["phrasing"]["top_shared"] or [None])[0]
+        return {"answers": mean("answer"), "books": mean("source"), "gap": s["phrasing"]["excess"],
+                "phrase": best and best["trigram"], "phrase_figures": best and best["figures"],
+                "round": max((f["round"] for f in s["figures"].values() if f.get("round")), default=None)}
+    return {k: snapshot(convergence["snapshots"].get(name))
+            for k, name in (("first", "round_1"), ("last", "last_round"))}
+
+
+def what_was_found(run_dir, events, facts, record, convergence) -> dict[str, Any]:
+    """The run's facts that belong to no one measure. The score is the last one given: with the
+    Researcher the first was provisional, and the steering measure still shows that one."""
+    decided = (_first(events, "host_decision_record") or {}).get("payload") or {}
+    scores = [e["payload"] for e in events if e["type"] == "host_scoring"]
+    classified = [e["payload"]["classification"]["units"] for e in events
+                  if e["type"] == "host_classification"]
+    score = {"governing_total": scores[-1]["governing_total"], "topology": scores[-1]["topology"],
+             "status": scores[-1].get("score_status")} if scores else None
+    unit = classified[-1][scores[-1].get("governing_unit") or 0] if scores and classified else {}
+    first = decided.get("scoring_provisional")
+    triage = (_last(events, "host_triage") or {}).get("triage") or {}
+    passes = research_passes(events)
+    needed = None if triage.get("outcome") != "proceed" else any(
+        g.get("kind") == "needs_research" for g in triage.get("factual_gaps") or [])
+    seen = (record.get("research") or {})
+    return {"ended": how_it_ended(run_dir, events, facts), "research": passes, "research_needed": needed,
+            "search_usd": round(sum(len(p["searches"]) for p in passes) * EXA_PRICE_PER_REQUEST_USD, 6),
+            "pack_unseen": bool(seen.get("view")) and seen.get("choir_input_schema_version") == "2",
+            "stood": score, "provisional": first and {k: first[k] for k in ("governing_total", "topology")},
+            "dimensions": [{"dimension": d, "points": unit[d]["score"], "rationale": unit[d]["rationale"]}
+                           for d in DIMENSIONS if d in unit], "wording": wording(convergence)}
 
 
 def build_scorecard(run_dir: Path, detective: Path | None = None,
@@ -925,27 +1213,32 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
     statements = [STATEMENTS["coverage"], STATEMENTS["self_limitation"]]
     if not ran:
         statements.append(STATEMENTS["not_yet"])
+    record = build_record(run_dir, events)  # what was said, for the reader (6f.5c)
+    found = what_was_found(run_dir, events, facts, record, conv)
+    if found["stood"]:
+        deliberation[0]["stood_share"] = found["stood"]["governing_total"] / HOST_MAX
+    if ran:
+        claims["items"] = claim_items(run_dir, events, section, record)
+        claims["ledger_version"] = section.get("ledger_version", 2)
+    evidence[2].update(detective_evidence(events, det, section))
+    if det is None and section is None and report_failed(events):
+        evidence[2]["pass_status"] = "report_failed"
     return {
         "rules_version": RULES_VERSION,
         "facts": {**facts, "answer": editor_answer(run_dir, events),
                   "host_answer": host_answer(events)},
-        "record": build_record(run_dir, events),  # what was said, for the reader (6f.5c)
+        "record": record, "found": found,
         "inputs": {"run": {"file": "events.jsonl", "run_id": facts["run_id"],
                            "sha256": facts["events_sha256"]},
                    "detective": det_ref, "convergence": conv_ref, "model_pass": mp_ref},
         "clusters": [
             {"key": "run", "title": "The run", "subtitle": "What it cost", "measures": run,
-             "centre": [facts["status"].capitalize() if facts["status"] == "complete"
-                        else f"{facts['status'].capitalize()}: {facts['failure']}"
-                        if facts["failure"] else str(facts["status"]).capitalize(),
-                        f"{figures['value']} of {figures['cast_size']} figures"
-                        if figures.get("cast_size") else "no figures"],
+             "centre": run_centre(facts, figures, found["ended"]),
              "fills": ("Cost fills half a cent per 1% up to $0.50; time 6 s per 1% up to 600 s; "
                        "figures by the share that contributed.")},
             {"key": "evidence", "title": "The evidence",
              "subtitle": "What the answer stands on", "measures": evidence,
-             "centre": [claims["display"] if claims["status"] != "not_assessed"
-                        else "not assessed", "claims grounded"],
+             "centre": evidence_centre(claims),
              "fills": ("Claims fill by the share grounded; citations by the share opened; the "
                        "Detective by the share of turns audited.")},
             {"key": "deliberation", "title": "The deliberation",

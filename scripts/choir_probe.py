@@ -1745,8 +1745,9 @@ PROMPTS_7B2 = {
     # f73b1ac20f3c9350c22b0eb6011c4566b5fc3771a15def7ba8a36c62328b3a5a (ring).
     "editor_hub.md": "a7209938da69278660d9e4c6ae62c3fea3183c6c3e053338a2f72427f1bb6659",
     # P10-J: "up to three further rounds" is "up to two". Was
-    # a8abf58ec58f645b581af4aad3baf803fe769594a143671bded91bc30bc3f609.
-    "editor_ring.md": "544b73747f1ac8981e733e4d12822c3c45b36462ea7547f0be80be5b5752d950",
+    # a8abf58ec58f645b581af4aad3baf803fe769594a143671bded91bc30bc3f609. Again P10-J: what no_turn_left
+    # means. Was 544b73747f1ac8981e733e4d12822c3c45b36462ea7547f0be80be5b5752d950.
+    "editor_ring.md": "20953cbe8bb1af5047d7c6fe864b4a53629759f91067303b97a53a47130959a9",
     "detective.md": "747f692ee27de73ce6fcfc67178ad81ec1149fbb356066643c5ce4d38e90f82c",
     "host_intervention.md": "ced3812d8d0dbbb6b9b091616057d9af7b19a6d8cfe27e14a01185e0920198ae",
     # Phase 9 step 4 (J6 amended): corpus suitability judged with one search's passages

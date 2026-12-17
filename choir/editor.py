@@ -657,8 +657,11 @@ def compile_ring_editor_input(choir_input, record, ring: dict[str, Any],
         "figures": figures,
         "ring": {
             "rounds": rounds_out,
-            "questions": [{k: q[k] for k in ("id", "asker", "to", "text", "state",
-                                             "from_challenge")}
+            # P10-J: `no_turn_left` for a question after its target's last turn; a ring from before
+            # question_end_states keeps the registry's own state.
+            "questions": [{**{k: q[k] for k in ("id", "asker", "to", "text", "state",
+                                                "from_challenge")},
+                           "state": ring.get("question_end_states", {}).get(q["id"], q["state"])}
                           for q in ring["registry"]["questions"]],
             "challenge_end_states": ring["challenge_end_states"],
             "stop_reason": ring["stop_reason"],

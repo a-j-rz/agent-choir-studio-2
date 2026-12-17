@@ -27,7 +27,9 @@ research() composes the prompt and one input message, runs call_model, parses th
 exactly one message item must validate), runs verify(), and emits the pack and its Choir view. The
 message begins with the UTC date the run began (P10-J: the trace's started_at; recorded as `today` in
 research_input; given to no other seat).
-An invalid output emits research_invalid and raises ResearchFailed: no repair, no guess.
+An output that cannot be read emits research_invalid and raises ResearchFailed: no repair, no guess.
+Faults in the form of one that can (factpack.settle, P10-J) do not: each is settled towards giving the
+figures less, and named in one research_faults event before fact_pack. With none there is no such event.
 
 Stages (7c): research() runs before the panel (`pre_panel`, the default) and at most once more,
 as the token-ring intervention (`intervention`). In a stage other than pre_panel every event it
@@ -51,7 +53,7 @@ from core.config import (RESEARCH_MAX_FETCHES, RESEARCH_MAX_FETCHES_PER_QUERY,
                          RESEARCH_MAX_QUERIES, RESEARCH_MAX_ROUND_TRIPS)
 from core.llm import add_spend, call_model, check_budget
 from research.factpack import (TEXT_FORMAT, FactPack, ResearchFailed, ResearcherOutput,
-                               ResearchInput, choir_view, verify)
+                               ResearchInput, choir_view, settle, verify)
 from scripts.identity_scan import load_terms, terms_path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -289,11 +291,14 @@ async def research(research_input: ResearchInput, trace, search_backend,
         if result.stop_reason != "answered":
             raise ResearchFailed([result.stop_reason], {"message_texts": result.message_texts})
         output = parse_output(result.message_texts)
+        faults = settle(output, research_input).faults
         pack = verify(output, research_input, state()["fetched_ok"])
     except ResearchFailed as failure:
         trace.emit("research_invalid", ROLE, {"reasons": failure.reasons,
                                               "detail": failure.detail})
         raise
+    if faults:
+        trace.emit("research_faults", ROLE, {"faults": faults})
     trace.emit("fact_pack", ROLE, {"pack": pack.model_dump()})
     view = choir_view(pack)
     trace.emit("fact_pack_choir_view", ROLE, {

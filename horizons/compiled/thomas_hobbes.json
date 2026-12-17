@@ -20241,7 +20241,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -22669,5 +22670,5 @@
   ],
   "oracle_epoch": "An educated person in England and France in the mid-seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "e578ce5c07f4a437c909bb6e8ab7de13ffb7e36acfd78a3826b76de6b17f1d28"
+  "sources_sha256": "1f8933c746f30c2c30b52dadaec0c5a37a500ec660ed722f167ea474b3a0c3af"
 }

@@ -68,6 +68,17 @@
     },
     {
       "lineages": [
+        "price_and_value"
+      ],
+      "stems": [
+        "valu"
+      ],
+      "terms": [
+        "value"
+      ]
+    },
+    {
+      "lineages": [
         "wine_and_liquor"
       ],
       "stems": [
@@ -13939,17 +13950,6 @@
     },
     {
       "lineages": [
-        "price_and_value"
-      ],
-      "stems": [
-        "valu"
-      ],
-      "terms": [
-        "value"
-      ]
-    },
-    {
-      "lineages": [
         "habit"
       ],
       "stems": [
@@ -15864,7 +15864,6 @@
     "utility bills",
     "vacuum domicilium",
     "valium",
-    "value",
     "variable reward",
     "velocipede",
     "video call",
@@ -24368,5 +24367,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 400 BCE.",
   "schema_version": "3",
-  "sources_sha256": "9a4ddf58159824e2eb31cc66c5b529a6718760d190950559f8c87d4e565d99b3"
+  "sources_sha256": "bb80bd02c154311a48f6ec9161f0cb988bf2cf5c08db6c0b9ece43737525621d"
 }

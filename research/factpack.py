@@ -12,8 +12,12 @@ that passed: a contestation naming a rejected claim is dropped, a corroborated_b
 is removed, and each removal is recorded on the claim as references_dropped ("F4: rejected
 (contestation)"); then contestation_number checks what remains against the extracts of this gap's
 accepted claims. A claim pass 2 rejects can orphan another's reference, so pass 2 repeats until
-nothing changes (at most once per claim). A pack whose structure is
-wrong (gap ids, claim counts, duplicate ids) is invalid: verify() raises ResearchFailed.
+nothing changes (at most once per claim).
+
+Before both, settle() (P10-J) deals with faults in the form: a gap left out, added or given twice, claims
+under a gap that is not `found`, a claim id used twice, too many claims. Each is settled by one rule and
+always towards giving the figures less: a claim it touches is rejected, with a name from FORM_FAULTS, and
+never moved, relabelled or counted as support for another. What was settled is returned as `faults`.
 
 The extract is checked against the page text exactly as it was returned to the model (cut at
 RESEARCH_PAGE_TEXT_MAX_CHARS, marker included): the model can only quote what it saw. Both sides
@@ -43,10 +47,11 @@ Known gaps (what code does not check):
 """
 
 import calendar
+from collections import Counter
 import datetime
 import re
 import unicodedata
-from typing import Literal, Mapping
+from typing import Any, Literal, Mapping, NamedTuple
 
 from pydantic import BaseModel, ConfigDict
 
@@ -60,8 +65,8 @@ CheckedStatus = Literal["found", "searched_not_found", "not_searched", "claims_r
 
 CLAIM_CHECKS = ("url_not_fetched_ok", "extract_not_verbatim", "extract_length",
                 "number_not_in_extract", "bad_reference", "contestation_number")
-INVALID = ("gap_missing", "gap_unknown", "gap_duplicated", "too_many_claims",
-           "claims_on_unfound", "found_without_claims", "duplicate_claim_id")
+# Why settle() rejects a claim, whatever it says.
+FORM_FAULTS = ("claim_on_unfound_gap", "duplicated", "over_the_limit")
 
 _FROZEN = ConfigDict(frozen=True, extra="forbid")
 
@@ -100,8 +105,8 @@ class GapResult(BaseModel):
     model_config = _FROZEN
     gap_id: str
     status: GapStatus
-    # The cap and "claims only when found" are verify()'s checks, not the parser's, so that a
-    # breach carries its own name (too_many_claims, claims_on_unfound) instead of a parse failure.
+    # The cap and "claims only when found" are settle()'s, not the parser's: a breach rejects the
+    # claims concerned under its own name, instead of losing the whole output.
     claims: list[Claim]
 
 
@@ -160,7 +165,7 @@ assert set(TEXT_FORMAT["schema"]["properties"]) == set(ResearcherOutput.model_fi
 class RejectedClaim(BaseModel):
     model_config = _FROZEN
     claim: Claim
-    reasons: list[str]  # names from CLAIM_CHECKS, in that order
+    reasons: list[str]  # names from CLAIM_CHECKS, in that order; or from FORM_FAULTS alone
 
 
 class AcceptedClaim(Claim):
@@ -190,7 +195,7 @@ class FactPack(BaseModel):
 
 
 class ResearchFailed(Exception):
-    """The Researcher's output is invalid, or could not be parsed. Never repaired."""
+    """The Researcher gave no output that can be read (or its call stopped short). Never repaired."""
 
     def __init__(self, reasons: list[str], detail: object = None):
         super().__init__(f"research invalid: {', '.join(reasons)}")
@@ -309,27 +314,58 @@ def word_count(text: str) -> int:
 
 # ---- verify ---------------------------------------------------------------------------------
 
-def _invalid(output: ResearcherOutput, research_input: ResearchInput) -> list[str]:
-    """The structural checks, in INVALID's order. Any one makes the whole output invalid."""
+class Settled(NamedTuple):
+    """The output with its form settled: every gap asked for, once, in the input's order."""
+    gaps: list[tuple[GapResult, list[list[str]]]]  # (the gap, per claim its FORM_FAULTS reasons)
+    faults: list[dict[str, Any]]  # what was settled, for the research_faults event
+
+
+def settle(output: ResearcherOutput, research_input: ResearchInput) -> Settled:
+    """Faults in the form, settled by code and always towards giving less (see the module's note)."""
+    faults: list[dict[str, Any]] = []
+
+    def fault(kind: str, gap_id: str, claims=()) -> None:
+        faults.append({"fault": kind, "gap_id": gap_id, "claim_ids": [c.id for c in claims]})
+
     wanted = [g.gap_id for g in research_input.gaps]
-    got = [g.gap_id for g in output.gaps]
-    reasons = []
-    if any(g not in got for g in wanted):
-        reasons.append("gap_missing")
-    if any(g not in wanted for g in got):
-        reasons.append("gap_unknown")
-    if len(set(got)) != len(got):
-        reasons.append("gap_duplicated")
-    if any(len(g.claims) > RESEARCH_MAX_CLAIMS_PER_GAP for g in output.gaps):
-        reasons.append("too_many_claims")
-    if any(g.claims and g.status != "found" for g in output.gaps):
-        reasons.append("claims_on_unfound")
-    if any(g.status == "found" and not g.claims for g in output.gaps):
-        reasons.append("found_without_claims")
-    ids = [c.id for g in output.gaps for c in g.claims]
-    if len(set(ids)) != len(ids):
-        reasons.append("duplicate_claim_id")
-    return reasons
+    uses = Counter(c.id for g in output.gaps for c in g.claims)
+    for g in output.gaps:
+        if g.gap_id not in wanted:
+            fault("gap_not_asked_for", g.gap_id, g.claims)
+    settled = []
+    for gap_id in wanted:
+        given = [g for g in output.gaps if g.gap_id == gap_id]
+        if not given:
+            fault("gap_left_out", gap_id)
+            settled.append((GapResult(gap_id=gap_id, status="not_searched", claims=[]), []))
+            continue
+        claims = [c for g in given for c in g.claims]
+        twice = len(given) > 1
+        if twice:
+            fault("gap_given_twice", gap_id, claims)
+        reasons: list[list[str]] = []
+        for g in given:
+            if g.claims and g.status != "found":
+                fault("claims_on_unfound_gap", gap_id, g.claims)
+            if len(g.claims) > RESEARCH_MAX_CLAIMS_PER_GAP:
+                fault("over_the_limit", gap_id, g.claims[RESEARCH_MAX_CLAIMS_PER_GAP:])
+            for n, c in enumerate(g.claims):
+                reasons.append([name for name, at_fault in zip(FORM_FAULTS, (
+                    g.status != "found", twice or uses[c.id] > 1,
+                    n >= RESEARCH_MAX_CLAIMS_PER_GAP)) if at_fault])
+        reused = [c for c in claims if uses[c.id] > 1]
+        if reused:
+            fault("claim_id_used_twice", gap_id, reused)
+        status = given[0].status
+        if twice:  # no claim of either is left: the furthest that both can still be taken to say
+            said = {g.status for g in given}
+            status = "found" if any(g.claims and g.status == "found" for g in given) else \
+                "not_searched" if said == {"not_searched"} else "searched_not_found"
+        elif status == "found" and not claims:
+            fault("found_without_claims", gap_id)
+            status = "searched_not_found"
+        settled.append((GapResult(gap_id=gap_id, status=status, claims=claims), reasons))
+    return Settled(settled, faults)
 
 
 def check_claim(claim: Claim, pack_ids: set[str], fetched_ok: Mapping[str, str]) -> list[str]:
@@ -372,44 +408,39 @@ def resolve(claim: Claim, accepted_ids: set[str], page: str) -> AcceptedClaim:
 
 def verify(output: ResearcherOutput, research_input: ResearchInput,
            fetched_ok: Mapping[str, str]) -> FactPack:
-    """The FactPack, built by code from the model's output. Raises ResearchFailed if invalid.
+    """The FactPack, built by code from the model's output, its form settled first (settle).
 
     fetched_ok: url → page text as returned to the model, for every fetch with status ok.
     """
-    reasons = _invalid(output, research_input)
-    if reasons:
-        raise ResearchFailed(reasons)
-    pack_ids = {c.id for g in output.gaps for c in g.claims}
-    failed = {c.id: check_claim(c, pack_ids, fetched_ok) for g in output.gaps for c in g.claims}
+    gaps = settle(output, research_input).gaps
+    pack_ids = {c.id for g, _ in gaps for c in g.claims}
+    # Per gap, per claim: why it is rejected. By place, not by id: an id can be given twice.
+    failed = [[list(why) or check_claim(c, pack_ids, fetched_ok) for c, why in zip(g.claims, form)]
+              for g, form in gaps]
     while True:  # pass 2, to a fixed point: each round rejects at least one more claim, or stops
-        accepted_ids = {cid for cid, why in failed.items() if not why}
-        resolved = {}
+        accepted_ids = {c.id for (g, _), whys in zip(gaps, failed)
+                        for c, why in zip(g.claims, whys) if not why}
+        accepted: list[list[AcceptedClaim]] = []
         changed = False
-        for gap in output.gaps:
-            extracts = {n for c in gap.claims if c.id in accepted_ids for n in numbers(c.extract)}
-            for claim in gap.claims:
-                if claim.id not in accepted_ids:
-                    continue
+        for (gap, _), whys in zip(gaps, failed):
+            standing = [(c, why) for c, why in zip(gap.claims, whys) if not why]
+            extracts = {n for c, _ in standing for n in numbers(c.extract)}
+            accepted.append([])
+            for claim, why in standing:
                 kept = resolve(claim, accepted_ids, fetched_ok[claim.url])
                 if kept.contestation and any(n not in extracts
                                              for n in numbers(kept.contestation)):
-                    failed[claim.id].append("contestation_number")
+                    why.append("contestation_number")
                     changed = True
-                resolved[claim.id] = kept
+                accepted[-1].append(kept)
         if not changed:
             break
-    by_id = {g.gap_id: g for g in output.gaps}
     checked = []
-    for gap in research_input.gaps:
-        result = by_id[gap.gap_id]
-        accepted = [resolved[c.id] for c in result.claims if not failed[c.id]]
-        rejected = [RejectedClaim(claim=c, reasons=failed[c.id]) for c in result.claims
-                    if failed[c.id]]
-        status = result.status
-        if status == "found" and not accepted:
-            status = "claims_rejected"
-        checked.append(CheckedGap(gap_id=gap.gap_id, text=gap.text, status=status,
-                                  accepted=accepted, rejected=rejected))
+    for asked, (gap, _), whys, kept in zip(research_input.gaps, gaps, failed, accepted):
+        status = "claims_rejected" if gap.status == "found" and not kept else gap.status
+        checked.append(CheckedGap(
+            gap_id=asked.gap_id, text=asked.text, status=status, accepted=kept,
+            rejected=[RejectedClaim(claim=c, reasons=why) for c, why in zip(gap.claims, whys) if why]))
     return FactPack(input=research_input, gaps=checked)
 
 

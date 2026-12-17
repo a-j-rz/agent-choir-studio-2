@@ -17633,7 +17633,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -18963,5 +18964,5 @@
   ],
   "oracle_epoch": "An educated person in Switzerland around 1961.",
   "schema_version": "3",
-  "sources_sha256": "f4cf612f64aab24b645767768722285c2261b81da7fe6c91797f0bb5dee1dc4f"
+  "sources_sha256": "bd0f1ba05ce10bdc1639dc975990a89ebf2fd25f6598432085eb9eecbdfa3846"
 }

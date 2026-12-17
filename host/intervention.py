@@ -220,7 +220,8 @@ def pack_ids(pack: FactPack | None) -> list[str]:
 def renumber(pack: FactPack, highest: int) -> tuple[FactPack, dict[str, str], list[str]]:
     """(renumbered pack, mapping, unmapped tokens). Every claim id, in pack order, maps to
     F{highest+1}, …; apply_mapping applies it once. Nothing else changes."""
-    mapping = {cid: f"F{highest + i}" for i, cid in enumerate(pack_ids(pack), 1)}
+    # An id the Researcher used twice (both claims rejected, P10-J) is one name: it maps once.
+    mapping = {cid: f"F{highest + i}" for i, cid in enumerate(dict.fromkeys(pack_ids(pack)), 1)}
     renumbered, unmapped = apply_mapping(pack, mapping)
     return renumbered, mapping, unmapped
 
@@ -261,7 +262,7 @@ def check_namespace(pack: FactPack, mapping: dict[str, str], pre_ids: list[str])
     """Raises unless the mapping was applied exactly once: the pack's ids are the mapping's values
     in order, none is a pre-panel id, and every reference an accepted claim makes names one of
     them. A skipped mapping leaves colliding ids; a doubled one leaves ids off the mapping."""
-    ids = pack_ids(pack)
+    ids = list(dict.fromkeys(pack_ids(pack)))
     if ids != list(mapping.values()):
         raise ValueError(f"renumbered ids {ids} are not the mapping's values "
                          f"{list(mapping.values())}: the mapping was skipped or applied twice")

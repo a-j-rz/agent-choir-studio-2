@@ -19699,7 +19699,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -21916,5 +21917,5 @@
   ],
   "oracle_epoch": "An educated person in Prussia in the later eighteenth century.",
   "schema_version": "3",
-  "sources_sha256": "8c174102828cc81c30800a72977af24c294117b099cc6b4f4399b9cb985f78e3"
+  "sources_sha256": "86528051b1e9186f5a64752f787067b7c4a2de3db2968e87a297263fd1e862f9"
 }

@@ -20425,7 +20425,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -23081,5 +23082,5 @@
   ],
   "oracle_epoch": "An educated person in Florence in the early sixteenth century.",
   "schema_version": "3",
-  "sources_sha256": "d71846bf03db90d374d10d5381d4f1637e29459d61314f2e9f921b4926990225"
+  "sources_sha256": "47cee5f78ba2253f95791a5eea5fbe9f759948f9c15d8d5339e1f1c0978c7574"
 }

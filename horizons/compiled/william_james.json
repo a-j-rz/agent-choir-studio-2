@@ -18597,7 +18597,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -20378,5 +20379,5 @@
   ],
   "oracle_epoch": "An educated person in New England and Europe at the turn of the twentieth century.",
   "schema_version": "3",
-  "sources_sha256": "1db3e5d2527592b2af9f6c5c67fc177041fe7539a315f8ea9728337678723516"
+  "sources_sha256": "ae43e4b2ff29b668f596ae77f718943a2ef97baa33f6d4e41db3fe71160a23d0"
 }

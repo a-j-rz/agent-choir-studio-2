@@ -20944,7 +20944,8 @@
           "markers": [],
           "sense_id": "price_and_value.cowries",
           "terms": [
-            "price"
+            "price",
+            "value"
           ]
         },
         {
@@ -23814,5 +23815,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the late fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "6b916205898c589acab79619feade119c4bfe6294529447c5b071b4d0fd2e104"
+  "sources_sha256": "674ebd6d94ebe721fe28d18410d270fada5c86fbabf9c917cba8f36ecb13e37a"
 }

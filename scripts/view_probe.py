@@ -112,7 +112,9 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
     76  the card: four steps from the first, each with its mark; the count; the 24 in the roster's order, and
         which of them are lit, also where the Host wrote in another order. One size throughout
     77  the call, on the page's own code with a clock of the probe's: who shows when, live and in a replay; never
-        twice, nor to one who comes later; a failure and a skip. A question that opens during it is held, with
+        twice; a failure and a skip. Only once the four are final (P10-J): not while the Host's card waits for
+        a yes, and after "Not quite" the final four alone; for a reader who was away, when they come back, unless
+        a figure has finished speaking or they went elsewhere. A question that opens during it is held, with
         every sign of it, until the fourth has had their turn or a skip; not for a reader who is elsewhere, nor
         with reduced motion; and never for good, with the call broken on purpose. (76, 77: a SKIP without an engine)
 
@@ -1036,9 +1038,9 @@ def case_26(m):
 
 
 # The standalone report of reported()'s run, from scripts/run_report.py as it was before 10b. A
-# change meant to alter the standalone report replaces this: last P10-J, the rules
-# version, the cost bands and the zones drawn from them.
-STANDALONE_SHA256 = "b359bb86d7ebcd7fee89cb0f24b0dc635f85354e22bb87b684b11fee1acd2174"
+# change meant to alter the standalone report replaces this: last P10-J, the report that says what it
+# found (choir.findings).
+STANDALONE_SHA256 = "88e663b92deba922489d0e87f1cc5fa428220cf47c5ba3aca9addc3c648f7de1"
 
 
 def reported(root: Path, n=0, kind="run_complete", **payload) -> Path:
@@ -1069,7 +1071,7 @@ async def case_27(m):
         check(page.status_code == 200, f"a finished run: {page.status_code}", m)
         for gone in ("<header>", 'class="answer"', "Read the deliberation"):
             check(gone not in page.text, f"the embedded report holds {gone}", m)
-        for kept in ('id="rings"', 'id="tiles"', 'class="legend"', 'id="panel-cost"', "<footer>",
+        for kept in ('class="top"', 'class="rings"', 'class="legend"', 'id="panel-cost"', "<footer>",
                      "light-dark("):
             check(kept in page.text, f"the embedded report lacks {kept}", m)
         policy = page.headers.get("content-security-policy", "")
@@ -1089,7 +1091,7 @@ async def case_27(m):
 
 
 def case_28(m):
-    allowed = {"app.py", "choir/view.py"}
+    allowed = {"app.py", "choir/view.py", "choir/findings.py"}  # P10-J: the report's words, read by nobody else
     read = 0
     for top in ("app.py", "choir", "core", "corpus_kit", "demo", "epistemic", "host", "research",
                 "retrieval"):
@@ -2222,7 +2224,7 @@ def case_62(m):
     reach = {"choir/veneer.py"}
     while more := {n for n, uses in needs.items() if uses & reach} - reach:
         reach |= more
-    check(reach == {"choir/veneer.py", "choir/view.py", "app.py"}, f"the veneer is reached by {reach}", m)
+    check(reach == {"choir/veneer.py", "choir/view.py", "choir/findings.py", "app.py"}, f"the veneer is reached by {reach}", m)
     for name in ("choir/editor.py", "choir/figure_turn.py", "choir/detective_input.py", "core/llm.py"):
         check(name in files and name not in reach, f"{name} is not here, or reaches the veneer", m)
     readers = {p.relative_to(ROOT).as_posix() for top in (*tops, "prompts", "frontend", "scripts")
@@ -2392,10 +2394,9 @@ def case_65(m):
             card = build_scorecard(d)
             for embedded in (False, True):
                 page = render(card, embedded)
-                said = page.count("The Detective&#x27;s report failed. Nothing was checked.")
-                check((said >= 3) == says and (says or said == 0), f"{k}: the report says it {said} times", m)
-                check(("no Detective report and no model pass" in page) == (not says),
-                      f"{k}: the report shows an absence", m)
+                said = page.count("The Detective’s report failed. Nothing was checked.")
+                check((said >= 2) == says and (says or said == 0), f"{k}: the report says it {said} times", m)
+                check(("so nobody looked for leaks" in page) == says, f"{k}: what to look at", m)
     got = drawn(f"const VIEWS={json.dumps(views)},OUT={{}};const SC={{detective:()=>''}};"
                 "for(const k in VIEWS){V=VIEWS[k];OUT[k]=V.detective?[verdict(),detective(),stations().map(s=>s.note)]:null}",
                 *NAMING, "tally", "claims", "detective", "glass", "size", "SEATS", "ON", functions=("verdict", "stations"))
@@ -2465,14 +2466,16 @@ def case_66(m):
     with tempfile.TemporaryDirectory() as tmp:
         d = reported(Path(tmp))
         card = build_scorecard(d)
-        cell = {"columns": ["Claim (quote)"], "rows": [["carl_jung says so", "in carl_jungs"]], "after": []}
-        card["clusters"][1]["measures"][0]["breakdown"] = cell
         card["facts"]["cast"] = [{"figure_id": f, "name": NAMES[f]} for f in CAST]
+        card["clusters"][1]["measures"][0]["items"] = [{
+            "quote": "carl_jung says so, in carl_jungs", "class": "traced", "reason": None, "figures": ["carl_jung"],
+            "own": [], "passages": [], "facts": []}]
         kept = json.dumps(card, default=str)
-        check("<td>Jung says so</td><td>in carl_jungs</td>" in render(card, embedded=True),
-              "the full inspection prints an id in a claim", m)
-        check("<td>carl_jung says so</td>" in render(card) and json.dumps(card, default=str) == kept,
-              "the report by itself, or the card, changed", m)
+        for embedded in (True, False):
+            page = render(card, embedded)
+            check("<td>Jung says so, in carl_jungs</td>" in page and '<span class="under">Jung</span>' in page,
+                  f"embedded={embedded}: an id in a claim", m)
+        check(json.dumps(card, default=str) == kept, "the card changed", m)
     return None
 
 
@@ -2901,6 +2904,15 @@ def case_76(m):
 
 def case_77(m):
     whole, question = choosing(), choosing(ask=True)
+    question.emit("awaiting_user", "system", {"kind": "view", "timeout_s": 900, "asked": {"question": "v"}})
+    question.emit("user_response", "system", {"kind": "view", "answer": "", "via": "http"})
+    others = [f for f in NAMES if f not in CAST][:4]
+    refused = choosing(ask=True)  # "Not quite": other four were proposed, and the Host reads the question again
+    refused.events = refused.events[:next(n for n, e in enumerate(refused.events, 1) if e["type"] == "user_response")]
+    refused.events[-2]["payload"]["asked"]["cast"] = others
+    refused.events[-1]["payload"]["answer"] = {"correction": "x"}
+    for e in choosing().events[1:]:
+        refused.emit(e["type"], e["role"], e["payload"])
 
     def views(run):
         return [build_view(run.events[:n], NAMES) for n in range(1, len(run.events) + 1)]
@@ -2911,7 +2923,7 @@ def case_77(m):
     alone = choosing()  # the Host alone: complete the moment the four are known
     alone.emit("detective_skipped", "detective", {"reason": "host-only"})
     alone.end()
-    code = f"const ALL={json.dumps({'whole': views(whole), 'question': views(question), 'failed': views(failed), 'late': views(late), 'alone': views(alone), 'four': CAST})};" + """
+    code = f"const ALL={json.dumps({'whole': views(whole), 'refused': views(refused), 'others': others, 'question': views(question), 'failed': views(failed), 'late': views(late), 'alone': views(alone), 'four': CAST})};" + """
 const OUT={};let calling=null,hold=null,at_=0,queue=[],steps=[],k=0,room=null,screen='run',tab=null,shown=null,playing=false;
 let seen=[],signs=[],chatted='',focused=0,inview=0,away=false;const ROSTER=[{figure_id:'x'}],innerWidth=1280;
 const setTimeout=(f,ms)=>{const t={f,at:at_+ms};queue.push(t);return t},clearTimeout=t=>{queue=queue.filter(x=>x!==t)};
@@ -2929,16 +2941,24 @@ const pass=ms=>{const end=at_+ms;for(;;){queue.sort((a,b)=>a.at-b.at);if(!queue.
 let broken=0,oops=0;
 const begin=id=>{at_=0;queue=[];seen=[];signs=[];chatted='';oops+=broken;focused=inview=broken=0;away=false;run=id;live={id,data:null,born:{}};V=null;calling=null;hold=null;document.title=''};
 const feed=view=>{live.data={view,steps:[],models:null,script:{rounds:[],cast:{}}};try{arrived()}catch(e){broken++}};  // as refresh() does
-const asking=ALL.question.findIndex(v=>v.now==='waiting'),toAsk=()=>ALL.question.slice(0,asking+1).forEach(feed);
+const asks=kind=>ALL.question.findIndex(v=>v.pauses.some(p=>p.kind===kind&&p.open)),card1=asks('correction'),asking=asks('view');
+const toCard=()=>ALL.question.slice(0,card1+1).forEach(feed),yes=()=>{feed(ALL.question[card1+1]);focused=0;signs=[];seen=[]},toAsk=()=>{toCard();yes();ALL.question.slice(card1+2,asking+1).forEach(feed)};
+const called=()=>seen.map(x=>x[1]).filter(x=>ALL.four.includes(x)||ALL.others.includes(x));
+// the Host's card is there and nobody has said yes: nobody is called, and the card is not held
+begin('y');toCard();OUT.card=signs.at(-1);pass(9000);OUT.unsaid=[called(),signs.at(-1)];yes();ALL.question.slice(card1+2,asking).forEach(feed);pass(9000);OUT.said=called();
+begin('n');ALL.refused.forEach(feed);pass(9000);OUT.refused=called();
 // a run with no question, watched throughout; then opened again, then seen again as it goes on
 begin('a');ALL.whole.forEach(feed);pass(20000);OUT.whole=seen;seen=[];feed(ALL.whole.at(-1));pass(9000);OUT.again=seen;
-// the question arrives at the same moment as the four: held until the fourth has had their turn; then answered, and the run goes on
+// the question arrives at the same moment as the yes: held until the fourth has had their turn; then answered, and the run goes on
 begin('b');toAsk();OUT.held=[signs.at(-1),focused,inview,V.now];pass(5999);OUT.before=[signs.length,focused,inview];pass(20000);
 OUT.question=[[...seen],signs.at(-1),focused];ALL.question.slice(asking+1).forEach(feed);OUT.answered=[signs.at(-1),picture()];
 // it opens later, during the third; then skipped
-begin('b2');ALL.question.slice(0,asking).forEach(feed);ALL.whole.slice(-1).forEach(feed);pass(3100);feed(ALL.question[asking]);OUT.midway=signs.at(-1);skip();OUT.skip=[signs.at(-1),focused,picture()];pass(20000);OUT.skiplater=focused;
+begin('b2');toCard();yes();ALL.question.slice(card1+2,asking).forEach(feed);pass(3100);feed(ALL.question[asking]);OUT.midway=signs.at(-1);skip();OUT.skip=[signs.at(-1),focused,picture()];pass(20000);OUT.skiplater=focused;
 // nobody at the page when it comes; and one who leaves during the call for another run
-begin('b3');away=true;toAsk();OUT.away=[signs.at(-1),seen.some(x=>ALL.four.includes(x[1]))];pass(9000);
+begin('b3');away=true;toAsk();OUT.away=[signs.at(-1),called()];pass(9000);away=false;back();OUT.backasks=[held(),signs.at(-1)];pass(5999);OUT.back=[called(),signs.at(-1)];pass(9000);seen=[];back();pass(9000);OUT.backtwice=called();
+// away until a figure has finished speaking; away, then gone to another run
+begin('b31');away=true;ALL.late.forEach(feed);away=false;back();pass(9000);OUT.toolate=called();
+begin('b32');away=true;ALL.whole.forEach(feed);run='other';away=false;back();run='b32';back();pass(9000);OUT.gone=called();
 begin('b4');toAsk();pass(1000);run='other';release();OUT.left=[document.title.startsWith('●'),Boolean(live.pause)];
 // reduced motion: no call, nothing held
 still.matches=true;begin('b5');toAsk();OUT.stillasks=[signs.at(-1),focused];still.matches=false;
@@ -2969,6 +2989,7 @@ seen=[];at_=0;let went=null;call(V.cast,()=>{went=at_});pass(20000);OUT.played=[
     got = drawn("const VIEWS=0;" + code, *NAMING, "over", "watching", "pauses", "held", "here", "chatRun", "stepId",
                 "SEATS", "ON", "ENDED", "retries", "busy", "facts", "list2", "order",
                 "fullName", "all24", "WORK", "waiting", "size", "shouting", "broke", "CALL_MS",
+                "onscreen", "back",
                 functions=("hostList", "wall", "call", "onward", "hush", "chosen", "work", "inView", "release", "skip", "arrived", "question",
                            "present", "take", "chat", "stations"))
     if isinstance(got, Skip):
@@ -2982,12 +3003,21 @@ seen=[];at_=0;let went=null;call(V.cast,()=>{went=at_});pass(20000);OUT.played=[
     check(got["held"][0][1:] == no and got["held"][1] == 0 and got["held"][2] > 0 and got["held"][3] == "waiting",
           f"the question shows during the call: {got['held']}", m)
     check(got["before"][0] == 1 and got["before"][1] == 0 and got["before"][2] >= 4, f"before the end: {got['before']}", m)
-    check(got["question"] == [[[0, "host"], [0, "all24"], *four, [6000, None]], [6000, *yes], 1],
+    check(got["card"][1:] == yes and got["unsaid"][0] == [] and got["unsaid"][1][1:] == yes,
+          f"before the yes: {got['card']} {got['unsaid']}", m)
+    check(got["said"] == CAST, f"after it: {got['said']}", m)
+    check(got["refused"] == CAST, f"after Not quite: {got['refused']}", m)
+    check([x for x in got["question"][0] if x[1] in CAST or x[0]] == [*four, [6000, None]]
+          and got["question"][1:] == [[6000, *yes], 1],
           f"the question after the fourth: {got['question']}", m)
     check(got["answered"][0][1:] == no and got["answered"][1] == "wall", f"answered: {got['answered']}", m)
     check(got["midway"][1:] == no and got["skip"] == [[3100, *yes], 1, None] and got["skiplater"] == 1,
           f"a skip: {got['midway']} {got['skip']}", m)
-    check(got["away"] == [[0, *yes], False], f"nobody at the page: {got['away']}", m)
+    check(got["away"] == [[0, *yes], []], f"nobody at the page: {got['away']}", m)
+    check(got["backasks"][0] is False and got["backasks"][1][1:] == yes and got["back"][0] == CAST
+          and got["back"][1][1:] == yes and got["backtwice"] == [],
+          f"back at it: {got['backasks']} {got['back']} {got['backtwice']}", m)
+    check(got["toolate"] == [] and got["gone"] == [], f"too late: {got['toolate']} {got['gone']}", m)
     check(got["left"] == [True, True], f"gone to another run: {got['left']}", m)
     check(got["stillasks"] == [[0, *yes], 1], f"reduced motion: {got['stillasks']}", m)
     check(got["ended"][:2] == [False, None] and got["ended"][2][1:] == no and got["endedlater"] == 0,

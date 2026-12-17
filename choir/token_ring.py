@@ -224,6 +224,7 @@ class _Ring:
                          "challenges": [asdict(c) for c in self.registry.challenges.values()],
                          "failed": dict(self.registry.failed)},
             "challenge_end_states": self.registry.challenge_end_states(),
+            "question_end_states": self.registry.question_end_states(),  # P10-J: for the Editor
             "stop_reason": last["reason"] if last and last["decision"] == "stop" else None,
             "outcome": outcome,
         }

@@ -606,7 +606,7 @@ def case_12():
     card = build_scorecard(run_dir)
     claims = next(m for c in card["clusters"] for m in c["measures"] if m["key"] == "claims")
     html = __import__("scripts.run_report", fromlist=["render"]).render(card)
-    check(card["rules_version"] == RULES_VERSION == "4" and ">Facts<" in html,
+    check(card["rules_version"] == RULES_VERSION == "4" and "weren’t shown the facts from the research" in html,
           f"rules {card['rules_version']}", misses)
     used = json.dumps(card["inputs"])
     check('"input_schema": 1' in used, f"the model pass not verified at schema 1: {used[:200]}",

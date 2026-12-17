@@ -737,12 +737,15 @@ def unstreamed(request) -> dict:
 
 def put_back(request) -> dict:
     """A request with what P10-I changed on purpose undone: the model of a turn after round 1; the
-    Detective's prompt, its format and the declarations in its input; and the Editor's sentence that P10-J
-    changed. Anything else is left to show."""
+    Detective's prompt, its format and the declarations in its input; and the Editor's two sentences that
+    P10-J changed or added. Anything else is left to show."""
     request = unstreamed(request)
     if name_of(request) == "editor_ring_output":
         return {**request, "instructions": request["instructions"].replace(
-            "over up to two\nfurther rounds", "over up to three\nfurther rounds")}
+            "over up to two\nfurther rounds", "over up to three\nfurther rounds").replace(
+            "`no_turn_left` means\n  it came after its target's last turn: the target had no chance to answer. "
+            "Never write that it went\n  unanswered without saying so.\n", "").replace(
+            "why the ring stopped. \nA turn", "why the ring stopped.\n\nA turn")}
     if name_of(request) == "ring_turn" and request["model"] == "gpt-6.1-terra":
         return {**request, "model": "gpt-6-luna"}
     if name_of(request) == "detective_output" and request["instructions"] == dm.PROMPT_3.read_text(
@@ -1057,8 +1060,9 @@ async def case_15(m):
               == ("1 of 2", 0.5, 0.5, "amber"), f"{topology}: {claims['display']} {claims['status']}", m)
         check(claims["beside"] == {"synthesis": 1, "debate": 2} and sum(claims["counts"].values()) == 2,
               f"{topology}: beside it {claims.get('beside')}", m)
-        for words in ("the Editor&#x27;s own synthesis 1", "about the debate itself 2"):
-            check(page.count(words) == 2, f"{topology}: the report does not say {words!r} twice", m)
+        beside = "<li><b>3</b><span>aren’t scored: the Editor’s own conclusions, or about the debate itself</span>"
+        check(page.count(beside) == 1 and page.count("<td>The Editor’s own conclusion") == 1
+              and page.count("<td>About the debate") == 2, f"{topology}: what stands beside it", m)
         check("not comparable with one from an earlier version" in claims["note"]
               and card["rules_version"] == "4", f"{topology}: the explanation", m)
         rows = claims["breakdown"]["rows"]

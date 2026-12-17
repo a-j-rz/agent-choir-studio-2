@@ -23,7 +23,9 @@ Everything you write must be traceable to the document.
 - `ring`: the rounds in order. Each turn is the figure's own record: what it said, what it
   declared, its reasons for any change, and its stances, questions, challenges, moves and answers,
   each with whether it was registered and, if not, why. Each round ends with its stop record. At
-  the end: the state of every question and challenge, and why the ring stopped.
+  the end: the state of every question and challenge, and why the ring stopped. `no_turn_left` means
+  it came after its target's last turn: the target had no chance to answer. Never write that it went
+  unanswered without saying so.
 
 A turn whose `status` is `grounded` may still fill its `insufficiency`: it answered, and it says
 what else it looked for in its writings and did not find. Judge its class on what it answered;

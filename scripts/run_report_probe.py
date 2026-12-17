@@ -16,17 +16,17 @@ temporary folder. --list writes test 13's per-run statuses (every run with run_c
      8  Groundedness at its edges; no model pass → not assessed, grey
      9  no composite: no key at any level names or acts as an overall score, total or grade
     10  missing inputs: a report renders, and each dependent measure reads not assessed, grey
-    11  rings by default
+    11  what to look at, the rings, then one list: thirteen rows in four groups, every one closed, and no
+        switch, tiles or strip (P10-J)
     12  the reports page: newest first, every target exists, --all byte-identical to alone
     14  live runs only: a probe-style trace is excluded; a live failed run is listed, marked
     15  inputs given by absolute path: no absolute path or home-directory segment in the HTML
     16  a run the Host ended itself shows the Host's words, led "A:", labelled by its outcome
         (answered directly, reframed, rejected), with no disposition chip
-    17  a run with no topology: the deliberation centre reads "not assessed", never "None"; the
-        evidence centre's label is "claims grounded" (7b.2), never "claims traced", and its fill
-        text says claims fill "by the share grounded", never "traced"
-    18  the deliberation centre counts disagreement: 5f55 → "0 challenges · 1 disagrees"; 7893
-        → "No contest"; the Challenges measure itself is unchanged
+    17  a run with no topology: the deliberation centre is a dash over "no debate", never "None"; the
+        evidence centre's label is "claims grounded" (7b.2), never "claims traced"
+    18  the deliberation centre counts disagreement: 5f55 → "1" over "contest raised"; 7893 → "0" over
+        "contests raised" (P10-J); the Challenges measure itself is unchanged
 
 6f.5c: the deliberation record
     19  every turn appears: 7893 and 5f55 hold one block per contributed turn (16 each), each
@@ -73,7 +73,10 @@ MEASURE_OWN = {"run_cost_usd", "detective_cost_usd", "duration_s", "waiting_s", 
                "cast_size", "counts", "unanchored", "method", "cited", "never_opened",
                "outside", "turns_audited", "hard", "soft", "catch_line", "threshold",
                "threshold_share", "topology", "ring_turns", "challenges", "questions",
-               "disagrees"}
+               "disagrees",
+               # P10-J: what the report's words are made from
+               "items", "ledger_version", "parts", "hard_items", "soft_items", "turns", "pass_status",
+               "catch", "stood_share"}
 
 
 def statuses(card) -> list[tuple[str, str]]:
@@ -228,7 +231,7 @@ def offline(list_file: Path | None) -> int:
         allowed = {"key", "label", "ring", "value", "display", "share", "over_scale", "reason",
                    "note", "breakdown", "status", "colour", "status_word", "rule"} | MEASURE_OWN
         top = set(card) == {"rules_version", "facts", "inputs", "clusters", "independence",
-                            "statements", "legend", "record"}
+                            "statements", "legend", "record", "found"}
         cluster_keys = {k for c in card["clusters"] for k in c}
         case("9  no composite key at any level; top and cluster keys from an allow-list",
              not found and top and measure_keys <= allowed
@@ -250,18 +253,20 @@ def offline(list_file: Path | None) -> int:
              and bare_card["independence"]["status"] == "not_assessed"
              and all(m["colour"] == "grey" for c in bare_card["clusters"] for m in c["measures"]
                      if m["key"] in ("claims", "detective"))
-             and bare_card["inputs"]["detective"] is None and "not given" in bare_html,
+             and bare_card["inputs"]["detective"] is None and "Not given" in bare_html,
              str(st))
 
     # 11
     if s := absent(*FULL_PATHS):
-        skipped("11 rings by default", s)
+        skipped("11 the top, the rings, one list", s)
     else:
         card, html = full()
-        case("11 rings by default",
-             'id="band" data-view="rings"' in html and '<div id="rings" class="clusters">' in html
-             and '<div id="tiles" class="tiles" hidden>' in html
-             and 'data-v="rings" aria-pressed="true"' in html)
+        order = [html.index(x) for x in ('<section class="top">', '<div class="rings">', '<h2 class="grp">')]
+        case("11 the top, the rings, one list",
+             order == sorted(order) and html.count('class="row"') == html.count('aria-expanded="false"') == 13
+             and len(re.findall(r'<section class="panel"[^>]* hidden>', html)) == 13
+             and html.count('<h2 class="grp">') == 4 and html.count('<figure class="ring">') == 3
+             and not re.search(r'class="(?:toggle|tiles?|strip|key)\b', html), str(order))
 
     # 12
     run_8429 = TRACES_DIR / "20261201T110546Z-8429"
@@ -336,7 +341,7 @@ def offline(list_file: Path | None) -> int:
             page = (root / "reports.html").read_text(encoding="utf-8")
             leaks += [x for x in (str(home), home.name, str(root)) if x in page]
         case("15 inputs by absolute path: no absolute path, no home-directory segment",
-             not leaks and all(f"{p.name} · <code>" in abs_html for p in absolute.values()),
+             not leaks and all(f'<span class="under">{p.name}</span>' in abs_html for p in absolute.values()),
              f"{len(leaks)} leak(s)")
 
     # 16: the Host's own words when it ended the run
@@ -367,21 +372,18 @@ def offline(list_file: Path | None) -> int:
 
     # 17: no "None" in the centre
     if s := absent(DIRECT):
-        skipped("17 no topology: the deliberation centre reads not assessed, never None; the "
+        skipped("17 no topology: the deliberation centre is a dash, never None; the "
                 "evidence centre says claims grounded (7b.2)", s)
     else:
         c = sc.build_scorecard(DIRECT)
         page = rr.render(c)
         centres = [cl["centre"] for cl in c["clusters"]]
-        case("17 no topology: the deliberation centre reads not assessed, never None; the "
+        case("17 no topology: the deliberation centre is a dash, never None; the "
              "evidence centre says claims grounded (7b.2)",
-             c["facts"]["topology"] is None and centres[2] == ["not assessed", ""]
-             and ">None<" not in page and "None" not in " ".join(sum(centres, []))
-             and centres[1][1] == "claims grounded" and "claims grounded" in page
-             and "claims traced" not in page
-             and c["clusters"][1]["fills"].startswith("Claims fill by the share grounded;")
-             and "Claims fill by the share grounded;" in page and "share traced" not in page,
-             str(centres))
+             c["facts"]["topology"] is None and centres[2] == ["–", "no debate"]
+             and centres[1] == ["–", "not assessed"] and "None" not in " ".join(sum(centres, []))
+             and sc.evidence_centre({"status": "green", "display": "1 of 1"}) == ["1 of 1", "claims grounded"]
+             and "claims traced" not in page, str(centres))
 
     # 18: disagreement in the centre; the Challenges measure unchanged
     if s := absent(DISAGREES, RUN):
@@ -391,10 +393,10 @@ def offline(list_file: Path | None) -> int:
         for name, run in (("5f55", DISAGREES), ("7893", RUN)):
             c = sc.build_scorecard(run)
             m = c["clusters"][2]["measures"][2]
-            rows18[name] = (c["clusters"][2]["centre"][0], m["display"], m["status"], m["rule"])
+            rows18[name] = (c["clusters"][2]["centre"], m["display"], m["status"], m["rule"])
         case("18 the centre counts disagreement; the Challenges measure unchanged",
-             rows18["5f55"][0] == "0 challenges · 1 disagrees"
-             and rows18["7893"][0] == "No contest"
+             rows18["5f55"][0] == ["1", "contest raised"]
+             and rows18["7893"][0] == ["0", "contests raised"]
              and all(r[1:] == ("No contest", "signal", sc.RULES["challenges"])
                      for r in rows18.values()), str(rows18))
 
