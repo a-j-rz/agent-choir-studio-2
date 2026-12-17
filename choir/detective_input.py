@@ -39,6 +39,9 @@ their first turn". Appended facts reach them only from the round after the inter
 facts_version says which it had, but the prompt does not explain it.
 Stored turns are read through choir.ring_turn.load_stored_turn.
 
+What each figure was told (told_of, P10-J) is no part of this document: ledger version 4 adds it, as
+version 3 adds the declarations (choir.detective_model.ledger_input).
+
 Serialised as the Editor's input is (choir.editor.serialise): two-space indent, UTF-8, keys in
 the order built, so the order the prompt describes survives.
 """
@@ -58,6 +61,7 @@ from research.factpack import FactPack, fact_ids as pack_fact_ids
 
 ROOT = Path(__file__).resolve().parent.parent
 CORPORA = ROOT / "corpora"
+DOSSIERS = ROOT / "dossiers"
 HORIZON_PROFILES = ROOT / "horizons" / "profiles"
 SCHEMA_VERSION = 3  # 2: facts, cited_facts, fact_references, fact_supports (7b.2). 3: appended,
 #                    facts_version (7c)
@@ -81,6 +85,10 @@ FORBIDDEN_KEYS = {
 
 class ForbiddenKey(ValueError):
     pass
+
+
+class ToldRefused(ValueError):
+    """What a figure was told cannot be shown: its dossier is not the one the run gave it."""
 
 
 def all_keys(obj):
@@ -157,6 +165,30 @@ def _chunks(figure_id: str) -> tuple[dict[str, dict[str, Any]], str]:
             c = json.loads(line)
             chunks[c["chunk_id"]] = c
     return chunks, hashlib.sha256(data).hexdigest()
+
+
+def told_of(run_dir: Path, upto_seq: int | None = None) -> dict[str, dict[str, Any] | None]:
+    """figure → what its instructions told it before it began (P10-J; ledger version 4): its Manifest's
+    edition and reading rule, and its dossier's block, or None where there is none of the three.
+
+    The block is the one whose hash the run's own dossier_arm event recorded, or this raises. No event (a
+    run from before dossiers), or none for this figure: notes is null, and no dossier is read."""
+    events, _, _ = events_prefix(Path(run_dir), upto_seq)
+    recorded = next((e["payload"]["dossiers"] for e in events if e["type"] == "dossier_arm"), {})
+    out: dict[str, dict[str, Any] | None] = {}
+    for fid in cast_of(events, load_ring(Path(run_dir))):
+        manifest = json.loads((CORPORA / fid / "manifest.json").read_text(encoding="utf-8"))
+        notes = None
+        if recorded.get(fid) is not None:
+            notes = json.loads((DOSSIERS / f"{fid}.json").read_text(encoding="utf-8"))["block"]
+            now = hashlib.sha256(notes.encode("utf-8")).hexdigest()
+            if now != recorded[fid]:
+                raise ToldRefused(f"{fid}: the run gave it dossier block {recorded[fid][:12]}…, and "
+                                  f"dossiers/{fid}.json now holds {now[:12]}…")
+        told = {"edition": manifest.get("prompt_edition") or None,
+                "reading_rule": manifest.get("reading_rule") or None, "notes": notes}
+        out[fid] = told if any(told.values()) else None
+    return out
 
 
 def _editor_answer(run_dir: Path, events: list[dict[str, Any]],

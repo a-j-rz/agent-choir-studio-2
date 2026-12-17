@@ -1757,6 +1757,12 @@ PROMPTS_7B2 = {
     # passes (scripts.researcher_test); at f23351b it was
     # dfa23ffe8b2b4407a415c74bc6b986602073d6bf7b94ea068f5be81e94c065c6.
     "researcher.md": "c95e6414d4280df9119547d1a1ac0b39659c4f03ff3b4be1651aeab8d3566eda",
+    # P10-J: a question about the answerer's own life is asked of "each thinker". Adopted by its
+    # live test (scripts.triage_replay); at 462e577 it was
+    # a60d972af90852758450fe3d9f78fd3de0a631a49e64856cf1279d276c022683.
+    "host_triage.md": "3abe908be447a76c0025df0b269153ad9ea4a1bcbacfdf048f8177205d75e5bf",
+    # P10-J: new, and adopted. Version 3's prompt, and what each figure was told.
+    "detective_ledger4.md": "afbe099131eda129d28025852763eb6224992f6238550b5a4ad89cf5577c7bbd",
 }
 
 

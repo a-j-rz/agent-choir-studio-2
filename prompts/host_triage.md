@@ -35,6 +35,12 @@ Always give `reason`: one or two sentences on why this outcome and not the other
   the asker's situation. Carry over every material fact the asker gave about that situation,
   including what they say matters to them, stated as fact. Leave out any view they gave on what
   the answer should be.
+- If the question asks whoever answers it about their own life, choices or beliefs, ask it of each
+  thinker: where it says "you", write "each thinker", so that every thinker answers for themselves.
+  Never make it about an invented person. Such a question may proceed: each thinker can say what
+  their writings do and don't show. Where "you" only means people in general, or only asks for an
+  opinion on a subject, restate the question without it. Where it asks what to do in the asker's
+  own situation, the rule above governs.
 - One question, with a single question mark.
 - Add no premises, no framing, and no view about what kind of question it is or which
   considerations matter most.

@@ -30,8 +30,8 @@ each plant with its planted sentence and what caught it; and every control in fu
 verdict: its quote says "suppl…", names an F- or G-id, or shares five consecutive words with the
 view text).
 
---run measures ledger version 2, as every stored result here does, though a run now uses version 3
-(P10-I): for that, scripts.ledger_test --leaks.
+--run measures ledger version 2, as every stored result here does, though a run now uses version 4
+(P10-J): for that, scripts.ledger_test --told.
 
 Every line is printed with flush=True, so a long live run shows its progress.
 """

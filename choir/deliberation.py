@@ -87,7 +87,7 @@ def horizon_preflight(root: Path = horizon.HORIZONS_DIR) -> None:
 
 VIEW_QUESTION = "Before we go on, what do you think?"
 HOST_ONLY = "host-only"  # the detective_skipped reason that marks a host-only run
-RUN_ID = re.compile(r"^\d{8}T\d{6}Z-[0-9a-f]{4}$")
+RUN_ID = re.compile(r"^\d{8}T\d{6}Z-[0-9a-f]{4}(?:[0-9a-f]{4})?$")  # four characters until P10-J, now eight
 
 
 DEFAULT_ARM: Arm = "adopted"  # a plain deliberation run's arm (P9-D_14, Decisions O80)

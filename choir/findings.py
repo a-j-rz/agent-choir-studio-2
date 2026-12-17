@@ -438,7 +438,7 @@ def _groundedness(run) -> dict[str, Any]:
         (beside, ("isn’t scored: it’s the Editor’s own conclusion, or about the debate itself",
                   "aren’t scored: the Editor’s own conclusions, or about the debate itself"))) if k]
     lost = m.get("unanchored") or 0
-    newer = m.get("ledger_version") == 3
+    newer = m.get("ledger_version", 2) >= 3
     return _row(
         *at, finding, value=m["display"] if m["status"] != "not_assessed" else "Not scored",
         colour=m["colour"], items=[_failing_item(run, x) for x in failing], summary=summary,
@@ -847,29 +847,37 @@ def _moved(t) -> str:
     return capital(listed(done)) + "." if done else "It declared nothing."
 
 
+def moved_words(movers: list[str], took: int) -> str:
+    """Who said that their position moved, of the `took` figures that had a turn after round 1."""
+    if not movers:
+        return "nobody moved"
+    if 1 < len(movers) == took:
+        return {2: "both", 3: "all three", 4: "all four"}.get(took, f"all {took}") + " moved"
+    return f"{listed(movers)} moved"
+
+
 def _stop_votes(run) -> dict[str, Any]:
     at = ("deliberation", "stop_votes", "Stop votes")
     if none := _needs_debate(run, at):
         return none
-    m, rows, by_round, gone = run.m["stop_votes"], [], {}, set()
+    m, rows, later, gone = run.m["stop_votes"], [], [], set()
     votes = {(r["round"], f): v for r in run.rounds for f, v in ((r["stop"] or {}).get("votes") or {}).items()}
     for t in run.turns:
         if t["round"] == 1:
             gone |= set() if t["contributed"] else {t["figure_id"]}
             continue
         vote = votes.get((t["round"], t["figure_id"]), "—") if t["contributed"] else "failed"
-        by_round.setdefault(t["round"], []).append((t["figure_id"], vote))
+        later.append((t["figure_id"], vote))
         mark = LOOK if vote == "failed" else GLANCE if vote in ("movement", "other") else None
         note = ("The turn failed, so there was no vote." if vote == "failed" else _moved(t)
                 if vote == "movement" else None if vote != "other" else
                 "The declarations didn’t fit together." if t.get("declaration_notices") else
                 f"It didn’t say whether the position changed. {_moved(t)}")
         rows.append(_tr(run.turn(t["figure_id"], t["round"]), say(VOTE_WORDS, vote), mark=mark, note=note))
-    last = max(by_round)
-    here = by_round[last]
-    movers = [run.name(f) for f, v in here if v == "movement"]
-    unclear, lost = (sum(v == k for _, v in here) for k in ("other", "failed"))
-    finding = f"In round {last}, {f'{listed(movers)} moved' if movers else 'nobody changed their position'}"
+    # Every round after the first, and each figure's own word for it: code checks no change of mind.
+    movers = list(dict.fromkeys(run.name(f) for f, v in later if v == "movement"))
+    unclear, lost = (sum(v == k for _, v in later) for k in ("other", "failed"))
+    finding = f"By their own account, {moved_words(movers, len({f for f, _ in later}))}"
     if unclear:
         finding += f", and {many(unclear, 'vote was', 'votes were')} unclear"
     if lost:

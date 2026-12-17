@@ -48,8 +48,9 @@ SUMMARY_SCHEMA_VERSION = "13"
 
 
 def new_run_id(now: datetime) -> str:
-    """Time-sortable and unique: 20261112T151400Z-a3f9 (UTC second + 4 random hex chars)."""
-    return now.strftime("%Y%m%dT%H%M%SZ") + "-" + secrets.token_hex(2)
+    """Time-sortable and unique: 20261112T151400Z-a3f91c07 (UTC second + 8 random hex chars). Until
+    P10-J there were four, and two runs of one second could draw the same: old ids still work."""
+    return now.strftime("%Y%m%dT%H%M%SZ") + "-" + secrets.token_hex(4)
 
 
 class RunTrace:

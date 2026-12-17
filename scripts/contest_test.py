@@ -707,9 +707,9 @@ def arguments(doc: str, most: float, choose: Callable[[argparse.ArgumentParser],
         parser.error(f"--stop is above 0 and at most {most:.2f}")
     if (args.plants is None) != (args.seal is None):
         parser.error("--plants and --seal go together")
-    if getattr(args, "leaks", False):  # scripts.ledger_test: their own file, sealed in the code
-        if args.plants is not None:
-            parser.error("--leaks takes no --plants")
+    if getattr(args, "leaks", False) or getattr(args, "told", False):  # scripts.ledger_test: files of
+        if args.plants is not None:  # their own, sealed in the code
+            parser.error("--leaks and --told take no --plants")
     elif args.live and args.plants is None:
         parser.error("--live needs --plants and --seal")
     return args

@@ -63,6 +63,10 @@ CATCH_RATE = {"prompt_sha256": "747f692ee27de73ce6fcfc67178ad81ec1149fbb35606664
 # P10-I: 6f.3's twelve leak plants, read twice under ledger version 3: each reading's count.
 CATCH_RATE_3 = {"prompt_sha256": "e3c383fa8a884b9277b91174e38129cbacbc518778b11f2594244e47fa308d70",
                 "caught": (11, 12), "planted": 12}
+# P10-J: the same twelve, read once under ledger version 4 (scripts.ledger_test --told).
+CATCH_RATE_4 = {"prompt_sha256": "afbe099131eda129d28025852763eb6224992f6238550b5a4ad89cf5577c7bbd",
+                "caught": 12, "planted": 12}
+CATCH_RATES = (CATCH_RATE, CATCH_RATE_3, CATCH_RATE_4)
 
 STATUS_WORDS = {
     "green": "Within its rule", "amber": "Look at this", "red": "A problem",
@@ -239,7 +243,7 @@ def detective_status(hard: int, soft: int | None) -> str:
 
 def catch_rate(prompt_sha256: str | None) -> dict[str, Any] | None:
     """{"caught": one count per reading, "planted"} for a prompt that was measured, else None."""
-    for rate in (CATCH_RATE, CATCH_RATE_3):
+    for rate in CATCH_RATES:
         if prompt_sha256 == rate["prompt_sha256"]:
             caught = rate["caught"]
             return {"caught": list(caught) if isinstance(caught, tuple) else [caught],
@@ -248,13 +252,13 @@ def catch_rate(prompt_sha256: str | None) -> dict[str, Any] | None:
 
 
 def catch_line(prompt_sha256: str | None) -> str:
-    if prompt_sha256 == CATCH_RATE["prompt_sha256"]:
-        return f"caught {CATCH_RATE['caught']} of {CATCH_RATE['planted']} planted (an upper bound)"
-    if prompt_sha256 == CATCH_RATE_3["prompt_sha256"]:
-        first, then = CATCH_RATE_3["caught"]
-        return (f"{CATCH_RATE_3['planted']} planted leaks, read twice: caught {first}, then {then} "
-                "(an upper bound)")
-    return "catch rate not tested for this prompt"
+    rate = catch_rate(prompt_sha256)
+    if rate is None:
+        return "catch rate not tested for this prompt"
+    if len(rate["caught"]) == 1:
+        return f"caught {rate['caught'][0]} of {rate['planted']} planted (an upper bound)"
+    first, then = rate["caught"]
+    return f"{rate['planted']} planted leaks, read twice: caught {first}, then {then} (an upper bound)"
 
 
 # ---------------------------------------------------------------- facts
@@ -585,7 +589,7 @@ def measure_claims(model_pass) -> dict[str, Any]:
     if model_pass.get("status") != "ok":
         return _not("claims", "Groundedness", "outer", f"model pass {model_pass.get('status')}")
     g = model_pass["groundedness"]
-    if model_pass.get("ledger_version") == 3:
+    if model_pass.get("ledger_version", 2) >= 3:  # 4 differs only in what the Detective was shown
         return _claims_3(model_pass, g)
     counts = {k: g.get(k, 0) for k in CLAIM_CLASSES}  # a v1 section: declared, pack_only 0
     total = sum(counts.values())
@@ -1188,15 +1192,14 @@ def build_scorecard(run_dir: Path, detective: Path | None = None,
         # The pass must have read this run's own compiled input (6f.3), not a planted copy. A
         # pass from before 7b.2 read input schema 1, one from 7b.2 schema 2: both are still
         # compiled, byte for byte.
-        from choir.detective_input import SCHEMA_VERSION as INPUT_SCHEMA, compile_detective_input
+        from choir.detective_input import SCHEMA_VERSION as INPUT_SCHEMA
         from choir.detective_model import ledger_input
-        # P10-I: a ledger version 3 pass read the input with the ring turns' declarations in it.
-        compiler = ledger_input if section.get("ledger_version") == 3 else compile_detective_input
+        version = section.get("ledger_version", 2)  # what else its input held (P10-I, P10-J)
         compiled, error = {}, None
         for schema in (INPUT_SCHEMA, 2, 1):
             try:
-                compiled[schema] = sha256_bytes(compiler(
-                    run_dir, section.get("input_events_upto_seq"), schema))  # a live pass's prefix
+                compiled[schema] = sha256_bytes(ledger_input(
+                    run_dir, section.get("input_events_upto_seq"), schema, version))  # a live pass's prefix
             except (OSError, KeyError, ValueError) as caught:
                 error = error or caught
             if compiled.get(schema) == section["input_sha256"]:

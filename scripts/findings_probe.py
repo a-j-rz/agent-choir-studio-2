@@ -2,7 +2,7 @@
 
     python -m scripts.findings_probe --offline
 
-Cases 1 to 13 and 17 run on cards made here, so they run on a fresh clone; 14 to 16 read saved runs by name, and
+Cases 1 to 13, 17 and 18 run on cards made here, so they run on a fresh clone; 14 to 16 read saved runs by name, and
 all the live ones, and SKIP where they are absent.
 
      1  Groundedness: every class alone, several of one, several classes; the mark and the words of each row
@@ -25,6 +25,8 @@ all the live ones, and SKIP where they are absent.
     16  the sentence that holds a word with no source, from the run's own turn
     17  "value", the ordinary verb, is a word Confucius and Sun Tzu have: it stands with the cowries, and no
         other figure gains or loses it (compiled here from the sources; no corpus is read)
+    18  who moved: every round after the first, by the figures' own account, the same in the row and at the
+        top; unclear votes and failed turns over the same rounds
 """
 
 import argparse
@@ -456,14 +458,65 @@ def case_7(m):
     check("politeness" in row(made(), "challenges")["read"], "how to read none", m)
 
 
+NOBODY = "By their own account, nobody moved"
+
+
+def voted(*votes, gone=()):
+    """A made run with these votes: (round, figure, vote). `gone` failed in round 1 and had no later turn."""
+    card = made()
+    rounds = card["record"]["choir"]["rounds"]
+    for r in rounds[1:]:
+        r["turns"] = [t for t in r["turns"] if t["figure_id"] not in gone]
+    for rnd, fid, vote in [*votes, *((1, f, "failed") for f in gone)]:
+        r = rounds[rnd - 1]
+        i = next(i for i, t in enumerate(r["turns"]) if t["figure_id"] == fid)
+        r["stop"]["votes"][fid] = vote
+        if vote == "failed":
+            r["turns"][i] = {"figure_id": fid, "name": NAMES[fid], "round": rnd, "seat": i + 1,
+                             "contributed": False, "failure": {}}
+    return card
+
+
+def case_18(m):
+    hume, austen, marx, plato = "david_hume", "jane_austen", "karl_marx", "plato"
+    move = "movement"
+    for label, card, want in (
+            ("round 2 only", voted((2, marx, move)), "By their own account, Marx moved."),
+            ("round 3 only", voted((3, marx, move)), "By their own account, Marx moved."),
+            ("twice, told once", voted((2, marx, move), (3, marx, move)), "By their own account, Marx moved."),
+            ("two, in different rounds", voted((2, hume, move), (3, marx, move)),
+             "By their own account, Hume and Marx moved."),
+            ("all four in round 2, one again", voted(*((2, f, move) for f in CAST), (3, marx, move)),
+             "By their own account, all four moved."),
+            ("all four over two rounds", voted((2, hume, move), (2, austen, move), (3, marx, move), (3, plato, move)),
+             "By their own account, all four moved."),
+            ("three of four", voted((2, hume, move), (2, austen, move), (2, marx, move)),
+             "By their own account, Hume, Austen and Marx moved."),
+            ("all who were left", voted((2, hume, move), (2, austen, move), (2, marx, move), gone=[plato]),
+             "By their own account, all three moved."),
+            ("both who were left", voted((2, hume, move), (3, austen, move), gone=[plato, marx]),
+             "By their own account, both moved."),
+            ("the one who was left", voted((2, hume, move), gone=[plato, marx, austen]),
+             "By their own account, Hume moved."),
+            ("a turn failed in round 2", voted((2, plato, "failed")), f"{NOBODY}, and 1 turn failed."),
+            ("unclear in round 2, failed in round 3", voted((2, plato, "other"), (3, hume, "failed"), (2, marx, move)),
+             "By their own account, Marx moved, and 1 vote was unclear, and 1 turn failed."),
+            ("nobody", voted(), f"{NOBODY}.")):
+        r, top = row(card, "stop_votes"), findings(card)["top"]["lines"]
+        check(r["finding"] == want, f"{label}: {r['finding']}", m)
+        check(want in top, f"{label}, at the top: {top}", m)
+    r = row(voted((2, marx, move)), "stop_votes")
+    check((r["value"], r["colour"], len(r["tables"][0]["rows"])) == ("8 of 8", "grey", 8), "the rest of the row", m)
+
+
 def case_8(m):
     card = made()
     last = card["record"]["choir"]["rounds"][2]
-    for vote, want, mark in (("no_material_change", "In round 3, nobody changed their position.", None),
-                             ("unchanged_with_new_material", "In round 3, nobody changed their position.", None),
-                             ("movement", "In round 3, {} moved.", "glance"),
-                             ("other", "In round 3, nobody changed their position, and 1 vote was unclear.", "glance"),
-                             ("failed", "In round 3, nobody changed their position, and 1 turn failed.", "look")):
+    for vote, want, mark in (("no_material_change", f"{NOBODY}.", None),
+                             ("unchanged_with_new_material", f"{NOBODY}.", None),
+                             ("movement", "By their own account, {} moved.", "glance"),
+                             ("other", f"{NOBODY}, and 1 vote was unclear.", "glance"),
+                             ("failed", f"{NOBODY}, and 1 turn failed.", "look")):
         one = copy.deepcopy(card)
         t = one["record"]["choir"]["rounds"][2]
         fid = t["turns"][0]["figure_id"]
@@ -618,7 +671,7 @@ def case_10(m):
     card["found"]["wording"]["last"]["gap"] = 0.2
     card["record"]["intervention"] = {"changed": {"after_round": 1, "fact_ids": ["F1"], "reason": "r"}}
     lines = findings(card)["top"]["lines"]
-    check(len(lines) == 3 and "no chance to reply" in lines[0] and lines[1].startswith("In round 3")
+    check(len(lines) == 3 and "no chance to reply" in lines[0] and lines[1] == f"{NOBODY}."
           and lines[2] == "The figures’ wording grew much more alike.", f"one challenge told twice: {lines}", m)
     third[0]["stances"] = [stance(third[1]["figure_id"], "disagrees")]
     lines = findings(card)["top"]["lines"]
@@ -753,7 +806,7 @@ def _alone(card):
 SAVED = {
     "20261216T161616Z-0ee0": {"claims": "One sentence isn’t in the text it points to.", "detective": "No leaks found.",
                               "research": "Not needed for this question.", "challenges": "Nobody challenged anybody.",
-                              "stop_votes": "In round 3, nobody changed their position.",
+                              "stop_votes": "By their own account, Mill and Aristotle moved.",
                               "independence": "Wording grew slightly more alike.",
                               "steering": "Scored 7 of 10, so they debated.",
                               "cost": "11 cents. Most of it went on rounds 2 and 3.", "time": "5 and a half minutes.",
@@ -868,7 +921,7 @@ CASES = [(f"{n} {what}", globals()[f"case_{n}"]) for n, what in enumerate((
     "the Detective", "Research", "Challenges", "Stop votes and Independence", "the rest, and runs without a debate",
     "the top", "every code has words", "the ring centres", "nothing from a trace is markup",
     "nine saved runs", "no code name on any live run's page", "the sentence that holds the word",
-    "value, in cowries"), 1)]
+    "value, in cowries", "who moved, by their own account"), 1)]
 
 
 def offline() -> int:

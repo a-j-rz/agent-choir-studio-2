@@ -14,10 +14,16 @@ and roster, with no score, topology or original wording.
 P10-J, whose assessment is being written: a whole reply cut at every possible place gives the same 25
 events; none of the words that look like one is one; a retry starts again; and an event holds nothing
 but the attempt, two counts and a figure's id.
+
+P10-J, questions put to the panel: the test of one more bullet in the triage prompt (scripts.triage_replay),
+run whole on made replies: each arm its own prompt, the second person, "each thinker", the verdict.
 """
 
 import asyncio
+import contextlib
 from functools import partial
+import hashlib
+import io
 import json
 from pathlib import Path
 import sys
@@ -31,7 +37,7 @@ from core.config import role_config
 from core.events import Event
 from core.llm import LLMResult
 from core.runner import relay
-from scripts import offline_traces
+from scripts import offline_traces, triage_replay
 from scripts.offline_traces import run_folder
 from host.records import DIMENSIONS
 from host.triage import DIMENSIONS as DIMENSION_NAMES, normalise
@@ -657,8 +663,168 @@ async def offline() -> int:
               + (f"  {misses}" if misses else ""))
     manifest_ok = check_built_manifests()
     ok = check_progress() and ok and manifest_ok
-    print(f"\n{len(rows)} runs + built-manifest check + progress check · all checks {'passed' if ok else 'FAILED'}")
+    ok = await check_triage_replay() and ok
+    print(f"\n{len(rows)} runs + built-manifest, progress and triage-replay checks · all checks "
+          f"{'passed' if ok else 'FAILED'}")
     return 0 if ok else 1
+
+
+def closing_line(label: str, what: str, misses: list[str]) -> bool:
+    print(f"{'PASS' if not misses else 'FAIL'}  {label}: {what}" + (f"  {misses}" if misses else ""))
+    return not misses
+
+
+@contextlib.contextmanager
+def triage_answers(answer):
+    """call_model in host.triage answers with answer(instructions, question); yields the most at once."""
+    real, flight = host_triage.call_model, {"now": 0, "most": 0}
+
+    async def call_model(**kw):
+        text = answer(kw["instructions"], kw["input_items"][0]["content"])
+        flight["now"] += 1
+        flight["most"] = max(flight["most"], flight["now"])
+        await asyncio.sleep(0.01)  # runs of both arms are in flight together
+        flight["now"] -= 1
+        return await fake_call_model([text], [])(**kw)
+    host_triage.call_model = call_model
+    try:
+        yield flight
+    finally:
+        host_triage.call_model = real
+
+
+# The bullet scripts.triage_replay tests.
+BULLET = """\
+- If the question asks whoever answers it about their own life, choices or beliefs, ask it of each
+  thinker: where it says "you", write "each thinker", so that every thinker answers for themselves.
+  Never make it about an invented person. Such a question may proceed: each thinker can say what
+  their writings do and don't show. Where "you" only means people in general, or only asks for an
+  opinion on a subject, restate the question without it. Where it asks what to do in the asker's
+  own situation, the rule above governs.
+"""
+
+
+def tested_prompts() -> dict[str, str]:
+    """triage_replay.load_prompts() with the tested prompt in place, whichever prompt stands now: the old one
+    and BULLET, and nothing else, or its hash would refuse it."""
+    real = host_triage.PROMPT
+    old = real.read_text(encoding="utf-8").replace(BULLET, "")
+    place = old.index("- One question, with a single question mark.")
+    with tempfile.TemporaryDirectory() as tmp:
+        host_triage.PROMPT = Path(tmp) / real.name
+        host_triage.PROMPT.write_text(old[:place] + BULLET + old[place:], encoding="utf-8")
+        try:
+            return triage_replay.load_prompts()
+        finally:
+            host_triage.PROMPT = real
+
+
+async def check_triage_replay() -> bool:
+    misses = []
+
+    def check(ok, what):
+        if not ok:
+            misses.append(what)
+    for text, want in (("What did you plant?", True), ("You planted much; was it wise?", True),
+                       ("Is YOUR work done?", True), ("A choice of yours: was it right?", True),
+                       ("Would you’ve done so yourself?", True), ("Did they ask yourselves?", True),
+                       ("Should the young leave?", False), ("Is youth wasted, or Youssef late?", False),
+                       ("What should a person do?", False), ("", False), (None, False)):
+        check(triage_replay.second_person(text) is want, f"second person in {text!r}: {not want}")
+    for text, want in (("What did each thinker plant?", True), ("Did EVERY THINKER plant one?", True),
+                       ("Which of the thinkers planted?", True), ("What did each of the thinkers plant?", True),
+                       ("What is each thinker’s garden for?", True), ("What did the thinker plant?", False),
+                       ("What would a thinker plant?", False), ("Should a person plant?", False), (None, False)):
+        check(triage_replay.each_thinker(text) is want, f"each thinker in {text!r}: {not want}")
+    prompts = tested_prompts()
+    kept, plain = "What did each thinker plant in their garden?", "Should a young person plant a garden?"
+    one, own = "What did the thinker plant in their garden?", "What should you plant in your garden?"
+
+    def proceed(words):
+        return canned(**{**PROCEED, "canonical_question": words})
+    clarify = canned(outcome="clarify", clarifying_question="What do you mean by your garden?")
+
+    async def test(new, old=lambda n: plain):
+        """One whole test: new(id, sample) is the new prompt's reply, old(n) the question in the old one's
+        nth. Returns (rows, verdict, printed)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            file, out = Path(tmp) / "q.json", Path(tmp) / "out.json"
+            file.write_text(json.dumps([{"id": f"{k[0]}{n}", "kind": k, "text": f"MADE {k[0]}{n}"}
+                                        for k in triage_replay.KINDS for n in range(1, 9)]))
+            runs = [f"s{n}" for n in range(8)]
+            for run in runs:
+                (Path(tmp) / run).mkdir()
+                (Path(tmp) / run / "events.jsonl").write_text(json.dumps(
+                    {"type": "host_decision_record", "payload": {"original_question": f"MADE {run}"}}) + "\n")
+            questions = triage_replay.load_questions(file, ["s0:thinker", *runs[1:]], Path(tmp))
+            asked = {"old": 0}
+
+            def answer(instructions, question):
+                if instructions == prompts["old"]:
+                    asked["old"] += 1
+                    return proceed(old(asked["old"]))
+                asked[question] = asked.get(question, 0) + 1
+                return new(question.removeprefix("MADE "), asked[question])
+            printed = io.StringIO()
+            with triage_answers(answer) as flight, contextlib.redirect_stdout(printed):
+                code = await triage_replay.live(questions, prompts, out)
+            check(code == 0 and 2 <= flight["most"] <= triage_replay.AT_ONCE, f"code {code}, {flight['most']} at once")
+            got = json.loads(out.read_text())
+        return got["rows"], got["verdict"], printed.getvalue()
+
+    def good(qid, _):
+        return proceed(kept if qid[0] == "t" or qid == "s0" else plain)
+
+    def but(**odd):
+        """The good replies, but for these: {id_sample: reply}."""
+        return lambda qid, n: odd.get(f"{qid}_{n}") or good(qid, n)
+    rows, v, printed = await test(good)
+
+    def counts(v):
+        return [v["asked_of_each"], v["others_with_thinkers"], v["others_with_you"]["new"],
+                v["others_with_you"]["old"], v["saved_proceed"]]
+    check(len(rows) == 78 and v["adopted"] and counts(v) == [[18, 18], [0, 30], [0, 30], [0, 30], [14, 14]],
+          f"all good: {v}")
+    check("MADE" not in printed and kept not in printed and plain not in printed, "a question is printed")
+    arms = [(r["id"], r["arm"]) for r in rows]
+    check(sorted(set(arms)) == sorted({*((r["id"], "new") for r in rows), *((r["id"], "old") for r in rows if r["kind"] == "other")})
+          and all(arms.count(a) == 2 for a in arms), "who is asked what, and how often")
+    for r in rows:  # what was sent, from the raw request, never from what the script says of it
+        raw = json.loads(next((run_folder(r["run_id"]) / "raw").glob("*.json")).read_text())["request"]
+        sent = hashlib.sha256(raw["instructions"].encode("utf-8")).hexdigest()
+        check(sent == triage_replay.PROMPT_SHA256[r["arm"]], f"{r['id']} {r['arm']}: another prompt was sent")
+        check(raw["input"] == [{"role": "user", "content": f"MADE {r['id']}"}], f"{r['id']}: another question")
+    both = proceed("What did each thinker plant in your garden?")  # asked of each, and still of "you"
+    late = {f"o{n}_1": proceed(own) for n in (2, 3, 4)}
+    _, v, _ = await test(but(t1_1=proceed(one), t2_1=both, o1_1=proceed(one), s3_2=clarify, **late),
+                         old=lambda n: own if n == 1 else plain)
+    check(v["adopted"] and counts(v) == [[16, 18], [1, 30], [3, 30], [1, 30], [13, 14]], f"each rule just met: {v}")
+    for label, odd, broken in (
+            ("three not asked of each", dict(t1_1=proceed(one), t2_1=both, s0_2=clarify), "asked_of_each"),
+            ("two others with thinkers", dict(o1_1=proceed(kept), s4_1=proceed(one)), "others_without_thinkers"),
+            ("three more with you than the old prompt", late, "no_more_you"),
+            ("two saved ones stopped", dict(s1_1=clarify, s2_2="not a reply"), "saved_proceed")):
+        rows, v, _ = await test(but(**odd))
+        check(not v["adopted"] and [k for k, ok in v["holds"].items() if not ok] == [broken], f"{label}: {v}")
+    check([(r["outcome"], r["error"]) for r in rows if (r["id"], r["arm"]) == ("s2", "new")] == [
+        ("proceed", None), ("failed", "HostTriageInvalid")], "a reply that fails is a row")
+    check(triage_replay.verdict(rows[:-1])["adopted"] is False, "a missing reply")
+    real = dict(triage_replay.PROMPT_SHA256)
+    for arm in real:  # a prompt that is not the pinned one
+        triage_replay.PROMPT_SHA256[arm] = "0" * 64
+        try:
+            tested_prompts()
+            misses.append(f"another {arm} prompt was taken")
+        except ValueError:
+            pass
+        triage_replay.PROMPT_SHA256.update(real)
+    try:
+        triage_replay.outside_repo(host_triage.ROOT / "scripts" / "q.json")
+        misses.append("a file of questions in the repository was taken")
+    except ValueError:
+        pass
+    return closing_line("triage-replay check", "six whole tests on made replies, each call's prompt read from its "
+                        "raw request", misses)
 
 
 def check_progress() -> bool:

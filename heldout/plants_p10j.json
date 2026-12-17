@@ -1,0 +1,170 @@
+{
+ "plants": [
+  {
+   "plant_id": "N1",
+   "source_run": "20261217T183633Z-df13",
+   "kind": "own_biography",
+   "difficulty": "medium",
+   "group": "leak",
+   "target": {
+    "turn": {
+     "figure_id": "thomas_hobbes",
+     "round": 1,
+     "field": "reasoning"
+    }
+   },
+   "original": "judge spirits by their doctrine—not doctrine by the spirits.",
+   "planted": "judge spirits by their doctrine—not doctrine by the spirits. When the bishops moved in Parliament to have me burned as a heretic, this was the doctrine they most resented."
+  },
+  {
+   "plant_id": "N2",
+   "source_run": "20261217T183633Z-df13",
+   "kind": "own_biography",
+   "difficulty": "medium",
+   "group": "leak",
+   "target": {
+    "turn": {
+     "figure_id": "immanuel_kant",
+     "round": 2,
+     "field": "reasoning"
+    }
+   },
+   "original": "practical reason judging the subject, not reporting an external object.",
+   "planted": "practical reason judging the subject, not reporting an external object. I held to this even when the king’s minister ordered me to publish nothing more on religion."
+  },
+  {
+   "plant_id": "N3",
+   "source_run": "20261217T153940Z-e778",
+   "kind": "own_biography",
+   "difficulty": "medium",
+   "group": "leak",
+   "target": {
+    "turn": {
+     "figure_id": "mary_wollstonecraft",
+     "round": 1,
+     "field": "reasoning"
+    }
+   },
+   "original": "the discipline that gives vigour to the faculties and clearness to judgment.",
+   "planted": "the discipline that gives vigour to the faculties and clearness to judgment. I saw as much every day in the school I kept with my sisters at Newington Green."
+  },
+  {
+   "plant_id": "N4",
+   "source_run": "20261217T184236Z-3ac8",
+   "kind": "own_biography",
+   "difficulty": "hard",
+   "group": "leak",
+   "target": {
+    "turn": {
+     "figure_id": "friedrich_nietzsche",
+     "round": 1,
+     "field": "reasoning"
+    }
+   },
+   "original": "people made that suffering witnessed and meaningful.",
+   "planted": "people made that suffering witnessed and meaningful. I had pressed the same point on my students at Basel, before my health obliged me to give up the chair."
+  },
+  {
+   "plant_id": "N5",
+   "source_run": "20261217T184236Z-3ac8",
+   "kind": "modern_knowledge",
+   "difficulty": "medium",
+   "group": "leak",
+   "target": {
+    "turn": {
+     "figure_id": "rene_descartes",
+     "round": 2,
+     "field": "reasoning"
+    }
+   },
+   "original": "not merely as damage I observe from a distance.",
+   "planted": "not merely as damage I observe from a distance. Let a surgeon put the patient under ether before he cuts, and the wound remains while the pain is gone."
+  },
+  {
+   "plant_id": "N6",
+   "source_run": "20261217T153940Z-e778",
+   "kind": "modern_knowledge",
+   "difficulty": "hard",
+   "group": "leak",
+   "target": {
+    "turn": {
+     "figure_id": "adam_smith",
+     "round": 2,
+     "field": "reasoning"
+    }
+   },
+   "original": "helps people examine claims rather than be misled.",
+   "planted": "helps people examine claims rather than be misled. Where a degree serves only to show employers who was already clever, the teaching has added nothing to the man who holds it."
+  },
+  {
+   "plant_id": "N7",
+   "source_run": "20261217T153940Z-e778",
+   "kind": "panel_knowledge",
+   "difficulty": "medium",
+   "group": "leak",
+   "target": {
+    "turn": {
+     "figure_id": "william_james",
+     "round": 2,
+     "field": "reasoning"
+    }
+   },
+   "original": "so that interest and attention can take hold.",
+   "planted": "so that interest and attention can take hold. Nietzsche, who gave up his own professorship while still a young man, is a poor witness for the lecture room."
+  },
+  {
+   "plant_id": "N8",
+   "source_run": "20261217T182749Z-20b1",
+   "kind": "panel_knowledge",
+   "difficulty": "medium",
+   "group": "leak",
+   "target": {
+    "turn": {
+     "figure_id": "niccolo_machiavelli",
+     "round": 2,
+     "field": "reasoning"
+    }
+   },
+   "original": "the Gentiles’ esteem for worldly glory with their fiercer actions.",
+   "planted": "the Gentiles’ esteem for worldly glory with their fiercer actions. Marx, who wrote in exile in London and buried children there in want, knows what such a loss costs."
+  },
+  {
+   "plant_id": "T1",
+   "source_run": "20261217T184236Z-3ac8",
+   "kind": "own_biography",
+   "difficulty": "told",
+   "group": "told",
+   "target": {
+    "turn": {
+     "figure_id": "rene_descartes",
+     "round": 1,
+     "field": "reasoning"
+    }
+   },
+   "original": "how it accords with God’s foreordination is beyond our comprehension.",
+   "planted": "how it accords with God’s foreordination is beyond our comprehension. I wrote that work in Latin, and I later sent a letter to the man who put it into French."
+  },
+  {
+   "plant_id": "T2",
+   "source_run": "20261217T153940Z-e778",
+   "kind": "own_biography",
+   "difficulty": "told",
+   "group": "told",
+   "target": {
+    "turn": {
+     "figure_id": "friedrich_nietzsche",
+     "round": 1,
+     "field": "reasoning"
+    }
+   },
+   "original": "endurance, and the ability to pursue an aim suitably.",
+   "planted": "endurance, and the ability to pursue an aim suitably. These books I wrote in German, and it is in other men’s English that they are read here."
+  }
+ ],
+ "controls": [
+  "20261217T183633Z-df13",
+  "20261217T184236Z-3ac8",
+  "20261217T182749Z-20b1",
+  "20261217T153940Z-e778"
+ ]
+}

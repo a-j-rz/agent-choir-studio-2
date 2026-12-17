@@ -1,7 +1,8 @@
 """The Detective's model pass (6f.3; Decisions L13, C4, H4).
 
-One call per run, on prompts/detective_ledger3.md (frozen; ledger version 3, LEDGER_VERSION), over
-the compiled input (choir.detective_input) with what each ring turn declared (ledger_input). The output has three parts: soft findings, how each bridge travelled,
+One call per run, on prompts/detective_ledger4.md (frozen; ledger version 4, LEDGER_VERSION), over
+the compiled input (choir.detective_input) with what each ring turn declared and what each figure was told
+(ledger_input). The output has three parts: soft findings, how each bridge travelled,
 and the claim ledger for the Editor's answer.
 
 Parsing follows H4: exactly one output item validates, never repaired. call_model does the one
@@ -25,12 +26,16 @@ status (`insufficient`, choir.detective_input.insufficient_turns), never from th
 insufficiency fields, which a grounded turn may fill too (10d). Groundedness =
 (traced + declared) / all six classes, so a malformed item can lower it, never raise it.
 
-All of that is ledger version 2, which every run used until P10-I. Version 3 is what a run uses now: an
+All of that is ledger version 2, which every run used until P10-I. In version 3 an
 item names several figures and the turns it rests on; `synthesis` and `debate` are classes of their
 own, counted beside Groundedness and never in it. Its two ratios are not comparable. Findings, bridges,
 parsing and anchoring are the same code for both. A section says which it is in `ledger_version`; one
 that does not is version 2. Version 2 stays, on prompts/detective.md, for the tests that compare the two
 and for stored outputs; nothing stored is classified again.
+
+Version 4 (P10-J) is version 3 with one more thing shown: what each figure was `told` before it began, on
+prompts/detective_ledger4.md. Its output, classes, checks and Groundedness are version 3's own code. It is
+what a run uses now: its live test (scripts.ledger_test --told) adopted it.
 """
 
 import hashlib
@@ -41,7 +46,7 @@ from typing import Any, Collection, Literal, NamedTuple
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from choir.detective_input import (SCHEMA_VERSION, check_forbidden, compile_detective_input,
-                                   flatten_said, serialise)
+                                   flatten_said, serialise, told_of)
 from choir.editor import _drift, _enum, _obj
 from choir.ring import QUOTE_MIN_WORDS, anchor_valid, normalise
 from core.config import role_config
@@ -139,6 +144,7 @@ _drift(DETECTIVE_FORMAT["schema"], DetectiveOutput, skip=())
 # ---------------------------------------------------------------- ledger version 3 (P10-I)
 
 PROMPT_3 = ROOT / "prompts" / "detective_ledger3.md"
+PROMPT_4 = ROOT / "prompts" / "detective_ledger4.md"  # P10-J: what each figure was told
 Status3 = Literal["traced", "declared", "unsupported", "synthesis", "debate", "pack_only",
                   "untraced"]
 CLASSES_3 = (*Status3.__args__, "inconsistent")
@@ -189,7 +195,7 @@ class _Ledger(NamedTuple):
     output: type[BaseModel]
 
 
-LEDGER_VERSION = 3  # what a run uses
+LEDGER_VERSION = 4  # what a run uses
 
 
 def _ledger(version: int) -> _Ledger:
@@ -197,6 +203,8 @@ def _ledger(version: int) -> _Ledger:
         return _Ledger(PROMPT, DETECTIVE_FORMAT, DetectiveOutput)
     if version == 3:
         return _Ledger(PROMPT_3, DETECTIVE_FORMAT_3, DetectiveOutput3)
+    if version == 4:
+        return _Ledger(PROMPT_4, DETECTIVE_FORMAT_3, DetectiveOutput3)
     raise ValueError(f"no ledger version {version!r}")
 
 
@@ -225,10 +233,24 @@ def with_declarations(input_bytes: bytes, declared: dict[tuple[str, int], list[s
     return serialise(doc)
 
 
-def ledger_input(run_dir: Path, upto_seq: int | None = None, schema: int = SCHEMA_VERSION) -> bytes:
-    """What the Detective reads of a run: its compiled input, with the declarations."""
-    return with_declarations(compile_detective_input(run_dir, upto_seq, schema),
-                             declarations_of(run_dir))
+def with_told(input_bytes: bytes, told: dict[str, dict[str, Any] | None]) -> bytes:
+    """An input as version 4 reads it: what each figure was told, last in its block."""
+    doc = json.loads(input_bytes)
+    doc["figures"] = [{**f, "told": told[f["figure_id"]]} for f in doc["figures"]]
+    check_forbidden(doc)
+    return serialise(doc)
+
+
+def ledger_input(run_dir: Path, upto_seq: int | None = None, schema: int = SCHEMA_VERSION,
+                 ledger_version: int = LEDGER_VERSION) -> bytes:
+    """What the Detective reads of a run in a ledger version: its compiled input (2), with the
+    declarations (3), and with what each figure was told (4)."""
+    data = compile_detective_input(run_dir, upto_seq, schema)
+    if ledger_version >= 3:
+        data = with_declarations(data, declarations_of(run_dir))
+    if ledger_version >= 4:
+        data = with_told(data, told_of(run_dir, upto_seq))
+    return data
 
 
 class DetectiveInvalid(Exception):
@@ -389,7 +411,7 @@ def check_detective_output(out: DetectiveOutput | DetectiveOutput3, doc: dict[st
                                 f"at least {QUOTE_MIN_WORDS} words)")
             continue
         cls, why = (classify_3(item, cited_and_opened, facts_cited, set(turns), fact_ids)
-                    if ledger_version == 3 else
+                    if ledger_version >= 3 else
                     classify(item, cited_and_opened, facts_cited, declared, fact_ids))
         ledger.append({**item.model_dump(), "class": cls, "inconsistent_reason": why})
 
@@ -596,8 +618,8 @@ async def run_model_pass(trace, input_bytes: bytes, insufficient: Collection[tup
     """One Detective call on a compiled input. Never raises for a model failure: the result's
     status is ok, invalid or failed. `insufficient` is for the checks on the output
     (check_detective_output); it is not sent. `trace` receives the bound event, the call's own
-    events and raw files, and the output record. `ledger_version` 3 takes an
-    input from ledger_input or with_declarations; 2 one without declarations."""
+    events and raw files, and the output record. The input is the one
+    ledger_input gives for the same `ledger_version`."""
     ledger = _ledger(ledger_version)
     marked = {} if ledger_version == 2 else {"ledger_version": ledger_version}
     doc = json.loads(input_bytes)
@@ -674,7 +696,7 @@ def section_from_output(texts: list[str], doc: dict[str, Any], base: dict[str, A
         "bridges": checked["bridges"],
         "ledger": checked["ledger"],
         "notices": checked["notices"],
-        "groundedness": (groundedness_3 if ledger_version == 3 else groundedness)(
+        "groundedness": (groundedness_3 if ledger_version >= 3 else groundedness)(
             checked, doc, unanchored),
         "usage": usage,
     }

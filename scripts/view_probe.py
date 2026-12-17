@@ -121,6 +121,9 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
         answer; nobody is known before it; a finished run says which was asked; with one cast, the card, the
         record and the tab as they were
 
+    79  a run's id ends in eight characters, or four for a run from before P10-J (P10-J): both are listed, in
+        order, opened, stepped through, reported on and looked up for a replay; no other length is
+
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run, and case 57's rule
 
@@ -133,6 +136,7 @@ import ast
 import asyncio
 import contextlib
 import copy
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -146,11 +150,12 @@ from urllib.parse import urlsplit
 import httpx2
 
 from choir import veneer
+from choir.deliberation import RUN_ID, ReplayRefused, load_host_only
 from choir.editor import DEFAULT_DETAIL, DETAIL_LEVELS
 from choir.ring import normalise
 from choir.scorecard import build_scorecard
 from choir.view import CODES, STATUS, build_view, load_names, load_view, steps
-from core.trace import TRACES_DIR
+from core.trace import TRACES_DIR, new_run_id
 from scripts.run_report import finished_runs, liveness, render
 from scripts.skip import Skip, absent, check_tally, closing, tally, verdict
 
@@ -3161,6 +3166,48 @@ def history(run_dir: Path) -> list[str]:
     return misses
 
 
+async def case_79(m):
+    now = datetime.now(timezone.utc)
+    made = [new_run_id(now) for _ in range(500)]
+    check(all(re.fullmatch(r"\d{8}T\d{6}Z-[0-9a-f]{8}", i) for i in made), f"a new id: {made[0]}", m)
+    check(len(set(made)) == 500, "two new ids of one second are the same", m)
+    ids = ["20260101T000001Z-aaaa", "20260101T000002Z-0badcafe", "20260101T000003Z-ffff",
+           "20260101T000004Z-00000000"]
+    async with serving() as (server, client, root):
+        for i in ids:
+            run = called(0)
+            run.run_id = i
+            for e in run.events:
+                e["run_id"] = i
+            write(root, run, body=ENVELOPE)
+        report = reported(root, 5)  # a whole run, which the report can be drawn from
+        for again in ("first", "from the index"):
+            server._listed.clear()
+            rows = (await client.get("/view/runs")).json()["runs"]
+            got = [r["run_id"] for r in rows if r["run_id"] in ids]
+            check(got == ids[::-1], f"the list, {again}: {got}", m)
+        for i in ids:
+            for url in (f"/view/runs/{i}", f"/view/runs/{i}?upto=3"):
+                check((await client.get(url)).status_code == 200, f"{url} does not open", m)
+            try:
+                load_host_only(i, root)
+                check(False, f"{i}: replayed, though it is no host-only run", m)
+            except ReplayRefused as error:  # told by what the run is, never by its id
+                check("is not a run id" not in str(error), str(error), m)
+        for end in ("aaaa", "0badcafe"):
+            name = f"20260101T000006Z-{end}"
+            shutil.copytree(report, root / name)
+            for file in ("events.jsonl", "summary.json"):
+                path = root / name / file
+                path.write_text(path.read_text(encoding="utf-8").replace(report.name, name), encoding="utf-8")
+            page = await client.get(f"/view/runs/{name}/report")
+            check(page.status_code == 200 and 'class="top"' in page.text, f"no report for {name}", m)
+        for end in ("", "aaa", "aaaaa", "aaaaaa", "aaaaaaa", "aaaaaaaaa", "AAAA", "0BADCAFE", "0badcafg"):
+            name = f"20260101T000007Z-{end}"
+            got = (await client.get(f"/view/runs/{name}")).status_code
+            check(got == 404 and not RUN_ID.fullmatch(name), f"{name}: {got}", m)
+
+
 def case_14(no_history: bool):
     """[(label, where, misses)]: the live runs, then the A/B's replays by name."""
     rows = json.loads(MANIFEST.read_text(encoding="utf-8"))["rows"]
@@ -3264,6 +3311,7 @@ CASES = [
     ("76 the four steps, the count and the wall", case_76),
     ("77 the call: once, in order, and then the question", case_77),
     ("78 the two casts", case_78),
+    ("79 a run's id, old and new", case_79),
 ]
 
 

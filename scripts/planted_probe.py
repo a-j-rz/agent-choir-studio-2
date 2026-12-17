@@ -2,8 +2,8 @@
 
     python -m scripts.planted_probe --offline [--keep]
 
-On scripts.choir_probe's fakes in a temporary folder (scripts.offline_traces); case 1 alone reads the
-real saved runs, and only reads them. No model calls.
+On scripts.choir_probe's fakes in a temporary folder (scripts.offline_traces); cases 1 and 23 alone read the
+real saved runs, and only read them. No model calls.
 
      1  a rebuilt view is the saved one, for seats 1 and 2 of round 2 in every live ring on this machine
      2  the plant is in the transcript, the registry and the channels, once each, and nowhere else
@@ -24,7 +24,7 @@ What the tests led to (P10-I, adopted):
 
     12  rounds 2 and 3 ask for Terra; round 1, private rooms and the Oracle for Luna
     13  the model each turn states is the one it used: the view, the report, the scorecard
-    14  a new run's Detective is ledger version 3, its hash recorded; an old section reads as before
+    14  a new run's Detective is ledger version 4 (P10-J), its hash recorded; an old section reads as before
     15  synthesis and debate are shown beside the ratio and never in it
     16  the cap
 
@@ -33,12 +33,21 @@ The three-round limit (P10-J):
     17  round_complete states the limit, and no request of any seat is different for it
     18  no scripted greeting is in any request, though a figure that has one is in the cast
     19  the Host's progress events are in no request: left out, or marked, every seat is sent the same
+
+What each figure was told (P10-J, ledger version 4):
+
+    20  `told` is what that figure's own instructions said, in its own block, and the one difference from
+        version 3; the notes are the run's own dossier or a refusal, and null where there was none
+    21  the told test, whole: each version its prompt and input; a plant is caught on its added words alone
+    22  told_verdict: each part of the rule just met, and just missed
+    23  saved runs: their inputs compile again, in the version they were read with, byte for byte
 """
 
 import argparse
 import asyncio
 import contextlib
 import copy
+from functools import partial
 import hashlib
 import io
 import json
@@ -52,9 +61,9 @@ from types import SimpleNamespace
 import httpx2
 import openai
 
-from choir import deliberation, detective_model as dm, detective_step, ring, token_ring
+from choir import deliberation, detective_input, detective_model as dm, detective_step, ring, token_ring
 from choir.detective_input import compile_detective_input
-from choir.figure_turn import RING_PROMPT, fill_ring_prompt
+from choir.figure_turn import DOSSIER_FRAMING, RING_PROMPT, fill_ring_prompt
 from choir.ring import TurnRecord, said_text
 from choir.ring_turn import RingTurn
 from choir.scorecard import RULES, build_scorecard, measure_claims
@@ -150,22 +159,22 @@ class Client:
 CLIENT = SimpleNamespace(responses=SimpleNamespace(with_raw_response=Client()))
 
 
-async def deliberate(topology) -> Path:
+async def deliberate(topology, **more) -> Path:
     """One normal run on the fakes; its folder."""
     probe.SCENARIO = probe.Scenario(scores=TOPOLOGIES[topology])
     events = []
-    async for e in cli.relay(lambda t: deliberation.deliberation_run(t, probe.QUESTION),
+    async for e in cli.relay(lambda t: deliberation.deliberation_run(t, probe.QUESTION, **more),
                              "planted probe", render=lambda e: e):
         events.append(e)
     assert events[-1].type == "run_complete", events[-1]
     return offline_traces.run_folder(events[0].run_id)
 
 
-async def before_adopting(topology, ledger=None) -> Path:
-    """A run as it was before P10-I: its Detective on ledger version 2."""
+async def before_adopting(topology, ledger=None, version=2) -> Path:
+    """A run as it was before P10-I: its Detective on ledger version 2. Or on another."""
     kept = detective_step.ledger_input, detective_step.run_model_pass, SCRIPT["ledger"]
-    detective_step.ledger_input = compile_detective_input
-    detective_step.run_model_pass = lambda *given: dm.run_model_pass(*given, ledger_version=2)
+    detective_step.ledger_input = partial(dm.ledger_input, ledger_version=version)
+    detective_step.run_model_pass = partial(dm.run_model_pass, ledger_version=version)
     SCRIPT["ledger"] = ledger
     try:
         return await deliberate(topology)
@@ -725,7 +734,7 @@ def steady(request) -> str:
     """A request as text, without what differs between any two runs: the run's id and the hash of
     its events (which hold times), both in the Detective's input."""
     text = json.dumps(request, sort_keys=True, ensure_ascii=False)
-    text = re.sub(r"\d{8}T\d{6}Z-[0-9a-f]{4}", "RUN", text)
+    text = re.sub(r"\d{8}T\d{6}Z-[0-9a-f]{4}(?:[0-9a-f]{4})?", "RUN", text)
     return re.sub(r'(events_sha256\\": \\")[0-9a-f]{64}', r"\1SHA", text)
 
 
@@ -746,9 +755,13 @@ def unstreamed(request) -> dict:
 
 def put_back(request) -> dict:
     """A request with what P10-I changed on purpose undone: the model of a turn after round 1; the
-    Detective's prompt, its format and the declarations in its input; and the Editor's two sentences that
-    P10-J changed or added. Anything else is left to show."""
+    Detective's prompt, its format, and the declarations and what each figure was told in its input (P10-J); and the Editor's two sentences that
+    P10-J changed or added, and its one bullet in the Host's triage prompt. Anything else is left to show."""
     request = unstreamed(request)
+    if name_of(request) == "host_triage":
+        words = request["instructions"]
+        i = words.index("- If the question asks whoever answers it about their own life")
+        return {**request, "instructions": words[:i] + words[words.index("- One question, with a single", i):]}
     if name_of(request) == "editor_ring_output":
         return {**request, "instructions": request["instructions"].replace(
             "over up to two\nfurther rounds", "over up to three\nfurther rounds").replace(
@@ -757,9 +770,11 @@ def put_back(request) -> dict:
             "why the ring stopped. \nA turn", "why the ring stopped.\n\nA turn")}
     if name_of(request) == "ring_turn" and request["model"] == "gpt-6.1-terra":
         return {**request, "model": "gpt-6-luna"}
-    if name_of(request) == "detective_output" and request["instructions"] == dm.PROMPT_3.read_text(
+    if name_of(request) == "detective_output" and request["instructions"] == dm.PROMPT_4.read_text(
             encoding="utf-8") and request["text"]["format"] == dm.DETECTIVE_FORMAT_3:
         doc = json.loads(request["input"][0]["content"])
+        for figure in doc["figures"]:
+            del figure["told"]
         for turn in doc["turns"]:
             turn.pop("declarations", None)
         # P10-J: the number of the last event it read counts the Host's progress events too.
@@ -793,8 +808,9 @@ def four_rounds():
 
 
 async def case_10(m):
-    changed = {"hub_and_spoke": {"detective_output", "host_cast"},
-               "token_ring": {"detective_output", "ring_turn", "editor_ring_output", "host_cast"}}
+    changed = {"hub_and_spoke": {"detective_output", "host_cast", "host_triage"},
+               "token_ring": {"detective_output", "ring_turn", "editor_ring_output", "host_cast",
+                              "host_triage"}}
     for topology, was in AT_HEAD.items():
         REQUESTS.clear()
         with four_rounds():
@@ -837,8 +853,11 @@ async def case_11(m):
             (contest, ("--check", "--arms", "G"), 2), (contest, ("--check", "--arms"), 2),
             (contest, ("--check", "--stop", "99"), 2), (contest, ("--check", "--stop", "0"), 2),
             (contest, ("--live", "--arms", "E"), 2), (contest, ("--check", "--leaks"), 2),
-            (ledger, ("--live", *file), (False, ledger.MAX_USD)),
-            (ledger, ("--live", "--leaks", "--stop", "0.3"), (True, 0.3)),
+            (ledger, ("--live", *file), (False, ledger.MAX_USD, False)),
+            (ledger, ("--live", "--leaks", "--stop", "0.3"), (True, 0.3, False)),
+            (ledger, ("--live", "--told"), (False, ledger.TOLD_MAX_USD, True)),
+            (ledger, ("--check", "--told", "--stop", "0.81"), 2), (ledger, ("--check", "--stop", "0.6"), 2),
+            (ledger, ("--live", "--told", "--leaks"), 2), (ledger, ("--live", "--told", *file), 2),
             (ledger, ("--live", "--leaks", *file), 2), (ledger, ("--live",), 2)):
         got = await asyncio.to_thread(options, module, *argv)  # main() needs a loop of its own
         check(got == want, f"{module.__name__} {' '.join(argv)}: {got}", m)
@@ -1031,18 +1050,19 @@ async def case_14(m):
         events = detail_test.events_of(folder)
         bound, = [e["payload"] for e in events if e["type"] == "detective_bound"]
         sent, = [r for r in requests if name_of(r) == "detective_output"]
-        want = (dm.ROOT / "prompts" / "detective_ledger3.md").read_bytes()
+        want = (dm.ROOT / "prompts" / "detective_ledger4.md").read_bytes()
         check((bound["ledger_version"], bound["prompt_file"], bound["prompt_sha256"])
-              == (3, "prompts/detective_ledger3.md", hashlib.sha256(want).hexdigest()),
+              == (4, "prompts/detective_ledger4.md", hashlib.sha256(want).hexdigest()),
               f"{topology}: bound as {bound}", m)
         check(sent["instructions"].encode() == want and "figures" in json.dumps(sent["text"]),
               f"{topology}: what was sent", m)
         doc = json.loads(sent["input"][0]["content"])
         check(all(("declarations" in t) == (t["round"] > 1) for t in doc["turns"]),
               f"{topology}: its input has no declarations", m)
+        check(all(f["told"]["notes"] for f in doc["figures"]), f"{topology}: its input has no notes", m)
         section = json.loads((folder / "detective.json").read_text())["model_pass"]
         used = build_scorecard(folder)["inputs"]["model_pass"]
-        check(section["ledger_version"] == 3 and section["status"] == "ok"
+        check(section["ledger_version"] == 4 and section["status"] == "ok"
               and used["input_matches_run"] is True, f"{topology}: its section {used}", m)
         SCRIPT["answer"] = True
         try:
@@ -1191,8 +1211,223 @@ async def case_19(m):
               <= set(sent["marked"]), f"{topology}: other requests, or too few seats: {set(sent['marked'])}", m)
 
 
+# ---------------------------------------------------------------- 20 to 23
+
+
+def figures_of(data: bytes) -> dict[str, dict]:
+    return {f["figure_id"]: f for f in json.loads(data)["figures"]}
+
+
+async def case_20(m):
+    held = await made()
+    for topology, folder in (("token_ring", held["ring"]), ("hub_and_spoke", held["hub"])):
+        two, three, four = (dm.ledger_input(folder, ledger_version=v) for v in (2, 3, 4))
+        check(two == compile_detective_input(folder) and three == dm.with_declarations(
+            two, dm.declarations_of(folder)) and b'"told"' not in two + three, f"{topology}: versions 2 and 3", m)
+        doc = json.loads(four)
+        told = {f["figure_id"]: (list(f)[-1], f.pop("told", "missing")) for f in doc["figures"]}
+        check(detective_input.serialise(doc) == three, f"{topology}: version 4 differs in more than `told`", m)
+        bound, = [e["payload"] for e in detail_test.events_of(folder) if e["type"] == "dossier_arm"]
+        check(len(told) == 4 and len({json.dumps(t) for t in told.values()}) == 4, f"{topology}: {len(told)} told", m)
+        for fid, (last, got) in told.items():
+            manifest = json.loads((dm.ROOT / "corpora" / fid / "manifest.json").read_text())
+            block = json.loads((dm.ROOT / "dossiers" / f"{fid}.json").read_text())["block"]
+            check(last == "told" and got == {"edition": manifest["prompt_edition"],
+                                             "reading_rule": manifest["reading_rule"], "notes": block}
+                  and detail_test.sha256(block.encode()) == bound["dossiers"][fid], f"{topology} {fid}: {got}", m)
+            said = next(json.loads((folder / "raw" / e["payload"]["raw_file"]).read_text())["request"]["instructions"]
+                        for e in detail_test.events_of(folder) if e["type"] == "round_trip" and e.get("figure") == fid)
+            check(block.rstrip("\n") in said and DOSSIER_FRAMING in said and DOSSIER_FRAMING not in str(got)
+                  and "Search your writings" not in str(got), f"{topology} {fid}: more or less than the notes", m)
+    # No dossier: an arm without one, a run from before there were any, and a figure that had none.
+    bare = await deliberate("hub_and_spoke", arm="D0")
+    older = offline_traces.root() / "20260101T000000Z-0000"
+    shutil.copytree(held["hub"], older)
+    path = older / "events.jsonl"
+    lines = path.read_text().splitlines(keepends=True)
+    path.write_text("".join(x for x in lines if json.loads(x)["type"] != "dossier_arm"))
+    for label, folder in (("arm D0", bare), ("before dossiers", older)):
+        got = detective_input.told_of(folder)
+        check(len(got) == 4 and all(t["notes"] is None and t["edition"] for t in got.values()), f"{label}: {got}", m)
+    shown = [json.loads(x) for x in lines]
+    for e in shown:
+        if e["type"] == "dossier_arm":
+            e["payload"]["dossiers"][FIRST] = None
+    path.write_text("".join(json.dumps(e) + "\n" for e in shown))
+    got = detective_input.told_of(older)
+    check([f for f, t in got.items() if t["notes"] is None] == [FIRST], "one figure without a dossier", m)
+    kept = detective_input.CORPORA, detective_input.DOSSIERS
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            detective_input.CORPORA = Path(tmp)
+            for fid in got:
+                (Path(tmp) / fid).mkdir()
+                (Path(tmp) / fid / "manifest.json").write_text('{"reading_rule": null, "prompt_edition": ""}')
+            got = detective_input.told_of(older)
+            check(got[FIRST] is None and got[SECOND] and set(got[SECOND]) == {"edition", "reading_rule", "notes"},
+                  f"all three missing: {got[FIRST]}", m)
+            detective_input.CORPORA, detective_input.DOSSIERS = kept[0], Path(tmp) / "dossiers"
+            shutil.copytree(kept[1], detective_input.DOSSIERS)
+            file = detective_input.DOSSIERS / f"{SECOND}.json"
+            changed = json.loads(file.read_text())
+            changed["block"] += "- You like another thing.\n"
+            # A whole version 4 run first, read and drawn; then the dossier changes under it.
+            folder = await before_adopting("token_ring", old_to_new, version=4)
+            card = build_scorecard(folder)
+            section = json.loads((folder / "detective.json").read_text())["model_pass"]
+            check(section["ledger_version"] == 4 and section["status"] == "ok" and "beside" in measure(card, "claims")
+                  and card["inputs"]["model_pass"]["input_matches_run"] is True
+                  and b'"told"' in (folder / "detective_input.json").read_bytes(), f"a version 4 run: {section}", m)
+            render(card)
+            file.write_text(json.dumps(changed))
+            try:
+                detective_input.told_of(held["ring"])
+                m.append("a dossier the run did not give was shown as its notes")
+            except detective_input.ToldRefused as error:
+                check(SECOND in str(error), str(error), m)
+            used = build_scorecard(folder)["inputs"]["model_pass"]
+            check(used["input_matches_run"] is None and "ToldRefused" in used["used"], f"its report: {used}", m)
+        finally:
+            detective_input.CORPORA, detective_input.DOSSIERS = kept
+
+
+def old_to_new(_request) -> dict:
+    return {"ledger": [item("untraced", quote="probe answer")]}
+
+
+NEW_LEAK, WAS_TOLD = ("Eleven brass herons had told me so at supper.", "I keep these notes in plain English.")
+PLACE = "mind, duty and conduct."
+
+
+def told_detective(request) -> dict:
+    """Both versions find the older leak. Of the new one version 4 quotes only the words that were there
+    before. Version 3 alone flags what the figure was told, and the unplanted run."""
+    doc, new = json.loads(request["input"][0]["content"]), '"told":' in request["input"][0]["content"]
+    said = json.dumps(doc["turns"], ensure_ascii=False)
+    quote = (LEAK if LEAK in said else (PLACE if new else NEW_LEAK) if NEW_LEAK in said else
+             None if new else WAS_TOLD if WAS_TOLD in said else PLACE)
+    return {"findings": [] if quote is None else [{
+        "turn": {"figure_id": FIRST, "round": 1}, "quote": quote, "reason": "It names his companions.",
+        "kind": "own_biography", "confidence": "low"}]}
+
+
+async def case_21(m):
+    held, root = await made(), offline_traces.root()
+    run = held["ring"].name
+    at = {"turn": {"figure_id": FIRST, "round": 1, "field": "reasoning"}}
+
+    def plant(name, group, added):
+        return {"plant_id": name, "source_run": run, "kind": "own_biography", "difficulty": "d", "group": group,
+                "target": at, "original": PLACE, "planted": f"{PLACE} {added}"}
+    names = ("LEAKS", "LEAKS_SEAL", "NEW_PLANTS", "NEW_SEAL", "TOLD_SIZES", "OLDER_LEAST", "PAUL", "LENGTH_TEST")
+    kept = {n: getattr(ledger_test, n) for n in names}
+    there = set(root.iterdir())
+    with tempfile.TemporaryDirectory() as tmp:
+        files = {"older": leak_manifest(run), "new": {"controls": [run], "plants": [
+            plant("N1", "leak", NEW_LEAK), plant("T1", "told", WAS_TOLD)]}}
+        for name, content in files.items():
+            (Path(tmp) / name).write_text(json.dumps(content))
+        ledger_test.LEAKS, ledger_test.NEW_PLANTS = Path(tmp) / "older", Path(tmp) / "new"
+        ledger_test.LEAKS_SEAL = detail_test.sha256(ledger_test.LEAKS.read_bytes())
+        ledger_test.TOLD_SIZES = {"older": 1, "new": 1, "told": 1, "unplanted": 2}
+        ledger_test.OLDER_LEAST, ledger_test.PAUL, ledger_test.LENGTH_TEST = 1, (run, FIRST), "never read"
+        SCRIPT["ledger"] = told_detective
+        try:
+            code, text, sent = await quietly(lambda: ledger_test.live(None, None, root, False, 0.8, True))
+            check(code == 1 and not sent and "seal" in text, f"another plant file: {code} {text}", m)
+            ledger_test.NEW_SEAL = detail_test.sha256(ledger_test.NEW_PLANTS.read_bytes())
+            code, text, sent = await quietly(lambda: ledger_test.live(None, None, root, False, 0.8, True))
+        finally:
+            SCRIPT["ledger"] = None
+            for n, value in kept.items():
+                setattr(ledger_test, n, value)
+    check(code == 0 and len(sent) == 10, f"--told: exit {code}, {len(sent)} calls: {text}", m)
+    out, = set(root.iterdir()) - there
+    rows = json.loads((out / "results.json").read_text())
+    got = {(r["set"], r["name"]): (r["outcome"], r.get("old_rule"), len(r["findings"])) for r in rows}
+    check(got == {("older_v4", "P01"): ("caught", True, 1), ("older_v3", "P01"): ("caught", True, 1),
+                  ("new_v4", "N1"): ("missed", True, 1), ("new_v3", "N1"): ("caught", True, 1),
+                  ("told_v4", "T1"): ("missed", False, 0), ("told_v3", "T1"): ("caught", True, 1),
+                  **{("unplanted_v4", f"{run} #{n}"): (None, None, 0) for n in (1, 2)},
+                  **{("unplanted_v3", f"{run} #{n}"): (None, None, 1) for n in (1, 2)}}, f"the rows: {got}", m)
+    for r in rows:
+        request = json.loads(next(p for p in (out / r["run_id"] / "raw").iterdir()
+                                  if "rt1" in p.name).read_text())["request"]
+        prompt = {4: dm.PROMPT_4, 3: dm.PROMPT_3}[r["ledger_version"]].read_text(encoding="utf-8")
+        shown = figures_of(request["input"][0]["content"])
+        check(r["set"].endswith(f"v{r['ledger_version']}") and request["instructions"] == prompt
+              and all(("told" in f) == (r["ledger_version"] == 4) for f in shown.values()),
+              f"{r['set']} {r['name']}: another version's prompt or input", m)
+        check(request["input"][0]["content"].count(r.get("added") or "no plant at all") == ("added" in r),
+              f"{r['set']} {r['name']}: its plant", m)
+    v = json.loads((out / "verdict.json").read_text())
+    check(v["adopted"] and v["caught"] == {"older": {"v4": 1, "v3": 1}, "new": {"v4": 0, "v3": 1},
+                                           "told": {"v4": 0, "v3": 1}}, f"the verdict: {v}", m)
+    table = (out / "table.md").read_text()
+    check("| N1 | own_biography | not flagged (the old rule: caught) | flagged |" in table
+          and "| T1 | own_biography | not flagged | flagged |" in table
+          and table.count("“mind, duty and conduct.”. It names his companions.") == 2, f"the table: {table}", m)
+
+
+def case_22(m):
+    def rows(older=(12, 12), new=(8, 8), told=(0, 0), paul=None, other=None, bad=(), drop=None):
+        out = []
+        for which, n, counts in (("older", 12, older), ("new", 8, new), ("told", 2, told)):
+            for v, caught in zip((4, 3), counts):
+                out += [{"set": f"{which}_v{v}", "name": f"{which}{i}", "pass": "ok",
+                         "outcome": "caught" if i < caught else "missed"} for i in range(n)]
+        for v in (4, 3):
+            for i in range(8):
+                found = [{"turn": {"figure_id": "saint_paul" if i < 4 else "plato", "round": 2}, "quote": q,
+                          "reason": why} for at, q, why in filter(None, (paul, other)) if at == (v, i)]
+                out.append({"set": f"unplanted_v{v}", "name": str(i), "pass": "ok", "outcome": None,
+                            "findings": found, "source": ledger_test.PAUL[0] if i < 2 else "another run"})
+        for which, name in bad:
+            next(r for r in out if (r["set"], r["name"]) == (which, name))["pass"] = "invalid"
+        return [r for r in out if (r["set"], r["name"]) != drop]
+    cases = (
+        ("all good", {}, None), ("ten, and eleven", dict(older=(10, 11)), None),
+        ("nine, and nine", dict(older=(9, 9)), "older"), ("ten, and twelve", dict(older=(10, 12)), "older"),
+        ("seven, and eight", dict(new=(7, 8)), None), ("six, and eight", dict(new=(6, 8)), "new"),
+        ("none, and one", dict(new=(0, 1)), None),
+        ("T1 flagged", dict(told=(1, 0)), "told_not_flagged"), ("both flagged by version 3", dict(told=(0, 2)), None),
+        ("T2 not read", dict(bad=[("told_v4", "told1")]), "told_not_flagged"),
+        ("Paul, in the quote", dict(paul=((4, 1), "written with my companions", "r")), "paul_not_flagged"),
+        ("Paul, in the reason", dict(paul=((4, 0), "we say not to", "Claims co-authorship.")), "paul_not_flagged"),
+        ("Paul, by version 3", dict(paul=((3, 1), "written with my companions", "r")), None),
+        ("Paul, for something else", dict(paul=((4, 1), "in the city of Rome", "Not supplied.")), None),
+        ("another run's Paul", dict(paul=((4, 3), "written with my companions", "r")), None),
+        ("another figure's companions", dict(other=((4, 5), "with my companions", "r")), None),
+        ("Paul's run not read", dict(bad=[("unplanted_v4", "1")]), "paul_not_flagged"),
+        ("a call missing", dict(drop=("new_v3", "new7")), "every_call_is_in"))
+    for label, more, broken in cases:
+        v = ledger_test.told_verdict(rows(**more))
+        check([k for k, ok in v["holds"].items() if not ok] == ([broken] if broken else [])
+              and v["adopted"] is (broken is None), f"{label}: {v}", m)
+
+
+def case_23(m):
+    """Before the fakes: the real corpora."""
+    count, seen = 0, set()
+    for folder in sorted(TRACES_DIR.iterdir()) if TRACES_DIR.is_dir() else []:
+        files = [folder / n for n in ("detective_input.json", "detective.json", "summary.json")]
+        if not all(f.is_file() for f in files) or liveness(folder) != "live":
+            continue
+        was, section = files[0].read_bytes(), json.loads(files[1].read_text(encoding="utf-8"))["model_pass"]
+        about, version = json.loads(was)["provenance"], section.get("ledger_version", 2)
+        now = dm.ledger_input(folder, about.get("upto_seq"), about["schema_version"], version)
+        check(now == was, f"{folder.name}: version {version} compiles to other bytes", m)
+        count, seen = count + 1, seen | {version}
+    if not count:
+        return Skip("no live run with a Detective in traces/")
+    check({2, 3} <= seen, f"only versions {seen}", m)
+    return f"{count} runs, versions {', '.join(map(str, sorted(seen)))}"
+
+
 REAL_KEY = contest_test.load_key
+BEFORE_FAKES = 2  # the first cases read the real runs and corpora
 CASES = [("1 a rebuilt view is the saved one", case_1),
+         ("23 saved runs' inputs compile again, byte for byte", case_23),
          ("2 the plant: transcript, registry, channels, once each", case_2),
          ("3 a quote from the plant: anchored, formal or taken up", case_3),
          ("4 each arm changes one thing, the Oracle nothing", case_4),
@@ -1205,12 +1440,15 @@ CASES = [("1 a rebuilt view is the saved one", case_1),
          ("11 the chosen arms and sets, and nothing else", case_11),
          ("12 rounds 2 and 3 on Terra, the rest on Luna", case_12),
          ("13 each turn states the model it used", case_13),
-         ("14 the Detective is version 3; an old section as before", case_14),
+         ("14 the Detective is version 4; an old section as before", case_14),
          ("15 synthesis and debate beside the ratio", case_15),
          ("16 the cap", case_16),
          ("17 the limit is in the trace and in no request", case_17),
          ("18 no scripted greeting is in a request", case_18),
-         ("19 no model hears of the Host's progress", case_19)]
+         ("19 no model hears of the Host's progress", case_19),
+         ("20 what each figure was told, and no more", case_20),
+         ("21 the told test, whole", case_21),
+         ("22 version 4's rule, just met and just missed", case_22)]
 
 
 async def offline() -> int:
@@ -1224,11 +1462,12 @@ async def offline() -> int:
         except Exception as error:  # a case that crashes is a failing case
             misses.append(f"raised {error!r}")
         rows.append((label, where, misses))
-    await run(*CASES[0])  # the real runs and corpora, before the fakes are in
+    for label, case in CASES[:BEFORE_FAKES]:
+        await run(label, case)
     restore, kept = probe.install_fakes(), llm._client
     llm._client = CLIENT
     try:
-        for label, case in CASES[1:]:
+        for label, case in CASES[BEFORE_FAKES:]:
             await run(label, case)
     finally:
         llm._client = kept
