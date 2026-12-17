@@ -61,12 +61,12 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-o
 .chip:hover{border-color:var(--mut)}
 .ctl .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer}
 .ctl .chk input{width:18px;height:18px;accent-color:var(--acc)}
-.nav{display:flex;gap:4px 12px;font-size:13px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
 .nav a{color:var(--acc);text-underline-offset:2px}
 .nav a[aria-current=page]{color:var(--ink);font-weight:600;text-decoration:none}
 </style>
 <nav class="ctl"><div class="wrap">
-  <div class="nav" aria-label="Pages"><a href="../senses/">Senses map</a><span aria-hidden="true">·</span><a href="./" aria-current="page">Works map</a><span aria-hidden="true">·</span><a href="../run/">How a run works</a><span aria-hidden="true">·</span><a href="https://github.com/a-j-rz/agent-choir-studio-2/blob/main/docs/AGENT_CHOIR_V2_BIBLIOGRAPHY.md">Bibliography</a></div>
+  <div class="nav" aria-label="Pages"><a href="../senses/">Senses map</a><span aria-hidden="true">·</span><a href="./" aria-current="page">Works map</a><span aria-hidden="true">·</span><a href="../run/">How a run works</a><span aria-hidden="true">·</span><a href="../built/">How it is built</a><span aria-hidden="true">·</span><a href="https://github.com/a-j-rz/agent-choir-studio-2/blob/main/docs/AGENT_CHOIR_V2_BIBLIOGRAPHY.md">Bibliography</a></div>
   <div class="chips" id="chips" aria-label="Traditions"></div>
   <label class="chk"><input type="checkbox" id="life" checked> Life spans</label>
 </div></nav>

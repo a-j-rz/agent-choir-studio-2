@@ -105,12 +105,13 @@ def local_model(say=print):
         return None
 
 
-def prepare() -> int:
-    """Build any missing or stale vector cache for every built figure. No model calls."""
+def prepare(figures: list[str] | None = None) -> int:
+    """Build any missing or stale vector cache for every built figure, or for those named
+    (scripts.build_books). No model calls."""
     model = local_model()
     if model is None:
         return 1
-    for figure_id in built_figures():
+    for figure_id in built_figures() if figures is None else figures:
         started = time.perf_counter()
         figure = hybrid.load_figure(figure_id, model, allow_build=True)
         cache = figure["cache"]

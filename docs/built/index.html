@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it is built</title>
+<meta name="claude:search" content="An interactive architecture diagram of a multi-agent system. A horizontal line splits model calls above from plain code below, and a vertical one splits what is prebuilt from what happens in a run. A person steps through the stages or chooses any part to see what it does, is given and never sees, for either of two example runs. White technical chart, serif headline, blue accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* The works map's paper, ink and ultramarine; orange for what is driven by a model. Every word about a part, and
+   every number, comes from data.json, which scripts/built_map.py writes from components.json and the code. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e7f2);--mut:light-dark(#6b6660,#a3a0b4);--rule:light-dark(#d8d4cd,#34374c);--pan:light-dark(#f6f4f0,#151726);--acc:light-dark(#1d2bd8,#8f99ff);--up:light-dark(#fbe9dc,#33201a);--upl:light-dark(#d4572a,#f07a4f);--upt:light-dark(#b03d12,#f58a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(2.5vw,16px)}
+a{color:var(--acc);text-underline-offset:2px}
+button:focus-visible,a:focus-visible,#fig:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.nav{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;padding-top:16px}
+.nav a[aria-current=page]{color:var(--ink);font-weight:600;text-decoration:none}
+header{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-block:22px}
+h1{font-size:clamp(31px,4.2vw,48px)}
+header p{margin-top:12px;color:var(--mut);max-width:62ch}
+.tal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:2px solid var(--ink);padding-top:10px}
+.tal b{display:block;font:600 33px/1 Spectral,Georgia,serif;font-variant-numeric:tabular-nums}
+.tal span{font-size:13.5px;color:var(--mut)}
+.ask{font-size:13.5px;color:var(--mut);margin:12px 0 6px}
+#runs{display:grid;gap:6px}
+.pick{font:500 14px/1.35 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:99px;min-height:40px;padding:4px 14px;cursor:pointer}
+#runs .pick{border-radius:10px;text-align:left}
+.pick:hover{border-color:var(--mut)}
+.pick[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+#steps{display:flex;flex-wrap:wrap;gap:8px;border-block:1px solid var(--rule);padding-block:12px}
+#cap{min-height:68px;padding-block:12px 6px;font-size:17px;max-width:90ch}
+
+#main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding-bottom:40px;align-items:start}
+#fig{overflow-x:auto}
+#fig svg{display:block;width:100%;min-width:880px}
+#fig text{font-family:Inter,system-ui,sans-serif;text-anchor:middle}
+#fig .big{font:600 19px Spectral,Georgia,serif;fill:var(--ink);text-anchor:start}
+#fig .lab{font-weight:600;font-size:14.5px;fill:var(--mut);text-anchor:start}
+.c{cursor:pointer;outline:none;transition:opacity .25s}
+.c rect{fill:var(--bg);stroke:var(--rule);stroke-width:1.5;transition:stroke .25s}
+.c.m rect{fill:var(--up);stroke:var(--upl)}
+.c text{fill:var(--mut);font-size:13.6px}
+.c .n{fill:var(--ink);font-weight:600;font-size:16px}
+.c:hover rect{stroke:var(--acc)}
+.c.on rect{stroke:var(--acc);stroke-width:3}
+.c:focus-visible rect{stroke:var(--acc);stroke-width:5}
+.c.quiet rect{fill:var(--bg);stroke:var(--mut);stroke-dasharray:4 5}
+.c.quiet .n{fill:var(--mut);font-weight:500}
+.dim .c:not(.lit){opacity:.32}.dim .c:focus-visible{opacity:1}.dim .x:not(.lit){opacity:.15}
+.x{fill:none;stroke:var(--upl);stroke-width:2}
+.x.quiet{stroke:var(--rule)}
+.x.lit:not(.quiet){stroke:var(--acc);stroke-width:3}
+.x.lit:not(.quiet) .line{stroke-dasharray:6 6;animation:go .7s linear infinite}
+@keyframes go{to{stroke-dashoffset:-12}}
+.f{fill:none;stroke:var(--rule);stroke-width:1.5}
+
+#pane{background:var(--pan);padding:20px;display:grid;gap:12px;font-size:15px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+#pane h2{font-size:25px}
+#pane h3{font:600 13.5px Inter,system-ui,sans-serif;margin:4px 0 2px}
+#pane ul{margin:0;padding-left:18px}
+#pane .tag{font-size:13.5px;font-weight:600;color:var(--acc)}
+#pane .tag.m{color:var(--upt)}
+#pane code{font-size:13px;overflow-wrap:anywhere}
+#pane .files{list-style:none;padding:0}
+footer{font-size:13.5px;color:var(--mut);padding-bottom:40px}
+footer p{max-width:90ch}
+@media(max-width:1000px){#main{grid-template-columns:minmax(0,1fr)}#pane{position:static;max-height:none}}
+@media(max-width:800px){header{grid-template-columns:minmax(0,1fr)}#cap{min-height:120px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="wrap nav" aria-label="Pages"><a href="../senses/">Senses map</a><span aria-hidden="true">·</span><a href="../works/">Works map</a><span aria-hidden="true">·</span><a href="../run/">How a run works</a><span aria-hidden="true">·</span><a href="./" aria-current="page">How it is built</a></nav>
+<header class="wrap">
+  <div><h1>AI models above the line, wired to software below it</h1>
+    <p>Above the line is driven by language and is probabilistic: ask twice and you may get two answers. Below it is driven by code and is deterministic: the same input gives the same result. Every role needs both, so each one crosses the line, and every crossing is recorded.</p></div>
+  <div><div class="tal" id="tally" aria-live="polite"></div>
+    <p class="ask" id="ask">Counts from a real run. Choose one:</p>
+    <div id="runs" role="group" aria-labelledby="ask"></div></div>
+</header>
+<div class="wrap"><div id="steps" role="group" aria-label="Follow a stage"></div><p id="cap" aria-live="polite"></p></div>
+<main class="wrap" id="main">
+  <div id="fig" tabindex="0" role="region" aria-label="The picture; it scrolls sideways on a narrow screen"></div>
+  <aside id="pane" aria-live="polite" aria-label="The part you chose"></aside>
+</main>
+<footer class="wrap"><p>Every number here is filled in from the code or from the run's own trace, by <code>scripts/built_map.py</code>. Only counts are taken from a run: nothing that was asked or said in it.</p></footer>
+<noscript><p class="wrap">This page draws its picture with JavaScript. The <a href="built.svg">still picture</a> doesn't need it.</p></noscript>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',CODE='https://github.com/a-j-rz/agent-choir-studio-2/blob/main/';
+const put=(e,at,kids)=>{for(const k in at||{})e.setAttribute(k,at[k]);for(const x of [].concat(kids??[]))e.append(x);return e};
+const el=(tag,at,kids)=>put(document.createElement(tag),at,kids),sv=(tag,at,kids)=>put(document.createElementNS(NS,tag),at,kids);
+const KIND={model:'AI model · probabilistic',function:'AI model, run as a function · deterministic',code:'Software · deterministic'};
+let D,part={},run=0,stage=0,chosen='f1';
+
+function card(p){
+ const [x,y,w,h]=p.box,g=sv('g',{class:'c'+(p.kind=='model'?' m':''),'data-id':p.id,tabindex:0,role:'button'});
+ for(let i=p.stack-1;i>=0;i--)g.append(sv('rect',{x:x+i*4,y:y-i*4,width:w,height:h}));
+ g.append(sv('g',{class:'t'}));return g}
+function words(g,p,lines){
+ g.querySelector('.t').replaceChildren(...lines.map(([t,name,y])=>sv('text',{x:p.box[0]+p.box[2]/2,y,class:name?'n':'s'},t)))}
+
+function draw(){
+ const s=sv('svg',{viewBox:'0 0 1140 632',role:'group','aria-label':'The parts of the system'});
+ s.append(sv('rect',{x:0,y:0,width:1140,height:206,style:'fill:var(--up);opacity:.35'}));
+ for(const [cls,x,y,t,fill] of [['big',16,30,'Prebuilt'],['big',268,30,'In a run'],['big',16,174,'AI models','--upt'],['lab',16,194,'Language-driven. Probabilistic.'],['big',16,230,'Software','--acc'],['lab',16,249,'Code-driven. Deterministic.']])
+  s.append(sv('text',{class:cls,x,y,...(fill?{style:`fill:var(${fill})`}:{})},t));
+ s.append(sv('path',{d:'M0 206H1140',style:'stroke:var(--ink);stroke-width:2.5'}),sv('path',{d:'M251 10V622',class:'f',style:'stroke-dasharray:3 6'}),sv('path',{d:D.links.join(''),class:'f'}));
+ for(const c of D.crossings)s.append(sv('g',{class:'x','data-x':c.parts[0]},[sv('path',{class:'line',d:c.line}),sv('path',{d:c.heads})]));
+ for(const p of D.parts)s.append(card(p));
+ $('fig').replaceChildren(s)}
+
+function list(title,items){return items.length?[el('div',{},[el('h3',{},title),el('ul',{},items.map(t=>el('li',{},t)))])]:[]}
+function said(title,text){return text?[el('div',{},[el('h3',{},title),el('p',{},text)])]:[]}
+function pane(){
+ const p=part[chosen],r=D.runs[run],did=r.parts[p.id];
+ $('pane').replaceChildren(
+  el('p',{class:'tag'+(p.kind=='model'?' m':'')},KIND[p.kind]+(p.prebuilt?' · prebuilt':'')),el('h2',{},p.name),el('p',{},p.what),
+  ...list('Is given',p.given),...list('Never sees',p.never),...said('What holds it to that',p.holds),...said(r.short,did&&did.ran),
+  el('div',{},[el('h3',{},'Where it lives'),el('ul',{class:'files'},p.files.map(f=>el('li',{},el('a',{href:CODE+f},el('code',{},f)))))]),
+  el('div',{},[el('h3',{},'Where the code says so'),el('ul',{class:'files'},p.says.map(([f,t])=>el('li',{},[el('code',{},t),' in ',el('a',{href:CODE+f},f.split('/').pop())])))]),
+  ...(p.config.length?[el('div',{},[el('h3',{},'Set in core/config.py'),el('ul',{class:'files'},p.config.map(([k,v])=>el('li',{},[el('code',{},k),': ',v])))])]:[]));
+ $('pane').scrollTop=0}
+
+function paint(){
+ const r=D.runs[run],s=D.stages[stage],lit=new Set(s.parts);
+ document.querySelectorAll('#runs button').forEach((b,i)=>b.setAttribute('aria-pressed',i==run));
+ document.querySelectorAll('#steps button').forEach((b,i)=>b.setAttribute('aria-pressed',i==stage));
+ $('tally').replaceChildren(...[[r.counts.calls,'model calls'],[r.counts.searches+r.counts.opens,'searches and passages opened'],[r.counts.events,'events recorded']].map(([n,t])=>el('div',{},[el('b',{},String(n)),el('span',{},t)])));
+ $('cap').textContent=s.words;$('fig').classList.toggle('dim',lit.size>0);
+ document.querySelectorAll('.c').forEach(g=>{const p=part[g.dataset.id],did=r.parts[p.id]||{};
+  g.classList.toggle('lit',lit.has(p.id));g.classList.toggle('on',p.id==chosen);g.classList.toggle('quiet',!!did.quiet);
+  g.setAttribute('aria-pressed',p.id==chosen);g.setAttribute('aria-label',`${p.name}: ${did.quiet?'took no part in this run':p.small}`);
+  words(g,p,did.lines||p.lines)});
+ document.querySelectorAll('.x').forEach(x=>{x.classList.toggle('lit',lit.has(x.dataset.x));x.classList.toggle('quiet',!!(r.parts[x.dataset.x]||{}).quiet)});
+ pane()}
+
+const choose=e=>{const g=e.target.closest('.c');if(g){chosen=g.dataset.id;paint()}};
+$('fig').addEventListener('click',choose);
+$('fig').addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('.c')){e.preventDefault();choose(e)}});
+fetch('data.json').then(r=>r.json()).then(d=>{
+ D=d;D.parts.forEach(p=>part[p.id]=p);draw();
+ $('runs').append(...D.runs.map((r,i)=>{const b=el('button',{class:'pick',type:'button'},r.label);b.onclick=()=>{run=i;paint()};return b}));
+ $('steps').append(...D.stages.map((s,i)=>{const b=el('button',{class:'pick',type:'button'},s.name);b.onclick=()=>{stage=i;if(s.parts.length)chosen=s.parts[0];paint()};return b}));
+ paint()}).catch(()=>{$('cap').textContent='The page\'s data didn\'t load. It is fetched from data.json, so the page has to be served, not opened as a file.'});
+}
+</script>
+</body>
+</html>

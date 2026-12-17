@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -10 1168 652" width="1168" height="652" role="img" aria-labelledby="t d" font-family="Inter,Helvetica,Arial,sans-serif">
+<title id="t">How Agent Choir Studio is built</title>
+<desc id="d">AI models are above a line and software is below it. At the left is what is prebuilt; at the right, what happens in a run. Arrows cross the line between each model and the code it works with. Question writer: tests the tree; Dossier writer: used for 23 of 24; 24 bookshelves: one per figure, never mixed; 24 word indexes: BM25; 24 meaning indexes: 384 numbers each; 24 horizons: 152 concepts, 488 senses of them; Host: reads, scores, chooses; Adds and routes: up to 4 alone, 5 or more debate; Researcher: only if facts are missing; Checks each fact: quote must be on the page; Four figures: up to 3 rounds; Runs its tools: 4 searches, 8 passages a turn; Oracle: when a figure asks; Guards the request: a concept, not a question; Editor: audits, then writes; Packs and checks: the same input every time; Detective: one call, runs last; Traces each word: against the horizon; Merges both lists: by rank, never by score; Embedding model: a model, run as a function; Runs the table: turns, seats, votes, when to stop; One door to every model: limits, retries, cost; The trace: everything, in order, as it happens.</desc>
+<rect x="-14" y="-10" width="1168" height="652" fill="#fff"/>
+<rect width="1140" height="206" fill="#fbe9dc" opacity=".4"/>
+<text x="16" y="30" font-size="18" font-weight="600" fill="#14110f">Prebuilt</text>
+<text x="268" y="30" font-size="18" font-weight="600" fill="#14110f">In a run</text>
+<text x="16" y="174" font-size="18" font-weight="600" fill="#c24a1f">AI models</text>
+<text x="16" y="194" font-size="14" font-weight="600" fill="#6b6660">Language-driven. Probabilistic.</text>
+<text x="16" y="230" font-size="18" font-weight="600" fill="#1d2bd8">Software</text>
+<text x="16" y="249" font-size="14" font-weight="600" fill="#6b6660">Code-driven. Deterministic.</text>
+<path d="M0 206H1140" stroke="#14110f" stroke-width="2.5"/><path d="M251 10V622" stroke="#bdb7ae" stroke-width="1.5" stroke-dasharray="3 6"/><path d="M68 370V404M182 370V404M234 448H268M416 448H430M620 364V404" stroke="#bdb7ae" stroke-width="1.5" fill="none"/>
+<path d="M321 272V142M345 142V272M316 155l5 -11 5 11M340 259l5 11 5 -11" stroke="#c24a1f" stroke-width="2" fill="none"/>
+<path d="M465 272V142M489 142V272M460 155l5 -11 5 11M484 259l5 11 5 -11" stroke="#c24a1f" stroke-width="2" fill="none"/>
+<path d="M609 272V142M633 142V272M604 155l5 -11 5 11M628 259l5 11 5 -11" stroke="#c24a1f" stroke-width="2" fill="none"/>
+<path d="M753 272V142M777 142V272M748 155l5 -11 5 11M772 259l5 11 5 -11" stroke="#c24a1f" stroke-width="2" fill="none"/>
+<path d="M897 272V142M921 142V272M892 155l5 -11 5 11M916 259l5 11 5 -11" stroke="#c24a1f" stroke-width="2" fill="none"/>
+<path d="M1041 272V142M1065 142V272M1036 155l5 -11 5 11M1060 259l5 11 5 -11" stroke="#c24a1f" stroke-width="2" fill="none"/>
+<rect x="16" y="56" width="104" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<text x="68" y="86" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Question</text>
+<text x="68" y="104" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">writer</text>
+<text x="68" y="122" text-anchor="middle" font-size="13" fill="#6b6660">tests the tree</text>
+<rect x="130" y="56" width="104" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<text x="182" y="77" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Dossier</text>
+<text x="182" y="95" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">writer</text>
+<text x="182" y="113" text-anchor="middle" font-size="13" fill="#6b6660">used for</text>
+<text x="182" y="131" text-anchor="middle" font-size="13" fill="#6b6660">23 of 24</text>
+<rect x="28" y="266" width="218" height="92" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="24" y="270" width="218" height="92" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="20" y="274" width="218" height="92" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="16" y="278" width="218" height="92" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="125" y="320" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">24 bookshelves</text>
+<text x="125" y="338" text-anchor="middle" font-size="13" fill="#6b6660">one per figure, never mixed</text>
+<rect x="28" y="392" width="104" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="24" y="396" width="104" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="20" y="400" width="104" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="16" y="404" width="104" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="68" y="435" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">24 word</text>
+<text x="68" y="453" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">indexes</text>
+<text x="68" y="471" text-anchor="middle" font-size="13" fill="#6b6660">BM25</text>
+<rect x="142" y="392" width="104" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="138" y="396" width="104" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="134" y="400" width="104" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="130" y="404" width="104" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="182" y="426" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">24 meaning</text>
+<text x="182" y="444" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">indexes</text>
+<text x="182" y="462" text-anchor="middle" font-size="13" fill="#6b6660">384 numbers</text>
+<text x="182" y="480" text-anchor="middle" font-size="13" fill="#6b6660">each</text>
+<rect x="28" y="520" width="218" height="84" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="24" y="524" width="218" height="84" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="20" y="528" width="218" height="84" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="16" y="532" width="218" height="84" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="125" y="561" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">24 horizons</text>
+<text x="125" y="579" text-anchor="middle" font-size="13" fill="#6b6660">152 concepts, 488</text>
+<text x="125" y="597" text-anchor="middle" font-size="13" fill="#6b6660">senses of them</text>
+<rect x="276" y="48" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<rect x="272" y="52" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<rect x="268" y="56" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<text x="333" y="86" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Host</text>
+<text x="333" y="104" text-anchor="middle" font-size="13" fill="#6b6660">reads, scores,</text>
+<text x="333" y="122" text-anchor="middle" font-size="13" fill="#6b6660">chooses</text>
+<rect x="268" y="272" width="130" height="92" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="333" y="296" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Adds and</text>
+<text x="333" y="314" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">routes</text>
+<text x="333" y="332" text-anchor="middle" font-size="13" fill="#6b6660">up to 4 alone, 5</text>
+<text x="333" y="350" text-anchor="middle" font-size="13" fill="#6b6660">or more debate</text>
+<rect x="412" y="56" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<text x="477" y="86" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Researcher</text>
+<text x="477" y="104" text-anchor="middle" font-size="13" fill="#6b6660">only if facts</text>
+<text x="477" y="122" text-anchor="middle" font-size="13" fill="#6b6660">are missing</text>
+<rect x="412" y="272" width="130" height="92" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="477" y="296" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Checks</text>
+<text x="477" y="314" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">each fact</text>
+<text x="477" y="332" text-anchor="middle" font-size="13" fill="#6b6660">quote must be</text>
+<text x="477" y="350" text-anchor="middle" font-size="13" fill="#6b6660">on the page</text>
+<rect x="568" y="44" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<rect x="564" y="48" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<rect x="560" y="52" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<rect x="556" y="56" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<text x="621" y="95" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Four figures</text>
+<text x="621" y="113" text-anchor="middle" font-size="13" fill="#6b6660">up to 3 rounds</text>
+<rect x="556" y="272" width="130" height="92" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="621" y="305" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Runs its tools</text>
+<text x="621" y="323" text-anchor="middle" font-size="13" fill="#6b6660">4 searches, 8</text>
+<text x="621" y="341" text-anchor="middle" font-size="13" fill="#6b6660">passages a turn</text>
+<rect x="700" y="56" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<text x="765" y="95" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Oracle</text>
+<text x="765" y="113" text-anchor="middle" font-size="13" fill="#6b6660">when a figure asks</text>
+<rect x="700" y="272" width="130" height="92" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="765" y="296" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Guards the</text>
+<text x="765" y="314" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">request</text>
+<text x="765" y="332" text-anchor="middle" font-size="13" fill="#6b6660">a concept,</text>
+<text x="765" y="350" text-anchor="middle" font-size="13" fill="#6b6660">not a question</text>
+<rect x="844" y="56" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<text x="909" y="95" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Editor</text>
+<text x="909" y="113" text-anchor="middle" font-size="13" fill="#6b6660">audits, then writes</text>
+<rect x="844" y="272" width="130" height="92" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="909" y="296" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Packs and</text>
+<text x="909" y="314" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">checks</text>
+<text x="909" y="332" text-anchor="middle" font-size="13" fill="#6b6660">the same input</text>
+<text x="909" y="350" text-anchor="middle" font-size="13" fill="#6b6660">every time</text>
+<rect x="988" y="56" width="130" height="86" fill="#fbe9dc" stroke="#c24a1f" stroke-width="1.5"/>
+<text x="1053" y="95" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Detective</text>
+<text x="1053" y="113" text-anchor="middle" font-size="13" fill="#6b6660">one call, runs last</text>
+<rect x="988" y="272" width="130" height="92" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="1053" y="305" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Traces</text>
+<text x="1053" y="323" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">each word</text>
+<text x="1053" y="341" text-anchor="middle" font-size="13" fill="#6b6660">against the horizon</text>
+<rect x="430" y="404" width="256" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="558" y="444" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Merges both lists</text>
+<text x="558" y="462" text-anchor="middle" font-size="13" fill="#6b6660">by rank, never by score</text>
+<rect x="268" y="404" width="148" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="342" y="435" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Embedding model</text>
+<text x="342" y="453" text-anchor="middle" font-size="13" fill="#6b6660">a model, run</text>
+<text x="342" y="471" text-anchor="middle" font-size="13" fill="#6b6660">as a function</text>
+<rect x="700" y="404" width="274" height="88" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="837" y="444" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">Runs the table</text>
+<text x="837" y="462" text-anchor="middle" font-size="13" fill="#6b6660">turns, seats, votes, when to stop</text>
+<rect x="268" y="532" width="418" height="84" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="477" y="570" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">One door to every model</text>
+<text x="477" y="588" text-anchor="middle" font-size="13" fill="#6b6660">limits, retries, cost</text>
+<rect x="708" y="524" width="418" height="84" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="704" y="528" width="418" height="84" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<rect x="700" y="532" width="418" height="84" fill="#fff" stroke="#bdb7ae" stroke-width="1.5"/>
+<text x="909" y="570" text-anchor="middle" font-size="15.5" font-weight="600" fill="#14110f">The trace</text>
+<text x="909" y="588" text-anchor="middle" font-size="13" fill="#6b6660">everything, in order, as it happens</text>
+</svg>
