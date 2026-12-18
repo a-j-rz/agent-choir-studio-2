@@ -353,8 +353,6 @@ def view_report(run_id: str):
 
 ROOT = Path(__file__).parent
 ABOUT = {  # every path under /about/, and the one file each gives
-    "run/": ROOT / "docs" / "run" / "index.html",
-    "run/avatars.js": ROOT / "docs" / "run" / "avatars.js",
     "senses/": ROOT / "docs" / "senses" / "index.html",
     "senses/data.json": ROOT / "docs" / "senses" / "data.json",
     "works/": ROOT / "docs" / "works" / "index.html",

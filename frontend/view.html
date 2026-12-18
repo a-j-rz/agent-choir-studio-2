@@ -116,7 +116,7 @@ textarea{display:block;width:100%;resize:none;max-height:40vh;border:1px solid v
 #ctl{margin:8px 20px 16px;border:1.5px solid var(--wall);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px 12px}#ctl button,#ctl select{min-height:44px;border:0;border-radius:8px;background:var(--tint);padding:0 14px;font-weight:500}#ctl #play{background:var(--wall);color:var(--bg);min-width:84px}#ctl button:disabled{opacity:.4}#ctl label{flex:1}#step{display:block;width:100%;accent-color:var(--wall);height:24px;margin:0}
 @media(max-width:760px){#ctl{margin:0 10px 10px;flex-wrap:wrap}#ctl label{flex:1 0 100%;order:-1}#ctl select{margin-left:auto}}@media(max-width:480px){#ctl button,#ctl select{padding:0 10px}#ctl #play{min-width:64px}#ctl select{width:104px}}
 
-#full{display:none;grid-template-rows:auto minmax(0,1fr) auto}#full>p{padding:8px 20px}#full iframe{width:100%;height:100%;border:0;border-block:1px solid var(--line)}#full button,#inspect,#onmap{min-height:44px;border:0;border-radius:8px;background:var(--wall);color:var(--bg);padding:0 16px;font-weight:500}#full>button{margin:10px 20px 14px;justify-self:start}#inspect,#onmap{width:100%}
+#full{display:none;grid-template-rows:auto minmax(0,1fr) auto}#full>p{padding:8px 20px}#full iframe{width:100%;height:100%;border:0;border-block:1px solid var(--line)}#full button,#inspect{min-height:44px;border:0;border-radius:8px;background:var(--wall);color:var(--bg);padding:0 16px;font-weight:500}#full>button{margin:10px 20px 14px;justify-self:start}#inspect{width:100%}
 #app.full{grid-template-columns:248px minmax(0,1fr)}#app.full #full{display:grid}#app.full :is(#pane,#log,#ctl,#tabs,#relay){display:none}
 @media(max-width:1100px){#app.full{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:760px){#app.full{grid-template-columns:minmax(0,1fr)}}
 .badge{font-size:12px;border:1px solid var(--flag);color:var(--flag);border-radius:9px;padding:0 6px}
@@ -167,7 +167,7 @@ const FAILURE = {ring_turn_invalid: 'turn invalid', contribution_invalid: 'answe
 const PAUSE = {clarify: 'Clarification', correction: 'Correction', view: 'The asker’s view'};
 const OWN_WORDS = [['direct_answer', 'Answer'], ['clarifying_question', 'Asks'], ['explanation', 'Explains'], ['suggested_question', 'Suggests asking']];
 const ENDED = {complete: 'Run complete', failed: 'Run failed', aborted: 'Run aborted'};
-const ABOUT = {'about': ['How a run works', 'run/'], 'about-senses': ['Senses map', 'senses/'], 'about-works': ['Works map', 'works/'], 'about-built': ['How it is built', 'built/'], 'about-readme': ['README', 'readme']};  // address → its name and its page
+const ABOUT = {'about': ['How it is built', 'built/'], 'about-senses': ['Senses map', 'senses/'], 'about-works': ['Works map', 'works/'], 'about-readme': ['README', 'readme']};  // address → its name and its page
 const TABS = {answer: 'Answer', route: 'Routing', cast: 'Cast', texts: 'Texts', report: 'Report'};
 const ICON = {answer: '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>', route: '<path d="M5 5v6a4 4 0 0 0 4 4h10M5 11v8M16 12l3 3-3 3"/>', cast: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3 2.700 3 5.500"/>', texts: '<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', report: '<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', chat: '<circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="4.500" r="1.500" fill="currentColor"/><circle cx="12" cy="19.500" r="1.500" fill="currentColor"/><circle cx="4.500" cy="12" r="1.500" fill="currentColor"/><circle cx="19.500" cy="12" r="1.500" fill="currentColor"/>', rooms: '<path d="M4 4h16v16H4zM12 4v16M4 12h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'};
 const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -576,11 +576,10 @@ const PANE = {
   route() {
     const H = V.host;
     const asked = pauses(), paused = asked.length ? `<h3>Pauses for the asker</h3>${asked.map(record).join('')}` : '';
-    const onmap = /^run_/.test(steps.at(-1)?.kind) ? '<button id="onmap">See its route on the map</button>' : '';
-    if (!H) return onmap + pend() + paused;
+    if (!H) return pend() + paused;
     const lit = H.topology ?? H.triage.outcome;
     const score = H.governing_total == null ? '' : `<p>Complexity ${h(H.governing_total)} of 10</p><div id="scale" aria-hidden="true">${Array.from({length: 10}, (_, i) => `<i class="${i < H.governing_total ? 'on' : ''}"></i>`).join('')}</div>`;
-    return onmap + score + EXITS.map(([c, l, at]) => `<div class="ex${c === lit ? ' lit' : ''}"><span>${l}</span><span>${at}</span></div>`).join('')
+    return score + EXITS.map(([c, l, at]) => `<div class="ex${c === lit ? ' lit' : ''}"><span>${l}</span><span>${at}</span></div>`).join('')
       + `<h3>Triage</h3><p>${hn(H.triage.reason)}</p>`
       + (H.dimensions.length ? `<h3>What the score is made of</h3>${H.dimensions.map(d => `<details data-k="${h(d.dimension)}"><summary>${word(DIM, d.dimension)} ${pips(d.score)}</summary><p class="small">${hn(d.rationale)}</p></details>`).join('')}` : '')
       + (H.canonical_question ? `<h3>The question as the Host framed it</h3><p>${hn(H.canonical_question)}</p><p class="small">${hn(H.answer_criterion)}</p>` : '') + paused;
@@ -798,16 +797,16 @@ let libraryAt = 0;  // its scroll position, kept while a run is open
 function leaveLibrary() { if (screen === 'lib') libraryAt = $('lib').scrollTop; }
 function openLibrary() { bare('lib'); $('lib').scrollTop = libraryAt; }
 
-// ---- About: five pages of their own, each in a frame. It never leaves this page, so a live run goes on
-function openAbout(at) {  // an address in ABOUT, or about/<run id>: that run's route on the map
-  const [page, id] = at.split('/'), [name, path] = ABOUT[page];
+// ---- About: four pages of their own, each in a frame. It never leaves this page, so a live run goes on
+function openAbout(page) {  // an address in ABOUT
+  const [name, path] = ABOUT[page];
   bare('about');
   const f = document.createElement('iframe');  // a new one each time: a changed src would add a step to Back
-  f.title = name; f.src = `/about/${path}${id ? `?run=${encodeURIComponent(id)}` : ''}`;
+  f.title = name; f.src = `/about/${path}`;
   $('about').replaceChildren(f);
   redraw($('pages'), Object.entries(ABOUT).map(([a, [n]]) => `<button class="one" data-about="${a}" aria-current="${a === page}"><span>${n}</span></button>`).join(''));
 }
-const isAbout = at => Object.hasOwn(ABOUT, at.split('/')[0]);
+const isAbout = at => Object.hasOwn(ABOUT, at);
 
 // ---- Asking: the question box
 let ready = false;
@@ -1020,7 +1019,7 @@ function leave() {
 }
 window.onmessage = e => {
   if (e.data === 'close-report' && e.source === $('frame').firstChild?.contentWindow) leave();
-  const to = {run: 'about', senses: 'about-senses', works: 'about-works', built: 'about-built'}, frame = $('about').firstChild;  // the README's links to the maps
+  const to = {senses: 'about-senses', works: 'about-works', built: 'about'}, frame = $('about').firstChild;  // the README's links to the maps
   if (frame && e.source === frame.contentWindow && Object.hasOwn(to, e.data?.go)) location.hash = to[e.data.go];
 };
 const hashed = () => location.hash.slice(1);
@@ -1032,7 +1031,6 @@ document.addEventListener('click', e => {
   if (b.id === 'askopen') { shut(); if (hashed()) location.hash = ''; else openAsk(); }
   else if (b.id === 'all') { shut(); if (hashed() === 'runs') openLibrary(); else location.hash = 'runs'; }
   else if (b.id === 'aboutopen' || d.about) { const to = d.about ?? 'about'; shut(); if (hashed() !== to) location.hash = to; }
-  else if (b.id === 'onmap') location.hash = `about/${run}`;
   else if (b.id === 'more') { showing += PAGE; library(); }
   else if (d.group != null) { if (!opened.delete(d.group)) opened.add(d.group); library(); }
   else if (b.id === 'send') send();

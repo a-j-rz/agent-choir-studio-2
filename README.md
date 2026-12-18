@@ -77,7 +77,6 @@ The design rule underneath it all: **AI models judge, and software enforces.** A
 | | |
 |---|---|
 | [How it is built](https://a-j-rz.github.io/agent-choir-studio-2/built/) | AI models above the line, wired to software below it |
-| [How a run works](https://a-j-rz.github.io/agent-choir-studio-2/run/) | Follow a question through every stop it can make |
 | [Senses map](https://a-j-rz.github.io/agent-choir-studio-2/senses/) | Every concept through time, and what each figure could have known |
 | [Works map](https://a-j-rz.github.io/agent-choir-studio-2/works/) | Every figure's life, books and horizon |
 | [Bibliography](docs/AGENT_CHOIR_V2_BIBLIOGRAPHY.md) | Every source, with its edition |

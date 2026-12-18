@@ -55,11 +55,8 @@ skips it, as absent runs do: a SKIP is never a pass.
 10-F: the About screen
     43  every /about/ route has its type and the policy header, the README's pictures among them; anything else is 404
     44  the served maps hold the skin once and no other host in a link, script or img; docs/ unchanged
-    45  docs/run/avatars.js is frontend/avatars.js, byte for byte
     46  a map with no place for the skin, or two, is refused and not served
     47  every figure in both maps' data is on the roster, with a portrait and a bio
-    48  journey(), the map's route of a run: every move an edge, the last stop where the run ended,
-        every quotation in the view. Needs a JavaScript engine: without one it is a SKIP
     49  the libraries are the bytes recorded beside them
 
 10-G: the answer's length (50, 52 and 53 need a JavaScript engine: without one, a SKIP)
@@ -69,7 +66,7 @@ skips it, as absent runs do: a SKIP is never a pass.
     52  the Answer pane: the length, the words and the shortfall when the trace holds them; nothing when
         it does not, and then the view has no new key
     53  a busy server and one that did not answer are told apart, in the view and in the words
-    54  the page is called Agent Choir; the map says what the check and the Detective never see
+    54  the page is called Agent Choir
 
 P10-H: a figure's own printed words (choir/phrases.json). Cases 18, 19, 21 and 23 test our own lines,
 so they run with no phrases
@@ -89,10 +86,9 @@ so they run with no phrases
 
 P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
     64  the last words, the line before them and "rest their cases" follow the run's own limit: three now,
-        four for a run whose trace states none; known at every event from round 1's end; what the page and
-        the map say
-    65  a failed Detective report is said to have failed, in the view, the page, the progress bar, the map
-        and the report; a convergence error alone is not one
+        four for a run whose trace states none; known at every event from round 1's end; what the page says
+    65  a failed Detective report is said to have failed, in the view, the page, the progress bar and the
+        report; a convergence error alone is not one
     66  an id in a model's words is drawn as its short name, whole words of this cast only; the view's text
         is as it was said, and the marks land on the right words after it
     67  / leads to /view; the old page and its three routes are gone, and respond and health are not
@@ -125,6 +121,8 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
         order, opened, stepped through, reported on and looked up for a replay; no other length is
     80  the docs hold together (P10-J): every relative link in the README and docs/*.md leads to a file that
         exists, and to a heading there when it names one; no code names a page that doesn't exist
+    81  the run page is gone (P10-K): the folder docs/run does not exist, and no tracked .html, .py, .md or .js file
+        outside docs/AGENT_CHOIR_V2_* links to it, at run/ after a / or a ../
 
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run, and case 57's rule
@@ -170,7 +168,6 @@ INVALID_REPLAY = "20261214T214233Z-4f5d"  # the replay whose Editor failed
 NAMES = load_names()
 A, B, C, D = CAST = ["marcus_aurelius", "carl_jung", "saint_paul", "sun_tzu"]
 SECRET = "sk-zebra-quartz-error-token"
-ACCEPT = {"accept": True}
 VIEW_ANSWER = "zebra-quartz-view-token: they should take it."
 REASONS = ("all_no_material_change", "persistent_insufficient_basis", "round_cap", "blocked",
            "round_1_blind", "no_stop_signal")
@@ -1569,7 +1566,7 @@ JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Help
 
 
 async def case_43(m):
-    types = {"run/": "text/html", "run/avatars.js": "text/javascript", "senses/": "text/html",
+    types = {"senses/": "text/html",
              "senses/data.json": "application/json", "works/": "text/html",
              "works/data.json": "application/json", "built/": "text/html",
              "built/data.json": "application/json", "built/built.svg": "image/svg+xml", "readme": "text/html",
@@ -1589,7 +1586,7 @@ async def case_43(m):
             check(got == (200, kind), f"{path}: {got}", m)
             check(reply.headers.get("content-security-policy") == POLICY, f"{path}: no policy", m)
             check((await client.post(f"/about/{path}")).status_code == 405, f"{path}: takes a POST", m)
-        for path in ("run", "senses", "works", "built"):
+        for path in ("senses", "works", "built"):
             reply = await client.get(f"/about/{path}?run=x")
             got = reply.status_code, reply.headers.get("location")
             check(got == (307, f"/about/{path}/?run=x"), f"{path}: {got}", m)
@@ -1607,15 +1604,12 @@ async def case_44(m):
     files = [p for p in DOCS.rglob("*") if p.is_file()]
     before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     async with serving() as (_, client, _root):
-        for name in (*MAPS, "run"):
+        for name in MAPS:
             page = (await client.get(f"/about/{name}/")).text
             tags = re.findall(r"<(?:link|script|img)\b[^>]*>", page)
             away = [t for t in tags if re.search(r"""(?:href|src)=["']?(?:https?:)?//""", t)]
             check(not away, f"{name}: {away}", m)
             source = (DOCS / name / "index.html").read_text(encoding="utf-8")
-            if name == "run":
-                check(page == source, "run: not served as it is", m)
-                continue
             for file in SKIN_FILES:
                 check(page.count(f'"{file}"') == 1, f"{name}: {file} {page.count(file)} times", m)
                 check(file not in source, f"{name}: the file in docs/ holds {file}", m)
@@ -1624,11 +1618,6 @@ async def case_44(m):
                   == (DOCS / name / "data.json").read_bytes(), f"{name}: other data", m)
     after = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     check(before == after, "serving changed a file in docs/", m)
-
-
-def case_45(m):
-    check((DOCS / "run" / "avatars.js").read_bytes() == AVATARS.read_bytes(),
-          "docs/run/avatars.js is not frontend/avatars.js: copy it again", m)
 
 
 async def case_46(m):
@@ -1677,125 +1666,6 @@ def run_js(code: str):
     if done.returncode:
         raise RuntimeError((done.stdout + done.stderr)[-900:])
     return json.loads(done.stdout)
-
-
-def journeys(views):
-    """name → [[stop, text], …], the map's own edges beside them; a Skip without an engine."""
-    page = (DOCS / "run" / "index.html").read_text(encoding="utf-8")
-    edges = page[page.index("const E={"):page.index("const TRIPS=")]
-    route = page[page.index("function journey(V){"):page.index("async function own()")]
-    return run_js(f"{edges}\n{route}\nconst VIEWS={json.dumps(views)},ALL={{}};\n"
-                  "for(const k in VIEWS)ALL[k]=journey(VIEWS[k]);\nconst OUT=[Object.keys(E),ALL];")
-
-
-def journey_runs() -> dict[str, tuple[Run, str, str]]:
-    """name → (events, the stop the route must end at, words its last line must hold)."""
-    hub, ended = "hub_and_spoke", ends()
-    cut = "stopped here"
-
-    def pausing(kind, answer=None, **asked):
-        run = Run()
-        run.emit("run_started", "system", {"note": "probe"})
-        triaged(run, "clarify" if kind == "clarify" else "proceed", gaps=())
-        if kind == "correction":
-            scored(run, 5)
-        run.emit("awaiting_user", "system", {"kind": kind, "asked": asked})
-        if answer is not None:
-            run.emit("user_response", "system", {"kind": kind, "answer": answer, "via": "http"})
-        return run
-    proposal = {"canonical_question": "q restated", "answer_criterion": "c", "topology": hub,
-                "cast": CAST}
-
-    def then(run, *events, end="run_aborted", **payload):
-        for kind, role, body in events:
-            run.emit(kind, role, body)
-        return run.end(end, **payload)
-
-    def after(run, topology=hub, **more):  # the Host's record, following what came before it
-        made = Run().host(topology, **more)
-        for e in made.events[1:]:
-            run.emit(e["type"], e["role"], e["payload"], e["figure"], e["round"])
-        return run
-    corrected = after(pausing("correction", {"correction": "I meant this"}, **proposal)).four()
-    declined = after(pausing("correction", {"correction": "I meant that"}, **proposal),
-                     outcome="reframe_or_reject", explanation="no panel can help")
-    clarified = after(pausing("clarify", "more of it", question="which one?")).four()
-    agreed = after(pausing("correction", ACCEPT, **proposal))
-    casting = Run()
-    triaged(casting, gaps=())
-    scored(casting, 7)
-    looking = Run()
-    triaged(looking)
-    scored(looking, 3, "provisional")
-    lost = Run(looking.run_id)
-    lost.events = json.loads(json.dumps(looking.events))
-    for run in (looking, lost):
-        run.emit("research_input", "researcher", {"input": {"gaps": []}})
-    lost.emit("researcher_failed", "host", {"error": SECRET, "reasons": [SECRET]})
-    lost.emit("host_decision_record", "host", {"original_question": "asked so", "scoring": None,
-              "triage": {"outcome": "proceed", "reason": "r"}, "classification": None, "cast": None})
-    third = ring_run()  # two whole rounds, then one turn of a third
-    third.events = [e for e in third.events if e["type"] not in (
-        "editor_bound", "editor_synthesis", "detective_report", "run_complete")]
-    third.bind(C, 3, 1)
-    third.emit("budget_exhausted", "figure", {"spent_usd": 1, "cap_usd": 1}, C)
-    writing = Run().host(hub).four()
-    writing.emit("editor_bound", "editor", {"prompt_sha256": "hash"})
-    unassessed = Run().host(hub).four()
-    unassessed.emit("editor_synthesis", "editor", {"disposition": "balanced_split"})
-    unassessed.emit("detective_report", "detective", {"hard": 0, "soft": "not assessed (6f.3)"})
-    checked = Run().host().four()
-    checked.round_end(1, CAST, "round_1_blind")
-    checked.emit("intervention_check", "host", {"round": 1, "status": "failed", "output": None})
-    chat = ring_run()  # its second round stops it, as a round always does before an Editor
-    next(e for e in reversed(chat.events) if e["type"] == "round_complete")["payload"]["stop"].update(
-        decision="stop", reason="all_no_material_change")
-    return {
-        "a chat": (chat, "report", "min"),
-        "private rooms": (ended["complete"][0], "report", "min"),
-        "a direct answer": (ended["ended at the Host"][0], "direct", "the Host's own answer"),
-        "a clarify that ends it": (Run().host(outcome="clarify", clarifying_question="which?").end(),
-                                   "clarify", "which?"),
-        "a clarify answered": (clarified.answer(), "report", "min"),
-        "a clarify left": (then(pausing("clarify", question="which one?")), "clarify", cut),
-        "a correction": (corrected.answer(), "report", "min"),
-        "a correction that ends it": (declined.end(), "reframe", "no panel can help"),
-        "a correction left": (then(pausing("correction", **proposal)), "confirm", cut),
-        "stopped once agreed": (then(agreed), "confirm", cut),
-        "failed: two figures": (ended["hard fail"][0], "stop", "failed here"),
-        "failed: the Editor": (ended["editor invalid"][0], "editor", "failed here"),
-        "failed: casting": (casting.end("run_failed", error=SECRET), "pick", "failed here"),
-        "failed: the Researcher": (lost.end("run_failed", error=SECRET), "research", "failed here"),
-        "failed: the budget, in round 3": (third.end("run_failed", error=SECRET), "r2",
-                                           "Round 3, unfinished"),
-        "failed: the Editor unfinished": (writing.end("run_failed", error=SECRET), "editor",
-                                          "had not finished"),
-        "stopped: searching": (looking.end("run_aborted"), "research", cut),
-        "stopped: in the rooms": (ended["aborted"][0], "rooms", cut),
-        "a check that failed": (then(checked), "gap", "check itself failed"),
-        "soft findings not assessed": (unassessed.end(), "report", "min")}
-
-
-def case_48(m):
-    runs = journey_runs()
-    views = {k: build_view(r.events, NAMES) for k, (r, _, _) in runs.items()}
-    got = journeys(views)
-    if isinstance(got, Skip):
-        return got
-    edges, routes = got
-    for name, (_, last, words) in runs.items():
-        route, held = routes[name], strings(views[name])
-        stops = [s for s, _ in route]
-        off = [f"{a}>{b}" for a, b in zip(stops, stops[1:]) if f"{a}>{b}" not in edges]
-        check(stops[:2] == ["q", "read"] and not off, f"{name}: no such move {off}", m)
-        check(stops[-1] == last and words in route[-1][1], f"{name}: ends {route[-1]}", m)
-        for _, text in route:
-            check(not re.search(r"undefined|null|NaN|\[object", text), f"{name}: {text}", m)
-            loose = [q for q in re.findall("“([^”]*)”", text) if q not in held]
-            check(not loose, f"{name}: quotes what the view does not hold: {loose}", m)
-    last_but = dict(routes["soft findings not assessed"])["detective"]
-    check("not assessed" in last_but and "Nothing found" not in last_but, last_but, m)
-    return None
 
 
 def case_49(m):
@@ -1862,6 +1732,24 @@ def case_80(m):
             check(ok, f"{f.relative_to(ROOT)} names {name}, which doesn't exist", m)
     check(links > 30 and named > 10, f"only {links} links and {named} names: the reader is broken", m)
     return f"{links} links in {len(pages)} pages · {named} page names in {len(code)} files"
+
+
+# A link to the run page: run/ after a / or a ../, where a link ends or names one of its two files. Not the
+# app's /run/<id>/respond, which is a route of its own.
+RUN_PAGE = re.compile(r"(?:\.\./|/)run/(?=[\"'`)\s#?]|index\.html|avatars\.js|$)", re.M)
+
+
+def case_81(m):
+    check(not (ROOT / "docs" / "run").exists(), "the folder docs/run exists", m)
+    tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
+    files = [f for f in tracked.decode().split("\0") if f.endswith((".html", ".py", ".md", ".js"))
+             and not f.startswith("docs/AGENT_CHOIR_V2_") and (ROOT / f).is_file()]
+    for f in files:
+        for n, row in enumerate((ROOT / f).read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            if RUN_PAGE.search(row):
+                m.append(f"{f}:{n} links to the run page")
+    check(len(files) > 100, f"only {len(files)} files: the list is broken", m)
+    return None
 
 
 # ---------------------------------------------------------------- 10-G: the answer's length
@@ -1983,20 +1871,6 @@ def case_54(m):
     check("<title>Agent Choir</title>" in source and '<h1 id="q">Agent Choir</h1>' in source
           and "${open ? '● ' : ''}Agent Choir`" in source and "document.title = 'Agent Choir'" in source
           and "eliberation view" not in source, "the page is called something else", m)
-    page = (DOCS / "run" / "index.html").read_text(encoding="utf-8")
-
-    def lists(stop):
-        line = re.search(rf"^{stop}:\[.*$", page, re.M).group(0)
-        return [re.findall(r"'([^']*)'", x) for x in re.findall(r"\[((?:'[^']*',?)*)\]", line)]
-    given, never = lists("gap")
-    check(given[-1] == "Any facts already supplied" and never == ["The scores", "Your own words"],
-          f"the check: {given} {never}", m)
-    given, never = lists("detective")
-    check("The code reads the whole trace." in given[0] and never == [
-        "The Host’s scores", "The Editor’s own audit", "Your view, if you gave one"],
-        f"the Detective: {given} {never}", m)
-    given, _ = lists("editor")
-    check("The length you chose" in given, f"the Editor: {given}", m)
 
 
 PHRASES = ROOT / "choir" / "phrases.json"
@@ -2421,10 +2295,6 @@ def case_64(m):
     check("figure_ring: 'Figures, later rounds'" in source and "of up to ${V.last_round ?? limit}" in source
           and "rounds 2 to 4" not in source and "up to 4" not in source and "four-round" not in source,
           "the page states a limit of its own", m)
-    the_map = (DOCS / "run" / "index.html").read_text(encoding="utf-8")
-    check(the_map.count("'Later rounds'") == 2 and "or at the last round." in the_map
-          and "'3 rounds at most." in the_map and not re.search(r"ounds 2 to 4|round 4|4 rounds", the_map),
-          "the map's rounds", m)
     return got if isinstance(got, Skip) else None
 
 
@@ -2482,9 +2352,6 @@ def case_65(m):
                   f"{k}: the page says {got[k]}", m)
     check(got["convergence"] is None and WORDS_FAILED not in json.dumps(got["a report, then convergence"]),
           "the page calls a convergence error a failed report", m)
-    edges, routes = journeys({"failed": views["report"]})
-    check(routes["failed"][-1] == ["detective", WORDS_FAILED] and "editor>detective" in edges,
-          f"the map: {routes['failed'][-1]}", m)
     return None
 
 
@@ -2795,10 +2662,6 @@ def case_71(m):
     greet, arr = (re.search(rf"\.{x}\{{([^}}]*)\}}", source).group(1) for x in ("greet", "arr"))
     check(greet == "font:600 18px/1.35 var(--serif)" and "italic" in arr and "center" not in arr
           and ".nar{text-align:center" in source, f"their looks: {greet} / {arr}", m)
-    said = "A greeting with a reference is the figure’s own printed words. One without is ours."
-    the_map = (DOCS / "run" / "index.html").read_text(encoding="utf-8")
-    check(the_map.count(said) == 2 and all(said in re.search(rf"^{x}:\[.*$", the_map, re.M).group(0)
-                                           for x in ("r1", "rooms")), "the map does not say whose they are", m)
     return None
 
 
@@ -3342,16 +3205,14 @@ CASES = [
     ("41 grounded, and says what its texts do not settle", case_41),
     ("43 the About routes, and nothing else there", case_43),
     ("44 the maps in the app's look; docs/ unchanged", case_44),
-    ("45 one set of portraits", case_45),
     ("46 a map is never served half dressed", case_46),
     ("47 every figure on the maps has a portrait and a bio", case_47),
-    ("48 a run's route on the map", case_48),
     ("49 the libraries as recorded", case_49),
     ("50 four stops, and the last is not available", case_50),
     ("51 the chosen length is posted", case_51),
     ("52 the length and the shortfall in the pane, or nothing", case_52),
     ("53 busy, or no answer", case_53),
-    ("54 the name, and what the map says is never seen", case_54),
+    ("54 the name", case_54),
     ("55 the phrases are the ones the owner read", case_55),
     ("56 every phrase stands in its passage", case_56),
     ("57 the first time the phrase, then ours", case_57),
@@ -3378,6 +3239,7 @@ CASES = [
     ("78 the two casts", case_78),
     ("79 a run's id, old and new", case_79),
     ("80 every link in the docs leads somewhere", case_80),
+    ("81 the run page is gone, and nothing links to it", case_81),
 ]
 
 
