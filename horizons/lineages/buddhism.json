@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -43,6 +44,40 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "sense_id": "buddhism.buppo",
+      "label": "The Buddha's Law (buppo)",
+      "summary": "The Buddha's teaching, kept in sutras by monks and nuns in temples, protects the state and leads beyond rebirth; it lives beside the worship of the kami.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 552,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Buddhist",
+        "Buddhists",
+        "Buddhism",
+        "Buddha",
+        "Buddhas"
+      ],
+      "spelled_terms": [],
+      "markers": [
+        "sutras are read and copied for merit, healing and the safety of the realm"
+      ],
+      "hazards": [
+        "'Buddhism' as one named religion among others is a nineteenth-century European category"
+      ],
+      "sources": [
+        {
+          "citation": "Nihon shoki, Kinmei 13 (552); Gangoji garan engi (538)",
+          "note": "the reception of Buddhism at the Yamato court"
+        }
+      ],
+      "confidence": "high"
     },
     {
       "sense_id": "buddhism.buddhism",

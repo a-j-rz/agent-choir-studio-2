@@ -1,0 +1,102 @@
+{
+  "schema_version": "1",
+  "lineage_id": "judaism",
+  "label": "Judaism",
+  "lcc_class": "B",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "judaism.jews_and_their_law",
+      "label": "The Jews and their law",
+      "summary": "The Jews worship one God, keep the law of Moses, the sabbath and the temple, and read their scriptures in synagogues.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -300,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Torah",
+        "Judaism"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hecataeus of Abdera (c. 300 BCE); 2 Maccabees 2:21 'Ioudaismos'; Josephus (93)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "judaism.messiah",
+      "label": "The awaited messiah",
+      "summary": "Jews await an anointed king of the old royal line who will restore Israel, rebuild the temple and gather the exiles.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -50,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "messiah",
+        "anointed one",
+        "messianic",
+        "messianic hope",
+        "son of David"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Psalms of Solomon 17 (c. 50 BCE); the Dead Sea Scrolls' two messiahs",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "judaism.maimonides",
+      "label": "Maimonides' principles",
+      "summary": "Jewish belief is set out as articles of faith, and the true messiah is known by what he accomplishes.",
+      "available_in": [
+        {
+          "tradition": "islamic-golden-age",
+          "from": 1168,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Thirteen Principles"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Maimonides, Commentary on the Mishnah (1168); Mishneh Torah, Kings 11 (1180); Latin Guide (c. 1240)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

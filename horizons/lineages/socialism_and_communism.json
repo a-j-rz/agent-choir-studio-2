@@ -1,0 +1,132 @@
+{
+  "schema_version": "1",
+  "lineage_id": "socialism_and_communism",
+  "label": "Socialism and communism",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "socialism_and_communism.common_goods",
+      "label": "Goods held in common",
+      "summary": "A city or community is best when its members hold property in common.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -375,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "community of goods",
+        "common ownership",
+        "koina ta philon",
+        "common property"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Plato, Republic V (c. 375 BCE); Acts 4:32",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "socialism_and_communism.socialism",
+      "label": "Socialism",
+      "summary": "Production should be organised for the common good rather than private profit.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1832,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "socialist",
+        "socialists"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "'socialisme', Le Globe (1832); Owenites (1827)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "socialism_and_communism.communism",
+      "label": "Communism",
+      "summary": "Private property in the means of production is to be abolished and owned in common, through the working class.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1848,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Communist Manifesto",
+        "communists",
+        "communist",
+        "communism"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Marx and Engels, Manifesto (1848); Cabet (1840)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "socialism_and_communism.soviet",
+      "label": "Soviet state socialism",
+      "summary": "A party rules in the name of the workers and the state owns industry and land.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1917,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Soviet Union",
+        "Soviet state",
+        "Bolshevism"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "October Revolution (1917)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

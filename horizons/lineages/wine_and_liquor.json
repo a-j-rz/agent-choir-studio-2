@@ -11,7 +11,8 @@
     "european-modern",
     "chinese",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -51,6 +52,11 @@
           "tradition": "chinese",
           "from": -1000,
           "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 712,
+          "precision": "exact"
         }
       ],
       "prerequisites": [],
@@ -69,9 +75,13 @@
         {
           "citation": "Da Yu ding inscription (King Kang)",
           "note": "The Shang lost the mandate through drink."
+        },
+        {
+          "citation": "Kojiki (712); the Sake Office (Miki no tsukasa) in the Taiho code (701)",
+          "note": "rice liquor at rites and feasts"
         }
       ],
-      "confidence": "high"
+      "confidence": "medium"
     }
   ]
 }

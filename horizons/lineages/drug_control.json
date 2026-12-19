@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -37,6 +38,30 @@
         {
           "citation": "Shangshu, 'Jiu gao' (Announcement about Drink), a Western Zhou chapter",
           "note": "The Shang fell through drink; Zhou people who drink in groups are to be seized and sent to the capital to be put to death."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "drug_control.drinking_parties",
+      "label": "A ban on drinking parties",
+      "summary": "The court forbids people to gather and drink, except at rites and for medicine, because drunken gatherings lead to quarrels and disorder.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 758,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Shoku nihongi, Tenpyo-hoji 2 (758)",
+          "note": "edict restricting group drinking"
         }
       ],
       "confidence": "medium"

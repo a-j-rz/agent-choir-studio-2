@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -101,8 +102,8 @@
     },
     {
       "sense_id": "automation.factory",
-      "label": "The self-acting factory",
-      "summary": "Self-acting machinery in factories does the skilled work; men tend machines.",
+      "label": "The mechanised factory",
+      "summary": "Machinery in factories does the skilled work; men tend machines.",
       "available_in": [
         {
           "tradition": "european-modern",
@@ -114,7 +115,6 @@
         "automation.water_powered_factory"
       ],
       "terms": [
-        "self-acting",
         "factory system",
         "Luddite",
         "machinery question"
@@ -127,6 +127,31 @@
         {
           "citation": "The Luddite risings (1811); Andrew Ure, The Philosophy of Manufactures (1835)",
           "note": "machine-breaking; the factory system."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "automation.self_acting",
+      "label": "Self-acting machines",
+      "summary": "Machines run through their cycle without a worker guiding each motion.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1825,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "self-acting"
+      ],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Roberts's self-acting mule (1825)",
+          "note": "D6"
         }
       ],
       "confidence": "high"

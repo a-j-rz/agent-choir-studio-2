@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -70,6 +71,30 @@
         {
           "citation": "Thucydides VI.3-5 on Greek colonies in Sicily",
           "note": "apoikia."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "colonialism.frontier_stockades",
+      "label": "Settlers sent to frontier stockades",
+      "summary": "The court builds stockades on the northern frontier and moves farming households there to hold the land against the Emishi.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 647,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nihon shoki, Taika 3 (647, Nutari) and 4 (648, Iwafune)",
+          "note": "stockade households (kinohe) on the Emishi frontier"
         }
       ],
       "confidence": "high"
@@ -156,6 +181,7 @@
         "Berlin Conference",
         "terra nullius"
       ],
+      "spelled_terms": [],
       "markers": [
         "empire is a competition among nations"
       ],

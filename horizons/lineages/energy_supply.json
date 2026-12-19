@@ -10,9 +10,36 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
+    {
+      "sense_id": "energy_supply.electrical_philosophy",
+      "label": "Electricity as natural philosophy",
+      "summary": "Electric attraction and the electric fluid are studied by experiment as a part of natural philosophy.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1600,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "electric fluid"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Gilbert, De magnete (1600, 'electrica'); Leyden jar (1745); Franklin (1751)",
+          "note": "Franklin's own subject"
+        }
+      ],
+      "confidence": "medium"
+    },
     {
       "sense_id": "energy_supply.utility",
       "label": "Energy as a supplied commodity",
@@ -97,7 +124,11 @@
         "energy-efficient",
         "lifeline rates",
         "bill assistance",
-        "utility bills"
+        "utility bills",
+        "solar panels",
+        "solar panel",
+        "residential solar panels",
+        "rooftop solar"
       ],
       "markers": [
         "the cleanest energy is the energy not used"

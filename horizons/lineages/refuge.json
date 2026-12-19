@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -22,6 +23,11 @@
           "tradition": "chinese",
           "from": -700,
           "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 665,
+          "precision": "exact"
         }
       ],
       "prerequisites": [],
@@ -36,6 +42,10 @@
         {
           "citation": "Chunqiu, Huan 11 (701 BCE) and Huan 15 (697 BCE)",
           "note": "Entries recording nobles who fled (chu ben) to another state."
+        },
+        {
+          "citation": "Nihon shoki, Tenji 4 (665): people of Paekche settled in Omi after the fall of their kingdom",
+          "note": "exiles received and kept by the Yamato court"
         }
       ],
       "confidence": "medium"

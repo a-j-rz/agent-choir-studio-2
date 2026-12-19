@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -28,7 +29,9 @@
       "terms": [
         "emergency management",
         "disaster risk reduction",
-        "hazard map"
+        "hazard map",
+        "early warning system",
+        "early warning systems"
       ],
       "markers": [
         "disasters are prepared for before they happen"

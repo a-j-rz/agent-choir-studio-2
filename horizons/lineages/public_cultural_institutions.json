@@ -10,18 +10,24 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
       "sense_id": "public_cultural_institutions.mouseion",
       "label": "Shrine of the Muses and picture hall",
-      "summary": "Collections of learning and painting are kept in sanctuaries and halls.",
+      "summary": "Collections of learning and painting are kept in temples and halls.",
       "available_in": [
         {
           "tradition": "greco-roman",
           "from": -290,
           "precision": "circa"
+        },
+        {
+          "tradition": "japanese",
+          "from": 781,
+          "precision": "decade"
         }
       ],
       "prerequisites": [],
@@ -37,9 +43,13 @@
         {
           "citation": "Ptolemy I's Mouseion, Alexandria (c. 290 BCE); Pausanias I.22 (the Pinakotheke)",
           "note": "Mouseion; picture hall."
+        },
+        {
+          "citation": "Shoku nihongi, Ten'o 1 (781): Isonokami no Yakatsugu's Untei, his library opened to those who wished to read",
+          "note": "the first library open beyond its owner"
         }
       ],
-      "confidence": "high"
+      "confidence": "medium"
     },
     {
       "sense_id": "public_cultural_institutions.public_museum",
@@ -67,6 +77,32 @@
         {
           "citation": "Amerbach Cabinet, Basel, opened to the public (1671); Ashmolean Museum (1683)",
           "note": "the first public museums."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_cultural_institutions.subscription_library",
+      "label": "The subscription library",
+      "summary": "Members pay a subscription to share a library they could not buy alone.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1731,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "subscription library"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Library Company of Philadelphia (1731)",
+          "note": ""
         }
       ],
       "confidence": "high"

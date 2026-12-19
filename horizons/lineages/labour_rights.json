@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -133,6 +134,32 @@
       "confidence": "medium"
     },
     {
+      "sense_id": "labour_rights.paid_leave",
+      "label": "Paid leave",
+      "summary": "Workers have a right to paid holidays, and to paid leave when sick or caring for family.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1936,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "paid leave"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "France's congés payés and ILO Convention 52 (1936)",
+          "note": "the one-sided 'paid leave' re-proposed"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "labour_rights.employment_rights",
       "label": "Employment rights",
       "summary": "Employees hold legal rights against dismissal, discrimination and retaliation; firms manage 'human resources'.",
@@ -151,7 +178,15 @@
         "statutory employment rights",
         "human resources",
         "whistleblower protection",
-        "parental leave"
+        "parental leave",
+        "employment tribunal",
+        "employment tribunals",
+        "industrial tribunal",
+        "ACAS",
+        "early conciliation"
+      ],
+      "spelled_terms": [
+        "ACAS"
       ],
       "markers": [
         "a job carries legal protections"

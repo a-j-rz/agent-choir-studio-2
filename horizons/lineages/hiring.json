@@ -11,9 +11,36 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
+    {
+      "sense_id": "hiring.office_examinations",
+      "label": "Examinations for office",
+      "summary": "Students of the state academy sit examinations on the classics and letters, and those who pass are appointed to office.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 718,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [
+        "in practice birth (on'i) outweighed examination for high office"
+      ],
+      "sources": [
+        {
+          "citation": "Taiho code (701), Senjoryo and Gakuryo: shusai, myogyo and shinshi examinations",
+          "note": "ritsuryo examinations; Genji's 'Otome' chapter"
+        }
+      ],
+      "confidence": "medium"
+    },
     {
       "sense_id": "hiring.competitive_exam",
       "label": "Appointment by competitive examination",

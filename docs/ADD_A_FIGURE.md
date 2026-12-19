@@ -31,7 +31,7 @@ The text stays on your machine. The recipe goes in the repository.
 
 **5. Dates and milieu.** When they died, and which world they lived in. Their world is what an educated person around them would have known, not only what they wrote about.
 
-**6. Fill in the concept tree.** For each of the 152 concepts, what had reached their world by then? Either give it a date and a source, or record that someone looked and found nothing. A blank isn't allowed, because a blank looks exactly like "they'd never heard of it".
+**6. Fill in the concept tree.** For each of the 163 concepts, what had reached their world by then? Either give it a date and a source, or record that someone looked and found nothing. A blank isn't allowed, because a blank looks exactly like "they'd never heard of it".
 
 **7. Work out the horizon.** A script does this from the tree and the dates.
 

@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -37,6 +38,34 @@
         {
           "citation": "Plato, Republic X 595a–608b; Aristotle, Poetics 1–4",
           "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "aesthetics.heart_moved_by_things",
+      "label": "Poetry as the heart moved by things",
+      "summary": "Poems grow from the human heart as leaves from a seed, moved by what is seen and heard; poems are judged against one another at court contests.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 905,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [
+        "a poem is judged by the feeling it carries and its fitness to the moment"
+      ],
+      "hazards": [
+        "'mono no aware' as a named doctrine is Motoori Norinaga's (1763), not Heian"
+      ],
+      "sources": [
+        {
+          "citation": "Ki no Tsurayuki, kana preface to the Kokin wakashu (905)",
+          "note": "the first Japanese statement of what poetry is and does"
         }
       ],
       "confidence": "high"

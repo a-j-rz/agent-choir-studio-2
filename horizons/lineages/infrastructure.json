@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -22,6 +23,11 @@
           "tradition": "chinese",
           "from": -700,
           "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 701,
+          "precision": "circa"
         }
       ],
       "prerequisites": [],
@@ -38,6 +44,10 @@
         {
           "citation": "Chunqiu, Yin 7 (716 BCE) and later entries",
           "note": "Walls built for cities."
+        },
+        {
+          "citation": "Taiho code (701): the seven circuits (shichido) with post stations, built by conscripted labour",
+          "note": "state roads for tribute, armies and officials"
         }
       ],
       "confidence": "medium"

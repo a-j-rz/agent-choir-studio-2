@@ -31,7 +31,7 @@ flowchart LR
     M --> P(["Possible leak,<br/>for you to judge"])
 ```
 
-**Code looks for words.** Every figure has a horizon: what it could have known by its last year, taken from a tree of 152 concepts and the dates they arose. Code finds each later word a figure used and looks for who supplied it. If nobody did, that's a **serious finding**. This check is exact and it's the same every time, but it only knows the words in the tree.
+**Code looks for words.** Every figure has a horizon: what it could have known by its last year, taken from a tree of 163 concepts and the dates they arose. Code finds each later word a figure used and looks for who supplied it. If nobody did, that's a **serious finding**. This check is exact and it's the same every time, but it only knows the words in the tree.
 
 **The Detective looks for ideas.** A modern idea can be put entirely in old words, and no word list will see it. So a model reads the whole debate and reports what it can't account for, with the exact quotation and its reason. These are **possible leaks**, never certain ones.
 

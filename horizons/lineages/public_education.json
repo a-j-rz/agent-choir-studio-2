@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -41,6 +42,30 @@
       "confidence": "high"
     },
     {
+      "sense_id": "public_education.state_academy",
+      "label": "The state academy and provincial schools",
+      "summary": "Sons of officials study the Chinese classics, law, letters and mathematics at the academy in the capital and at provincial schools.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 701,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Taiho code (701), Gakuryo: the Daigakuryo and kokugaku",
+          "note": "ritsuryo schooling for officials' sons"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "public_education.compulsory",
       "label": "Compulsory schooling",
       "summary": "Every child must be taught to read, by law.",
@@ -65,6 +90,33 @@
         {
           "citation": "Massachusetts law of 1642; 'Old Deluder Satan' Act (1647)",
           "note": "parents answerable for children's reading; town schools."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "public_education.leaving_examination",
+      "label": "Qualifications by examination",
+      "summary": "Schooling ends in a public examination whose certificate opens university and careers.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1788,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "school-leaving examination",
+        "school certificate"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Prussian Abitur (1788); Apothecaries Act (1815, the one-sided 'qualification by examination')",
+          "note": ""
         }
       ],
       "confidence": "high"
@@ -130,6 +182,34 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "sense_id": "public_education.performance_tables",
+      "label": "School performance tables",
+      "summary": "Schools are ranked in published tables by their pupils' results, and parents choose among them.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1992,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "school league tables",
+        "league tables",
+        "performance tables"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "first English school performance tables (1992)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
     }
   ]
 }

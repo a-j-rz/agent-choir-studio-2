@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -42,6 +43,30 @@
       "confidence": "medium"
     },
     {
+      "sense_id": "employment.bound_service",
+      "label": "Bound service by statute",
+      "summary": "Labourers are bound by law to serve at fixed wages and may not leave their masters.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1349,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ordinance of Labourers (1349)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "employment.servant_contractor",
       "label": "Servant or independent contractor",
       "summary": "Courts decide whether a worker is a servant, under the employer's control, or an independent contractor who decides how to do the work.",
@@ -67,6 +92,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "employment.standard_job",
+      "label": "The standard job",
+      "summary": "A job is full-time and lasting, with fixed hours and pay for overtime.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1938,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Fair Labor Standards Act (1938); ILO Hours of Work Convention (1919)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "employment.non_standard",

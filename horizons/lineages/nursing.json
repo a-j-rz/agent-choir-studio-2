@@ -1,0 +1,107 @@
+{
+  "schema_version": "1",
+  "lineage_id": "nursing",
+  "label": "Nursing",
+  "lcc_class": "R",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "nursing.religious_nursing",
+      "label": "Nursing as a religious calling",
+      "summary": "Brothers and sisters of religious orders tend the sick in hospitals as a work of charity.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1113,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "nursing order",
+        "nursing sisters",
+        "hospital sisters"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Pie postulatio voluntatis (1113), the Hospitallers; the Augustinian sisters of the Hotel-Dieu",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "nursing.trained_nursing",
+      "label": "Trained nursing",
+      "summary": "Nursing is a skilled occupation for trained women, taught in schools attached to hospitals.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1860,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "trained nurse",
+        "nurse training school",
+        "nurse training",
+        "training school for nurses",
+        "trained nurses",
+        "Nightingale nurse"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nightingale Training School, St Thomas's (1860); Kaiserswerth (1836); Rathbone's district nursing (1859)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "nursing.registered_nursing",
+      "label": "Registered nursing",
+      "summary": "Nurses are examined and registered by a statutory body and form a regulated profession.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1919,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "registered nurse",
+        "state registration",
+        "nurse registration",
+        "registered nurses"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nurses Registration Act (UK, 1919)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

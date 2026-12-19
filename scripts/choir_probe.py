@@ -1807,18 +1807,23 @@ async def case_r9():
 # text is the old one minus those two lines, checked byte for byte (D0: the {dossier} slot is empty).
 # The four ring ones re-pinned for P10-J: "rounds 2 to 4" reads "rounds 2 to 3"; with the limit put back to
 # 4 each is the text it was.
+# The four B re-pinned for the tree pass (TREE-12/13): each text outside its own-era block is byte for
+# byte the old one; inside, Marcus +13 -4 lines, Plato +8 -2, Douglass +18 -8, Darwin +19 -9 (new
+# lineages and senses reach them; edges move to a later sense; rewritten summaries).
+# Marcus's, Douglass's and Darwin's B re-pinned again (TREE-14, R2): one line, the messiah summary, reads
+# "of the old royal line" for "of David's line" (no figure's name stem in Oracle-bound text).
 FILLED_BEFORE_SLOT = {
     "marcus_aurelius/A": "2fc93524a789c87474247ed739b50006da2564bf30c2e918e9ee8656c80f9c3d",
-    "marcus_aurelius/B": "fb7668f2f03b37ed2efbc0b18ce14e44ec879c6c3935083105830b62883b6a17",
+    "marcus_aurelius/B": "f27c063d8951cf77677a718146bb489185d7a7376363ca5bc318d9087c284a05",
     "marcus_aurelius/ring": "23ea8401d75db364d09ea9dcd222a9c2e251295738d5795cfd524dc7f6a6202b",
     "plato/A": "2ffefe81541492fb7724cc7585347edad73c1e870108eda31a50914f8970a106",
-    "plato/B": "a9f9a7888fd013bc0c5b735274a10510b3b0e18ceaa5da3fd643a27670efe52e",
+    "plato/B": "0d34b74a75b2f15d6dcab5016d7c881e73570ebdef1afc26b06af975a560cc10",
     "plato/ring": "bce2fd54d7ec78e530eea961ecc1e781e068d3d6c2df42726602840dceca26e7",
     "frederick_douglass/A": "e9e20ec940e262334f6d75c82e9e2280273d50c55da7fb474ea0326ce08cdef4",
-    "frederick_douglass/B": "fa46d80a4ed0bdbbe83e95ec369b9d1b13b11d83600cb13b83f6f443e1e5e691",
+    "frederick_douglass/B": "03669e89ce1c1609fefffa7fa30618405f0157f42dc2c17169437ad6d7d95554",
     "frederick_douglass/ring": "bad107eda67e59520f227c24b4c964274e34a53282e52f4ebe64231f82bcd9a3",
     "charles_darwin/A": "21e18e49feedaa3ee0f7cc6f305db96483ee2b0fc6917fcc55358a40559811d5",
-    "charles_darwin/B": "4ae4bd6e295b2cd0caab3acd7a4a5b433843d8e8a0c6915e37a7a594ec0ff658",
+    "charles_darwin/B": "990d7f74d27ff81245cdd91aed8835f2cc0b0c59c8ab8dcf864013acb5cb1ab1",
     "charles_darwin/ring": "5b75d30f43dba5ee5f536f7bc8d89bbb4e976741e0ae605fd345075c08864b68",
 }
 UNDATED_LINE = ("The years of your life are not recorded; your writings are taken to date "

@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -26,8 +27,8 @@
       ],
       "prerequisites": [],
       "terms": [
-        "partnership",
-        "partners"
+        "business partnership",
+        "trading partnership"
       ],
       "markers": [
         "a business owes what its members owe under contract and law"

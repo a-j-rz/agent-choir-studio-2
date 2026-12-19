@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -241,6 +242,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "machine_intelligence.ai_literacy",
+      "label": "AI literacy",
+      "summary": "Ordinary people are expected to understand what AI systems can and cannot do, and are taught to use them.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2020,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Long and Magerko, 'What is AI Literacy?' (2020)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

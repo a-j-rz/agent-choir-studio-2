@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -39,6 +40,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "historical_method.court_chronicle",
+      "label": "Court history from records and variant traditions",
+      "summary": "The court compiles an official history year by year from records and old accounts, setting variant versions side by side.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 720,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nihon shoki (720): 'one writing says' variants",
+          "note": "the first of the six national histories"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "available_in": [

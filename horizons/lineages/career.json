@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -141,6 +142,33 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "career.degree_apprenticeship",
+      "label": "Degree apprenticeships",
+      "summary": "An apprentice works for an employer while earning a university degree, the fees paid by the employer.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2015,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "degree apprenticeship",
+        "degree apprenticeships"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "England's degree apprenticeships (2015)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

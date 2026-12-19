@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -66,7 +67,8 @@
         "financial planning",
         "financial planner",
         "personal finance",
-        "minimum payments"
+        "minimum payments",
+        "emergency savings"
       ],
       "markers": [
         "a household manages its money to a plan"

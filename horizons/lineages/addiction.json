@@ -11,9 +11,34 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
+    {
+      "sense_id": "addiction.ruin_of_rulers",
+      "label": "Drink as the ruin of rulers",
+      "summary": "Drunkenness brings rulers and their houses to ruin, and is warned against as a vice of kings.",
+      "available_in": [
+        {
+          "tradition": "chinese",
+          "from": -1000,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Book of Documents, 'Jiu gao'",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
+    },
     {
       "sense_id": "addiction.chosen_vice",
       "label": "A vice chosen, then beyond stopping",
@@ -85,8 +110,7 @@
         "addiction.drunkenness_as_disease"
       ],
       "terms": [
-        "inebriety",
-        "dipsomania"
+        "inebriety"
       ],
       "markers": [
         "the drunkard is sick, not only sinful"
@@ -100,6 +124,31 @@
         {
           "citation": "Magnus Huss, Alcoholismus chronicus (1849); Eduard Levinstein, Die Morphiumsucht (1877)",
           "note": "The disease named 'alcoholism'; morphine craving described as a disease."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "addiction.dipsomania",
+      "label": "Dipsomania",
+      "summary": "A periodic craving for drink is named as a disease.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1819,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "dipsomania"
+      ],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hufeland (1819)",
+          "note": "D7"
         }
       ],
       "confidence": "high"

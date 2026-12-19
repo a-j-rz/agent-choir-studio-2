@@ -11,7 +11,8 @@
     "islamic-golden-age",
     "european-early-modern",
     "european-modern",
-    "global-modern"
+    "global-modern",
+    "japanese"
   ],
   "senses": [
     {
@@ -35,6 +36,30 @@
         {
           "citation": "Aristotle, Politics IV.11, 1295b",
           "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "social_class.good_and_base",
+      "label": "Good people and base people",
+      "summary": "Subjects are divided by law into good people and base people, and officials into graded court ranks that decide office, stipend and dress.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 718,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Taiho code (701): ryomin and senmin; the court rank system (ikai)",
+          "note": "ritsuryo status"
         }
       ],
       "confidence": "high"

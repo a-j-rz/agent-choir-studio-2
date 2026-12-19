@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -96,6 +97,9 @@
         "scrolling",
         "social feed",
         "focus mode"
+      ],
+      "spelled_terms": [
+        "scrolling"
       ],
       "markers": [
         "a device constantly signals for its owner's attention",

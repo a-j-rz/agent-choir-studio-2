@@ -1,0 +1,107 @@
+{
+  "schema_version": "1",
+  "lineage_id": "infection_control",
+  "label": "Infection control",
+  "lcc_class": "R",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "infection_control.quarantine",
+      "label": "Quarantine against contagion",
+      "summary": "Ships and travellers from plague places are held apart for a set time before they may enter.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1377,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "quarantine",
+        "lazaretto"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ragusa's trentino (1377); Venice's lazaretto (1423)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "infection_control.antisepsis",
+      "label": "Antisepsis and washing hands",
+      "summary": "Washing hands and killing germs on wounds and instruments stops infection spreading in hospitals.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1867,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "antisepsis",
+        "asepsis",
+        "hand washing",
+        "antiseptic",
+        "handwashing"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [
+        "Nightingale held to sanitary, not germ, theory"
+      ],
+      "sources": [
+        {
+          "citation": "Lister, Lancet (1867); Semmelweis (1847); Pasteur (1861)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "infection_control.infection_control",
+      "label": "Infection control as a discipline",
+      "summary": "Hospitals employ infection control staff who track hospital-acquired infections and enforce hand hygiene and protective equipment.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1959,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "infection control",
+        "hospital-acquired infection",
+        "infection prevention",
+        "infection control nurse"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "first infection control nurse, Torbay (1959); CDC SENIC project (1974)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

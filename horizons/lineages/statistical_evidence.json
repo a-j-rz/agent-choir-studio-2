@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -83,6 +84,32 @@
       "confidence": "high"
     },
     {
+      "sense_id": "statistical_evidence.hospital_statistics",
+      "label": "Hospital statistics",
+      "summary": "Hospitals record admissions, deaths and diseases on uniform forms so their results can be compared.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1863,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "hospital statistics"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nightingale, Notes on Hospitals 3rd ed. (1863); model forms (1860)",
+          "note": "Nightingale's own field"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "statistical_evidence.sampling",
       "label": "Sampling and controlled trials",
       "summary": "A random sample or a randomised trial gives reliable knowledge of the whole.",
@@ -115,6 +142,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "statistical_evidence.performance_measures",
+      "label": "Hospital performance measures",
+      "summary": "Hospitals are compared by measured outcomes and workload, adjusted for their case mix.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1986,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Medicare DRGs (1983); HCFA hospital mortality release (1986)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "statistical_evidence.evidence_based",

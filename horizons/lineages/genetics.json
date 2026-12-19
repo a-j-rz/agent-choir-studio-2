@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -69,6 +70,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "genetics.eugenics",
+      "label": "Eugenics",
+      "summary": "Human heredity should be improved by controlling who has children.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1883,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Galton, Inquiries into Human Faculty (1883)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "genetics.gene",
@@ -139,6 +164,56 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "genetics.genetic_testing",
+      "label": "Predictive genetic testing",
+      "summary": "A test of a person's genes estimates their risk of an inherited disease before symptoms appear.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1987,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "predictive testing"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "predictive testing for Huntington's (1986); BRCA testing (1996)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "genetics.human_genome",
+      "label": "The human genome sequenced",
+      "summary": "The full sequence of human DNA is read and published.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2001,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nature and Science (2001)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

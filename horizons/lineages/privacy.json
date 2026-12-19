@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -120,7 +121,8 @@
       ],
       "terms": [
         "right to privacy",
-        "right to be let alone"
+        "right to be let alone",
+        "personal privacy"
       ],
       "markers": [
         "privacy is a right the courts should protect"
@@ -154,7 +156,8 @@
         "data subject",
         "medical privacy",
         "sensitive health data",
-        "privacy settings"
+        "privacy settings",
+        "digital privacy"
       ],
       "markers": [
         "organisations must protect the personal data they hold"

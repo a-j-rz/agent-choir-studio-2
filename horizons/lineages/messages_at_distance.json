@@ -11,7 +11,8 @@
     "european-modern",
     "chinese",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -23,6 +24,11 @@
           "tradition": "greco-roman",
           "from": -500,
           "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 664,
+          "precision": "exact"
         }
       ],
       "prerequisites": [],
@@ -49,6 +55,10 @@
         {
           "citation": "Suetonius, Life of Augustus 49.3",
           "note": "Augustus establishes relays of couriers and vehicles: the imperial post."
+        },
+        {
+          "citation": "Nihon shoki, Tenji 3 (664): beacons and frontier guards set up; post horses in the Taiho code (701)",
+          "note": "post horses and beacon fires"
         }
       ],
       "confidence": "high",

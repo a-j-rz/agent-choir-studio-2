@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -26,7 +27,6 @@
       ],
       "prerequisites": [],
       "terms": [
-        "rumour",
         "orator"
       ],
       "markers": [
@@ -175,6 +175,34 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "public_opinion_and_media.polarisation",
+      "label": "Polarised media and outrage",
+      "summary": "News and social media sort people into opposed camps and reward outrage.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2011,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "filter bubble",
+        "echo chamber",
+        "echo chambers"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Pariser, The Filter Bubble (2011); Sunstein, Republic.com (2001)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -22,6 +23,11 @@
           "tradition": "greco-roman",
           "from": -400,
           "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 720,
+          "precision": "exact"
         }
       ],
       "prerequisites": [],
@@ -36,6 +42,10 @@
         {
           "citation": "Inscriptions forbidding wood-cutting in sanctuaries (e.g. IG II2 1362)",
           "note": "sacred-grove laws."
+        },
+        {
+          "citation": "Nihon shoki, Tenmu 5 (676): cutting forbidden on the Minabuchi and Hosokawa hills; kannabi groves in the Izumo fudoki (733)",
+          "note": "protected hills and sacred groves"
         }
       ],
       "confidence": "medium"

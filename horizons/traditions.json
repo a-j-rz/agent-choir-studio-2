@@ -43,6 +43,10 @@
       "inherits": [
         "european-modern"
       ]
+    },
+    {
+      "tradition_id": "japanese",
+      "label": "Japanese court and learning, c. 550 – 1100"
     }
   ]
 }

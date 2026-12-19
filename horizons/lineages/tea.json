@@ -11,7 +11,8 @@
     "european-modern",
     "chinese",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -27,6 +28,11 @@
         {
           "tradition": "european-early-modern",
           "from": 1658,
+          "precision": "exact"
+        },
+        {
+          "tradition": "japanese",
+          "from": 815,
           "precision": "exact"
         }
       ],
@@ -48,6 +54,10 @@
         {
           "citation": "Mercurius Politicus, September 1658",
           "note": "Advertisement for tea ('Tcha … Tay alias Tee') sold at the Sultaness Head coffee-house, London."
+        },
+        {
+          "citation": "Nihon koki, Konin 6 (815): the monk Eichu serves tea to Emperor Saga; tea planting ordered",
+          "note": "tea at the Heian court"
         }
       ],
       "confidence": "medium"

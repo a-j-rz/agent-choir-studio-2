@@ -11,7 +11,8 @@
     "european-modern",
     "chinese",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -41,6 +42,33 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "university.fees_and_loans",
+      "label": "Tuition fees and student loans",
+      "summary": "Students pay fees for higher education, financed by loans repaid from later earnings.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1965,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "student loan",
+        "student loans"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Higher Education Act (1965); UK fees (1998)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     }
   ]
 }

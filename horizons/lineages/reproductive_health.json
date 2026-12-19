@@ -11,7 +11,8 @@
     "islamic-golden-age",
     "european-early-modern",
     "european-modern",
-    "global-modern"
+    "global-modern",
+    "japanese"
   ],
   "senses": [
     {
@@ -66,6 +67,30 @@
         {
           "citation": "B. F. Musallam, Sex and Society in Islam (1983)",
           "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "reproductive_health.condom",
+      "label": "The condom",
+      "summary": "A sheath is worn to prevent disease and conception.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1564,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Fallopius, De morbo gallico (1564)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
         }
       ],
       "confidence": "medium"

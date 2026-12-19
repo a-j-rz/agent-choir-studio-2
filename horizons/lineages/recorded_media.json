@@ -11,7 +11,8 @@
     "european-modern",
     "chinese",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -74,6 +75,56 @@
         {
           "citation": "Plato, Phaedrus 274c-277a",
           "note": "writing as memory's aid."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "recorded_media.writing_japanese",
+      "label": "Writing Japanese in Chinese characters and kana",
+      "summary": "Japanese speech is written with Chinese characters, used for their sound or their sense, and later with kana; writing records history, law and poems.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 712,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "O no Yasumaro, preface to the Kojiki (712); kana in the Kokin wakashu (905)",
+          "note": "writing the native language"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "recorded_media.printed_charms",
+      "label": "Printed Buddhist charms",
+      "summary": "Short Buddhist spells are printed from carved blocks in their thousands and placed in small pagodas.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 770,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [
+        "no printed books for reading before the eleventh century"
+      ],
+      "sources": [
+        {
+          "citation": "Shoku nihongi, Hoki 1 (770): the Hyakumanto darani completed",
+          "note": "the earliest dated printing in Japan"
         }
       ],
       "confidence": "high"

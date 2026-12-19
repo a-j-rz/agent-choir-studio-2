@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -22,11 +23,19 @@
           "tradition": "greco-roman",
           "from": -450,
           "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 797,
+          "precision": "circa"
         }
       ],
       "prerequisites": [],
       "terms": [
         "euthyna",
+        "audit"
+      ],
+      "spelled_terms": [
         "audit"
       ],
       "markers": [
@@ -37,9 +46,37 @@
         {
           "citation": "Aristotle, Athenian Constitution 48, 54 (euthynai)",
           "note": "Athenian audits."
+        },
+        {
+          "citation": "Kageyushi established c. 797 to examine outgoing provincial governors' release certificates (geyujo)",
+          "note": "accounting at the end of office"
         }
       ],
-      "confidence": "high"
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "government_accountability.bell_and_box",
+      "label": "The bell and box for complaints",
+      "summary": "A box and a bell are set at the palace so that subjects may present complaints against officials directly to the ruler.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 645,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nihon shoki, Taika 1 (645)",
+          "note": "the shoki system of petition"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "available_in": [

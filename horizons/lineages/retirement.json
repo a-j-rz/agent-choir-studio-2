@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -42,6 +43,30 @@
       "confidence": "high"
     },
     {
+      "sense_id": "retirement.retiring_officials",
+      "label": "Officials retiring at seventy",
+      "summary": "An official of seventy may retire, and those of the fifth rank and above keep part of their stipend.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 718,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Taiho and Yoro codes (701, 757), Senjoryo (chishi) and Rokuryo",
+          "note": "retirement with a stipend for officials of rank"
+        }
+      ],
+      "confidence": "low"
+    },
+    {
       "sense_id": "retirement.occupational_pension",
       "label": "Retiring on a pension",
       "summary": "Employers pay long-serving employees a pension when age ends their working life; retirement becomes a stage of life.",
@@ -59,7 +84,10 @@
         "superannuation",
         "pension plan",
         "pension fund",
-        "retirement age"
+        "retirement age",
+        "workplace pension",
+        "workplace pensions",
+        "employer pension contributions"
       ],
       "markers": [
         "work ends at an age and a pension follows"

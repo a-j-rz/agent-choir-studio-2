@@ -4274,6 +4274,34 @@ mistaken for one.)* Written 2026-12-17 from the commits named, each checked agai
   "The Individual"); `runbook --selftest` copies `.env` into its temporary tree. Murasaki's presence comes with her
   roster entry after the tree pass; the pages move to twenty-eight then. The owner re-pinned view_probe's phrase and
   greeting hashes (and its count, 148 to 188) for the approved lines.
+- **Q25 — The tree pass: a `japanese` column, eleven lineages, Murasaki's Horizon held** (TREE-01 to TREE-14,
+  2026-12-19; design chat under the owner's delegation of 2026-12-18). *Inputs:* every unmapped Oracle lookup,
+  refusal and unbridged term of 476 live runs (TREE-01: 276 groups), the banked candidates, the three women's
+  probes, and a fifth class round. *Round 5:* 30 practical-decision questions from a model with no project context,
+  the held-out ten fixed by the prompt's hash before any question existed; 30 live runs, $1.55. Nine ended at the
+  Host (`clarification_unresolved`: a scripted "nothing to add" cannot supply a practical question's facts) and one
+  failed when the Host's second triage broke its contract (`HostTriageInvalid`), not re-run. Only grow-tagged items
+  fed the tree; the design chat had seen held-out themes. *Research:* Claude's three parts sealed first; one blind
+  verify by two fresh readers (the `japanese` column; the candidates), then a fresh term reviewer; all five plants
+  caught (written by the designer: an upper bound, not a catch rate). Settled by rule: both readers → kept, at the
+  later date and the lower confidence; one reader, or two traditions → out. *Result:* tradition `japanese`
+  (Japanese court and learning, c. 550–1100; inherits nothing), researched in every lineage; 11 new lineages (sleep
+  and dreams, broadcasting, pornography, wages, slowing ageing, populism, Judaism, unobservable entities, nursing,
+  infection control, socialism and communism); 152 → 163 lineages, 488 → 598 senses, with 2 re-dates and 6
+  splits. Out, though the probes asked for them: sleep and memory, safe staffing, Soviet dissidents (one reader
+  each). *Gate:* the first dry run found 901 hits and 45 block hits. Three terms stemmed onto ordinary words
+  (`populism`, `socialism`, `unobservables`); figures used older senses of new terms (Hobbes's articles of faith,
+  Marx's productivity and imperialism, Douglass's tuition fee in bread, Fluellen's "porn" for born); and Waley's
+  plain English met ancient senses Murasaki's tradition does not carry. Fixed by K4 (re-term or drop; her own senses
+  take "Buddha" and "wet nurse"), block hits reworded, one exception (Jung's "pornographic", O54). A summary naming
+  "David" carried Hume's name stem into Oracle-bound text: the runbook caught it, the gate cannot; reworded. Final
+  gate: 0 hits and 0 block hits, 27 roster figures. *Murasaki:* her Horizon (1010) compiles and gates clean (42
+  available, 443 beyond, 113 unreached, 40 edges; 38 exceptions for Waley's plain words) but is held out of `main`
+  until her roster entry and presence, so that `main` holds no figure without a picture; gate exceptions require a
+  roster figure. *Measured:* of TREE-01's 139 unmapped groups, 47 now map (6 before); of 120 refusals, 70 (42). The
+  held-out share stayed 12 of 12: its four questions' concepts were not grown, by the rule. *Found:* the Oracle
+  lookup ignores spelled terms (O18 governs breach matching only), so "values" maps to price theory as before;
+  banked as a code question.
 
 ---
 

@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -26,7 +27,7 @@
       ],
       "prerequisites": [],
       "terms": [
-        "perturbation"
+        "perturbation of the mind"
       ],
       "markers": [
         "disturbance arises from one's own judgements"
@@ -105,6 +106,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "stress.job_strain",
+      "label": "Job strain",
+      "summary": "High demands with little control over one's work make a job harmful to health.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1979,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Karasek, Administrative Science Quarterly (1979)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "stress.resilience",

@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -22,6 +23,11 @@
         {
           "tradition": "greco-roman",
           "from": -348,
+          "precision": "circa"
+        },
+        {
+          "tradition": "japanese",
+          "from": 718,
           "precision": "circa"
         }
       ],
@@ -43,9 +49,13 @@
         {
           "citation": "Frontinus, De aquaeductu (97 CE)",
           "note": "Rome's water commissioner."
+        },
+        {
+          "citation": "Taiho and Yoro codes (701, 757), Zoryo: water for paddies taken from the lowest fields first, in turn",
+          "note": "irrigation shares at law"
         }
       ],
-      "confidence": "high"
+      "confidence": "medium"
     },
     {
       "sense_id": "water.filtration",

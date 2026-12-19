@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -41,6 +42,32 @@
       "confidence": "high"
     },
     {
+      "sense_id": "health_care_systems.legion_hospital",
+      "label": "Military hospitals of the legions",
+      "summary": "Each legionary fortress keeps a hospital with physicians and orderlies for soldiers.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 9,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "valetudinarium"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Haltern and Vetera valetudinaria (Augustan); Hyginus",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "health_care_systems.hospital",
       "label": "The hospital",
       "summary": "Charitable houses care for the sick poor as a work of mercy.",
@@ -49,6 +76,11 @@
           "tradition": "latin-medieval",
           "from": 390,
           "precision": "circa"
+        },
+        {
+          "tradition": "japanese",
+          "from": 730,
+          "precision": "exact"
         }
       ],
       "prerequisites": [
@@ -66,6 +98,10 @@
         {
           "citation": "Jerome, Epistle 77 (Fabiola's nosocomium, Rome, c. 390); Horden, Hospitals and Healing (2008)",
           "note": "the hospital in the Latin West."
+        },
+        {
+          "citation": "Shoku nihongi, Tenpyo 2 (730): Empress Komyo founds the Seyakuin; the Hiden'in at Kofukuji (723)",
+          "note": "Buddhist houses of mercy for the sick poor"
         }
       ],
       "confidence": "high"
@@ -160,7 +196,14 @@
         "telemedicine",
         "universal access to healthcare",
         "universal health coverage",
-        "healthcare"
+        "healthcare",
+        "NHS",
+        "NHS trust",
+        "NHS trusts",
+        "health coverage"
+      ],
+      "spelled_terms": [
+        "NHS"
       ],
       "markers": [
         "everyone is entitled to health care"

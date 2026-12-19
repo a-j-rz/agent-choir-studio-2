@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -23,6 +24,11 @@
           "tradition": "greco-roman",
           "from": -375,
           "precision": "circa"
+        },
+        {
+          "tradition": "japanese",
+          "from": 984,
+          "precision": "exact"
         }
       ],
       "prerequisites": [],
@@ -39,6 +45,10 @@
         {
           "citation": "Plato, Republic III 406a-b",
           "note": "Herodicus's regimen, mocked."
+        },
+        {
+          "citation": "Tanba no Yasuyori, Ishinpo (984), book 27: nourishing life (yojo)",
+          "note": "regimen to keep the healthy well"
         }
       ],
       "confidence": "medium"
@@ -105,6 +115,63 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "sense_id": "wellness.sedentary",
+      "label": "Sedentary behaviour",
+      "summary": "Sitting for long periods harms health in its own right, apart from too little exercise.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2007,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "sedentary behaviour",
+        "sedentary behavior"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Morris et al., London busmen, Lancet (1953)",
+          "note": ""
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "sense_id": "wellness.self_tracking",
+      "label": "Self-tracking with wearables",
+      "summary": "People wear devices that measure their steps, heart and sleep, and track the numbers.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2007,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "wearable tracker",
+        "wearable trackers",
+        "fitness tracker",
+        "quantified self",
+        "activity tracker"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Quantified Self (2007); Fitbit (2009)",
+          "note": ""
+        }
+      ],
+      "confidence": "low"
     }
   ]
 }

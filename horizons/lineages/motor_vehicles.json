@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -146,7 +147,11 @@
         "car sharing",
         "car-sharing",
         "rideshare",
-        "ride-hailing"
+        "ride-hailing",
+        "electric car",
+        "electric cars",
+        "electric vehicle",
+        "electric vehicles"
       ],
       "markers": [
         "a car is plugged in, or summoned by app"

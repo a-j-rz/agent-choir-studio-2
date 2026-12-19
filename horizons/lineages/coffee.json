@@ -11,7 +11,8 @@
     "european-modern",
     "chinese",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -21,7 +22,7 @@
       "available_in": [
         {
           "tradition": "european-early-modern",
-          "from": 1650,
+          "from": 1652,
           "precision": "decade"
         }
       ],
@@ -40,6 +41,10 @@
         {
           "citation": "First coffeehouses in England: Oxford c. 1650, London 1652",
           "note": "Arrival in Europe."
+        },
+        {
+          "citation": "Pasqua Rosee's London coffeehouse; Oxford's 1650/51 is disputed",
+          "note": "tree pass re-date"
         }
       ],
       "confidence": "high"

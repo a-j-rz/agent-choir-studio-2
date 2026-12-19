@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -23,6 +24,11 @@
           "tradition": "chinese",
           "from": -1000,
           "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 718,
+          "precision": "circa"
         }
       ],
       "prerequisites": [],
@@ -37,6 +43,10 @@
         {
           "citation": "Shangshu, 'Kang gao' (Announcement to the Prince of Kang), a Western Zhou chapter",
           "note": "The Duke of Zhou distinguishes intentional and persistent offences from accidental ones."
+        },
+        {
+          "citation": "Taiho and Yoro codes (701, 757), penal code (ritsu) after the Tang code",
+          "note": "deliberate and accidental offences graded; self-denunciation reduces punishment"
         }
       ],
       "confidence": "medium"
@@ -64,6 +74,33 @@
         {
           "citation": "Plato, Protagoras 324a-b; Gorgias 525a-b; Laws IX 854d-e, 862d-863a",
           "note": "No one punishes for the sake of the past wrong; punishment as cure."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "criminal_justice.penitentiary",
+      "label": "The penitentiary",
+      "summary": "Prison is meant to reform the offender by labour, discipline and solitude.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1779,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "penitentiaries",
+        "penitentiary"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Penitentiary Act (1779); Eastern State Penitentiary (1829)",
+          "note": ""
         }
       ],
       "confidence": "high"
@@ -136,6 +173,34 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "criminal_justice.sentencing_guidelines",
+      "label": "Sentencing guidelines and rehabilitation",
+      "summary": "Sentences follow published guidelines, and prisons run programmes to rehabilitate offenders.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1987,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "offender rehabilitation",
+        "prison rehabilitation",
+        "sentencing guidelines"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Sentencing Guidelines (1987)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "criminal_justice.public_safety",

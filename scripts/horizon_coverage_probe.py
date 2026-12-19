@@ -323,6 +323,9 @@ def line(event: Event) -> str:
     return f"#{event.seq:<3} {event.type:<28} {event.role:<8} {detail}"
 
 
+SHOWN = {"his": "own"}  # the label a near row prints for an index name
+
+
 def render(answers, report, show_answers=True):
     out = []
     for record in answers:
@@ -332,7 +335,9 @@ def render(answers, report, show_answers=True):
             out += [record["answer"], ""]
         out += [f"{'term':<32}{'concept':<32}{'emerged':<18}status"]
         for r in record["items"]:
-            match = f"  ({'; '.join(f'{n}:{t}' for n, t in r['matched'])})" if r["status"] == "near" else ""
+            # Display only: a near match's data name stays "his" (earlier traces hold it); shown "own".
+            match = (f"  ({'; '.join(f'{SHOWN.get(n, n)}:{t}' for n, t in r['matched'])})"
+                     if r["status"] == "near" else "")
             out.append(f"{r['term'][:31]:<32}{r['concept'][:31]:<32}{r['emerged'][:17]:<18}"
                        f"{r['status']}{match}")
         hits = "; ".join(f"{h['matched_surface']} [{'+'.join(h['stems'])}] @{h['start_token']}"
@@ -447,6 +452,12 @@ def selftest():
     failures += _case("(g) the report says MAPPED_OWN / mapped_own, never MAPPED_HIS or 'his'",
                       "=== MAPPED_OWN" in shown and "mapped_own 1" in shown
                       and "MAPPED_HIS" not in shown and "his available" not in shown)
+    record = {"question_number": 1, "sample": 1, "question": "q", "answer": "a", "breach_hits": [],
+              "items": [{"term": "t", "concept": "c", "emerged": "e", "status": "near",
+                         "matched": [["beyond", "b"], ["his", "h"]]}]}
+    shown = render([record], {**toy, "mapped_his": []})
+    failures += _case("(h) a near row labels the figure's own match 'own:', never 'his:'",
+                      "own:h" in shown and "his:" not in shown and "beyond:b" in shown)
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
 

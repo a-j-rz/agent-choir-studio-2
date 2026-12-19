@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -45,6 +46,54 @@
       "confidence": "high"
     },
     {
+      "sense_id": "prejudice_and_discrimination.stereotype",
+      "label": "The stereotype",
+      "summary": "People think of groups through fixed pictures in their heads.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1922,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Lippmann, Public Opinion (1922)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "prejudice_and_discrimination.racism",
+      "label": "Racism named",
+      "summary": "Belief in a hierarchy of races, and treatment based on it, is named and criticised as racism.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1938,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hirschfeld, Racism (1938)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "prejudice_and_discrimination.anti_discrimination_law",
       "label": "Discrimination outlawed",
       "summary": "Unequal treatment by race, sex, religion or origin is made unlawful in work and public life.",
@@ -75,6 +124,34 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "prejudice_and_discrimination.workplace_diversity",
+      "label": "Workplace diversity",
+      "summary": "Employers seek a diverse workforce and the inclusion of marginalised groups.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1987,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "diversity and inclusion",
+        "diverse workforce",
+        "workplace diversity"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Hudson Institute, Workforce 2000 (1987)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "prejudice_and_discrimination.islamophobia",

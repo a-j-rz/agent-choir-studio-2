@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -59,7 +60,8 @@
       "terms": [
         "mass surveillance",
         "dataveillance",
-        "metadata collection"
+        "metadata collection",
+        "digital surveillance"
       ],
       "markers": [
         "everyone's data is collected first and searched later"

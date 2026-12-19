@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -23,6 +24,11 @@
           "tradition": "greco-roman",
           "from": -345,
           "precision": "exact"
+        },
+        {
+          "tradition": "japanese",
+          "from": 718,
+          "precision": "circa"
         }
       ],
       "prerequisites": [],
@@ -41,6 +47,10 @@
         {
           "citation": "[Aristotle], Constitution of the Athenians 56.6",
           "note": "Suits for ill-treatment of parents."
+        },
+        {
+          "citation": "Taiho and Yoro codes (701, 757): unfiliality among the eight abominations; a son freed from labour service to tend a parent over eighty (jicho)",
+          "note": "filial care at law"
         }
       ],
       "confidence": "medium"
@@ -98,7 +108,10 @@
       ],
       "terms": [
         "social services",
-        "home help"
+        "home help",
+        "care home",
+        "care homes",
+        "residential care"
       ],
       "markers": [
         "the council looks after those who cannot manage alone"

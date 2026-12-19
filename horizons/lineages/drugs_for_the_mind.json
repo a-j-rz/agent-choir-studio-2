@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -27,7 +28,6 @@
       "prerequisites": [],
       "terms": [
         "physician",
-        "remedy",
         "hellebore"
       ],
       "markers": [
@@ -89,7 +89,7 @@
       "available_in": [
         {
           "tradition": "european-early-modern",
-          "from": 1527,
+          "from": 1529,
           "precision": "circa"
         }
       ],
@@ -112,6 +112,10 @@
         {
           "citation": "Paracelsus at Basel, 1527; A. G. Debus, The Chemical Philosophy (1977)",
           "note": "iatrochemistry; laudanum, a name he gave."
+        },
+        {
+          "citation": "Paracelsus's first printed works (1529)",
+          "note": "tree pass re-date"
         }
       ],
       "confidence": "medium"
@@ -165,7 +169,6 @@
         "benzodiazepine",
         "anxiolytic",
         "Valium",
-        "side effects",
         "tranquilliser",
         "tranquillisers",
         "tranquilizer",

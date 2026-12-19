@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -46,6 +47,59 @@
         {
           "citation": "IBM 350 disk storage (1956); 'data base' (1960s)",
           "note": "random-access storage; databases."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "digital_data.cloud",
+      "label": "Cloud storage",
+      "summary": "Files are kept on a provider's remote servers and reached over the internet from any device.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2006,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "cloud storage"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Amazon S3 (March 2006)",
+          "note": "q27, four figures"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "digital_data.blockchain",
+      "label": "Blockchain",
+      "summary": "A shared ledger kept by many computers records transactions that no single party controls.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2008,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "blockchain",
+        "distributed ledger"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nakamoto, Bitcoin paper (2008)",
+          "note": ""
         }
       ],
       "confidence": "high"

@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -127,6 +128,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "evolution.sexual_selection",
+      "label": "Sexual selection",
+      "summary": "Traits evolve because they help in winning mates.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1871,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Darwin, The Descent of Man (1871); Origin (1859)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "evolution.modern_synthesis",

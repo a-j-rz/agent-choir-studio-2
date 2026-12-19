@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -43,6 +44,30 @@
         {
           "citation": "Attic inscriptions of orgeones and thiasotai, 4th century BCE",
           "note": "As cited."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "voluntary_associations.chishiki",
+      "label": "Lay Buddhist fellowships",
+      "summary": "Lay believers band together of their own will, under rules they make, to give goods and labour to temples and to practise together.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 986,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Shoku nihongi, Tenpyo 15 (743): Shomu's edict on the Great Buddha calls on chishiki",
+          "note": "voluntary religious fellowships"
         }
       ],
       "confidence": "medium"

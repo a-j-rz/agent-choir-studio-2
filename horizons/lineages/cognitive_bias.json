@@ -11,9 +11,34 @@
     "islamic-golden-age",
     "european-early-modern",
     "european-modern",
-    "global-modern"
+    "global-modern",
+    "japanese"
   ],
   "senses": [
+    {
+      "sense_id": "cognitive_bias.wishful_belief",
+      "label": "Wishful belief",
+      "summary": "People believe what they hope is true rather than what reason shows.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -400,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Thucydides IV.108",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
+    },
     {
       "sense_id": "cognitive_bias.idols",
       "label": "Idols of the mind",
@@ -106,6 +131,33 @@
       "sources": [
         {
           "citation": "A. Tversky and D. Kahneman, 'Judgment under uncertainty: heuristics and biases', Science 185 (1974)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "cognitive_bias.implicit_bias",
+      "label": "Implicit bias",
+      "summary": "People hold biases they do not know of, measurable by test and addressed by training.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1995,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "unconscious bias",
+        "implicit bias"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Greenwald and Banaji (1995)",
           "note": ""
         }
       ],

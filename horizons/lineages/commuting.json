@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -28,7 +29,10 @@
       "prerequisites": [],
       "terms": [
         "commuter",
-        "commuters"
+        "commuters",
+        "daily commute",
+        "commuting to work",
+        "commute to work"
       ],
       "markers": [
         "home and workplace are a train ride apart"

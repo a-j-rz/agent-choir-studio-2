@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -23,6 +24,11 @@
           "tradition": "greco-roman",
           "from": -400,
           "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 984,
+          "precision": "exact"
         }
       ],
       "prerequisites": [],
@@ -39,9 +45,13 @@
         {
           "citation": "Hippocratic On Ancient Medicine 3-7; Regimen in Acute Diseases",
           "note": "As cited."
+        },
+        {
+          "citation": "Tanba no Yasuyori, Ishinpo (984), books on food and dietary rules",
+          "note": "diet as part of medicine, from Chinese texts"
         }
       ],
-      "confidence": "high"
+      "confidence": "medium"
     },
     {
       "sense_id": "nutrition.food_chemistry",

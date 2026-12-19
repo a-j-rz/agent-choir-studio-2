@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -145,7 +146,8 @@
       "terms": [
         "rights of man",
         "bill of rights",
-        "civil liberties"
+        "civil liberties",
+        "constitutional rights"
       ],
       "markers": [
         "rights are written into the state's founding law"

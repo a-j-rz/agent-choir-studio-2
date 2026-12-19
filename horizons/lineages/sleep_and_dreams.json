@@ -1,0 +1,172 @@
+{
+  "schema_version": "1",
+  "lineage_id": "sleep_and_dreams",
+  "label": "Sleep and dreams",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "sleep_and_dreams.dream_messages",
+      "label": "Dreams as messages to be read",
+      "summary": "Dreams carry messages from gods, spirits or the future, and skilled readers interpret them.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -750,
+          "precision": "century"
+        },
+        {
+          "tradition": "chinese",
+          "from": -1200,
+          "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 720,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "dream oracle",
+        "divine dream",
+        "prophetic dream",
+        "god-sent dream",
+        "dream omen"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Iliad II (Zeus's dream); Shang oracle-bone divinations on the king's dreams; Nihon shoki (720); dream readers in Genji, 'Wakamurasaki'",
+          "note": "dream divination"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "sleep_and_dreams.bodily_sleep",
+      "label": "Sleep and dreams as processes of the body",
+      "summary": "Sleep is a state of the body brought on by digestion; dreams are leftover movements of the senses, not sent by gods.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -350,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "dreams from the body"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristotle, On Sleep and On Dreams (c. 350 BCE)",
+          "note": "natural account"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "sleep_and_dreams.dream_wish",
+      "label": "Dreams as disguised wishes",
+      "summary": "Dreams are disguised fulfilments of repressed wishes, read by analysing their associations.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1899,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "dream-work",
+        "dream analysis",
+        "wish-fulfilment"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Freud, Die Traumdeutung (Nov. 1899, dated 1900)",
+          "note": "psychoanalytic dream theory"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "sleep_and_dreams.sleep_science",
+      "label": "Sleep measured in stages",
+      "summary": "Sleep is measured by brain waves and eye movements and runs through stages and cycles each night.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1953,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "REM sleep",
+        "sleep stages",
+        "sleep cycle",
+        "sleep cycles",
+        "polysomnography"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aserinsky and Kleitman, Science (1953); Loomis et al. EEG stages (1937)",
+          "note": "sleep physiology"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "sleep_and_dreams.sleep_medicine",
+      "label": "Sleep medicine",
+      "summary": "Disorders of sleep are diagnosed in sleep clinics and treated by specialists, who advise on sleep habits.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1977,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "sleep medicine",
+        "sleep clinic",
+        "sleep hygiene",
+        "sleep disorders"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Stanford Sleep Disorders Clinic (1970); Hauri's 'sleep hygiene' (1977)",
+          "note": "a clinical speciality"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

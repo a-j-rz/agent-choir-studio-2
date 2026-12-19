@@ -1,0 +1,103 @@
+{
+  "schema_version": "1",
+  "lineage_id": "populism",
+  "label": "Populism",
+  "lcc_class": "J",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "populism.demagogue",
+      "label": "The demagogue",
+      "summary": "A leader wins the common people by flattering them against the powerful, to the city's harm.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -424,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "demagogue",
+        "rabble-rouser",
+        "demagoguery",
+        "demagogues"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Aristophanes, Knights (424 BCE); Thucydides III.36 (Cleon); Aristotle, Politics IV.4",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "populism.populist_movement",
+      "label": "Populist movements",
+      "summary": "Movements claim to speak for the ordinary people against bankers, railways and a distant elite.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1892,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "populists",
+        "agrarian populism",
+        "populist"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "the People's Party, Omaha Platform (1892); the Narodniki (1870s)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "populism.left_right_populism",
+      "label": "Left- and right-wing populism",
+      "summary": "Parties of left and right set a pure people against a corrupt elite; scholars class them as populist.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1984,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "right-wing populism",
+        "left-wing populism"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Front National's breakthrough (1984); Mudde, 'The Populist Zeitgeist' (2004)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

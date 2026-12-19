@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -36,6 +37,30 @@
         {
           "citation": "Aristotle, Metaphysics I.3 (on Thales, c. 585 BCE)",
           "note": "the physikoi."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "scientific_disciplines.yin_yang_bureau",
+      "label": "The Bureau of Yin and Yang",
+      "summary": "A court bureau keeps the calendar, watches the heavens and reads portents, with masters who teach astronomy, the calendar and divination.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 675,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nihon shoki, Tenmu 4 (675): the first observatory; Onmyoryo in the Taiho code (701)",
+          "note": "official astronomy and divination"
         }
       ],
       "confidence": "high"

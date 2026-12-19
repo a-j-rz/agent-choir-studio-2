@@ -1,0 +1,108 @@
+{
+  "schema_version": "1",
+  "lineage_id": "unobservables",
+  "label": "Unobservable entities in science",
+  "lcc_class": "Q",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "unobservables.atoms",
+      "label": "Invisible atoms inferred from what is seen",
+      "summary": "Bodies are made of atoms too small to see, whose existence is argued from what can be seen.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -430,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "atomism",
+        "atomists",
+        "indivisible parts",
+        "invisible bodies",
+        "atomic theory",
+        "atoms"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Democritus (fr.); Lucretius, De rerum natura II (c. 55 BCE)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "unobservables.corpuscles",
+      "label": "Corpuscles and hypotheses",
+      "summary": "Natural philosophers explain what is seen by hypotheses about insensible particles, and argue whether such hypotheses may be feigned.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1661,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "corpuscles",
+        "mechanical philosophy",
+        "corpuscular philosophy",
+        "corpuscularian",
+        "corpuscularianism"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Boyle, The Sceptical Chymist (1661); Newton, General Scholium (1713)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "unobservables.realism_debate",
+      "label": "Theoretical entities and scientific realism",
+      "summary": "Philosophers dispute whether a theory's unobservable entities really exist or are useful tools for prediction.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1962,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "scientific realism",
+        "theoretical entities",
+        "unobservable entities"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Grover Maxwell, 'The Ontological Status of Theoretical Entities' (1962); van Fraassen (1980)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

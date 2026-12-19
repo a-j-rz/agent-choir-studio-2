@@ -20,7 +20,7 @@ flowchart LR
     S["Project Gutenberg<br/>one fixed edition"] --> R["Take out what<br/>the editor added"]
     R --> C["Cut into passages<br/>along natural breaks"]
     C --> I[("Two indexes<br/>words · meaning")]
-    T[("Shared tree<br/>152 concepts, dated")] --> H["Horizon"]
+    T[("Shared tree<br/>163 concepts, dated")] --> H["Horizon"]
     Y["Their dates<br/>and their world"] --> H
     C --> D["Dossier<br/>written by a model,<br/>each line tied to passages"]
     I --> F(["The figure"])
@@ -96,7 +96,7 @@ Some books can't be taken at face value, and the figure is told so:
 
 ## What they could have known
 
-The horizon comes from a tree of 152 concepts. Each one is a line through time. Evolution, for instance, runs from the Greek idea that living forms arose by chance and the unfit died out, through species changing in 1809 and natural selection in 1859, to genetics joining it in 1942. Each step has a date and the part of the world that held it.
+The horizon comes from a tree of 163 concepts. Each one is a line through time. Evolution, for instance, runs from the Greek idea that living forms arose by chance and the unfit died out, through species changing in 1809 and natural selection in 1859, to genetics joining it in 1942. Each step has a date and the part of the world that held it.
 
 A figure gets the latest step that had reached its world by its last year. Anything later is beyond it. Anything that existed but hadn't reached its world, like tea in China for Marcus Aurelius, is out of reach too.
 

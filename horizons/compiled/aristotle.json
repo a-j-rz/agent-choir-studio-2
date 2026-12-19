@@ -73,7 +73,45 @@
     },
     {
       "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "atom"
+      ],
+      "terms": [
+        "atomism",
+        "atoms"
+      ]
+    },
+    {
+      "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "atom",
+        "theori"
+      ],
+      "terms": [
+        "atomic theory"
+      ]
+    },
+    {
+      "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "atomist"
+      ],
+      "terms": [
+        "atomists"
+      ]
+    },
+    {
+      "lineages": [
         "government_accountability"
+      ],
+      "spellings": [
+        "audit"
       ],
       "stems": [
         "audit"
@@ -164,6 +202,18 @@
     },
     {
       "lineages": [
+        "business_duties"
+      ],
+      "stems": [
+        "busi",
+        "partnership"
+      ],
+      "terms": [
+        "business partnership"
+      ]
+    },
+    {
+      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -194,6 +244,19 @@
       ],
       "terms": [
         "cipher"
+      ]
+    },
+    {
+      "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "citizenship",
+        "by",
+        "naturalis"
+      ],
+      "terms": [
+        "citizenship by naturalisation"
       ]
     },
     {
@@ -231,7 +294,47 @@
     },
     {
       "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "common",
+        "ownership"
+      ],
+      "terms": [
+        "common ownership"
+      ]
+    },
+    {
+      "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "common",
+        "properti"
+      ],
+      "terms": [
+        "common property"
+      ]
+    },
+    {
+      "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "communiti",
+        "of",
+        "good"
+      ],
+      "terms": [
+        "community of goods"
+      ]
+    },
+    {
+      "lineages": [
         "computing"
+      ],
+      "spellings": [
+        "counters"
       ],
       "stems": [
         "counter"
@@ -249,6 +352,18 @@
       ],
       "terms": [
         "courier"
+      ]
+    },
+    {
+      "lineages": [
+        "wages"
+      ],
+      "stems": [
+        "daili",
+        "wage"
+      ],
+      "terms": [
+        "daily wage"
       ]
     },
     {
@@ -271,6 +386,29 @@
       ],
       "terms": [
         "debt"
+      ]
+    },
+    {
+      "lineages": [
+        "populism"
+      ],
+      "stems": [
+        "demagogu"
+      ],
+      "terms": [
+        "demagogue",
+        "demagogues"
+      ]
+    },
+    {
+      "lineages": [
+        "populism"
+      ],
+      "stems": [
+        "demagogueri"
+      ],
+      "terms": [
+        "demagoguery"
       ]
     },
     {
@@ -309,6 +447,18 @@
     },
     {
       "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "divin",
+        "dream"
+      ],
+      "terms": [
+        "divine dream"
+      ]
+    },
+    {
+      "lineages": [
         "productivity"
       ],
       "stems": [
@@ -331,6 +481,44 @@
       ],
       "terms": [
         "division of labour"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "dream",
+        "from",
+        "the",
+        "bodi"
+      ],
+      "terms": [
+        "dreams from the body"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "dream",
+        "omen"
+      ],
+      "terms": [
+        "dream omen"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "dream",
+        "oracl"
+      ],
+      "terms": [
+        "dream oracle"
       ]
     },
     {
@@ -412,6 +600,19 @@
     },
     {
       "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "god",
+        "sent",
+        "dream"
+      ],
+      "terms": [
+        "god-sent dream"
+      ]
+    },
+    {
+      "lineages": [
         "addiction"
       ],
       "stems": [
@@ -457,6 +658,17 @@
     },
     {
       "lineages": [
+        "wages"
+      ],
+      "stems": [
+        "hire"
+      ],
+      "terms": [
+        "hire"
+      ]
+    },
+    {
+      "lineages": [
         "the_economy"
       ],
       "stems": [
@@ -469,17 +681,6 @@
     },
     {
       "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
-        "humour"
-      ],
-      "terms": [
-        "humours"
-      ]
-    },
-    {
-      "lineages": [
         "messages_at_distance"
       ],
       "stems": [
@@ -488,6 +689,18 @@
       ],
       "terms": [
         "imperial post"
+      ]
+    },
+    {
+      "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "indivis",
+        "part"
+      ],
+      "terms": [
+        "indivisible parts"
       ]
     },
     {
@@ -511,6 +724,18 @@
       ],
       "terms": [
         "interest"
+      ]
+    },
+    {
+      "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "invis",
+        "bodi"
+      ],
+      "terms": [
+        "invisible bodies"
       ]
     },
     {
@@ -560,6 +785,19 @@
     },
     {
       "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "koina",
+        "ta",
+        "philon"
+      ],
+      "terms": [
+        "koina ta philon"
+      ]
+    },
+    {
+      "lineages": [
         "interest_on_loans"
       ],
       "stems": [
@@ -604,17 +842,6 @@
       ],
       "terms": [
         "maritime loan"
-      ]
-    },
-    {
-      "lineages": [
-        "mental_disorder"
-      ],
-      "stems": [
-        "melancholi"
-      ],
-      "terms": [
-        "melancholy"
       ]
     },
     {
@@ -699,6 +926,18 @@
     },
     {
       "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "natur",
+        "citizen"
+      ],
+      "terms": [
+        "naturalized citizen"
+      ]
+    },
+    {
+      "lineages": [
         "rights"
       ],
       "stems": [
@@ -719,6 +958,18 @@
       ],
       "terms": [
         "natural philosopher"
+      ]
+    },
+    {
+      "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "naturalis",
+        "citizen"
+      ],
+      "terms": [
+        "naturalised citizen"
       ]
     },
     {
@@ -745,29 +996,6 @@
     },
     {
       "lineages": [
-        "business_duties",
-        "trading_shares"
-      ],
-      "stems": [
-        "partner"
-      ],
-      "terms": [
-        "partners"
-      ]
-    },
-    {
-      "lineages": [
-        "business_duties"
-      ],
-      "stems": [
-        "partnership"
-      ],
-      "terms": [
-        "partnership"
-      ]
-    },
-    {
-      "lineages": [
         "drugs_for_the_mind"
       ],
       "stems": [
@@ -780,6 +1008,9 @@
     {
       "lineages": [
         "price_and_value"
+      ],
+      "spellings": [
+        "price"
       ],
       "stems": [
         "price"
@@ -802,6 +1033,18 @@
     },
     {
       "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "prophet",
+        "dream"
+      ],
+      "terms": [
+        "prophetic dream"
+      ]
+    },
+    {
+      "lineages": [
         "health_care_systems"
       ],
       "stems": [
@@ -814,13 +1057,14 @@
     },
     {
       "lineages": [
-        "drugs_for_the_mind"
+        "populism"
       ],
       "stems": [
-        "remedi"
+        "rabbl",
+        "rouser"
       ],
       "terms": [
-        "remedy"
+        "rabble-rouser"
       ]
     },
     {
@@ -844,17 +1088,6 @@
       "terms": [
         "rhetorician",
         "rhetoricians"
-      ]
-    },
-    {
-      "lineages": [
-        "public_opinion_and_media"
-      ],
-      "stems": [
-        "rumour"
-      ],
-      "terms": [
-        "rumour"
       ]
     },
     {
@@ -1034,6 +1267,18 @@
     },
     {
       "lineages": [
+        "business_duties"
+      ],
+      "stems": [
+        "trade",
+        "partnership"
+      ],
+      "terms": [
+        "trading partnership"
+      ]
+    },
+    {
+      "lineages": [
         "war_and_security"
       ],
       "stems": [
@@ -1058,6 +1303,9 @@
       "lineages": [
         "price_and_value"
       ],
+      "spellings": [
+        "value"
+      ],
       "stems": [
         "valu"
       ],
@@ -1074,6 +1322,18 @@
       ],
       "terms": [
         "vote"
+      ]
+    },
+    {
+      "lineages": [
+        "wages"
+      ],
+      "stems": [
+        "wage"
+      ],
+      "terms": [
+        "wage",
+        "wages"
       ]
     },
     {
@@ -1165,6 +1425,20 @@
     },
     {
       "lineages": [
+        "labour_rights"
+      ],
+      "spellings": [
+        "ACAS"
+      ],
+      "stems": [
+        "aca"
+      ],
+      "terms": [
+        "acas"
+      ]
+    },
+    {
+      "lineages": [
         "language_preservation"
       ],
       "stems": [
@@ -1186,6 +1460,20 @@
       ],
       "terms": [
         "accademia della crusca"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "accid",
+        "of",
+        "old",
+        "age"
+      ],
+      "terms": [
+        "accidents of old age"
       ]
     },
     {
@@ -1215,6 +1503,18 @@
     },
     {
       "lineages": [
+        "wellness"
+      ],
+      "stems": [
+        "activ",
+        "tracker"
+      ],
+      "terms": [
+        "activity tracker"
+      ]
+    },
+    {
+      "lineages": [
         "cycling"
       ],
       "stems": [
@@ -1234,6 +1534,43 @@
       ],
       "terms": [
         "actuarial"
+      ]
+    },
+    {
+      "lineages": [
+        "pornography"
+      ],
+      "stems": [
+        "adult",
+        "content"
+      ],
+      "terms": [
+        "adult content"
+      ]
+    },
+    {
+      "lineages": [
+        "pornography"
+      ],
+      "stems": [
+        "adult",
+        "entertain"
+      ],
+      "terms": [
+        "adult entertainment"
+      ]
+    },
+    {
+      "lineages": [
+        "pornography"
+      ],
+      "stems": [
+        "adult",
+        "film"
+      ],
+      "terms": [
+        "adult film",
+        "adult films"
       ]
     },
     {
@@ -1332,6 +1669,18 @@
     },
     {
       "lineages": [
+        "housing"
+      ],
+      "stems": [
+        "afford",
+        "hous"
+      ],
+      "terms": [
+        "affordable housing"
+      ]
+    },
+    {
+      "lineages": [
         "secularism"
       ],
       "stems": [
@@ -1351,6 +1700,18 @@
       ],
       "terms": [
         "agnosticism"
+      ]
+    },
+    {
+      "lineages": [
+        "populism"
+      ],
+      "stems": [
+        "agrarian",
+        "popul"
+      ],
+      "terms": [
+        "agrarian populism"
       ]
     },
     {
@@ -1453,6 +1814,29 @@
     },
     {
       "lineages": [
+        "mental_disorder"
+      ],
+      "stems": [
+        "alzheim"
+      ],
+      "terms": [
+        "alzheimer's"
+      ]
+    },
+    {
+      "lineages": [
+        "mental_disorder"
+      ],
+      "stems": [
+        "alzheim",
+        "diseas"
+      ],
+      "terms": [
+        "alzheimer's disease"
+      ]
+    },
+    {
+      "lineages": [
         "emergency_help"
       ],
       "stems": [
@@ -1513,6 +1897,30 @@
     },
     {
       "lineages": [
+        "rising_prices"
+      ],
+      "stems": [
+        "annual",
+        "inflat"
+      ],
+      "terms": [
+        "annual inflation"
+      ]
+    },
+    {
+      "lineages": [
+        "judaism"
+      ],
+      "stems": [
+        "anoint",
+        "one"
+      ],
+      "terms": [
+        "anointed one"
+      ]
+    },
+    {
+      "lineages": [
         "global_warming"
       ],
       "stems": [
@@ -1522,6 +1930,33 @@
       ],
       "terms": [
         "anthropogenic climate change"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "anti",
+        "age"
+      ],
+      "terms": [
+        "anti-ageing",
+        "anti-aging"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "anti",
+        "age",
+        "medicin"
+      ],
+      "terms": [
+        "anti-ageing medicine",
+        "anti-aging medicine"
       ]
     },
     {
@@ -1598,6 +2033,28 @@
       "terms": [
         "antisemitic",
         "antisemitism"
+      ]
+    },
+    {
+      "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "antisepsi"
+      ],
+      "terms": [
+        "antisepsis"
+      ]
+    },
+    {
+      "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "antisept"
+      ],
+      "terms": [
+        "antiseptic"
       ]
     },
     {
@@ -1759,6 +2216,20 @@
     },
     {
       "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "art",
+        "of",
+        "prolong",
+        "life"
+      ],
+      "terms": [
+        "art of prolonging life"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -1805,6 +2276,17 @@
       ],
       "terms": [
         "aryan race"
+      ]
+    },
+    {
+      "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "asepsi"
+      ],
+      "terms": [
+        "asepsis"
       ]
     },
     {
@@ -2060,6 +2542,31 @@
       ],
       "terms": [
         "availability heuristic"
+      ]
+    },
+    {
+      "lineages": [
+        "wages"
+      ],
+      "stems": [
+        "averag",
+        "earn"
+      ],
+      "terms": [
+        "average earnings"
+      ]
+    },
+    {
+      "lineages": [
+        "wages"
+      ],
+      "stems": [
+        "averag",
+        "earn",
+        "growth"
+      ],
+      "terms": [
+        "average-earnings growth"
       ]
     },
     {
@@ -2341,6 +2848,28 @@
     },
     {
       "lineages": [
+        "digital_data"
+      ],
+      "stems": [
+        "blockchain"
+      ],
+      "terms": [
+        "blockchain"
+      ]
+    },
+    {
+      "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "bolshev"
+      ],
+      "terms": [
+        "bolshevism"
+      ]
+    },
+    {
+      "lineages": [
         "migration_control"
       ],
       "stems": [
@@ -2389,6 +2918,18 @@
     },
     {
       "lineages": [
+        "broadcasting"
+      ],
+      "stems": [
+        "broadcast",
+        "televis"
+      ],
+      "terms": [
+        "broadcast television"
+      ]
+    },
+    {
+      "lineages": [
         "urban_planning"
       ],
       "stems": [
@@ -2414,14 +2955,12 @@
       "lineages": [
         "buddhism"
       ],
-      "spellings": [
-        "Buddha"
-      ],
       "stems": [
         "buddha"
       ],
       "terms": [
-        "buddha"
+        "buddha",
+        "buddhas"
       ]
     },
     {
@@ -2516,6 +3055,30 @@
       ],
       "terms": [
         "calculus of probabilities"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "calor",
+        "restrict"
+      ],
+      "terms": [
+        "caloric restriction"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "calori",
+        "restrict"
+      ],
+      "terms": [
+        "calorie restriction"
       ]
     },
     {
@@ -2627,6 +3190,19 @@
       ],
       "terms": [
         "carbon pricing"
+      ]
+    },
+    {
+      "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "care",
+        "home"
+      ],
+      "terms": [
+        "care home",
+        "care homes"
       ]
     },
     {
@@ -3079,6 +3655,18 @@
     },
     {
       "lineages": [
+        "digital_data"
+      ],
+      "stems": [
+        "cloud",
+        "storag"
+      ],
+      "terms": [
+        "cloud storage"
+      ]
+    },
+    {
+      "lineages": [
         "coffee"
       ],
       "stems": [
@@ -3231,6 +3819,41 @@
     },
     {
       "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "communism"
+      ],
+      "terms": [
+        "communism"
+      ]
+    },
+    {
+      "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "communist"
+      ],
+      "terms": [
+        "communist",
+        "communists"
+      ]
+    },
+    {
+      "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "communist",
+        "manifesto"
+      ],
+      "terms": [
+        "communist manifesto"
+      ]
+    },
+    {
+      "lineages": [
         "tourism"
       ],
       "stems": [
@@ -3256,6 +3879,20 @@
       "terms": [
         "commuter",
         "commuters"
+      ]
+    },
+    {
+      "lineages": [
+        "commuting"
+      ],
+      "stems": [
+        "commut",
+        "to",
+        "work"
+      ],
+      "terms": [
+        "commute to work",
+        "commuting to work"
       ]
     },
     {
@@ -3430,6 +4067,32 @@
     },
     {
       "lineages": [
+        "rights"
+      ],
+      "stems": [
+        "constitut",
+        "right"
+      ],
+      "terms": [
+        "constitutional rights"
+      ]
+    },
+    {
+      "lineages": [
+        "rising_prices"
+      ],
+      "stems": [
+        "consum",
+        "price",
+        "index"
+      ],
+      "terms": [
+        "consumer price index",
+        "consumer prices index"
+      ]
+    },
+    {
+      "lineages": [
         "internet"
       ],
       "stems": [
@@ -3529,6 +4192,41 @@
     },
     {
       "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "corpuscl"
+      ],
+      "terms": [
+        "corpuscles"
+      ]
+    },
+    {
+      "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "corpuscular",
+        "philosophi"
+      ],
+      "terms": [
+        "corpuscular philosophy"
+      ]
+    },
+    {
+      "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "corpuscularian"
+      ],
+      "terms": [
+        "corpuscularian",
+        "corpuscularianism"
+      ]
+    },
+    {
+      "lineages": [
         "christianity"
       ],
       "stems": [
@@ -3537,6 +4235,32 @@
       ],
       "terms": [
         "counter-reformation"
+      ]
+    },
+    {
+      "lineages": [
+        "rising_prices"
+      ],
+      "spellings": [
+        "CPI"
+      ],
+      "stems": [
+        "cpi"
+      ],
+      "terms": [
+        "cpi"
+      ]
+    },
+    {
+      "lineages": [
+        "rising_prices"
+      ],
+      "stems": [
+        "cpi",
+        "inflat"
+      ],
+      "terms": [
+        "cpi inflation"
       ]
     },
     {
@@ -3737,6 +4461,18 @@
       ],
       "stems": [
         "cyber",
+        "disrupt"
+      ],
+      "terms": [
+        "cyber disruption"
+      ]
+    },
+    {
+      "lineages": [
+        "cyber_security"
+      ],
+      "stems": [
+        "cyber",
         "oper"
       ],
       "terms": [
@@ -3822,6 +4558,18 @@
       "terms": [
         "cyclist",
         "cyclists"
+      ]
+    },
+    {
+      "lineages": [
+        "commuting"
+      ],
+      "stems": [
+        "daili",
+        "commut"
+      ],
+      "terms": [
+        "daily commute"
       ]
     },
     {
@@ -4020,11 +4768,27 @@
       "lineages": [
         "rising_prices"
       ],
+      "spellings": [
+        "deflation"
+      ],
       "stems": [
         "deflat"
       ],
       "terms": [
         "deflation"
+      ]
+    },
+    {
+      "lineages": [
+        "career"
+      ],
+      "stems": [
+        "degre",
+        "apprenticeship"
+      ],
+      "terms": [
+        "degree apprenticeship",
+        "degree apprenticeships"
       ]
     },
     {
@@ -4083,6 +4847,18 @@
       ],
       "terms": [
         "dietary guidelines"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "dietari",
+        "restrict"
+      ],
+      "terms": [
+        "dietary restriction"
       ]
     },
     {
@@ -4185,6 +4961,18 @@
     },
     {
       "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "digit",
+        "privaci"
+      ],
+      "terms": [
+        "digital privacy"
+      ]
+    },
+    {
+      "lineages": [
         "digital_divide"
       ],
       "stems": [
@@ -4205,6 +4993,18 @@
       ],
       "terms": [
         "digital spaces"
+      ]
+    },
+    {
+      "lineages": [
+        "electronic_surveillance"
+      ],
+      "stems": [
+        "digit",
+        "surveil"
+      ],
+      "terms": [
+        "digital surveillance"
       ]
     },
     {
@@ -4331,6 +5131,31 @@
     },
     {
       "lineages": [
+        "digital_data"
+      ],
+      "stems": [
+        "distribut",
+        "ledger"
+      ],
+      "terms": [
+        "distributed ledger"
+      ]
+    },
+    {
+      "lineages": [
+        "prejudice_and_discrimination"
+      ],
+      "stems": [
+        "divers",
+        "and",
+        "inclus"
+      ],
+      "terms": [
+        "diversity and inclusion"
+      ]
+    },
+    {
+      "lineages": [
         "hiring"
       ],
       "stems": [
@@ -4340,6 +5165,18 @@
       ],
       "terms": [
         "diverse interview panels"
+      ]
+    },
+    {
+      "lineages": [
+        "prejudice_and_discrimination"
+      ],
+      "stems": [
+        "divers",
+        "workforc"
+      ],
+      "terms": [
+        "diverse workforce"
       ]
     },
     {
@@ -4389,6 +5226,30 @@
       ],
       "terms": [
         "downward mobility"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "dream",
+        "analysi"
+      ],
+      "terms": [
+        "dream analysis"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "dream",
+        "work"
+      ],
+      "terms": [
+        "dream-work"
       ]
     },
     {
@@ -4521,6 +5382,57 @@
       ],
       "terms": [
         "early childhood education"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "earli",
+        "concili"
+      ],
+      "terms": [
+        "early conciliation"
+      ]
+    },
+    {
+      "lineages": [
+        "disaster_management"
+      ],
+      "stems": [
+        "earli",
+        "warn",
+        "system"
+      ],
+      "terms": [
+        "early warning system",
+        "early warning systems"
+      ]
+    },
+    {
+      "lineages": [
+        "wages"
+      ],
+      "stems": [
+        "earn",
+        "survey"
+      ],
+      "terms": [
+        "earnings survey"
+      ]
+    },
+    {
+      "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "echo",
+        "chamber"
+      ],
+      "terms": [
+        "echo chamber",
+        "echo chambers"
       ]
     },
     {
@@ -4661,6 +5573,31 @@
     },
     {
       "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "electr",
+        "car"
+      ],
+      "terms": [
+        "electric car",
+        "electric cars"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "electr",
+        "fluid"
+      ],
+      "terms": [
+        "electric fluid"
+      ]
+    },
+    {
+      "lineages": [
         "energy_supply"
       ],
       "stems": [
@@ -4669,6 +5606,19 @@
       ],
       "terms": [
         "electricity supply"
+      ]
+    },
+    {
+      "lineages": [
+        "motor_vehicles"
+      ],
+      "stems": [
+        "electr",
+        "vehicl"
+      ],
+      "terms": [
+        "electric vehicle",
+        "electric vehicles"
       ]
     },
     {
@@ -4784,6 +5734,18 @@
     },
     {
       "lineages": [
+        "saving"
+      ],
+      "stems": [
+        "emergenc",
+        "save"
+      ],
+      "terms": [
+        "emergency savings"
+      ]
+    },
+    {
+      "lineages": [
         "emergency_help"
       ],
       "stems": [
@@ -4840,6 +5802,32 @@
       ],
       "terms": [
         "employer match"
+      ]
+    },
+    {
+      "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "employ",
+        "pension",
+        "contribut"
+      ],
+      "terms": [
+        "employer pension contributions"
+      ]
+    },
+    {
+      "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "employ",
+        "tribun"
+      ],
+      "terms": [
+        "employment tribunal",
+        "employment tribunals"
       ]
     },
     {
@@ -5024,6 +6012,41 @@
       ],
       "terms": [
         "equal rights amendment"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "equiti",
+        "option"
+      ],
+      "terms": [
+        "equity options"
+      ]
+    },
+    {
+      "lineages": [
+        "pornography"
+      ],
+      "stems": [
+        "erot",
+        "art"
+      ],
+      "terms": [
+        "erotic art"
+      ]
+    },
+    {
+      "lineages": [
+        "pornography"
+      ],
+      "stems": [
+        "erotica"
+      ],
+      "terms": [
+        "erotica"
       ]
     },
     {
@@ -5303,6 +6326,18 @@
     },
     {
       "lineages": [
+        "public_opinion_and_media"
+      ],
+      "stems": [
+        "filter",
+        "bubbl"
+      ],
+      "terms": [
+        "filter bubble"
+      ]
+    },
+    {
+      "lineages": [
         "saving"
       ],
       "stems": [
@@ -5335,6 +6370,18 @@
       ],
       "terms": [
         "fire brigade"
+      ]
+    },
+    {
+      "lineages": [
+        "wellness"
+      ],
+      "stems": [
+        "fit",
+        "tracker"
+      ],
+      "terms": [
+        "fitness tracker"
       ]
     },
     {
@@ -5649,6 +6696,20 @@
     },
     {
       "lineages": [
+        "mental_disorder"
+      ],
+      "spellings": [
+        "GAD"
+      ],
+      "stems": [
+        "gad"
+      ],
+      "terms": [
+        "gad"
+      ]
+    },
+    {
+      "lineages": [
         "language_preservation"
       ],
       "stems": [
@@ -5793,6 +6854,32 @@
     },
     {
       "lineages": [
+        "mental_disorder"
+      ],
+      "stems": [
+        "general",
+        "anxieti",
+        "disord"
+      ],
+      "terms": [
+        "generalized anxiety disorder"
+      ]
+    },
+    {
+      "lineages": [
+        "mental_disorder"
+      ],
+      "stems": [
+        "generalis",
+        "anxieti",
+        "disord"
+      ],
+      "terms": [
+        "generalised anxiety disorder"
+      ]
+    },
+    {
+      "lineages": [
         "machine_intelligence"
       ],
       "stems": [
@@ -5827,6 +6914,17 @@
       ],
       "terms": [
         "geneva convention"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "gerocomia"
+      ],
+      "terms": [
+        "gerocomia"
       ]
     },
     {
@@ -6034,6 +7132,29 @@
     },
     {
       "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "hand",
+        "wash"
+      ],
+      "terms": [
+        "hand washing"
+      ]
+    },
+    {
+      "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "handwash"
+      ],
+      "terms": [
+        "handwashing"
+      ]
+    },
+    {
+      "lineages": [
         "digital_data"
       ],
       "stems": [
@@ -6067,6 +7188,18 @@
       ],
       "terms": [
         "hazard map"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "health",
+        "coverag"
+      ],
+      "terms": [
+        "health coverage"
       ]
     },
     {
@@ -6353,6 +7486,19 @@
     },
     {
       "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "hospit",
+        "acquir",
+        "infect"
+      ],
+      "terms": [
+        "hospital-acquired infection"
+      ]
+    },
+    {
+      "lineages": [
         "hospitality"
       ],
       "stems": [
@@ -6373,6 +7519,30 @@
       ],
       "terms": [
         "hospitality sector"
+      ]
+    },
+    {
+      "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "hospit",
+        "sister"
+      ],
+      "terms": [
+        "hospital sisters"
+      ]
+    },
+    {
+      "lineages": [
+        "statistical_evidence"
+      ],
+      "stems": [
+        "hospit",
+        "statist"
+      ],
+      "terms": [
+        "hospital statistics"
       ]
     },
     {
@@ -6736,6 +7906,18 @@
     },
     {
       "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "implicit",
+        "bias"
+      ],
+      "terms": [
+        "implicit bias"
+      ]
+    },
+    {
+      "lineages": [
         "reproductive_health"
       ],
       "stems": [
@@ -6833,6 +8015,18 @@
     },
     {
       "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "industri",
+        "tribun"
+      ],
+      "terms": [
+        "industrial tribunal"
+      ]
+    },
+    {
+      "lineages": [
         "addiction"
       ],
       "stems": [
@@ -6840,6 +8034,43 @@
       ],
       "terms": [
         "inebriety"
+      ]
+    },
+    {
+      "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "infect",
+        "control"
+      ],
+      "terms": [
+        "infection control"
+      ]
+    },
+    {
+      "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "infect",
+        "control",
+        "nurs"
+      ],
+      "terms": [
+        "infection control nurse"
+      ]
+    },
+    {
+      "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "infect",
+        "prevent"
+      ],
+      "terms": [
+        "infection prevention"
       ]
     },
     {
@@ -7168,10 +8399,35 @@
       ],
       "stems": [
         "invest",
+        "fund"
+      ],
+      "terms": [
+        "investment fund",
+        "investment funds"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "invest",
         "portfolio"
       ],
       "terms": [
         "investment portfolio"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "invest",
+        "trust"
+      ],
+      "terms": [
+        "investment trust"
       ]
     },
     {
@@ -7346,6 +8602,17 @@
       ],
       "terms": [
         "journeymen"
+      ]
+    },
+    {
+      "lineages": [
+        "judaism"
+      ],
+      "stems": [
+        "judaism"
+      ],
+      "terms": [
+        "judaism"
       ]
     },
     {
@@ -7605,6 +8872,29 @@
     },
     {
       "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "lazaretto"
+      ],
+      "terms": [
+        "lazaretto"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "leagu",
+        "tabl"
+      ],
+      "terms": [
+        "league tables"
+      ]
+    },
+    {
+      "lineages": [
         "accessibility_and_inclusion"
       ],
       "stems": [
@@ -7613,6 +8903,19 @@
       ],
       "terms": [
         "least restrictive"
+      ]
+    },
+    {
+      "lineages": [
+        "populism"
+      ],
+      "stems": [
+        "left",
+        "wing",
+        "popul"
+      ],
+      "terms": [
+        "left-wing populism"
       ]
     },
     {
@@ -7731,6 +9034,18 @@
     },
     {
       "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "lifespan",
+        "extens"
+      ],
+      "terms": [
+        "lifespan extension"
+      ]
+    },
+    {
+      "lineages": [
         "environmental_protection"
       ],
       "stems": [
@@ -7826,6 +9141,18 @@
     },
     {
       "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "longev",
+        "medicin"
+      ],
+      "terms": [
+        "longevity medicine"
+      ]
+    },
+    {
+      "lineages": [
         "climate_policy"
       ],
       "stems": [
@@ -7906,6 +9233,17 @@
       ],
       "terms": [
         "machinery question"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "macrobiot"
+      ],
+      "terms": [
+        "macrobiotics"
       ]
     },
     {
@@ -8171,6 +9509,18 @@
     },
     {
       "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "mechan",
+        "philosophi"
+      ],
+      "terms": [
+        "mechanical philosophy"
+      ]
+    },
+    {
+      "lineages": [
         "public_opinion_and_media"
       ],
       "stems": [
@@ -8324,6 +9674,40 @@
       ],
       "terms": [
         "meritocratic"
+      ]
+    },
+    {
+      "lineages": [
+        "judaism"
+      ],
+      "stems": [
+        "messiah"
+      ],
+      "terms": [
+        "messiah"
+      ]
+    },
+    {
+      "lineages": [
+        "judaism"
+      ],
+      "stems": [
+        "messian"
+      ],
+      "terms": [
+        "messianic"
+      ]
+    },
+    {
+      "lineages": [
+        "judaism"
+      ],
+      "stems": [
+        "messian",
+        "hope"
+      ],
+      "terms": [
+        "messianic hope"
       ]
     },
     {
@@ -8972,6 +10356,45 @@
     },
     {
       "lineages": [
+        "health_care_systems"
+      ],
+      "spellings": [
+        "NHS"
+      ],
+      "stems": [
+        "nhs"
+      ],
+      "terms": [
+        "nhs"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "nhs",
+        "trust"
+      ],
+      "terms": [
+        "nhs trust",
+        "nhs trusts"
+      ]
+    },
+    {
+      "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "nightingal",
+        "nurs"
+      ],
+      "terms": [
+        "nightingale nurse"
+      ]
+    },
+    {
+      "lineages": [
         "environmental_protection"
       ],
       "stems": [
@@ -9080,6 +10503,67 @@
     },
     {
       "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "nurs",
+        "order"
+      ],
+      "terms": [
+        "nursing order"
+      ]
+    },
+    {
+      "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "nurs",
+        "registr"
+      ],
+      "terms": [
+        "nurse registration"
+      ]
+    },
+    {
+      "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "nurs",
+        "sister"
+      ],
+      "terms": [
+        "nursing sisters"
+      ]
+    },
+    {
+      "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "nurs",
+        "train"
+      ],
+      "terms": [
+        "nurse training"
+      ]
+    },
+    {
+      "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "nurs",
+        "train",
+        "school"
+      ],
+      "terms": [
+        "nurse training school"
+      ]
+    },
+    {
+      "lineages": [
         "nutrition"
       ],
       "stems": [
@@ -9092,6 +10576,42 @@
     },
     {
       "lineages": [
+        "pornography"
+      ],
+      "stems": [
+        "obscen",
+        "law"
+      ],
+      "terms": [
+        "obscenity law"
+      ]
+    },
+    {
+      "lineages": [
+        "pornography"
+      ],
+      "stems": [
+        "obscen",
+        "libel"
+      ],
+      "terms": [
+        "obscene libel"
+      ]
+    },
+    {
+      "lineages": [
+        "pornography"
+      ],
+      "stems": [
+        "obscen",
+        "public"
+      ],
+      "terms": [
+        "obscene publications"
+      ]
+    },
+    {
+      "lineages": [
         "occupational_safety"
       ],
       "stems": [
@@ -9100,6 +10620,18 @@
       ],
       "terms": [
         "occupational safety"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "offend",
+        "rehabilit"
+      ],
+      "terms": [
+        "offender rehabilitation"
       ]
     },
     {
@@ -9355,6 +10887,18 @@
     },
     {
       "lineages": [
+        "labour_rights"
+      ],
+      "stems": [
+        "paid",
+        "leav"
+      ],
+      "terms": [
+        "paid leave"
+      ]
+    },
+    {
+      "lineages": [
         "historical_method"
       ],
       "stems": [
@@ -9493,6 +11037,32 @@
     },
     {
       "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "path",
+        "to",
+        "citizenship"
+      ],
+      "terms": [
+        "path to citizenship"
+      ]
+    },
+    {
+      "lineages": [
+        "migration_control"
+      ],
+      "stems": [
+        "pathway",
+        "to",
+        "citizenship"
+      ],
+      "terms": [
+        "pathway to citizenship"
+      ]
+    },
+    {
+      "lineages": [
         "scientific_disciplines"
       ],
       "stems": [
@@ -9502,6 +11072,18 @@
       "terms": [
         "peer review",
         "peer-reviewed"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "penitentiari"
+      ],
+      "terms": [
+        "penitentiaries",
+        "penitentiary"
       ]
     },
     {
@@ -9539,6 +11121,18 @@
       ],
       "terms": [
         "people experiencing homelessness"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "perform",
+        "tabl"
+      ],
+      "terms": [
+        "performance tables"
       ]
     },
     {
@@ -9602,6 +11196,18 @@
     },
     {
       "lineages": [
+        "privacy"
+      ],
+      "stems": [
+        "person",
+        "privaci"
+      ],
+      "terms": [
+        "personal privacy"
+      ]
+    },
+    {
+      "lineages": [
         "productivity"
       ],
       "stems": [
@@ -9641,10 +11247,13 @@
         "stress"
       ],
       "stems": [
-        "perturb"
+        "perturb",
+        "of",
+        "the",
+        "mind"
       ],
       "terms": [
-        "perturbation"
+        "perturbation of the mind"
       ]
     },
     {
@@ -9959,6 +11568,17 @@
     },
     {
       "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "polysomnographi"
+      ],
+      "terms": [
+        "polysomnography"
+      ]
+    },
+    {
+      "lineages": [
         "welfare_state"
       ],
       "stems": [
@@ -9979,6 +11599,40 @@
       ],
       "terms": [
         "poor rate"
+      ]
+    },
+    {
+      "lineages": [
+        "populism"
+      ],
+      "stems": [
+        "populist"
+      ],
+      "terms": [
+        "populist",
+        "populists"
+      ]
+    },
+    {
+      "lineages": [
+        "pornography"
+      ],
+      "stems": [
+        "pornograph"
+      ],
+      "terms": [
+        "pornographic"
+      ]
+    },
+    {
+      "lineages": [
+        "pornography"
+      ],
+      "stems": [
+        "pornographi"
+      ],
+      "terms": [
+        "pornography"
       ]
     },
     {
@@ -10092,14 +11746,16 @@
     },
     {
       "lineages": [
-        "cognitive_therapy"
+        "cognitive_therapy",
+        "genetics"
       ],
       "stems": [
         "predict",
         "test"
       ],
       "terms": [
-        "prediction testing"
+        "prediction testing",
+        "predictive testing"
       ]
     },
     {
@@ -10273,6 +11929,18 @@
     },
     {
       "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "prison",
+        "rehabilit"
+      ],
+      "terms": [
+        "prison rehabilitation"
+      ]
+    },
+    {
+      "lineages": [
         "privacy"
       ],
       "stems": [
@@ -10403,6 +12071,19 @@
       ],
       "terms": [
         "proletariat"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "prolong",
+        "of",
+        "life"
+      ],
+      "terms": [
+        "prolongation of life"
       ]
     },
     {
@@ -10699,6 +12380,18 @@
     },
     {
       "lineages": [
+        "wellness"
+      ],
+      "stems": [
+        "quantifi",
+        "self"
+      ],
+      "terms": [
+        "quantified self"
+      ]
+    },
+    {
+      "lineages": [
         "price_and_value"
       ],
       "stems": [
@@ -10708,6 +12401,17 @@
       ],
       "terms": [
         "quantity and vent"
+      ]
+    },
+    {
+      "lineages": [
+        "infection_control"
+      ],
+      "stems": [
+        "quarantin"
+      ],
+      "terms": [
+        "quarantine"
       ]
     },
     {
@@ -10783,6 +12487,32 @@
     },
     {
       "lineages": [
+        "broadcasting"
+      ],
+      "stems": [
+        "radio",
+        "broadcast"
+      ],
+      "terms": [
+        "radio broadcast",
+        "radio broadcasting"
+      ]
+    },
+    {
+      "lineages": [
+        "broadcasting"
+      ],
+      "stems": [
+        "radio",
+        "station"
+      ],
+      "terms": [
+        "radio station",
+        "radio stations"
+      ]
+    },
+    {
+      "lineages": [
         "infrastructure"
       ],
       "stems": [
@@ -10842,6 +12572,44 @@
       ],
       "terms": [
         "ranked-choice voting"
+      ]
+    },
+    {
+      "lineages": [
+        "wages"
+      ],
+      "stems": [
+        "real",
+        "earn"
+      ],
+      "terms": [
+        "real earnings"
+      ]
+    },
+    {
+      "lineages": [
+        "wages"
+      ],
+      "stems": [
+        "real",
+        "term",
+        "pay"
+      ],
+      "terms": [
+        "real-terms pay"
+      ]
+    },
+    {
+      "lineages": [
+        "wages"
+      ],
+      "stems": [
+        "real",
+        "wage"
+      ],
+      "terms": [
+        "real wage",
+        "real wages"
       ]
     },
     {
@@ -10981,6 +12749,33 @@
     },
     {
       "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "regimen",
+        "of",
+        "old",
+        "age"
+      ],
+      "terms": [
+        "regimen of old age"
+      ]
+    },
+    {
+      "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "regist",
+        "nurs"
+      ],
+      "terms": [
+        "registered nurse",
+        "registered nurses"
+      ]
+    },
+    {
+      "lineages": [
         "electoral_machinery"
       ],
       "stems": [
@@ -11064,6 +12859,18 @@
       ],
       "terms": [
         "religiously unaffiliated"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "rem",
+        "sleep"
+      ],
+      "terms": [
+        "rem sleep"
       ]
     },
     {
@@ -11249,6 +13056,31 @@
     },
     {
       "lineages": [
+        "social_care"
+      ],
+      "stems": [
+        "residenti",
+        "care"
+      ],
+      "terms": [
+        "residential care"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "residenti",
+        "solar",
+        "panel"
+      ],
+      "terms": [
+        "residential solar panels"
+      ]
+    },
+    {
+      "lineages": [
         "stress"
       ],
       "stems": [
@@ -11316,6 +13148,20 @@
       ],
       "terms": [
         "restorative justice"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "retard",
+        "of",
+        "old",
+        "age"
+      ],
+      "terms": [
+        "retardation of old age"
       ]
     },
     {
@@ -11497,6 +13343,19 @@
     },
     {
       "lineages": [
+        "populism"
+      ],
+      "stems": [
+        "right",
+        "wing",
+        "popul"
+      ],
+      "terms": [
+        "right-wing populism"
+      ]
+    },
+    {
+      "lineages": [
         "algorithmic_decisions"
       ],
       "stems": [
@@ -11579,6 +13438,18 @@
       ],
       "terms": [
         "romanus pontifex"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "rooftop",
+        "solar"
+      ],
+      "terms": [
+        "rooftop solar"
       ]
     },
     {
@@ -11706,6 +13577,18 @@
     },
     {
       "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "school",
+        "certif"
+      ],
+      "terms": [
+        "school certificate"
+      ]
+    },
+    {
+      "lineages": [
         "accessibility_and_inclusion"
       ],
       "stems": [
@@ -11716,6 +13599,32 @@
       ],
       "terms": [
         "school for the blind"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "school",
+        "leagu",
+        "tabl"
+      ],
+      "terms": [
+        "school league tables"
+      ]
+    },
+    {
+      "lineages": [
+        "public_education"
+      ],
+      "stems": [
+        "school",
+        "leav",
+        "examin"
+      ],
+      "terms": [
+        "school-leaving examination"
       ]
     },
     {
@@ -11793,6 +13702,18 @@
     },
     {
       "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "scientif",
+        "realism"
+      ],
+      "terms": [
+        "scientific realism"
+      ]
+    },
+    {
+      "lineages": [
         "science_fiction"
       ],
       "stems": [
@@ -11843,6 +13764,9 @@
     {
       "lineages": [
         "telephone"
+      ],
+      "spellings": [
+        "scrolling"
       ],
       "stems": [
         "scroll"
@@ -11931,6 +13855,30 @@
     },
     {
       "lineages": [
+        "wellness"
+      ],
+      "stems": [
+        "sedentari",
+        "behavior"
+      ],
+      "terms": [
+        "sedentary behavior"
+      ]
+    },
+    {
+      "lineages": [
+        "wellness"
+      ],
+      "stems": [
+        "sedentari",
+        "behaviour"
+      ],
+      "terms": [
+        "sedentary behaviour"
+      ]
+    },
+    {
+      "lineages": [
         "agricultural_science"
       ],
       "stems": [
@@ -12014,6 +13962,29 @@
     },
     {
       "lineages": [
+        "mental_disorder"
+      ],
+      "stems": [
+        "senil",
+        "dementia"
+      ],
+      "terms": [
+        "senile dementia"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "senolyt"
+      ],
+      "terms": [
+        "senolytics"
+      ]
+    },
+    {
+      "lineages": [
         "privacy"
       ],
       "stems": [
@@ -12035,6 +14006,18 @@
       ],
       "terms": [
         "sensor network"
+      ]
+    },
+    {
+      "lineages": [
+        "criminal_justice"
+      ],
+      "stems": [
+        "sentenc",
+        "guidelin"
+      ],
+      "terms": [
+        "sentencing guidelines"
       ]
     },
     {
@@ -12129,6 +14112,18 @@
       ],
       "stems": [
         "share",
+        "option"
+      ],
+      "terms": [
+        "share options"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "share",
         "portfolio"
       ],
       "terms": [
@@ -12156,18 +14151,6 @@
       ],
       "terms": [
         "sickness insurance"
-      ]
-    },
-    {
-      "lineages": [
-        "drugs_for_the_mind"
-      ],
-      "stems": [
-        "side",
-        "effect"
-      ],
-      "terms": [
-        "side effects"
       ]
     },
     {
@@ -12219,6 +14202,79 @@
       ],
       "terms": [
         "slavery abolition act"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "sleep",
+        "clinic"
+      ],
+      "terms": [
+        "sleep clinic"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "sleep",
+        "cycl"
+      ],
+      "terms": [
+        "sleep cycle",
+        "sleep cycles"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "sleep",
+        "disord"
+      ],
+      "terms": [
+        "sleep disorders"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "sleep",
+        "hygien"
+      ],
+      "terms": [
+        "sleep hygiene"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "sleep",
+        "medicin"
+      ],
+      "terms": [
+        "sleep medicine"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "sleep",
+        "stage"
+      ],
+      "terms": [
+        "sleep stages"
       ]
     },
     {
@@ -12313,6 +14369,18 @@
       ],
       "terms": [
         "snris"
+      ]
+    },
+    {
+      "lineages": [
+        "slowing_ageing"
+      ],
+      "stems": [
+        "sober",
+        "life"
+      ],
+      "terms": [
+        "sober life"
       ]
     },
     {
@@ -12440,6 +14508,18 @@
     },
     {
       "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "socialist"
+      ],
+      "terms": [
+        "socialist",
+        "socialists"
+      ]
+    },
+    {
+      "lineages": [
         "computing"
       ],
       "stems": [
@@ -12447,6 +14527,32 @@
       ],
       "terms": [
         "software"
+      ]
+    },
+    {
+      "lineages": [
+        "energy_supply"
+      ],
+      "stems": [
+        "solar",
+        "panel"
+      ],
+      "terms": [
+        "solar panel",
+        "solar panels"
+      ]
+    },
+    {
+      "lineages": [
+        "judaism"
+      ],
+      "stems": [
+        "son",
+        "of",
+        "david"
+      ],
+      "terms": [
+        "son of david"
       ]
     },
     {
@@ -12482,6 +14588,30 @@
       ],
       "terms": [
         "sovereign state"
+      ]
+    },
+    {
+      "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "soviet",
+        "state"
+      ],
+      "terms": [
+        "soviet state"
+      ]
+    },
+    {
+      "lineages": [
+        "socialism_and_communism"
+      ],
+      "stems": [
+        "soviet",
+        "union"
+      ],
+      "terms": [
+        "soviet union"
       ]
     },
     {
@@ -12598,6 +14728,18 @@
       ],
       "terms": [
         "standard of taste"
+      ]
+    },
+    {
+      "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "state",
+        "registr"
+      ],
+      "terms": [
+        "state registration"
       ]
     },
     {
@@ -12735,6 +14877,19 @@
       ],
       "stems": [
         "stock",
+        "option"
+      ],
+      "terms": [
+        "stock option",
+        "stock options"
+      ]
+    },
+    {
+      "lineages": [
+        "trading_shares"
+      ],
+      "stems": [
+        "stock",
         "portfolio"
       ],
       "terms": [
@@ -12827,6 +14982,19 @@
     },
     {
       "lineages": [
+        "university"
+      ],
+      "stems": [
+        "student",
+        "loan"
+      ],
+      "terms": [
+        "student loan",
+        "student loans"
+      ]
+    },
+    {
+      "lineages": [
         "submarines"
       ],
       "stems": [
@@ -12857,6 +15025,18 @@
       ],
       "terms": [
         "submersible"
+      ]
+    },
+    {
+      "lineages": [
+        "public_cultural_institutions"
+      ],
+      "stems": [
+        "subscript",
+        "librari"
+      ],
+      "terms": [
+        "subscription library"
       ]
     },
     {
@@ -13316,6 +15496,65 @@
     },
     {
       "lineages": [
+        "broadcasting"
+      ],
+      "stems": [
+        "televis"
+      ],
+      "terms": [
+        "television"
+      ]
+    },
+    {
+      "lineages": [
+        "broadcasting"
+      ],
+      "stems": [
+        "televis",
+        "broadcast"
+      ],
+      "terms": [
+        "television broadcasting"
+      ]
+    },
+    {
+      "lineages": [
+        "broadcasting"
+      ],
+      "stems": [
+        "televis",
+        "servic"
+      ],
+      "terms": [
+        "television service"
+      ]
+    },
+    {
+      "lineages": [
+        "broadcasting"
+      ],
+      "stems": [
+        "televis",
+        "set"
+      ],
+      "terms": [
+        "television set"
+      ]
+    },
+    {
+      "lineages": [
+        "broadcasting"
+      ],
+      "stems": [
+        "televis",
+        "view"
+      ],
+      "terms": [
+        "television viewing"
+      ]
+    },
+    {
+      "lineages": [
         "colonialism"
       ],
       "stems": [
@@ -13366,6 +15605,18 @@
     },
     {
       "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "theoret",
+        "entiti"
+      ],
+      "terms": [
+        "theoretical entities"
+      ]
+    },
+    {
+      "lineages": [
         "cognitive_therapy"
       ],
       "stems": [
@@ -13396,6 +15647,18 @@
       ],
       "terms": [
         "thinking machine"
+      ]
+    },
+    {
+      "lineages": [
+        "judaism"
+      ],
+      "stems": [
+        "thirteen",
+        "principl"
+      ],
+      "terms": [
+        "thirteen principles"
       ]
     },
     {
@@ -13457,6 +15720,17 @@
       ],
       "terms": [
         "toleration act"
+      ]
+    },
+    {
+      "lineages": [
+        "judaism"
+      ],
+      "stems": [
+        "torah"
+      ],
+      "terms": [
+        "torah"
       ]
     },
     {
@@ -13530,6 +15804,33 @@
       ],
       "terms": [
         "training data"
+      ]
+    },
+    {
+      "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "train",
+        "nurs"
+      ],
+      "terms": [
+        "trained nurse",
+        "trained nurses"
+      ]
+    },
+    {
+      "lineages": [
+        "nursing"
+      ],
+      "stems": [
+        "train",
+        "school",
+        "for",
+        "nurs"
+      ],
+      "terms": [
+        "training school for nurses"
       ]
     },
     {
@@ -13642,6 +15943,32 @@
     },
     {
       "lineages": [
+        "broadcasting"
+      ],
+      "spellings": [
+        "TV"
+      ],
+      "stems": [
+        "tv"
+      ],
+      "terms": [
+        "tv"
+      ]
+    },
+    {
+      "lineages": [
+        "broadcasting"
+      ],
+      "stems": [
+        "tv",
+        "view"
+      ],
+      "terms": [
+        "tv viewing"
+      ]
+    },
+    {
+      "lineages": [
         "internet"
       ],
       "stems": [
@@ -13686,6 +16013,18 @@
       ],
       "terms": [
         "un charter"
+      ]
+    },
+    {
+      "lineages": [
+        "cognitive_bias"
+      ],
+      "stems": [
+        "unconsci",
+        "bias"
+      ],
+      "terms": [
+        "unconscious bias"
       ]
     },
     {
@@ -13892,6 +16231,18 @@
     },
     {
       "lineages": [
+        "unobservables"
+      ],
+      "stems": [
+        "unobserv",
+        "entiti"
+      ],
+      "terms": [
+        "unobservable entities"
+      ]
+    },
+    {
+      "lineages": [
         "social_care"
       ],
       "stems": [
@@ -13971,6 +16322,17 @@
       ],
       "terms": [
         "vacuum domicilium"
+      ]
+    },
+    {
+      "lineages": [
+        "health_care_systems"
+      ],
+      "stems": [
+        "valetudinarium"
+      ],
+      "terms": [
+        "valetudinarium"
       ]
     },
     {
@@ -14181,6 +16543,18 @@
     },
     {
       "lineages": [
+        "wages"
+      ],
+      "stems": [
+        "wage",
+        "index"
+      ],
+      "terms": [
+        "wage index"
+      ]
+    },
+    {
+      "lineages": [
         "employee_benefits"
       ],
       "stems": [
@@ -14351,6 +16725,19 @@
     },
     {
       "lineages": [
+        "wellness"
+      ],
+      "stems": [
+        "wearabl",
+        "tracker"
+      ],
+      "terms": [
+        "wearable tracker",
+        "wearable trackers"
+      ]
+    },
+    {
+      "lineages": [
         "internet"
       ],
       "stems": [
@@ -14459,6 +16846,17 @@
     },
     {
       "lineages": [
+        "broadcasting"
+      ],
+      "stems": [
+        "wireless"
+      ],
+      "terms": [
+        "wireless"
+      ]
+    },
+    {
+      "lineages": [
         "electronic_surveillance"
       ],
       "stems": [
@@ -14467,6 +16865,18 @@
       "terms": [
         "wiretap",
         "wiretapping"
+      ]
+    },
+    {
+      "lineages": [
+        "sleep_and_dreams"
+      ],
+      "stems": [
+        "wish",
+        "fulfil"
+      ],
+      "terms": [
+        "wish-fulfilment"
       ]
     },
     {
@@ -14558,6 +16968,31 @@
     },
     {
       "lineages": [
+        "prejudice_and_discrimination"
+      ],
+      "stems": [
+        "workplac",
+        "divers"
+      ],
+      "terms": [
+        "workplace diversity"
+      ]
+    },
+    {
+      "lineages": [
+        "retirement"
+      ],
+      "stems": [
+        "workplac",
+        "pension"
+      ],
+      "terms": [
+        "workplace pension",
+        "workplace pensions"
+      ]
+    },
+    {
+      "lineages": [
         "occupational_safety"
       ],
       "stems": [
@@ -14613,11 +17048,18 @@
     "abortion rights",
     "absolute risk",
     "académie française",
+    "acas",
     "accademia della crusca",
+    "accidents of old age",
     "accommodation providers",
     "act of attention",
     "active travel",
+    "activity tracker",
     "actuarial",
+    "adult content",
+    "adult entertainment",
+    "adult film",
+    "adult films",
     "aerarium militare",
     "aerial photograph",
     "aerial photography",
@@ -14626,9 +17068,11 @@
     "aesthetic judgement",
     "aesthetic judgment",
     "aesthetics",
+    "affordable housing",
     "agnostic",
     "agnosticism",
     "agnostics",
+    "agrarian populism",
     "agricultural improvement",
     "agroforestry",
     "ai",
@@ -14638,12 +17082,20 @@
     "algorithmic bias",
     "algorithmic feed",
     "alkali act",
+    "alzheimer's",
+    "alzheimer's disease",
     "ambulance",
     "an invisible hand",
     "analytical engine",
     "anchoring bias",
     "anchoring effect",
+    "annual inflation",
+    "anointed one",
     "anthropogenic climate change",
+    "anti-ageing",
+    "anti-ageing medicine",
+    "anti-aging",
+    "anti-aging medicine",
     "anti-discrimination",
     "anti-discrimination law",
     "anti-semitic",
@@ -14652,6 +17104,8 @@
     "antidepressant",
     "antisemitic",
     "antisemitism",
+    "antisepsis",
+    "antiseptic",
     "antislavery society",
     "anxiety attack",
     "anxiety disorder",
@@ -14664,12 +17118,14 @@
     "archaeology",
     "arithmetical machine",
     "arms control",
+    "art of prolonging life",
     "artes mechanicae",
     "artificial intelligence",
     "artificial light at night",
     "artificial manure",
     "arts council",
     "aryan race",
+    "asepsis",
     "assent to impressions",
     "association of ideas",
     "attention economy",
@@ -14693,6 +17149,8 @@
     "autonomous work groups",
     "autoplay",
     "availability heuristic",
+    "average earnings",
+    "average-earnings growth",
     "baconian method",
     "balance of nature",
     "balance of trade",
@@ -14718,13 +17176,17 @@
     "biodiversity",
     "birth control",
     "birth control clinic",
+    "blockchain",
+    "bolshevism",
     "border control",
     "brahmins",
     "broadband",
+    "broadcast television",
     "broadcasting",
     "brownfield",
     "brownfield land",
     "buddha",
+    "buddhas",
     "buddhism",
     "buddhist",
     "buddhists",
@@ -14734,6 +17196,8 @@
     "caffeine",
     "calculating machine",
     "calculus of probabilities",
+    "caloric restriction",
+    "calorie restriction",
     "calvinist",
     "campaign finance",
     "canal du midi",
@@ -14746,6 +17210,8 @@
     "carbon offset",
     "carbon offsets",
     "carbon pricing",
+    "care home",
+    "care homes",
     "care work",
     "career counseling",
     "career counselling",
@@ -14790,6 +17256,7 @@
     "climate resilience",
     "climate risk",
     "climate-resilient",
+    "cloud storage",
     "coffee",
     "coffeehouse",
     "cognitive behavioral therapy",
@@ -14803,9 +17270,15 @@
     "collegium",
     "combinatorial art",
     "commenda",
+    "communism",
+    "communist",
+    "communist manifesto",
+    "communists",
     "community-based tourism",
+    "commute to work",
     "commuter",
     "commuters",
+    "commuting to work",
     "competition policy",
     "competitive examination",
     "compulsory schooling",
@@ -14820,6 +17293,9 @@
     "conservation of energy",
     "constant conjunction",
     "constitutional court",
+    "constitutional rights",
+    "consumer price index",
+    "consumer prices index",
     "content moderation",
     "content moderator",
     "continuing professional development",
@@ -14829,7 +17305,13 @@
     "coping strategies",
     "corn dole",
     "corporate social responsibility",
+    "corpuscles",
+    "corpuscular philosophy",
+    "corpuscularian",
+    "corpuscularianism",
     "counter-reformation",
+    "cpi",
+    "cpi inflation",
     "craft guild",
     "craft guilds",
     "creche",
@@ -14848,6 +17330,7 @@
     "cultural property",
     "currency inflation",
     "cyber attack",
+    "cyber disruption",
     "cyber operations",
     "cyber security",
     "cyberattack",
@@ -14858,6 +17341,7 @@
     "cycle lane",
     "cyclist",
     "cyclists",
+    "daily commute",
     "data minimisation",
     "data minimization",
     "data protection",
@@ -14876,11 +17360,14 @@
     "deficiency disease",
     "defined contribution",
     "deflation",
+    "degree apprenticeship",
+    "degree apprenticeships",
     "deliberative democracy",
     "demand curve",
     "denarius",
     "desegregation",
     "dietary guidelines",
+    "dietary restriction",
     "digital access",
     "digital divide",
     "digital exclusion",
@@ -14888,8 +17375,10 @@
     "digital inclusion",
     "digital literacy",
     "digital platform",
+    "digital privacy",
     "digital skills",
     "digital spaces",
+    "digital surveillance",
     "digital tools",
     "digitisation",
     "digitization",
@@ -14901,11 +17390,16 @@
     "disability rights",
     "disaster risk reduction",
     "discrimination law",
+    "distributed ledger",
     "diverse interview panels",
+    "diverse workforce",
+    "diversity and inclusion",
     "dividend",
     "dna",
     "double helix",
     "downward mobility",
+    "dream analysis",
+    "dream-work",
     "driver's license",
     "driving licence",
     "drought planning",
@@ -14917,6 +17411,12 @@
     "dustbin",
     "e-mail",
     "early childhood education",
+    "early conciliation",
+    "early warning system",
+    "early warning systems",
+    "earnings survey",
+    "echo chamber",
+    "echo chambers",
     "eco-label",
     "ecological",
     "ecological resilience",
@@ -14930,6 +17430,11 @@
     "election spending limits",
     "electoral register",
     "electoral roll",
+    "electric car",
+    "electric cars",
+    "electric fluid",
+    "electric vehicle",
+    "electric vehicles",
     "electric-vehicle charging",
     "electricity supply",
     "elementary education act",
@@ -14939,6 +17444,7 @@
     "emergency fund",
     "emergency management",
     "emergency number",
+    "emergency savings",
     "emergency services",
     "emerging technology",
     "emotion regulation",
@@ -14946,6 +17452,9 @@
     "empirical psychology",
     "employee benefits",
     "employer match",
+    "employer pension contributions",
+    "employment tribunal",
+    "employment tribunals",
     "endangered language",
     "endocrine",
     "endocrinology",
@@ -14962,6 +17471,9 @@
     "environmentalism",
     "equal employment opportunity",
     "equal rights amendment",
+    "equity options",
+    "erotic art",
+    "erotica",
     "esg",
     "essential medicines",
     "estates of the realm",
@@ -14986,9 +17498,11 @@
     "fertility care",
     "fertility treatment",
     "file format",
+    "filter bubble",
     "financial planner",
     "financial planning",
     "fire brigade",
+    "fitness tracker",
     "flexible work",
     "flexible working",
     "flexitime",
@@ -15017,6 +17531,7 @@
     "friendly visitors",
     "fringe benefits",
     "fuggerei",
+    "gad",
     "gaelic league",
     "gay liberation",
     "gay rights",
@@ -15030,10 +17545,13 @@
     "gender roles",
     "gender studies",
     "gene",
+    "generalised anxiety disorder",
+    "generalized anxiety disorder",
     "generative ai",
     "genes",
     "genetics",
     "geneva convention",
+    "gerocomia",
     "gig economy",
     "gig work",
     "global warming",
@@ -15052,10 +17570,13 @@
     "habitat loss",
     "hacker",
     "hackers",
+    "hand washing",
+    "handwashing",
     "hard disk",
     "harm reduction",
     "harm-reduction",
     "hazard map",
+    "health coverage",
     "health system",
     "health warnings",
     "healthcare",
@@ -15081,6 +17602,9 @@
     "homosexuality",
     "hormone",
     "hormones",
+    "hospital sisters",
+    "hospital statistics",
+    "hospital-acquired infection",
     "hospitality industry",
     "hospitality sector",
     "hotel",
@@ -15116,6 +17640,7 @@
     "immigration systems",
     "impaired driving",
     "imperfect competition",
+    "implicit bias",
     "in vitro fertilisation",
     "in vitro fertilization",
     "inbox",
@@ -15124,7 +17649,11 @@
     "independent living",
     "independent regulator",
     "indigenous rights",
+    "industrial tribunal",
     "inebriety",
+    "infection control",
+    "infection control nurse",
+    "infection prevention",
     "infirmary",
     "inflation of the currency",
     "inflation rate",
@@ -15155,7 +17684,10 @@
     "interpretation services",
     "interreligious",
     "intersectionality",
+    "investment fund",
+    "investment funds",
     "investment portfolio",
+    "investment trust",
     "investor",
     "islam",
     "islamic",
@@ -15173,6 +17705,7 @@
     "joint-stock company",
     "journeyman",
     "journeymen",
+    "judaism",
     "judicial review",
     "just price",
     "just war",
@@ -15197,7 +17730,10 @@
     "large language model",
     "laudanum",
     "law of nations",
+    "lazaretto",
+    "league tables",
     "least restrictive",
+    "left-wing populism",
     "legal pathways",
     "letter concerning toleration",
     "lgbt",
@@ -15207,6 +17743,7 @@
     "life table",
     "lifeline rates",
     "lifelong learning",
+    "lifespan extension",
     "light pollution",
     "limited company",
     "limited english proficiency",
@@ -15215,6 +17752,7 @@
     "llm",
     "llms",
     "locatio conductio",
+    "longevity medicine",
     "loss and damage",
     "luddite",
     "lullian art",
@@ -15223,6 +17761,7 @@
     "lutheran",
     "machine learning",
     "machinery question",
+    "macrobiotics",
     "macroeconomics",
     "madhouse",
     "magna carta",
@@ -15245,6 +17784,7 @@
     "mazalim",
     "meaningful human appeal",
     "means-tested",
+    "mechanical philosophy",
     "media framing",
     "media literacy",
     "medical privacy",
@@ -15259,6 +17799,9 @@
     "merit system",
     "meritocracy",
     "meritocratic",
+    "messiah",
+    "messianic",
+    "messianic hope",
     "meta-analysis",
     "metadata collection",
     "methadone",
@@ -15319,6 +17862,10 @@
     "neurosis",
     "newspaper",
     "newspapers",
+    "nhs",
+    "nhs trust",
+    "nhs trusts",
+    "nightingale nurse",
     "noise pollution",
     "non-binary",
     "non-refoulement",
@@ -15328,8 +17875,17 @@
     "nuclear deterrence",
     "nuclear weapons",
     "number needed to treat",
+    "nurse registration",
+    "nurse training",
+    "nurse training school",
+    "nursing order",
+    "nursing sisters",
     "nutrition benefits",
+    "obscene libel",
+    "obscene publications",
+    "obscenity law",
     "occupational safety",
+    "offender rehabilitation",
     "old-age pension",
     "ombudsman",
     "online",
@@ -15353,6 +17909,7 @@
     "overseers of the poor",
     "overtourism",
     "package tour",
+    "paid leave",
     "palaeography",
     "paleography",
     "panopticon",
@@ -15366,20 +17923,26 @@
     "pascaline",
     "passport",
     "passports",
+    "path to citizenship",
+    "pathway to citizenship",
     "peer review",
     "peer-reviewed",
+    "penitentiaries",
+    "penitentiary",
     "pension fund",
     "pension plan",
     "people experiencing homelessness",
+    "performance tables",
     "permafrost",
     "personal boundaries",
     "personal data",
     "personal finance",
+    "personal privacy",
     "personal productivity",
     "personalized feed",
     "personnel selection",
     "persuasion research",
-    "perturbation",
+    "perturbation of the mind",
     "pharmacy act",
     "philosophical transactions",
     "phone",
@@ -15408,8 +17971,13 @@
     "political refugee",
     "political refugees",
     "polluter pays",
+    "polysomnography",
     "poor law",
     "poor rate",
+    "populist",
+    "populists",
+    "pornographic",
+    "pornography",
     "portable benefits",
     "positive reinforcement",
     "post-traumatic stress disorder",
@@ -15420,6 +17988,7 @@
     "predictable scheduling",
     "prediction testing",
     "predictive model",
+    "predictive testing",
     "pregnancy discrimination",
     "prescription drugs",
     "prescription-only",
@@ -15433,6 +18002,7 @@
     "printed book",
     "printed news",
     "printing press",
+    "prison rehabilitation",
     "prisoner reentry",
     "privacy policy",
     "privacy settings",
@@ -15445,6 +18015,7 @@
     "programmer",
     "programming language",
     "proletariat",
+    "prolongation of life",
     "proportion to the vent",
     "proportional electoral system",
     "proportional electoral systems",
@@ -15474,19 +18045,29 @@
     "punched card",
     "push notification",
     "qirad",
+    "quantified self",
     "quantity and vent",
+    "quarantine",
     "qur'an",
     "race science",
     "races of mankind",
     "racial classification",
     "racial hierarchy",
     "radar",
+    "radio broadcast",
+    "radio broadcasting",
+    "radio station",
+    "radio stations",
     "railway",
     "railways",
     "random sample",
     "randomised controlled trial",
     "randomized controlled trial",
     "ranked-choice voting",
+    "real earnings",
+    "real wage",
+    "real wages",
+    "real-terms pay",
     "reasonable accommodation",
     "recognition of prior learning",
     "recommendation algorithm",
@@ -15501,13 +18082,17 @@
     "refugee status",
     "refugees",
     "refuse collection",
+    "regimen of old age",
     "register of electors",
+    "registered nurse",
+    "registered nurses",
     "registered voters",
     "relative risk",
     "relief of man's estate",
     "religious pluralism",
     "religious toleration",
     "religiously unaffiliated",
+    "rem sleep",
     "remote sensing",
     "remote work",
     "renewable electricity",
@@ -15523,6 +18108,8 @@
     "reproductive healthcare",
     "reproductive rights",
     "research funding",
+    "residential care",
+    "residential solar panels",
     "resilience training",
     "reskilling",
     "respite care",
@@ -15530,6 +18117,7 @@
     "restaurant",
     "restaurants",
     "restorative justice",
+    "retardation of old age",
     "retirement age",
     "retirement saving",
     "retirement savings",
@@ -15543,6 +18131,7 @@
     "right to education",
     "right to explanation",
     "right to privacy",
+    "right-wing populism",
     "rights of man",
     "rights of woman",
     "risk score",
@@ -15554,6 +18143,7 @@
     "robotics",
     "robots",
     "romanus pontifex",
+    "rooftop solar",
     "royal society",
     "safe system",
     "safe working conditions",
@@ -15565,14 +18155,18 @@
     "savings account",
     "savings bank",
     "savings banks",
+    "school certificate",
     "school for the blind",
+    "school league tables",
     "school meals",
+    "school-leaving examination",
     "sci-fi",
     "science fiction",
     "science-fiction",
     "scientia experimentalis",
     "scientific consensus",
     "scientific management",
+    "scientific realism",
     "scientific romance",
     "scientist",
     "scientists",
@@ -15587,6 +18181,8 @@
     "secularists",
     "secularization",
     "sedative",
+    "sedentary behavior",
+    "sedentary behaviour",
     "seed drill",
     "self-acting",
     "self-actualisation",
@@ -15594,8 +18190,11 @@
     "self-determination",
     "self-driving",
     "semaphore",
+    "senile dementia",
+    "senolytics",
     "sensitive health data",
     "sensor network",
+    "sentencing guidelines",
     "separation of church and state",
     "separation of powers",
     "serotonin",
@@ -15603,14 +18202,21 @@
     "settlement house",
     "settler colonialism",
     "sex discrimination",
+    "share options",
     "share portfolio",
     "shareholder",
     "sickness insurance",
-    "side effects",
     "signals intelligence",
     "sin of usury",
     "single transferable vote",
     "slavery abolition act",
+    "sleep clinic",
+    "sleep cycle",
+    "sleep cycles",
+    "sleep disorders",
+    "sleep hygiene",
+    "sleep medicine",
+    "sleep stages",
     "slum clearance",
     "smart growth",
     "smartphone",
@@ -15619,6 +18225,7 @@
     "smoking ban",
     "snri",
     "snris",
+    "sober life",
     "social feed",
     "social history",
     "social housing",
@@ -15629,10 +18236,17 @@
     "social model of disability",
     "social security act",
     "social services",
+    "socialist",
+    "socialists",
     "software",
+    "solar panel",
+    "solar panels",
+    "son of david",
     "sonar",
     "source criticism",
     "sovereign state",
+    "soviet state",
+    "soviet union",
     "spagyric",
     "special educational needs",
     "speculative bubble",
@@ -15643,6 +18257,7 @@
     "ssris",
     "stakeholders",
     "standard of taste",
+    "state registration",
     "state sovereignty",
     "stateless refugees",
     "statistic",
@@ -15655,6 +18270,8 @@
     "stepped reckoner",
     "stock exchange",
     "stock market",
+    "stock option",
+    "stock options",
     "stock portfolio",
     "stocking frame",
     "stoic therapy",
@@ -15665,9 +18282,12 @@
     "structured hiring",
     "structured interview",
     "structured interviews",
+    "student loan",
+    "student loans",
     "submarine",
     "submarine boat",
     "submersible",
+    "subscription library",
     "substance use disorder",
     "substance-use treatment",
     "suffragist",
@@ -15709,18 +18329,26 @@
     "telemedicine",
     "telephone",
     "telescope",
+    "television",
+    "television broadcasting",
+    "television service",
+    "television set",
+    "television viewing",
     "terra nullius",
     "test-tube baby",
     "text message",
     "the invisible hand",
+    "theoretical entities",
     "therapist",
     "theriac",
     "thinking machine",
+    "thirteen principles",
     "three-age system",
     "three-field system",
     "tobacco",
     "tobacco control",
     "toleration act",
+    "torah",
     "tourism",
     "tourist",
     "tourists",
@@ -15729,7 +18357,10 @@
     "tradition bearers",
     "tradition-bearers",
     "traffic calming",
+    "trained nurse",
+    "trained nurses",
     "training data",
+    "training school for nurses",
     "tranquilizer",
     "tranquilizers",
     "tranquilliser",
@@ -15742,10 +18373,13 @@
     "treatment plants",
     "turing test",
     "turnpike",
+    "tv",
+    "tv viewing",
     "two-sided market",
     "uchaux",
     "ultra-processed",
     "un charter",
+    "unconscious bias",
     "uncrewed underwater vehicle",
     "underwater drone",
     "underwriter",
@@ -15764,6 +18398,7 @@
     "university",
     "unmanned aerial vehicle",
     "unmanned vehicle",
+    "unobservable entities",
     "unpaid care",
     "unpaid caregivers",
     "unpaid carers",
@@ -15771,6 +18406,7 @@
     "upward mobility",
     "utility bills",
     "vacuum domicilium",
+    "valetudinarium",
     "valium",
     "variable reward",
     "velocipede",
@@ -15791,6 +18427,7 @@
     "voter registration",
     "votes for women",
     "voyage to the moon",
+    "wage index",
     "wage insurance",
     "walkability",
     "walkable",
@@ -15806,6 +18443,8 @@
     "water-saving",
     "water-wise",
     "watershed management",
+    "wearable tracker",
+    "wearable trackers",
     "website",
     "welfare state",
     "wellness",
@@ -15816,14 +18455,19 @@
     "whitehead torpedo",
     "wifi",
     "wildlife translocation",
+    "wireless",
     "wiretap",
     "wiretapping",
+    "wish-fulfilment",
     "woman suffrage",
     "women's liberation",
     "women's rights convention",
     "women's suffrage",
     "work visa",
     "work-life balance",
+    "workplace diversity",
+    "workplace pension",
+    "workplace pensions",
     "workplace safety",
     "works sick fund",
     "world wide web",
@@ -15997,12 +18641,20 @@
           ],
           "sense_id": "addiction.disease",
           "terms": [
-            "inebriety",
-            "dipsomania"
+            "inebriety"
           ]
         },
         {
           "bridge_distance": 3,
+          "label": "Dipsomania",
+          "markers": [],
+          "sense_id": "addiction.dipsomania",
+          "terms": [
+            "dipsomania"
+          ]
+        },
+        {
+          "bridge_distance": 4,
           "label": "Substance dependence and maintenance treatment",
           "markers": [
             "a drug given daily keeps the dependent person stable",
@@ -16029,7 +18681,14 @@
       "label": "Addiction",
       "lcc_class": "R",
       "lineage_id": "addiction",
-      "unreached": [],
+      "unreached": [
+        {
+          "label": "Drink as the ruin of rulers",
+          "markers": [],
+          "sense_id": "addiction.ruin_of_rulers",
+          "terms": []
+        }
+      ],
       "wikidata": null
     },
     {
@@ -16066,6 +18725,15 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Poetry as the heart moved by things",
+          "markers": [
+            "a poem is judged by the feeling it carries and its fitness to the moment"
+          ],
+          "sense_id": "aesthetics.heart_moved_by_things",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Taste as an inner sense",
           "markers": [
             "a faculty of taste"
@@ -16076,7 +18744,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Aesthetics as a branch of philosophy",
           "markers": [
             "judgement of beauty as its own philosophy"
@@ -16090,6 +18758,7 @@
         }
       ],
       "breach_markers": [
+        "a poem is judged by the feeling it carries and its fitness to the moment",
         "a faculty of taste",
         "judgement of beauty as its own philosophy"
       ],
@@ -16407,13 +19076,12 @@
         },
         {
           "bridge_distance": 4,
-          "label": "The self-acting factory",
+          "label": "The mechanised factory",
           "markers": [
             "machines, not hands, make the goods"
           ],
           "sense_id": "automation.factory",
           "terms": [
-            "self-acting",
             "factory system",
             "Luddite",
             "machinery question"
@@ -16421,6 +19089,15 @@
         },
         {
           "bridge_distance": 5,
+          "label": "Self-acting machines",
+          "markers": [],
+          "sense_id": "automation.self_acting",
+          "terms": [
+            "self-acting"
+          ]
+        },
+        {
+          "bridge_distance": 6,
           "label": "Automation",
           "markers": [
             "machines run the process; people supervise"
@@ -16435,7 +19112,7 @@
           ]
         },
         {
-          "bridge_distance": 6,
+          "bridge_distance": 7,
           "label": "Autonomous machines",
           "markers": [
             "a machine can choose its own path or target"
@@ -16470,6 +19147,46 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Radio broadcasting",
+          "markers": [],
+          "sense_id": "broadcasting.radio",
+          "terms": [
+            "radio broadcasting",
+            "radio station",
+            "radio stations",
+            "wireless",
+            "radio broadcast"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Television",
+          "markers": [],
+          "sense_id": "broadcasting.television",
+          "terms": [
+            "television set",
+            "TV",
+            "TV viewing",
+            "television broadcasting",
+            "television",
+            "broadcast television",
+            "television service",
+            "television viewing"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Broadcasting: radio and television",
+      "lcc_class": "T",
+      "lineage_id": "broadcasting",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "The Buddha known as an Indian sage",
           "markers": [
             "the Buddha named"
@@ -16481,6 +19198,21 @@
         },
         {
           "bridge_distance": 2,
+          "label": "The Buddha's Law (buppo)",
+          "markers": [
+            "sutras are read and copied for merit, healing and the safety of the realm"
+          ],
+          "sense_id": "buddhism.buppo",
+          "terms": [
+            "Buddhist",
+            "Buddhists",
+            "Buddhism",
+            "Buddha",
+            "Buddhas"
+          ]
+        },
+        {
+          "bridge_distance": 3,
           "label": "Buddhism as a religion",
           "markers": [
             "suffering, craving and release"
@@ -16496,6 +19228,7 @@
       ],
       "breach_markers": [
         "the Buddha named",
+        "sutras are read and copied for merit, healing and the safety of the realm",
         "suffering, craving and release"
       ],
       "label": "Buddhism",
@@ -16651,6 +19384,16 @@
             "upskilling",
             "reskilling"
           ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Degree apprenticeships",
+          "markers": [],
+          "sense_id": "career.degree_apprenticeship",
+          "terms": [
+            "degree apprenticeship",
+            "degree apprenticeships"
+          ]
         }
       ],
       "breach_markers": [
@@ -16699,6 +19442,19 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Children reared by wet nurses (menoto)",
+          "markers": [
+            "a nurse's son is a young lord's closest servant"
+          ],
+          "sense_id": "childcare.menoto",
+          "terms": [
+            "wet nurse",
+            "wet-nurse",
+            "wet nurses"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "The crèche: day care for working mothers' infants",
           "markers": [
             "children are left with paid carers for the working day"
@@ -16714,7 +19470,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Childcare as a public service",
           "markers": [
             "every family is entitled to a childcare place"
@@ -16727,6 +19483,7 @@
         }
       ],
       "breach_markers": [
+        "a nurse's son is a young lord's closest servant",
         "children are left with paid carers for the working day",
         "every family is entitled to a childcare place"
       ],
@@ -16857,7 +19614,11 @@
       "wikidata": null
     },
     {
-      "available_sense": null,
+      "available_sense": {
+        "label": "Wishful belief",
+        "sense_id": "cognitive_bias.wishful_belief",
+        "via": "tradition"
+      },
       "beyond": [
         {
           "bridge_distance": 1,
@@ -16900,6 +19661,16 @@
             "representativeness heuristic",
             "anchoring bias",
             "framing effect"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Implicit bias",
+          "markers": [],
+          "sense_id": "cognitive_bias.implicit_bias",
+          "terms": [
+            "unconscious bias",
+            "implicit bias"
           ]
         }
       ],
@@ -16958,6 +19729,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Settlers sent to frontier stockades",
+          "markers": [],
+          "sense_id": "colonialism.frontier_stockades",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "The right of discovery",
           "markers": [
             "lands of non-Christians may be claimed by those who find them"
@@ -16970,7 +19748,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Settler plantations",
           "markers": [
             "land not cultivated is free to take"
@@ -16982,7 +19760,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Imperialism",
           "markers": [
             "empire is a competition among nations"
@@ -16995,7 +19773,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "Decolonisation and Indigenous rights",
           "markers": [
             "colonialism was a wrong whose effects persist",
@@ -17047,7 +19825,10 @@
           "sense_id": "commuting.commuter",
           "terms": [
             "commuter",
-            "commuters"
+            "commuters",
+            "daily commute",
+            "commuting to work",
+            "commute to work"
           ]
         }
       ],
@@ -17163,6 +19944,13 @@
         },
         {
           "bridge_distance": 2,
+          "label": "The balance of property",
+          "markers": [],
+          "sense_id": "constitutional_government.balance_of_property",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
           "label": "Separation of powers",
           "markers": [
             "liberty needs the three powers kept apart"
@@ -17174,7 +19962,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "The written constitution",
           "markers": [
             "judges can void a law for breaching the constitution"
@@ -17185,7 +19973,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "Courts strike down unconstitutional laws",
           "markers": [
             "courts void statutes that breach the constitution"
@@ -17196,7 +19984,7 @@
           ]
         },
         {
-          "bridge_distance": 5,
+          "bridge_distance": 6,
           "label": "Constitutional courts",
           "markers": [
             "a court exists only to guard the constitution"
@@ -17229,6 +20017,16 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The penitentiary",
+          "markers": [],
+          "sense_id": "criminal_justice.penitentiary",
+          "terms": [
+            "penitentiaries",
+            "penitentiary"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "The professional police",
           "markers": [
             "a paid public force keeps order and catches offenders"
@@ -17242,7 +20040,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "The criminal justice system",
           "markers": [
             "crime is handled by a system whose parts are measured"
@@ -17255,7 +20053,18 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
+          "label": "Sentencing guidelines and rehabilitation",
+          "markers": [],
+          "sense_id": "criminal_justice.sentencing_guidelines",
+          "terms": [
+            "offender rehabilitation",
+            "prison rehabilitation",
+            "sentencing guidelines"
+          ]
+        },
+        {
+          "bridge_distance": 5,
           "label": "Violence prevention and reintegration",
           "markers": [
             "violence spreads like a disease and can be interrupted"
@@ -17374,7 +20183,8 @@
             "cybersecurity",
             "cyber security",
             "cyberwar",
-            "cyber operations"
+            "cyber operations",
+            "cyber disruption"
           ]
         }
       ],
@@ -17548,6 +20358,25 @@
             "digitization",
             "digitisation"
           ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Cloud storage",
+          "markers": [],
+          "sense_id": "digital_data.cloud",
+          "terms": [
+            "cloud storage"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Blockchain",
+          "markers": [],
+          "sense_id": "digital_data.blockchain",
+          "terms": [
+            "blockchain",
+            "distributed ledger"
+          ]
         }
       ],
       "breach_markers": [
@@ -17601,7 +20430,9 @@
           "terms": [
             "emergency management",
             "disaster risk reduction",
-            "hazard map"
+            "hazard map",
+            "early warning system",
+            "early warning systems"
           ]
         }
       ],
@@ -17633,6 +20464,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "A ban on drinking parties",
+          "markers": [],
+          "sense_id": "drug_control.drinking_parties",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Every intoxicant forbidden",
           "markers": [
             "whatever intoxicates is forbidden"
@@ -17641,7 +20479,7 @@
           "terms": []
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Tobacco condemned and taxed",
           "markers": [
             "the state taxes a drug to discourage it"
@@ -17652,7 +20490,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Poisons and opium sold only by pharmacists",
           "markers": [
             "dangerous drugs are sold only by licensed hands"
@@ -17663,7 +20501,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "International control of narcotics",
           "markers": [
             "some drugs are legal only on prescription; the rest are contraband"
@@ -17678,7 +20516,7 @@
           ]
         },
         {
-          "bridge_distance": 5,
+          "bridge_distance": 6,
           "label": "Tobacco control",
           "markers": [
             "cigarette packets carry warnings by law"
@@ -17692,7 +20530,7 @@
           ]
         },
         {
-          "bridge_distance": 6,
+          "bridge_distance": 7,
           "label": "Harm reduction",
           "markers": [
             "the aim is fewer deaths, not fewer users"
@@ -17793,7 +20631,6 @@
             "benzodiazepine",
             "anxiolytic",
             "Valium",
-            "side effects",
             "tranquilliser",
             "tranquillisers",
             "tranquilizer",
@@ -17903,6 +20740,20 @@
         },
         {
           "bridge_distance": 2,
+          "label": "The conclave",
+          "markers": [],
+          "sense_id": "electoral_machinery.conclave",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Poll books",
+          "markers": [],
+          "sense_id": "electoral_machinery.poll_books",
+          "terms": []
+        },
+        {
+          "bridge_distance": 4,
           "label": "Registers of voters",
           "markers": [
             "an official list of electors"
@@ -17917,7 +20768,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 5,
           "label": "Proportional representation",
           "markers": [
             "seats in proportion to votes"
@@ -17932,7 +20783,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 6,
           "label": "The secret ballot",
           "markers": [
             "an official ballot marked in private"
@@ -17944,16 +20795,24 @@
           ]
         },
         {
-          "bridge_distance": 5,
+          "bridge_distance": 7,
           "label": "Limits on election spending",
           "markers": [
             "a legal cap on a candidate's spending"
           ],
           "sense_id": "electoral_machinery.campaign_finance",
           "terms": [
-            "campaign finance",
             "election spending limits",
             "maximum election expenses"
+          ]
+        },
+        {
+          "bridge_distance": 8,
+          "label": "Campaign finance law",
+          "markers": [],
+          "sense_id": "electoral_machinery.campaign_finance_law",
+          "terms": [
+            "campaign finance"
           ]
         }
       ],
@@ -17996,7 +20855,8 @@
           "terms": [
             "mass surveillance",
             "dataveillance",
-            "metadata collection"
+            "metadata collection",
+            "digital surveillance"
           ]
         }
       ],
@@ -18141,6 +21001,13 @@
         },
         {
           "bridge_distance": 2,
+          "label": "Bound service by statute",
+          "markers": [],
+          "sense_id": "employment.bound_service",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
           "label": "Servant or independent contractor",
           "markers": [
             "control of how the work is done marks the employee"
@@ -18149,7 +21016,14 @@
           "terms": []
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
+          "label": "The standard job",
+          "markers": [],
+          "sense_id": "employment.standard_job",
+          "terms": []
+        },
+        {
+          "bridge_distance": 5,
           "label": "Standard and non-standard work",
           "markers": [
             "employment status decides which rights a worker has"
@@ -18311,6 +21185,15 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Electricity as natural philosophy",
+          "markers": [],
+          "sense_id": "energy_supply.electrical_philosophy",
+          "terms": [
+            "electric fluid"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "Energy as a supplied commodity",
           "markers": [
             "energy is bought from suppliers through a network",
@@ -18326,7 +21209,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Power grid",
           "markers": [
             "electricity reaches homes through a nationwide network of linked stations"
@@ -18338,7 +21221,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Clean, efficient and affordable energy",
           "markers": [
             "the cleanest energy is the energy not used"
@@ -18352,7 +21235,11 @@
             "energy-efficient",
             "lifeline rates",
             "bill assistance",
-            "utility bills"
+            "utility bills",
+            "solar panels",
+            "solar panel",
+            "residential solar panels",
+            "rooftop solar"
           ]
         }
       ],
@@ -18522,6 +21409,13 @@
         },
         {
           "bridge_distance": 4,
+          "label": "Sexual selection",
+          "markers": [],
+          "sense_id": "evolution.sexual_selection",
+          "terms": []
+        },
+        {
+          "bridge_distance": 5,
           "label": "The modern synthesis",
           "markers": [
             "evolution as change in gene frequencies"
@@ -18685,6 +21579,13 @@
         },
         {
           "bridge_distance": 2,
+          "label": "Eugenics",
+          "markers": [],
+          "sense_id": "genetics.eugenics",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
           "label": "The gene and the science of genetics",
           "markers": [
             "heredity carried by genes"
@@ -18698,7 +21599,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "DNA as the material of heredity",
           "markers": [
             "the genetic code written in a molecule"
@@ -18708,6 +21609,22 @@
             "DNA",
             "double helix"
           ]
+        },
+        {
+          "bridge_distance": 5,
+          "label": "Predictive genetic testing",
+          "markers": [],
+          "sense_id": "genetics.genetic_testing",
+          "terms": [
+            "predictive testing"
+          ]
+        },
+        {
+          "bridge_distance": 6,
+          "label": "The human genome sequenced",
+          "markers": [],
+          "sense_id": "genetics.human_genome",
+          "terms": []
         }
       ],
       "breach_markers": [
@@ -18744,7 +21661,15 @@
           ],
           "sense_id": "global_warming.anthropogenic",
           "terms": [
-            "global warming",
+            "global warming"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Human-caused climate change, established",
+          "markers": [],
+          "sense_id": "global_warming.climate_change",
+          "terms": [
             "carbon emissions",
             "greenhouse gas emissions",
             "climate risk",
@@ -18772,6 +21697,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The bell and box for complaints",
+          "markers": [],
+          "sense_id": "government_accountability.bell_and_box",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "The court of grievances (mazalim)",
           "markers": [
             "anyone may complain against an official to the ruler's tribunal"
@@ -18782,7 +21714,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Open records and the ombudsman",
           "markers": [
             "the people may see what government does"
@@ -18794,7 +21726,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Transparency and independent oversight",
           "markers": [
             "openness is the default; oversight is independent"
@@ -18900,6 +21832,15 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Military hospitals of the legions",
+          "markers": [],
+          "sense_id": "health_care_systems.legion_hospital",
+          "terms": [
+            "valetudinarium"
+          ]
+        },
+        {
+          "bridge_distance": 2,
           "label": "The hospital",
           "markers": [
             "the sick are cared for in an institution"
@@ -18911,7 +21852,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "The bimaristan: a hospital of physicians",
           "markers": [
             "physicians, not only carers, staff the house"
@@ -18923,7 +21864,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Public health",
           "markers": [
             "health is a matter for government"
@@ -18936,7 +21877,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "Health systems for all",
           "markers": [
             "everyone is entitled to health care"
@@ -18950,7 +21891,11 @@
             "telemedicine",
             "universal access to healthcare",
             "universal health coverage",
-            "healthcare"
+            "healthcare",
+            "NHS",
+            "NHS trust",
+            "NHS trusts",
+            "health coverage"
           ]
         }
       ],
@@ -19085,6 +22030,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Examinations for office",
+          "markers": [],
+          "sense_id": "hiring.office_examinations",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Appointment by competitive examination",
           "markers": [
             "jobs are won by examination, not by connection"
@@ -19096,7 +22048,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Selection by psychological test",
           "markers": [
             "a test score decides who is hired"
@@ -19109,7 +22061,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Fair recruitment",
           "markers": [
             "a hiring test must be shown to fit the job"
@@ -19147,6 +22099,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Court history from records and variant traditions",
+          "markers": [],
+          "sense_id": "historical_method.court_chronicle",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Judging reports by their chain of transmitters",
           "markers": [
             "a report is only as good as the men who carried it"
@@ -19157,7 +22116,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Criticism of documents",
           "markers": [
             "a charter's script and form reveal forgery"
@@ -19170,7 +22129,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Source-critical history and archaeology",
           "markers": [
             "history rests on primary sources and material evidence"
@@ -19184,7 +22143,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "Oral and social history",
           "markers": [
             "ordinary voices are historical evidence"
@@ -19315,6 +22274,15 @@
             "housing insecurity",
             "housing instability"
           ]
+        },
+        {
+          "bridge_distance": 6,
+          "label": "Housing affordability",
+          "markers": [],
+          "sense_id": "housing.affordability",
+          "terms": [
+            "affordable housing"
+          ]
         }
       ],
       "breach_markers": [
@@ -19339,6 +22307,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The court and the outer peoples",
+          "markers": [],
+          "sense_id": "identity.court_and_outer_peoples",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Racial classification",
           "markers": [
             "mankind can be sorted into races by appearance"
@@ -19350,7 +22325,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Scientific racism",
           "markers": [
             "science claims some races are superior"
@@ -19363,7 +22338,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Identity",
           "markers": [
             "who you are is partly which groups you belong to"
@@ -19421,6 +22396,52 @@
       "label": "Identity politics",
       "lcc_class": "H",
       "lineage_id": "identity_politics",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Quarantine against contagion",
+          "markers": [],
+          "sense_id": "infection_control.quarantine",
+          "terms": [
+            "quarantine",
+            "lazaretto"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Antisepsis and washing hands",
+          "markers": [],
+          "sense_id": "infection_control.antisepsis",
+          "terms": [
+            "antisepsis",
+            "asepsis",
+            "hand washing",
+            "antiseptic",
+            "handwashing"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Infection control as a discipline",
+          "markers": [],
+          "sense_id": "infection_control.infection_control",
+          "terms": [
+            "infection control",
+            "hospital-acquired infection",
+            "infection prevention",
+            "infection control nurse"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Infection control",
+      "lcc_class": "R",
+      "lineage_id": "infection_control",
       "unreached": [],
       "wikidata": null
     },
@@ -19736,6 +22757,49 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The Jews and their law",
+          "markers": [],
+          "sense_id": "judaism.jews_and_their_law",
+          "terms": [
+            "Torah",
+            "Judaism"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "The awaited messiah",
+          "markers": [],
+          "sense_id": "judaism.messiah",
+          "terms": [
+            "messiah",
+            "anointed one",
+            "messianic",
+            "messianic hope",
+            "son of David"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Maimonides' principles",
+          "markers": [],
+          "sense_id": "judaism.maimonides",
+          "terms": [
+            "Thirteen Principles"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Judaism",
+      "lcc_class": "B",
+      "lineage_id": "judaism",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
           "label": "Just war in Roman thought",
           "markers": [
             "no war is just unless declared after redress is demanded and refused",
@@ -19849,6 +22913,15 @@
         },
         {
           "bridge_distance": 5,
+          "label": "Paid leave",
+          "markers": [],
+          "sense_id": "labour_rights.paid_leave",
+          "terms": [
+            "paid leave"
+          ]
+        },
+        {
+          "bridge_distance": 6,
           "label": "Employment rights",
           "markers": [
             "a job carries legal protections"
@@ -19859,7 +22932,12 @@
             "statutory employment rights",
             "human resources",
             "whistleblower protection",
-            "parental leave"
+            "parental leave",
+            "employment tribunal",
+            "employment tribunals",
+            "industrial tribunal",
+            "ACAS",
+            "early conciliation"
           ]
         }
       ],
@@ -20128,6 +23206,13 @@
             "AI-generated",
             "deepfake"
           ]
+        },
+        {
+          "bridge_distance": 8,
+          "label": "AI literacy",
+          "markers": [],
+          "sense_id": "machine_intelligence.ai_literacy",
+          "terms": []
         }
       ],
       "breach_markers": [
@@ -20156,6 +23241,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Illness of the mind as spirit possession",
+          "markers": [],
+          "sense_id": "mental_disorder.possession",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Nervous disorders (neuroses)",
           "markers": [
             "mental suffering is a disease of the nerves"
@@ -20167,7 +23259,16 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
+          "label": "Senile dementia",
+          "markers": [],
+          "sense_id": "mental_disorder.senile_dementia",
+          "terms": [
+            "senile dementia"
+          ]
+        },
+        {
+          "bridge_distance": 4,
           "label": "Anxiety neurosis",
           "markers": [
             "anxiety is a separate illness with its own cause"
@@ -20179,7 +23280,17 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 5,
+          "label": "Alzheimer's disease",
+          "markers": [],
+          "sense_id": "mental_disorder.alzheimer",
+          "terms": [
+            "Alzheimer's disease",
+            "Alzheimer's"
+          ]
+        },
+        {
+          "bridge_distance": 6,
           "label": "Anxiety disorder as a diagnosis",
           "markers": [
             "excessive worry for months meets criteria for a diagnosable disorder",
@@ -20191,7 +23302,10 @@
             "mental health professional",
             "mental health condition",
             "post-traumatic stress disorder",
-            "PTSD"
+            "PTSD",
+            "generalized anxiety disorder",
+            "generalised anxiety disorder",
+            "GAD"
           ]
         }
       ],
@@ -20216,6 +23330,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The possessed healed by prayer at home",
+          "markers": [],
+          "sense_id": "mental_health_care.exorcism",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Hospital wards for the insane",
           "markers": [
             "the mad have a ward in the hospital"
@@ -20224,7 +23345,7 @@
           "terms": []
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Hospitals for the insane",
           "markers": [
             "the mad are housed in a place of their own"
@@ -20236,7 +23357,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "The asylum and moral treatment",
           "markers": [
             "the insane can be calmed by humane regime"
@@ -20249,7 +23370,14 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
+          "label": "Mental hygiene",
+          "markers": [],
+          "sense_id": "mental_health_care.mental_hygiene",
+          "terms": []
+        },
+        {
+          "bridge_distance": 6,
           "label": "Mental health services in the community",
           "markers": [
             "patients can be treated without being committed"
@@ -20301,8 +23429,8 @@
     },
     {
       "available_sense": {
-        "label": "Resident foreigners registered and taxed",
-        "sense_id": "migration_control.metics",
+        "label": "Naturalisation",
+        "sense_id": "migration_control.naturalisation",
         "via": "tradition"
       },
       "beyond": [
@@ -20357,6 +23485,16 @@
             "legal pathways",
             "immigration system",
             "immigration systems"
+          ]
+        },
+        {
+          "bridge_distance": 5,
+          "label": "A path to citizenship",
+          "markers": [],
+          "sense_id": "migration_control.path_to_citizenship",
+          "terms": [
+            "pathway to citizenship",
+            "path to citizenship"
           ]
         }
       ],
@@ -20440,7 +23578,11 @@
             "car sharing",
             "car-sharing",
             "rideshare",
-            "ride-hailing"
+            "ride-hailing",
+            "electric car",
+            "electric cars",
+            "electric vehicle",
+            "electric vehicles"
           ]
         }
       ],
@@ -20628,6 +23770,54 @@
       "wikidata": null
     },
     {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Nursing as a religious calling",
+          "markers": [],
+          "sense_id": "nursing.religious_nursing",
+          "terms": [
+            "nursing order",
+            "nursing sisters",
+            "hospital sisters"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Trained nursing",
+          "markers": [],
+          "sense_id": "nursing.trained_nursing",
+          "terms": [
+            "trained nurse",
+            "nurse training school",
+            "nurse training",
+            "training school for nurses",
+            "trained nurses",
+            "Nightingale nurse"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Registered nursing",
+          "markers": [],
+          "sense_id": "nursing.registered_nursing",
+          "terms": [
+            "registered nurse",
+            "state registration",
+            "nurse registration",
+            "registered nurses"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Nursing",
+      "lcc_class": "R",
+      "lineage_id": "nursing",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": {
         "label": "Diet as the ground of health",
         "sense_id": "nutrition.diet",
@@ -20788,6 +23978,88 @@
       "wikidata": null
     },
     {
+      "available_sense": {
+        "label": "The demagogue",
+        "sense_id": "populism.demagogue",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Populist movements",
+          "markers": [],
+          "sense_id": "populism.populist_movement",
+          "terms": [
+            "populists",
+            "agrarian populism",
+            "populist"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Left- and right-wing populism",
+          "markers": [],
+          "sense_id": "populism.left_right_populism",
+          "terms": [
+            "right-wing populism",
+            "left-wing populism"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Populism",
+      "lcc_class": "J",
+      "lineage_id": "populism",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Erotic pictures and manuals",
+          "markers": [],
+          "sense_id": "pornography.erotic_writing",
+          "terms": [
+            "erotica",
+            "erotic art"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Obscene publications suppressed by law",
+          "markers": [],
+          "sense_id": "pornography.obscenity_law",
+          "terms": [
+            "obscene libel",
+            "obscenity law",
+            "obscene publications"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Pornography as a mass medium",
+          "markers": [],
+          "sense_id": "pornography.mass_pornography",
+          "terms": [
+            "adult content",
+            "adult entertainment",
+            "pornography",
+            "adult films",
+            "pornographic",
+            "adult film"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Pornography and obscenity",
+      "lcc_class": "H",
+      "lineage_id": "pornography",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
       "available_sense": null,
       "beyond": [
         {
@@ -20806,6 +24078,20 @@
         },
         {
           "bridge_distance": 2,
+          "label": "The stereotype",
+          "markers": [],
+          "sense_id": "prejudice_and_discrimination.stereotype",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Racism named",
+          "markers": [],
+          "sense_id": "prejudice_and_discrimination.racism",
+          "terms": []
+        },
+        {
+          "bridge_distance": 4,
           "label": "Discrimination outlawed",
           "markers": [
             "unequal treatment of a group made a legal wrong"
@@ -20819,7 +24105,18 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 5,
+          "label": "Workplace diversity",
+          "markers": [],
+          "sense_id": "prejudice_and_discrimination.workplace_diversity",
+          "terms": [
+            "diversity and inclusion",
+            "diverse workforce",
+            "workplace diversity"
+          ]
+        },
+        {
+          "bridge_distance": 6,
           "label": "Hostility to Muslims named",
           "markers": [
             "fear and hostility toward Islam as a social prejudice"
@@ -21037,7 +24334,8 @@
           "sense_id": "privacy.right_to_be_let_alone",
           "terms": [
             "right to privacy",
-            "right to be let alone"
+            "right to be let alone",
+            "personal privacy"
           ]
         },
         {
@@ -21053,7 +24351,8 @@
             "data subject",
             "medical privacy",
             "sensitive health data",
-            "privacy settings"
+            "privacy settings",
+            "digital privacy"
           ]
         },
         {
@@ -21251,6 +24550,15 @@
         },
         {
           "bridge_distance": 3,
+          "label": "The subscription library",
+          "markers": [],
+          "sense_id": "public_cultural_institutions.subscription_library",
+          "terms": [
+            "subscription library"
+          ]
+        },
+        {
+          "bridge_distance": 4,
           "label": "National museums, galleries, parks and libraries",
           "markers": [
             "culture and recreation are public goods"
@@ -21264,7 +24572,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "Cultural policy and participation",
           "markers": [
             "the state funds culture for all"
@@ -21299,6 +24607,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The state academy and provincial schools",
+          "markers": [],
+          "sense_id": "public_education.state_academy",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Compulsory schooling",
           "markers": [
             "the law obliges every child to be schooled"
@@ -21309,7 +24624,17 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
+          "label": "Qualifications by examination",
+          "markers": [],
+          "sense_id": "public_education.leaving_examination",
+          "terms": [
+            "school-leaving examination",
+            "school certificate"
+          ]
+        },
+        {
+          "bridge_distance": 4,
           "label": "A national system of public schools",
           "markers": [
             "schooling is a public service"
@@ -21321,7 +24646,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 5,
           "label": "Education as a right for all",
           "markers": [
             "every child, whatever their needs, is entitled to schooling"
@@ -21332,6 +24657,17 @@
             "school meals",
             "special educational needs",
             "early childhood education"
+          ]
+        },
+        {
+          "bridge_distance": 6,
+          "label": "School performance tables",
+          "markers": [],
+          "sense_id": "public_education.performance_tables",
+          "terms": [
+            "school league tables",
+            "league tables",
+            "performance tables"
           ]
         }
       ],
@@ -21403,6 +24739,17 @@
           "terms": [
             "public sphere"
           ]
+        },
+        {
+          "bridge_distance": 5,
+          "label": "Polarised media and outrage",
+          "markers": [],
+          "sense_id": "public_opinion_and_media.polarisation",
+          "terms": [
+            "filter bubble",
+            "echo chamber",
+            "echo chambers"
+          ]
         }
       ],
       "breach_markers": [
@@ -21455,6 +24802,20 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Writing Japanese in Chinese characters and kana",
+          "markers": [],
+          "sense_id": "recorded_media.writing_japanese",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Printed Buddhist charms",
+          "markers": [],
+          "sense_id": "recorded_media.printed_charms",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
           "label": "Printing",
           "markers": [
             "a text can be copied exactly a thousand times"
@@ -21511,7 +24872,15 @@
           "sense_id": "recorded_sound_and_image.recorded_culture",
           "terms": [
             "motion picture",
-            "audio recording",
+            "audio recording"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Audio and video on demand",
+          "markers": [],
+          "sense_id": "recorded_sound_and_image.on_demand",
+          "terms": [
             "podcast",
             "playlist"
           ]
@@ -21722,6 +25091,13 @@
         },
         {
           "bridge_distance": 3,
+          "label": "The condom",
+          "markers": [],
+          "sense_id": "reproductive_health.condom",
+          "terms": []
+        },
+        {
+          "bridge_distance": 4,
           "label": "Advocacy of family limitation",
           "markers": [
             "public advocacy of contraception"
@@ -21735,7 +25111,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "The birth-control movement",
           "markers": [
             "clinics for women's control of fertility"
@@ -21748,7 +25124,7 @@
           ]
         },
         {
-          "bridge_distance": 5,
+          "bridge_distance": 6,
           "label": "The contraceptive pill",
           "markers": [
             "a daily hormonal contraceptive"
@@ -21761,7 +25137,7 @@
           ]
         },
         {
-          "bridge_distance": 6,
+          "bridge_distance": 7,
           "label": "Reproductive rights",
           "markers": [
             "a right to decide whether and when to have children"
@@ -21777,7 +25153,7 @@
           ]
         },
         {
-          "bridge_distance": 7,
+          "bridge_distance": 8,
           "label": "Assisted reproduction",
           "markers": [
             "conception outside the body"
@@ -21824,6 +25200,13 @@
         },
         {
           "bridge_distance": 2,
+          "label": "Officials retiring at seventy",
+          "markers": [],
+          "sense_id": "retirement.retiring_officials",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
           "label": "Retiring on a pension",
           "markers": [
             "work ends at an age and a pension follows"
@@ -21833,11 +25216,14 @@
             "superannuation",
             "pension plan",
             "pension fund",
-            "retirement age"
+            "retirement age",
+            "workplace pension",
+            "workplace pensions",
+            "employer pension contributions"
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Retirement saving accounts",
           "markers": [
             "your pension is what your account holds"
@@ -21941,7 +25327,8 @@
           "terms": [
             "rights of man",
             "bill of rights",
-            "civil liberties"
+            "civil liberties",
+            "constitutional rights"
           ]
         },
         {
@@ -21996,6 +25383,13 @@
         },
         {
           "bridge_distance": 2,
+          "label": "Copper coins reissued at ten times the old",
+          "markers": [],
+          "sense_id": "rising_prices.copper_reissues",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
           "label": "Quantity theory of money",
           "markers": [
             "more money in circulation raises all prices"
@@ -22007,7 +25401,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Paper money falls below coin",
           "markers": [
             "paper money issued in excess falls below the value of coin"
@@ -22018,7 +25412,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "Inflation of the currency",
           "markers": [
             "over-issue of paper money swells the currency and depreciates it"
@@ -22030,7 +25424,7 @@
           ]
         },
         {
-          "bridge_distance": 5,
+          "bridge_distance": 6,
           "label": "Inflation as a measured rate",
           "markers": [
             "prices rise by a measured percentage each year",
@@ -22041,7 +25435,12 @@
             "price inflation",
             "deflation",
             "price index",
-            "inflation rate"
+            "inflation rate",
+            "consumer price index",
+            "consumer prices index",
+            "CPI",
+            "CPI inflation",
+            "annual inflation"
           ]
         }
       ],
@@ -22087,7 +25486,8 @@
             "financial planning",
             "financial planner",
             "personal finance",
-            "minimum payments"
+            "minimum payments",
+            "emergency savings"
           ]
         }
       ],
@@ -22117,6 +25517,13 @@
         },
         {
           "bridge_distance": 2,
+          "label": "People of the moon (imagined)",
+          "markers": [],
+          "sense_id": "science_fiction.moon_people",
+          "terms": []
+        },
+        {
+          "bridge_distance": 3,
           "label": "Other worlds imagined through science (imagined)",
           "markers": [
             "a moon described by astronomy"
@@ -22125,7 +25532,14 @@
           "terms": []
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
+          "label": "An artificial man made by science (imagined)",
+          "markers": [],
+          "sense_id": "science_fiction.artificial_man",
+          "terms": []
+        },
+        {
+          "bridge_distance": 5,
           "label": "Scientific romance (imagined)",
           "markers": [
             "fiction that extrapolates science"
@@ -22136,7 +25550,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 6,
           "label": "Science fiction",
           "markers": [
             "the genre named"
@@ -22170,6 +25584,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "The Bureau of Yin and Yang",
+          "markers": [],
+          "sense_id": "scientific_disciplines.yin_yang_bureau",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Scientific societies and journals",
           "markers": [
             "claims are tested by experiment and published"
@@ -22181,7 +25602,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "The scientist",
           "markers": [
             "science is a profession"
@@ -22193,7 +25614,7 @@
           ]
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Organised research and peer review",
           "markers": [
             "science is organised, funded and peer-reviewed"
@@ -22287,6 +25708,127 @@
     },
     {
       "available_sense": {
+        "label": "Sleep and dreams as processes of the body",
+        "sense_id": "sleep_and_dreams.bodily_sleep",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Dreams as disguised wishes",
+          "markers": [],
+          "sense_id": "sleep_and_dreams.dream_wish",
+          "terms": [
+            "dream-work",
+            "dream analysis",
+            "wish-fulfilment"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Sleep measured in stages",
+          "markers": [],
+          "sense_id": "sleep_and_dreams.sleep_science",
+          "terms": [
+            "REM sleep",
+            "sleep stages",
+            "sleep cycle",
+            "sleep cycles",
+            "polysomnography"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Sleep medicine",
+          "markers": [],
+          "sense_id": "sleep_and_dreams.sleep_medicine",
+          "terms": [
+            "sleep medicine",
+            "sleep clinic",
+            "sleep hygiene",
+            "sleep disorders"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Sleep and dreams",
+      "lcc_class": "Q",
+      "lineage_id": "sleep_and_dreams",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": null,
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Regimen for old age",
+          "markers": [],
+          "sense_id": "slowing_ageing.regimen_of_age",
+          "terms": [
+            "gerocomia",
+            "regimen of old age"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Retarding the accidents of old age",
+          "markers": [],
+          "sense_id": "slowing_ageing.retarding_age",
+          "terms": [
+            "accidents of old age",
+            "retardation of old age",
+            "prolongation of life"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "The prolongation of life",
+          "markers": [],
+          "sense_id": "slowing_ageing.prolongation",
+          "terms": [
+            "macrobiotics",
+            "sober life",
+            "art of prolonging life",
+            "prolongation of life"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Extending lifespan in the laboratory",
+          "markers": [],
+          "sense_id": "slowing_ageing.lifespan_extension",
+          "terms": [
+            "caloric restriction",
+            "calorie restriction",
+            "lifespan extension",
+            "dietary restriction"
+          ]
+        },
+        {
+          "bridge_distance": 5,
+          "label": "Medicine against ageing",
+          "markers": [],
+          "sense_id": "slowing_ageing.anti_ageing_medicine",
+          "terms": [
+            "senolytics",
+            "anti-ageing medicine",
+            "anti-ageing",
+            "longevity medicine",
+            "anti-aging medicine",
+            "anti-aging"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Slowing ageing",
+      "lcc_class": "R",
+      "lineage_id": "slowing_ageing",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
         "label": "Children's duty to keep their aged parents",
         "sense_id": "social_care.filial_duty",
         "via": "tradition"
@@ -22316,7 +25858,10 @@
           "sense_id": "social_care.social_services",
           "terms": [
             "social services",
-            "home help"
+            "home help",
+            "care home",
+            "care homes",
+            "residential care"
           ]
         },
         {
@@ -22359,6 +25904,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Good people and base people",
+          "markers": [],
+          "sense_id": "social_class.good_and_base",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Those who pray, fight and work",
           "markers": [
             "clergy, warriors and labourers as orders"
@@ -22367,7 +25919,7 @@
           "terms": []
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Classes by source of income",
           "markers": [
             "rent, wages and profit as classes"
@@ -22376,7 +25928,7 @@
           "terms": []
         },
         {
-          "bridge_distance": 3,
+          "bridge_distance": 4,
           "label": "Class struggle",
           "markers": [
             "conflict of classes as history's motor"
@@ -22391,7 +25943,7 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
           "label": "Social mobility",
           "markers": [
             "movement between classes, measured"
@@ -22405,7 +25957,7 @@
           ]
         },
         {
-          "bridge_distance": 5,
+          "bridge_distance": 6,
           "label": "Meritocracy",
           "markers": [
             "position by tested merit, not birth"
@@ -22427,6 +25979,54 @@
       "label": "Social class",
       "lcc_class": "H",
       "lineage_id": "social_class",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Goods held in common",
+        "sense_id": "socialism_and_communism.common_goods",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Socialism",
+          "markers": [],
+          "sense_id": "socialism_and_communism.socialism",
+          "terms": [
+            "socialist",
+            "socialists"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Communism",
+          "markers": [],
+          "sense_id": "socialism_and_communism.communism",
+          "terms": [
+            "Communist Manifesto",
+            "communists",
+            "communist",
+            "communism"
+          ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Soviet state socialism",
+          "markers": [],
+          "sense_id": "socialism_and_communism.soviet",
+          "terms": [
+            "Soviet Union",
+            "Soviet state",
+            "Bolshevism"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Socialism and communism",
+      "lcc_class": "H",
+      "lineage_id": "socialism_and_communism",
       "unreached": [],
       "wikidata": null
     },
@@ -22486,6 +26086,15 @@
         },
         {
           "bridge_distance": 3,
+          "label": "Hospital statistics",
+          "markers": [],
+          "sense_id": "statistical_evidence.hospital_statistics",
+          "terms": [
+            "hospital statistics"
+          ]
+        },
+        {
+          "bridge_distance": 4,
           "label": "Sampling and controlled trials",
           "markers": [
             "chance allocation makes a fair test"
@@ -22501,7 +26110,14 @@
           ]
         },
         {
-          "bridge_distance": 4,
+          "bridge_distance": 5,
+          "label": "Hospital performance measures",
+          "markers": [],
+          "sense_id": "statistical_evidence.performance_measures",
+          "terms": []
+        },
+        {
+          "bridge_distance": 6,
           "label": "Evidence-based practice",
           "markers": [
             "practice should follow the systematic weight of evidence"
@@ -22541,7 +26157,7 @@
           ],
           "sense_id": "stress.perturbation",
           "terms": [
-            "perturbation"
+            "perturbation of the mind"
           ]
         },
         {
@@ -22572,6 +26188,13 @@
         },
         {
           "bridge_distance": 4,
+          "label": "Job strain",
+          "markers": [],
+          "sense_id": "stress.job_strain",
+          "terms": []
+        },
+        {
+          "bridge_distance": 5,
           "label": "Psychological resilience",
           "markers": [
             "bouncing back from adversity"
@@ -22984,6 +26607,13 @@
         },
         {
           "bridge_distance": 5,
+          "label": "Consilience of inductions",
+          "markers": [],
+          "sense_id": "testing_claims.consilience",
+          "terms": []
+        },
+        {
+          "bridge_distance": 6,
           "label": "Falsifiability",
           "markers": [
             "a theory must forbid some possible observation"
@@ -22992,7 +26622,15 @@
           "terms": [
             "falsifiability",
             "falsificationism",
-            "falsifiable",
+            "falsifiable"
+          ]
+        },
+        {
+          "bridge_distance": 7,
+          "label": "Risky predictions",
+          "markers": [],
+          "sense_id": "testing_claims.risky_prediction",
+          "terms": [
             "risky prediction"
           ]
         }
@@ -23179,6 +26817,17 @@
         },
         {
           "bridge_distance": 4,
+          "label": "Pooled investment funds",
+          "markers": [],
+          "sense_id": "trading_shares.investment_trust",
+          "terms": [
+            "investment trust",
+            "investment funds",
+            "investment fund"
+          ]
+        },
+        {
+          "bridge_distance": 5,
           "label": "Modern financial markets",
           "markers": [
             "ordinary people invest savings in markets for returns",
@@ -23191,6 +26840,18 @@
             "share portfolio",
             "stock portfolio",
             "hedge fund"
+          ]
+        },
+        {
+          "bridge_distance": 6,
+          "label": "Share options and startup equity",
+          "markers": [],
+          "sense_id": "trading_shares.employee_equity",
+          "terms": [
+            "share options",
+            "stock options",
+            "stock option",
+            "equity options"
           ]
         }
       ],
@@ -23246,6 +26907,16 @@
             "university",
             "universities"
           ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Tuition fees and student loans",
+          "markers": [],
+          "sense_id": "university.fees_and_loans",
+          "terms": [
+            "student loan",
+            "student loans"
+          ]
         }
       ],
       "breach_markers": [
@@ -23254,6 +26925,45 @@
       "label": "The university",
       "lcc_class": "L",
       "lineage_id": "university",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Invisible atoms inferred from what is seen",
+        "sense_id": "unobservables.atoms",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Corpuscles and hypotheses",
+          "markers": [],
+          "sense_id": "unobservables.corpuscles",
+          "terms": [
+            "corpuscles",
+            "mechanical philosophy",
+            "corpuscular philosophy",
+            "corpuscularian",
+            "corpuscularianism"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Theoretical entities and scientific realism",
+          "markers": [],
+          "sense_id": "unobservables.realism_debate",
+          "terms": [
+            "scientific realism",
+            "theoretical entities",
+            "unobservable entities"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Unobservable entities in science",
+      "lcc_class": "Q",
+      "lineage_id": "unobservables",
       "unreached": [],
       "wikidata": null
     },
@@ -23349,6 +27059,13 @@
       "beyond": [
         {
           "bridge_distance": 1,
+          "label": "Lay Buddhist fellowships",
+          "markers": [],
+          "sense_id": "voluntary_associations.chishiki",
+          "terms": []
+        },
+        {
+          "bridge_distance": 2,
           "label": "Associations as the school of democracy",
           "markers": [
             "free people associate"
@@ -23361,7 +27078,7 @@
           ]
         },
         {
-          "bridge_distance": 2,
+          "bridge_distance": 3,
           "label": "Volunteering",
           "markers": [
             "governments encourage unpaid help through a voluntary sector"
@@ -23379,6 +27096,45 @@
       "label": "Voluntary associations",
       "lcc_class": "H",
       "lineage_id": "voluntary_associations",
+      "unreached": [],
+      "wikidata": null
+    },
+    {
+      "available_sense": {
+        "label": "Wages for hired work",
+        "sense_id": "wages.wage",
+        "via": "tradition"
+      },
+      "beyond": [
+        {
+          "bridge_distance": 1,
+          "label": "Real and nominal wages",
+          "markers": [],
+          "sense_id": "wages.real_wage",
+          "terms": [
+            "real wages",
+            "real wage",
+            "real earnings",
+            "real-terms pay"
+          ]
+        },
+        {
+          "bridge_distance": 2,
+          "label": "Earnings measured by official index",
+          "markers": [],
+          "sense_id": "wages.earnings_statistics",
+          "terms": [
+            "average earnings",
+            "wage index",
+            "earnings survey",
+            "average-earnings growth"
+          ]
+        }
+      ],
+      "breach_markers": [],
+      "label": "Wages and earnings",
+      "lcc_class": "H",
+      "lineage_id": "wages",
       "unreached": [],
       "wikidata": null
     },
@@ -23691,6 +27447,29 @@
             "aerobic exercise",
             "aerobics"
           ]
+        },
+        {
+          "bridge_distance": 3,
+          "label": "Sedentary behaviour",
+          "markers": [],
+          "sense_id": "wellness.sedentary",
+          "terms": [
+            "sedentary behaviour",
+            "sedentary behavior"
+          ]
+        },
+        {
+          "bridge_distance": 4,
+          "label": "Self-tracking with wearables",
+          "markers": [],
+          "sense_id": "wellness.self_tracking",
+          "terms": [
+            "wearable tracker",
+            "wearable trackers",
+            "fitness tracker",
+            "quantified self",
+            "activity tracker"
+          ]
         }
       ],
       "breach_markers": [
@@ -23782,6 +27561,13 @@
         },
         {
           "bridge_distance": 5,
+          "label": "Feminism named",
+          "markers": [],
+          "sense_id": "womens_rights.feminism_named",
+          "terms": []
+        },
+        {
+          "bridge_distance": 6,
           "label": "Women's liberation and formal equality",
           "markers": [
             "law and a movement against discrimination against women"
@@ -23797,6 +27583,13 @@
             "Equal Rights Amendment",
             "CEDAW"
           ]
+        },
+        {
+          "bridge_distance": 7,
+          "label": "Sexual harassment",
+          "markers": [],
+          "sense_id": "womens_rights.sexual_harassment",
+          "terms": []
         }
       ],
       "breach_markers": [
@@ -23815,5 +27608,5 @@
   ],
   "oracle_epoch": "An educated person of the Greek world in the late fourth century BCE.",
   "schema_version": "3",
-  "sources_sha256": "d5b9b809450f63f42304037add7b8fd1f1bcb1e3435c9a3936bf7069f81800bd"
+  "sources_sha256": "2e416cf96893fcf97fd2aede0521225f639377e12d73c521d8bc8776a614b9b0"
 }

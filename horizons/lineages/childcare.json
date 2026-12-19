@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -47,6 +48,36 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "sense_id": "childcare.menoto",
+      "label": "Children reared by wet nurses (menoto)",
+      "summary": "Children of rank are suckled and raised by wet nurses, whose own families stay bound to the child for life.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 718,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "wet nurse",
+        "wet-nurse",
+        "wet nurses"
+      ],
+      "spelled_terms": [],
+      "markers": [
+        "a nurse's son is a young lord's closest servant"
+      ],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Taiho code (701), provisions for nurses of imperial children; Nihon shoki (720)",
+          "note": "the menoto of court households"
+        }
+      ],
+      "confidence": "high"
     },
     {
       "sense_id": "childcare.creche",

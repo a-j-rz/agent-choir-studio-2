@@ -11,17 +11,23 @@
     "european-modern",
     "chinese",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
       "sense_id": "interest_on_loans.lending",
       "label": "Lending at interest",
-      "summary": "Money is lent at interest; debt and default are matters of law and honour.",
+      "summary": "Grain, goods or coin are lent at interest; debt and default are matters of law and honour.",
       "available_in": [
         {
           "tradition": "greco-roman",
           "from": -423,
+          "precision": "circa"
+        },
+        {
+          "tradition": "japanese",
+          "from": 718,
           "precision": "circa"
         }
       ],
@@ -47,6 +53,10 @@
         {
           "citation": "Cicero, Letters to Atticus V.21",
           "note": "The Roman refinement: Cicero's edict in Cilicia caps interest at one per cent a month."
+        },
+        {
+          "citation": "Taiho code (701): public and private suiko loans of rice at interest, with ceilings",
+          "note": "lending seed rice at interest"
         }
       ],
       "confidence": "high"

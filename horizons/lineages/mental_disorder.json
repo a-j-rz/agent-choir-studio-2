@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -26,10 +27,8 @@
       ],
       "prerequisites": [],
       "terms": [
-        "melancholy",
         "melancholia",
-        "black bile",
-        "humours"
+        "black bile"
       ],
       "markers": [
         "fear without cause comes from the body's humours"
@@ -48,6 +47,32 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "mental_disorder.possession",
+      "label": "Illness of the mind as spirit possession",
+      "summary": "Fits, wasting and derangement are caused by possessing spirits (mononoke), often the angry spirits of the living or the dead.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 1008,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [
+        "no idea of a disease of the mind apart from possession or the body"
+      ],
+      "sources": [
+        {
+          "citation": "Makura no soshi (c. 1002); Murasaki Shikibu nikki (1008)",
+          "note": "mononoke at court"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "mental_disorder.neurosis",
@@ -80,6 +105,34 @@
       "confidence": "high"
     },
     {
+      "sense_id": "mental_disorder.senile_dementia",
+      "label": "Senile dementia",
+      "summary": "Old age can bring a progressive loss of memory and judgement, a disease of the brain.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1838,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "senile dementia"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [
+        "'dementia' earlier meant madness in general"
+      ],
+      "sources": [
+        {
+          "citation": "Esquirol, Des maladies mentales (1838)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "mental_disorder.anxiety_neurosis",
       "label": "Anxiety neurosis",
       "summary": "Anxiety is a distinct clinical syndrome with psychological causes, separated from other nervous complaints.",
@@ -110,6 +163,33 @@
       "confidence": "high"
     },
     {
+      "sense_id": "mental_disorder.alzheimer",
+      "label": "Alzheimer's disease",
+      "summary": "Dementia is traced to plaques and tangles in the brain.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1906,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "Alzheimer's disease",
+        "Alzheimer's"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Alzheimer's lecture, Tübingen (1906)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "mental_disorder.diagnostic",
       "label": "Anxiety disorder as a diagnosis",
       "summary": "Anxiety disorders are defined by standard diagnostic criteria and treated as medical conditions.",
@@ -128,7 +208,13 @@
         "mental health professional",
         "mental health condition",
         "post-traumatic stress disorder",
-        "PTSD"
+        "PTSD",
+        "generalized anxiety disorder",
+        "generalised anxiety disorder",
+        "GAD"
+      ],
+      "spelled_terms": [
+        "GAD"
       ],
       "markers": [
         "excessive worry for months meets criteria for a diagnosable disorder",

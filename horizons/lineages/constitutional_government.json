@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -68,6 +69,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "constitutional_government.balance_of_property",
+      "label": "The balance of property",
+      "summary": "Political power follows the distribution of land, and a stable state matches the two.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1656,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Harrington, Oceana (1656)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "constitutional_government.separation",

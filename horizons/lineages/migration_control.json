@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -45,6 +46,39 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "migration_control.naturalisation",
+      "label": "Naturalisation",
+      "summary": "A foreigner may become a citizen by grant or by law.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -400,
+          "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 701,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "naturalised citizen",
+        "naturalized citizen",
+        "citizenship by naturalisation"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Athenian citizenship decrees (c. 400 BCE); Taiho code (701), registration of those who submit (kika)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "migration_control.safe_conduct",
@@ -181,6 +215,33 @@
         {
           "citation": "Canada, Immigration Regulations 1967",
           "note": "The points system."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "migration_control.path_to_citizenship",
+      "label": "A path to citizenship",
+      "summary": "Immigrants living without status are offered a legal route to citizenship.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1986,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "pathway to citizenship",
+        "path to citizenship"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Immigration Reform and Control Act (1986)",
+          "note": ""
         }
       ],
       "confidence": "high"

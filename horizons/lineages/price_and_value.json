@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -31,6 +32,10 @@
         "buyer",
         "seller",
         "money"
+      ],
+      "spelled_terms": [
+        "value",
+        "price"
       ],
       "markers": [
         "need is what makes goods comparable in exchange"
@@ -67,6 +72,10 @@
       "terms": [
         "price",
         "value"
+      ],
+      "spelled_terms": [
+        "value",
+        "price"
       ],
       "markers": [],
       "hazards": [

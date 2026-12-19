@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -27,7 +28,6 @@
       "prerequisites": [],
       "terms": [
         "shares",
-        "partners",
         "tax-farming"
       ],
       "markers": [
@@ -144,6 +144,34 @@
       "confidence": "high"
     },
     {
+      "sense_id": "trading_shares.investment_trust",
+      "label": "Pooled investment funds",
+      "summary": "Many people with small savings pool money in a fund managed to spread risk.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1868,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "investment trust",
+        "investment funds",
+        "investment fund"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Foreign & Colonial Investment Trust (1868)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
       "sense_id": "trading_shares.modern_markets",
       "label": "Modern financial markets",
       "summary": "Mass investment through markets and funds; profiting from price movements is ordinary finance.",
@@ -176,6 +204,35 @@
         }
       ],
       "confidence": "medium"
+    },
+    {
+      "sense_id": "trading_shares.employee_equity",
+      "label": "Share options and startup equity",
+      "summary": "Employees of young companies are paid partly in options to buy shares, valuable only if the company succeeds.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1968,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "share options",
+        "stock options",
+        "stock option",
+        "equity options"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "US Revenue Act (1950), restricted stock options; ARD (1946)",
+          "note": ""
+        }
+      ],
+      "confidence": "low"
     }
   ]
 }

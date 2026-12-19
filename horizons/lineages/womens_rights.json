@@ -11,7 +11,8 @@
     "islamic-golden-age",
     "european-early-modern",
     "european-modern",
-    "global-modern"
+    "global-modern",
+    "japanese"
   ],
   "senses": [
     {
@@ -140,6 +141,30 @@
       "confidence": "high"
     },
     {
+      "sense_id": "womens_rights.feminism_named",
+      "label": "Feminism named",
+      "summary": "The cause of women's equality is named feminism.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1882,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Auclert (1882)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "womens_rights.liberation_and_equality",
       "label": "Women's liberation and formal equality",
       "summary": "A second-wave movement and international law require equal pay, equal treatment and an end to discrimination against women.",
@@ -175,6 +200,30 @@
         {
           "citation": "US Equal Pay Act (1963); UK Sex Discrimination Act (1975); CEDAW (1979)",
           "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "womens_rights.sexual_harassment",
+      "label": "Sexual harassment",
+      "summary": "Unwanted sexual conduct at work is named and becomes a wrong at law.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1975,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Working Women United (1975)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
         }
       ],
       "confidence": "medium"

@@ -11,7 +11,8 @@
     "european-modern",
     "chinese",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -23,6 +24,11 @@
           "tradition": "chinese",
           "from": -400,
           "precision": "century"
+        },
+        {
+          "tradition": "japanese",
+          "from": 760,
+          "precision": "exact"
         }
       ],
       "prerequisites": [],
@@ -39,6 +45,10 @@
         {
           "citation": "Sunzi bingfa, ch. III, §2",
           "note": "Breaking the enemy's resistance without fighting."
+        },
+        {
+          "citation": "Shoku nihongi, Tenpyo-hoji 4 (760): Kibi no Makibi teaches Sunzi at Dazaifu",
+          "note": "Sunzi received in Japan"
         }
       ],
       "confidence": "medium"

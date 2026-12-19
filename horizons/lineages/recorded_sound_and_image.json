@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -59,9 +60,7 @@
       ],
       "terms": [
         "motion picture",
-        "audio recording",
-        "podcast",
-        "playlist"
+        "audio recording"
       ],
       "markers": [
         "culture is consumed mostly as recordings"
@@ -71,6 +70,32 @@
         {
           "citation": "Lumière Cinématographe (December 1895); the long-playing record (1948); podcasting (2004)",
           "note": "film; records; podcasts."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "recorded_sound_and_image.on_demand",
+      "label": "Audio and video on demand",
+      "summary": "Recordings are fetched over the internet to play whenever the listener chooses.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2004,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "podcast",
+        "playlist"
+      ],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "'Podcasting', The Guardian (Feb. 2004)",
+          "note": "D5"
         }
       ],
       "confidence": "high"

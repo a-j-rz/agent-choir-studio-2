@@ -1,0 +1,113 @@
+{
+  "schema_version": "1",
+  "lineage_id": "wages",
+  "label": "Wages and earnings",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "wages.wage",
+      "label": "Wages for hired work",
+      "summary": "Hired workers are paid a wage by the day or the task.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -409,
+          "precision": "exact"
+        },
+        {
+          "tradition": "japanese",
+          "from": 757,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "daily wage",
+        "wages",
+        "hire",
+        "wage"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Erechtheion building accounts (409 BCE); Taiho code (701), hired labour paid (koeki)",
+          "note": "wage labour"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "wages.real_wage",
+      "label": "Real and nominal wages",
+      "summary": "What a wage buys differs from its sum in money; the real wage is the goods it commands.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1776,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "real wages",
+        "real wage",
+        "real earnings",
+        "real-terms pay"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [
+        "'real-terms pay' is a late phrase on an old idea"
+      ],
+      "sources": [
+        {
+          "citation": "Adam Smith, Wealth of Nations I.v (1776): real and nominal price of labour",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "wages.earnings_statistics",
+      "label": "Earnings measured by official index",
+      "summary": "A national statistics office publishes average earnings and their growth, against which pay rises are judged.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1963,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "average earnings",
+        "wage index",
+        "earnings survey",
+        "average-earnings growth"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "UK Average Earnings Index (1963); Bowley's wage statistics (1900)",
+          "note": "official measure"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

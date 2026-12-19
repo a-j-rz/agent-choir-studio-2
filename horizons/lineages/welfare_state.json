@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -21,6 +22,11 @@
         {
           "tradition": "greco-roman",
           "from": -123,
+          "precision": "exact"
+        },
+        {
+          "tradition": "japanese",
+          "from": 759,
           "precision": "exact"
         }
       ],
@@ -37,9 +43,13 @@
         {
           "citation": "Gaius Gracchus's lex frumentaria (123 BCE); the annona",
           "note": "public grain."
+        },
+        {
+          "citation": "Taiho code (701): relief grain (shingo) to the old, widowed and poor; charity granaries (gisō)",
+          "note": "relief distributions of rice"
         }
       ],
-      "confidence": "high"
+      "confidence": "medium"
     },
     {
       "sense_id": "welfare_state.poor_law",

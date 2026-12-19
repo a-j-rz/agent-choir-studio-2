@@ -11,7 +11,8 @@
     "islamic-golden-age",
     "european-early-modern",
     "european-modern",
-    "global-modern"
+    "global-modern",
+    "japanese"
   ],
   "senses": [
     {
@@ -153,9 +154,33 @@
       "confidence": "high"
     },
     {
+      "sense_id": "testing_claims.consilience",
+      "label": "Consilience of inductions",
+      "summary": "A theory is confirmed when it explains classes of facts it was not built for.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1840,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Whewell, Philosophy of the Inductive Sciences (1840)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "testing_claims.falsification",
       "label": "Falsifiability",
-      "summary": "A claim is scientific only if some possible observation could refute it; theories are tested by risky predictions that might fail.",
+      "summary": "A claim is scientific only if some possible observation could refute it; theories are tested by predictions that might fail.",
       "available_in": [
         {
           "tradition": "global-modern",
@@ -169,8 +194,7 @@
       "terms": [
         "falsifiability",
         "falsificationism",
-        "falsifiable",
-        "risky prediction"
+        "falsifiable"
       ],
       "spelled_terms": [
         "falsifiability",
@@ -191,6 +215,31 @@
         {
           "citation": "Karl Popper, The Logic of Scientific Discovery (1959)",
           "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "testing_claims.risky_prediction",
+      "label": "Risky predictions",
+      "summary": "A theory earns support only from predictions that could have failed.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1963,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "risky prediction"
+      ],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Popper, Conjectures and Refutations (1963)",
+          "note": "D8"
         }
       ],
       "confidence": "high"

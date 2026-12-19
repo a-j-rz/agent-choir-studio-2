@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -69,6 +70,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "identity.court_and_outer_peoples",
+      "label": "The court and the outer peoples",
+      "summary": "The realm under the sovereign sets itself apart from the Emishi and Hayato, outer peoples to be pacified, and receives envoys from neighbouring kingdoms as tribute.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 720,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Nihon shoki (720); Taiho code (701)",
+          "note": "a Japanese version of the civilised and the barbarian"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "identity.race",

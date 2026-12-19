@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -173,6 +174,32 @@
       "spelled_terms": [
         "homelessness"
       ]
+    },
+    {
+      "sense_id": "housing.affordability",
+      "label": "Housing affordability",
+      "summary": "Housing is judged by its price against income, and many young adults cannot afford to buy.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1981,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "affordable housing"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "price-to-income measures (1980s)",
+          "note": ""
+        }
+      ],
+      "confidence": "low"
     }
   ]
 }

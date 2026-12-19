@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -67,6 +68,30 @@
         {
           "citation": "Nero's coinage reform, 64 CE",
           "note": "Reduces the weight and silver content of the denarius."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "rising_prices.copper_reissues",
+      "label": "Copper coins reissued at ten times the old",
+      "summary": "The court issues new copper coins, smaller and baser, each valued at ten of the old, and coin buys less.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 760,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Shoku nihongi, Tenpyo-hoji 4 (760): Mannen tsuho valued at ten Wado coins",
+          "note": "the twelve imperial coinages (kocho junisen)"
         }
       ],
       "confidence": "medium"
@@ -183,7 +208,16 @@
         "price inflation",
         "deflation",
         "price index",
-        "inflation rate"
+        "inflation rate",
+        "consumer price index",
+        "consumer prices index",
+        "CPI",
+        "CPI inflation",
+        "annual inflation"
+      ],
+      "spelled_terms": [
+        "deflation",
+        "CPI"
       ],
       "markers": [
         "prices rise by a measured percentage each year",

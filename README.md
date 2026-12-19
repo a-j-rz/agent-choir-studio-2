@@ -30,7 +30,7 @@ Marcus Aurelius died in 180. If he starts talking about inflation targets, he di
 So each of the twenty-four has:
 
 - **A bookshelf.** Public-domain editions of their own writing, with a search index nobody else can reach.
-- **A horizon.** What they could have known by the end of their life, or of their writings, worked out from a tree of 152 concepts that dates when each idea arose, and where.
+- **A horizon.** What they could have known by the end of their life, or of their writings, worked out from a tree of 163 concepts that dates when each idea arose, and where.
 - **A dossier.** A short portrait of how they argue, drawn from their own passages. (Twenty-three of the twenty-four have one.)
 
 When a figure meets something modern, it can ask the **Oracle** for a neutral explanation. That's allowed, because it's recorded. What the Detective hunts for is everything that isn't.

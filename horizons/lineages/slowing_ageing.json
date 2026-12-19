@@ -1,0 +1,170 @@
+{
+  "schema_version": "1",
+  "lineage_id": "slowing_ageing",
+  "label": "Slowing ageing",
+  "lcc_class": "R",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "slowing_ageing.regimen_of_age",
+      "label": "Regimen for old age",
+      "summary": "Old age is a cooling and drying of the body; diet, baths and exercise can ease and delay it.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": 175,
+          "precision": "decade"
+        },
+        {
+          "tradition": "japanese",
+          "from": 984,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "gerocomia",
+        "regimen of old age"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Galen, De sanitate tuenda V (c. 175)",
+          "note": "care of the old"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "slowing_ageing.retarding_age",
+      "label": "Retarding the accidents of old age",
+      "summary": "Ageing can be slowed by a learned regimen and remedies.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1267,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "accidents of old age",
+        "retardation of old age",
+        "prolongation of life"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [
+        "authorship disputed"
+      ],
+      "sources": [
+        {
+          "citation": "De retardatione accidentium senectutis (13th c., attributed to Roger Bacon)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "slowing_ageing.prolongation",
+      "label": "The prolongation of life",
+      "summary": "Life can be lengthened by sober living and by method studied in natural philosophy.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1623,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "macrobiotics",
+        "sober life",
+        "art of prolonging life",
+        "prolongation of life"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Francis Bacon, Historia vitae et mortis (1623); Cornaro, Discorsi della vita sobria (1558)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "slowing_ageing.lifespan_extension",
+      "label": "Extending lifespan in the laboratory",
+      "summary": "Experiments lengthen animals' lives by restricting calories, suggesting ageing itself can be slowed.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1935,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "caloric restriction",
+        "calorie restriction",
+        "lifespan extension",
+        "dietary restriction"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "McCay, Crowell and Maynard (1935)",
+          "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "slowing_ageing.anti_ageing_medicine",
+      "label": "Medicine against ageing",
+      "summary": "Clinics and drugs offer to slow the physical signs of ageing; their evidence is disputed.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 2009,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "senolytics",
+        "anti-ageing medicine",
+        "anti-ageing",
+        "longevity medicine",
+        "anti-aging medicine",
+        "anti-aging"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "American Academy of Anti-Aging Medicine (1992); senolytics (2015)",
+          "note": ""
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

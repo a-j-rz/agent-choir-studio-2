@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -44,6 +45,30 @@
       "confidence": "medium"
     },
     {
+      "sense_id": "science_fiction.moon_people",
+      "label": "People of the moon (imagined)",
+      "summary": "A tale imagines a princess from the moon found in a bamboo stem, courted on earth and taken back by the moon's people.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 1008,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Taketori monogatari (late ninth or early tenth century); named in Genji, 'E-awase'",
+          "note": "the 'ancestor of tales'"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
       "sense_id": "science_fiction.scientific_dream",
       "label": "Other worlds imagined through science (imagined)",
       "summary": "Fiction pictures other worlds and voyages using astronomy and natural philosophy.",
@@ -71,6 +96,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "science_fiction.artificial_man",
+      "label": "An artificial man made by science (imagined)",
+      "summary": "A scientist builds a living being and gives it life, with terrible results.",
+      "available_in": [
+        {
+          "tradition": "european-modern",
+          "from": 1818,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Shelley, Frankenstein (1818)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "science_fiction.scientific_romance",

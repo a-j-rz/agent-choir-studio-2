@@ -1,0 +1,86 @@
+{
+  "schema_version": "1",
+  "lineage_id": "broadcasting",
+  "label": "Broadcasting: radio and television",
+  "lcc_class": "T",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "broadcasting.radio",
+      "label": "Radio broadcasting",
+      "summary": "Stations broadcast speech and music by radio to the public, who listen on sets at home.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1920,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "radio broadcasting",
+        "radio station",
+        "radio stations",
+        "wireless",
+        "radio broadcast"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "KDKA, Pittsburgh (Nov. 1920); the BBC (1922)",
+          "note": "public broadcasting"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "broadcasting.television",
+      "label": "Television",
+      "summary": "Moving pictures and sound are broadcast to sets in the home, where people watch for hours a day.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1936,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "television set",
+        "TV",
+        "TV viewing",
+        "television broadcasting",
+        "television",
+        "broadcast television",
+        "television service",
+        "television viewing"
+      ],
+      "spelled_terms": [
+        "TV"
+      ],
+      "markers": [],
+      "hazards": [
+        "the word 'television' was coined in 1900 for an unrealised idea"
+      ],
+      "sources": [
+        {
+          "citation": "BBC Television Service, Alexandra Palace (Nov. 1936)",
+          "note": "regular high-definition service"
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

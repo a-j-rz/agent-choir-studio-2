@@ -11,7 +11,8 @@
     "islamic-golden-age",
     "european-early-modern",
     "european-modern",
-    "global-modern"
+    "global-modern",
+    "japanese"
   ],
   "senses": [
     {
@@ -44,6 +45,54 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "electoral_machinery.conclave",
+      "label": "The conclave",
+      "summary": "Electors are shut in until they agree on a choice.",
+      "available_in": [
+        {
+          "tradition": "latin-medieval",
+          "from": 1274,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ubi periculum (1274)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "electoral_machinery.poll_books",
+      "label": "Poll books",
+      "summary": "How each voter voted is recorded and published.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1696,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "English poll books (1696)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "electoral_machinery.voter_registration",
@@ -170,7 +219,6 @@
         "electoral_machinery.secret_ballot"
       ],
       "terms": [
-        "campaign finance",
         "election spending limits",
         "maximum election expenses"
       ],
@@ -182,6 +230,31 @@
         {
           "citation": "Corrupt and Illegal Practices Prevention Act 1883 (46 & 47 Vict. c. 51)",
           "note": ""
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "electoral_machinery.campaign_finance_law",
+      "label": "Campaign finance law",
+      "summary": "Contributions to campaigns are limited and disclosed by law.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1971,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "campaign finance"
+      ],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Federal Election Campaign Act (1971)",
+          "note": "D9"
         }
       ],
       "confidence": "high"

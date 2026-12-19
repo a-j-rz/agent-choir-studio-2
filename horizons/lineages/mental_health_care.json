@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -41,6 +42,30 @@
         {
           "citation": "Celsus, De medicina III.18 (c. 30 CE)",
           "note": "Physicians' management of the insane."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "mental_health_care.exorcism",
+      "label": "The possessed healed by prayer at home",
+      "summary": "The afflicted are kept at home by their family while monks and exorcists recite spells to drive the spirit into a medium.",
+      "available_in": [
+        {
+          "tradition": "japanese",
+          "from": 1000,
+          "precision": "circa"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Makura no soshi (c. 1002); Murasaki Shikibu nikki (1008)",
+          "note": "kaji kito and yorimashi"
         }
       ],
       "confidence": "medium"
@@ -144,6 +169,30 @@
         }
       ],
       "confidence": "high"
+    },
+    {
+      "sense_id": "mental_health_care.mental_hygiene",
+      "label": "Mental hygiene",
+      "summary": "A public movement works to prevent mental illness and improve care for the insane.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1909,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "National Committee for Mental Hygiene (1909); Beers, A Mind That Found Itself (1908)",
+          "note": "one-sided in an earlier round; both readers in the tree pass"
+        }
+      ],
+      "confidence": "medium"
     },
     {
       "sense_id": "mental_health_care.community",

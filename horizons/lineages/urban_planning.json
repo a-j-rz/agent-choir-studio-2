@@ -11,7 +11,8 @@
     "european-early-modern",
     "european-modern",
     "global-modern",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -23,6 +24,11 @@
           "tradition": "greco-roman",
           "from": -450,
           "precision": "circa"
+        },
+        {
+          "tradition": "japanese",
+          "from": 694,
+          "precision": "exact"
         }
       ],
       "prerequisites": [],
@@ -37,6 +43,10 @@
         {
           "citation": "Aristotle, Politics II.8 1267b22-30; VII.11 1330b21-31",
           "note": "Hippodamus of Miletus, planner of Piraeus."
+        },
+        {
+          "citation": "Nihon shoki, Jito 8 (694): the court moves to Fujiwara-kyo; Heijo-kyo (710), Heian-kyo (794)",
+          "note": "grid capitals (jobo)"
         }
       ],
       "confidence": "high"

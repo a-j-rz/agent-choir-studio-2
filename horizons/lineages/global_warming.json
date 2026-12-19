@@ -10,7 +10,8 @@
     "european-early-modern",
     "european-modern",
     "chinese",
-    "islamic-golden-age"
+    "islamic-golden-age",
+    "japanese"
   ],
   "senses": [
     {
@@ -62,12 +63,7 @@
         "global_warming.greenhouse_physics"
       ],
       "terms": [
-        "global warming",
-        "carbon emissions",
-        "greenhouse gas emissions",
-        "climate risk",
-        "anthropogenic climate change",
-        "human-caused climate change"
+        "global warming"
       ],
       "markers": [
         "human burning of fuel is warming the whole planet"
@@ -83,6 +79,35 @@
         {
           "citation": "G. S. Callendar, 'The artificial production of carbon dioxide and its influence on temperature', Quarterly Journal of the Royal Meteorological Society 64 (1938)",
           "note": "First to link measured warming to fuel combustion."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "global_warming.climate_change",
+      "label": "Human-caused climate change, established",
+      "summary": "Scientific bodies conclude that human emissions are warming the climate, and its risks are assessed.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1988,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "carbon emissions",
+        "greenhouse gas emissions",
+        "climate risk",
+        "anthropogenic climate change",
+        "human-caused climate change"
+      ],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "IPCC established (1988)",
+          "note": "D4"
         }
       ],
       "confidence": "high"

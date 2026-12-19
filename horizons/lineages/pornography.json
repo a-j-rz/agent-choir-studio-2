@@ -1,0 +1,107 @@
+{
+  "schema_version": "1",
+  "lineage_id": "pornography",
+  "label": "Pornography and obscenity",
+  "lcc_class": "H",
+  "wikidata": null,
+  "researched": [
+    "greco-roman",
+    "chinese",
+    "latin-medieval",
+    "islamic-golden-age",
+    "european-early-modern",
+    "european-modern",
+    "global-modern",
+    "japanese"
+  ],
+  "senses": [
+    {
+      "sense_id": "pornography.erotic_writing",
+      "label": "Erotic pictures and manuals",
+      "summary": "Explicit pictures and handbooks of love are made for pleasure and passed among the wealthy.",
+      "available_in": [
+        {
+          "tradition": "greco-roman",
+          "from": -20,
+          "precision": "century"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "erotica",
+        "erotic art"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "Ovid, Tristia II (on erotic paintings and Elephantis-type manuals); Suetonius, Tiberius 43",
+          "note": "erotica in Roman sources"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "sense_id": "pornography.obscenity_law",
+      "label": "Obscene publications suppressed by law",
+      "summary": "The state prosecutes the printing and sale of obscene books and pictures as a public offence.",
+      "available_in": [
+        {
+          "tradition": "european-early-modern",
+          "from": 1727,
+          "precision": "exact"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "obscene libel",
+        "obscenity law",
+        "obscene publications"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [],
+      "sources": [
+        {
+          "citation": "R v Curll (1727); Obscene Publications Act (1857)",
+          "note": "obscenity as a crime"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "sense_id": "pornography.mass_pornography",
+      "label": "Pornography as a mass medium",
+      "summary": "Sexually explicit images and films are produced commercially for a mass audience, and their effects are debated.",
+      "available_in": [
+        {
+          "tradition": "global-modern",
+          "from": 1969,
+          "precision": "decade"
+        }
+      ],
+      "prerequisites": [],
+      "terms": [
+        "adult content",
+        "adult entertainment",
+        "pornography",
+        "adult films",
+        "pornographic",
+        "adult film"
+      ],
+      "spelled_terms": [],
+      "markers": [],
+      "hazards": [
+        "'pornography' in 1850s English meant writing about prostitutes"
+      ],
+      "sources": [
+        {
+          "citation": "mass-circulation magazines (1953); Denmark's legalisation (1969); video (1970s)",
+          "note": "the modern industry"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}
