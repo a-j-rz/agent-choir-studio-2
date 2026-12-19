@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-maria_montessori-2, label \"Physical anthropology\", 2026-12-19T09:52:58.868Z, prompt sha256 2b4f6a4ec3a60a068e1188d2d9d6d3d0ee9d9ccd08248383bc689ee3dcee02c6",
+  "questions": [
+    "How can learning about my genetic ancestry help me understand my family history without reducing my identity to biology?",
+    "What can human evolution and the fossil record teach us about how people might adapt to climate change?",
+    "How can physical anthropologists study human biological variation in ways that improve health care without reinforcing racial stereotypes?"
+  ]
+}

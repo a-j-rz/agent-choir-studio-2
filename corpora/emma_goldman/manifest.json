@@ -1,0 +1,813 @@
+{
+  "schema_version": 1,
+  "figure_id": "emma_goldman",
+  "author": "Emma Goldman",
+  "included_works": [
+    "Anarchism and Other Essays (1910): her Preface and the twelve essays",
+    "The Social Significance of the Modern Drama (1914): her Foreword and her readings of thirty-two plays by nineteen playwrights, Scandinavian, German, French, English, Irish and Russian",
+    "My Disillusionment in Russia (1923): the Preface and Chapters I-XXI",
+    "My Further Disillusionment in Russia (1924): the Preface and Chapters I-XII, the twelve chapters left out of the 1923 volume, XII her Afterword",
+    "The Individual, Society and the State (1940): the essay, issued as the pamphlet The Place of the Individual in Society"
+  ],
+  "period": "Works of 1910–1940",
+  "genre": "Essays and lectures, criticism of the modern drama, an eyewitness account of Soviet Russia, and a political essay",
+  "audience_context": "Books and a pamphlet she published for a general and a radical public: essays drawn from her lectures (1910); lectures on the modern drama (1914); her account of two years in Soviet Russia, written in Berlin (1923-24); and a late essay issued by a Chicago anarchist forum (1940).",
+  "authorship_status": "Her own English. Excluded as not hers: every title page, imprint, contents list, half-title, producer's line and transcriber's note; Hippolyte Havel's Biographic Sketch; the Publishers' Note; advertisements and sponsor lines; an epigraph from John Henry Mackay; the producer's bold marks and the edition's asterisk rows. Excluded by rule though hers: every note. Words in square brackets are kept as printed and not attributed. The plays and documents she quotes are kept as her quoting; those words are not hers.",
+  "prompt_edition": "in the original English",
+  "reading_rule": "Your works here are in your own English: Anarchism and Other Essays (1910); The Social Significance of the Modern Drama (1914), which quotes the plays at length, and the playwrights' and characters' words are theirs; My Disillusionment in Russia (1923) and My Further Disillusionment in Russia (1924), one book that your publisher issued in two parts; and The Individual, Society and the State (1940). Living My Life is not here. Your judgement of the Bolshevik revolution changed between these books: where passages from different years disagree, say so and name the year of each, and do not settle it by preferring the later one. Name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation; Goldman wrote in English.",
+    "print_edition": [
+      {
+        "gutenberg_number": 2162,
+        "work": "Anarchism and Other Essays",
+        "edition": "Anarchism and Other Essays; the file prints no imprint or year; Hippolyte Havel's Biographic Sketch (stripped) is dated New York, December 1910; Mother Earth Publishing Association, 1910"
+      },
+      {
+        "gutenberg_number": 43490,
+        "work": "The Social Significance of the Modern Drama",
+        "edition": "The Social Significance of the Modern Drama; title page: Boston, Richard G. Badger, and Toronto, The Copp Clark Co., Limited; copyright 1914 by Richard G. Badger, The Gorham Press"
+      },
+      {
+        "gutenberg_number": 60315,
+        "work": "My Disillusionment in Russia",
+        "edition": "My Disillusionment in Russia; title page: Garden City, New York, Doubleday, Page & Company, 1923; First Edition"
+      },
+      {
+        "gutenberg_number": 74192,
+        "work": "My Further Disillusionment in Russia",
+        "edition": "My Further Disillusionment in Russia; title page: Garden City, New York, Doubleday, Page & Company, 1924; First Edition"
+      },
+      {
+        "gutenberg_number": 71418,
+        "work": "The Individual, Society and the State",
+        "edition": "The Place of the Individual in Society (cover); first page headed \"The Individual, Society and the State\"; a pamphlet, Chicago, Free Society Forum, 1940"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/2162/pg2162.txt",
+      "gutenberg_number": 2162,
+      "edition": "Anarchism and Other Essays; the file prints no imprint or year; Hippolyte Havel's Biographic Sketch (stripped) is dated New York, December 1910; Mother Earth Publishing Association, 1910",
+      "sha256": "c61730f7d74215f1c111ad23fd41fd81c93cb73761e6500966e1b2a8c6749449",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/emma_goldman/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/43490/pg43490.txt",
+      "gutenberg_number": 43490,
+      "edition": "The Social Significance of the Modern Drama; title page: Boston, Richard G. Badger, and Toronto, The Copp Clark Co., Limited; copyright 1914 by Richard G. Badger, The Gorham Press",
+      "sha256": "f53fa6e051019b4a98940f50464ff4a9915b1f9a9da7c167f4ebb54bec0e7c52",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/emma_goldman/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/60315/pg60315.txt",
+      "gutenberg_number": 60315,
+      "edition": "My Disillusionment in Russia; title page: Garden City, New York, Doubleday, Page & Company, 1923; First Edition",
+      "sha256": "93a360462c2f9360f092321c5133386ce6ee9ece57fb0cf2e270641be1c42597",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/emma_goldman/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/74192/pg74192.txt",
+      "gutenberg_number": 74192,
+      "edition": "My Further Disillusionment in Russia; title page: Garden City, New York, Doubleday, Page & Company, 1924; First Edition",
+      "sha256": "75570e4c506c5437b64acdb08b60288f3c36c284488251c39e1b5c1ec249f48d",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/emma_goldman/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71418/pg71418.txt",
+      "gutenberg_number": 71418,
+      "edition": "The Place of the Individual in Society (cover); first page headed \"The Individual, Society and the State\"; a pamphlet, Chicago, Free Society Forum, 1940",
+      "sha256": "77d3332a4f2d9e6164c20cd0a5a16feca3c81c8bd79542ae5772021f10781899",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/emma_goldman/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication (rule 13): each unit takes its book's year (the 1940 essay its pamphlet's); the twelve chapters of 1924 take the year they were first printed; Anarchism and Other Essays is dated 1910 throughout, PENDING, since several essays appeared first in Mother Earth and the book gives no printing. Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "eg-aoe-preface",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "Her preface to the book; first published with it, Mother Earth Publishing Association, New York, 1910 (PENDING: the brief dates every unit of the book 1910 and marks each PENDING)."
+      },
+      {
+        "unit_id": "eg-aoe-e01",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e02",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e03",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e04",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e05",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e06",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e07",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e08",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e09",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e10",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e11",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-aoe-e12",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in the book, Mother Earth Publishing Association, New York, 1910; the book prints no note of an earlier printing (PENDING: several essays appeared first in Mother Earth)."
+      },
+      {
+        "unit_id": "eg-smd-foreword",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-ibsen",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p01",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p02",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p03",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p04",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-strindberg",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p05",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p06",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p07",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-sudermann",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p08",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p09",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p10",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p11",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p12",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p13",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p14",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p15",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p16",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p17",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-shaw",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p18",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p19",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-galsworthy",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p20",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p21",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p22",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p23",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p24",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-yeats",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p25",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p26",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p27",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-russian",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-tolstoy",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p28",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-tchekhof",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p29",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p30",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p31",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-smd-p32",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published 1914 (Boston, Richard G. Badger)."
+      },
+      {
+        "unit_id": "eg-mdr-preface",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "Dated Berlin, July 1922; first published with the book, 1923 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mdr-c01",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c02",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c03",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c04",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c05",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c06",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c07",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c08",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c09",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c10",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c11",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c12",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c13",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c14",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c15",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c16",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c17",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c18",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c19",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c20",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mdr-c21",
+        "date": "1923",
+        "date_precision": "year",
+        "date_label": "1923",
+        "basis": "First published 1923 (Doubleday, Page), the book her publisher issued without its last twelve chapters."
+      },
+      {
+        "unit_id": "eg-mfd-preface",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "Dated Berlin, June 1924; first published with the book, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c01",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c02",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c03",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c04",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c05",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c06",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c07",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c08",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c09",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c10",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c11",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-mfd-c12",
+        "date": "1924",
+        "date_precision": "year",
+        "date_label": "1924",
+        "basis": "The twelve chapters her first publisher left out of My Disillusionment in Russia (1923); first printed here, 1924 (Doubleday, Page)."
+      },
+      {
+        "unit_id": "eg-iss",
+        "date": "1940",
+        "date_precision": "year",
+        "date_label": "1940",
+        "basis": "First published 1940 as a pamphlet (Chicago, Free Society Forum)."
+      }
+    ]
+  },
+  "locators": "<Work> (<year>), <division>. Divisions: Anarchism and Other Essays: Preface | <essay title>; The Social Significance of the Modern Drama: Foreword | <country>[, <playwright>][, <play>]; My Disillusionment in Russia and My Further Disillusionment in Russia: Preface | Ch. <ROMAN>, <title>; The Individual, Society and the State: none, the essay is one unit (\"The Individual, Society and the State (1940)\"). The year is the unit's own (rule 13). No locator is finer than its unit.",
+  "exclusions": [
+    "anarchism_and_other_essays: envelope: 2 spans",
+    "anarchism_and_other_essays: producer_line: 2 spans",
+    "anarchism_and_other_essays: title_page: 1 spans",
+    "anarchism_and_other_essays: contents: 1 spans",
+    "anarchism_and_other_essays: biographic_sketch: 1 spans",
+    "anarchism_and_other_essays: heading: 13 spans",
+    "anarchism_and_other_essays: epigraph: 1 spans",
+    "anarchism_and_other_essays: note_marker: 34 spans",
+    "anarchism_and_other_essays: note: 34 spans",
+    "social_significance_of_the_modern_drama: envelope: 2 spans",
+    "social_significance_of_the_modern_drama: title_page: 1 spans",
+    "social_significance_of_the_modern_drama: frontispiece: 1 spans",
+    "social_significance_of_the_modern_drama: heading: 57 spans",
+    "social_significance_of_the_modern_drama: asterisks: 22 spans",
+    "social_significance_of_the_modern_drama: contents: 1 spans",
+    "social_significance_of_the_modern_drama: half_title: 1 spans",
+    "social_significance_of_the_modern_drama: advertisements: 1 spans",
+    "my_disillusionment_in_russia: envelope: 2 spans",
+    "my_disillusionment_in_russia: producer_note: 1 spans",
+    "my_disillusionment_in_russia: title_page: 1 spans",
+    "my_disillusionment_in_russia: heading: 43 spans",
+    "my_disillusionment_in_russia: note_marker: 2 spans",
+    "my_disillusionment_in_russia: note: 2 spans",
+    "my_disillusionment_in_russia: contents: 1 spans",
+    "my_disillusionment_in_russia: half_title: 1 spans",
+    "my_further_disillusionment_in_russia: envelope: 2 spans",
+    "my_further_disillusionment_in_russia: title_page: 1 spans",
+    "my_further_disillusionment_in_russia: publishers_note: 1 spans",
+    "my_further_disillusionment_in_russia: heading: 25 spans",
+    "my_further_disillusionment_in_russia: contents: 1 spans",
+    "my_further_disillusionment_in_russia: half_title: 1 spans",
+    "my_further_disillusionment_in_russia: asterisks: 6 spans",
+    "my_further_disillusionment_in_russia: note_marker: 4 spans",
+    "my_further_disillusionment_in_russia: end_mark: 1 spans",
+    "my_further_disillusionment_in_russia: notes_section: 1 spans",
+    "individual_society_and_the_state: envelope: 2 spans",
+    "individual_society_and_the_state: title_page: 1 spans",
+    "individual_society_and_the_state: advertisement: 2 spans",
+    "individual_society_and_the_state: heading: 1 spans",
+    "individual_society_and_the_state: byline: 1 spans",
+    "individual_society_and_the_state: bold_mark: 44 spans",
+    "individual_society_and_the_state: sponsor_line: 1 spans",
+    "individual_society_and_the_state: transcribers_note: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "Written in English; no translation.",
+    "Not in the corpus: Living My Life (1931), her autobiography (the reading rule says it is not here); her pamphlets and articles other than the 1940 essay; Mother Earth (1906-17). The corpus is the five texts the design chat chose (rules 11, 12).",
+    "My Disillusionment in Russia (1923) and My Further Disillusionment in Russia (1924) are one book her publisher issued in two parts: the 1923 volume lacked its last twelve chapters, printed in 1924 as their own volume (her 1924 Preface tells it; the Publishers' Note, stripped, gives the publisher's account). Each volume numbers its chapters from I as printed (I-XXI and I-XII), and the locators keep that numbering.",
+    "The 1940 pamphlet's cover is titled \"The Place of the Individual in Society\", its first page \"The Individual, Society and the State\"; the unit takes the first-page heading (the brief), Project Gutenberg's record the cover title.",
+    "Block quotations stay, as the author quoting (rule 7). The Social Significance of the Modern Drama quotes the plays at length, speaker names and stage directions as printed (528 indented paragraphs, 32,049 of its 72,017 kept words): those words are the playwrights' and their characters'. The Russia books quote documents inside her narrative (41 indented paragraphs, 1,854 words): her 1917 pamphlet in the 1923 Preface; Makhno's conditions, the Kronstadt resolution, the Petrograd letter she signed with Berkman, Perkus and Petrovsky, a Moscow Anarcho-syndicalist protest, a prisoner's letter from Ryazan and Slastchev's order (1924). Anarchism and Other Essays sets off verse, her definition of Anarchism and Ferrer's last letter (11 paragraphs, 248 words). Quotations run into her paragraphs are not counted.",
+    "Stripped as another author's separate piece (rule 7): Hippolyte Havel's Biographic Sketch in Anarchism and Other Essays, with its heading, its epigraph from George Jacob Holyoake, its signature and date line; the Publishers' Note in My Further Disillusionment in Russia; the Mother Earth Publishing Association's advertisements after The Social Significance of the Modern Drama; in the 1940 pamphlet the advertisement for Rudolf Rocker's Nationalism and Its Relation to Culture, the Free Society Forum's sponsor lines and the back cover (The Vanguard, G. Maximov's pamphlet, Living My Life, the printer's mark).",
+    "Stripped as an epigraph (the brief; rule 15, a recorded gap): John Henry Mackay's poem \"Anarchy\", with his name, set before \"Anarchism: What It Really Stands For\". A quotation standing outside her prose is reached by no fixed rule; the cautious direction strips it. The verse that closes \"Prisons\" and the Ferrer essay is inside her essays and stays.",
+    "Stripped as notes (rule 2): every note, marker and body: the 34 notes gathered after eight of the essays (the Drama essay's are the English titles of the plays she names in German); the two footnotes of My Disillusionment in Russia, with their \"FOOTNOTE:\" labels; the four lettered footnotes of My Further Disillusionment in Russia.",
+    "Headings are stripped and carried in unit titles and locators (rule 3). The Afterword's section numerals II, III and IV (it prints no I) stay as the first line of their section (James's precedent).",
+    "The Social Significance of the Modern Drama is cut by play. Where a playwright's opening prose stands under his heading before his first play's heading (Ibsen, Strindberg, Sudermann, Shaw, Galsworthy, Yeats, Tolstoy, Tchekhof) it is its own unit, titled by country and playwright, as is the opening prose of The Russian Drama; where the play's heading follows the playwright's directly, the play's unit holds his opening prose. Maeterlinck's section prints no play heading: one unit, which discusses Monna Vanna (the contents list it).",
+    "Anarchism and Other Essays prints its last essay's heading \"The Modern Drama: A Powerful Disseminator of Radical Thought\", its contents \"The Drama: ...\"; the unit takes the printed heading.",
+    "Anarchism and Other Essays (pg2162) sets her italics in capitals, the producer's convention; kept as the file has them, not reversed (Austen's precedent). The other four files mark italics with underscores, kept as printed.",
+    "The 1940 pamphlet's bold type, marked =...= by the producer, is stripped to its words (rule 9).",
+    "Unit dates (rule 13): Anarchism and Other Essays 1910 for every unit, PENDING (the book prints no note of an earlier printing, and several essays appeared first in Mother Earth); The Social Significance of the Modern Drama 1914; My Disillusionment in Russia 1923 (its Preface dated July 1922); My Further Disillusionment in Russia 1924, the twelve chapters printed there first; The Individual, Society and the State 1940.",
+    "Words in square brackets are kept as printed and attributed to no one (rule 4): the glosses of Russian words in My Disillusionment in Russia, the distances given in miles and \"[Signed]\" in My Further Disillusionment in Russia, and a stage direction in a quoted play.",
+    "The 1940 pamphlet (pg71418) is the producer's corrected text: its transcriber's note (stripped) records two typographical corrections in her essay (\"goverment\" to \"government\", \"genuis\" to \"genius\"), punctuation corrected without note, and \"millenium\", \"wilful\" and \"wilfully\" kept as printed.",
+    "Names withheld with dashes in the Russia books (\"Dr. N----\", \"Doctor N----\", \"X----\") are kept as printed.",
+    "Part A closed after two verification rounds; the second round's findings were fixed and proved by mutation, with no further independent check.",
+    "Anarchism and Other Essays (pg2162), PENDING: Wilde's ballad printed \"THE BALLAD OF READING GOAL\" (Prisons); kept as printed (unit eg-aoe-e04, LF 3000)",
+    "Anarchism and Other Essays (pg2162), PENDING: italics set in capitals by the producer (ATTENTATER, STURM UND DRANG, titles), kept as printed, not reversed (Austen's precedent)",
+    "The Social Significance of the Modern Drama (pg43490), PENDING: a speaker's name printed \"_Fran Bergmann._\" for \"Frau\", twice (The Awakening of Spring); kept as printed (unit eg-smd-p13, LF 3117)",
+    "The Social Significance of the Modern Drama (pg43490), PENDING: italic markup kept as printed (Smith's precedent): 2938 underscores",
+    "My Disillusionment in Russia (pg60315), PENDING: Ch. V opens \"At A conference\", the printed small capitals of its first words read as two capitals; kept as printed (unit eg-mdr-c05, LF 1365)",
+    "My Disillusionment in Russia (pg60315), PENDING: italic markup kept as printed (Smith's precedent): 242 underscores",
+    "My Further Disillusionment in Russia (pg74192), PENDING: a stray \"0\" printed on its own line before the Petrograd letter (Ch. VI), with no blank line after it, so the letter's address line runs on into her sentence; kept as printed (unit eg-mfd-c06, LF 1720)",
+    "My Further Disillusionment in Russia (pg74192), PENDING: the Petrograd letter's signature block, printed in two columns (place and date beside the four names), read line by line, so the columns interleave in the kept text (Ch. VI); kept as printed (unit eg-mfd-c06, LF 1772)",
+    "My Further Disillusionment in Russia (pg74192), PENDING: italic markup kept as printed (Smith's precedent): 224 underscores",
+    "The Individual, Society and the State (pg71418), PENDING: \"harass the individual mast\" printed for \"most\"; kept as printed (unit eg-iss, LF 364)",
+    "The Individual, Society and the State (pg71418), PENDING: italic markup kept as printed (Smith's precedent): 4 underscores"
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

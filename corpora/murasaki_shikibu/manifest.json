@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "figure_id": "murasaki_shikibu",
+  "author": "Murasaki Shikibu",
+  "included_works": [
+    "The Tale of Genji, chapters 1-41 less chapter 38 (written by about 1010; tr. Arthur Waley in four parts: The Tale of Genji, 1925, chapters 1-9; The Sacred Tree, 1926, chapters 10-18; A Wreath of Cloud, 1927, chapters 19-28; Blue Trousers, 1928, chapters 29-41 less 38)",
+    "The Diary of Murasaki Shikibu (entries of 1008 to 1010; tr. Annie Shepley Omori and Kochi Doi, 1920)"
+  ],
+  "period": "Works of about 1008–1010",
+  "genre": "Court fiction and a court diary: a prose tale of the Heian court with its poems, and a diary of service to an empress",
+  "audience_context": "Prose written in Japanese, in the kana script of court women, at the Heian court. The Tale of Genji, a long tale of the life and loves of an emperor's son, written for readers at court and circulating by 1008, when the diary records it read aloud to the Emperor. The diary records the birth of Empress Shōshi's son in 1008 and court life to 1010, with portraits of the empress's ladies and a passage in the form of a letter. Neither was printed in her life; both were copied by hand.",
+  "authorship_status": "English translations by two hands. Excluded as not hers: every title page, half-title, imprint, dedication, contents list, list of persons and genealogical table; Arthur Waley's prefaces, his introductions (Fiction in Japan Previous to The Tale of Genji, The Art of Murasaki and Note on the Text in part 2; the introduction with its Notes in part 3), his summaries of earlier volumes and the Situation at the Beginning of Volume IV, his Appendices I and II, and the By the same author list; Amy Lowell's introduction, the translators' note, the list of illustrations, the appendix, the illustrations and their captions in the volume of court diaries; the Sarashina diary and the diary of Izumi Shikibu, another author's pieces in that volume; the translators' square-bracket insertions and bracketed labels in her diary, one year inserted without brackets, its heading's dateline and two braces of a poem's layout; every transcriber's note, change list, correction mark and correction line, and a row of asterisks. Every note is excluded (standing rule).",
+  "prompt_edition": "in English translation",
+  "reading_rule": "You wrote in Japanese; these are English translations: chapters 1 to 41 of The Tale of Genji by Arthur Waley (1925–28), who left out one chapter and shortened others, and your diary by Annie Shepley Omori and Kochi Doi (1920). The Tale of Genji is fiction: what a character says, thinks or does is the character's, not your view; your diary is your own voice. The translators wrote in the English of the 1920s and chose its words and images: do not take their vocabulary for yours. Name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": "Arthur Waley; Annie Shepley Omori and Kochi Doi",
+    "language": "English",
+    "print_edition": [
+      {
+        "gutenberg_number": 66057,
+        "work": "The Tale of Genji, part 1: chapters 1-9",
+        "edition": "Boston and New York, Houghton Mifflin, 1925, as the file's title page states it",
+        "translator": "Arthur Waley"
+      },
+      {
+        "gutenberg_number": 67111,
+        "work": "The Sacred Tree, being the second part of The Tale of Genji: chapters 10-18",
+        "edition": "Boston and New York, Houghton Mifflin, 1926, as the file's title page states it",
+        "translator": "Arthur Waley"
+      },
+      {
+        "gutenberg_number": 75852,
+        "work": "A Wreath of Cloud, being the third part of The Tale of Genji: chapters 19-28",
+        "edition": "Boston and New York, Houghton Mifflin, 1927, as the file's title page states it",
+        "translator": "Arthur Waley"
+      },
+      {
+        "gutenberg_number": 77408,
+        "work": "Blue Trousers, being the fourth part of The Tale of Genji: chapters 29-41 less 38",
+        "edition": "Boston and New York, Houghton Mifflin, 1928, as the file's title page states it",
+        "translator": "Arthur Waley"
+      },
+      {
+        "gutenberg_number": 47151,
+        "work": "Diaries of Court Ladies of Old Japan, section II: The Diary of Murasaki Shikibu (the other sections excluded)",
+        "edition": "Boston and New York, Houghton Mifflin, 1920, as the file's title page states it",
+        "translator": "Annie Shepley Omori and Kochi Doi"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/66057/pg66057.txt",
+      "gutenberg_number": 66057,
+      "edition": "Waley, part 1, 1925",
+      "sha256": "5290fcd9644228c3f61eee6787533e2c9db7bc073677619facb10a127533e0a8",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/murasaki_shikibu/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/67111/pg67111.txt",
+      "gutenberg_number": 67111,
+      "edition": "Waley, part 2, 1926",
+      "sha256": "bdc7a206fefff438f6e8b27ad6d1e7c5b5457ba513bae70f6942ab1f550efd5c",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/murasaki_shikibu/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/75852/pg75852.txt",
+      "gutenberg_number": 75852,
+      "edition": "Waley, part 3, 1927",
+      "sha256": "53a1e83b951a9313c2684a0f5026b1c025f28edb3f4af930daf1d954b7ca98f1",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/murasaki_shikibu/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/77408/pg77408.txt",
+      "gutenberg_number": 77408,
+      "edition": "Waley, part 4, 1928",
+      "sha256": "01a44b37a494bec818d42e8ce80421b5fe31b0fb08eac5614a34f8975b783b01",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/murasaki_shikibu/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/47151/pg47151.txt",
+      "gutenberg_number": 47151,
+      "edition": "Omori and Doi, 1920",
+      "sha256": "bbd1f1d8aa478e3eb52722de169b897d3e6cb25e8926e02222b24f4fb2f1eff0",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/murasaki_shikibu/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Dated as written (O13; O58): every unit 1010, labelled \"c. 1010\", the date by which her texts here were written; neither work was printed in her life. The tale's units are PENDING: the tale's composition is not dated more finely, chapter by chapter. Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "ms-genji-01",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-02",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-03",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-04",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-05",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-06",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-07",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-08",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-09",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-10",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-11",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-12",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-13",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-14",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-15",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-16",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-17",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-18",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-19",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-20",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-21",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-22",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-23",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-24",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-25",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-26",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-27",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-28",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-29",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-30",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-31",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-32",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-33",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-34",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-35",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-36",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-37",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-39",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-40",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-genji-41",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-diary-1",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-diary-2",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-diary-3",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      },
+      {
+        "unit_id": "ms-diary-4",
+        "date": "1010",
+        "date_precision": "year",
+        "date_label": "c. 1010",
+        "basis": "Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely."
+      }
+    ]
+  },
+  "locators": "<Work> (c. 1010), <division>. The Tale of Genji (c. 1010): Chapter <n>: <Waley's title> (Waley, <part>, <year>, chapter <ROMAN>), n in the tale's order 1-41, 38 absent, and Waley's own numbering after it; The Diary of Murasaki Shikibu (c. 1010): Part <n>: <the opening words of the part>, four parts divided where the text itself breaks.",
+  "exclusions": [
+    "genji_1: envelope: 2 spans",
+    "genji_1: title_page: 1 spans",
+    "genji_1: dedication: 1 spans",
+    "genji_1: preface: 1 spans",
+    "genji_1: contents: 1 spans",
+    "genji_1: persons_list: 1 spans",
+    "genji_1: genealogical_tables: 1 spans",
+    "genji_1: heading: 18 spans",
+    "genji_1: note_marker: 152 spans",
+    "genji_1: notes: 9 spans",
+    "genji_1: appendix: 2 spans",
+    "genji_1: transcribers_note: 1 spans",
+    "genji_1: change_list: 1 spans",
+    "genji_2: envelope: 2 spans",
+    "genji_2: title_page: 1 spans",
+    "genji_2: dedication: 1 spans",
+    "genji_2: imprint: 1 spans",
+    "genji_2: preface: 1 spans",
+    "genji_2: contents: 1 spans",
+    "genji_2: persons_list: 1 spans",
+    "genji_2: genealogical_tables: 1 spans",
+    "genji_2: summary: 1 spans",
+    "genji_2: introduction: 1 spans",
+    "genji_2: heading: 19 spans",
+    "genji_2: note_marker: 167 spans",
+    "genji_2: notes: 9 spans",
+    "genji_2: transcribers_note: 1 spans",
+    "genji_2: change_list: 1 spans",
+    "genji_3: envelope: 2 spans",
+    "genji_3: transcribers_note: 2 spans",
+    "genji_3: half_title: 1 spans",
+    "genji_3: title_page: 1 spans",
+    "genji_3: imprint: 1 spans",
+    "genji_3: dedication: 1 spans",
+    "genji_3: preface: 1 spans",
+    "genji_3: contents: 1 spans",
+    "genji_3: persons_list: 1 spans",
+    "genji_3: summary: 1 spans",
+    "genji_3: introduction: 1 spans",
+    "genji_3: heading: 22 spans",
+    "genji_3: note_marker: 176 spans",
+    "genji_3: notes: 10 spans",
+    "genji_3: correction_mark: 4 spans",
+    "genji_3: correction_note: 4 spans",
+    "genji_4: envelope: 2 spans",
+    "genji_4: half_title: 1 spans",
+    "genji_4: by_same_author: 1 spans",
+    "genji_4: title_page: 1 spans",
+    "genji_4: imprint: 1 spans",
+    "genji_4: dedication: 1 spans",
+    "genji_4: contents: 1 spans",
+    "genji_4: persons_list: 1 spans",
+    "genji_4: situation: 1 spans",
+    "genji_4: heading: 29 spans",
+    "genji_4: note_marker: 179 spans",
+    "genji_4: notes: 12 spans",
+    "genji_4: separator: 1 spans",
+    "genji_4: note: 2 spans",
+    "genji_4: transcribers_note: 1 spans",
+    "diary: envelope: 2 spans",
+    "diary: title_page: 1 spans",
+    "diary: frontispiece: 1 spans",
+    "diary: translators_note: 1 spans",
+    "diary: contents: 1 spans",
+    "diary: illustrations_list: 1 spans",
+    "diary: introduction: 1 spans",
+    "diary: half_title: 1 spans",
+    "diary: other_diary: 2 spans",
+    "diary: heading: 2 spans",
+    "diary: note_marker: 111 spans",
+    "diary: dateline: 1 spans",
+    "diary: translators_bracket: 92 spans",
+    "diary: illustration: 5 spans",
+    "diary: translators_label: 8 spans",
+    "diary: translators_year: 1 spans",
+    "diary: brace: 2 spans",
+    "diary: notes: 1 spans",
+    "diary: appendix: 1 spans",
+    "diary: producer_line: 1 spans"
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "The Tale of Genji: chapter 38, Suzumushi (The Bell Cricket), is absent: Waley left it out of Blue Trousers. Chapters 42-54, Waley's parts 5 and 6 (1932-33), are absent: not yet public domain in the USA. Both are recorded as absent and never fetched elsewhere (Rule 11; K14).",
+    "The Tale of Genji: Waley shortened chapters as he translated, and his cuts are not marked in the text; what is kept is his abridged translation, and a passage missing from it may be his cut, not her omission.",
+    "The Tale of Genji: Waley's parenthetical glosses inside the text (\"Fujitsubo (Wistaria Tub)\") are kept as printed, as are all parentheses: they may carry the narrator's asides too (\"he lived it matters not when\"), and the two are not told apart (Rule 4; Machiavelli's precedent).",
+    "The Tale of Genji: the narrator's own asides on what the tale leaves out (\"as is my rule in such cases I have thought it better to omit them\") are the tale's and are kept.",
+    "The Tale of Genji: units are its chapters, numbered in the tale's order (1-41, 38 absent); Waley's own numbering (I-IX, X-XVIII, I-X and I-XII in his four parts) is in the locators only. No chapter is split as a unit: no long chapter carries a break of its own in the text; the two breaks printed as an extra blank line (chapters 8 and 40) and one row of asterisks (chapter 33, stripped, Rule 9) are kept as paragraph breaks.",
+    "The Tale of Genji, chapters 34 and 35: Waley's heading \"WAKANA ('Young Shoots'), PART I\" and \"PART II\" is stripped to the unit titles \"Wakana, Part I\" and \"Wakana, Part II\".",
+    "Unit dates (Rule 13; O58), PENDING for every unit of The Tale of Genji: each is dated 1010 (\"c. 1010\") with the diary, by the basis \"Written by about 1010: the diary's entries run from 1008 into 1010, and it mentions the tale in 1008; the tale's composition is not dated more finely.\"",
+    "The Diary of Murasaki Shikibu (pg47151): only section II of the volume is kept, from \"As the autumn season approaches the Tsuchimikado\" to \"The Prime Minister's gift was flutes put into two boxes.\" Its heading's dateline \"A.D. 1007-1010\" is the translators' and is stripped (Rule 9); its own date lines (\"Twenty-sixth day.\", \"Tenth day of the Long-moon month.\") are kept (Rule 6).",
+    "The Diary of Murasaki Shikibu: the translators' square-bracket insertions (92 inside sentences, the years \"[1008]\" and \"[1010]\" among them, and 8 bracketed labels such as \"[Here an interval occurs.]\") are stripped by their own convention (\"The words in square brackets have been inserted by the translators\"; Rule 1), with the white space before an insertion that punctuation follows. Recorded gap (Rule 15): two insertions supplied a word the sentence needs, and the sentences now read \"If I became accustomed to my bashfulness would be overcome\" (was \"[court life]\") and \"They rebuke me in the.\" (was \"[shade i.e. behind my back]\"); no stripped insertion leaves a sentence without its verb or subject.",
+    "The Diary of Murasaki Shikibu: the year in \"On the eleventh of the First month, 1009, in the early morning\" is printed without brackets, but the translators bracket the diary's other years (\"[1008]\", \"[1010]\") and nothing marks it as hers; it is stripped with its comma as the translators' (Rules 1, 15), so the sentence reads \"On the eleventh of the First month, in the early morning\".",
+    "The Diary of Murasaki Shikibu: the plum-branch poem prints a word's two meanings, \"love\" and \"sourness\", one above the other with braces; the two braces are stripped (Rule 9) and both words kept, so the line reads \"love Being notorious for sourness\".",
+    "The Diary of Murasaki Shikibu: divided into four parts where the text itself breaks, by size: at the diary's opening, at the dated entry \"The first day of the Frost month\", at the turn to the letter-like passage (the portraits of the empress's ladies, from \"Lady Dainagon is very small\", to \"it was only accident that closed my descriptions of others.\"), and at the dated entry \"On the eleventh of the First month, 1009\". The translators' bracketed labels at some of these places are stripped and never set a division.",
+    "The Diary of Murasaki Shikibu: in the letter-like passage the names of the ladies she describes and judges are printed in capitals (\"LADY DAINAGON is very small\", \"LADY SEISHONAGON. A very proud person\", \"MASA HIRA EMON\"); they are words of her sentences and are kept as printed.",
+    "The Diary of Murasaki Shikibu: Amy Lowell's introduction (stripped) quotes the diary in this translation; the leak guard reads the raw text with the note markers deleted, so that her quotation of a sentence printed with a marker inside it (\"The beaten[57] stuffs\") is matched to the diary's own sentence.",
+    "The producers' changes are kept as the files print them: the change lists of pg66057 (16 changes) and pg67111 (5), the corrections table of pg77408 (2, one of them a heading), the four words marked ♦ in pg75852, ellipses re-spaced for reflow (\"...'\" with a space before it), and punctuation \"silently corrected\" (pg75852, pg77408).",
+    "PENDING: A Wreath of Cloud: four words corrected by the producer and marked ♦ (\"Zembō’s\", \"something\", \"Nijō-in\", \"opportunities\"); the marks and correction lines are stripped, the corrected words kept as the file prints them.",
+    "PENDING: Blue Trousers, chapter III: \"what you have just told I me\" printed with a stray \"I\"; kept as printed.",
+    "PENDING: genji_1: italic markup kept as printed (Smith's precedent): 90 underscores; genji_2: italic markup kept as printed (Smith's precedent): 68 underscores; genji_3: italic markup kept as printed (Smith's precedent): 86 underscores; genji_4: italic markup kept as printed (Smith's precedent): 32 underscores; diary: italic markup kept as printed (Smith's precedent): 106 underscores.",
+    "Notes, all stripped, printed with slips the strip absorbs: two bodies numbered [18] in chapter 7; the marker [7] twice in chapter 17; one body \"[65], [66]\" for two markers in chapter 21; [118] and [134] printed twice in chapter 23 where [119] and [137] belong; [162] twice in chapter 25 where [163] belongs; [45] twice in chapter 31; two bodies ([68], [69]) printed inside chapter 33's text, not at its end; the diary's [95] printed \"95\" without brackets.",
+    "Part A closed after two verification rounds; the second round's findings were fixed and proved by mutation, with no further independent check."
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

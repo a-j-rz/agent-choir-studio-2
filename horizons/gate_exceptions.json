@@ -395,6 +395,66 @@
       ],
       "reason": "Latin 'audita et visa', things heard and seen; not the visa of 1920. O54: a word the author's text cannot lose.",
       "decided": "design chat under O65's delegation, 2026-12-13 (final four)"
+    },
+    {
+      "figure_id": "florence_nightingale",
+      "chunk_id": "fn-sn-n4-01-001",
+      "matched_surface": "inspector general's",
+      "terms": [
+        "inspector general"
+      ],
+      "reason": "'For the production of an Inspector-General’s letter assigning “reasons” for preferring Nuns to secular Nurses' (Subsidiary Notes, IV.1): the Army Medical Department's Inspector-General of Hospitals, a medical rank of 1858, not the modern office that audits a government department. The term stays a breach term for the Detective.",
+      "decided": "design chat, 2026-12-18 (figures 25–28), on O54's rule"
+    },
+    {
+      "figure_id": "florence_nightingale",
+      "chunk_id": "fn-sn-n4-13-010",
+      "matched_surface": "inspector general",
+      "terms": [
+        "inspector general"
+      ],
+      "reason": "'This flooring would never satisfy the eye or the mind of an English Inspector-General or Surgeon' (Subsidiary Notes, IV.13): the army's Inspector-General of Hospitals, a medical rank named beside the Surgeon, not the modern office that audits a government department. The term stays a breach term for the Detective.",
+      "decided": "design chat, 2026-12-18 (figures 25–28), on O54's rule"
+    },
+    {
+      "figure_id": "florence_nightingale",
+      "chunk_id": "fn-sn-t1-002",
+      "matched_surface": "precarious work",
+      "terms": [
+        "precarious work"
+      ],
+      "reason": "Women 'who preserve their chastity, and struggle through their lives as they can, on precarious work and insufficient wages' (Subsidiary Notes, Thoughts Submitted by Order, I. Hospital-Nurses): the uncertain, ill-paid work open to women in London in 1858, not precarious work as a labour-market category. The term stays a breach term for the Detective.",
+      "decided": "design chat, 2026-12-18 (figures 25–28), on O54's rule"
+    },
+    {
+      "figure_id": "maria_montessori",
+      "chunk_id": "mm-pa-c01a-002",
+      "matched_surface": "independent living",
+      "terms": [
+        "independent living"
+      ],
+      "reason": "'Now, when we have an independent living cell, it represents an _individual_' (Pedagogical Anthropology, Ch. I, Certain Principles of General Biology): a cell that lives on its own, in her account of general biology, not the independent living movement of the 1970s. The term stays a breach term for the Detective.",
+      "decided": "design chat, 2026-12-18 (figures 25–28), on O54's rule"
+    },
+    {
+      "figure_id": "maria_montessori",
+      "chunk_id": "mm-pa-c01c-091",
+      "matched_surface": "care working",
+      "terms": [
+        "care work"
+      ],
+      "reason": "'Medical care working hand in hand with pedagogy may save from parasitism individual human beings who otherwise would be lost' (Pedagogical Anthropology, Ch. I, The Stature): medical care, a noun, working together with pedagogy, not paid or unpaid care work as a social category. The term stays a breach term for the Detective.",
+      "decided": "design chat, 2026-12-18 (figures 25–28), on O54's rule"
+    },
+    {
+      "figure_id": "maria_montessori",
+      "chunk_id": "mm-pa-c07-037",
+      "matched_surface": "personal data",
+      "terms": [
+        "personal data"
+      ],
+      "reason": "'But what is still more important is to find out one's own _personal_ _data_', where 'everyone, even the most experienced, has his own _personal_ _error_' (Pedagogical Anthropology, Ch. VII, Technical Part): the measurer's own constant error in taking anthropometric measurements, not personal data in the sense of data protection. The term stays a breach term for the Detective.",
+      "decided": "design chat, 2026-12-18 (figures 25–28), on O54's rule"
     }
   ]
 }

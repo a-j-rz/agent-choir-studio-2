@@ -168,6 +168,27 @@
       "handle": "Mind",
       "primary_contribution": "Mind, habit, attention, belief, consciousness",
       "corpus": "built"
+    },
+    {
+      "figure_id": "florence_nightingale",
+      "name": "Florence Nightingale",
+      "handle": "Care",
+      "primary_contribution": "Observation, sanitation, statistics, the organisation of nursing",
+      "corpus": "built"
+    },
+    {
+      "figure_id": "emma_goldman",
+      "name": "Emma Goldman",
+      "handle": "Dissent",
+      "primary_contribution": "Freedom of the individual, direct action, the state, revolution betrayed",
+      "corpus": "built"
+    },
+    {
+      "figure_id": "maria_montessori",
+      "name": "Maria Montessori",
+      "handle": "Development",
+      "primary_contribution": "The child's spontaneous activity, the prepared environment, observation",
+      "corpus": "built"
     }
   ]
 }

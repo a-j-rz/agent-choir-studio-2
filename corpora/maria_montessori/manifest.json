@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "figure_id": "maria_montessori",
+  "author": "Maria Montessori",
+  "included_works": [
+    "The Montessori Method (Il metodo della pedagogia scientifica, 1909; tr. Anne E. George, 1912, with additions and revisions of her own): her Preface to the American Edition (1912) and Chapters I-XXII",
+    "Pedagogical Anthropology (L'antropologia pedagogica, 1910; tr. Frederic Taber Cooper, 1913): her Preface, the Introduction and Chapters I-X",
+    "Dr. Montessori's Own Handbook (1914, first published in English): her Note by the Author, her Preface and the eleven sections",
+    "Spontaneous Activity in Education (L'autoeducazione nelle scuole elementari, 1916; tr. Florence Simmonds, 1917): Chapters I-IX"
+  ],
+  "period": "Works of 1909-1916, in English translations of 1912-1917",
+  "genre": "Education, pedagogy and pedagogical anthropology: a book on method, university lectures, a handbook and a book on the education of older children",
+  "audience_context": "Books she published: the account of her method in the first \"Children's Houses\" in Rome; her lectures on pedagogical anthropology at the University of Rome; a short manual of the method for families; and her book on the education of children from seven to eleven.",
+  "authorship_status": "Her own words in English translation by several hands (the Handbook names no translator). Excluded as not hers: every title page, imprint, contents list, list of illustrations, index, transcriber's note and producer's line; Henry W. Holmes's Introduction and the publishers' Acknowledgments (The Montessori Method); the translator's three bracketed notes (Pedagogical Anthropology); the forms, questions and case history by other hands that Chapter IX of Pedagogical Anthropology reproduces; two chapter epigraphs; the producer's bold marks and asterisk lines. Excluded by rule though hers: every note; dedications, carried in unit titles; tables, charts, blank forms, lists of numbers and multi-line calculations; figures and their captions; two section synopses and the appendix tables of Pedagogical Anthropology. Words in square brackets are kept as printed and not attributed.",
+  "prompt_edition": "in English translation",
+  "reading_rule": "You wrote in Italian; these are English translations by several hands: The Montessori Method (1909; translated by Anne E. George, 1912, with additions and revisions of your own), Pedagogical Anthropology (1910; Frederic Taber Cooper, 1913), your Own Handbook (1914), and Spontaneous Activity in Education (1916; Florence Simmonds, 1917). Your later books are not here. Pedagogical Anthropology uses the racial classifications and rankings of the anthropology of its day: when a passage relies on them, say so and give its year. Where you quote another teacher's lesson or another writer, those words are theirs. Name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": "Anne E. George; Frederic Taber Cooper; Florence Simmonds",
+    "language": "English",
+    "note": "Translated from the Italian, except Dr. Montessori's Own Handbook, first published in English (no translator named). One translation per work (rule 12).",
+    "print_edition": [
+      {
+        "gutenberg_number": 39863,
+        "work": "The Montessori Method",
+        "edition": "The Montessori Method: Scientific Pedagogy as Applied to Child Education in \"The Children's Houses\", with additions and revisions by the author; New York, Frederick A. Stokes Company, 1912 (title page MCMXII)",
+        "translator": "Anne E. George"
+      },
+      {
+        "gutenberg_number": 46643,
+        "work": "Pedagogical Anthropology",
+        "edition": "Pedagogical Anthropology; New York, Frederick A. Stokes Company, 1913 (title page MCMXIII; copyright July 1913)",
+        "translator": "Frederic Taber Cooper"
+      },
+      {
+        "gutenberg_number": 29635,
+        "work": "Dr. Montessori's Own Handbook",
+        "edition": "Dr. Montessori's Own Handbook; New York, Frederick A. Stokes Company, 1914 (copyright 1914, \"FASC May, 1914\")",
+        "translator": null
+      },
+      {
+        "gutenberg_number": 24727,
+        "work": "Spontaneous Activity in Education",
+        "edition": "Spontaneous Activity in Education (The Advanced Montessori Method); New York, Frederick A. Stokes Company, 1917 (copyright 1917)",
+        "translator": "Florence Simmonds"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/39863/pg39863.txt",
+      "gutenberg_number": 39863,
+      "edition": "The Montessori Method: Scientific Pedagogy as Applied to Child Education in \"The Children's Houses\", with additions and revisions by the author; New York, Frederick A. Stokes Company, 1912 (title page MCMXII)",
+      "sha256": "0427eeb7443e62b65a5a9e2c5364a9e94548fb3cc3bceef7952ddc20d2243261",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/maria_montessori/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/46643/pg46643.txt",
+      "gutenberg_number": 46643,
+      "edition": "Pedagogical Anthropology; New York, Frederick A. Stokes Company, 1913 (title page MCMXIII; copyright July 1913)",
+      "sha256": "3c45f5e708ba0e87aaabcc724167b34fdf32273548ded1143b46e53a118ddb64",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/maria_montessori/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/29635/pg29635.txt",
+      "gutenberg_number": 29635,
+      "edition": "Dr. Montessori's Own Handbook; New York, Frederick A. Stokes Company, 1914 (copyright 1914, \"FASC May, 1914\")",
+      "sha256": "e84c99271f78b805a5271e8c8f5f8ac254b1daa14f12f5bb677ebc4d43cf4d02",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/maria_montessori/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/24727/pg24727.txt",
+      "gutenberg_number": 24727,
+      "edition": "Spontaneous Activity in Education (The Advanced Montessori Method); New York, Frederick A. Stokes Company, 1917 (copyright 1917)",
+      "sha256": "488d60d45bad1ce4f9d0ad96b61f45785f27f9445f985d2b6ee83757aec8f415",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/maria_montessori/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication (rule 13), in Italian, the language she wrote, where the book first appeared in Italian: The Montessori Method 1909, its Preface to the American Edition 1912 (signed Rome, 1912) and Chapters XX and XXI 1912 (written for the American edition, as each says); Pedagogical Anthropology 1910, its Preface (no date line) 1910, PENDING; the Handbook 1914 (first published in English); Spontaneous Activity in Education 1916. Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "mm-met-preface",
+        "date": "1912",
+        "date_precision": "year",
+        "date_label": "1912",
+        "basis": "Her Preface to the American Edition, signed \"Rome, 1912\"; first published with the translation, 1912."
+      },
+      {
+        "unit_id": "mm-met-c01",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c02",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c03",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c04",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c05",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c06",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c07",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c08",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c09",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c10",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c11",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c12",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c13",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c14",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c15",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c16",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c17",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c18",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c19",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-met-c20",
+        "date": "1912",
+        "date_precision": "year",
+        "date_label": "1912",
+        "basis": "Written for the American edition (1912), as the chapter itself says; first printed in English, tr. Anne E. George, with Dorothy Canfield Fisher's share of the new work (the Acknowledgments)."
+      },
+      {
+        "unit_id": "mm-met-c21",
+        "date": "1912",
+        "date_precision": "year",
+        "date_label": "1912",
+        "basis": "Written for the American edition (1912), as the chapter itself says; first printed in English, tr. Anne E. George, with Dorothy Canfield Fisher's share of the new work (the Acknowledgments)."
+      },
+      {
+        "unit_id": "mm-met-c22",
+        "date": "1909",
+        "date_precision": "year",
+        "date_label": "1909",
+        "basis": "First published in Italian as Il metodo della pedagogia scientifica applicato all'educazione infantile nelle Case dei Bambini (1909); this text the English translation by Anne E. George (1912), \"with additions and revisions by the author\" that the text does not mark (caveat)."
+      },
+      {
+        "unit_id": "mm-pa-preface",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "Her Preface; it carries no date line; dated 1910, the Italian book's year (PENDING)."
+      },
+      {
+        "unit_id": "mm-pa-intro",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c01a",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c01b",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c01c",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c01d",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c02a",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c02b",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c03",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c04",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c05",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c06",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c07",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c08",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c09",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-pa-c10",
+        "date": "1910",
+        "date_precision": "year",
+        "date_label": "1910",
+        "basis": "First published in Italian as L'antropologia pedagogica (1910); this text the English translation by Frederic Taber Cooper (1913)."
+      },
+      {
+        "unit_id": "mm-hb-note",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-preface",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s01",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s02",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s03",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s04",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s05",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s06",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s07",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s08",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s09",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s10",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-hb-s11",
+        "date": "1914",
+        "date_precision": "year",
+        "date_label": "1914",
+        "basis": "First published in English, Dr. Montessori's Own Handbook (New York, Stokes, 1914); no translator named."
+      },
+      {
+        "unit_id": "mm-sa-c01",
+        "date": "1916",
+        "date_precision": "year",
+        "date_label": "1916",
+        "basis": "First published in Italian as L'autoeducazione nelle scuole elementari (1916); this text the English translation by Florence Simmonds (1917)."
+      },
+      {
+        "unit_id": "mm-sa-c02",
+        "date": "1916",
+        "date_precision": "year",
+        "date_label": "1916",
+        "basis": "First published in Italian as L'autoeducazione nelle scuole elementari (1916); this text the English translation by Florence Simmonds (1917)."
+      },
+      {
+        "unit_id": "mm-sa-c03",
+        "date": "1916",
+        "date_precision": "year",
+        "date_label": "1916",
+        "basis": "First published in Italian as L'autoeducazione nelle scuole elementari (1916); this text the English translation by Florence Simmonds (1917)."
+      },
+      {
+        "unit_id": "mm-sa-c04",
+        "date": "1916",
+        "date_precision": "year",
+        "date_label": "1916",
+        "basis": "First published in Italian as L'autoeducazione nelle scuole elementari (1916); this text the English translation by Florence Simmonds (1917)."
+      },
+      {
+        "unit_id": "mm-sa-c05",
+        "date": "1916",
+        "date_precision": "year",
+        "date_label": "1916",
+        "basis": "First published in Italian as L'autoeducazione nelle scuole elementari (1916); this text the English translation by Florence Simmonds (1917)."
+      },
+      {
+        "unit_id": "mm-sa-c06",
+        "date": "1916",
+        "date_precision": "year",
+        "date_label": "1916",
+        "basis": "First published in Italian as L'autoeducazione nelle scuole elementari (1916); this text the English translation by Florence Simmonds (1917)."
+      },
+      {
+        "unit_id": "mm-sa-c07",
+        "date": "1916",
+        "date_precision": "year",
+        "date_label": "1916",
+        "basis": "First published in Italian as L'autoeducazione nelle scuole elementari (1916); this text the English translation by Florence Simmonds (1917)."
+      },
+      {
+        "unit_id": "mm-sa-c08",
+        "date": "1916",
+        "date_precision": "year",
+        "date_label": "1916",
+        "basis": "First published in Italian as L'autoeducazione nelle scuole elementari (1916); this text the English translation by Florence Simmonds (1917)."
+      },
+      {
+        "unit_id": "mm-sa-c09a",
+        "date": "1916",
+        "date_precision": "year",
+        "date_label": "1916",
+        "basis": "First published in Italian as L'autoeducazione nelle scuole elementari (1916); this text the English translation by Florence Simmonds (1917)."
+      },
+      {
+        "unit_id": "mm-sa-c09b",
+        "date": "1916",
+        "date_precision": "year",
+        "date_label": "1916",
+        "basis": "First published in Italian as L'autoeducazione nelle scuole elementari (1916); this text the English translation by Florence Simmonds (1917)."
+      }
+    ]
+  },
+  "locators": "<Work> (<year>), <division>. Divisions: The Montessori Method: Preface to the American Edition | Ch. <ROMAN>, <title>; Pedagogical Anthropology: Preface | Introduction, <title> | Ch. <ROMAN>, <title>[: <her division heading>] (Chapters I and II are split at her own headings); Dr. Montessori's Own Handbook: Note by the Author | Preface | <section title>; Spontaneous Activity in Education: Ch. <ROMAN>, <title>[: The Moral Question]. The year is the unit's own (rule 13). No locator is finer than its unit; her headings inside a unit stay in the text as the first line of their section.",
+  "exclusions": [
+    "montessori_method: envelope: 2 spans",
+    "montessori_method: producer_line: 2 spans",
+    "montessori_method: illustration: 29 spans",
+    "montessori_method: title_page: 1 spans",
+    "montessori_method: dedication: 1 spans",
+    "montessori_method: acknowledgments: 1 spans",
+    "montessori_method: heading: 46 spans",
+    "montessori_method: contents: 1 spans",
+    "montessori_method: illustration_list: 1 spans",
+    "montessori_method: introduction: 1 spans",
+    "montessori_method: note_marker: 13 spans",
+    "montessori_method: note: 15 spans",
+    "montessori_method: table: 11 spans",
+    "montessori_method: epigraph: 2 spans",
+    "montessori_method: end_mark: 1 spans",
+    "pedagogical_anthropology: envelope: 2 spans",
+    "pedagogical_anthropology: producer_line: 1 spans",
+    "pedagogical_anthropology: title_page: 1 spans",
+    "pedagogical_anthropology: dedication: 1 spans",
+    "pedagogical_anthropology: heading: 27 spans",
+    "pedagogical_anthropology: contents: 1 spans",
+    "pedagogical_anthropology: bold_mark: 64 spans",
+    "pedagogical_anthropology: note_marker: 47 spans",
+    "pedagogical_anthropology: notes_section: 6 spans",
+    "pedagogical_anthropology: illustration: 155 spans",
+    "pedagogical_anthropology: table: 104 spans",
+    "pedagogical_anthropology: synopsis: 2 spans",
+    "pedagogical_anthropology: translator_note: 4 spans",
+    "pedagogical_anthropology: asterisks: 6 spans",
+    "pedagogical_anthropology: other_author: 7 spans",
+    "pedagogical_anthropology: appendix: 1 spans",
+    "pedagogical_anthropology: index: 1 spans",
+    "pedagogical_anthropology: transcribers_note: 1 spans",
+    "own_handbook: envelope: 2 spans",
+    "own_handbook: producer_line: 1 spans",
+    "own_handbook: illustration: 45 spans",
+    "own_handbook: title_page: 1 spans",
+    "own_handbook: dedication: 1 spans",
+    "own_handbook: heading: 13 spans",
+    "own_handbook: contents: 1 spans",
+    "own_handbook: illustration_list: 1 spans",
+    "own_handbook: asterisks: 17 spans",
+    "own_handbook: translator_note: 1 spans",
+    "own_handbook: note: 2 spans",
+    "own_handbook: caption: 1 spans",
+    "own_handbook: note_marker: 1 spans",
+    "own_handbook: end_mark: 1 spans",
+    "own_handbook: transcribers_note: 1 spans",
+    "spontaneous_activity: envelope: 2 spans",
+    "spontaneous_activity: producer_line: 1 spans",
+    "spontaneous_activity: title_page: 1 spans",
+    "spontaneous_activity: contents: 1 spans",
+    "spontaneous_activity: asterisks: 59 spans",
+    "spontaneous_activity: heading: 20 spans",
+    "spontaneous_activity: bold_mark: 56 spans",
+    "spontaneous_activity: note_marker: 10 spans",
+    "spontaneous_activity: note: 10 spans",
+    "spontaneous_activity: table: 1 spans",
+    "spontaneous_activity: caption: 3 spans",
+    "spontaneous_activity: illustration: 10 spans",
+    "spontaneous_activity: translator_note: 8 spans",
+    "pg42869 (The Montessori Elementary Material, tr. Arthur Livingston, 1917): not fetched; out by the BUILD brief: its English is an adaptation (its translator's note says the grammar part was adapted for English, and credits Parts III to V to two other translators; rules 1 and 12), and most of it is exercises, word lists and arithmetic drills; its prose chapters alone would be fragments (rule 11)."
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "Written in Italian; three of the four books are English translations by three translators (rule 12 asks one translator across works where possible; no single translator rendered more than one of them), and the Handbook was first published in English with no translator named.",
+    "The Montessori Method: the \"two new chapters written for the American edition\" (her Preface) are Chapters XX and XXI, which say so (Ch. XXI \"since the publication of the Italian version ... my American readers\"; Ch. XX \"In the first edition of my book\"): dated 1912 (rule 13; design chat). Its other additions and revisions of 1912 are unmarked and cannot be dated apart; the other chapters are dated 1909.",
+    "The publishers' Acknowledgments (stripped) credit Mrs. John R. Fisher (Dorothy Canfield) with translating \"a large part of the new work written by Dr. Montessori for the American Edition\"; The Montessori Method's chunks name Anne E. George alone, its title page's translator.",
+    "Part A closed after two verification rounds; the second round's findings were fixed and proved by mutation, with no further independent check.",
+    "Source lines naming an English translation under her verse quotations are the English edition's and are stripped (rule 1): Carey's and Rossetti's in Spontaneous Activity, Longfellow's in Pedagogical Anthropology and the Handbook.",
+    "The dedication to Alice Hallgarten (The Montessori Method), in her voice, is a dedicatory inscription addressed to a person: stripped to the Preface's title (rule 6 with rule 15; William James's precedent; design chat). A dedication that is a piece of writing arguing its own case would be kept as a unit.",
+    "Spontaneous Activity: the eight source lines under her verse quotations that name an English translation (\"Carey's translation of Dante's Inferno\", Rossetti's once) are the English edition's and are stripped (rule 1); \"(Guinizelli, 1300.)\" names no translation and is kept.",
+    "Pedagogical Anthropology's Preface carries no date line; dated 1910, the Italian book's year (PENDING).",
+    "Chapters of more than 25,000 words are split into units at her own headings (the BUILD brief: \"split by size where needed at her own section breaks\"): Pedagogical Anthropology Chapter I at the three divisions its contents names (The Form and Types of Stature, The Stature, The Weight), Chapter II at \"Face and Visage\", and Spontaneous Activity Chapter IX at its only heading, \"The Moral Question\".",
+    "Not in the corpus: The Montessori Elementary Material (pg42869), out by the BUILD brief (exclusions); her later books (The Secret of Childhood, The Absorbent Mind and others) are not on Project Gutenberg in English and are not fetched elsewhere (K14).",
+    "Pedagogical Anthropology uses the racial classifications and rankings of the anthropology of 1910; the reading rule asks that a passage relying on them be named as such, with its year.",
+    "Quotations inside her prose are kept as her quoting (rule 7): among them the candle lesson, the prize lesson, Tolstoy's fish lesson and Alengry's lesson on rights, with their printed headings (Spontaneous Activity, Chapter II), the specialists' \"collective oral composition\" (Chapter IX), Signorina Maccheroni's summary, Sergi and Vitali (Pedagogical Anthropology), and the Rules and Regulations of the \"Children's Houses\" that she says she arranged (The Montessori Method, Chapter III).",
+    "PENDING: the heading of Ch. III printed \"INAGURAL\"; the unit title keeps it as printed",
+    "PENDING: Ch. XIX: \"the numbers to the right proceed from zero to nine, thus:\" is followed by no display in the file (lost in the source); kept as printed",
+    "PENDING: the title page says the translation carries \"additions and revisions by the author\"; the two new chapters her preface names are Ch. XX and XXI, which say so and are dated 1912; the other additions and revisions are unmarked and cannot be dated apart: the other chapters are dated 1909",
+    "PENDING: italic markup kept as printed (Smith's precedent): 2542 underscores",
+    "PENDING: a note marker printed \"[A]\" after \"Musolino\" (Introduction); the notes are stripped",
+    "PENDING: a run-in title printed without marks (\"Modern Anthropology: Cesare Lombroso and Criminal Anthropology. The Anthropological Principles of Moral Hygiene.--\", Introduction); kept inline as printed, not protected",
+    "PENDING: the producer's notation \"[*cube root]\" in two kept formulas (Ch. I, Ch. VII); kept as printed",
+    "PENDING: the transcriber says simple spelling, grammar and typographical errors were corrected and punctuation normalized, and that division equations were reformatted (a slash, parentheses added), without listing the changes; the text and the kept formulas are kept as the file has them",
+    "PENDING: cross-references to the English edition's pages (\"see page 168\", \"facing page 258\", \"Fig. 39, page 188\" and the like) inside her sentences; kept as printed (rule 1: inside her text)",
+    "PENDING: where a translator's bracketed note is stripped, the punctuation around it is kept and stands against a space (\"this idea, . The stature\", \"_taglia_ , provided\", Ch. I); kept as printed",
+    "PENDING: English measures beside her metric ones (\"(= 1/250 inch)\", \"(nearly four inches)\"), likely the translator's but not marked as his; kept as printed (rule 4's logic: of uncertain hand)",
+    "PENDING: italic markup kept as printed (Smith's precedent): 6206 underscores",
+    "PENDING: the producer's rendering of her signature under the Note by the Author, \"[Signed: Maria Montessori]\"; kept as printed (rules 4, 6)",
+    "PENDING: the producer's notation \"[sharp]\" for the sharp sign, five times (Language and Knowledge of the World); kept as printed",
+    "PENDING: the transcriber changed \"marvellous\" to \"marvelous\" (Preface), \"anvles\" to \"angles\" (Sensory Education) and added commas to \"doh, _re_, doh, re, _mi_\" (Language), as the transcriber's changes list; kept as the file has them",
+    "PENDING: references to the edition's figures in her sentences (\"(Fig. 1.)\" and the like, 35); the figures are stripped, the references kept as printed (rule 1: inside her text)",
+    "PENDING: the list of didactic material for the education of the senses (The Method) has no item (j), as in the original, the transcriber says; kept as printed",
+    "PENDING: italic markup kept as printed (Smith's precedent): 564 underscores",
+    "PENDING: italic markup kept as printed (Smith's precedent): 1116 underscores"
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

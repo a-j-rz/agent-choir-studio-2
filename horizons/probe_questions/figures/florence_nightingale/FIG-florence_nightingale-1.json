@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-florence_nightingale-1, label \"Hospital buildings -- Sanitation -- Statistics\", 2026-12-19T09:49:49.525Z, prompt sha256 1efcded0f1529ccaa7385b0daaf7dac45791355c3909a2563ce6399c834cfbab",
+  "questions": [
+    "How can I judge whether the hospital where I may receive care is clean and safe, beyond what I can see during a visit?",
+    "What sanitation statistics should communities track to know whether hospital buildings are protecting patients, staff, and visitors?",
+    "How should policymakers use data on hospital cleanliness and infections when deciding which older buildings to renovate or replace?"
+  ]
+}

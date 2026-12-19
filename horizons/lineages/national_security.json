@@ -16,7 +16,7 @@
     {
       "sense_id": "national_security.nuclear_age",
       "label": "Arms control and national security",
-      "summary": "Nuclear weapons make deterrence, arms control and crisis hotlines the core of national security.",
+      "summary": "Nuclear weapons make deterrence and arms control the core of national security.",
       "available_in": [
         {
           "tradition": "global-modern",

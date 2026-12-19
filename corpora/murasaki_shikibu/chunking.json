@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "unit": "printed division",
+  "max_words": 340,
+  "max_words_rationale": "The token gate (O52; Rule 14) starts at 340 and sweeps down in tens, taking the largest value with no chunk over 512 tokens of the pinned embedding model. At 340: 1751 chunks, none over 512 tokens; the largest is 463 tokens (ms-genji-04-043, The Tale of Genji, Chapter 4: Yūgao, 340 words). So max_words is 340, the gate's start, with 49 tokens to spare. Waley's and the diary's plain modern English costs about 1.36 tokens a word at the largest chunk.",
+  "word_count": "Whitespace-delimited tokens, including punctuation-only tokens.",
+  "split_strategy": "The kit's protected splitter (split_section with protected), with an empty protection: no run-in title or label is kept in her text. Recursively choose the paragraph boundary closest to half the words; if none, the nearest sentence boundary; if none, the nearest point just after a semicolon followed by whitespace. Preserve order and paragraph breaks. Fail if a span with no permitted boundary exceeds max_words. No overlap. A sentence boundary following a listed abbreviation ending in a full stop is excluded (case-sensitive). A sentence boundary after a token consisting of one or more uppercase initials, each followed by a full stop, is excluded.",
+  "abbreviations": ["Mr", "Mrs", "Dr", "Prof", "Rev", "St", "Capt", "Hon", "etc", "vol", "p", "pp", "viz", "cf", "i.e", "e.g"],
+  "abbreviations_rationale": "Smith's base list (the survey's hazard list), unchanged. Audited in her kept text: no token before a sentence boundary is an abbreviation; every short token ending in a full stop before a capital ends a sentence ('her.', 'me.', 'No.', 'Ise.', 'Ōmi.'). The pronoun 'I.' ending a sentence (five times) counts as an initial, which only removes a split option.",
+  "initials": true
+}

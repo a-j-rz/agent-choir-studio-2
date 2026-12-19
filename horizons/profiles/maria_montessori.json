@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "maria_montessori",
+  "lived": {
+    "born": 1870,
+    "died": 1952
+  },
+  "horizon_year": 1952,
+  "horizon_year_basis": "Knowledge as of death (K15): died 6 May 1952 at Noordwijk aan Zee, the Netherlands. Born 31 August 1870 at Chiaravalle, province of Ancona. Her corpus ends in 1917 (the English Spontaneous Activity in Education); her later books (The Secret of Childhood, 1936; The Absorbent Mind, 1949) are not in it. Tradition global-modern (design chat under the owner's delegation, 2026-12-18).",
+  "milieu": "Born in the Marche to Alessandro Montessori, an official of the state tobacco monopoly, and Renilde Stoppani; the family moved to Rome, where she attended a technical school before taking up medicine. Graduated in medicine at the University of Rome (1896) and worked in its psychiatric clinic, where she studied children then called deficient and read Jean Itard and Édouard Séguin. Her son Mario was born in 1898. Co-directed the Scuola Magistrale Ortofrenica in Rome with Giuseppe Montesano (about 1900–01). Studied philosophy and anthropology and lectured on pedagogical anthropology at the University of Rome from 1904. Opened the first Casa dei Bambini in the San Lorenzo quarter of Rome (6 January 1907). Published Il metodo della pedagogia scientifica (1909), L'antropologia pedagogica (1910) and L'autoeducazione nelle scuole elementari (1916). Trained teachers in international courses from 1913; visited the United States (1913, 1915); worked from Barcelona from the late 1910s until 1936. The Association Montessori Internationale was founded in 1929; she broke with the Fascist government in 1934, and her schools in Italy were closed. Lived in the Netherlands, then in India (1939–46), and published The Absorbent Mind (1949). Wrote in Italian.",
+  "traditions": [
+    {
+      "tradition": "global-modern",
+      "basis": "Lived 1870–1952: trained in the Italian medicine, psychiatry and positivist anthropology of the 1890s, then from 1907 at the head of an international movement, with courses, congresses and schools in Europe, the Americas and India. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-modern, the nineteenth-century medicine, physiology, anthropology and pedagogy she trained in and cites (Séguin, Itard, Lombroso, Sergi, Wundt); european-early-modern, through the educational thought of Rousseau and Pestalozzi; latin-medieval, through the Catholic Christianity of her upbringing and writing; and greco-roman, through the classical education of her world.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Western Europe in the first half of the twentieth century."
+}

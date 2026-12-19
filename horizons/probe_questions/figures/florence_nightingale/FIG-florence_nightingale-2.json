@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-florence_nightingale-2, label \"Military hospitals -- Great Britain\", 2026-12-19T09:49:53.332Z, prompt sha256 82220477e2d7e2dd9e2b3ccb916bb14644a038fe9e9e03f93cb18c469a190a9c",
+  "questions": [
+    "If a family member who served in the British armed forces needed long-term care, how could I help them navigate military hospitals and civilian NHS services?",
+    "What can the history of British military hospitals teach us about caring for wounded service members while preserving their dignity and independence?",
+    "How should Britain prepare its military hospitals to respond to future conflicts without weakening care for people serving today?"
+  ]
+}

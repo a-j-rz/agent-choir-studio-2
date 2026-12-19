@@ -136,6 +136,7 @@ PRE_OWN_WORK_AMENDMENT = ("john_stuart_mill", "mary_wollstonecraft", "jane_auste
 # Clause 10's eponyms of roster figures, filled per figure: main term -> reason (dropped).
 EPONYM_HEADINGS: dict[str, str] = {
     "Marxian economics": "names Karl Marx (Marxian): an eponymous doctrine",
+    "Montessori method of education": "names Maria Montessori: an eponymous method",
 }
 # Clause 10's hits that are not eponyms, filled per figure: main term -> reason (kept).
 NOT_EPONYM: dict[str, str] = {}

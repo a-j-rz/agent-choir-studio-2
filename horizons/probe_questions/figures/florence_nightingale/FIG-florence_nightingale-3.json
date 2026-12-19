@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py, one blind builder call, stratum FIG-florence_nightingale-3, label \"Nursing -- History\", 2026-12-19T09:49:55.152Z, prompt sha256 3d38f83e1158653e87c248400cf40df7c127e79e594f80345b4756003cfd57e1",
+  "questions": [
+    "How might learning about the history of nursing help me decide whether to enter the profession today?",
+    "Whose contributions to nursing have been overlooked in the histories we commonly learn?",
+    "What lessons from the history of nursing should guide how societies prepare for future health crises?"
+  ]
+}

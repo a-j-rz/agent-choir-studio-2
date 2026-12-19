@@ -1,0 +1,8 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-maria_montessori-1.json sha256 9b46d5dd9a01685c8b1844df91a967308318d14b9bd39ba1e83c5973e4f59d58; FIG-maria_montessori-2.json sha256 0d7d2c4419a39555868da0df8fd3c51a4f390a2ff9ea1bb04019fd4cffef6156; split.json sha256 e149a01c079e6c4af7ae8033faa7cf4db50f57bf2002eb8d9bbcfa41d051ef8f",
+  "questions": [
+    "How can anthropology help me understand the ways my family’s cultural traditions shape my choices and sense of identity?",
+    "What can human evolution and the fossil record teach us about how people might adapt to climate change?"
+  ]
+}

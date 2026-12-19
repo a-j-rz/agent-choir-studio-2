@@ -4234,13 +4234,35 @@ mistaken for one.)* Written 2026-12-17 from the commits named, each checked agai
   a script refuses it when they no longer match. `scripts/build_books.py` builds every figure's books on a
   fresh clone: all 24 matched their hashes from copied texts, and two were fetched for real. The kit still
   holds no network code (K14): each fetch is the figure's own `fetch.sh`, and only a person runs it.
+- **Q21 — Three of the four built; Murasaki's corpus waits for her world.** **RESOLVED 2026-12-18 to 12-19**
+  (design chat, under the owner's delegation of 2026-12-18; P10-F25 to F28). Montessori (1952,
+  `global-modern`), Nightingale (1910, `european-modern`) and Goldman (1940, `global-modern`) are built:
+  corpus, Horizon, window, probe. Murasaki Shikibu's corpus is built (part A); her horizon is 1010, by her
+  text (O13), and her Horizon waits for the tree pass, because her tradition, `japanese`, is a new column
+  researched to her date on Japanese sources, not inheriting `chinese` (owner, 2026-12-18). Four BUILD
+  tabs ran in parallel, each verified by fresh subagents, capped at two rounds; Nightingale passed round 2,
+  the other three closed at the cap with their findings fixed and proved by mutation. Gate: 27 figures,
+  0 hits, 45 excepted (6 new, each a phrase used in its own era's sense). Machiavelli's Oracle epoch says
+  Tuscany, not Florence, so Nightingale's name stem meets no Oracle text (O49). Probes: 40 calls, $0.016;
+  unmapped shares 0.85, 0.68, 0.50; six of eight sealed predictions right, the two wrong ones on which
+  lineage and which figure. *Rejected:* Nightingale under `global-modern` (James's tradition rests on a
+  part in the science of the 1900s that her world did not have); Murasaki's Horizon before her column.
+- **Q22 — Dedications: an inscription goes, an argument stays** (design chat, 2026-12-18; reads rule 6
+  with rule 15). A dedication addressed to a person is stripped to its unit title (James's, Montessori's);
+  a dedication that is a piece of writing arguing its own case is kept as a unit (Wollstonecraft's,
+  Nightingale's to "the shade of Socrates' Mother"). Two tabs had read the same rule two ways.
+- **Q23 — Verification is capped at two rounds** (design chat, 2026-12-18; amends the method's three, on
+  O73's banked lesson). After round 2 a tab fixes the findings, proves each by mutation and closes with a
+  Manifest caveat; a fix that changes kept text gets one scoped look by a fresh verifier, reported and not
+  looped (Franklin's precedent).
 
 ---
 
 ## Locked product behaviour (do not reopen during implementation)
 
 *Amended in Phase 10: three rounds, not four (Q9); the asker may choose between the Host's two fours
-(Q14); a roster of twenty-eight is decided, not yet built (Q18).*
+(Q14); a roster of twenty-eight is decided; twenty-seven are built, Murasaki's Horizon waits for the tree
+pass (Q18, Q21).*
 
 Carried from the source design as settled: exactly four figures per run; roster of twenty-four;
 Host / Choir / Editor naming (+ Detective added in V2); Researcher and Oracle as utilities; only

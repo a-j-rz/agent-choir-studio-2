@@ -1,0 +1,76 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other. A main term holding a date is dropped\n     whatever it names (a period too): no question may carry a year (E1).\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing\n     chronological subdivisions too (a subdivision holding a digit, or naming a century), for\n     the same reason and E1's; and drop a heading whose main term names the literary form or\n     genre of the record's own book (FORM_HEADINGS, each listed with its reason).\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.\n  7. Amended (owner, 2026-12-09), the figures set only, from figure 10 on: drop a heading\n     whose last subdivision, before form stripping, is \"Biography\" (a biography: names the\n     author, not a domain).\n  8. Amended (owner, 2026-12-10; Decisions O51's banked gap), the figures set only, from\n     figure 13 on: after form stripping, drop a heading that still holds a date in any\n     subdivision (a digit, a century, or \"B.C.\"): no question may carry a year (E1).\n  9. Amended (owner, 2026-12-10), the figures set only, from figure 14 on: drop a heading\n     whose main term is a uniform title of the figure's own work (OWN_WORK_HEADINGS, each\n     listed with its reason): a question on it would name the figure's work (E1).\n  10. Amended (owner, 2026-12-11), the figures set only, from figure 15 on: drop a heading\n     whose main term is an eponym of a roster figure (EPONYM_HEADINGS, each listed with its\n     reason): a question on it would name the figure (E1). A main-term word that begins with a\n     roster figure's name word of four letters or more, or equals a shorter one, must be listed\n     in EPONYM_HEADINGS (dropped) or NOT_EPONYM (kept, with its reason), or the build refuses.",
+  "per_figure": [
+    {
+      "figure": "florence_nightingale",
+      "sources": [
+        {
+          "ebook": 17366,
+          "rdf_sha256": "3f79c0f1da63460433e840c5fa567debd12306f88de449b2e10abaec668cd912"
+        },
+        {
+          "ebook": 49732,
+          "rdf_sha256": "ea0171bfa16457acce66cc3d557117dd3ad73ed8f6627919ad13672d341fa47c"
+        },
+        {
+          "ebook": 52653,
+          "rdf_sha256": "fa6cd18cce1734845d4958165297549b04345f61d56a79efe04042fd635a7e7e"
+        },
+        {
+          "ebook": 52877,
+          "rdf_sha256": "ce1be3eedd9416c8c2657ebbcfeb56520cacec15ac3a43d874ba53ededfbce2f"
+        },
+        {
+          "ebook": 73878,
+          "rdf_sha256": "279ae45cedbcc19d87762c3c52e2fc16cd78b03f5a5cea9c88c584d9e8b254e8"
+        }
+      ],
+      "lcsh": [
+        "Nursing",
+        "Nursing -- Vocational guidance -- 19th century",
+        "Nursing -- Education -- 19th century",
+        "Nursing -- History -- 19th century",
+        "Hospital buildings -- Sanitation -- Statistics",
+        "Nurses -- Great Britain",
+        "Military hospitals -- Great Britain",
+        "Women's hospitals"
+      ],
+      "dropped": [],
+      "candidates": [
+        "Hospital buildings -- Sanitation -- Statistics",
+        "Military hospitals -- Great Britain",
+        "Nurses -- Great Britain",
+        "Nursing",
+        "Nursing -- Education",
+        "Nursing -- History",
+        "Nursing -- Vocational guidance",
+        "Women's hospitals"
+      ],
+      "seed": "fb77cbee074121a33e8d46dc7359f957b6538ce019126a082e2438e8aaf5447a",
+      "selected": [
+        "Hospital buildings -- Sanitation -- Statistics",
+        "Military hospitals -- Great Britain",
+        "Nursing -- History"
+      ],
+      "shortfall": 0
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "FIG-florence_nightingale-1",
+      "label": "Hospital buildings -- Sanitation -- Statistics",
+      "source": "Project Gutenberg catalogue, LCSH, florence_nightingale"
+    },
+    {
+      "stratum": "FIG-florence_nightingale-2",
+      "label": "Military hospitals -- Great Britain",
+      "source": "Project Gutenberg catalogue, LCSH, florence_nightingale"
+    },
+    {
+      "stratum": "FIG-florence_nightingale-3",
+      "label": "Nursing -- History",
+      "source": "Project Gutenberg catalogue, LCSH, florence_nightingale"
+    }
+  ]
+}

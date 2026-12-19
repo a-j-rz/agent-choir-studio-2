@@ -1,0 +1,1245 @@
+{
+  "schema_version": 1,
+  "figure_id": "florence_nightingale",
+  "author": "Florence Nightingale",
+  "included_works": [
+    "Subsidiary Notes as to the Introduction of Female Nursing into Military Hospitals in Peace and in War (1858), its three parts: Thoughts Submitted by Order concerning Hospital-Nurses, with \"Various Systems of Female Nursing compared\" and the Note in regard to the Russian Nurses; the Subsidiary Notes, with the Addenda on the Lariboisière and the Double Pavilion plans, the Additional Hints, the Note on Contagion and Infection and the Note on Sir John Hall's \"Observations\"; and Thoughts Submitted as to an Eventual Nurses' Provident Fund, with the Note as to Teaching Nursing",
+    "Notes on Nursing: What It Is, and What It Is Not (Harrison, 1859): the Preface, the untitled opening, Chapters I-XIII and the Conclusion",
+    "Sanitary Statistics of Native Colonial Schools and Hospitals (1863): the paper, without its two appendices",
+    "Introductory Notes on Lying-in Institutions (Longmans, 1871): the dedication, the Preface, Chapters I and II and the Appendix, \"Midwifery as a Career for Educated Women\"",
+    "Florence Nightingale to Her Nurses (Macmillan, 1914): seven addresses to the probationers and nurses of the Nightingale School, 1872-1888, as selected and edited by Rosalind Nash"
+  ],
+  "period": "Works of 1858-1888, from her papers for the War Office to her last address here to the Nightingale nurses",
+  "genre": "Nursing and sanitary reform: confidential papers for the War Office, a book of notes on nursing, a statistical paper, notes on lying-in institutions, and annual addresses to nurses",
+  "audience_context": "Papers printed privately for the Secretary of State for War (1858); a book for every woman who has charge of the health of others (1859); a paper on the returns she gathered through the Colonial Office (1863); notes for those who would build lying-in wards and train midwives (1871); letters read aloud to the probationers and nurses of the Nightingale School at St Thomas' Hospital (1872-1888).",
+  "authorship_status": "Her own English. Excluded as not hers: every title page, imprint, contents list, Digest, producer's and transcriber's line, publisher's list and advertisement; Rosalind Nash's Preface and her notes; Appendix II of Sanitary Statistics (others' returns and letters); the Bethanien cleaning regulation and the Madras Asylum's syllabus in Subsidiary Notes. Excluded by rule though hers: every note, the NOTE.-- blocks of Notes on Nursing included; every sidenote; tables and lists of numbers with their captions and notes; plans, captions and keys. Words in square brackets are kept as printed and not attributed. Quotations inside her prose (Longmore's and Northcott's statements, the General Orders of March 1856, the Victoria committee's report, verse and scripture in the addresses) are hers quoting.",
+  "prompt_edition": "in the original English",
+  "reading_rule": "Your works here are in your own English: Subsidiary Notes on female nursing in military hospitals (1858); Notes on Nursing (1859); Sanitary Statistics of Native Colonial Schools and Hospitals (1863); Introductory Notes on Lying-in Institutions (1871); and your addresses to the probationers and nurses of the Nightingale School (1872 to 1888), as selected and lightly edited by Rosalind Nash in 1914. Your tables and returns are not given: where a passage rests on figures that are not here, say so and do not supply them. Where you quote a regulation, a report or another writer, those words are theirs. Name the work of any passage you draw on, and say when a reading is interpretive.",
+  "translation_edition": {
+    "translator": null,
+    "language": "English",
+    "note": "Not a translation; she wrote in English.",
+    "print_edition": [
+      {
+        "gutenberg_number": 52877,
+        "work": "Subsidiary Notes",
+        "edition": "London, printed by Harrison and Sons, 1858 (the title page: \"Presented by request to the Secretary of State for War\")"
+      },
+      {
+        "gutenberg_number": 17366,
+        "work": "Notes on Nursing",
+        "edition": "London, Harrison, 59, Pall Mall, bookseller to the Queen (the first edition, December 1859; the file prints no year)"
+      },
+      {
+        "gutenberg_number": 52653,
+        "work": "Sanitary Statistics of Native Colonial Schools and Hospitals",
+        "edition": "London, 1863 (the title page: M.D.CCC.LXIII.); printed by George E. Eyre and William Spottiswoode"
+      },
+      {
+        "gutenberg_number": 73878,
+        "work": "Introductory Notes on Lying-in Institutions",
+        "edition": "London, Longmans, Green, and Co., 1871"
+      },
+      {
+        "gutenberg_number": 49732,
+        "work": "To Her Nurses",
+        "edition": "London, Macmillan and Co., 1914, a selection edited by Rosalind Nash"
+      }
+    ]
+  },
+  "source_provenance": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/52877/pg52877.txt",
+      "gutenberg_number": 52877,
+      "edition": "London, printed by Harrison and Sons, 1858 (the title page: \"Presented by request to the Secretary of State for War\")",
+      "sha256": "58045984c38d340eb41763612afc6adf0f3a6acaf4740de5e870b164ee65e880",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/florence_nightingale/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/17366/pg17366.txt",
+      "gutenberg_number": 17366,
+      "edition": "London, Harrison, 59, Pall Mall, bookseller to the Queen (the first edition, December 1859; the file prints no year)",
+      "sha256": "bc872033339f948fc18967501b7a96b81c33a5bb5487b65dd85dc79a0586fa8e",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/florence_nightingale/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/52653/pg52653.txt",
+      "gutenberg_number": 52653,
+      "edition": "London, 1863 (the title page: M.D.CCC.LXIII.); printed by George E. Eyre and William Spottiswoode",
+      "sha256": "924b6dc4082d8238a808b8aec98bbc9033294613beb5310ff00f907f6d43e360",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/florence_nightingale/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/73878/pg73878.txt",
+      "gutenberg_number": 73878,
+      "edition": "London, Longmans, Green, and Co., 1871",
+      "sha256": "5f7d46d270385096410d7717695c134c3aa8b93edbc2630bd86120591999efc6",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/florence_nightingale/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/49732/pg49732.txt",
+      "gutenberg_number": 49732,
+      "edition": "London, Macmillan and Co., 1914, a selection edited by Rosalind Nash",
+      "sha256": "1a6a9d5653865aee8bf7b9331d0460a6dcf371ad7c92c169d10f9a91ed924544",
+      "retrieval_date": "2026-12-18",
+      "retrieval_context": "Bytes fetched by the owner by rsync from Project Gutenberg's own host gutenberg.pglaf.org, the canonical source (Decisions K14). corpora/florence_nightingale/fetch.sh repeats the fetch; acquire.py verifies these exact bytes."
+    }
+  ],
+  "chronology": {
+    "rule": "Unit dates are first publication (rule 13): each book's units take its year (Subsidiary Notes 1858, printed for the Secretary of State for War; Notes on Nursing 1859, published by Harrison in December 1859, copies dated 1860; Sanitary Statistics 1863; Introductory Notes on Lying-in Institutions 1871). The addresses, privately printed for the nurses and first published in this selection in 1914, are dated as written, by their date lines (O58). Dates are years, never inferred more finely.",
+    "units": [
+      {
+        "unit_id": "fn-sn-t1",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-t2",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-t3",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-t4",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-t5",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n0",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n1",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n2",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n3-1",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n3-2",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n3-3",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-01",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-02",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-03",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-04",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-05",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-06",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-07",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-08",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-09",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-10",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-11",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-12",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-13",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-14",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-15",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-16",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-17",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-18",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-n4-19",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a1-0",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a1-1",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a1-2",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a1-3",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a1-4",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a2-1",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a2-2",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a2-3",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a2-4",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a3-1",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a3-2",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a4",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a5",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-01",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-02",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-03",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-04",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-05",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-06",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-07",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-08",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-09",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-10",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-11",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-12",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-13",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-14",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-15",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-16",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-17",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-a6-18",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-m1",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-m2",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-m3",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-h1",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-h2",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-h3",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-contagion",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-hall",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-p1",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-p2",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-p3",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-p3-2",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-p3-3",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-p3-3a",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-p3-3b",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-p3-3c",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-p4",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-p5",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-census",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-sn-teaching",
+        "date": "1858",
+        "date_precision": "year",
+        "date_label": "1858",
+        "basis": "Printed for the Secretary of State for War in 1858 (the title page), marked \"Private and Confidential\"; its Provident Fund paper is dated January 23, 1858."
+      },
+      {
+        "unit_id": "fn-nn-preface",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-intro",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c01",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c02",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c03",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c04",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c05",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c06",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c07",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c08",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c09",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c10",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c11",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c12",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-c13",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-conclusion",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-nn-census",
+        "date": "1859",
+        "date_precision": "year",
+        "date_label": "1859",
+        "basis": "First published by Harrison, London, in December 1859 (copies dated 1860); dated 1859, the year of publication."
+      },
+      {
+        "unit_id": "fn-ss-opening",
+        "date": "1863",
+        "date_precision": "year",
+        "date_label": "1863",
+        "basis": "Printed in London, 1863 (the title page)."
+      },
+      {
+        "unit_id": "fn-ss-schools",
+        "date": "1863",
+        "date_precision": "year",
+        "date_label": "1863",
+        "basis": "Printed in London, 1863 (the title page)."
+      },
+      {
+        "unit_id": "fn-ss-hospitals",
+        "date": "1863",
+        "date_precision": "year",
+        "date_label": "1863",
+        "basis": "Printed in London, 1863 (the title page)."
+      },
+      {
+        "unit_id": "fn-ss-results",
+        "date": "1863",
+        "date_precision": "year",
+        "date_label": "1863",
+        "basis": "Printed in London, 1863 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-dedication",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-preface",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-00",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-01",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-02",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-03",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-04",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-05",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-06",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-07",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-08",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-09",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-10",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-11",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-12",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-13",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-14",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-14n",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-15",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c1-16",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-00",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i00",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i01",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i02",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i03",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i04",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i05",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i06",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i07",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i08",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i09",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i10",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i11",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i12",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i13",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-i14",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-site",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-ii",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-iii",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-c2-sketch",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-li-appendix",
+        "date": "1871",
+        "date_precision": "year",
+        "date_label": "1871",
+        "basis": "First published by Longmans, Green, and Co., 1871 (the title page)."
+      },
+      {
+        "unit_id": "fn-tn-1872",
+        "date": "1872",
+        "date_precision": "year",
+        "date_label": "1872",
+        "basis": "An address to the probationers and nurses of the Nightingale School, dated \"London, May, 1872\"; privately printed for the nurses, first published in this selection, 1914; dated as written (O58)."
+      },
+      {
+        "unit_id": "fn-tn-1873",
+        "date": "1873",
+        "date_precision": "year",
+        "date_label": "1873",
+        "basis": "An address dated \"May 23, 1873\"; privately printed for the nurses, first published in this selection, 1914; dated as written (O58)."
+      },
+      {
+        "unit_id": "fn-tn-1874",
+        "date": "1874",
+        "date_precision": "year",
+        "date_label": "1874",
+        "basis": "An address dated \"July 23rd, 1874\"; privately printed for the nurses, first published in this selection, 1914; dated as written (O58)."
+      },
+      {
+        "unit_id": "fn-tn-1875",
+        "date": "1875",
+        "date_precision": "year",
+        "date_label": "1875",
+        "basis": "An address dated \"London, May 26, 1875\"; privately printed for the nurses, first published in this selection, 1914; dated as written (O58)."
+      },
+      {
+        "unit_id": "fn-tn-1876",
+        "date": "1876",
+        "date_precision": "year",
+        "date_label": "1876",
+        "basis": "An address dated \"April 28, 1876\"; privately printed for the nurses, first published in this selection, 1914; dated as written (O58)."
+      },
+      {
+        "unit_id": "fn-tn-1879",
+        "date": "1879",
+        "date_precision": "year",
+        "date_label": "1879",
+        "basis": "An address dated \"Easter Eve, 1879, 6 A.M.\"; privately printed for the nurses, first published in this selection, 1914; dated as written (O58)."
+      },
+      {
+        "unit_id": "fn-tn-1888",
+        "date": "1888",
+        "date_precision": "year",
+        "date_label": "1888",
+        "basis": "An address dated \"London, May 16, 1888\"; privately printed for the nurses, first published in this selection, 1914; dated as written (O58)."
+      }
+    ]
+  },
+  "locators": "<Work> (<year>), <division>. Works and divisions: Subsidiary Notes: Thoughts Submitted by Order, <section> | Note in regard to the Russian Nurses employed in the War-Hospitals of the Crimea | Opening (untitled) | <ROMAN>[.<n>, <subsection>] | Addenda, the Pavilion or Lariboisière Plan, <section> | Addenda, Mixed Nursing on the Double Pavilion Plan, <section> | Additional Hints as to Pavilion Hospitals, <section> | Note on Contagion and Infection | Note on Sir John Hall’s “Observations” | Thoughts Submitted as to an Eventual Nurses’ Provident Fund, <section> | Note as to Teaching Nursing; Notes on Nursing: Preface | Introductory (untitled) | Ch. <ROMAN>, <title> | Conclusion; Sanitary Statistics of Native Colonial Schools and Hospitals: Opening (untitled) | Colonial school returns | Colonial hospital returns | Results; Introductory Notes on Lying-in Institutions: Dedication (untitled) | Preface | Ch. I, <section> | Ch. II, <section> | Appendix, Midwifery as a Career for Educated Women; To Her Nurses: Address <ROMAN> (<place and date>). The year is the unit's own (rule 13). Each printed heading opens a unit; in Subsidiary Notes the numbered sidenotes, the only headings of its numbered subsections, open units and are carried in their titles, a long one abridged (the strip report keeps each whole). No locator is finer than its unit.",
+  "exclusions": [
+    "subsidiary_notes: envelope: 2 spans",
+    "subsidiary_notes: transcribers_note: 1 spans",
+    "subsidiary_notes: title_page: 1 spans",
+    "subsidiary_notes: contents: 2 spans",
+    "subsidiary_notes: illustration_list: 1 spans",
+    "subsidiary_notes: digest: 1 spans",
+    "subsidiary_notes: heading: 38 spans",
+    "subsidiary_notes: sidenote: 254 spans",
+    "subsidiary_notes: asterisks: 1 spans",
+    "subsidiary_notes: note_marker: 23 spans",
+    "subsidiary_notes: notes_section: 3 spans",
+    "subsidiary_notes: table: 16 spans",
+    "subsidiary_notes: illustration: 1 spans",
+    "subsidiary_notes: separate_note: 1 spans",
+    "subsidiary_notes: printer: 1 spans",
+    "subsidiary_notes: outline: 1 spans",
+    "subsidiary_notes: syllabus: 1 spans",
+    "notes_on_nursing: envelope: 2 spans",
+    "notes_on_nursing: producer_line: 1 spans",
+    "notes_on_nursing: title_page: 1 spans",
+    "notes_on_nursing: heading: 19 spans",
+    "notes_on_nursing: contents: 1 spans",
+    "notes_on_nursing: sidenote: 164 spans",
+    "notes_on_nursing: note_marker: 40 spans",
+    "notes_on_nursing: note: 5 spans",
+    "notes_on_nursing: table: 1 spans",
+    "notes_on_nursing: notes_section: 1 spans",
+    "notes_on_nursing: back_matter: 1 spans",
+    "sanitary_statistics: envelope: 2 spans",
+    "sanitary_statistics: title_page: 1 spans",
+    "sanitary_statistics: page_marker: 18 spans",
+    "sanitary_statistics: heading: 4 spans",
+    "sanitary_statistics: sidenote: 36 spans",
+    "sanitary_statistics: note_marker: 3 spans",
+    "sanitary_statistics: note: 3 spans",
+    "sanitary_statistics: asterisks: 3 spans",
+    "sanitary_statistics: appendix_i: 1 spans",
+    "sanitary_statistics: appendix_ii: 1 spans",
+    "sanitary_statistics: printer: 1 spans",
+    "sanitary_statistics: transcribers_note: 1 spans",
+    "lying_in_institutions: envelope: 2 spans",
+    "lying_in_institutions: title_page: 1 spans",
+    "lying_in_institutions: heading: 40 spans",
+    "lying_in_institutions: note_marker: 12 spans",
+    "lying_in_institutions: table: 23 spans",
+    "lying_in_institutions: contents: 1 spans",
+    "lying_in_institutions: plan_list: 1 spans",
+    "lying_in_institutions: illustration: 8 spans",
+    "lying_in_institutions: plan_key: 3 spans",
+    "lying_in_institutions: note: 1 spans",
+    "lying_in_institutions: printer: 1 spans",
+    "lying_in_institutions: notes_section: 1 spans",
+    "lying_in_institutions: back_matter: 1 spans",
+    "to_her_nurses: envelope: 2 spans",
+    "to_her_nurses: title_page: 1 spans",
+    "to_her_nurses: preface: 1 spans",
+    "to_her_nurses: heading: 7 spans",
+    "to_her_nurses: note_marker: 6 spans",
+    "to_her_nurses: printer: 1 spans",
+    "to_her_nurses: notes_section: 1 spans",
+    "to_her_nurses: transcribers_note: 1 spans",
+    "pg12439 (Notes on Nursing, Appleton, New York, 1898): out by the BUILD brief: a New York reprint of the same work; one text per work (rule 12), the London first edition by her own publisher (pg17366) preferred.",
+    "pg49833 (Directions for Cooking by Troops, Richmond, 1861): out by the BUILD brief: a Confederate pamphlet \"prepared for the Army of Virginia\" whose only words of hers are the chapters \"Taking Food\" and \"What Food\" of Notes on Nursing (rule 8 by analogy, a duplicate; rule 7, the rest is not hers).",
+    "pg50432 (Workhouse Nursing, Macmillan, 1867): out by the BUILD brief: the Liverpool vestry's account of its experiment; her only words are a letter of 5 February 1864, about 600 words, inside another's narrative. Gutenberg credits her as author; the text names her only as that letter's signer. The volume is not her work (rule 7); her letter is not kept alone (rule 15). Its absence is recorded, not regretted."
+  ],
+  "caveats": [
+    "CRLF raw bytes pinned; normalised to LF by the kit.",
+    "Written in English; no translation. Notes on Nursing (pg17366) is the London first edition by Harrison, published in December 1859 and dated 1859 here (copies are dated 1860); its title page in the file prints no year.",
+    "To Her Nurses is a selection edited after her death: Rosalind Nash's Preface (stripped) says the book gives \"a selection\" of the addresses, that \"the letters have needed a little editing\" (an obvious misprint corrected, a missing word added, \"brackets, stops, and divisions which obscured the sense\" taken out), and that \"a few of the many repetitions and one or two passages only interesting at the time\" were left out. Each address is kept whole as printed (rule 11): the words are hers as Nash edited them. Their \"* * * * *\" lines are kept as printed (they may mark Nash's cuts).",
+    "Notes on Nursing prints five notes of her own as indented \"NOTE.--\" blocks under sidenotes (on hired nurses, music, pillows, two classes of patients, and the closing note on the \"jargons\" about women's work, ending \"Oh, leave these jargons, and go your way straight to God's work, in simplicity and singleness of heart.\"). They are stripped as notes (rule 2, the author's own included; the BUILD brief). Its Appendix's Tables A and B are stripped (rule 5); the \"Note as to the Number of Women employed as Nurses\" printed after them is kept as a unit (design chat, P10-F27_04): its words differ from the same note in Subsidiary Notes.",
+    "Subsidiary Notes is printed in three parts, each paged from 1. The BUILD brief names part 2's titled sections and the Provident Fund; part 1 (Thoughts Submitted by Order, with \"Various Systems of Female Nursing compared\" and the Note in regard to the Russian Nurses) and part 3's Note as to Teaching Nursing are kept as parts of the kept work (rule 11; confirmed by the design chat, P10-F27_04). Its Digest is stripped in doubt as the edition's summary (rule 15). Its census note, a section in the contents, is kept as a unit, its tables stripped (design chat, P10-F27_04). The Bethanien cleaning regulation (a note under its own heading) and the Madras Asylum's syllabus (under its own heading, after her paragraph introducing it) are stripped as standing apart (rule 7): the passages that introduce them are hers and remain.",
+    "Subsidiary Notes: the staffing displays set inside her sentences, the rota of night watchers, the night-nursing proportions, the wage table and the sums and columns of the cost calculation of IV.12 (11.) are stripped as tables and lists of numbers (rule 5; the BUILD brief); several sentences now end where the figures stood (\"A ward of 40 patients might be efficiently served (but it would be hard work) with\", \"VII. The cost of the two plans … would stand thus:\"). The calculation's sentences are hers and kept (design chat, P10-F27_04). The reading rule tells her to say so where a passage rests on figures not given.",
+    "Subsidiary Notes: Longmore's and Northcott's statements and the General Orders of March 1856 are kept, quoted inside her argument (rule 7), Northcott's spelling as printed. She sometimes writes of herself as \"Miss Nightingale\" in these papers.",
+    "Every sidenote is stripped (rule 9; the BUILD brief). In Subsidiary Notes the numbered sidenotes are the only headings of its numbered subsections: each opens a unit and is carried in its title (Addenda VI opens with two sidenotes, its own and its first subsection's). A long sidenote is abridged in the title, sometimes reworded (III.1, III.2, IV.11, Addenda I.3 and II.1, among others); the strip report keeps every sidenote whole.",
+    "Introductory Notes on Lying-in Institutions prints two notes of hers in the body as \"_Note._—\" paragraphs. The first is listed in the book's contents as a section (\"NOTE on altogether disconnecting Lying-in Institutions even with the very name of Hospital\") and is kept as its own unit (the BUILD brief's exception for a titled section). The second, after the Appendix's letter, has no title and is stripped as a note (rules 2, 15). The design chat confirmed both (P10-F27_04).",
+    "Introductory Notes on Lying-in Institutions: its dedication to \"the shade of Socrates' Mother\" is a piece of writing arguing its own case and is kept as a unit (design chat, P10-F27_04: a dedicatory inscription is stripped to the unit title, a dedication that is a piece of writing is kept).",
+    "Sanitary Statistics: Appendix I (Tables A-Y with their notes) is stripped as tables (rule 5) and Appendix II, the returns and letters of colonial surgeons, governors and protectors, as others' separate pieces (rule 7). The paper cites its tables throughout (\"Table A. gives …\"); they are not here.",
+    "Introductory Notes on Lying-in Institutions: every table (the King's College statistics of the Preface, Tables I-XVI, the Liverpool summaries and the small sums set in the text) and every plan, caption and key is stripped (rules 5, 9). The Description of Sketch-Plans is kept as her prose; its plan labels \"PLAN III.\" \"PLAN IV.\" \"PLAN V.\" stay as the first lines of their descriptions; Lieut. Ommanney drew the plans.",
+    "Units: every printed heading opens a unit; minor subheads inside a unit and the section numerals of the addresses stay in the text as the first line of their section (rule 3). Untitled pieces (the opening of Notes on Nursing, of the Subsidiary Notes, of Sanitary Statistics and of Lying-in Institutions' Chapter I, and the dedication of 1871) say so in their titles.",
+    "Not in the corpus: her other works. The corpus is the five texts the BUILD brief pins; three other Gutenberg texts were fetched and left out (see exclusions).",
+    "PENDING: Subsidiary Notes: the producer corrected \"a few palpable printing errors\" (his note, stripped); his corrections stand in the kept text",
+    "PENDING: Subsidiary Notes, Mixed Nursing I: the elision \"the * * officers\" inside the Poor-Law regulation she quotes; kept as printed",
+    "PENDING: Subsidiary Notes IV.17 prints \"The maximum salary shall not exceed £.\" with the sum blank; kept as printed",
+    "PENDING: italic markup kept as printed (Smith's precedent): 280 underscores in Subsidiary Notes",
+    "PENDING: the untitled opening of Notes on Nursing prints a numeral \"II.\" opening a paragraph, and no \"I.\"; kept as printed",
+    "PENDING: asterisks inside a quotation in Ch. XII (\"My advisers! Their name is legion. * * *\"), her elision; kept as printed",
+    "PENDING: italic markup kept as printed (Smith's precedent): 202 underscores in Notes on Nursing",
+    "PENDING: Sanitary Statistics: the producer's corrections listed in his notes (stripped) stand in the kept text",
+    "PENDING: italic markup kept as printed (Smith's precedent): 16 underscores in Sanitary Statistics of Native Colonial Schools and Hospitals",
+    "PENDING: Introductory Notes on Lying-in Institutions: the producer fixed typos (his note, stripped); his corrections stand in the kept text",
+    "PENDING: italic markup kept as printed (Smith's precedent): 180 underscores in Introductory Notes on Lying-in Institutions",
+    "PENDING: To Her Nurses: the producer's listed corrections (stripped) stand in the kept text",
+    "PENDING: the address of 1876 prints a section numeral \"I\" and no other; kept as printed",
+    "PENDING: italic markup kept as printed (Smith's precedent): 524 underscores in To Her Nurses"
+  ],
+  "rights_status": "Public domain in the USA (Project Gutenberg's record for each ebook)."
+}

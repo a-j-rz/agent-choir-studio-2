@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "emma_goldman",
+  "lived": {
+    "born": 1869,
+    "died": 1940
+  },
+  "horizon_year": 1940,
+  "horizon_year_basis": "Knowledge as of death (K15): died 14 May 1940 in Toronto, after a stroke; buried in Waldheim Cemetery, Chicago. Born 27 June 1869 in Kovno (Kaunas), in the Russian Empire. Her corpus runs from 1910 to 1940; Living My Life (1931) is not in it. Tradition global-modern (design chat under the owner's delegation, 2026-12-18).",
+  "milieu": "Born to a Jewish family in Kovno and raised there, in Königsberg and in St Petersburg; emigrated to the United States in 1885, settling in Rochester, New York, where she worked in clothing factories; married Jacob Kershner (1887). The Haymarket executions of November 1887 drew her to anarchism. Moved to New York City (1889), where she met Alexander Berkman and Johann Most; Berkman's attempt on Henry Clay Frick (1892) followed the Homestead strike. Imprisoned on Blackwell's Island (1893–94) for inciting to riot; studied nursing and midwifery in Vienna (1895–96). Lectured across the United States on anarchism, free speech, women's emancipation, birth control and the modern drama; published the monthly Mother Earth (1906–17). Convicted in 1917 of conspiring to obstruct the draft and sentenced to two years; deported to Soviet Russia in December 1919 aboard the Buford; left in December 1921. Married James Colton (1925), gaining British citizenship; lived in England, France and Canada; published Living My Life (1931); represented the Spanish CNT-FAI in London during the Spanish Civil War. Wrote in English, her third language after Yiddish and Russian, and German.",
+  "traditions": [
+    {
+      "tradition": "global-modern",
+      "basis": "Lived 1869–1940 between the Russian Empire, the United States, Soviet Russia and Western Europe: the international anarchist and labour movements, the immigrant press, the modern European and Russian drama, the birth-control and free-speech campaigns, the Russian Revolution and the Spanish Civil War. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-modern, the nineteenth-century anarchist and socialist thought (Kropotkin, Bakunin, Stirner), Russian literature and Nietzsche she drew on; european-early-modern, through the liberal political theory she argued against and with; latin-medieval, through the Christian morality she attacked as Puritanism; and greco-roman, through the classical references of her education.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in North America and Europe in the early twentieth century."
+}

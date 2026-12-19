@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-emma_goldman-1.json sha256 0da4551f350335573afe4554055ac94fa928d0f06226c14ddffcbbd53dd5ca3b; FIG-emma_goldman-2.json sha256 b4b2dd47386e4f4409aece39a6959371904dfabd66ccb924e9f72d6341cc20ac; FIG-emma_goldman-3.json sha256 2c2e20c2a91b90da4564bfd5d44b5672043b069ca76dbd4231010acac742329c; split.json sha256 418dc9551dea456c4f51ce11668908cf93c5a400a464c7db33af0f3ae2c0cc37",
+  "questions": [
+    "Can communities organize essential services without centralized authority while still ensuring accountability and fair access?",
+    "How did ordinary people in the Soviet Union decide when to adapt to, quietly resist, or openly challenge the political system around them?",
+    "What practical changes would make workplaces more equitable for people across gender, race, class, and caregiving responsibilities?"
+  ]
+}

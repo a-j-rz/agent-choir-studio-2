@@ -1889,6 +1889,9 @@ IDENTITY_STEMS = {
     "thomas_hobbes": {"hobb", "thoma"},
     "benjamin_franklin": {"benjamin", "franklin"},
     "william_james": {"jame", "william"},
+    "florence_nightingale": {"florenc", "nightingal"},
+    "emma_goldman": {"emma", "goldman"},
+    "maria_montessori": {"maria", "montessori"},
 }
 
 

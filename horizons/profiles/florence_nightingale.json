@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "florence_nightingale",
+  "lived": {
+    "born": 1820,
+    "died": 1910
+  },
+  "horizon_year": 1910,
+  "horizon_year_basis": "Knowledge as of death (K15): died 13 August 1910 in London. Born 12 May 1820 in Florence, Italy. Her corpus runs from 1858 to 1888; she was largely confined to her rooms from 1857, and her sight failed about 1901. Tradition european-modern (design chat under the owner's delegation, 2026-12-18).",
+  "milieu": "Born in Florence to a wealthy English family of Derbyshire and Hampshire, and educated at home by her father in classics, mathematics and modern languages. Recorded a call from God on 7 February 1837. Trained at the Kaiserswerth deaconess institution (1851); superintendent of the Institution for the Care of Sick Gentlewomen in Upper Harley Street, London (1853). Arrived at Scutari in November 1854 with 38 nurses and returned to England in 1856. Worked closely with Sidney Herbert (died 1861) on army sanitary reform; elected the first woman Fellow of the Statistical Society of London (1858). Published Notes on Nursing (Harrison, December 1859, dated 1860); the Nightingale Training School opened at St Thomas' Hospital (1860). Turned to the sanitary state of the army in India, to colonial schools and hospitals (Sanitary Statistics, 1863), workhouse nursing and lying-in wards (Introductory Notes on Lying-in Institutions, 1871). Largely an invalid from 1857, she worked by correspondence, reports and annual addresses to the Nightingale School's nurses. The first woman to receive the Order of Merit (1907). Wrote in English.",
+  "traditions": [
+    {
+      "tradition": "european-modern",
+      "basis": "Lived 1820–1910 in Britain, with travel in Europe and Egypt before 1856: Victorian medicine, statistics and sanitary reform (Farr, Chadwick, the miasma theory she held), the Anglican and broad Christian piety of her world, the British Army and the Indian Empire. Her active world ended about 1900, and her sight about 1901: global-modern, taken for William James at the same horizon year (O72), rests on a part in the international science of the 1900s that she did not have. By inheritance (K16) this tradition carries the chain behind it, each link with its own reason: european-early-modern, through the classical and mathematical education her father gave her and the hospital and charitable institutions of the Continent she studied; latin-medieval, through the Christian orders of nursing sisters she admired and the Catholic devotional writers she read; and greco-roman, through the classics she read in the original.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person in Victorian Britain."
+}

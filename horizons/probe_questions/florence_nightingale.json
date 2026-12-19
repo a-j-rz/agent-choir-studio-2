@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-florence_nightingale-1.json sha256 71ba7aff3e527c5f2e66f640f899c8cce79515c735fd49d550503e7c23a871ba; FIG-florence_nightingale-2.json sha256 13ee3d63c2af7545243365451af49506ee742bcc17167e15e12e2bc59677c69d; FIG-florence_nightingale-3.json sha256 c51a979752e41186a45ac896f38723c8a0386a82e782f49db687ea74ca55b3a3; split.json sha256 ff1a77d5a46d7e158c31d72907c4bba8895aa2682e2b007800bbad50672ade92",
+  "questions": [
+    "How should policymakers use data on hospital cleanliness and infections when deciding which older buildings to renovate or replace?",
+    "How should Britain prepare its military hospitals to respond to future conflicts without weakening care for people serving today?",
+    "What lessons from the history of nursing should guide how societies prepare for future health crises?"
+  ]
+}
