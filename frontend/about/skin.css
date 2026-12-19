@@ -7,9 +7,9 @@ h1{font-size:33px!important;line-height:1.12}.head{display:block}.tally,.nav,.ct
 .panel h2{font-size:27px;line-height:1.12}.panel h3{font:600 14px system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important}
 .panel .face{display:block;width:84px;height:84px;border-radius:19px;overflow:hidden;margin-bottom:12px}
 #chart text{font-family:system-ui,sans-serif}
-#faces{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:6px;width:100%}#faces button{border:0;padding:0;background:none;border-radius:22%;overflow:hidden;aspect-ratio:1;cursor:pointer;outline-offset:2px}#faces button svg{display:block;width:100%;height:100%}#faces.some button:not([aria-pressed=true]){opacity:.35;filter:grayscale(1)}#faces button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--wall)}#faces button:hover{opacity:1!important;filter:none!important}
+#faces{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;width:100%}#faces button{border:0;padding:0;background:none;border-radius:22%;overflow:hidden;aspect-ratio:1;cursor:pointer;outline-offset:2px}#faces button svg{display:block;width:100%;height:100%}#faces.some button:not([aria-pressed=true]){opacity:.35;filter:grayscale(1)}#faces button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--wall)}#faces button:hover{opacity:1!important;filter:none!important}
 .ctl label[for=fig]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .works #chart .rl,.works #chart .hz{transform:translateX(38px)}
 @media(min-width:901px){body:not(.built){padding-right:320px}.main{grid-template-columns:minmax(0,1fr)}.panel{position:fixed;inset:0 0 0 auto;width:320px;max-height:none;border-radius:0;background:var(--bg);border-left:1px solid var(--rule);padding:20px 22px;font-size:15px;z-index:8}}
-@media(max-width:900px){#faces{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(max-width:900px){#faces{grid-template-columns:repeat(var(--half),minmax(0,1fr))}}
 #who{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:9px 13px;border-radius:10px;max-width:250px}#who b{display:block;font:500 18px/1.25 var(--serif)}

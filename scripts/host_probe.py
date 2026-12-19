@@ -11,9 +11,9 @@ same round_trip event call_model would, with zero tokens and cost, marked offlin
 run that makes call 3 also has its recorded request inspected: exactly the question, archetypes
 and roster, with no score, topology or original wording.
 
-P10-J, whose assessment is being written: a whole reply cut at every possible place gives the same 25
-events; none of the words that look like one is one; a retry starts again; and an event holds nothing
-but the attempt, two counts and a figure's id.
+P10-J, whose assessment is being written: a whole reply cut at every possible place gives the same events,
+one for each figure on the roster and one more; none of the words that look like one is one; a retry starts
+again; and an event holds nothing but the attempt, two counts and a figure's id.
 
 P10-J, questions put to the panel: the test of one more bullet in the triage prompt (scripts.triage_replay),
 run whole on made replies: each arm its own prompt, the second person, "each thinker", the verdict.
@@ -845,8 +845,8 @@ def check_progress() -> bool:
         return got
 
     def expected(written, attempt=1):
-        return [*({"attempt": attempt, "written": n, "of": 24, "writing": f} for n, f in enumerate(written)),
-                {"attempt": attempt, "written": len(written), "of": 24, "writing": None}]
+        return [*({"attempt": attempt, "written": n, "of": len(ids), "writing": f} for n, f in enumerate(written)),
+                {"attempt": attempt, "written": len(written), "of": len(ids), "writing": None}]
     tricks = ['"figure_id": "plato"', '"selected": [', 'a " quote, a \\ and a \\" too', "}]},{[",
               '{"candidate_assessments": [{"figure_id": "plato"}]}', "\n\t“é” \U0001f600"]
     reply = {"candidate_assessments": [assessment(f, tricks[i % len(tricks)]) for i, f in enumerate(ids)],
@@ -869,7 +869,7 @@ def check_progress() -> bool:
         reader = host_cast.AssessmentReader(ids, reader_got.append)
         reader(text[:size // 3], 1)
         reader(text, 2)
-        if reader_got[-25:] != expected(ids, 2) or len(reader_got) == 25:
+        if reader_got[-(len(ids) + 1):] != expected(ids, 2) or len(reader_got) == len(ids) + 1:
             misses.append(f"{name}: a retry does not start again from 0")
     odd = {"near_misses": [{"figure_id": ids[7], "reason": "r"}], "candidate_assessments": [
         assessment(ids[0]), assessment("nobody"), assessment(ids[0]), assessment(ids[1])],
@@ -901,7 +901,7 @@ def check_progress() -> bool:
     cast, sent, trail = asyncio.run_coroutine_threadsafe(through_the_sdk(), _side_loop()).result(60)
     got = [e["payload"] for e in trail if e["type"] == "host_cast_progress"]
     first = [p for p in got if p["attempt"] == 1]
-    if got[len(first):] != expected(ids, 2) or first != expected(ids)[:len(first)] or not 5 < len(first) < 24:
+    if got[len(first):] != expected(ids, 2) or first != expected(ids)[:len(first)] or not 5 < len(first) < len(ids):
         misses.append(f"through the SDK: {len(first)} events, then {len(got) - len(first)}")
     if any(set(p) != {"attempt", "written", "of", "writing"} for p in got):
         misses.append(f"an event holds more than it may: {got[0]}")

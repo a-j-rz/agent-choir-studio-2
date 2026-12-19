@@ -197,6 +197,52 @@
    "changes": {"printed": "I was bankrupt intellectualistically, and had to change my base", "shown": "I was bankrupt intellectualistically, and had to change my base.", "passage_id": "wj-pu-l07-013", "source": "A Pluralistic Universe (1909), Lecture VII, The Continuity of Experience"},
    "falls_short": {"printed": "To answer this difficulty fully is impossible at this stage", "shown": "To answer this difficulty fully is impossible at this stage.", "passage_id": "wj-prag-l02-029", "source": "Pragmatism (1907), Lecture II, What Pragmatism Means"},
    "rests": {"printed": "I say no more: I must leave life to teach the lesson", "shown": "I say no more: I must leave life to teach the lesson.", "passage_id": "wj-pu-l07-013", "source": "A Pluralistic Universe (1909), Lecture VII, The Continuity of Experience"}
+  },
+  "florence_nightingale": {
+   "arrives": {"printed": "MY DEAR FRIENDS", "shown": "My dear friends.", "passage_id": "fn-tn-1879-001", "source": "To Her Nurses (1879), Address VI (Easter Eve, 1879)"},
+   "agrees": {"printed": "How true that is", "shown": "How true that is!", "passage_id": "fn-tn-1872-006", "source": "To Her Nurses (1872), Address I (London, May 1872)"},
+   "disagrees": {"printed": "Quite the reverse", "shown": "Quite the reverse.", "passage_id": "fn-tn-1872-007", "source": "To Her Nurses (1872), Address I (London, May 1872)"},
+   "builds_on": {"printed": "But I go farther, and say", "shown": "But I go farther, and say.", "passage_id": "fn-nn-c09-002", "source": "Notes on Nursing (1859), Ch. IX, Light"},
+   "asks": {"printed": "I will ask", "shown": "I will ask.", "passage_id": "fn-tn-1872-009", "source": "To Her Nurses (1872), Address I (London, May 1872)"},
+   "challenges": {"printed": "But which is most likely to be wrong", "shown": "But which is most likely to be wrong?", "passage_id": "fn-nn-c12-002", "source": "Notes on Nursing (1859), Ch. XII, Chattering Hopes and Advices"},
+   "answers": {"printed": "And may I say a thing from my own experience", "shown": "And may I say a thing from my own experience?", "passage_id": "fn-tn-1873-005", "source": "To Her Nurses (1873), Address II (May 23, 1873)"},
+   "asks_oracle": {"printed": "I am at a loss to conceive what is meant", "shown": "I am at a loss to conceive what is meant.", "passage_id": "fn-sn-t4-004", "source": "Subsidiary Notes (1858), Thoughts Submitted by Order, Various Systems of Female Nursing compared"},
+   "holds": {"printed": "This is no supposition. It is a fact", "shown": "This is no supposition. It is a fact.", "passage_id": "fn-tn-1888-004", "source": "To Her Nurses (1888), Address VII (London, May 16, 1888)"},
+   "holds_with_more": {"printed": "But this is not all", "shown": "But this is not all.", "passage_id": "fn-nn-c09-001", "source": "Notes on Nursing (1859), Ch. IX, Light"},
+   "refines": {"printed": "Well, then, shall we put the matter another way", "shown": "Well, then, shall we put the matter another way?", "passage_id": "fn-tn-1873-016", "source": "To Her Nurses (1873), Address II (May 23, 1873)"},
+   "falls_short": {"printed": "I humbly say, I do not know", "shown": "I humbly say, I do not know.", "passage_id": "fn-nn-intro-002", "source": "Notes on Nursing (1859), Introductory (untitled)"},
+   "rests": {"printed": "There is nothing more to be said", "shown": "There is nothing more to be said.", "passage_id": "fn-nn-c03-007", "source": "Notes on Nursing (1859), Ch. III, Petty Management"}
+  },
+  "emma_goldman": {
+   "arrives": {"printed": "how is it with you", "shown": "How is it with you?", "passage_id": "eg-mdr-c09-007", "source": "My Disillusionment in Russia (1923), Ch. IX, Industrial Militarization"},
+   "agrees": {"printed": "I will not deny that this may be the case in some instances", "shown": "I will not deny that this may be the case in some instances.", "passage_id": "eg-aoe-e08-015", "source": "Anarchism and Other Essays (1910), The Traffic in Women"},
+   "disagrees": {"printed": "I do not believe it is, and here are my reasons", "shown": "I do not believe it is, and here are my reasons.", "passage_id": "eg-aoe-e06-021", "source": "Anarchism and Other Essays (1910), Francisco Ferrer and the Modern School"},
+   "builds_on": {"printed": "Yet I go much further", "shown": "Yet I go much further.", "passage_id": "eg-mfd-c12-023", "source": "My Further Disillusionment in Russia (1924), Ch. XII, Afterword"},
+   "asks": {"printed": "What, then, are the objections", "shown": "What, then, are the objections?", "passage_id": "eg-aoe-e01-002", "source": "Anarchism and Other Essays (1910), Anarchism: What It Really Stands For"},
+   "challenges": {"printed": "Let us not overlook vital things because of the bulk of trifles confronting us", "shown": "Let us not overlook vital things because of the bulk of trifles confronting us.", "passage_id": "eg-aoe-e10-016", "source": "Anarchism and Other Essays (1910), The Tragedy of Woman's Emancipation"},
+   "answers": {"printed": "To answer this vital question", "shown": "To answer this vital question.", "passage_id": "eg-aoe-e04-004", "source": "Anarchism and Other Essays (1910), Prisons: A Social Crime and Failure"},
+   "asks_oracle": {"printed": "Is that what you mean", "shown": "Is that what you mean?", "passage_id": "eg-mdr-c03-005", "source": "My Disillusionment in Russia (1923), Ch. III, Disturbing Thoughts"},
+   "holds": {"printed": "In truth, I not only believe so; I am certain of it", "shown": "In truth, I not only believe so; I am certain of it.", "passage_id": "eg-mfd-preface-005", "source": "My Further Disillusionment in Russia (1924), Preface"},
+   "holds_with_more": {"printed": "But there are others equally convincing", "shown": "But there are others equally convincing.", "passage_id": "eg-aoe-e06-022", "source": "Anarchism and Other Essays (1910), Francisco Ferrer and the Modern School"},
+   "refines": {"printed": "That is to say", "shown": "That is to say.", "passage_id": "eg-mfd-c12-023", "source": "My Further Disillusionment in Russia (1924), Ch. XII, Afterword"},
+   "changes": {"printed": "my change of mind and heart was a painful and difficult process", "shown": "My change of mind and heart was a painful and difficult process.", "passage_id": "eg-mdr-preface-009", "source": "My Disillusionment in Russia (1923), Preface"},
+   "falls_short": {"printed": "I am not in a position to say at this writing", "shown": "I am not in a position to say at this writing.", "passage_id": "eg-mfd-c09-014", "source": "My Further Disillusionment in Russia (1924), Ch. IX, Education and Culture"},
+   "rests": {"printed": "For the rest, my book must speak for itself", "shown": "For the rest, my book must speak for itself.", "passage_id": "eg-aoe-preface-004", "source": "Anarchism and Other Essays (1910), Preface"}
+  },
+  "maria_montessori": {
+   "agrees": {"printed": "no one would agree more heartily than I", "shown": "No one would agree more heartily than I.", "passage_id": "mm-met-c09-001", "source": "The Montessori Method (1909), Ch. IX, Muscular Education: Gymnastics"},
+   "disagrees": {"printed": "By no means", "shown": "By no means.", "passage_id": "mm-sa-c09a-032", "source": "Spontaneous Activity in Education (1916), Ch. IX, Imagination"},
+   "builds_on": {"printed": "To this we must add", "shown": "To this we must add.", "passage_id": "mm-met-c03-005", "source": "The Montessori Method (1909), Ch. III, Inagural Address Delivered on the Occasion of the Opening of One of the \"Children's Houses\""},
+   "asks": {"printed": "But here again we may ask", "shown": "But here again we may ask.", "passage_id": "mm-pa-c02a-092", "source": "Pedagogical Anthropology (1910), Ch. II, Craniology"},
+   "challenges": {"printed": "is it not possible for us to adopt a different attitude of mind", "shown": "Is it not possible for us to adopt a different attitude of mind?", "passage_id": "mm-pa-c01c-031", "source": "Pedagogical Anthropology (1910), Ch. I, Certain Principles of General Biology: The Stature"},
+   "answers": {"printed": "Let me illustrate this", "shown": "Let me illustrate this.", "passage_id": "mm-met-c05-021", "source": "The Montessori Method (1909), Ch. V, Discipline"},
+   "asks_oracle": {"printed": "I do not well understand", "shown": "I do not well understand.", "passage_id": "mm-met-c09-001", "source": "The Montessori Method (1909), Ch. IX, Muscular Education: Gymnastics"},
+   "holds": {"printed": "And I affirm this all the more loudly", "shown": "And I affirm this all the more loudly.", "passage_id": "mm-pa-c01c-032", "source": "Pedagogical Anthropology (1910), Ch. I, Certain Principles of General Biology: The Stature"},
+   "holds_with_more": {"printed": "and this is not all", "shown": "And this is not all.", "passage_id": "mm-met-c03-022", "source": "The Montessori Method (1909), Ch. III, Inagural Address Delivered on the Occasion of the Opening of One of the \"Children's Houses\""},
+   "refines": {"printed": "Here I wish to indicate more definitely", "shown": "Here I wish to indicate more definitely.", "passage_id": "mm-met-c15-030", "source": "The Montessori Method (1909), Ch. XV, Intellectual Education"},
+   "changes": {"printed": "it made me smile to think I had not seen it before", "shown": "It made me smile to think I had not seen it before.", "passage_id": "mm-met-c16-031", "source": "The Montessori Method (1909), Ch. XVI, Methods for the Teaching of Reading and Writing"},
+   "falls_short": {"printed": "I have not made experiments along this line", "shown": "I have not made experiments along this line.", "passage_id": "mm-met-c17-038", "source": "The Montessori Method (1909), Ch. XVII, Description of the Method and Didactic Material Used"},
+   "rests": {"printed": "it is enough that we state our point", "shown": "It is enough that we state our point.", "passage_id": "mm-met-c01-020", "source": "The Montessori Method (1909), Ch. I, A Critical Consideration of the New Pedagogy in Its Relation to Modern Science"}
   }
  }
 }

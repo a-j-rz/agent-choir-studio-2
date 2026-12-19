@@ -4255,6 +4255,25 @@ mistaken for one.)* Written 2026-12-17 from the commits named, each checked agai
   O73's banked lesson). After round 2 a tab fixes the findings, proves each by mutation and closes with a
   Manifest caveat; a fix that changes kept text gets one scoped look by a fresh verifier, reported and not
   looped (Franklin's precedent).
+- **Q24 — Presence for the three built women; counts read from the roster** (P10-F29, 2026-12-19). `57f6752` built
+  Montessori, Nightingale and Goldman without what the other 24 have in the view: on `main`, `view_probe` failed 7 of
+  79 cases, and the Host could already cast them (an empty dossier slot, no picture). *Counts:* every count of the
+  roster in code now reads the roster's length (view_probe, host_probe, `view.html`, the About pane's grid,
+  built_map's selftest, dossier_adopt_probe), shown in a 26-figure copy and by three mutations. *Found:* view_probe
+  case 76 assumed an even roster: reversed, an odd roster keeps its middle figure in place, and the page's guess at
+  the Host's order then lit the wrong faces; the test now rotates by one. The page's guess is unchanged and can
+  mislight when a Host not following the roster writes the roster's next figure: display only, banked for Phase 11.
+  *Dossiers:* three `dossier_writer` calls, $0.281; checks passed (19, 19 and 20 claims, no breach cut); blind
+  verification by Claude, sealed (`ff77ceb1…`, project note `four-women-dossier-seal`): 57 supported, Goldman's D2
+  partial and cut. Adopted by O80's rule; no new A/B. *Phrases:* P10-E's miner, P10-H's rules, one line per kind,
+  approved by the owner, with one rule added: only the figure's own words (quoted speakers are out: Goldman's
+  playwrights, Montessori's children and visitors; a figure's own characters still count, as Shakespeare's).
+  Montessori has no greeting in her books, so hers is scripted; Nightingale never retracts, so her `changes` keeps
+  the plain line. *Pictures and bios* drawn in the design chat, approved by the owner. *Recorded, not changed:* the
+  dossier's `title_lists` cuts a title at its first comma (Goldman's "The Individual, Society and the State" becomes
+  "The Individual"); `runbook --selftest` copies `.env` into its temporary tree. Murasaki's presence comes with her
+  roster entry after the tree pass; the pages move to twenty-eight then. The owner re-pinned view_probe's phrase and
+  greeting hashes (and its count, 148 to 188) for the approved lines.
 
 ---
 

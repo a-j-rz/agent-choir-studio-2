@@ -1,5 +1,5 @@
-"""Prove the adopted arm offline (P9-D_14; Decisions O80): dossiers for the 23 figures in
-dossiers/ADOPTED.json, none for Confucius, as a plain run's default. No network, no model calls.
+"""Prove the adopted arm offline (P9-D_14; Decisions O80): dossiers for every built figure but Confucius
+in dossiers/ADOPTED.json, none for him, as a plain run's default. No network, no model calls.
 
     python -m scripts.dossier_adopt_probe --offline
 
@@ -90,7 +90,7 @@ async def case_list():
     data = json.loads((figure_turn.REPO / "dossiers" / "ADOPTED.json").read_text())
     built = [f.figure_id for f in load_roster() if f.corpus == "built"]
     want = sorted(f for f in built if f != CONFUCIUS)
-    check(sorted(data["adopted"]) == want and len(want) == 23,
+    check(sorted(data["adopted"]) == want and len(want) == len(built) - 1,
           f"adopted {sorted(data['adopted'])}", misses)
     check(data.get("decision") == "O80" and list(data.get("not_adopted", {})) == [CONFUCIUS],
           f"decision / not_adopted {data.get('decision')} {data.get('not_adopted')}", misses)
@@ -202,7 +202,7 @@ async def case_raw():
 
 
 CASES = [
-    ("L1  ADOPTED.json: the 23 built but Confucius; pins = blocks", case_list),
+    ("L1  ADOPTED.json: every built figure but Confucius; pins = blocks", case_list),
     ("P1  adopted = D1 (3 figures), Confucius = D0; hub, ring", case_composed),
     ("U1  Confucius's file renamed: never read; the run passes", case_unread),
     ("F1  missing, stale, unpinned: refused before any call", case_refusals),

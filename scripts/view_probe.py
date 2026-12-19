@@ -30,7 +30,7 @@ skips it, as absent runs do: a SKIP is never a pass.
     18  every row of the script's tables: the right line, voice and place
     19  the same trace gives the same script; every variant is reached as the seq moves
     20  no template holds a title
-    21  for all 24 addressees the template is the same: only the name differs
+    21  for every addressee on the roster the template is the same: only the name differs
     22  a contradictory declaration gets no line and keeps its notice
     23  a last word in the last round only; an early stop gives "rest their cases" and no last word
     24  the script of a prefix uses nothing after it
@@ -70,7 +70,7 @@ skips it, as absent runs do: a SKIP is never a pass.
 
 P10-H: a figure's own printed words (choir/phrases.json). Cases 18, 19, 21 and 23 test our own lines,
 so they run with no phrases
-    55  the file: its hash, the roster's 24, the 14 kinds, and `shown` no more than a raised first letter
+    55  the file: its hash, the roster's figures, the 14 kinds, and `shown` no more than a raised first letter
         and an end mark away from `printed`, or in ordinary case where that is all capitals
     56  every phrase stands in the passage it names, in this machine's corpora; without them, a SKIP
     57  the first line of a kind is the phrase and the next is ours, for every figure and kind, in both
@@ -100,12 +100,12 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
         at it again
     71  "has arrived" for every figure; under it its printed words, else a scripted greeting, else nothing
     72  the side pane's heading row stays at its top
-    73  each of the 24 has exactly one greeting, printed or scripted; the scripted ones as approved, never as
+    73  each roster figure has exactly one greeting, printed or scripted; the scripted ones as approved, never as
         printed words (planted_probe 18: in no request)
     74  progress.cast at every event: searching, assessing, done; a retry counts from 0 again; a run whose
         reply was read whole has no counts; a progress event is not a step
     75  `now` is casting from the score that stands, never after a first one; the line at each stage
-    76  the card: four steps from the first, each with its mark; the count; the 24 in the roster's order, and
+    76  the card: four steps from the first, each with its mark; the count; the roster in its order, and
         which of them are lit, also where the Host wrote in another order. One size throughout
     77  the call, on the page's own code with a clock of the probe's: who shows when, live and in a replay; never
         twice; a failure and a skip. Only once the four are final (P10-J): not while the Host's card waits for
@@ -166,6 +166,7 @@ SCENES = ROOT / "frontend" / "scenes.js"
 MANIFEST = ROOT / "heldout" / "dossier_ab_manifest.json"
 INVALID_REPLAY = "20261214T214233Z-4f5d"  # the replay whose Editor failed
 NAMES = load_names()
+ROSTER_SIZE = len(json.loads((ROOT / "host" / "roster.json").read_text(encoding="utf-8"))["figures"])
 A, B, C, D = CAST = ["marcus_aurelius", "carl_jung", "saint_paul", "sun_tzu"]
 SECRET = "sk-zebra-quartz-error-token"
 VIEW_ANSWER = "zebra-quartz-view-token: they should take it."
@@ -1874,7 +1875,7 @@ def case_54(m):
 
 
 PHRASES = ROOT / "choir" / "phrases.json"
-PHRASES_SHA256 = "6f3b33dc77dfc6d14e8db2060a028ad488f0f1045a1d1345f33b5102edb728fe"
+PHRASES_SHA256 = "037eebf60ecabecaf23679627b804c27245e0f687e27209e65d3175cbc2b4bb8"
 
 
 def said_by(view, script):
@@ -1953,9 +1954,9 @@ def case_55(m):
     check(hashlib.sha256(data).hexdigest() == PHRASES_SHA256, "the file is not the one the owner read", m)
     held = json.loads(data)
     figures = held["figures"]
-    check(set(figures) == set(NAMES) and len(figures) == 24, f"figures {sorted(figures)}", m)
+    check(set(figures) == set(NAMES) and len(figures) == ROSTER_SIZE, f"figures {sorted(figures)}", m)
     check(set(held["kinds"]) == set(OURS) and len(held["kinds"]) == 14, f"kinds {held['kinds']}", m)
-    check(sum(map(len, figures.values())) == 148, "not 148 phrases", m)
+    check(sum(map(len, figures.values())) == 188, "not 188 phrases", m)
     for fid, mine in figures.items():
         check(set(mine) <= set(OURS), f"{fid}: {sorted(set(mine) - set(OURS))}", m)
         for kind, p in mine.items():
@@ -2514,7 +2515,7 @@ def case_69(m):
     views = {"reading": at["host_bound"][0], "reading, after the answer": at["host_bound"][1],
              "the answer is in": at["user_response"][0], "scoring": at["host_score_bound"][0],
              "scoring again": at["host_score_bound"][1], "casting": at["cast_corpus_search"][0]}
-    got = drawn(f"const VIEWS={json.dumps(views)},OUT={{}};for(const k in VIEWS){{V=VIEWS[k];OUT[k]=hostList()}}",
+    got = drawn(f"const VIEWS={json.dumps(views)},ROSTER=[],OUT={{}};for(const k in VIEWS){{V=VIEWS[k];OUT[k]=hostList()}}",
                 "h", "count", "facts", "list2", functions=("hostList",))
     if isinstance(got, Skip):
         return got
@@ -2666,7 +2667,7 @@ def case_71(m):
 
 
 # SHA-256 of veneer.GREETINGS as JSON: the words the owner approved, without the glosses they then dropped.
-GREETINGS_SHA256 = "0996acf403935a69c1896d02f83a825f5faafef281dee781b10cb8694f7ffee9"
+GREETINGS_SHA256 = "c6af0b2a032b827a652db23909bb75d5644606a3d0b934def7f7f49dd35938c8"
 
 
 def case_73(m):
@@ -2681,7 +2682,7 @@ def case_73(m):
         elif ours:
             check(line == {"voice": "figure", "parts": [{"text": ours}]},
                   f"{fid}: drawn as printed words, or not as approved: {line}", m)
-    check(len(NAMES) == 24 and set(veneer.GREETINGS) <= set(NAMES), "not the roster", m)
+    check(len(NAMES) == ROSTER_SIZE and set(veneer.GREETINGS) <= set(NAMES), "not the roster", m)
     said = set(veneer.GREETINGS.values())
     for path in (ROOT / "prompts").glob("*.md"):
         check(not any(x in path.read_text(encoding="utf-8") for x in said), f"{path.name} holds a greeting", m)
@@ -2718,13 +2719,14 @@ def choosing(order=None, retry=False, streamed=True, first_score=False, ask=Fals
 
     def write(attempt, names):
         for n, f in enumerate(names):
-            run.emit("host_cast_progress", "host", {"attempt": attempt, "written": n, "of": 24, "writing": f})
+            run.emit("host_cast_progress", "host", {"attempt": attempt, "written": n, "of": ROSTER_SIZE, "writing": f})
     if streamed and retry:
         write(1, order[:9])
         run.emit("round_trip_retry", "host", {"attempt": 1, "of": 1, "status": None})
     if streamed:
         write(1 + retry, order)
-        run.emit("host_cast_progress", "host", {"attempt": 1 + retry, "written": len(order), "of": 24, "writing": None})
+        run.emit("host_cast_progress", "host", {"attempt": 1 + retry, "written": len(order), "of": ROSTER_SIZE,
+                                                "writing": None})
     run.emit("round_trip", "host", {})
     run.emit("host_cast", "host", {})
     if ask:
@@ -2754,10 +2756,10 @@ def case_74(m):
                 check(counts == e["payload"], f"{name}, first {n}: {counts}", m)
                 seen.append((counts["attempt"], counts["written"]))
             elif e["type"] in ("host_cast_bound", "round_trip_retry"):
-                check(counts == {"attempt": 1 + (e["type"] == "round_trip_retry"), "written": 0, "of": 24,
+                check(counts == {"attempt": 1 + (e["type"] == "round_trip_retry"), "written": 0, "of": ROSTER_SIZE,
                                  "writing": None}, f"{name}, first {n}: {counts}", m)
         check(seen == ([(1, n) for n in range(9)] if name == "a retry" else [])
-              + ([(1 + (name == "a retry"), n) for n in range(25)] if streamed else []), f"{name}: {seen}", m)
+              + ([(1 + (name == "a retry"), n) for n in range(ROSTER_SIZE + 1)] if streamed else []), f"{name}: {seen}", m)
         check([s["kind"] for s in steps(run.events)] == ["host"], f"{name}: steps {steps(run.events)}", m)
     again = choosing().events
     again = again + [{**e, "seq": e["seq"] + len(again)} for e in choosing().events[1:4]]
@@ -2793,7 +2795,7 @@ def case_75(m):
 
 
 def case_76(m):
-    other = list(reversed(NAMES))
+    other = [*list(NAMES)[1:], next(iter(NAMES))]  # no one in their roster place, whatever the count
     runs = {"order": choosing().events, "retry": choosing(retry=True).events, "whole": choosing(streamed=False).events,
             "other": choosing(order=other).events}
     views = {k: [build_view(e[:n], NAMES) for n in range(1, len(e) + 1)] for k, e in runs.items()}
@@ -2805,7 +2807,8 @@ def case_76(m):
     if isinstance(got, Skip):
         return got
     check(got["wall"] == f'<div class="grid24">{"".join(NAMES)}</div>', f"the wall's order: {got['wall']}", m)
-    names = ["Reading the question", "Weighing how hard it is", "Searching all 24 libraries", "Assessing who fits"]
+    names = ["Reading the question", "Weighing how hard it is", f"Searching all {ROSTER_SIZE} libraries",
+             "Assessing who fits"]
     for k, events in runs.items():
         for e, (html, counted, judged) in zip(events, got[k]):
             rows = [(c, plain_text(x)) for c, x in re.findall(r'<li class="(\w*)">(.*?)</li>', html)]
@@ -2818,12 +2821,13 @@ def case_76(m):
             check(want is None or marks == want, f"{k}, {e['type']}: {marks}", m)
             p = e["payload"]
             if e["type"] == "round_trip":  # all are written, and the choice is not checked yet
-                check(counted == ("" if k == "whole" else ": 24 of 24"), f"{k}, at the end: {counted}", m)
+                check(counted == ("" if k == "whole" else f": {ROSTER_SIZE} of {ROSTER_SIZE}"),
+                      f"{k}, at the end: {counted}", m)
                 continue
             if e["type"] != "host_cast_progress":
                 check(counted == "", f"{k}, {e['type']}: counts {counted}", m)
                 continue
-            check(counted == f": {p['written']} of 24", f"{k}: {counted} at {p}", m)
+            check(counted == f": {p['written']} of {ROSTER_SIZE}", f"{k}: {counted} at {p}", m)
             order = other if k == "other" else list(NAMES)
             check(sorted(judged) == sorted(order[:p["written"]]), f"{k}: lit {judged} at {p}", m)
     check(all(not judged for _, _, judged in got["whole"]), "lights with no count", m)

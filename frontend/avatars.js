@@ -60,7 +60,10 @@ friedrich_nietzsche:{s:A,h:'#4a2f20',f:'swept',m:'walrus',e:1,w:'coat',c:'#3b3f5
 niccolo_machiavelli:{s:A,h:K,f:'short',w:'band',c:'#a02f35',q:1},
 thomas_hobbes:{s:A,h:W,k:'long',f:'recede',b:'goat',m:'thin',w:'band',c:'#2d2b30'},
 benjamin_franklin:{s:A,h:'#c9c1b6',k:'long',f:'recede',g:1,w:'cravat',c:'#7b5136',n:1},
-william_james:{s:A,h:'#7d6a58',f:'recede',b:'short',m:'full',w:'coat',c:'#4e5f4c',e:1}};
+william_james:{s:A,h:'#7d6a58',f:'recede',b:'short',m:'full',w:'coat',c:'#4e5f4c',e:1},
+florence_nightingale:{s:A,h:'#5a3a26',k:'long',f:'part',x:1,w:'dress',c:'#1e1c22',t:['soft','#fbf8f1']},
+emma_goldman:{s:A,h:'#3a2a22',k:'long',f:'curly',g:1,x:1,w:'dress',c:'#3a3f4a'},
+maria_montessori:{s:A,h:'#cfcac2',k:'bun',f:'part',x:1,w:'dress',c:'#2c2a33',n:1}};
 
 const call=(t,v,d)=>!v?'':Array.isArray(v)?t[v[0]](v[1]):t[v](d);
 const svg=i=>`<svg class="av" viewBox="0 0 100 100" aria-hidden="true">${i}</svg>`;
@@ -81,6 +84,7 @@ const lum=x=>{const n=parseInt(x.slice(1,7),16);return((n>>16)*.3+((n>>8)&255)*.
 const duo=(s,a,b,f=t=>t)=>s.replace(/#fff(?![0-9a-f])/g,'#ffffff').replace(/#[0-9a-f]{6}/g,x=>mix(a,b,f(lum(x))));
 const X=(id,v)=>{F[id].x2=v};
 X('frederick_douglass','dot broad firm angry 1');X('charles_darwin','tired round calm worry 1');X('william_shakespeare','narrow long smirk one');X('aristotle','dot long firm flat');X('karl_marx','dot broad firm angry 1');X('mary_wollstonecraft','dot long firm flat');X('david_hume','happy round grin arch');X('john_stuart_mill','tired long small worry 1');X('rene_descartes','side hook calm one');X('confucius','happy small calm arch 1');X('friedrich_nietzsche','wide long firm angry 1');X('niccolo_machiavelli','side hook smirk one');X('benjamin_franklin','happy round grin arch 1');X('william_james','narrow long calm one');X('marcus_aurelius','tired hook calm worry');
+X('maria_montessori','happy round calm arch 1');X('florence_nightingale','dot small calm flat');X('emma_goldman','dot round firm flat 1');
 Object.assign(F.niccolo_machiavelli,{f:'recede',z:1,q:0});Object.assign(F.aristotle,{h:'#5b4636',f:'swept',b:'short'});
 const arm=c=>P('M36 88Q18 76 -8 54L-8 110H34Z',c)+L('M20 96Q10 88 2 84',1.800);
 const PIC={
@@ -131,7 +135,13 @@ thomas_hobbes:()=>R('#f2b441')+C(72,26,13,'#e4572e')+D_('M18 66Q14 22 46 22Q74 2
 // holiday snap, bad weather
 benjamin_franklin:()=>R('#3b4a78')+C(20,12,16,'#222c50')+C(44,6,17,'#2a3560')+C(74,10,18,'#222c50')+D_('M84 20L70 44H80L72 66L94 36H83L91 20Z','#ffe14d')+G_('rotate(-8 50 60) translate(-4 8)',fig('benjamin_franklin'))+arm('#7b5136')+G_('translate(8 24) rotate(-18)',P('M8 0L16 10L8 24L0 10Z','#e8413a')+L('M8 24Q14 32 8 40',1.500)),
 // pencil and wash: he trained as a painter
-william_james:()=>R('#f7f1e4')+D_('M8 22Q40 2 88 16Q98 50 86 84Q50 98 14 84Q2 50 8 22Z','#cfe0cf')+D_('M22 30Q60 14 82 40Q84 70 60 84Q24 80 22 30Z','#f3d6a8')+G_('translate(0 5)',fig('william_james').replace(/fill="#[0-9a-f]{6}"/g,'fill="none"').replaceAll(K,'#4a4a55').replaceAll('stroke-width="2.4"','stroke-width="1.5"'))+L('M14 88L26 78M20 92L34 80M28 94L42 82M66 94L78 82M74 94L86 84',1.200,'#4a4a55')
+william_james:()=>R('#f7f1e4')+D_('M8 22Q40 2 88 16Q98 50 86 84Q50 98 14 84Q2 50 8 22Z','#cfe0cf')+D_('M22 30Q60 14 82 40Q84 70 60 84Q24 80 22 30Z','#f3d6a8')+G_('translate(0 5)',fig('william_james').replace(/fill="#[0-9a-f]{6}"/g,'fill="none"').replaceAll(K,'#4a4a55').replaceAll('stroke-width="2.4"','stroke-width="1.5"'))+L('M14 88L26 78M20 92L34 80M28 94L42 82M66 94L78 82M74 94L86 84',1.200,'#4a4a55'),
+// on the thousand-lire note
+maria_montessori:()=>R('#dfe9d3')+Array.from({length:7},(_,i)=>E(50,50,47-i*2.2,47-i*2.2,'none',`stroke="#7fa07a" stroke-width=".6"`)).join('')+Array.from({length:24},(_,i)=>G_(`rotate(${i*15} 50 50)`,E(50,10,3,9,'none',`stroke="#9cb894" stroke-width=".6"`))).join('')+E(50,50,33,33,'#e9f0df','')+`<svg x="17" y="17" width="66" height="66" viewBox="0 0 100 100"><clipPath id="mm"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#mm)">${duo(R('#e9f0df')+G_('translate(-14 -6) scale(1.28)',fig('maria_montessori')),'#173222','#eef3e6',t=>Math.pow(t,1.3))}${Array.from({length:30},(_,i)=>L(`M0 ${i*3.4}H100`,.35,'#e9f0df')).join('')}</g></svg>`+E(50,50,33,33,'none',`stroke="#2f5a3a" stroke-width="1.6"`),
+// the lady with the lamp: the Turkish lantern on her night rounds at Scutari
+florence_nightingale:()=>R('#16162a')+[[64,80],[80,76],[92,73]].map(([x,y],i)=>R('#24223a',x,y,14-i*3,4-i*.8)).join('')+[46,36,27,20].map((r,i)=>C(26,64,r,['#201f34','#2e2738','#463532','#6a4a30'][i])).join('')+G_('translate(14 4) scale(.9)',fig('florence_nightingale'))+`<path d="M60 0H100V100H60Q74 60 60 0Z" fill="#0c0b18" opacity=".55"/>`+P('M44 84Q34 82 28 74L32 70Q38 76 46 78Z','#1e1c22')+E(29,71,2.600,2.200,A)+L('M28 58V68',1.600,'#3a2a1c')+E(28,56,3,3,'none',`stroke="#3a2a1c" stroke-width="1.600"`)+P('M21 70H35L33 67H23Z','#5a4a3a')+`<rect x="20" y="70" width="16" height="26" rx="5" fill="#ffe08a" ${S}/>`+[75,80,85,90].map(y=>L(`M20.500 ${y}H35.500`,1,'#d9a54a')).join('')+P('M21 96H35L33 99H23Z','#5a4a3a')+E(28,83,3.500,6,'#fff4c8',''),
+// arrested again: the police photograph
+emma_goldman:()=>duo(R('#b8b4ac')+Array.from({length:9},(_,i)=>L(`M0 ${8+i*10}H100`,.8,'#e8e4dc')+L(`M0 ${8+i*10}H7`,1.6,'#2b2b2b')).join('')+G_('translate(0 4)',fig('emma_goldman',{c:'#55524e'})),'#141210','#f2eee6')+`<rect x="30" y="80" width="40" height="17" rx="1" fill="#141210"/>`+L('M35 86H52M35 91H62',1.600,'#f2eee6')
 };
 const person=id=>PIC[id]?svg(PIC[id]()):null;
 const stone=(x,y,w,t,c)=>P(`M${x} ${y}L${x+1.500} ${y-t}L${x+w-1} ${y-t-1}L${x+w} ${y}Z`,c);

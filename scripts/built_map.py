@@ -482,7 +482,8 @@ def selftest() -> int:
     for key in ("ORACLE.nothing", "NOTHING.at_all", "ROLES.nobody"):
         failures += names(f"(d) a config key that isn't there: {key}",
                           changed(lambda p, s: p["o2"]["config"].append(key)), "part o2", f"no {key}")
-    for field, text in (("what", "It reads 24 shelves."), ("small", "four at a time"), ("holds", "Twice at most."),
+    shelves = len(load(REPO / "host" / "roster.json")["figures"])  # the true count, typed by hand, is still refused
+    for field, text in (("what", f"It reads {shelves} shelves."), ("small", "four at a time"), ("holds", "Twice at most."),
                         ("name", "Twenty shelves"), ("ran", "51 calls.")):
         failures += names(f"(e) a number typed by hand in {field}: {text}",
                           changed(lambda p, s: p["f1"].update({field: text})), "part f1", "typed by hand")

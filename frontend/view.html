@@ -133,7 +133,7 @@ summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justi
 <nav id="side" aria-label="Runs and rooms"><div><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s. Bold lines with a source are the figure’s own printed words. A greeting without a source is ours.</p></div><div id="foot"><button id="aboutopen">About</button><div id="pages"></div></div></nav>
 <main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Agent Choir</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
 <ol id="relay" aria-label="Who is working" hidden></ol>
-<section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><hr><fieldset id="length" role="radiogroup" aria-label="Length of the answer"><div class="stops"></div></fieldset><div class="line"><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="The twenty-four. Arrow keys move between them." data-rove></div></div></section>
+<section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><hr><fieldset id="length" role="radiogroup" aria-label="Length of the answer"><div class="stops"></div></fieldset><div class="line"><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="All the figures. Arrow keys move between them." data-rove></div></div></section>
 <section id="lib" aria-label="Past runs" hidden><div><header><h1>Past runs</h1><input id="find" type="search" placeholder="Search questions" aria-label="Search questions"></header><div id="groups"></div><button id="more" class="quiet" hidden>Show more</button></div></section>
 <section id="about" aria-label="About" hidden></section>
 <section id="full" aria-label="The full inspection"><p class="small">The whole run</p><div id="frame"></div><button id="back">Back to the chat</button></section>
@@ -395,7 +395,7 @@ function hostList() {  // what the Host has done, each tick from the trace; what
   const read = V.now === 'triage' ? 'now' : P.outcome != null ? 'ok' : '', weighed = V.now === 'scoring' ? 'now' : V.now !== 'triage' && total != null ? 'ok' : '';
   return (R?.state === 'done' && R.stage === 'pre_panel' ? `<p>The Researcher found ${facts(R)}.</p>` : '')
     + list2([['Reading the question', read], [`Weighing how hard it is${weighed === 'ok' ? `: ${h(total)} of 10` : ''}`, weighed],
-      ['Searching all 24 libraries', C?.state === 'searching' ? 'now' : C ? 'ok' : ''],
+      [`Searching all${ROSTER.length ? ` ${ROSTER.length}` : ''} libraries`, C?.state === 'searching' ? 'now' : C ? 'ok' : ''],
       ['Assessing who fits<span class="count"></span>', C?.state === 'assessing' ? 'now' : C?.state === 'done' ? 'ok' : '']]);
 }
 function counted() {  // beside the last step; apart from the list, so that its spinner turns on undisturbed
@@ -593,7 +593,7 @@ const PANE = {
     return chosen + (H?.panel_tension ? `<h3>Tension the Host expected</h3><p>${hn(H.panel_tension)}</p>` : '')
       + (H?.near_misses.length ? `<h3>Nearly chosen</h3>${H.near_misses.map(n => `<p><b>${h(n.name)}.</b> ${hn(n.reason)}</p>`).join('')}` : '')
       + `<h3>The other seats</h3><div class="gal">${[['H', 'Host'], ['R', 'Researcher'], ['O', 'Oracle'], ['E', 'Editor'], ['D', 'Detective']].map(([r, n]) => `<div>${bot(r)}${n}</div>`).join('')}</div>`
-      + (ROSTER.length ? `<h3>All twenty-four</h3><div class="gal">${ROSTER.map((f, i) => `<div>${face(f.figure_id, f.name, {style: `--c:var(--s${i % 4})`})}${h(f.name)}${mark(f.figure_id)}</div>`).join('')}</div>` : '')
+      + (ROSTER.length ? `<h3>All ${ROSTER.length}</h3><div class="gal">${ROSTER.map((f, i) => `<div>${face(f.figure_id, f.name, {style: `--c:var(--s${i % 4})`})}${h(f.name)}${mark(f.figure_id)}</div>`).join('')}</div>` : '')
       + '<p class="small">Drawn by code. The likenesses, and the pictures they chose, are invented. So are the bios: written by hand, not drawn from their texts.</p>';
   },
   texts() {

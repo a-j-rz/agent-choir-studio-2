@@ -89,6 +89,7 @@ GREETINGS = {
     "immanuel_kant": "Guten Tag. I am punctual, as ever.",
     "karl_marx": "Guten Tag, comrades.",
     "charles_darwin": "How do you do? I came by slow degrees.",
+    "maria_montessori": "Buongiorno. Don't mind me; I'm only observing.",
 }
 
 # ---- The narrator's voice.

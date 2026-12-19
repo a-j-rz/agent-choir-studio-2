@@ -16,7 +16,7 @@ if(works){
  const sel=document.getElementById('fig'),box=document.createElement('div');box.id='faces';box.setAttribute('role','group');box.setAttribute('aria-label','Draw a figure’s horizon');
  document.querySelector('.ctl .wrap').prepend(box);
  const mark=()=>{const f=sel.value;box.classList.toggle('some',!!f);box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.face===f))};
- const fill=()=>{if(sel.options.length<2||box.children.length)return;box.innerHTML=[...sel.options].slice(1).map(o=>`<button data-face="${o.value}" data-name="${o.text.replace(/ \(.*/,'')}" aria-label="${o.text}" aria-pressed="false">${face(o.value)}</button>`).join('')};
+ const fill=()=>{if(sel.options.length<2||box.children.length)return;const n=sel.options.length-1;box.style.cssText=`--n:${n};--half:${Math.ceil(n/2)}`;box.innerHTML=[...sel.options].slice(1).map(o=>`<button data-face="${o.value}" data-name="${o.text.replace(/ \(.*/,'')}" aria-label="${o.text}" aria-pressed="false">${face(o.value)}</button>`).join('')};
  new MutationObserver(fill).observe(sel,{childList:true});fill();
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;sel.value=sel.value===b.dataset.face?'':b.dataset.face;sel.dispatchEvent(new Event('change',{bubbles:true}))};
  new MutationObserver(mark).observe(document.getElementById('ftab'),{subtree:true,attributes:true,attributeFilter:['class']});
