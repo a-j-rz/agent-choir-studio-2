@@ -75,12 +75,14 @@
         "democratic_representation"
       ],
       "spellings": [
+        "assemblies",
         "assembly"
       ],
       "stems": [
         "assembl"
       ],
       "terms": [
+        "assemblies",
         "assembly"
       ]
     },
@@ -172,13 +174,15 @@
         "government_accountability"
       ],
       "spellings": [
-        "audit"
+        "audit",
+        "audits"
       ],
       "stems": [
         "audit"
       ],
       "terms": [
-        "audit"
+        "audit",
+        "audits"
       ]
     },
     {
@@ -1045,13 +1049,15 @@
         "messages_at_distance"
       ],
       "spellings": [
-        "letter"
+        "letter",
+        "letters"
       ],
       "stems": [
         "letter"
       ],
       "terms": [
-        "letter"
+        "letter",
+        "letters"
       ]
     },
     {
@@ -1337,13 +1343,15 @@
         "price_and_value"
       ],
       "spellings": [
-        "price"
+        "price",
+        "prices"
       ],
       "stems": [
         "price"
       ],
       "terms": [
-        "price"
+        "price",
+        "prices"
       ]
     },
     {
@@ -1515,13 +1523,15 @@
         "drugs_for_the_mind"
       ],
       "spellings": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ],
       "stems": [
         "sedat"
       ],
       "terms": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ]
     },
     {
@@ -5111,13 +5121,15 @@
         "rising_prices"
       ],
       "spellings": [
-        "deflation"
+        "deflation",
+        "deflations"
       ],
       "stems": [
         "deflat"
       ],
       "terms": [
-        "deflation"
+        "deflation",
+        "deflations"
       ]
     },
     {
@@ -5197,13 +5209,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ],
       "stems": [
         "digit"
       ],
       "terms": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ]
     },
     {
@@ -5355,13 +5369,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ],
       "stems": [
         "digitis"
       ],
       "terms": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ]
     },
     {
@@ -6399,12 +6415,14 @@
         "identity"
       ],
       "spellings": [
+        "ethnicities",
         "ethnicity"
       ],
       "stems": [
         "ethnic"
       ],
       "terms": [
+        "ethnicities",
         "ethnicity"
       ]
     },
@@ -12175,13 +12193,15 @@
         "computing"
       ],
       "spellings": [
-        "programmer"
+        "programmer",
+        "programmers"
       ],
       "stems": [
         "programm"
       ],
       "terms": [
-        "programmer"
+        "programmer",
+        "programmers"
       ]
     },
     {
@@ -17348,6 +17368,7 @@
     "deficiency disease",
     "defined contribution",
     "deflation",
+    "deflations",
     "degree apprenticeship",
     "degree apprenticeships",
     "deliberative democracy",
@@ -17368,7 +17389,9 @@
     "digital surveillance",
     "digital tools",
     "digitisation",
+    "digitisations",
     "digitization",
+    "digitizations",
     "dignity of risk",
     "diplomatics",
     "dipsomania",
@@ -17463,6 +17486,7 @@
     "essential medicines",
     "estates of the realm",
     "ethnic identity",
+    "ethnicities",
     "ethnicity",
     "ev charging",
     "evidence-based",
@@ -17983,6 +18007,7 @@
     "professional development",
     "programmable machine",
     "programmer",
+    "programmers",
     "programming language",
     "proletariat",
     "prolongation of life",
@@ -18433,7 +18458,7 @@
     "written constitution",
     "zero waste"
   ],
-  "compiler_version": "4",
+  "compiler_version": "5",
   "figure_id": "marcus_aurelius",
   "horizon_year": 180,
   "lineages": [
@@ -19133,7 +19158,8 @@
           ],
           "sense_id": "buddhism.indian_sages",
           "terms": [
-            "Buddha"
+            "Buddha",
+            "Buddhas"
           ]
         },
         {
@@ -19813,6 +19839,7 @@
             "computer program",
             "software",
             "programmer",
+            "programmers",
             "programming language"
           ]
         }
@@ -20285,7 +20312,9 @@
             "file format",
             "dataset",
             "digitization",
-            "digitisation"
+            "digitizations",
+            "digitisation",
+            "digitisations"
           ]
         },
         {
@@ -22216,7 +22245,8 @@
             "social identity",
             "ethnic identity",
             "cultural identity",
-            "ethnicity"
+            "ethnicity",
+            "ethnicities"
           ]
         }
       ],
@@ -24051,6 +24081,7 @@
           "sense_id": "price_and_value.cowries",
           "terms": [
             "price",
+            "prices",
             "value"
           ]
         },
@@ -25209,6 +25240,7 @@
           "terms": [
             "price inflation",
             "deflation",
+            "deflations",
             "price index",
             "inflation rate",
             "consumer price index",
@@ -27317,5 +27349,5 @@
   ],
   "oracle_epoch": "An educated person of the Roman world in the late second century CE.",
   "schema_version": "3",
-  "sources_sha256": "fab273f7ac14d81cc02bafa1e962d680117518b64b04459c77efe6be1d69bcff"
+  "sources_sha256": "67ae24b23073a6705a50c20054020e0683ca9e8ba75b7556aa6784ed3578a470"
 }

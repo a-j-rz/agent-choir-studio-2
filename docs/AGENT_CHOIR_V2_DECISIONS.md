@@ -4326,6 +4326,68 @@ mistaken for one.)* Written 2026-12-17 from the commits named, each checked agai
   *Recorded:* the probe's "beyond" lane holds unreached senses too; `find_breaches` flagged "money" for her (no
   Japanese cell in `price_and_value`): kept, a candidate for the next class round.
 
+## R. Phase 11 — the fixed question set
+
+Written 2026-12-20 from the commits named, each checked against the code and the build reports. Nothing in this
+section has yet been tried live unless it says so.
+
+- **R1 — Faults carried to the freeze, fixed.** **RESOLVED 2026-12-20** (`ea80893`; settles what N8, O38 and
+  O40 carried). In a token-ring, a figure's events from round 2 on carry their round (round trips, the Oracle's
+  requests and failures, budget stops); round 1 and hub-and-spoke stay null, the convention the view reads. A key
+  fragment in an error's text is redacted at the trace's write boundary, where events and annotations are
+  written. A crash in our own code is class `internal_error`, its stage read from the traceback, its line in a
+  new `where`; the role follows the stage where one maps. Summary schema 14. `run_report_probe` makes its own
+  runs: 18 cases test a mechanism and need no saved trace; 2 are about one historical run and skip without it.
+  A probe that fails one check says how many. *Shown:* every new or changed check failed under a named mutation
+  (27 distinct, all caught), each file restored by hash; 1,099 saved runs read identically before and after.
+- **R2 — Spelled terms in the Oracle's lookup, their plurals, and a stem the compiler hid.** **RESOLVED
+  2026-12-20** (`ea80893` and this commit; extends O18; settles what Q26 banked). The lookup of a figure's own
+  words now applies O18's rule, as breach matching does: "values" no longer lands on price theory (27 figures).
+  That showed these terms were spelled in the singular only, so their plurals matched nothing: "prices" read unknown to 26
+  figures, and "programmers" in Marcus's mouth was never a breach. Eleven plurals added as spellings (Buddhas,
+  programmers, sedatives, assemblies, audits, letters, prices, ethnicities, deflations, digitizations,
+  digitisations); "values" deliberately not. The compiler no longer lets a fully spelled available entry hide a
+  breach entry it does not spell ("secularization" is now beyond for the 10 figures with secularism); compiler
+  version 5. *Gate:* five exceptions re-keyed, the same words in the same passages, because a hit's terms gained
+  its plural (staleness kept as a guard, Claude's choice: a change of terms makes the ruling be read again); two new, Legge's
+  "letters" for *wen* in Analects VII (Claude, under the owner's delegation of gate rulings). 0 hits, 86 excepted
+  in 15 figures. *Banked, a real gap:* the tree has no Chinese cell for `messages_at_distance.courier_and_signal`,
+  so the sense is unreached for Confucius and Sun Tzu, and "letter", "courier" or "messenger" in their turns is
+  flagged. Research after the freeze, not before it.
+- **R3 — The provider stores nothing.** **DECIDED 2026-12-20 (owner)** (this commit). Every request is sent
+  with `store: false` and asks for reasoning back in encrypted form, so a request now holds everything the model
+  is given; the reasoning travels as ciphertext, so nothing is off the trace but not everything on it is legible.
+  One setting, recorded in the config snapshot. The probes' fake refuses, with the API's 400, a reasoning item
+  sent back without its encrypted content. *Not yet live.*
+- **R4 — A `conceptual` factual posture.** **DECIDED 2026-12-20 (owner)** (this commit; settles what M9
+  carried). For questions that rest on concepts and argument rather than values or figures. A label only: the
+  "what do you think?" pause covers it as it covers `normative` and `mixed`, where the triage prompt filed
+  these questions until now. Triage prompt `33e4b724…`.
+  *Not yet live.*
+- **R5 — No one-model baseline.** **DECIDED 2026-12-20 (owner).** The claim is a deliberated answer whose
+  premises are auditable, not a better answer. Against a model that cites no passages, auditability holds by
+  construction, so the baseline would test a claim the instrument does not make. Kept as an idea. *Owed:* the
+  README, Why and the Roadmap say so, at the phase's docs pass.
+- **R6 — The debate's stance: collegiate or adversarial.** **DECIDED 2026-12-20 (owner)** (this commit). Claude's
+  Phase 10 census (project notes; not in this file before) found that in 786 turns after round 1 no figure asked a question, made a challenge or declared a
+  change; the owner's reading: the panel is too polite. Collegiate is the ring as it was, byte for byte, with no
+  instruction written: the control. Adversarial adds one frozen appendix (`012d68c9…`) to ring turns from round 2
+  on: contest where your own texts give grounds, with the exact quote; concede when their passage beats yours;
+  no agreement asked for or avoided. Never in round 1, hub-and-spoke, the Oracle, the Editor, the Detective or the
+  Host: the two who judge read the transcript blind to it. Chosen at the start beside the length; recorded as an
+  annotation with whether it applied and why not. In an adversarial run a challenge no longer shows that the
+  texts conflict, so any reader of the traces keeps counts apart by stance (a rule for the comparison tool). *Rejected:* a consensus goal in either stance (it
+  makes counterfeit consensus, which the set measures); tuning the ring prompt before the cause is known; set
+  questions built for conflict (L16). *Banked:* a chair from the cast (anchoring by design; procedure is code's).
+  *Not yet live.*
+- **R7 — The faces in time order.** **RESOLVED 2026-12-20 (owner)** (this commit). Everywhere the page shows the
+  whole roster: by birth, else by the horizon year; rows of n/4 in the casting picture, n/2 on the front page.
+  Display only: the Host's cast call still reads the roster in build order. *Banked:* whether build order biases
+  the cast, from cast frequency against roster position in the saved traces.
+- **R8 — Pins moved by this step** (this commit). `planted_probe` case 10 undoes R3's and R4's request changes as
+  it undoes P10-I's; `pack_cite_probe`'s fixture takes Marcus's new `sources_sha256`; the bibliography's inputs
+  hash. Each moved because the inputs it pins changed, and each shown to read nothing else that changed.
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)

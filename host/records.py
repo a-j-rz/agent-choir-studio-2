@@ -11,7 +11,7 @@ the trace and the user only.
 import copy
 import hashlib
 import re
-from typing import Annotated, Any, ClassVar, Literal
+from typing import Annotated, Any, ClassVar, Literal, get_args
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, model_serializer
 
@@ -37,7 +37,7 @@ class TriageOutput(BaseModel):
     suggested_question: str | None  # reframe_or_reject, optional
     canonical_question: str | None  # proceed
     answer_criterion: str | None  # proceed
-    factual_posture: Literal["normative", "quantitative", "mixed"] | None  # proceed
+    factual_posture: Literal["normative", "quantitative", "mixed", "conceptual"] | None  # proceed
     factual_gaps: list[FactualGap]  # proceed; may be empty
 
 
@@ -62,7 +62,7 @@ TEXT_FORMAT = {
             "canonical_question": _NULLABLE,
             "answer_criterion": _NULLABLE,
             "factual_posture": {"type": ["string", "null"],
-                                "enum": ["normative", "quantitative", "mixed", None]},
+                                "enum": ["normative", "quantitative", "mixed", "conceptual", None]},
             "factual_gaps": {
                 "type": "array",
                 "items": {
@@ -91,6 +91,9 @@ assert set(_schema["required"]) == set(_schema["properties"])
 _gap = _schema["properties"]["factual_gaps"]["items"]
 assert set(_gap["properties"]) == set(_gap["required"]) == set(FactualGap.model_fields)
 assert _schema["properties"]["outcome"]["enum"] == list(Outcome.__args__)
+# P11-A_02: the posture's enum too (conceptual added), so the schema and the class cannot differ.
+assert _schema["properties"]["factual_posture"]["enum"] == [
+    *get_args(get_args(TriageOutput.model_fields["factual_posture"].annotation)[0]), None]
 assert _gap["properties"]["kind"]["enum"] == list(FactualGap.model_fields["kind"].annotation.__args__)
 
 

@@ -11,6 +11,7 @@
     python -m scripts.run_deliberation --replay-host RUN_ID --arm D0|D1|adopted
                                                           # live: the Choir on a host-only run's decisions
     … [--detail one_paragraph|three_paragraphs|short_essay] # P10-G: the answer's length
+    … [--stance collegiate|adversarial]                     # P11-A_02: the debate's stance
     … [--run-cap USD] [--role-timeout ROLE=SECONDS …]       # 8b: run-scoped fault flags
 
 P9-D_12 (the dossier A/B): --host-only runs choir.deliberation.host_only_run (the Host, the
@@ -21,6 +22,8 @@ Decisions O80: the dossiers in dossiers/ADOPTED.json), or the one --arm names.
 
 P10-G: --detail is how much of the deliberation the Editor's answer carries (choir.editor.DetailLevel;
 one_paragraph when not given), for a plain run or a replay; --host-only has no Editor and refuses it.
+P11-A_02: --stance is the debate's stance (choir.figure_turn.Stance; collegiate when not given), for a
+plain run or a replay, so a set's arms can replay one frozen Host decision; --host-only refuses it.
 
 8b (§4): --run-cap sets this run's spend cap (D1) and --role-timeout one role's request timeout,
 both on the run's own trace (global config is never changed). Every flag used is recorded in the
@@ -53,6 +56,7 @@ from typing import Any
 from choir.deliberation import (DEFAULT_ARM, deliberation_run, horizon_preflight, host_only_run,
                                 replay_run)
 from choir.editor import DEFAULT_DETAIL, DETAIL_LEVELS
+from choir.figure_turn import DEFAULT_STANCE, STANCES
 from core import pause
 from core.events import Event
 from core.runner import relay
@@ -302,7 +306,8 @@ def plain_arm(arm: str | None) -> str:
 
 async def live(question: str | None, interactive: bool = True, configure=None,
                scripted: str | None = None, body=None, note: str | None = None,
-               arm: str | None = None, detail: str = DEFAULT_DETAIL) -> int:
+               arm: str | None = None, detail: str = DEFAULT_DETAIL,
+               stance: str = DEFAULT_STANCE) -> int:
     """--check, then exactly one run: a deliberation run, or `body` (host-only, replay). Never a
     retry. `scripted`: the clarify text for --scripted-answers (every pause answered by
     scripted_answer), or None (the terminal)."""
@@ -311,7 +316,7 @@ async def live(question: str | None, interactive: bool = True, configure=None,
         return 1
     if body is None:
         body = partial(deliberation_run, question=question, condition="A", interactive=interactive,
-                       arm=plain_arm(arm), detail=detail)
+                       arm=plain_arm(arm), detail=detail, stance=stance)
         note = "deliberation run" + ("" if interactive else " (--auto)")
     events, error = [], None
     try:
@@ -411,6 +416,9 @@ def main():
     parser.add_argument("--detail", choices=DETAIL_LEVELS,
                         help=f"how much of the deliberation the answer carries (default "
                              f"{DEFAULT_DETAIL}); with a question or --replay-host")
+    parser.add_argument("--stance", choices=STANCES,
+                        help=f"P11-A_02: the debate's stance in a token-ring (default "
+                             f"{DEFAULT_STANCE}); with a question or --replay-host")
     args = parser.parse_args()
     try:
         role_timeouts = parse_role_timeouts(args.role_timeout)
@@ -431,6 +439,11 @@ def main():
         parser.error("--detail goes with a question (not --host-only, which has no Editor) or with "
                      "--replay-host")
     detail = args.detail or DEFAULT_DETAIL
+    if args.stance is not None and (args.host_only or (args.question is None
+                                                       and args.replay_host is None)):
+        parser.error("--stance goes with a question (not --host-only, which has no Choir) or with "
+                     "--replay-host")
+    stance = args.stance or DEFAULT_STANCE
     if args.replay_host is not None and (args.auto or args.host_only
                                          or args.scripted_answers is not None):
         parser.error("--replay-host asks no pause: not with --auto, --host-only or "
@@ -451,7 +464,7 @@ def main():
     configure = fault_configure(args.run_cap, role_timeouts)
     if args.replay_host is not None:
         body = partial(replay_run, source_run_id=args.replay_host, arm=args.arm,
-                       detail=detail)
+                       detail=detail, stance=stance)
         sys.exit(asyncio.run(live(None, interactive=False, configure=configure, body=body,
                                   note=f"replay of {args.replay_host} ({args.arm})")))
     if args.host_only:
@@ -459,7 +472,8 @@ def main():
         sys.exit(asyncio.run(live(args.question, configure=configure, body=body,
                                   note="host-only run", scripted=args.scripted_answers)))
     sys.exit(asyncio.run(live(args.question, interactive=not args.auto, configure=configure,
-                              scripted=args.scripted_answers, arm=args.arm, detail=detail)))
+                              scripted=args.scripted_answers, arm=args.arm, detail=detail,
+                              stance=stance)))
 
 
 if __name__ == "__main__":

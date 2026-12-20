@@ -44,7 +44,8 @@ with run_complete) to FILE.
         switch, tiles or strip (P10-J)
     12  the reports page: newest first, every target exists, --all byte-identical to alone
     14  live runs only: a probe-style trace is excluded; a live failed run is listed, marked
-    15  inputs given by absolute path: no absolute path or home-directory segment in the HTML
+    15  inputs given by absolute path: no absolute path or home-directory segment in the HTML (the home's
+        name matched as a path segment only: P11-A_02, a home named root is not CSS's :root)
     16  a run the Host ended itself shows the Host's words, led "A:", labelled by its outcome
         (answered directly, reframed, rejected), with no disposition chip
     17  a run with no topology: the deliberation centre is a dash over "no debate", never "None"; the
@@ -474,13 +475,19 @@ def generated_cases(gen: dict[str, Path], case) -> list[tuple[str, Path]]:
              f"{listed} {failures}")
 
     # 15
+    def segment(name, text):
+        """Each place the home directory's name stands as a path segment: after a / or a backslash, and
+        before another, or the end of the path. A bare substring found CSS's :root on a machine whose
+        home is /root."""
+        return re.findall(rf"[/\\]{re.escape(name)}(?=[/\\]|$|[\s\"'<>)])", text, re.M) if name else []
+
     absolute = {"detective": (ring / "detective.json").resolve(),
                 "convergence": (ring / "convergence.json").resolve(),
                 "model_pass": (ring / "detective.json").resolve()}
     abs_html = rr.render(sc.build_scorecard(ring.resolve(), **absolute))
     home = Path.home()
-    leaks = [x for x in (str(home), home.name, str(ring.parent), str(TRACES_DIR.parent))
-             if x and x in abs_html]
+    leaks = [x for x in (str(home), str(ring.parent), str(TRACES_DIR.parent)) if x and x in abs_html]
+    leaks += segment(home.name, abs_html)  # P11-A_02 (S6): as a path segment, so CSS's :root is not a home
     leaks += re.findall(r"(?:^|[\s\"'(>=])/(?:Users|home|private|var|tmp|Volumes|opt)/", abs_html)
     leaks += re.findall(r"\b[A-Za-z]:\\[^\s<]", abs_html)  # a Windows drive path
     with tempfile.TemporaryDirectory() as tmp:
@@ -488,7 +495,7 @@ def generated_cases(gen: dict[str, Path], case) -> list[tuple[str, Path]]:
         shutil.copytree(ring, root / ring.name, ignore=shutil.ignore_patterns("report.html"))
         rr.render_all(root)
         page = (root / "reports.html").read_text(encoding="utf-8")
-        leaks += [x for x in (str(home), home.name, str(root)) if x in page]
+        leaks += [x for x in (str(home), str(root)) if x in page] + segment(home.name, page)
     case("15 inputs by absolute path: no absolute path, no home-directory segment",
          not leaks and all(f'<span class="under">{p.name}</span>' in abs_html
                            for p in absolute.values()), f"{len(leaks)} leak(s)")

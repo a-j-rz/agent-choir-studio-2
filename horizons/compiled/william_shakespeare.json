@@ -162,12 +162,14 @@
         "democratic_representation"
       ],
       "spellings": [
+        "assemblies",
         "assembly"
       ],
       "stems": [
         "assembl"
       ],
       "terms": [
+        "assemblies",
         "assembly"
       ]
     },
@@ -259,13 +261,15 @@
         "government_accountability"
       ],
       "spellings": [
-        "audit"
+        "audit",
+        "audits"
       ],
       "stems": [
         "audit"
       ],
       "terms": [
-        "audit"
+        "audit",
+        "audits"
       ]
     },
     {
@@ -399,13 +403,15 @@
         "buddhism"
       ],
       "spellings": [
-        "Buddha"
+        "Buddha",
+        "Buddhas"
       ],
       "stems": [
         "buddha"
       ],
       "terms": [
-        "buddha"
+        "buddha",
+        "buddhas"
       ]
     },
     {
@@ -1574,13 +1580,15 @@
         "messages_at_distance"
       ],
       "spellings": [
-        "letter"
+        "letter",
+        "letters"
       ],
       "stems": [
         "letter"
       ],
       "terms": [
-        "letter"
+        "letter",
+        "letters"
       ]
     },
     {
@@ -2137,13 +2145,15 @@
         "price_and_value"
       ],
       "spellings": [
-        "price"
+        "price",
+        "prices"
       ],
       "stems": [
         "price"
       ],
       "terms": [
-        "price"
+        "price",
+        "prices"
       ]
     },
     {
@@ -2478,13 +2488,15 @@
         "drugs_for_the_mind"
       ],
       "spellings": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ],
       "stems": [
         "sedat"
       ],
       "terms": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ]
     },
     {
@@ -6035,13 +6047,15 @@
         "rising_prices"
       ],
       "spellings": [
-        "deflation"
+        "deflation",
+        "deflations"
       ],
       "stems": [
         "deflat"
       ],
       "terms": [
-        "deflation"
+        "deflation",
+        "deflations"
       ]
     },
     {
@@ -6121,13 +6135,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ],
       "stems": [
         "digit"
       ],
       "terms": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ]
     },
     {
@@ -6279,13 +6295,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ],
       "stems": [
         "digitis"
       ],
       "terms": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ]
     },
     {
@@ -7261,12 +7279,14 @@
         "identity"
       ],
       "spellings": [
+        "ethnicities",
         "ethnicity"
       ],
       "stems": [
         "ethnic"
       ],
       "terms": [
+        "ethnicities",
         "ethnicity"
       ]
     },
@@ -12468,13 +12488,15 @@
         "computing"
       ],
       "spellings": [
-        "programmer"
+        "programmer",
+        "programmers"
       ],
       "stems": [
         "programm"
       ],
       "terms": [
-        "programmer"
+        "programmer",
+        "programmers"
       ]
     },
     {
@@ -17329,6 +17351,7 @@
     "deficiency disease",
     "defined contribution",
     "deflation",
+    "deflations",
     "degree apprenticeship",
     "degree apprenticeships",
     "deliberative democracy",
@@ -17349,7 +17372,9 @@
     "digital surveillance",
     "digital tools",
     "digitisation",
+    "digitisations",
     "digitization",
+    "digitizations",
     "dignity of risk",
     "diplomatics",
     "dipsomania",
@@ -17439,6 +17464,7 @@
     "esg",
     "essential medicines",
     "ethnic identity",
+    "ethnicities",
     "ethnicity",
     "ev charging",
     "evidence-based",
@@ -17904,6 +17930,7 @@
     "professional development",
     "programmable machine",
     "programmer",
+    "programmers",
     "programming language",
     "proletariat",
     "proportion to the vent",
@@ -18327,7 +18354,7 @@
     "written constitution",
     "zero waste"
   ],
-  "compiler_version": "4",
+  "compiler_version": "5",
   "figure_id": "william_shakespeare",
   "horizon_year": 1616,
   "lineages": [
@@ -19571,6 +19598,7 @@
             "computer program",
             "software",
             "programmer",
+            "programmers",
             "programming language"
           ]
         }
@@ -20006,7 +20034,9 @@
             "file format",
             "dataset",
             "digitization",
-            "digitisation"
+            "digitizations",
+            "digitisation",
+            "digitisations"
           ]
         },
         {
@@ -21858,7 +21888,8 @@
             "social identity",
             "ethnic identity",
             "cultural identity",
-            "ethnicity"
+            "ethnicity",
+            "ethnicities"
           ]
         }
       ],
@@ -23535,6 +23566,7 @@
           "sense_id": "price_and_value.cowries",
           "terms": [
             "price",
+            "prices",
             "value"
           ]
         },
@@ -24584,6 +24616,7 @@
           "terms": [
             "price inflation",
             "deflation",
+            "deflations",
             "price index",
             "inflation rate",
             "consumer price index",
@@ -26557,5 +26590,5 @@
   ],
   "oracle_epoch": "An educated person in England in the early seventeenth century.",
   "schema_version": "3",
-  "sources_sha256": "2ff44061314fce02e45f8bee93e8f31f6504b44c4e9a53e98551f44a703f0eda"
+  "sources_sha256": "d30ed9e3be898cfb8490e61cf36ab3ab88f965cc657c7509880020c5e01dc817"
 }

@@ -46,7 +46,8 @@ from host.run import host_triage_only
 
 OLD_COMMIT = "462e577"
 PROMPT_SHA256 = {"old": "a60d972af90852758450fe3d9f78fd3de0a631a49e64856cf1279d276c022683",
-                 "new": "3abe908be447a76c0025df0b269153ad9ea4a1bcbacfdf048f8177205d75e5bf"}
+                 # P11-A_02: the `conceptual` posture line; was 3abe908be447a76c…
+                 "new": "33e4b724c75f902dd709190df2f89729afb7009bb452232d396c8e543f9037eb"}
 KINDS = ("thinker", "other")
 SAMPLES, AT_ONCE = 2, 4
 # The rule. Of THINKER new replies to thinker questions, at least ASKED proceed, say "each thinker" and have no

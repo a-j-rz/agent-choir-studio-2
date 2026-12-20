@@ -364,8 +364,46 @@ def usage(request):
         output_tokens_details=SimpleNamespace(reasoning_tokens=5 + size % 7))
 
 
+ENCRYPTED = "reasoning.encrypted_content"
+
+
+def refuse_unstored(request):
+    """P11-A (S1): the API's rule, enforced by every fake that serves a request. With store false
+    the provider keeps no reasoning item, so one sent back without its encrypted_content is refused
+    with a 400, as the API refuses it."""
+    if request.get("store") is not False:
+        return
+    for item in request.get("input", []):
+        if isinstance(item, dict) and item.get("type") == "reasoning" \
+                and not item.get("encrypted_content"):
+            text = (f"Item with id '{item.get('id')}' not found. Items are not persisted when "
+                    "`store` is set to false. Try again with `store` set to true, or remove this "
+                    "item from your input.")
+            raise openai.BadRequestError(text, response=httpx2.Response(400, request=REQUEST),
+                                         body={"message": text, "type": "invalid_request_error",
+                                               "param": "input", "code": None})
+
+
+def with_reasoning(body, request):
+    """P11-A (S1): the body with one reasoning item first, as a reasoning model's response has,
+    unless it holds one already. It carries encrypted_content only when the request's include asks
+    for it. The id and content are read from the request's input alone, so a run is as deterministic as
+    before, and two requests that differ only in their instructions or model (planted_probe's contest arms)
+    are given the same item (P11-A_02b)."""
+    if any(item.get("type") == "reasoning" for item in body.get("output", [])):
+        return body
+    seed = hashlib.sha256(json.dumps(request.get("input"), sort_keys=True,
+                                     default=str).encode()).hexdigest()[:16]
+    item = {"id": f"rs_probe{seed}", "type": "reasoning", "summary": []}
+    if ENCRYPTED in (request.get("include") or []):
+        item["encrypted_content"] = f"probe-encrypted-{seed}"
+    return {**body, "output": [item, *body.get("output", [])]}
+
+
 class FakeRaw:
     def __init__(self, body, request):
+        refuse_unstored(request)  # P11-A (S1): as the API does, before anything is served
+        body = with_reasoning(body, request)
         self.text = json.dumps(body)
         self._body, self._request = body, request
 
@@ -645,13 +683,15 @@ FAKE_CLIENT = SimpleNamespace(responses=FakeResponses())
 
 # ---------------------------------------------------------------- running a case
 
-async def run_case(scenario, on_event=None, configure=None):
+async def run_case(scenario, on_event=None, configure=None, stance=None):
     """One traced deliberation run. Returns (events, error, run_dir, summary). configure (8b):
-    relay's hook on the new trace (a run cap, a role timeout), as run_deliberation's flags use."""
+    relay's hook on the new trace (a run cap, a role timeout), as run_deliberation's flags use.
+    stance (P11-A_02): passed to the run when given; else the run's default."""
     global SCENARIO
     SCENARIO = scenario
     events, error = [], None
-    agen = relay(partial(deliberation_run, question=QUESTION), "choir probe (5a)",
+    agen = relay(partial(deliberation_run, question=QUESTION,
+                         **({} if stance is None else {"stance": stance})), "choir probe (5a)",
                  render=lambda e: e, configure=configure)
     try:
         async for event in agen:
@@ -1759,10 +1799,13 @@ PROMPTS_7B2 = {
     "researcher.md": "c95e6414d4280df9119547d1a1ac0b39659c4f03ff3b4be1651aeab8d3566eda",
     # P10-J: a question about the answerer's own life is asked of "each thinker". Adopted by its
     # live test (scripts.triage_replay); at 462e577 it was
-    # a60d972af90852758450fe3d9f78fd3de0a631a49e64856cf1279d276c022683.
-    "host_triage.md": "3abe908be447a76c0025df0b269153ad9ea4a1bcbacfdf048f8177205d75e5bf",
+    # a60d972af90852758450fe3d9f78fd3de0a631a49e64856cf1279d276c022683. P11-A_02: a `conceptual` posture
+    # (label only); was 3abe908be447a76c0025df0b269153ad9ea4a1bcbacfdf048f8177205d75e5bf.
+    "host_triage.md": "33e4b724c75f902dd709190df2f89729afb7009bb452232d396c8e543f9037eb",
     # P10-J: new, and adopted. Version 3's prompt, and what each figure was told.
     "detective_ledger4.md": "afbe099131eda129d28025852763eb6224992f6238550b5a4ad89cf5577c7bbd",
+    # P11-A_02: new, frozen. The adversarial stance's appendix to the ring prompt.
+    "figure_ring_adversarial.md": "012d68c9f5c027a93e9ced4a071f2365e6cd6405903225c8523ca099b520c8b1",
 }
 
 

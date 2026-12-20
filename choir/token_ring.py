@@ -29,7 +29,7 @@ import time
 from typing import Any, NamedTuple
 
 from choir.contribution import Contribution
-from choir.figure_turn import Arm, SeatView, ring_figure_turn
+from choir.figure_turn import DEFAULT_STANCE, Arm, SeatView, Stance, ring_figure_turn
 from choir.hub_and_spoke import ChoirHardFail, _baseline, _lane, run_lanes
 from choir.ring import (FAILED, LAST_ROUND, RingRegistry, TurnRecord, said_fields, said_text,
                         seat_order, stop_check)
@@ -257,7 +257,10 @@ def round_3(value: float) -> float:
 
 
 async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
-                     condition: str = "A", arm: Arm = "D0") -> RingResult:
+                     condition: str = "A", arm: Arm = "D0", stance: Stance = DEFAULT_STANCE,
+                     reached_round_2=None) -> RingResult:
+    """stance (P11-A_02): reaches the ring turns of rounds 2 on and nothing else; round 1 is
+    blind and the same in either. reached_round_2: called once, as round 2 begins."""
     trace.annotate("condition", condition)
     model = await vectors.on_model(vectors.get_model)
     names = {f.figure_id: f.name for f in load_roster()}
@@ -293,6 +296,8 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
 
     # Round 2 on: sequential, one turn at a time, each shown what came before it.
     for r in range(2, LAST_ROUND + 1):
+        if r == 2 and reached_round_2 is not None:
+            reached_round_2()
         order = seat_order(cast, r)
         entries = []
         started = time.monotonic()
@@ -301,7 +306,7 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
                 continue  # the seat is empty for the rest of the run
             view = ring.seat_view(fid, r, seat)
             turn = partial(ring_figure_turn, choir_input=choir_input, condition=condition,
-                           model=model, view=view, arm=arm)
+                           model=model, view=view, arm=arm, stance=stance)
             lane = await _lane(trace, fid, turn, round=r)  # every lane event carries r
             wall_s = time.monotonic() - started  # to this turn's end: the last, when the round ends
             if ring.take(r, seat, fid, lane, entries):

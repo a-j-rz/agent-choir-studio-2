@@ -594,12 +594,14 @@
         "democratic_representation"
       ],
       "spellings": [
+        "assemblies",
         "assembly"
       ],
       "stems": [
         "assembl"
       ],
       "terms": [
+        "assemblies",
         "assembly"
       ]
     },
@@ -728,13 +730,15 @@
         "government_accountability"
       ],
       "spellings": [
-        "audit"
+        "audit",
+        "audits"
       ],
       "stems": [
         "audit"
       ],
       "terms": [
-        "audit"
+        "audit",
+        "audits"
       ]
     },
     {
@@ -1088,13 +1092,15 @@
         "buddhism"
       ],
       "spellings": [
-        "Buddha"
+        "Buddha",
+        "Buddhas"
       ],
       "stems": [
         "buddha"
       ],
       "terms": [
-        "buddha"
+        "buddha",
+        "buddhas"
       ]
     },
     {
@@ -2175,13 +2181,15 @@
         "rising_prices"
       ],
       "spellings": [
-        "deflation"
+        "deflation",
+        "deflations"
       ],
       "stems": [
         "deflat"
       ],
       "terms": [
-        "deflation"
+        "deflation",
+        "deflations"
       ]
     },
     {
@@ -4502,13 +4510,15 @@
         "messages_at_distance"
       ],
       "spellings": [
-        "letter"
+        "letter",
+        "letters"
       ],
       "stems": [
         "letter"
       ],
       "terms": [
-        "letter"
+        "letter",
+        "letters"
       ]
     },
     {
@@ -6288,13 +6298,15 @@
         "price_and_value"
       ],
       "spellings": [
-        "price"
+        "price",
+        "prices"
       ],
       "stems": [
         "price"
       ],
       "terms": [
-        "price"
+        "price",
+        "prices"
       ]
     },
     {
@@ -7559,13 +7571,15 @@
         "drugs_for_the_mind"
       ],
       "spellings": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ],
       "stems": [
         "sedat"
       ],
       "terms": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ]
     },
     {
@@ -11034,13 +11048,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ],
       "stems": [
         "digit"
       ],
       "terms": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ]
     },
     {
@@ -11192,13 +11208,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ],
       "stems": [
         "digitis"
       ],
       "terms": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ]
     },
     {
@@ -11812,12 +11830,14 @@
         "identity"
       ],
       "spellings": [
+        "ethnicities",
         "ethnicity"
       ],
       "stems": [
         "ethnic"
       ],
       "terms": [
+        "ethnicities",
         "ethnicity"
       ]
     },
@@ -14617,13 +14637,15 @@
         "computing"
       ],
       "spellings": [
-        "programmer"
+        "programmer",
+        "programmers"
       ],
       "stems": [
         "programm"
       ],
       "terms": [
-        "programmer"
+        "programmer",
+        "programmers"
       ]
     },
     {
@@ -15416,6 +15438,20 @@
       ],
       "terms": [
         "second-wave feminism"
+      ]
+    },
+    {
+      "lineages": [
+        "secularism"
+      ],
+      "spellings": [
+        "secularization"
+      ],
+      "stems": [
+        "secular"
+      ],
+      "terms": [
+        "secularization"
       ]
     },
     {
@@ -17209,7 +17245,9 @@
     "digital surveillance",
     "digital tools",
     "digitisation",
+    "digitisations",
     "digitization",
+    "digitizations",
     "dignity of risk",
     "disability access",
     "disability accommodations",
@@ -17267,6 +17305,7 @@
     "esg",
     "essential medicines",
     "ethnic identity",
+    "ethnicities",
     "ethnicity",
     "ev charging",
     "evidence-based",
@@ -17511,6 +17550,7 @@
     "pro-choice",
     "professional development",
     "programmer",
+    "programmers",
     "programming language",
     "prozac",
     "psychological resilience",
@@ -17583,6 +17623,7 @@
     "scrolling",
     "second-wave feminism",
     "secularisation",
+    "secularization",
     "sedentary behavior",
     "sedentary behaviour",
     "self-driving",
@@ -17730,7 +17771,7 @@
     "world wide web",
     "zero waste"
   ],
-  "compiler_version": "4",
+  "compiler_version": "5",
   "figure_id": "emma_goldman",
   "horizon_year": 1940,
   "lineages": [
@@ -18551,6 +18592,7 @@
             "computer program",
             "software",
             "programmer",
+            "programmers",
             "programming language"
           ]
         }
@@ -18863,7 +18905,9 @@
             "file format",
             "dataset",
             "digitization",
-            "digitisation"
+            "digitizations",
+            "digitisation",
+            "digitisations"
           ]
         },
         {
@@ -20045,7 +20089,8 @@
             "social identity",
             "ethnic identity",
             "cultural identity",
-            "ethnicity"
+            "ethnicity",
+            "ethnicities"
           ]
         }
       ],
@@ -21141,6 +21186,7 @@
           "sense_id": "price_and_value.cowries",
           "terms": [
             "price",
+            "prices",
             "value"
           ]
         },
@@ -22972,5 +23018,5 @@
   ],
   "oracle_epoch": "An educated person in North America and Europe in the early twentieth century.",
   "schema_version": "3",
-  "sources_sha256": "dcae9f944c6bf6632225a1c109bfcb329213ccca1fda280cdc919ebe308eb5bc"
+  "sources_sha256": "c0629858a5a3b5656835cf6fa08f28527033f1287cb9b221372a3c26e2fcbdf3"
 }

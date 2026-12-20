@@ -202,7 +202,7 @@ async def canned_research(research_input, trace, search_backend, fetch_backend, 
 
 def case(name, question, triage_texts, status, outcome, score_texts=DEFAULT_SCORE,
          cast_texts=DEFAULT_CAST, roster=None, roster_input=None, **expect):
-    """expect: research_needed, researcher_status, invalid, guard (call 1);
+    """expect: research_needed, researcher_status, invalid, guard, posture (call 1);
     scoring (a subset of Scoring), score_invalid, classification_null (call 2);
     cast (a subset of CastRecord), cast_invalid (call 3).
     roster: a stand-in for host_cast.load_roster during this case's run and checks.
@@ -240,6 +240,11 @@ CASES_4A = [
          scoring={"topology": "hub_and_spoke", "score_status": "final"}),
     case("proceed + needs_research", CITY, [canned(**PROCEED, factual_gaps=RESEARCH_GAP)],
          "complete", "framed", research_needed=True, researcher_status="ran"),
+    # P11-A_02 (S2): a conceptual posture is accepted, and recorded as given
+    case("proceed, conceptual posture", "how would i ever tell im dreaming",
+         [canned(**{**PROCEED, "canonical_question": "Can a person know that they are dreaming?",
+                    "factual_posture": "conceptual"})],
+         "complete", "framed", posture="conceptual"),
     case("answer_directly, null direct_answer", "What is 17 times 23?",
          [canned(outcome="answer_directly")], "failed", None,
          invalid="answer_directly: direct_answer must be non-empty"),
@@ -453,6 +458,9 @@ def check_cast_request(c, events, run_dir) -> list[str]:
     """Inspect call 3's recorded request: the input is exactly what code built from the canonical
     question, call 2's archetypes and the roster, and carries no score, topology or original."""
     types = [e.type for e in events]
+    if "host_cast_bound" not in types:  # P11-A_02: a FAIL row naming why call 3 never began, not a crash
+        failed = next((e.payload.get("error") for e in reversed(events) if e.type == "run_failed"), None)
+        return [f"call 3 never began: {failed or 'no host_cast_bound event'}"]
     bound = events[types.index("host_cast_bound")]
     trip = next(e for e in events[types.index("host_cast_bound") + 1:]
                 if e.type != "host_cast_progress")  # P10-J: the reply, as it was written
@@ -559,6 +567,9 @@ def check_case(c, events, summary, calls, run_dir) -> list[str]:
     for key in ("research_needed", "researcher_status"):
         if key in expect and record.get(key) != expect[key]:
             misses.append(f"record {key} {record.get(key)!r} != {expect[key]!r}")
+    if "posture" in expect and (record.get("triage") or {}).get("factual_posture") != expect["posture"]:
+        misses.append(f"record posture {(record.get('triage') or {}).get('factual_posture')!r} "
+                      f"!= {expect['posture']!r}")
     if record:
         scored_run = outcome in scored_outcomes
         if any((record[k] is not None) != scored_run for k in ("classification", "scoring", "cast")):

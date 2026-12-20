@@ -9,8 +9,9 @@
 
 Interactive (5e; Decisions K8, J7), the run pauses for the asker: a clarifying question, the
 correction boundary (always, before any figure turn; unattended it is recorded auto_accepted),
-and, when call 1's posture is normative or mixed and the Choir is about to run, "Before we go on,
-what do you think?". The view is recorded in the trace only: no seat reads it in Phase 5 (K8).
+and, when call 1's posture is normative, mixed or conceptual (P11-A) and the Choir is about to run,
+"Before we go on, what do you think?". The view is recorded in the trace only: no seat reads it in
+Phase 5 (K8).
 
 The fact pack (7b.1): when the Host's ChoirInput carries one, fact_pack_shown (its view hash) is
 emitted immediately before the first figure turn, after any pause; from then the pack is frozen.
@@ -22,6 +23,13 @@ detective_skipped event with the reason, and fails or returns exactly as before.
 
 The detail level (P10-G): how much of the deliberation the answer carries. It goes down to the Editor
 alone; an unknown one raises before the trace is touched.
+
+The stance (P11-A_02): collegiate (the default) or adversarial, validated as the detail level is. It
+goes down to the ring turns of rounds 2 on alone (figure_turn.ring_appendix), never to round 1,
+hub-and-spoke, the Oracle, the Editor, the Detective or the Host. The `stance` annotation, set once
+however the run ends, says what became of it: {chosen, applied, reason, appendix_sha256}; applied
+only in a token-ring that reached round 2, else a reason: ended_at_host, hub_and_spoke or
+ended_in_round_1.
 
 The dossier arm (P9-D_12, P9-D_14). `arm` reaches every figure turn: D0 no dossier; D1 each
 figure's dossier (the A/B's arms, kept for its replays); `adopted`, the default (Decisions O80),
@@ -49,7 +57,8 @@ from typing import Any
 from choir.detective_step import detective_step, skip
 from choir.editor import (DEFAULT_DETAIL, DetailLevel, EditorInvalid, check_detail, run_editor,
                           run_ring_editor)
-from choir.figure_turn import Arm, arm_block, block_sha256
+from choir.figure_turn import (DEFAULT_STANCE, Arm, Stance, arm_block, block_sha256, check_stance,
+                               stance_appendix_sha256)
 from choir.hub_and_spoke import ChoirHardFail
 from choir.hub_and_spoke import hub_and_spoke
 from choir.token_ring import token_ring
@@ -93,6 +102,22 @@ RUN_ID = re.compile(r"^\d{8}T\d{6}Z-[0-9a-f]{4}(?:[0-9a-f]{4})?$")  # four chara
 DEFAULT_ARM: Arm = "adopted"  # a plain deliberation run's arm (P9-D_14, Decisions O80)
 
 
+class _StanceRun:
+    """P11-A_02 (S3): the stance asked for, and how far the run got with it. Until the Choir it
+    ended at the Host; hub-and-spoke never applies it; a ring applies it once round 2 begins."""
+
+    def __init__(self, chosen: Stance):
+        self.chosen, self.reached = chosen, "ended_at_host"
+        self.appendix_sha256 = stance_appendix_sha256(chosen)  # read before the run, not after
+
+    def applied(self) -> None:
+        self.reached = None
+
+    def record(self) -> dict[str, Any]:
+        return {"chosen": self.chosen, "applied": self.reached is None, "reason": self.reached,
+                "appendix_sha256": self.appendix_sha256}
+
+
 class ReplayRefused(RuntimeError):
     """--replay-host cannot start: the source is not a proceeded host-only run (no model call)."""
 
@@ -117,17 +142,28 @@ def canonical_sha256(obj: Any) -> str:
 
 async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
                            interactive: bool = False, arm: Arm = DEFAULT_ARM,
-                           detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
+                           detail: DetailLevel = DEFAULT_DETAIL,
+                           stance: Stance = DEFAULT_STANCE) -> dict[str, Any]:
     check_detail(detail)
-    return await _audited(trace, lambda: _deliberate(trace, question, condition, interactive, arm,
-                                                     detail))
+    run = _StanceRun(check_stance(stance))
+    try:
+        return await _audited(trace, lambda: _deliberate(trace, question, condition, interactive, arm,
+                                                         detail, run))
+    finally:  # synchronous, and once: however the run ends, it says what became of the stance
+        trace.annotate("stance", run.record())
 
 
 async def replay_run(trace: RunTrace, source_run_id: str, arm: Arm = "D0",
                      condition: str = "A",
-                     detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
+                     detail: DetailLevel = DEFAULT_DETAIL,
+                     stance: Stance = DEFAULT_STANCE) -> dict[str, Any]:
     check_detail(detail)
-    return await _audited(trace, lambda: _replay(trace, source_run_id, arm, condition, detail))
+    run = _StanceRun(check_stance(stance))
+    try:
+        return await _audited(trace, lambda: _replay(trace, source_run_id, arm, condition, detail,
+                                                     run))
+    finally:
+        trace.annotate("stance", run.record())
 
 
 async def _audited(trace: RunTrace, work) -> dict[str, Any]:
@@ -216,7 +252,7 @@ def _as_json(obj: Any) -> Any:
 
 
 async def _replay(trace: RunTrace, source: str, arm: Arm, condition: str,
-                  detail: DetailLevel) -> tuple[dict[str, Any], bool]:
+                  detail: DetailLevel, stance: _StanceRun) -> tuple[dict[str, Any], bool]:
     """The source's frozen Host decisions, then the Choir exactly as _deliberate runs it."""
     horizon_preflight()
     choir_payload, record_payload, notes, host_events = load_host_only(source)
@@ -235,11 +271,11 @@ async def _replay(trace: RunTrace, source: str, arm: Arm, condition: str,
     trace.annotate("topology", topology)
     returned = {"host_outcome": notes.get("host_outcome"), "topology": topology}
     return await _choir(trace, choir_input, record, seated(record), topology,
-                        condition, arm, detail, returned)
+                        condition, arm, detail, returned, stance)
 
 
-async def _deliberate(trace: RunTrace, question: str, condition: str,
-                      interactive: bool, arm: Arm, detail: DetailLevel) -> tuple[dict[str, Any], bool]:
+async def _deliberate(trace: RunTrace, question: str, condition: str, interactive: bool, arm: Arm,
+                      detail: DetailLevel, stance: _StanceRun) -> tuple[dict[str, Any], bool]:
     """The run as before 6f.5. Returns (what run_complete carries, whether there is a valid
     Editor output to audit)."""
     horizon_preflight()
@@ -251,15 +287,15 @@ async def _deliberate(trace: RunTrace, question: str, condition: str,
         return decision.returned, False
     scoring = decision.scored.scoring
     cast = seated(decision.record)
-    if ask is not None and decision.triaged.output.factual_posture in ("normative", "mixed"):
+    if ask is not None and decision.triaged.output.factual_posture in ("normative", "mixed", "conceptual"):
         await ask("view", {"question": VIEW_QUESTION})  # recorded in the trace; no seat reads it
     return await _choir(trace, decision.choir_input, decision.record, cast, scoring.topology,
-                        condition, arm, detail, decision.returned)
+                        condition, arm, detail, decision.returned, stance)
 
 
 async def _choir(trace: RunTrace, choir_input: ChoirInput, record: HostDecisionRecord,
                  cast: list[str], topology: str, condition: str, arm: Arm, detail: DetailLevel,
-                 returned: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+                 returned: dict[str, Any], stance: _StanceRun) -> tuple[dict[str, Any], bool]:
     """The Choir once the Host has decided: the arm recorded, fact_pack_shown, the ring or the
     lanes, the Editor. Shared by a deliberation run and a replay."""
     names = {f.figure_id: f.name for f in load_roster()}
@@ -270,10 +306,13 @@ async def _choir(trace: RunTrace, choir_input: ChoirInput, record: HostDecisionR
     if pack is not None:  # the last event before the first figure turn: the pack is frozen
         trace.emit("fact_pack_shown", "host", {"view_sha256": pack.view_sha256})
     if topology == "token_ring":
-        ring = await token_ring(trace, choir_input, cast, condition, arm=arm)
+        stance.reached = "ended_in_round_1"  # until round 2 begins (P11-A_02)
+        ring = await token_ring(trace, choir_input, cast, condition, arm=arm, stance=stance.chosen,
+                                reached_round_2=stance.applied)
         # 7c: the ChoirInput the ring ended with, appended facts included if it intervened.
         editor = await run_ring_editor(trace, ring.choir_input, record, ring, names, detail)
         return {**returned, "choir": ring.summary, "editor": editor}, True
+    stance.reached = "hub_and_spoke"  # one round, in parallel: the stance never applies
     choir = await hub_and_spoke(trace, choir_input, cast, condition, arm=arm)
     editor = await run_editor(trace, choir_input, record, choir, names,
                               degraded=choir.summary["run_outcome"] == "degraded", detail=detail)

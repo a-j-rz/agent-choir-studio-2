@@ -197,6 +197,9 @@ class CallsConfig(BaseModel):
     # and searches counted alike. A run may set its own (run_deliberation --run-cap) on its trace.
     # $0.20 until P10-I: a whole chat with four rounds, the later ones on Terra, was estimated at 17 to 19 cents.
     run_cap_usd: float
+    # P11-A (S1): the provider keeps nothing. False: every request says store false and asks for its
+    # reasoning items' encrypted_content, which call_model sends back verbatim on the next trip.
+    store_responses: bool
 
 
 # Retries, every one logged, for every role (Decisions K9, amended in 10d):
@@ -207,7 +210,8 @@ CALLS = CallsConfig(timeout_s=180, role_timeout_s={"editor": 600, "detective": 6
                     retry_wait_s=2,
                     busy_retry_waits_s=(5, 15, 40),
                     max_retry_wait_s=60,
-                    run_cap_usd=0.50)
+                    run_cap_usd=0.50,
+                    store_responses=False)
 
 
 class PauseConfig(BaseModel):

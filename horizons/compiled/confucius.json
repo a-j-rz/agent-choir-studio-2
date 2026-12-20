@@ -65,13 +65,15 @@
         "price_and_value"
       ],
       "spellings": [
-        "price"
+        "price",
+        "prices"
       ],
       "stems": [
         "price"
       ],
       "terms": [
-        "price"
+        "price",
+        "prices"
       ]
     },
     {
@@ -1090,12 +1092,14 @@
         "democratic_representation"
       ],
       "spellings": [
+        "assemblies",
         "assembly"
       ],
       "stems": [
         "assembl"
       ],
       "terms": [
+        "assemblies",
         "assembly"
       ]
     },
@@ -1236,13 +1240,15 @@
         "government_accountability"
       ],
       "spellings": [
-        "audit"
+        "audit",
+        "audits"
       ],
       "stems": [
         "audit"
       ],
       "terms": [
-        "audit"
+        "audit",
+        "audits"
       ]
     },
     {
@@ -3907,13 +3913,15 @@
         "rising_prices"
       ],
       "spellings": [
-        "deflation"
+        "deflation",
+        "deflations"
       ],
       "stems": [
         "deflat"
       ],
       "terms": [
-        "deflation"
+        "deflation",
+        "deflations"
       ]
     },
     {
@@ -4038,13 +4046,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ],
       "stems": [
         "digit"
       ],
       "terms": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ]
     },
     {
@@ -4196,13 +4206,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ],
       "stems": [
         "digitis"
       ],
       "terms": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ]
     },
     {
@@ -5359,12 +5371,14 @@
         "identity"
       ],
       "spellings": [
+        "ethnicities",
         "ethnicity"
       ],
       "stems": [
         "ethnic"
       ],
       "terms": [
+        "ethnicities",
         "ethnicity"
       ]
     },
@@ -8443,13 +8457,15 @@
         "messages_at_distance"
       ],
       "spellings": [
-        "letter"
+        "letter",
+        "letters"
       ],
       "stems": [
         "letter"
       ],
       "terms": [
-        "letter"
+        "letter",
+        "letters"
       ]
     },
     {
@@ -11748,13 +11764,15 @@
         "computing"
       ],
       "spellings": [
-        "programmer"
+        "programmer",
+        "programmers"
       ],
       "stems": [
         "programm"
       ],
       "terms": [
-        "programmer"
+        "programmer",
+        "programmers"
       ]
     },
     {
@@ -13655,13 +13673,15 @@
         "drugs_for_the_mind"
       ],
       "spellings": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ],
       "stems": [
         "sedat"
       ],
       "terms": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ]
     },
     {
@@ -17132,6 +17152,7 @@
     "arts council",
     "aryan race",
     "asepsis",
+    "assemblies",
     "assembly",
     "assent to impressions",
     "association of ideas",
@@ -17146,6 +17167,7 @@
     "atticism",
     "audio recording",
     "audit",
+    "audits",
     "auricular confession",
     "australian ballot",
     "auto-enrolment",
@@ -17397,6 +17419,7 @@
     "deficiency disease",
     "defined contribution",
     "deflation",
+    "deflations",
     "degree apprenticeship",
     "degree apprenticeships",
     "deliberative democracy",
@@ -17422,7 +17445,9 @@
     "digital surveillance",
     "digital tools",
     "digitisation",
+    "digitisations",
     "digitization",
+    "digitizations",
     "dignity of risk",
     "diplomatics",
     "dipsomania",
@@ -17527,6 +17552,7 @@
     "essential medicines",
     "estates of the realm",
     "ethnic identity",
+    "ethnicities",
     "ethnicity",
     "ethnos",
     "euthyna",
@@ -17808,6 +17834,7 @@
     "lender",
     "letter",
     "letter concerning toleration",
+    "letters",
     "lgbt",
     "lgbtq",
     "lgbtq inclusion",
@@ -18102,6 +18129,7 @@
     "professional development",
     "programmable machine",
     "programmer",
+    "programmers",
     "programming language",
     "proletariat",
     "prolongation of life",
@@ -18280,6 +18308,7 @@
     "secularists",
     "secularization",
     "sedative",
+    "sedatives",
     "sedentary behavior",
     "sedentary behaviour",
     "seed drill",
@@ -18593,7 +18622,7 @@
     "written word",
     "zero waste"
   ],
-  "compiler_version": "4",
+  "compiler_version": "5",
   "figure_id": "confucius",
   "horizon_year": -479,
   "lineages": [
@@ -19342,7 +19371,8 @@
           ],
           "sense_id": "buddhism.indian_sages",
           "terms": [
-            "Buddha"
+            "Buddha",
+            "Buddhas"
           ]
         },
         {
@@ -20083,6 +20113,7 @@
             "computer program",
             "software",
             "programmer",
+            "programmers",
             "programming language"
           ]
         }
@@ -20569,6 +20600,7 @@
           "sense_id": "democratic_representation.assembly",
           "terms": [
             "assembly",
+            "assemblies",
             "vote",
             "election"
           ]
@@ -20593,7 +20625,9 @@
             "file format",
             "dataset",
             "digitization",
-            "digitisation"
+            "digitizations",
+            "digitisation",
+            "digitisations"
           ]
         },
         {
@@ -20838,7 +20872,8 @@
           "terms": [
             "theriac",
             "opium",
-            "sedative"
+            "sedative",
+            "sedatives"
           ]
         },
         {
@@ -21978,7 +22013,8 @@
           "sense_id": "government_accountability.audit",
           "terms": [
             "euthyna",
-            "audit"
+            "audit",
+            "audits"
           ]
         },
         {
@@ -22681,7 +22717,8 @@
             "social identity",
             "ethnic identity",
             "cultural identity",
-            "ethnicity"
+            "ethnicity",
+            "ethnicities"
           ]
         }
       ],
@@ -23798,6 +23835,7 @@
             "courier",
             "messenger",
             "letter",
+            "letters",
             "dispatch",
             "beacon",
             "imperial post"
@@ -24590,6 +24628,7 @@
           "sense_id": "price_and_value.classical",
           "terms": [
             "price",
+            "prices",
             "value",
             "buyer",
             "seller",
@@ -25963,6 +26002,7 @@
           "terms": [
             "price inflation",
             "deflation",
+            "deflations",
             "price index",
             "inflation rate",
             "consumer price index",
@@ -28280,5 +28320,5 @@
   ],
   "oracle_epoch": "An educated person of the Chinese world around 500 BCE.",
   "schema_version": "3",
-  "sources_sha256": "2c541d4a55b332ef399b72bb79879442052b2f353a56234d43ef4d7e3c6090c2"
+  "sources_sha256": "9676e84c0d0d899560cb1c325f824914765e1b63407728cc47fc5e1aa3443341"
 }

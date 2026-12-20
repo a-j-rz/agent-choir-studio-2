@@ -15,7 +15,8 @@ CODES, or (in `progress`) the hostname of an address the Researcher opened. No p
 phase did not record is None. `editor.length` ({detail, words}, P10-G) alone is absent rather than
 None when the trace has no level, so the view of an older run is what it was, byte for byte. So are
 a turn's `model` (the one its own calls ran on) and `detective.ledger` (version 3's counts), both P10-I,
-and `detective.failed`, true where its report was never made (P10-J).
+and `detective.failed`, true where its report was never made (P10-J), and `run.stance`, the stance
+the latest ring turn was composed under (P11-A_02: from round 2 of a token-ring).
 
 `last_round` is the most rounds this chat may have, from its own round_complete events: known from the
 end of round 1, None before it and in private rooms.
@@ -48,6 +49,7 @@ from core.config import LUNA, PRICES, SOL, TERRA
 from host.records import seated
 
 ROSTER = Path(__file__).resolve().parent.parent / "host" / "roster.json"
+PROFILES = ROSTER.parent.parent / "horizons" / "profiles"  # P11-A_02: sort_years reads them
 
 STATUS = {"run_complete": "complete", "run_failed": "failed", "run_aborted": "aborted"}
 FIGURE_STATES = ("not_arrived", "working", "done", "failed", "cancelled")
@@ -99,6 +101,22 @@ LEVELS = {LUNA: "Luna", TERRA: "Terra", SOL: "Sol"}
 def load_names() -> dict[str, str]:
     roster = json.loads(ROSTER.read_text(encoding="utf-8"))
     return {f["figure_id"]: f["name"] for f in roster["figures"]}
+
+
+def sort_years() -> dict[str, int | None]:
+    """P11-A_02 (S4): each roster figure's year for showing the faces in time order: its birth where
+    its profile records one, else its horizon year; None without a profile. Display only: the
+    roster's own order, which the Host's cast call follows, is never changed."""
+    out: dict[str, int | None] = {}
+    for fid in load_names():
+        path = PROFILES / f"{fid}.json"
+        if not path.is_file():
+            out[fid] = None
+            continue
+        profile = json.loads(path.read_text(encoding="utf-8"))
+        born = (profile.get("lived") or {}).get("born")
+        out[fid] = born if born is not None else profile.get("horizon_year")
+    return out
 
 
 def load_view(run_dir: Path, upto: int | None = None) -> dict[str, Any]:
@@ -226,13 +244,17 @@ def _run(events) -> dict[str, Any]:
     if events:
         first, last = (datetime.fromisoformat(e["ts"]) for e in (events[0], events[-1]))
         elapsed = round((last - first).total_seconds(), 3)
-    return {
+    out = {
         "run_id": events[0]["run_id"] if events else None, "status": status,
         "upto_seq": events[-1]["seq"] if events else None,
         "replayed_from": (_last(events, "host_replayed") or {}).get("source_run_id"),
         "arm": (_last(events, "dossier_arm") or {}).get("arm"), "elapsed_s": elapsed,
         "cost_usd": round(sum(e["payload"].get("est_cost_usd") or 0 for e in events
                               if e["type"] == "round_trip"), 8)}
+    stance = (_last(events, "turn_view") or {}).get("stance")
+    if stance:  # P11-A_02: the stance a ring turn was composed under; absent where none says one
+        out["stance"] = stance
+    return out
 
 
 def _host(events, names) -> dict[str, Any] | None:

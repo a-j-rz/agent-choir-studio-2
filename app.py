@@ -19,8 +19,9 @@ from pydantic import BaseModel, ConfigDict, StringConstraints
 from choir.deliberation import RUN_ID, deliberation_run
 from choir.detective import load_events
 from choir.editor import DEFAULT_DETAIL, DetailLevel
+from choir.figure_turn import DEFAULT_STANCE, Stance
 from choir.scorecard import build_scorecard
-from choir.view import load_names, load_view
+from choir.view import load_names, load_view, sort_years
 from core import pause
 from core.events import Event
 from core.llm import get_client
@@ -159,8 +160,10 @@ def _ring(event: Event) -> str:
     return f"data: {json.dumps({'run_id': event.run_id, 'seq': event.seq, 'type': event.type})}\n\n"
 
 
-async def _rings(question: str, detail: DetailLevel) -> AsyncIterator[str]:
-    body = partial(deliberation_run, question=question, condition="A", interactive=True, detail=detail)
+async def _rings(question: str, detail: DetailLevel,
+                 stance: Stance = DEFAULT_STANCE) -> AsyncIterator[str]:
+    body = partial(deliberation_run, question=question, condition="A", interactive=True, detail=detail,
+                   stance=stance)
     try:
         async for ring in relay(body, "asked from the page", _ring):
             yield ring
@@ -185,6 +188,7 @@ class AskRequest(BaseModel):
 
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
     detail: DetailLevel = DEFAULT_DETAIL  # how much of the deliberation the answer carries
+    stance: Stance = DEFAULT_STANCE  # P11-A_02: the debate's stance, when the panel takes turns
 
 
 @app.post("/ask")
@@ -205,7 +209,7 @@ async def ask(body: AskRequest, sec_fetch_site: Annotated[str | None, Header()] 
     if problems:
         _asking = False
         raise HTTPException(status_code=503, detail=problems)
-    return Doorbell(_rings(body.question, body.detail), media_type="text/event-stream",
+    return Doorbell(_rings(body.question, body.detail, body.stance), media_type="text/event-stream",
                     headers={"Cache-Control": "no-cache"})
 
 
@@ -275,8 +279,10 @@ def view_scenes():
     return FileResponse(FRONTEND / "scenes.js", media_type="text/javascript")
 
 
-def _roster() -> list[dict[str, str]]:
-    return [{"figure_id": f, "name": name} for f, name in load_names().items()]
+def _roster() -> list[dict[str, Any]]:
+    """In the roster's order; sort_year (P11-A_02) lets the page show the faces in time order."""
+    years = sort_years()
+    return [{"figure_id": f, "name": name, "sort_year": years[f]} for f, name in load_names().items()]
 
 
 @app.get("/view/roster")

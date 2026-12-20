@@ -5,13 +5,15 @@
         "government_accountability"
       ],
       "spellings": [
-        "audit"
+        "audit",
+        "audits"
       ],
       "stems": [
         "audit"
       ],
       "terms": [
-        "audit"
+        "audit",
+        "audits"
       ]
     },
     {
@@ -296,13 +298,15 @@
         "messages_at_distance"
       ],
       "spellings": [
-        "letter"
+        "letter",
+        "letters"
       ],
       "stems": [
         "letter"
       ],
       "terms": [
-        "letter"
+        "letter",
+        "letters"
       ]
     },
     {
@@ -1450,12 +1454,14 @@
         "democratic_representation"
       ],
       "spellings": [
+        "assemblies",
         "assembly"
       ],
       "stems": [
         "assembl"
       ],
       "terms": [
+        "assemblies",
         "assembly"
       ]
     },
@@ -4148,13 +4154,15 @@
         "rising_prices"
       ],
       "spellings": [
-        "deflation"
+        "deflation",
+        "deflations"
       ],
       "stems": [
         "deflat"
       ],
       "terms": [
-        "deflation"
+        "deflation",
+        "deflations"
       ]
     },
     {
@@ -4268,13 +4276,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ],
       "stems": [
         "digit"
       ],
       "terms": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ]
     },
     {
@@ -4426,13 +4436,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ],
       "stems": [
         "digitis"
       ],
       "terms": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ]
     },
     {
@@ -5578,12 +5590,14 @@
         "identity"
       ],
       "spellings": [
+        "ethnicities",
         "ethnicity"
       ],
       "stems": [
         "ethnic"
       ],
       "terms": [
+        "ethnicities",
         "ethnicity"
       ]
     },
@@ -11532,7 +11546,8 @@
         "price"
       ],
       "terms": [
-        "price"
+        "price",
+        "prices"
       ]
     },
     {
@@ -11794,13 +11809,15 @@
         "computing"
       ],
       "spellings": [
-        "programmer"
+        "programmer",
+        "programmers"
       ],
       "stems": [
         "programm"
       ],
       "terms": [
-        "programmer"
+        "programmer",
+        "programmers"
       ]
     },
     {
@@ -13675,13 +13692,15 @@
         "drugs_for_the_mind"
       ],
       "spellings": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ],
       "stems": [
         "sedat"
       ],
       "terms": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ]
     },
     {
@@ -17129,6 +17148,7 @@
     "arts council",
     "aryan race",
     "asepsis",
+    "assemblies",
     "assembly",
     "assent to impressions",
     "association of ideas",
@@ -17382,6 +17402,7 @@
     "deficiency disease",
     "defined contribution",
     "deflation",
+    "deflations",
     "degree apprenticeship",
     "degree apprenticeships",
     "deliberative democracy",
@@ -17406,7 +17427,9 @@
     "digital surveillance",
     "digital tools",
     "digitisation",
+    "digitisations",
     "digitization",
+    "digitizations",
     "dignity of risk",
     "diplomatics",
     "dipsomania",
@@ -17510,6 +17533,7 @@
     "essential medicines",
     "estates of the realm",
     "ethnic identity",
+    "ethnicities",
     "ethnicity",
     "ethnos",
     "ev charging",
@@ -18053,6 +18077,7 @@
     "price index",
     "price inflation",
     "price revolution",
+    "prices",
     "primary health care",
     "primary sources",
     "printed book",
@@ -18070,6 +18095,7 @@
     "professional development",
     "programmable machine",
     "programmer",
+    "programmers",
     "programming language",
     "proletariat",
     "prolongation of life",
@@ -18246,6 +18272,7 @@
     "secularists",
     "secularization",
     "sedative",
+    "sedatives",
     "sedentary behavior",
     "sedentary behaviour",
     "seed drill",
@@ -18554,7 +18581,7 @@
     "written word",
     "zero waste"
   ],
-  "compiler_version": "4",
+  "compiler_version": "5",
   "figure_id": "murasaki_shikibu",
   "horizon_year": 1010,
   "lineages": [
@@ -19323,7 +19350,8 @@
           ],
           "sense_id": "buddhism.indian_sages",
           "terms": [
-            "Buddha"
+            "Buddha",
+            "Buddhas"
           ]
         }
       ],
@@ -19992,6 +20020,7 @@
             "computer program",
             "software",
             "programmer",
+            "programmers",
             "programming language"
           ]
         }
@@ -20499,6 +20528,7 @@
           "sense_id": "democratic_representation.assembly",
           "terms": [
             "assembly",
+            "assemblies",
             "vote",
             "election"
           ]
@@ -20523,7 +20553,9 @@
             "file format",
             "dataset",
             "digitization",
-            "digitisation"
+            "digitizations",
+            "digitisation",
+            "digitisations"
           ]
         },
         {
@@ -20846,7 +20878,8 @@
           "terms": [
             "theriac",
             "opium",
-            "sedative"
+            "sedative",
+            "sedatives"
           ]
         }
       ],
@@ -22548,7 +22581,8 @@
             "social identity",
             "ethnic identity",
             "cultural identity",
-            "ethnicity"
+            "ethnicity",
+            "ethnicities"
           ]
         }
       ],
@@ -24510,6 +24544,7 @@
           "sense_id": "price_and_value.classical",
           "terms": [
             "price",
+            "prices",
             "value",
             "buyer",
             "seller",
@@ -24522,6 +24557,7 @@
           "sense_id": "price_and_value.cowries",
           "terms": [
             "price",
+            "prices",
             "value"
           ]
         },
@@ -25755,6 +25791,7 @@
           "terms": [
             "price inflation",
             "deflation",
+            "deflations",
             "price index",
             "inflation rate",
             "consumer price index",
@@ -28018,5 +28055,5 @@
   ],
   "oracle_epoch": "An educated person at the Heian court of Japan around the year 1010.",
   "schema_version": "3",
-  "sources_sha256": "fdeae749b4c29fef315c5c669e5a42228517e777aeee61d0ca6ea2f35607b8ff"
+  "sources_sha256": "aa95f7929512a7d242951b4d365427e7b1d57549eb6026d2fccda3c0cea51c86"
 }

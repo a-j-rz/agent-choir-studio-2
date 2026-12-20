@@ -34,7 +34,7 @@ import json
 from pathlib import Path
 import re
 import time
-from typing import Any, Literal, NamedTuple
+from typing import Any, Literal, NamedTuple, get_args
 
 from choir import oracle
 from choir import ring as ring_rules
@@ -52,11 +52,18 @@ from retrieval.tools import bind_corpus_tools
 REPO = Path(__file__).resolve().parent.parent
 PROMPT = REPO / "prompts" / "figure_standin.md"
 RING_PROMPT = PROMPT.parent / "figure_ring.md"  # frozen at 6c (Decisions L7): a template
+# P11-A_02 (S3): frozen, added after the filled ring prompt when the asker chose an adversarial debate
+ADVERSARIAL_PROMPT = PROMPT.parent / "figure_ring_adversarial.md"
 MAX_ROUND_TRIPS = 10
 ROLE = "figure"  # the seat; the lane says which figure
 RING_CONFIG = "figure_ring"  # the config role of a turn after round 1; its events keep ROLE (P10-I)
 Condition = Literal["A", "B"]
 Arm = Literal["D0", "D1", "adopted"]
+# P11-A_02 (S3): the debate's stance. collegiate is the ring as it was, with nothing added;
+# adversarial adds ADVERSARIAL_PROMPT to ring turns (rounds 2 on). Nothing else ever reads it.
+Stance = Literal["collegiate", "adversarial"]
+STANCES: tuple[str, ...] = get_args(Stance)
+DEFAULT_STANCE: Stance = "collegiate"
 DOSSIER_ROOT = REPO  # where dossiers/ and corpora/ are read from; the offline probe sets its own
 DOSSIER_FRAMING = ("The notes below describe how you reason, drawn from your own writings by a "
                    "reader who did not know your name. They are not evidence: rely only on "
@@ -191,6 +198,37 @@ def fill_ring_prompt(prompt: Path | None = None) -> str:
         question_limit=ring_rules.QUESTION_LIMIT,
         challenge_limit=ring_rules.CHALLENGE_LIMIT,
     )
+
+
+class UnknownStance(ValueError):
+    """A stance that is not one of STANCES: refused before the trace is touched."""
+
+
+def check_stance(stance: str) -> Stance:
+    if stance not in STANCES:
+        raise UnknownStance(f"unknown stance {stance!r}; one of {', '.join(STANCES)}")
+    return stance
+
+
+def fill_stance_appendix() -> str:
+    """figure_ring_adversarial.md filled with the ring's last round, as the ring prompt is."""
+    return ADVERSARIAL_PROMPT.read_text(encoding="utf-8").format(last_round=ring_rules.LAST_ROUND)
+
+
+def stance_appendix_sha256(stance: Stance) -> str | None:
+    """The SHA-256 of the filled appendix a stance adds; None for collegiate, which adds none."""
+    if check_stance(stance) == "collegiate":
+        return None
+    return hashlib.sha256(fill_stance_appendix().encode("utf-8")).hexdigest()
+
+
+def ring_appendix(stance: Stance, ring_prompt: Path | None = None) -> str:
+    """What a ring turn adds after the stand-in: the filled ring prompt, then, for adversarial, its
+    appendix after a blank line. Collegiate is the filled ring prompt alone, byte for byte."""
+    ring = fill_ring_prompt(ring_prompt)
+    if check_stance(stance) == "collegiate":
+        return ring
+    return ring.rstrip("\n") + "\n\n" + fill_stance_appendix()
 
 
 def citation_check(contribution, state, figure, extra_items: int,
@@ -452,9 +490,11 @@ async def ring_figure_turn(
     arm: Arm = "D0",
     ring_prompt: Path | None = None,
     config: RoleConfig | None = None,
+    stance: Stance = DEFAULT_STANCE,
 ) -> dict[str, Any]:
     """A token-ring turn, round 2 on: round 1's turn with the seat's view as input and RingTurn
     as the format, on the model config gives the later rounds (RING_CONFIG). turn_view names the composed input, written to raw first (L5(1)).
+    stance (P11-A_02): what follows the ring prompt (ring_appendix); turn_view records it.
 
     ring_prompt and config are scripts.contest_test's alone (P10-I): another ring prompt, another
     model or effort, for the figure's own calls and never its Oracle's. A run passes neither."""
@@ -464,7 +504,7 @@ async def ring_figure_turn(
     appended = choir_input.appended_facts  # 7c: set only after the intervention
     figure, ctx, load_ms = await _load(lane, model)
     instructions = fill_prompt(figure["manifest"], ctx, condition,
-                               appendix=fill_ring_prompt(ring_prompt),
+                               appendix=ring_appendix(stance, ring_prompt),
                                dossier=arm_slot(figure_id, arm))  # the guard runs on all
     schemas, handlers, turn_state, oracle_state = _bind(
         lane, figure, model, ctx, condition, load_ms, pack, question, round=r, appended=appended,
@@ -479,7 +519,7 @@ async def ring_figure_turn(
         "transcript_turns": [[t["round"], t["seat"]] for t in view.transcript],
         "oracle_requests_carried": [a["number"] for a in view.oracle_answers],
         "obligations": view.obligations, "input_sha256": view_sha256(composed),
-        "input_file": input_file}, round=r)
+        "input_file": input_file, "stance": stance}, round=r)
 
     result = await call_model(
         role="figure",

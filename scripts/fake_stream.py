@@ -3,7 +3,9 @@
     Stream(events)                       what a raw response's parse(to=AsyncStream[object]) gives
     of_body(body, usage, size=40)        the events the Responses API sends for a whole body
     async with sdk_client(serve) as c:   the real SDK over a local transport: no network
-                                         serve(n, request) → an Answer for the n-th request, from 1
+                                         serve(n, request) → an Answer for the n-th request, from 1;
+                                         a request the API would refuse (store false, a reasoning
+                                         item sent back without encrypted_content) gets its 400
 
 `Stream` skips the SDK, for probes that are about something else. `sdk_client` does not: its answers are
 bytes of server-sent events, with waits and breaks between them.
@@ -94,6 +96,22 @@ class _Body(httpx2.AsyncByteStream):
                 yield part if isinstance(part, bytes) else sent(part)
 
 
+def _refused(body: dict[str, Any]) -> dict[str, Any] | None:
+    """P11-A (S1): the API's 400 for a request with store false that sends back a reasoning item
+    without its encrypted_content (the provider kept nothing to read it from); else None."""
+    if body.get("store") is not False:
+        return None
+    for item in body.get("input", []):
+        if isinstance(item, dict) and item.get("type") == "reasoning" \
+                and not item.get("encrypted_content"):
+            text = (f"Item with id '{item.get('id')}' not found. Items are not persisted when "
+                    "`store` is set to false. Try again with `store` set to true, or remove this "
+                    "item from your input.")
+            return {"error": {"message": text, "type": "invalid_request_error", "param": "input",
+                              "code": None}}
+    return None
+
+
 @contextlib.asynccontextmanager
 async def sdk_client(serve):
     """(the client, the request bodies it was sent)."""
@@ -101,6 +119,9 @@ async def sdk_client(serve):
 
     async def handle(request):
         bodies.append(json.loads(request.content))
+        refused = _refused(bodies[-1])  # P11-A (S1): as the API refuses it, before serve sees it
+        if refused is not None:
+            return httpx2.Response(400, json=refused, request=request)
         answer = serve(len(bodies), bodies[-1])
         return httpx2.Response(answer.status, headers={"content-type": answer.content_type},
                                stream=_Body(answer.parts), request=request)

@@ -28,6 +28,7 @@
       "prerequisites": [],
       "terms": [
         "price",
+        "prices",
         "value",
         "buyer",
         "seller",
@@ -35,7 +36,8 @@
       ],
       "spelled_terms": [
         "value",
-        "price"
+        "price",
+        "prices"
       ],
       "markers": [
         "need is what makes goods comparable in exchange"
@@ -71,11 +73,13 @@
       "prerequisites": [],
       "terms": [
         "price",
+        "prices",
         "value"
       ],
       "spelled_terms": [
         "value",
-        "price"
+        "price",
+        "prices"
       ],
       "markers": [],
       "hazards": [

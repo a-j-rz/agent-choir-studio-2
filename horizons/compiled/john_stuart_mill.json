@@ -474,12 +474,14 @@
         "democratic_representation"
       ],
       "spellings": [
+        "assemblies",
         "assembly"
       ],
       "stems": [
         "assembl"
       ],
       "terms": [
+        "assemblies",
         "assembly"
       ]
     },
@@ -584,13 +586,15 @@
         "government_accountability"
       ],
       "spellings": [
-        "audit"
+        "audit",
+        "audits"
       ],
       "stems": [
         "audit"
       ],
       "terms": [
-        "audit"
+        "audit",
+        "audits"
       ]
     },
     {
@@ -823,13 +827,15 @@
         "buddhism"
       ],
       "spellings": [
-        "Buddha"
+        "Buddha",
+        "Buddhas"
       ],
       "stems": [
         "buddha"
       ],
       "terms": [
-        "buddha"
+        "buddha",
+        "buddhas"
       ]
     },
     {
@@ -3257,13 +3263,15 @@
         "messages_at_distance"
       ],
       "spellings": [
-        "letter"
+        "letter",
+        "letters"
       ],
       "stems": [
         "letter"
       ],
       "terms": [
-        "letter"
+        "letter",
+        "letters"
       ]
     },
     {
@@ -4547,13 +4555,15 @@
         "price_and_value"
       ],
       "spellings": [
-        "price"
+        "price",
+        "prices"
       ],
       "stems": [
         "price"
       ],
       "terms": [
-        "price"
+        "price",
+        "prices"
       ]
     },
     {
@@ -5448,13 +5458,15 @@
         "drugs_for_the_mind"
       ],
       "spellings": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ],
       "stems": [
         "sedat"
       ],
       "terms": [
-        "sedative"
+        "sedative",
+        "sedatives"
       ]
     },
     {
@@ -8813,13 +8825,15 @@
         "rising_prices"
       ],
       "spellings": [
-        "deflation"
+        "deflation",
+        "deflations"
       ],
       "stems": [
         "deflat"
       ],
       "terms": [
-        "deflation"
+        "deflation",
+        "deflations"
       ]
     },
     {
@@ -8899,13 +8913,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ],
       "stems": [
         "digit"
       ],
       "terms": [
-        "digitization"
+        "digitization",
+        "digitizations"
       ]
     },
     {
@@ -9057,13 +9073,15 @@
         "digital_data"
       ],
       "spellings": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ],
       "stems": [
         "digitis"
       ],
       "terms": [
-        "digitisation"
+        "digitisation",
+        "digitisations"
       ]
     },
     {
@@ -9904,12 +9922,14 @@
         "identity"
       ],
       "spellings": [
+        "ethnicities",
         "ethnicity"
       ],
       "stems": [
         "ethnic"
       ],
       "terms": [
+        "ethnicities",
         "ethnicity"
       ]
     },
@@ -13795,13 +13815,15 @@
         "computing"
       ],
       "spellings": [
-        "programmer"
+        "programmer",
+        "programmers"
       ],
       "stems": [
         "programm"
       ],
       "terms": [
-        "programmer"
+        "programmer",
+        "programmers"
       ]
     },
     {
@@ -14916,6 +14938,20 @@
       ],
       "terms": [
         "second-wave feminism"
+      ]
+    },
+    {
+      "lineages": [
+        "secularism"
+      ],
+      "spellings": [
+        "secularization"
+      ],
+      "stems": [
+        "secular"
+      ],
+      "terms": [
+        "secularization"
       ]
     },
     {
@@ -17234,6 +17270,7 @@
     "deficiency disease",
     "defined contribution",
     "deflation",
+    "deflations",
     "degree apprenticeship",
     "degree apprenticeships",
     "deliberative democracy",
@@ -17254,7 +17291,9 @@
     "digital surveillance",
     "digital tools",
     "digitisation",
+    "digitisations",
     "digitization",
+    "digitizations",
     "dignity of risk",
     "disability access",
     "disability accommodations",
@@ -17332,6 +17371,7 @@
     "esg",
     "essential medicines",
     "ethnic identity",
+    "ethnicities",
     "ethnicity",
     "ev charging",
     "evidence-based",
@@ -17677,6 +17717,7 @@
     "productivity growth",
     "professional development",
     "programmer",
+    "programmers",
     "programming language",
     "prozac",
     "psychoanalysis",
@@ -17780,6 +17821,7 @@
     "scrolling",
     "second-wave feminism",
     "secularisation",
+    "secularization",
     "sedentary behavior",
     "sedentary behaviour",
     "self-actualisation",
@@ -17973,7 +18015,7 @@
     "world wide web",
     "zero waste"
   ],
-  "compiler_version": "4",
+  "compiler_version": "5",
   "figure_id": "john_stuart_mill",
   "horizon_year": 1873,
   "lineages": [
@@ -18911,6 +18953,7 @@
             "computer program",
             "software",
             "programmer",
+            "programmers",
             "programming language"
           ]
         }
@@ -19238,7 +19281,9 @@
             "file format",
             "dataset",
             "digitization",
-            "digitisation"
+            "digitizations",
+            "digitisation",
+            "digitisations"
           ]
         },
         {
@@ -20647,7 +20692,8 @@
             "social identity",
             "ethnic identity",
             "cultural identity",
-            "ethnicity"
+            "ethnicity",
+            "ethnicities"
           ]
         }
       ],
@@ -22027,6 +22073,7 @@
           "sense_id": "price_and_value.cowries",
           "terms": [
             "price",
+            "prices",
             "value"
           ]
         },
@@ -22837,6 +22884,7 @@
           "terms": [
             "price inflation",
             "deflation",
+            "deflations",
             "price index",
             "inflation rate",
             "consumer price index",
@@ -24304,5 +24352,5 @@
   ],
   "oracle_epoch": "An educated person in Britain in the later nineteenth century.",
   "schema_version": "3",
-  "sources_sha256": "a00fcdb14e376c9867646f05e033ee125dddbcb228f45df706f903b94216ce08"
+  "sources_sha256": "aab126e85469acedd8d0a34f4822c2fbfef76fe255006954096703a1a660afc8"
 }

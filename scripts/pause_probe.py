@@ -19,6 +19,7 @@ does (core.pause.respond), or over HTTP through the app itself (case 8).
     9  the registry is empty after every case (checked after each, reported once)
    10  the J4 tripwire: the asker's answer's words pass; a Host phrase absent from them trips
    11  the terminal boundary: typed text is a correction only after "y"; Enter still accepts
+   13  P11-A_02: a conceptual posture is accepted and asks the view; quantitative still does not
 """
 
 import argparse
@@ -383,6 +384,26 @@ async def case_12():
     return run_dir, misses
 
 
+async def case_13():
+    """P11-A_02 (S2): call 1's conceptual posture is accepted (the run goes on to its figures) and
+    asks the view, as normative and mixed do; quantitative still does not."""
+    misses, where = [], None
+    for posture, wanted in (("conceptual", True), ("quantitative", False)):
+        events, error, run_dir, summary = await run(
+            [triage(posture=posture)], answers={"correction": {"accept": True}, "view": ""})
+        where = where or run_dir
+        records = [e.payload for e in events if e.type == "host_decision_record"]
+        got = records[0]["triage"]["factual_posture"] if records else None
+        check(got == posture, f"{posture}: the record holds {got!r}", misses)
+        check(summary["status"] == "complete" and any(e.figure for e in events),
+              f"{posture}: status {summary['status']} {error}", misses)
+        asked = [e.payload["asked"] for e in of(events, "awaiting_user")
+                 if e.payload["kind"] == "view"]
+        check(bool(asked) == wanted, f"{posture}: view asked {asked}, expected {wanted}", misses)
+        registry_after(f"13 ({posture})")
+    return where, misses
+
+
 CASES = [("1  clarify answered → proceed", case_1),
          ("2  clarify twice → clarification_unresolved †", case_2),
          ("3  boundary accepted → lanes", case_3),
@@ -393,7 +414,8 @@ CASES = [("1  clarify answered → proceed", case_1),
          ("8  endpoint: 404, 409, 409, resumes", case_8),
          ("10 J4 tripwire: asker's words pass, Host phrase trips", case_10),
          ("11 terminal boundary: correction only after y", case_11),
-         ("12 --scripted-answers: the protocol, via scripted", case_12)]
+         ("12 --scripted-answers: the protocol, via scripted", case_12),
+         ("13 conceptual: accepted, view asked; quantitative not", case_13)]
 
 
 async def offline() -> int:

@@ -105,7 +105,7 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
     74  progress.cast at every event: searching, assessing, done; a retry counts from 0 again; a run whose
         reply was read whole has no counts; a progress event is not a step
     75  `now` is casting from the score that stands, never after a first one; the line at each stage
-    76  the card: four steps from the first, each with its mark; the count; the roster in its order, and
+    76  the card: four steps from the first, each with its mark; the count; the roster in time order (P11-A_02), and
         which of them are lit, also where the Host wrote in another order. One size throughout
     77  the call, on the page's own code with a clock of the probe's: who shows when, live and in a replay; never
         twice; a failure and a skip. Only once the four are final (P10-J): not while the Host's card waits for
@@ -119,6 +119,13 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
 
     79  a run's id ends in eight characters, or four for a run from before P10-J (P10-J): both are listed, in
         order, opened, stepped through, reported on and looked up for a replay; no other length is
+    82  P11-A_02: the stance's two-way control beside the length, its one line, posted; any other refused by
+        the server, each known one passed to the run; the view shows it beside the length, an older run's not
+        (needs a JavaScript engine: without one, a SKIP)
+    83  P11-A_02: the faces in time order (birth, else the horizon year; ties by id) on the home screen, the casting
+        picture, the pane's gallery and the About strip, from /view/roster's sort_year in the roster's order; the
+        guess of who is assessed still reads the roster's order; the columns n/4 and n/2 from the roster's length
+        (needs a JavaScript engine: without one, a SKIP)
     80  the docs hold together (P10-J): every relative link in the README and docs/*.md leads to a file that
         exists, and to a heading there when it names one; no code names a page that doesn't exist
     81  the run page is gone (P10-K): the folder docs/run does not exist, and no tracked .html, .py, .md or .js file
@@ -154,7 +161,7 @@ from choir.deliberation import RUN_ID, ReplayRefused, load_host_only
 from choir.editor import DEFAULT_DETAIL, DETAIL_LEVELS
 from choir.ring import normalise
 from choir.scorecard import build_scorecard
-from choir.view import CODES, STATUS, build_view, load_names, load_view, steps
+from choir.view import CODES, STATUS, build_view, load_names, load_view, sort_years, steps
 from core.trace import TRACES_DIR, new_run_id
 from scripts.run_report import finished_runs, liveness, render
 from scripts.skip import Skip, absent, check_tally, closing, tally, verdict
@@ -1794,8 +1801,84 @@ def case_51(m):
     source = PAGE.read_text(encoding="utf-8")
     check("const level = () => document.querySelector('#length :checked').value;" in source
           and "  const detail = level();\n" in source
-          and "body: JSON.stringify({question, detail})" in source, "the level is not posted", m)
+          and "body: JSON.stringify({question, detail, stance})" in source, "the level is not posted", m)
     check("$('length').disabled = live !== null;" in source, "not disabled while a run is live", m)
+
+
+async def case_82(m):
+    """P11-A_02 (S3 e): the stance's two-way control, beside the length at the start, is posted; the
+    server refuses any other; the view shows the stance a ring turn was composed under, beside the
+    length, and an older run's view is what it was."""
+    from choir.figure_turn import DEFAULT_STANCE, STANCES
+    source = PAGE.read_text(encoding="utf-8")
+    box = source[source.index('<div class="box">'):source.index('<div id="askstat"')]
+    order = [box.find(x) for x in ('<fieldset id="length"', '<fieldset id="stance"', '<button id="send"')]
+    check(-1 not in order and order == sorted(order), f"the box: {order}", m)
+    check('<fieldset id="stance" role="radiogroup" aria-label="How the panel debates"><div class="two">'
+          '</div><span class="small">Applies when the panel takes turns.</span></fieldset>' in box,
+          "the control or its one line", m)
+    made = re.search(r"querySelector\('#stance \.two'\)\.innerHTML = (.*);\n", source).group(1)
+    labels = run_js(f"{page_js('STANCE')}\nconst OUT={made};")
+    if isinstance(labels, Skip):
+        return labels
+    got = re.findall(r'<label><input type="radio" name="stance" value="(\w+)"><span>([^<]+)</span></label>',
+                     labels)
+    check(got == [("collegiate", "Collegiate"), ("adversarial", "Adversarial")]
+          and tuple(v for v, _ in got) == STANCES, f"the two: {got}", m)
+    check(DEFAULT_STANCE == "collegiate" and "setLevel('one_paragraph'); setStance('collegiate');" in source,
+          "the first screen does not start at Collegiate", m)
+    check("const debate = () => document.querySelector('#stance :checked').value;" in source
+          and "  const stance = debate();\n" in source
+          and "body: JSON.stringify({question, detail, stance})" in source, "the stance is not posted", m)
+    check("$('stance').disabled = live !== null;" in source, "not disabled while a run is live", m)
+    async with serving() as (server, client, _root):
+        reply = await client.post("/ask", json={"question": "q", "stance": "contrarian"})
+        check(reply.status_code == 422 and not server._asking, f"contrarian: {reply.status_code}", m)
+        seen, kept = [], (server._rings, server.not_ready)
+
+        async def rings(question, detail, stance="(none passed)"):
+            seen.append((question, detail, stance))
+            yield "data: {}\n\n"
+
+        async def ready():
+            return []
+        server._rings, server.not_ready = rings, ready
+        try:
+            for body in ({"stance": "adversarial"}, {"stance": "collegiate"}, {}):
+                reply = await client.post("/ask", json={"question": "q", **body})
+                check(reply.status_code == 200, f"{body}: {reply.status_code}", m)
+        finally:
+            server._rings, server.not_ready = kept
+        check(seen == [("q", "one_paragraph", "adversarial"), ("q", "one_paragraph", "collegiate"),
+                       ("q", "one_paragraph", "collegiate")], f"the runs were given {seen}", m)
+
+    def run(stance):
+        r = Run().host().four()
+        r.round_end(1, CAST)
+        r.emit("figure_bound", "figure", {"figure_id": A}, A, 2)
+        r.emit("turn_view", "figure", {"round": 2, "seat": 1, **({"stance": stance} if stance else {})},
+               A, 2)
+        r.speak(A, 2, 1)
+        r.emit("editor_bound", "editor", {"prompt_sha256": "hash"})
+        r.emit("editor_output", "editor", {"file": "f", "valid": True, "parsed": True,
+                                           "detail": "one_paragraph", "answer_words": 120})
+        r.emit("editor_synthesis", "editor", {"disposition": "balanced_split", "answer": "One.",
+               "convergence": [], "unresolved": [], "what_would_change": ["a change"]})
+        return build_view(r.end().events, NAMES)
+    views = {"adversarial": run("adversarial"), "collegiate": run("collegiate"), "older": run(None)}
+    for name, view in views.items():
+        check(view["run"].get("stance", "(absent)") == ("(absent)" if name == "older" else name),
+              f"{name}: the view's stance {view['run'].get('stance', '(absent)')}", m)
+    pane = source[source.index("  answer() {\n"):source.index("  route() {\n")]
+    got = run_js("let V;const S={cast:{}},pend=()=>'',names=()=>'';\n"
+                 + page_js("h", "word", "DISP", "LENGTH", "STANCE", "count", "short", "ids", "nameIds", "hn")
+                 + f"\nconst PANE={{{pane}}},VIEWS={json.dumps(views)},OUT={{}};"
+                   "for(const k in VIEWS){V=VIEWS[k];OUT[k]=PANE.answer()}")
+    for name, words in (("adversarial", "One paragraph, 120 words · Adversarial</p>"),
+                        ("collegiate", "One paragraph, 120 words · Collegiate</p>"),
+                        ("older", "One paragraph, 120 words</p>")):
+        check(words in got[name], f"{name}: {got[name]}", m)
+    return None
 
 
 def answered(output=None, **synthesis) -> dict:
@@ -2799,14 +2882,18 @@ def case_76(m):
     runs = {"order": choosing().events, "retry": choosing(retry=True).events, "whole": choosing(streamed=False).events,
             "other": choosing(order=other).events}
     views = {k: [build_view(e[:n], NAMES) for n in range(1, len(e) + 1)] for k, e in runs.items()}
-    roster = [{"figure_id": f, "name": n} for f, n in NAMES.items()]
+    years = sort_years()  # P11-A_02: the roster as /view/roster gives it, and the wall drawn first, as stage() does
+    roster = [{"figure_id": f, "name": n, "sort_year": years[f]} for f, n in NAMES.items()]
     got = drawn(f"const VIEWS={json.dumps(views)},ROSTER={json.dumps(roster)},AV={{ids:['x']}},OUT={{}},face=f=>f;let wrote={{key:'',ids:[]}};"
-                "for(const k in VIEWS){run=k;OUT[k]=VIEWS[k].map(v=>{V=v;return [hostList(),counted(),judged()]})}"
-                "OUT.wall=all24();", "h", "count", "facts", "list2", "order", "fullName", "all24",
+                "OUT.wall=all24();"
+                "for(const k in VIEWS){run=k;OUT[k]=VIEWS[k].map(v=>{V=v;return [hostList(),counted(),judged()]})}",
+                "h", "count", "facts", "list2", "order", "byTime", "shown", "fullName", "all24",
                 functions=("hostList", "counted", "judged"))
     if isinstance(got, Skip):
         return got
-    check(got["wall"] == f'<div class="grid24">{"".join(NAMES)}</div>', f"the wall's order: {got['wall']}", m)
+    in_time = "".join(sorted(NAMES, key=lambda f: (years[f], f)))  # P11-A_02: the wall in time order
+    check(got["wall"] == f'<div class="grid24" style="--cols:{-(-ROSTER_SIZE // 4)}">{in_time}</div>',
+          f"the wall's order: {got['wall']}", m)
     names = ["Reading the question", "Weighing how hard it is", f"Searching all {ROSTER_SIZE} libraries",
              "Assessing who fits"]
     for k, events in runs.items():
@@ -2840,6 +2927,66 @@ def case_76(m):
           and "gathering: () => wall(V.cast)" in work and work.count("hostList()") == 2, "which cards have the list", m)
     check('<p id="caption"></p>' in source and '<p id="told" class="vh" aria-live="polite"></p>' in source
           and "told: 'The Host is choosing four'" in source, "a screen reader hears every figure", m)
+    return None
+
+
+async def case_83(m):
+    """P11-A_02 (S4): wherever the page shows the whole roster the faces run in time order (birth, else
+    the horizon year; ties by id), from /view/roster's sort_year, which keeps the roster's order; the
+    Host-order guess still reads the roster's order; the columns come from the roster's length."""
+    years = sort_years()
+    for f in NAMES:
+        profile = json.loads((ROOT / "horizons" / "profiles" / f"{f}.json").read_text(encoding="utf-8"))
+        born = profile["lived"]["born"]
+        check(years[f] == (born if born is not None else profile["horizon_year"]), f"{f}: {years[f]}", m)
+    want = sorted(NAMES, key=lambda f: (years[f], f))
+    unborn = [f for f in want if json.loads((ROOT / "horizons" / "profiles" / f"{f}.json").read_text(
+        encoding="utf-8"))["lived"]["born"] is None]
+    check(len(want) == ROSTER_SIZE and unborn == ["sun_tzu", "saint_paul", "murasaki_shikibu"],
+          f"by the horizon year: {unborn}", m)
+    roster = [{"figure_id": f, "name": n, "sort_year": years[f]} for f, n in NAMES.items()]
+    async with serving() as (_server, client, _root):
+        got_roster = (await client.get("/view/roster")).json()
+    check(got_roster == roster, "/view/roster is not the roster's order with each sort_year", m)
+    writing = next(n for n in range(1, ROSTER_SIZE) if want[n] != list(NAMES)[n])  # a place the orders differ
+    fresh = choosing()  # a reader who opens the page mid-cast: told of no earlier writing
+    at = next(n for n, e in enumerate(fresh.events, 1)
+              if e["type"] == "host_cast_progress" and e["payload"]["written"] == writing)
+    view = build_view(fresh.events[:at], NAMES)
+    small = [{"figure_id": f"f{n:02d}", "name": f"F{n}", "sort_year": 2000 - n} for n in range(24)]
+    code = ("let wrote={key:'',ids:[]};const OUT={},W={style:{}},$=()=>W,redraw=(e,x)=>{e.html=x},face=f=>`[${f}]`,"
+            "AV={ids:['x']};let ROSTER;"
+            "for(const [k,r] of Object.entries(ROSTERS)){ROSTER=r;wrote={key:'',ids:[]};const wall=all24();waits();"
+            "V=VIEW;OUT[k]={wall,home:[W.style.cssText,W.html],shown:shown(),order:order(),lit:judged()}}")
+    got = drawn(f"const VIEW={json.dumps(view)},ROSTERS={json.dumps({'all': roster, 'small': small})};" + code,
+                "h", "order", "byTime", "shown", "fullName", "all24", "waits", functions=("judged",))
+    if isinstance(got, Skip):
+        return got
+    a, s = got["all"], got["small"]
+    check(a["shown"] == want, f"the display order: {a['shown'][:8]}…", m)
+    check(a["order"] == list(NAMES), "the page's own roster order was changed", m)
+    check(a["wall"] == f'<div class="grid24" style="--cols:{-(-ROSTER_SIZE // 4)}">'
+          + "".join(f"[{f}]" for f in want) + "</div>", f"the casting picture: {a['wall'][:90]}…", m)
+    check(a["home"] == [f"--half:{-(-ROSTER_SIZE // 2)};--quarter:{-(-ROSTER_SIZE // 4)}",
+                        "".join(f"[{f}]" for f in want)], f"the home screen: {a['home'][0]}", m)
+    check(sorted(a["lit"]) == sorted(list(NAMES)[:writing]), f"lit at {writing} written: {a['lit']}", m)
+    check(s["shown"] == [f"f{n:02d}" for n in reversed(range(24))] and 'style="--cols:6"' in s["wall"]
+          and s["home"][0] == "--half:12;--quarter:6", f"24 figures: {s['home'][0]} {s['wall'][:40]}", m)
+    source = PAGE.read_text(encoding="utf-8")
+    for css in (".grid24{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--cols,6),",
+                ".grid24{grid-template-columns:repeat(var(--cols,8),",
+                ".wait{display:grid;grid-template-columns:repeat(var(--half,12),",
+                "@media(max-width:760px){.wait{grid-template-columns:repeat(var(--quarter,8),"):
+        check(css in source, f"the columns are not the roster's: {css}", m)
+    check(not re.search(r"repeat\((?:7|14),", source), "a column count written as 7 or 14", m)
+    check('<div class="gal">${byTime(ROSTER).map((f, i) =>' in source, "the pane's gallery is not in time order", m)
+    skin = (ABOUT / "skin.js").read_text(encoding="utf-8")
+    comparator = re.search(r"^ const byTime=(Y=>.*?);$", skin, re.M).group(1)
+    options = [{"value": f} for f in NAMES]
+    strip = run_js(f"const Y={json.dumps(years)},O={json.dumps(options)};const OUT=[...O].sort(({comparator})(Y)).map(o=>o.value);")
+    check(strip == want, f"the About strip's order: {strip[:6]}…", m)
+    check("fetch('/view/roster')" in skin and ".slice(1).sort(byTime(Y)).map(o=>" in skin,
+          "the About strip is not drawn in that order", m)
     return None
 
 
@@ -3244,6 +3391,8 @@ CASES = [
     ("79 a run's id, old and new", case_79),
     ("80 every link in the docs leads somewhere", case_80),
     ("81 the run page is gone, and nothing links to it", case_81),
+    ("82 the stance: posted, refused, shown beside the length", case_82),
+    ("83 the faces in time order, in even rows", case_83),
 ]
 
 

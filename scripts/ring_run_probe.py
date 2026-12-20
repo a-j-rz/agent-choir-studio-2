@@ -66,6 +66,24 @@ P11-A: a later round's lane events carry their round (N8 (1))
    26  in two rings, every event carrying a figure has round null in round 1 and its turn's round
        in rounds 2 on, up to ring_complete: one with an Oracle request that fails in round 2
        (oracle_failed), one whose budget is spent inside a round 2 lane (budget_exhausted)
+
+P11-A_02 (S1): the provider stores nothing
+   27  a ring run with research: every request (Host, figures, Oracle, Researcher, Editor,
+       Detective) carries store false and include reasoning.encrypted_content, raw/ too; the
+       fakes refuse a reasoning item sent back bare, and the multi-trip turns complete
+
+P11-A_02 (S3): the debate's stance
+   28  collegiate: every ring turn's instructions are the base's composition, by SHA-256;
+       adversarial: the filled appendix after the ring prompt in every round 2+ request and in no
+       round 1, Oracle, Editor, Detective or Host request (raw files scanned), the Editor's input
+       blind to it; hub-and-spoke: applied false, hub_and_spoke, no appendix; the annotation when
+       the ring ends in round 1 and when the run ends at the Host; each turn_view's stance
+   29  a host-only run replayed with each stance: one Host record, no Host call; the appendix in
+       the adversarial replay's ring turns alone
+
+P11-A_02 (S5): the plural of a spelled term
+   30  "programmers" in Marcus's round 2 turn: a breach on his compiled Horizon, unbridged in the
+       reconciliation, a hard finding for the Detective; "values" beside it is not a breach
 """
 
 import argparse
@@ -1046,6 +1064,244 @@ async def case_26():
     return spent[2], misses
 
 
+# P11-A (S1): what each seat's requests are named by (text.format.name); a ring run with research
+SEATS = {"host": ("host_triage", "host_classification", "host_cast", "host_intervention"),
+         "figure": ("contribution", "ring_turn"), "oracle": ("oracle_answer",),
+         "researcher": ("researcher_output",), "editor": ("editor_ring_output",),
+         "detective": ("detective_output",)}
+
+
+async def case_27():
+    """P11-A (S1): every request of an offline ring run, every seat, says store false and asks for
+    the reasoning's encrypted_content; the strict fakes refuse a reasoning item sent back without
+    it, so a multi-trip turn completes only if the include did its work."""
+    import os
+    misses, sent = [], []
+    real = CLIENT.responses.with_raw_response.create
+
+    async def create(**request):
+        sent.append(json.loads(json.dumps({k: v for k, v in request.items() if k != "timeout"})))
+        return await real(**request)
+    terms = Path(tempfile.mkdtemp()) / "identity-terms.txt"  # the Researcher's: never the real terms
+    terms.write_text(f"# probe only\n{probe.IDENTITY_TERM}\n", encoding="utf-8")
+    saved_terms = os.environ.get("AGENT_CHOIR_IDENTITY_TERMS")
+    os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = str(terms)
+    CLIENT.responses.with_raw_response.create = create
+    try:
+        SCRIPT.reset({(2, B): [[ask("telegraph")], [probe.message(turn(B, 2))]]})
+        events, error, run_dir, summary = await probe.run_case(
+            probe.Scenario(scores=RING_SCORES, research=True))
+    finally:
+        CLIENT.responses.with_raw_response.create = real
+        if saved_terms is None:
+            os.environ.pop("AGENT_CHOIR_IDENTITY_TERMS", None)
+        else:
+            os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = saved_terms
+    check(summary["status"] == "complete", f"status {summary['status']} {error}", misses)
+    names = {r["text"]["format"]["name"] for r in sent}
+    for seat, formats in SEATS.items():
+        check(names & set(formats), f"no {seat} request in the run ({sorted(names)})", misses)
+    wrong = [(r["text"]["format"]["name"], r.get("store", "absent"), r.get("include", "absent"))
+             for r in sent if r.get("store") is not False
+             or r.get("include") != ["reasoning.encrypted_content"]]
+    check(sent and not wrong, f"{len(wrong)} of {len(sent)} requests without both keys, e.g. "
+                              f"{wrong[:3]}", misses)
+    raws = [doc["request"] for doc in (json.loads(f.read_text()) for f in (run_dir / "raw").iterdir())
+            if isinstance(doc, dict) and "request" in doc]
+    check(raws and all(r.get("store") is False for r in raws),
+          f"raw/: {sum(r.get('store') is not False for r in raws)} of {len(raws)} requests stored",
+          misses)
+    back = [(r["text"]["format"]["name"], i) for r in sent for i in r["input"]
+            if isinstance(i, dict) and i.get("type") == "reasoning"]
+    check({n for n, _ in back} >= {"contribution", "ring_turn", "researcher_output"},
+          f"reasoning items sent back only in {sorted({n for n, _ in back})}", misses)
+    check(back and all(i.get("encrypted_content") for _, i in back),
+          f"{sum(not i.get('encrypted_content') for _, i in back)} reasoning items sent back bare",
+          misses)
+    multi = [(e.figure, e.round) for e in of(events, "round_trip")
+             if e.role == "figure" and e.payload["trip"] >= 2]
+    check((B, 2) in multi and of(events, "ring_turn", B, 2),
+          f"B's round 2 turn: trips beyond the first {multi}", misses)
+    check(len(of(events, "contribution")) == 4 and {f for f, r in multi if r is None} == set(CAST),
+          f"round 1: multi-trip turns completed by {sorted({f for f, r in multi if r is None})}",
+          misses)
+    return run_dir, misses
+
+
+def raw_requests(run_dir):
+    """(format name, request) of every request raw/ holds, in file order."""
+    out = []
+    for f in sorted((run_dir / "raw").iterdir()):
+        doc = json.loads(f.read_text())
+        if isinstance(doc, dict) and isinstance(doc.get("request"), dict):
+            out.append((doc["request"]["text"]["format"]["name"], doc["request"]))
+    return out
+
+
+def base_ring_instructions(fid):
+    """A ring turn's instructions as the base composed them, for the same inputs: the stand-in
+    (this run's arm, adopted) and the filled ring prompt, nothing after it."""
+    return figure_turn.fill_prompt(probe.fake_load_figure(fid, probe.MODEL)["manifest"],
+                                   probe.fake_load_context(fid), "A",
+                                   appendix=figure_turn.fill_ring_prompt(),
+                                   dossier=figure_turn.arm_slot(fid, "adopted"))
+
+
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+async def case_28():
+    """P11-A_02 (S3): the stance. Collegiate: every ring turn's instructions are the base's, by
+    SHA-256. Adversarial: the appendix in every round 2+ figure request and in no other (raw
+    files scanned), and the Editor's input blind to it. Hub-and-spoke: applied false, no appendix.
+    The annotation in every way a run ends, and each ring turn_view's stance."""
+    import openai
+    misses = []
+    appendix = figure_turn.fill_stance_appendix()
+    app_sha = sha(appendix)
+    check(figure_turn.ring_appendix("collegiate") == figure_turn.fill_ring_prompt()
+          and figure_turn.stance_appendix_sha256("collegiate") is None, "collegiate adds something",
+          misses)
+    check("{" not in appendix and f"rounds 2 to {ring_rules.LAST_ROUND}," in appendix
+          and figure_turn.stance_appendix_sha256("adversarial") == app_sha,
+          "the appendix is not filled with the last round", misses)
+    moving = {(2, f): [[probe.message(turn(f, 2, ("new_argument",)))]] for f in CAST}  # 3 rounds
+    runs = {}
+    for name, scores, stance in (("collegiate", RING_SCORES, "collegiate"),
+                                 ("adversarial", RING_SCORES, "adversarial"),
+                                 ("hub", HUB_SCORES, "adversarial")):
+        SCRIPT.reset(moving)
+        runs[name] = await probe.run_case(probe.Scenario(scores=scores), stance=stance)
+    SCRIPT.reset()  # round 1 hard-fails: two invalid contributions
+    runs["round 1"] = await probe.run_case(probe.Scenario(scores=RING_SCORES, figure={
+        B: "invalid", C: "invalid"}), stance="adversarial")
+    refused = openai.BadRequestError("probe 400", response=probe.httpx2.Response(
+        400, request=probe.REQUEST), body=None)
+    runs["host"] = await probe.run_case(probe.Scenario(errors={("host_triage", 1): [refused]}),
+                                        stance="adversarial")
+    want = {"collegiate": ("complete", "collegiate", True, None),
+            "adversarial": ("complete", "adversarial", True, None),
+            "hub": ("complete", "adversarial", False, "hub_and_spoke"),
+            "round 1": ("failed", "adversarial", False, "ended_in_round_1"),
+            "host": ("failed", "adversarial", False, "ended_at_host")}
+    for name, (status, chosen, applied, reason) in want.items():
+        events, error, run_dir, summary = runs[name]
+        check(summary["status"] == status, f"{name}: status {summary['status']} {error}", misses)
+        got = summary["annotations"].get("stance")
+        check(got == {"chosen": chosen, "applied": applied, "reason": reason,
+                      "appendix_sha256": app_sha if chosen == "adversarial" else None},
+              f"{name}: the stance annotation {got}", misses)
+        check(summary["schema_version"] == "15", f"{name}: schema {summary['schema_version']}", misses)
+        views_ = [e.payload.get("stance") for e in of(events, "turn_view")]
+        check(views_ == [chosen] * len(views_) and bool(views_) == applied,
+              f"{name}: turn_view stances {views_}", misses)
+        requests = raw_requests(run_dir)
+        for fmt, request in requests:
+            text = json.dumps(request, ensure_ascii=False)
+            has = "This debate is adversarial." in text or "STANCE — adversarial" in text
+            if fmt == "ring_turn" and name == "adversarial":
+                check(request["instructions"].endswith("\n\n" + appendix),
+                      f"{name}: a ring turn request without the appendix after the ring prompt",
+                      misses)
+            else:
+                check(not has, f"{name}: the appendix in a {fmt} request", misses)
+            if fmt in ("editor_ring_output", "editor_output", "detective_output") or \
+                    fmt.startswith("host"):
+                check("adversarial" not in text, f"{name}: the stance in a {fmt} request", misses)
+        if (run_dir / "editor_input.json").exists():
+            check("adversarial" not in (run_dir / "editor_input.json").read_text(),
+                  f"{name}: the stance in editor_input.json", misses)
+        fmts = {fmt for fmt, _ in requests}
+        if name in ("collegiate", "adversarial"):
+            check({"ring_turn", "contribution", "oracle_answer", "editor_ring_output",
+                   "detective_output", "host_triage", "host_intervention"} <= fmts,
+                  f"{name}: requests scanned {sorted(fmts)}", misses)
+            rounds = sorted({e.payload["round"] for e in of(events, "turn_view")})
+            check(rounds == [2, 3], f"{name}: ring rounds {rounds}", misses)
+    events, error, run_dir, summary = runs["collegiate"]
+    bases = {fid: sha(base_ring_instructions(fid)) for fid in CAST}
+    ring_turns = [(r["instructions"], r) for fmt, r in raw_requests(run_dir) if fmt == "ring_turn"]
+    differ = [i for i, (text, _) in enumerate(ring_turns)
+              if sha(text) not in bases.values() or "STANCE" in text]
+    check(ring_turns and not differ, f"collegiate: {len(differ)} of {len(ring_turns)} ring turn "
+                                     "instructions are not the base's", misses)
+    for e, composed in views(run_dir, events):
+        check(sha(composed["instructions"]) == bases[e.figure],
+              f"collegiate: {e.figure} r{e.payload['round']}: instructions ≠ the base's", misses)
+    return runs["adversarial"][2], misses
+
+
+async def run_body(body, note):
+    """One relayed run; every pause answered by run_deliberation's scripted protocol."""
+    import scripts.run_deliberation as rd
+    events, error = [], None
+    try:
+        async for event in relay(body, note, render=lambda e: e):
+            events.append(event)
+            if event.type == "awaiting_user":
+                with contextlib.redirect_stdout(io.StringIO()):  # its banner is the terminal's
+                    await rd.scripted_pause(event, "probe clarify")
+    except Exception as exc:
+        error = repr(exc)
+    run_dir = probe.run_folder(events[0].run_id)
+    return events, error, run_dir, json.loads((run_dir / "summary.json").read_text())
+
+
+async def case_29():
+    """P11-A_02 (S3 d): a host-only run replayed with each stance: the same Host record in both
+    (and as the source's); the stance applied in each, its appendix only in the adversarial one."""
+    from choir import deliberation
+    misses = []
+    probe.SCENARIO = probe.Scenario(scores=RING_SCORES)
+    SCRIPT.reset()
+    src = await run_body(lambda trace: deliberation.host_only_run(trace, probe.QUESTION,
+                                                                  interactive=True), "probe host-only")
+    check(src[1] is None and "stance" not in src[3]["annotations"],
+          f"host-only: {src[1]} {src[3]['annotations'].get('stance')}", misses)
+    out = {}
+    for stance in ("collegiate", "adversarial"):
+        SCRIPT.reset()
+        out[stance] = await run_body(lambda trace, s=stance: deliberation.replay_run(
+            trace, src[2].name, stance=s), f"probe replay {stance}")
+    record = lambda run: [e.payload for e in run[0] if e.type == "host_decision_record"]
+    check(record(out["collegiate"]) == record(out["adversarial"]) == record(src)
+          and len(record(src)) == 1, "the replays' Host records differ", misses)
+    for stance, (events, error, run_dir, summary) in out.items():
+        check(summary["status"] == "complete", f"{stance}: {summary['status']} {error}", misses)
+        got = summary["annotations"].get("stance") or {}
+        check((got.get("chosen"), got.get("applied")) == (stance, True), f"{stance}: {got}", misses)
+        found = [fmt for fmt, r in raw_requests(run_dir)
+                 if "This debate is adversarial." in json.dumps(r, ensure_ascii=False)]
+        check(set(found) == ({"ring_turn"} if stance == "adversarial" else set()),
+              f"{stance}: the appendix in {sorted(set(found))}", misses)
+        check(not [e for e in events if e.role == "host" and e.type == "round_trip"],
+              f"{stance}: a Host call in a replay", misses)
+    return out["adversarial"][2], misses
+
+
+async def case_30():
+    """P11-A_02 (S5): "programmers", the plural of a spelled term, in Marcus's round 2 turn: a breach
+    on his compiled Horizon, unbridged, a hard finding for the Detective; "values" beside it is not."""
+    from epistemic import horizon
+    misses = []
+    marcus = json.loads((horizon.HORIZONS_DIR / "compiled" / "marcus_aurelius.json").read_text())
+    direct = [(h["matched_surface"], h["lineages"]) for h in horizon.find_breaches(
+        "Programmers have values.", marcus)]
+    check(direct == [("programmers", ["computing"])], f"on his compiled Horizon: {direct}", misses)
+    words = "Programmers and their values: I know nothing of programmers."
+    events, error, run_dir, summary = await run({(2, A): [[probe.message(turn(A, 2, position=words))]]})
+    rec = reconciliation(events, A, 2) or {}
+    unbridged = [h["matched_surface"] for h in rec.get("unbridged", [])]
+    check(unbridged == ["programmers", "programmers"], f"Marcus's round 2 unbridged: {unbridged}", misses)
+    report = json.loads((run_dir / "detective.json").read_text())
+    hard = [h for turn in report["figures"].get(A, []) for h in turn.get("hard", [])]
+    check([(h["surface"], h["lineages"]) for h in hard] == [("programmers", ["computing"])] * 2
+          and report["run_level"]["figures_with_hard"] == [A],
+          f"the Detective's hard findings: {[(h['surface'], h['lineages']) for h in hard]}", misses)
+    return run_dir, misses
+
+
 CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("2  what a seat sees (and never sees)", case_2),
          ("3  consulted_oracle from the record, not the text", case_3),
@@ -1071,7 +1327,11 @@ CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("23 inconsistent declaration: registered, not failed", case_23),
          ("24 an object neither registered nor noticed raises", case_24),
          ("25 the d5ec turn, rounds 1 and 2: counted, flagged", case_25),
-         ("26 a later round's lane events carry their round", case_26)]
+         ("26 a later round's lane events carry their round", case_26),
+         ("27 store false, encrypted reasoning, every seat", case_27),
+         ("28 the stance: requests, record, every way it ends", case_28),
+         ("29 --replay-host with each stance: one Host record", case_29),
+         ("30 'programmers' in a Marcus turn is a breach", case_30)]
 
 
 async def offline() -> int:

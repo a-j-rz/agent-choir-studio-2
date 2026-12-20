@@ -17,7 +17,8 @@ real saved runs, and only read them. No model calls.
      9  caught and not caught, for each class a plant can get; the ledger test, whole
     10  a normal run's requests are what 62b2e66 sent, but for the model of the later rounds and the
         Detective's prompt, format and declarations (P10-I), and the limit of four rounds that run had
-        (P10-J; `four_rounds` sets it again here): with those put back, byte for byte
+        (P10-J; `four_rounds` sets it again here), and P11-A's storage and `conceptual` posture (Decisions
+        R3, R4): with those put back, byte for byte
     11  the choosers: the arms asked for, the leaks alone, and nothing else is called
 
 What the tests led to (P10-I, adopted):
@@ -756,10 +757,17 @@ def unstreamed(request) -> dict:
 def put_back(request) -> dict:
     """A request with what P10-I changed on purpose undone: the model of a turn after round 1; the
     Detective's prompt, its format, and the declarations and what each figure was told in its input (P10-J); and the Editor's two sentences that
-    P10-J changed or added, and its one bullet in the Host's triage prompt. Anything else is left to show."""
-    request = unstreamed(request)
+    P10-J changed or added, and its one bullet in the Host's triage prompt; and P11-A's (Decisions R3, R4):
+    `store` and `include` on every request, the reasoning items in a later trip's input, and the triage
+    prompt's `conceptual` posture, in its line and its format's enum. Anything else is left to show."""
+    request = {k: v for k, v in unstreamed(request).items() if k not in ("store", "include")}
+    request["input"] = [i for i in request["input"] if not (isinstance(i, dict) and i.get("type") == "reasoning")]
     if name_of(request) == "host_triage":
-        words = request["instructions"]
+        request = json.loads(json.dumps(request))
+        request["text"]["format"]["schema"]["properties"]["factual_posture"]["enum"].remove("conceptual")
+        words = request["instructions"].replace(
+            "`quantitative`\n(figures, measurements), `conceptual` (concepts and argument: what something is, whether it can be\nknown), or `mixed`.",
+            "`quantitative`\n(figures, measurements), or `mixed`.")
         i = words.index("- If the question asks whoever answers it about their own life")
         return {**request, "instructions": words[:i] + words[words.index("- One question, with a single", i):]}
     if name_of(request) == "editor_ring_output":
@@ -808,15 +816,13 @@ def four_rounds():
 
 
 async def case_10(m):
-    changed = {"hub_and_spoke": {"detective_output", "host_cast", "host_triage"},
-               "token_ring": {"detective_output", "ring_turn", "editor_ring_output", "host_cast",
-                              "host_triage"}}
+    # Every format changed: since P11-A (Decisions R3) every request carries `store`.
     for topology, was in AT_HEAD.items():
         REQUESTS.clear()
         with four_rounds():
             await deliberate(topology)
         got, back = hashes(REQUESTS), hashes(put_back(r) for r in REQUESTS)
-        check({k for k in {**was, **got} if got.get(k) != was.get(k)} == changed[topology],
+        check({k for k in {**was, **got} if got.get(k) != was.get(k)} == set(was),
               f"{topology}: changed {[k for k in {**was, **got} if got.get(k) != was.get(k)]}", m)
         for name in {**was, **back}:
             check(back.get(name) == was.get(name), f"{topology}: {name} changed in something else", m)

@@ -133,6 +133,7 @@
         "computer program",
         "software",
         "programmer",
+        "programmers",
         "programming language"
       ],
       "markers": [
@@ -147,7 +148,8 @@
       ],
       "confidence": "high",
       "spelled_terms": [
-        "programmer"
+        "programmer",
+        "programmers"
       ]
     }
   ]

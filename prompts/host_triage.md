@@ -53,7 +53,8 @@ answer the canonical question. It must follow from the canonical question alone 
 the question does not.
 
 `factual_posture`: what an answer would rest on: `normative` (values, judgement), `quantitative`
-(figures, measurements), or `mixed`.
+(figures, measurements), `conceptual` (concepts and argument: what something is, whether it can be
+known), or `mixed`.
 
 `factual_gaps`: each fact an answer would need that the question does not supply, with its kind:
 `user_can_supply`, `needs_research` (current facts a researcher could find), or `unknowable`. Never

@@ -6,7 +6,8 @@
       "chunk_id": "dh-treatise-b1-p2-s04-017",
       "matched_surface": "deflation",
       "terms": [
-        "deflation"
+        "deflation",
+        "deflations"
       ],
       "reason": "A transcriber's error for 'definition' in the Treatise, Bk. I, Pt. II, Sect. IV ('than a just deflation of it'); the same file prints 'definition' elsewhere. The author's text is never edited, so the word stays in his corpus.",
       "decided": "owner, 2026-12-10 (figure 12)"
@@ -541,7 +542,8 @@
       "chunk_id": "ms-genji-13-061",
       "matched_surface": "price",
       "terms": [
-        "price"
+        "price",
+        "prices"
       ],
       "reason": "Waley's plain words for worth, cost and money; the Heian court used coin, but its price sense was one reader's alone and is not in the tree. The terms stay: they carry Oracle lookups.",
       "decided": "design chat, 2026-12-19 (tree pass), under the owner's delegation, on K4 and O54"
@@ -561,7 +563,8 @@
       "chunk_id": "ms-genji-21-080",
       "matched_surface": "price",
       "terms": [
-        "price"
+        "price",
+        "prices"
       ],
       "reason": "Waley's plain words for worth, cost and money; the Heian court used coin, but its price sense was one reader's alone and is not in the tree. The terms stay: they carry Oracle lookups.",
       "decided": "design chat, 2026-12-19 (tree pass), under the owner's delegation, on K4 and O54"
@@ -661,6 +664,7 @@
       "chunk_id": "ms-diary-2-001",
       "matched_surface": "assembly",
       "terms": [
+        "assemblies",
         "assembly"
       ],
       "reason": "Waley's 'a poet's assembly', 'voted' (judged), 'the Virgin Elect' (the Kamo priestess): no popular assembly.",
@@ -711,6 +715,7 @@
       "chunk_id": "ms-genji-24-001",
       "matched_surface": "assembly",
       "terms": [
+        "assemblies",
         "assembly"
       ],
       "reason": "Waley's 'a poet's assembly', 'voted' (judged), 'the Virgin Elect' (the Kamo priestess): no popular assembly.",
@@ -847,6 +852,28 @@
       ],
       "reason": "'beauty was the common property of all well-born gentlemen': a figure of speech.",
       "decided": "design chat, 2026-12-19 (tree pass), under the owner's delegation, on K4 and O54"
+    },
+    {
+      "figure_id": "confucius",
+      "chunk_id": "cf-b07-004",
+      "matched_surface": "letters",
+      "terms": [
+        "letter",
+        "letters"
+      ],
+      "reason": "Legge's 'letters' renders wen, the cultivated arts and learning, not written messages. The plural became a spelled term in P11-A (S5) and collides with the English word's other sense. The author's text is never edited, so the word stays in his corpus.",
+      "decided": "Claude, 2026-12-20 (P11-A S5; gate rulings delegated by the owner)"
+    },
+    {
+      "figure_id": "confucius",
+      "chunk_id": "cf-b07-006",
+      "matched_surface": "letters",
+      "terms": [
+        "letter",
+        "letters"
+      ],
+      "reason": "Legge's 'letters' renders wen, the cultivated arts and learning, not written messages. The plural became a spelled term in P11-A (S5) and collides with the English word's other sense. The author's text is never edited, so the word stays in his corpus.",
+      "decided": "Claude, 2026-12-20 (P11-A S5; gate rulings delegated by the owner)"
     }
   ]
 }

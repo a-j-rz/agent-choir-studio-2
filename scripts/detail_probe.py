@@ -75,7 +75,7 @@ class Client:
         if CHANGE["editor"] and request["text"]["format"]["name"] in ("editor_output",
                                                                       "editor_ring_output"):
             body = json.loads(raw.text)
-            part = body["output"][0]["content"][0]
+            part = next(i for i in body["output"] if i["type"] == "message")["content"][0]
             out = json.loads(part["text"])
             CHANGE["editor"](out, request)
             part["text"] = json.dumps(out)

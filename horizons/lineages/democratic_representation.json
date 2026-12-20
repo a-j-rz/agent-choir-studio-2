@@ -29,6 +29,7 @@
       "prerequisites": [],
       "terms": [
         "assembly",
+        "assemblies",
         "vote",
         "election"
       ],
@@ -44,7 +45,8 @@
       ],
       "confidence": "high",
       "spelled_terms": [
-        "assembly"
+        "assembly",
+        "assemblies"
       ]
     },
     {

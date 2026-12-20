@@ -25,6 +25,11 @@ cap it emits budget_exhausted and raises RunBudgetExhausted. A 429 insufficient_
 event (source account_quota) and raises AccountQuotaExhausted, never retried. Both are
 BudgetExhausted, which every role-level catch-all lets through: a budget stop fails the run.
 
+Storage (P11-A, S1): each request carries `store` from config (CALLS.store_responses, false: the
+provider keeps nothing) and, when not stored, `include: ["reasoning.encrypted_content"]`, so the
+reasoning items that go back on the next trip (verbatim, with the rest of the model's output) carry
+what the provider no longer holds.
+
 Tools (8b, D2): an unknown tool, or arguments that are not JSON or do not bind to the handler,
 raise ToolCallInvalid; a handler's own exception is raised as ToolError, except BudgetExhausted
 and FileNotFoundError, which pass through unwrapped. Each emits tool_failed first.
@@ -358,7 +363,12 @@ async def call_model(
             "input": list(items),  # a snapshot: later appends must not change what raw/ records
             "tools": tools,
             "reasoning": {"effort": cfg.reasoning_effort},
+            # P11-A (S1): stored or not, from config alone. Not stored, a reasoning item can go back
+            # only with its encrypted_content, so the request asks for it.
+            "store": CALLS.store_responses,
         }
+        if not CALLS.store_responses:
+            request["include"] = ["reasoning.encrypted_content"]
         if text_format is not None:
             request["text"] = {"format": text_format}  # part of the request, so raw/ records it
         if listener is not None:

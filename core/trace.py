@@ -30,6 +30,8 @@ CONVERGENCE_FILE = "convergence.json"  # voice convergence (6f.5; L10)
 RING_FILE = "ring.json"
 
 # summary.json's own shape version, separate from the event schema (core.events).
+# 15: annotations gain `stance` (a deliberation or replay run: {chosen, applied, reason,
+#    appendix_sha256}); config gains calls.store_responses (P11-A_02).
 # 14: the failure annotation gains `where` (null but for our own crash), and an exception that is
 #    neither a model call's error nor a named class is class internal_error, its stage read from
 #    the traceback, not unknown / other (P11-A; O38). Event payloads and annotations are redacted
@@ -49,7 +51,7 @@ RING_FILE = "ring.json"
 # 5: config gains calls (5a: timeout and retry waits).
 # 4: annotations (3c). 3: config gains oracle (3b). 2: config nested as {roles, embedding, retrieval} (2e).
 # 1: config was {role: ...} flat.
-SUMMARY_SCHEMA_VERSION = "14"
+SUMMARY_SCHEMA_VERSION = "15"
 
 
 def new_run_id(now: datetime) -> str:

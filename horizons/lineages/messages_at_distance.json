@@ -36,6 +36,7 @@
         "courier",
         "messenger",
         "letter",
+        "letters",
         "dispatch",
         "beacon",
         "imperial post"
@@ -63,7 +64,8 @@
       ],
       "confidence": "high",
       "spelled_terms": [
-        "letter"
+        "letter",
+        "letters"
       ]
     },
     {

@@ -33,11 +33,15 @@
         "file format",
         "dataset",
         "digitization",
-        "digitisation"
+        "digitizations",
+        "digitisation",
+        "digitisations"
       ],
       "spelled_terms": [
         "digitization",
-        "digitisation"
+        "digitizations",
+        "digitisation",
+        "digitisations"
       ],
       "markers": [
         "anything can be digitised, stored and searched"

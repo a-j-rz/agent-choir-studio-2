@@ -18,7 +18,9 @@ arithmetic — no model, no judgement:
               greco-roman would see every modern sense as "unreached" — beyond would be empty
               and bridge distance would never be computed.)
   breach (global, by stems) = stem sequences of every beyond/unreached sense's terms minus
-              stem sequences of every available sense's terms. A term is matched as the
+              stem sequences of every available sense's terms, where the available entry covers
+              the candidate: it matches by stems, or it spells every one of the candidate's
+              terms (P11-A_02; a fully spelled entry hides no word it does not spell). A term is matched as the
               sequence of stems retrieval.bm25.analyse gives it — the same tokeniser and
               stemmer as BM25 — so "habits" is cancelled by "habit". Acronym plurals do not
               stem to their singulars ("SSRIs" -> ssris), and digits are dropped ("DSM-5"
@@ -47,7 +49,8 @@ from retrieval.bm25 import analyse, cased_tokens
 
 SCHEMA_VERSION = "1"  # lineage, profile and traditions files
 COMPILED_SCHEMA_VERSION = "3"  # 3: optional spellings on a stem entry (spelled terms)
-COMPILER_VERSION = "4"  # 4: a figure carries its traditions' inherited traditions (K16)
+COMPILER_VERSION = "5"  # 5: a fully spelled available entry hides only the candidates it spells (P11-A)
+# 4: a figure carries its traditions' inherited traditions (K16)
 HORIZONS_DIR = Path(__file__).resolve().parent.parent / "horizons"
 LCC_CLASSES = frozenset("ABCDEFGHJKLMNPQRSTUVZ")  # Library of Congress main classes
 
@@ -455,7 +458,17 @@ def compile_horizon(traditions, lineages, profile, sources_sha256) -> dict:
             out.append(entry)
         return out
 
-    breach = set(candidates) - set(available)
+    def hidden(k) -> bool:
+        """P11-A_02: an available entry with the same stems hides a candidate only when it covers
+        every word the candidate names: it matches by stems (one unspelled term), or it spells each
+        of the candidate's terms. A fully spelled available entry no longer hides a candidate whose
+        terms it does not spell: the candidate stays a breach entry, and a word as written matches
+        whichever of the two its spelling selects (the cautious direction)."""
+        own = available.get(k)
+        return own is not None and (own["stemmed"] or candidates[k]["terms"]
+                                    <= {norm_term(t) for t in own["spellings"]})
+
+    breach = {k for k in candidates if not hidden(k)}
     return {"schema_version": COMPILED_SCHEMA_VERSION, "compiler_version": COMPILER_VERSION,
             "figure_id": profile.figure_id, "horizon_year": profile.horizon_year,
             "oracle_epoch": profile.oracle_epoch, "sources_sha256": sources_sha256,
