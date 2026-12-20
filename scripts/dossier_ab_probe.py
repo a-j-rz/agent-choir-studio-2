@@ -36,7 +36,8 @@ from host.records import FactPackForChoir, question_message
 
 # D0's composed prompt (condition A, round 1) for every built figure: `git show
 # 23221dd:prompts/figure_standin.md`, filled as a run fills it, minus its first line and the blank
-# line after it. Computed once (P9-D_12) and recorded here.
+# line after it. Computed once (P9-D_12) and recorded here; the last four (P11-A) by the same
+# recipe, in a script that does not call composed(), which reproduces the 24 above.
 D0_EXPECTED = {
     "marcus_aurelius": "2fc93524a789c87474247ed739b50006da2564bf30c2e918e9ee8656c80f9c3d",
     "plato": "2ffefe81541492fb7724cc7585347edad73c1e870108eda31a50914f8970a106",
@@ -62,6 +63,10 @@ D0_EXPECTED = {
     "thomas_hobbes": "04fb2cbab3e75013ff24f845e7cc98f8b0f87fdcafb7c2703ec9fc6f3d8592cb",
     "benjamin_franklin": "fe6c18257f4214add0ac0f18b7e780edc8110a440d81c75625e869659ccb9c3c",
     "william_james": "542dc725a82ffb21abb7ab08145b121fa90cc8e527fac0a4463a886894104027",
+    "florence_nightingale": "ba5b0042a4e85d57425a2036538ccc194cbb02c30ffa6239b578e258930e7c6f",
+    "emma_goldman": "499b87fd597fc3be1cef89802228415a4ddae86dca56b5772b10d34be4f900b5",
+    "maria_montessori": "b04547b086d06244dabe3b9375c67820a30c582e6ee725d916563e8a03e6e3c4",
+    "murasaki_shikibu": "0712ead42c8cbe99b8f83c9f8eb0226436026518dc385fbbd9eb5c3075ae2ff1",
 }
 SLOT_FIGURES = ("marcus_aurelius", "plato", "confucius")
 BREACH = "social media"  # a breach term in Marcus's compiled Horizon (choir_probe's PACK_TERM)
@@ -736,9 +741,10 @@ async def offline() -> int:
         loc = where if isinstance(where, str) else (where.name if where else "-")
         print(f"{'PASS' if not misses else 'FAIL'}  {label:<58} {loc}"
               + (f"\n      {misses}" if misses else ""))
-    ok = all(not m for _, _, m in rows)
-    print(f"\n{len(rows)} cases · all checks {'passed' if ok else 'FAILED'} · 0 model calls")
-    return 0 if ok else 1
+    failed = [" ".join(label.split()) for label, _, m in rows if m]  # P11-A: say how many, and which
+    print(f"\n{len(rows)} cases · " + (f"{len(failed)} of {len(rows)} failed: {'; '.join(failed)}"
+                                      if failed else "all checks passed") + " · 0 model calls")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

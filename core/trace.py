@@ -15,6 +15,7 @@ from typing import Any, Literal, get_args
 
 from core.config import CALLS, config_snapshot
 from core.events import Event, utc_iso
+from core.redact import redact_secrets
 
 TRACES_DIR = Path(__file__).resolve().parent.parent / "traces"
 
@@ -29,6 +30,10 @@ CONVERGENCE_FILE = "convergence.json"  # voice convergence (6f.5; L10)
 RING_FILE = "ring.json"
 
 # summary.json's own shape version, separate from the event schema (core.events).
+# 14: the failure annotation gains `where` (null but for our own crash), and an exception that is
+#    neither a model call's error nor a named class is class internal_error, its stage read from
+#    the traceback, not unknown / other (P11-A; O38). Event payloads and annotations are redacted
+#    of key fragments (N8 (2)).
 # 13: the config snapshot gains the figure_ring role, and every round_trip event the model and effort it
 #    ran with (P10-I).
 # 12: config gains calls.busy_retry_waits_s, and calls.retry_wait_s is the wait after a timeout or a
@@ -44,7 +49,7 @@ RING_FILE = "ring.json"
 # 5: config gains calls (5a: timeout and retry waits).
 # 4: annotations (3c). 3: config gains oracle (3b). 2: config nested as {roles, embedding, retrieval} (2e).
 # 1: config was {role: ...} flat.
-SUMMARY_SCHEMA_VERSION = "13"
+SUMMARY_SCHEMA_VERSION = "14"
 
 
 def new_run_id(now: datetime) -> str:
@@ -92,10 +97,12 @@ class RunTrace:
         """Record an event durably, then hand it back for the caller to send.
 
         Write + flush happen before the event goes on `live`, so anything the browser sees is
-        already in the trace.
+        already in the trace. The payload is redacted first (core.redact, N8 (2)): no key fragment
+        reaches the file or the live view, and both hold the same event.
         """
         if self._finished:
             raise RuntimeError(f"run {self.run_id} is finished; cannot emit {type!r}")
+        payload = redact_secrets(payload or {})
         self._seq += 1
         event = Event(
             run_id=self.run_id,
@@ -105,7 +112,7 @@ class RunTrace:
             role=role,
             figure=figure,
             round=round,
-            payload=payload or {},
+            payload=payload,
         )
         self._events_file.write(event.model_dump_json() + "\n")
         self._events_file.flush()  # out of Python's buffer, into the OS: survives a process crash
@@ -119,7 +126,8 @@ class RunTrace:
 
         <seq> is the seq the *next* emitted event will get: write the evidence, then emit the
         event that names it. Do not `await` between the two, or another coroutine could take
-        that seq first.
+        that seq first. Not redacted: a raw file holds a request or response body, which carries
+        no key (N8 (2)).
         """
         if self._finished:
             raise RuntimeError(f"run {self.run_id} is finished; cannot write raw {stem!r}")
@@ -140,9 +148,12 @@ class RunTrace:
         """8b (§4): this run's request timeout for one role; CALLS is never changed."""
         self.role_timeouts[role] = seconds
 
-    def for_figure(self, figure_id: str) -> "LaneTrace":
-        """The only trace a figure turn receives: stamps `figure` on every event and raw file."""
-        return LaneTrace(self, figure_id)
+    def for_figure(self, figure_id: str, round: int | None = None) -> "LaneTrace":
+        """The only trace a figure turn receives: stamps `figure` on every event and raw file, and
+        `round` on every event that names none (N8 (1)). A token-ring's rounds 2 on give it; round 1
+        and hub-and-spoke do not, so their lane events keep a null round ("no round, in a
+        token-ring, is round 1", as the view, the scorecard and the record read it)."""
+        return LaneTrace(self, figure_id, round)
 
     def _write_once(self, name: str, data: bytes) -> tuple[str, str]:
         """Write a run-level file exactly once; return (file name, SHA-256). A second write raises."""
@@ -192,10 +203,12 @@ class RunTrace:
     def annotate(self, key: str, value: Any) -> None:
         """Record a run-level fact (e.g. an experimental condition) for summary.json.
 
-        A key may be set once; a second, different value fails loudly.
+        A key may be set once; a second, different value fails loudly. The value is redacted
+        (core.redact, N8 (2)): the failure annotation copies a provider's error text.
         """
         if self._finished:
             raise RuntimeError(f"run {self.run_id} is finished; cannot annotate {key!r}")
+        value = redact_secrets(value)
         if key in self._annotations and self._annotations[key] != value:
             raise ValueError(f"annotation {key!r} already set to {self._annotations[key]!r}")
         self._annotations[key] = value
@@ -228,15 +241,17 @@ class RunTrace:
 class LaneTrace:
     """One figure's view of a RunTrace (Decisions K9): the same seq, the same events.jsonl.
 
-    It exposes only emit and write_raw, each stamping this figure. annotate, finish, live and
+    It exposes only emit and write_raw, each stamping this figure, and emit this lane's round when
+    the event names none (null unless the lane was given one). annotate, finish, live and
     write_baseline are deliberately absent: a lane cannot record run-level facts.
     """
 
-    __slots__ = ("_trace", "_figure_id")
+    __slots__ = ("_trace", "_figure_id", "_round")
 
-    def __init__(self, trace: RunTrace, figure_id: str):
+    def __init__(self, trace: RunTrace, figure_id: str, round: int | None = None):
         self._trace = trace
         self._figure_id = figure_id
+        self._round = round
 
     @property
     def figure_id(self) -> str:
@@ -248,7 +263,9 @@ class LaneTrace:
 
     def emit(self, type: str, role: str, payload: dict[str, Any] | None = None,
              round: int | None = None) -> Event:
-        return self._trace.emit(type, role, payload, round=round, figure=self._figure_id)
+        """The explicit round when given, else the lane's."""
+        return self._trace.emit(type, role, payload, round=self._round if round is None else round,
+                                figure=self._figure_id)
 
     def write_raw(self, stem: str, data: Any) -> str:
         return self._trace.write_raw(stem, data, figure=self._figure_id)

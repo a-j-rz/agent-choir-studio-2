@@ -465,11 +465,10 @@ def compile_horizon(traditions, lineages, profile, sources_sha256) -> dict:
             "available_stems": entries(available, available)}
 
 
-def find_breaches(text: str, compiled: dict) -> list[dict]:
-    """Every breach stem sequence occurring contiguously in the text, as BM25 tokenises it.
-
-    Where matches overlap, the longest wins, then the earliest ("mobile phone" is not also
-    counted as "phone" at the same place). Output sorted by start_token. Deterministic.
+def occurrences(text: str, entries: list[dict]) -> list[tuple[int, int, dict]]:
+    """(length, start_token, entry) for every place an entry's stem sequence occurs contiguously
+    in the text, as BM25 tokenises it, under O18's rule. One rule, one place: find_breaches reads
+    the breach entries through it, and the Oracle's lookup the figure's own (choir.oracle; P11-A).
 
     An entry with spellings (spelled terms) also needs the word as written to be one of them.
     If the cased words cannot be aligned with the analysed ones (a letter whose lowercase
@@ -481,7 +480,7 @@ def find_breaches(text: str, compiled: dict) -> list[dict]:
     aligned = (len(cased) == len(tokens)
                and all(c.lower() == s for c, (s, _) in zip(cased, tokens)))
     found = []
-    for entry in compiled["breach_stems"]:
+    for entry in entries:
         seq, n = entry["stems"], len(entry["stems"])
         for start in range(len(stems) - n + 1):
             if stems[start:start + n] == seq:
@@ -489,6 +488,18 @@ def find_breaches(text: str, compiled: dict) -> list[dict]:
                                                                     entry["spellings"]):
                     continue
                 found.append((n, start, entry))
+    return found
+
+
+def find_breaches(text: str, compiled: dict) -> list[dict]:
+    """Every breach stem sequence occurring contiguously in the text, as BM25 tokenises it, an
+    entry with spellings only where the word as written is one of them (occurrences()).
+
+    Where matches overlap, the longest wins, then the earliest ("mobile phone" is not also
+    counted as "phone" at the same place). Output sorted by start_token. Deterministic.
+    """
+    tokens = analyse(text)
+    found = occurrences(text, compiled["breach_stems"])
     taken, hits = set(), []
     for n, start, entry in sorted(found, key=lambda f: (-f[0], f[1], f[2]["stems"])):
         span = set(range(start, start + n))

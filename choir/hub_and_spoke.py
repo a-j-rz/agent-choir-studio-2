@@ -83,16 +83,23 @@ def classify(error: BaseException) -> str:
     return "internal_error"  # 8b (D2): before 8b this was "other", and degraded the run
 
 
+def _since(started: float) -> float:
+    """Seconds since `started`, to the millisecond (_lane's own `round` parameter hides round())."""
+    return round(time.monotonic() - started, 3)
+
+
 async def _lane(trace: RunTrace, figure_id: str,
-                turn: Callable[[LaneTrace], Awaitable[dict[str, Any]]]) -> dict[str, Any]:
+                turn: Callable[[LaneTrace], Awaitable[dict[str, Any]]],
+                round: int | None = None) -> dict[str, Any]:
     """One figure's turn (`turn(lane)`). Returns its result, with the turn's wall time;
-    never raises, except when cancelled. Token-ring runs its sequential turns through it too."""
-    lane = trace.for_figure(figure_id)
+    never raises, except when cancelled. Token-ring runs its sequential turns through it too,
+    giving `round` (rounds 2 on): every event the lane emits then carries it (N8 (1))."""
+    lane = trace.for_figure(figure_id, round)
     started = time.monotonic()
     try:
         result = await turn(lane)
         return {"figure_id": figure_id, "outcome": "contributed", "result": result,
-                "latency_s": round(time.monotonic() - started, 3)}
+                "latency_s": _since(started)}
     except asyncio.CancelledError as cancel:
         reason = str(cancel.args[0]) if cancel.args else "cancelled"
         try:
@@ -109,7 +116,7 @@ async def _lane(trace: RunTrace, figure_id: str,
             raise FigureInternalError(figure_id, error) from error
         lane.emit("figure_failed", "figure", {"failure_class": failure, "error": repr(error)})
         return {"figure_id": figure_id, "outcome": "failed", "failure_class": failure,
-                "error": repr(error), "latency_s": round(time.monotonic() - started, 3)}
+                "error": repr(error), "latency_s": _since(started)}
 
 
 def _lane_costs(trace: RunTrace) -> dict[str, dict[str, Any]]:

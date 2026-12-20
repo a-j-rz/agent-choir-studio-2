@@ -1,10 +1,12 @@
 """The failure a run ended on, named for summary.json (8a; schema 8).
 
-    describe_failure(exc, trace) -> {"stage", "role", "figure", "class", "error", "figures"}
+    describe_failure(exc, trace) -> {"stage", "role", "figure", "class", "error", "figures", "where"}
 
 core.runner.run_work records it as the `failure` annotation on every failed run, before
-run_failed. It is pure: it reads nothing but the run's own events.jsonl, and it never raises.
-What it cannot classify is stage "unknown". It changes no outcome: the run has already failed.
+run_failed. It is pure: it reads nothing but the run's own events.jsonl and the exception's
+traceback, and it never raises. What it cannot place is stage "unknown". It changes no outcome:
+the run has already failed. `where` is set on every annotation, so the shape is fixed: null except
+for our own crash (below).
 
     exception                                stage          role        class
     RuntimeError from horizon_preflight      preflight      system      horizon_preflight
@@ -20,8 +22,27 @@ What it cannot classify is stage "unknown". It changes no outcome: the run has a
     from a Host call                         host_bound / host_score_bound / host_cast_bound
                                                             host        transient_exhausted /
                                                                         non_transient
-    anything else                            unknown        the last round_trip_failed's role,
+    an exception that is not a model call's  from its       the role its stage names (below);
+    error (our own crash; O38, P11-A)        traceback      for choir and unknown, the last
+                                             (below)        round_trip_failed's role, else system;
+                                                            class internal_error, with where
+    a model call's error from no Host call   unknown        the last round_trip_failed's role,
                                                             else system; class other
+
+Our own crash (O38): an exception no mapping above names and that is not a model call's error is
+class internal_error (the lanes' name for our bugs, D2). `where` is the innermost traceback frame
+inside this repository, "path:line in function", the path repo-relative (never absolute, never the
+virtualenv). The stage is read from the traceback, innermost frame outward, by module; the first
+frame listed decides:
+
+    host/triage.py → host_triage     host/score.py → host_score     host/cast.py → host_cast
+    host/intervention.py → intervention                             research/ → researcher
+    choir/editor* → editor           choir/detective* → detective   any other choir/ → choir
+
+Frames anywhere else (core/, retrieval/, epistemic/, scripts/, host/run.py, …) are passed over;
+when no frame is listed the stage is unknown. The role follows a stage that names one: host_triage,
+host_score, host_cast and intervention → host; researcher, editor and detective → themselves. For
+choir and unknown it is the last round_trip_failed's role, else system.
 
 Exceptions are recognised by class name and module, so core imports nothing from host/ or
 choir/. A Host call's error is recognised by the last round_trip_failed event: role host.
@@ -33,7 +54,8 @@ host_intervention → intervention; the Researcher → researcher, or interventi
 the Editor → editor), with source, spent_usd (the run's final spend), cap_usd and overshoot_usd
 (spend beyond the cap: up to four lanes can be in flight when it is crossed). Then
 FigureInternalError (D2: a bug in our own code inside a lane): stage choir, internal_error, the
-figure named.
+figure named, and `where` read by the same frame rule from the wrapped exception's own traceback
+(its __cause__: the lane's error, raised where our code broke).
 """
 
 import json
@@ -43,8 +65,15 @@ from typing import Any
 
 import openai
 
+ROOT = Path(__file__).resolve().parent.parent
 HOST_STAGES = {"host_bound": "host_triage", "host_score_bound": "host_score",
                "host_cast_bound": "host_cast"}
+# Our own crash (O38): a traceback frame's repo-relative path → its stage, the first prefix that
+# matches. Order matters: the two choir/ modules before the rest of choir/.
+FRAME_STAGES = (("host/triage.py", "host_triage"), ("host/score.py", "host_score"),
+                ("host/cast.py", "host_cast"), ("host/intervention.py", "intervention"),
+                ("research/", "researcher"), ("choir/editor", "editor"),
+                ("choir/detective", "detective"), ("choir/", "choir"))
 _BY_CLASS = {  # (module, class name) → (stage, role, class)
     ("host.triage", "HostTriageInvalid"): ("host_triage", "host", "invalid"),
     ("host.triage", "HostGuardTripped"): ("host_triage", "host", "guard_tripped"),
@@ -87,6 +116,43 @@ def _from_preflight(exc: BaseException) -> bool:
     return "horizon_preflight" in frames or str(exc).startswith("horizon preflight:")
 
 
+def _repo_frames(exc: BaseException) -> list[tuple[str, int, str]]:
+    """(repo-relative path, line, function) of each traceback frame inside this repository,
+    innermost first. A frame of the virtualenv, the standard library or no file is left out."""
+    frames = []
+    for frame in reversed(traceback.extract_tb(exc.__traceback__)):
+        path = Path(frame.filename)
+        if not path.is_absolute() or not path.is_file():
+            continue
+        try:
+            rel = path.resolve().relative_to(ROOT).as_posix()
+        except ValueError:
+            continue
+        if not rel.startswith(".venv/"):
+            frames.append((rel, frame.lineno, frame.name))
+    return frames
+
+
+# The role a mapped stage names (P11-A); choir and unknown name none.
+STAGE_ROLES = {"host_triage": "host", "host_score": "host", "host_cast": "host",
+               "intervention": "host", "researcher": "researcher", "editor": "editor",
+               "detective": "detective"}
+
+
+def _where(frames: list[tuple[str, int, str]]) -> str | None:
+    """The innermost repo frame as "path:line in function", or None."""
+    return f"{frames[0][0]}:{frames[0][1]} in {frames[0][2]}" if frames else None
+
+
+def _stage_of(frames: list[tuple[str, int, str]]) -> str:
+    """The stage of the innermost frame FRAME_STAGES lists; unknown when none is listed."""
+    for rel, _, _ in frames:
+        for prefix, stage in FRAME_STAGES:
+            if rel.startswith(prefix):
+                return stage
+    return "unknown"
+
+
 BUDGET_STAGES = {"figure": "choir", "oracle": "choir", "host_intervention": "intervention",
                  "researcher": "researcher", "editor": "editor", "detective": "detective"}
 
@@ -118,12 +184,13 @@ def _budget(exc: BaseException, trace, out: dict[str, Any]) -> dict[str, Any]:
 
 def _describe(exc: BaseException, trace) -> dict[str, Any]:
     out = {"stage": "unknown", "role": "system", "figure": None, "class": "other",
-           "error": repr(exc), "figures": None}
+           "error": repr(exc), "figures": None, "where": None}
     if _is(exc, "core.llm", "BudgetExhausted"):  # 8b (D1): first, before every other mapping
         return _budget(exc, trace, out)
     if _is(exc, "choir.hub_and_spoke", "FigureInternalError"):  # 8b (D2)
         return {**out, "stage": "choir", "role": "figure",
-                "figure": getattr(exc, "figure_id", None), "class": "internal_error"}
+                "figure": getattr(exc, "figure_id", None), "class": "internal_error",
+                "where": _where(_repo_frames(exc.__cause__)) if exc.__cause__ else None}
     if _from_preflight(exc):
         return {**out, "stage": "preflight", "class": "horizon_preflight"}
     for (module, name), (stage, role, cls) in _BY_CLASS.items():
@@ -149,6 +216,12 @@ def _describe(exc: BaseException, trace) -> dict[str, Any]:
             return {**out, "stage": HOST_STAGES[bound[-1]], "role": "host", "class": call}
     if failed:
         out.update(role=failed[-1].get("role") or "system", figure=failed[-1].get("figure"))
+    if call is None:  # O38: not a model call's error, and nothing above names it: our own crash
+        frames = _repo_frames(exc)
+        stage = _stage_of(frames)
+        out.update(stage=stage, **{"class": "internal_error"}, where=_where(frames))
+        if stage in STAGE_ROLES:  # the role follows a mapped stage; choir and unknown keep the rule
+            out["role"] = STAGE_ROLES[stage]
     return out
 
 
@@ -158,4 +231,4 @@ def describe_failure(exc: BaseException, trace) -> dict[str, Any]:
         return _describe(exc, trace)
     except Exception as error:  # noqa: BLE001 — a record must never fail the recording
         return {"stage": "unknown", "role": "system", "figure": None, "class": "other",
-                "error": f"{exc!r} (describe_failure: {error!r})", "figures": None}
+                "error": f"{exc!r} (describe_failure: {error!r})", "figures": None, "where": None}

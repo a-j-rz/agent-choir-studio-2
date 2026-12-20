@@ -35,7 +35,10 @@ spend is at or over its cap fails any row. Rows: #1 one transient per role, reco
 on one figure; #3 each figure failure class; #4 two fail; #11 a bug in a lane; #12 impossible
 usage; #13/14 the Oracle fails; #15/16 the Host; #17 the Researcher; #19/20 the intervention;
 #22 the Editor; #24 abort mid-ring; #25 the run cap at each stage; #26 the account's quota; the
---run-cap and --role-timeout flags; the unknown path.
+--run-cap and --role-timeout flags; our own crash after the lanes (until P11-A the unknown path).
+P11-A: O38, our own crash names itself (internal_error, stage from the traceback, where): a KeyError
+in host.cast.roster_input, a TypeError in a core/ helper while the Host scores, one where no frame
+maps; N8 (2), a key fragment in a provider's 401 reaches no file of the run.
 
 10d: waiting out a busy server (K9, amended), and where probes write
     17 503 three times, then an answer: complete; retries 1, 2 and 3 of 3, after 5, 15 and 40 s; four
@@ -82,6 +85,7 @@ from core.failure import _call_class
 import core.llm as llm
 from core.trace import RunTrace
 from epistemic import horizon
+import host.cast as host_cast
 import host.run as host_run_mod
 from host.cast import load_roster
 from research.search import ReplaySearch
@@ -177,7 +181,7 @@ def of(events, kind, role=None):
 
 def expect_failure(summary, misses, stage, cls, role=None):
     f = failure(summary)
-    check(summary["status"] == "failed" and summary["schema_version"] == "13",
+    check(summary["status"] == "failed" and summary["schema_version"] == "14",
           f"status {summary['status']} schema {summary['schema_version']}", misses)
     check(f.get("stage") == stage and f.get("class") == cls
           and (role is None or f.get("role") == role) and f.get("error"),
@@ -190,7 +194,7 @@ def expect_failure(summary, misses, stage, cls, role=None):
 async def case_1():
     misses = []
     _, error, run_dir, summary = await run(probe.Scenario())
-    check(summary["status"] == "complete" and summary["schema_version"] == "13"
+    check(summary["status"] == "complete" and summary["schema_version"] == "14"
           and "failure" not in notes(summary) and "degraded_classes" not in notes(summary),
           f"status {summary['status']} {error} annotations {sorted(notes(summary))}", misses)
     return run_dir, misses
@@ -800,7 +804,8 @@ def row_4(scenario, want, *, ring=False, ring_script=None, ring_errors=None):
     return go
 
 
-# #11: a bug in our own code inside a lane → failed, internal_error, the figure named
+# #11: a bug in our own code inside a lane → failed, internal_error, the figure named, and where
+# it broke (P11-A: from the lane's own error, the FigureInternalError's __cause__)
 
 def reconcile_raising(when):
     real = figure_turn.reconcile
@@ -824,11 +829,12 @@ def row_11(ring=False):
         with Patched((figure_turn, "reconcile", reconcile_raising(when))):
             got = await mrun(scenario)
         events = got[0]
-        expect(got, misses, status="failed",
-               failure={"stage": "choir", "role": "figure", "figure": B,
-                        "class": "internal_error", "figures": None},
-               editor=False, skipped="the run failed before a valid Editor output "
-                                     "(FigureInternalError)", baseline=ring)
+        f = expect(got, misses, status="failed",
+                   failure={"stage": "choir", "role": "figure", "figure": B,
+                            "class": "internal_error", "figures": None},
+                   editor=False, skipped="the run failed before a valid Editor output "
+                                         "(FigureInternalError)", baseline=ring)
+        where_is(f, "scripts/failure_probe.py", "reconcile", misses)  # P11-A: what raised, in the lane
         no_figure_failed(events, misses)
         check(len(of(events, "internal_error")) == 1, "no internal_error event", misses)
         if not ring:
@@ -1314,6 +1320,9 @@ async def row_flags():
 
 
 async def row_unknown():
+    """Until P11-A (O38) this crash was stage unknown, class other. Now: our own crash, its stage
+    read from the traceback (choir/deliberation.py called the broken function), where named; the
+    role and figure still from the last round_trip_failed."""
     misses = []
 
     async def editor_bug(*args, **kwargs):
@@ -1321,11 +1330,141 @@ async def row_unknown():
     with Patched((deliberation, "run_editor", editor_bug)):
         got = await mrun(probe.Scenario(), round1={B: rrp.contribution_with(B, CONCEPT)},
                          oracle_fail={CONCEPT})
-    expect(got, misses, status="failed",
-           failure={"stage": "unknown", "role": "oracle", "figure": B, "class": "other"},
-           editor=False, baseline=True,
-           skipped="the run failed before a valid Editor output (RuntimeError)")
+    f = expect(got, misses, status="failed",
+               failure={"stage": "choir", "role": "oracle", "figure": B,
+                        "class": "internal_error"},
+               editor=False, baseline=True,
+               skipped="the run failed before a valid Editor output (RuntimeError)")
+    where = f.get("where") or ""
+    check(where.startswith("scripts/failure_probe.py:") and where.endswith(" in editor_bug"),
+          f"where {where!r}", misses)
     return got[2], misses
+
+
+# — P11-A (O38): our own crash names itself; (N8 (2)) a key fragment never reaches a trace
+
+def where_is(f, path, function, misses):
+    """`where` names path and function, repo-relative: no absolute path, no home directory."""
+    where = f.get("where") or ""
+    check(where.startswith(f"{path}:") and where.endswith(f" in {function}")
+          and not where.startswith("/") and Path.home().name not in where,
+          f"where {where!r} (want {path}:… in {function})", misses)
+
+
+async def row_o38():
+    """O38 reproduced: a built figure's Manifest with no translator, read by roster_input when the
+    Host's cast call is composed, after scoring. Its role is the stage's: host (P11-A)."""
+    misses = []
+    four = [f.figure_id for f in probe.MACHINE_FOUR]
+    corpora = Path(tempfile.mkdtemp()) / "corpora"
+    for fid in four:
+        (corpora / fid).mkdir(parents=True)
+        shutil.copy(host_cast.CORPORA / fid / "manifest.json", corpora / fid / "manifest.json")
+    path = corpora / four[0] / "manifest.json"
+    broken = json.loads(path.read_text(encoding="utf-8"))
+    del broken["translation_edition"]["translator"]
+    path.write_text(json.dumps(broken), encoding="utf-8")
+    try:
+        with Patched((host_cast.roster_input, "__defaults__", (corpora, None))):
+            got = await mrun(probe.Scenario())
+    finally:
+        shutil.rmtree(corpora.parent, ignore_errors=True)
+    f = expect(got, misses, status="failed",
+               failure={"stage": "host_cast", "role": "host", "figure": None,
+                        "class": "internal_error", "error": "KeyError('translator')"},
+               editor=False, skipped="the run failed before a valid Editor output (KeyError)")
+    where_is(f, "host/cast.py", "roster_input", misses)
+    seen = [e.type for e in got[0] if e.type in ("host_scoring", "host_cast_bound")]
+    check(seen == ["host_scoring"], f"scored, then raised before the cast call: {seen}", misses)
+    return got[2], misses
+
+
+async def row_core_helper():
+    """A TypeError raised in core/ (core.llm.estimate_cost, on a usage with no input tokens) while
+    the Host scores: the core/ frame is passed over, host/score.py names the stage, and the role
+    follows it: host (P11-A)."""
+    misses = []
+    rule = lambda r: usage_of(None, 10) if fmt_of(r) == "host_classification" else None
+    with Priced(rule):
+        got = await mrun(probe.Scenario())
+    f = expect(got, misses, status="failed",
+               failure={"stage": "host_score", "role": "host", "figure": None,
+                        "class": "internal_error"},
+               editor=False, skipped="the run failed before a valid Editor output (TypeError)")
+    where_is(f, "core/llm.py", "estimate_cost", misses)
+    return got[2], misses
+
+
+async def row_no_stage():
+    """Raised where no frame maps: a body of our own (scripts/) whose call into core/ raises
+    (an annotation set twice, two values). stage unknown, class internal_error, where named."""
+    from core.runner import relay
+    misses = []
+
+    async def body(trace):
+        trace.annotate("probe", 1)
+        trace.annotate("probe", 2)  # raises ValueError in core/trace.py
+        return {}
+    events = [e async for e in _quiet_relay(relay(body, "failure_probe: no stage", render=lambda e: e))]
+    run_dir = run_folder(events[0].run_id)
+    summary = json.loads((run_dir / "summary.json").read_text())
+    f = failure(summary)
+    check((summary["status"], f.get("stage"), f.get("role"), f.get("class"))
+          == ("failed", "unknown", "system", "internal_error"), f"{summary['status']} {f}", misses)
+    where_is(f, "core/trace.py", "annotate", misses)
+    return run_dir, misses
+
+
+async def _quiet_relay(agen):
+    """Every event of a run that fails; its exception is the run's, already in the trace."""
+    try:
+        async for event in agen:
+            yield event
+    except Exception:  # noqa: BLE001
+        return
+
+
+KEY_TEXT = ("Error code: 401 - {'error': {'message': 'Incorrect API key provided: "
+            "sk-proj-abc1********************wxyz.', 'type': 'invalid_request_error', "
+            "'param': None, 'code': 'invalid_api_key'}}")
+KEY_LIKE = re.compile(r"\bsk-[A-Za-z0-9_*\-]{4,}")
+
+
+def err_key():
+    return openai.AuthenticationError(KEY_TEXT, response=probe.httpx2.Response(
+        401, request=probe.REQUEST), body=None)
+
+
+async def row_key():
+    """N8 (2): a 401 whose message holds a masked key fragment, at the Host's first call. No file
+    in the run folder (raw/ included) holds the fragment; the annotation still names the class and
+    the status. Words that only look like it ("risk-averse", "task-based") are left alone."""
+    misses = []
+    got = await mrun(probe.Scenario(errors={("host_triage", 1): [err_key()]}))
+    run_dir = got[2]
+    f = expect(got, misses, status="failed",
+               failure={"stage": "host_triage", "role": "host", "figure": None,
+                        "class": "non_transient"},
+               editor=False,
+               skipped="the run failed before a valid Editor output (AuthenticationError)")
+    check("401" in (f.get("error") or "") and "sk-[redacted]" in (f.get("error") or ""),
+          f"error {f.get('error')!r}", misses)
+    found = []
+    for path in sorted(p for p in run_dir.rglob("*") if p.is_file()):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        found += [f"{path.relative_to(run_dir)}: {m}" for m in KEY_LIKE.findall(text)]
+        if "abc1****" in text or "sk-proj" in text:
+            found.append(f"{path.relative_to(run_dir)}: the fragment")
+    check(not found and (run_dir / "raw").is_dir(), f"key fragments in the run folder: {found}",
+          misses)
+    check(any(e.type == "round_trip_failed" for e in got[0]), "no round_trip_failed", misses)
+    plain = "a risk-averse, task-based plan"
+    trace = RunTrace()
+    trace.emit("probe", "system", {"text": plain, "nested": [{"t": plain}]})
+    trace.finish("complete")
+    back = json.loads((trace.dir / "events.jsonl").read_text().splitlines()[0])["payload"]
+    check(back == {"text": plain, "nested": [{"t": plain}]}, f"look-alikes changed: {back}", misses)
+    return run_dir, misses
 
 
 ROWS = [
@@ -1422,7 +1561,12 @@ ROWS = [
     ("26", "insufficient_quota in a figure lane", row_26("figure")),
     ("26", "insufficient_quota in a Host call", row_26("host")),
     ("—", "flags: --run-cap, --role-timeout recorded and applied", row_flags),
-    ("—", "unknown path: role and figure from round_trip_failed", row_unknown),
+    ("—", "our own crash after the lanes: choir from the traceback, role from round_trip_failed",
+     row_unknown),
+    ("O38", "KeyError in host.cast.roster_input: host_cast, where named", row_o38),
+    ("O38", "TypeError in a core/ helper while scoring: host_score", row_core_helper),
+    ("O38", "raised where no frame maps: unknown, internal_error", row_no_stage),
+    ("N8", "a key fragment in a provider's 401: nowhere in the run folder", row_key),
 ]
 
 

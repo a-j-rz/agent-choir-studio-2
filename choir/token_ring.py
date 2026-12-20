@@ -302,7 +302,7 @@ async def token_ring(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
             view = ring.seat_view(fid, r, seat)
             turn = partial(ring_figure_turn, choir_input=choir_input, condition=condition,
                            model=model, view=view, arm=arm)
-            lane = await _lane(trace, fid, turn)
+            lane = await _lane(trace, fid, turn, round=r)  # every lane event carries r
             wall_s = time.monotonic() - started  # to this turn's end: the last, when the round ends
             if ring.take(r, seat, fid, lane, entries):
                 ring.round_complete(r, order, entries, ring.stop_record(r, True), wall_s,

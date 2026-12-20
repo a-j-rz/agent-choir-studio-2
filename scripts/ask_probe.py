@@ -65,7 +65,7 @@ QUESTION = "Should I take the job?"
 NAMES = load_names()
 POSITION = "zebra-quartz-position"
 VIEW = "zebra-quartz-view: I think they should take it."
-SECRET = "sk-zebra-quartz-error-token"
+SECRET = "zebra-quartz-error-token"
 ACCEPT = {"accept": True}
 
 

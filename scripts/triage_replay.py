@@ -131,6 +131,10 @@ async def one_call(question: dict, arm: str, sample: int, prompts: dict[str, str
             events.append(event)
     except Exception as error:  # noqa: BLE001 — it is in the trace as run_failed; here, by its class
         row["error"] = type(error).__name__
+    if not events:  # the run never began, so it has no trace (P11-A): a failed row, the error named
+        row.update(run_id=None, prompt_sha256=None, calls=0, retries=0, cost_usd=0.0,
+                   error=row["error"] or "no events")
+        return row
     trips = [e.payload for e in events if e.type == "round_trip"]
     bound = [e.payload["prompt_sha256"] for e in events if e.type == "host_bound"]
     row.update(run_id=events[0].run_id, prompt_sha256=bound[0] if bound else None, calls=len(trips),

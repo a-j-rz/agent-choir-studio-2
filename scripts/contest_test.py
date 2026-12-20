@@ -461,7 +461,8 @@ async def one(job: Job, plant: dict[str, str] | None, model, root: Path) -> tupl
         ring, view = rebuild_unit(unit, plant)
         lane = await _lane(trace, unit.listener, partial(
             ring_figure_turn, choir_input=saved.choir_input, condition=saved.condition, model=model,
-            view=view, arm=saved.arm, ring_prompt=trial.ring_prompt, config=trial.config))
+            view=view, arm=saved.arm, ring_prompt=trial.ring_prompt, config=trial.config),
+            round=unit.round)  # P11-A: every lane event carries the unit's round, as a ring's do
         row.update(seconds=lane["latency_s"], failure=lane.get("failure_class"))
         if lane["outcome"] == "contributed":
             ring.trace, entries = trace, []  # its notices are this run's

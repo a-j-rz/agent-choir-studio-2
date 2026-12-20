@@ -152,10 +152,15 @@ def find_problems(say) -> list[str] | None:
         cast_text_format([f.figure_id for f in roster])  # and the schema it must answer in
         # and the corpus search it makes first (Phase 9 step 4), on the real corpora
         found = cast_search_all(CHECK_QUERY, [f.figure_id for f in roster if f.corpus == "built"])
-        short = [fid for fid, r in found.items()
-                 if len(r["passages"]) != SEARCH_PASSAGES or not all(p["preview"] for p in r["passages"])]
-        if short:
-            problems.append(f"cast corpus search: too few passages for {short}")
+        for fid, r in found.items():  # O40: each figure named, with what is wrong
+            n = len(r["passages"])
+            if n != SEARCH_PASSAGES:
+                problems.append(f"cast corpus search: {fid}: {n} passages found, "
+                                f"{SEARCH_PASSAGES} expected")
+            blank = sum(1 for p in r["passages"] if not p["preview"])
+            if blank:
+                problems.append(f"cast corpus search: {fid}: {blank} of {n} passages have an "
+                                "empty preview")
     except Exception as error:  # noqa: BLE001
         problems.append(f"cast input: {type(error).__name__}: {error}")
     return problems

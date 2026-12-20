@@ -11,6 +11,11 @@ the second concept (repeat_of).
 
 After each handler call the probe emits the same tool_result event core.llm.call_model would,
 so the trace shows what the figure received.
+
+--offline ends with one closing line (P11-A): the composed inputs rendered, Turn C's requests and
+each outcome (answered / refused / failed, and repeat_of), and the live calls made (0). It exits 1
+when Turn C's outcomes are not the three named above: #1 failed, its figure's name flagged and
+redacted; #2 failed; #3 failed, repeat_of 2.
 """
 
 import asyncio
@@ -45,6 +50,8 @@ TURN_C = [
     ("smartphone", "Again: what is this 'smartphone' the traveller spoke of?"),
 ]
 RENDER = [("A3", TURN_A[2]), ("B1", TURN_B[0]), ("B2", TURN_B[1]), ("C1", TURN_C[0])]
+# Turn C as the docstring names it: (number, outcome, name flagged and redacted, repeat_of)
+TURN_C_WANT = [(1, "failed", True, None), (2, "failed", False, None), (3, "failed", False, 2)]
 
 
 class ProbeStopped(Exception):
@@ -153,22 +160,59 @@ def report(run_dir):
     return "\n".join(out)
 
 
-def render_composed():
-    """The composed inputs for chosen requests, straight from choir.oracle.prepare(). No calls."""
+def render_composed() -> int:
+    """The composed inputs for chosen requests, straight from choir.oracle.prepare(). No calls.
+    Returns how many were rendered."""
     ctx = oracle.load_context(FIGURE)
+    rendered = 0
     for label, (concept, where) in RENDER:
         prep = oracle.prepare(concept, where, ctx)
         print(f"\n=== {label}  {concept!r}  lookup {prep['lookup']['kind']} · identity "
               f"{prep['identity_terms_in_request']} · redacted {prep['redacted']}")
         print(prep["composed"]["instructions"].rstrip())
         print(f"[input] {json.dumps(prep['composed']['input'], ensure_ascii=False)}")
+        rendered += 1
+    return rendered
+
+
+def closing(run_dir, rendered: int) -> tuple[str, bool]:
+    """--offline's last line, and whether Turn C's outcomes are the three the docstring names."""
+    events = [json.loads(x) for x in (run_dir / "events.jsonl").read_text().splitlines()]
+    turn_c, seen, outcome = False, [], {}
+    for e in events:
+        p = e["payload"]
+        if e["type"] == "probe_turn":
+            turn_c = p["turn"] == "C"
+        elif not turn_c:
+            continue
+        elif e["type"] == "oracle_request":
+            seen.append((p["number"], bool(p["identity_terms_in_request"]) and p["redacted"],
+                         p["repeat_of"]))
+        elif e["type"] == "oracle_request_refused":
+            seen.append((p["number"], False, None))
+            outcome[p["number"]] = "refused"
+        elif e["type"] == "oracle_bridge":
+            outcome[p["number"]] = "answered"
+        elif e["type"] == "oracle_failed":
+            outcome[p["number"]] = "failed"
+    got = [(n, outcome.get(n, "no outcome"), flagged, repeat) for n, flagged, repeat in seen]
+    calls = sum(1 for e in events if e["type"] == "round_trip")
+    told = [f"#{n} {o}" + (" (name flagged, redacted)" if flagged else "")
+            + (f" (repeat_of {r})" if r else "") for n, o, flagged, r in got]
+    count = {k: sum(o == k for _, o, _, _ in got) for k in ("answered", "refused", "failed")}
+    ok = got == TURN_C_WANT
+    said = (f"{rendered} composed inputs rendered · Turn C: {len(got)} requests: {', '.join(told)} · "
+            + " · ".join(f"{v} {k}" for k, v in count.items())
+            + f" · {sum(1 for *_, r in got if r)} repeat_of · {calls} live calls · "
+            + ("as the docstring names" if ok else "NOT the three outcomes the docstring names"))
+    return said, ok
 
 
 async def main(offline=False):
-    events = []
+    events, rendered = [], 0
     if offline:
         print("######## COMPOSED INPUTS (rendered from code; no Oracle call)")
-        render_composed()
+        rendered = render_composed()
         print("\n######## TURN C, traced (call_model patched; no live call)")
     try:
         async for event in relay(partial(body, offline=offline), "oracle probe (3b)"
@@ -182,7 +226,11 @@ async def main(offline=False):
     run_dir = run_folder(events[-1].run_id)
     print(f"\ntrace: {events[-1].run_id}" if offline else f"\ntrace: traces/{events[-1].run_id}")
     print(report(run_dir))
-    return 0 if events[-1].type == "run_complete" else 1
+    if not offline:
+        return 0 if events[-1].type == "run_complete" else 1
+    last, turn_c_ok = closing(run_dir, rendered)
+    print(f"\n{last}")
+    return 0 if events[-1].type == "run_complete" and turn_c_ok else 1
 
 
 if __name__ == "__main__":

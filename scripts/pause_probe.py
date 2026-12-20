@@ -421,9 +421,10 @@ async def offline() -> int:
                  f"{len(REGISTRY)} checks" if label.startswith("9 ") else "-"))
         for miss in misses:
             print(f"      {miss}")
-    ok = all(not m for _, _, m in rows)
-    print(f"\n{len(rows)} cases · all checks {'passed' if ok else 'FAILED'}")
-    return 0 if ok else 1
+    failed = [" ".join(label.split()) for label, _, m in rows if m]  # P11-A: say how many, and which
+    print(f"\n{len(rows)} cases · " + (f"{len(failed)} of {len(rows)} failed: {'; '.join(failed)}"
+                                      if failed else "all checks passed"))
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

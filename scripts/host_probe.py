@@ -28,6 +28,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import traceback
 
 import host.cast as host_cast
 import host.run as host_run_module
@@ -60,7 +61,8 @@ def line(event: Event) -> str:
 
 
 async def run_one(question: str, body=host_run, quiet=False) -> tuple[list[Event], str | None]:
-    """One traced Host run. Returns its events and the error, if the run failed."""
+    """One traced Host run. Returns its events and the error, if the run failed. What it catches is
+    printed with its traceback, quiet or not (N8 (4)): nothing is swallowed."""
     events, error = [], None
     note = "host run (4c)" if body is host_run else "host triage only (4c)"
     try:
@@ -70,6 +72,7 @@ async def run_one(question: str, body=host_run, quiet=False) -> tuple[list[Event
             events.append(event)
     except Exception as exc:
         error = repr(exc)
+        print("".join(traceback.format_exception(exc)), end="", flush=True)
     return events, error
 
 
@@ -615,9 +618,12 @@ def check_prompt(module, label, error_type, term="topology") -> bool:
 
 async def offline() -> int:
     print("######## PROMPT-LOAD CHECKS")
-    ok = check_prompt(host_triage, "tripwire", host_triage.HostGuardTripped)
-    ok = check_prompt(host_score, "forbidden-term", host_score.HostScoreInvalid) and ok
-    ok = check_prompt(host_cast, "forbidden-term", host_cast.HostCastInvalid, term="score") and ok
+    checks = [  # (name, passed): every check the closing line counts
+        ("prompt-load triage", check_prompt(host_triage, "tripwire", host_triage.HostGuardTripped)),
+        ("prompt-load score", check_prompt(host_score, "forbidden-term",
+                                           host_score.HostScoreInvalid)),
+        ("prompt-load cast", check_prompt(host_cast, "forbidden-term", host_cast.HostCastInvalid,
+                                          term="score"))]
     rows = []
     for group, cases in (("4a", CASES_4A), ("4b", CASES_4B), ("4c", CASES_4C), ("5b", CASES_5B),
                          ("9s", CASES_9S)):
@@ -644,6 +650,10 @@ async def offline() -> int:
                 finally:
                     host_triage.call_model, host_score.call_model, host_cast.call_model = real
                     host_run_module.research, host_run_module.research_backends = real_research
+                if not events:  # the run never began (N8 (4)): a FAIL row naming the error
+                    rows.append((group, c["name"], "-", "-", None, None, len(calls["score"]),
+                                 len(calls["cast"]), [f"the run has no events: {error}"]))
+                    continue
                 run_id = events[-1].run_id
                 summary = json.loads((run_folder(run_id) / "summary.json").read_text())
                 misses = check_case(c, events, summary, calls, run_folder(run_id))
@@ -655,18 +665,20 @@ async def offline() -> int:
             ann = summary["annotations"]
             rows.append((group, c["name"], run_id, summary["status"], ann.get("host_outcome"),
                          ann.get("topology"), len(calls["score"]), len(calls["cast"]), misses))
-            ok = ok and not misses
     print("\n######## OFFLINE RUNS (0 live calls)")
     for group, name, run_id, status, outcome, topology, n2, n3, misses in rows:
         print(f"{'PASS' if not misses else 'FAIL'}  {group}  {name:<48} {run_id}  "
               f"{status:<8} {outcome or '-':<22} {topology or '-':<13} call2×{n2} call3×{n3}"
               + (f"  {misses}" if misses else ""))
-    manifest_ok = check_built_manifests()
-    ok = check_progress() and ok and manifest_ok
-    ok = await check_triage_replay() and ok
-    print(f"\n{len(rows)} runs + built-manifest, progress and triage-replay checks · all checks "
-          f"{'passed' if ok else 'FAILED'}")
-    return 0 if ok else 1
+    checks += [(f"[{group}] {name}", not misses) for group, name, *_, misses in rows]
+    checks.append(("built-manifest", check_built_manifests()))
+    checks.append(("progress", check_progress()))
+    checks.append(("triage-replay", await check_triage_replay()))
+    failed = [name for name, passed in checks if not passed]
+    print(f"\n{len(rows)} runs + built-manifest, progress and triage-replay checks · "
+          + (f"{len(failed)} of {len(checks)} failed: {'; '.join(failed)}" if failed
+             else "all checks passed"))
+    return 1 if failed else 0
 
 
 def closing_line(label: str, what: str, misses: list[str]) -> bool:

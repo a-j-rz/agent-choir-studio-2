@@ -238,9 +238,10 @@ async def offline() -> int:
         loc = where if isinstance(where, str) else (where.name if where else "-")
         print(f"{'PASS' if not misses else 'FAIL'}  {label:<60} {loc}"
               + (f"\n      {misses}" if misses else ""))
-    ok = all(not m for _, _, m in rows)
-    print(f"\n{len(rows)} cases · all checks {'passed' if ok else 'FAILED'} · 0 model calls")
-    return 0 if ok else 1
+    failed = [" ".join(label.split()) for label, _, m in rows if m]  # P11-A: say how many, and which
+    print(f"\n{len(rows)} cases · " + (f"{len(failed)} of {len(rows)} failed: {'; '.join(failed)}"
+                                      if failed else "all checks passed") + " · 0 model calls")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

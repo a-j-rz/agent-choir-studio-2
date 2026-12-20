@@ -108,13 +108,13 @@ def distance_phrase(distance: int) -> str:
     return f"{distance} step{'' if distance == 1 else 's'} beyond what they know"
 
 
-def _contains(small, big):
-    n = len(small)
-    return any(big[i:i + n] == small for i in range(len(big) - n + 1))
-
-
 def lookup(concept, compiled, senses):
     """Where the concept sits on the figure's Horizon. Deterministic; no model.
+
+    A breach term first (find_breaches); else a term the figure has ("his"): an available entry
+    whose stems occur in the concept, matched by the same rule as breaches (horizon.occurrences,
+    O18), so a spelled entry needs the word as written to be one of its spellings (P11-A: "values"
+    is not the spelled "value"); else unmapped.
 
     senses: sense_id -> Sense, from the lineage files (for labels and summaries).
     """
@@ -141,8 +141,7 @@ def lookup(concept, compiled, senses):
                 "asker_sense": sense_view(asker["sense_id"] if asker else None),
                 "target_sense": sense_view(target), "bridge_distance": distance, "hits": hits}
 
-    stems = list(horizon.term_stems(concept))
-    his = [e for e in compiled["available_stems"] if stems and _contains(e["stems"], stems)]
+    his = [entry for _, _, entry in horizon.occurrences(concept, compiled["available_stems"])]
     if his:
         entry = sorted(his, key=lambda e: (-len(e["stems"]), e["stems"]))[0]
         lineage_id = entry["lineages"][0]

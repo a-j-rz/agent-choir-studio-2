@@ -61,6 +61,11 @@ The Host scores token-ring (governing total 5) unless a case runs hub-and-spoke.
 10d: a grounded turn may say what its texts do not settle
    25  a figure's real message (d5ec, round 2) in rounds 1 and 2: stored as written, the flag, one
        notice, the vote `other`; the ring goes on with four figures
+
+P11-A: a later round's lane events carry their round (N8 (1))
+   26  in two rings, every event carrying a figure has round null in round 1 and its turn's round
+       in rounds 2 on, up to ring_complete: one with an Oracle request that fails in round 2
+       (oracle_failed), one whose budget is spent inside a round 2 lane (budget_exhausted)
 """
 
 import argparse
@@ -458,8 +463,9 @@ async def case_10():
     reqs = [(e.round, e.payload["number"], e.payload["concept"], e.payload["repeat_of"])
             for e in of(events, "oracle_request", B)]
     # Round 1 (choir_probe's turn) asks "smartphone" as #1: rounds 2 and 3 continue at #2, #3.
-    check(reqs == [(None, 1, "smartphone", None), (None, 2, "telegraph", None),
-                   (None, 3, "telegraph", 2)], f"requests {reqs}", misses)
+    # P11-A (N8 (1)): a later round's lane events carry their round; round 1's stays null.
+    check(reqs == [(None, 1, "smartphone", None), (2, 2, "telegraph", None),
+                   (3, 3, "telegraph", 2)], f"requests {reqs}", misses)
     tv = of(events, "turn_view", B, 3)
     check(tv and tv[0].payload["oracle_requests_carried"] == [1, 2],
           f"carried {tv[0].payload['oracle_requests_carried'] if tv else None}", misses)
@@ -982,6 +988,64 @@ async def case_25():
     return run_dir, misses
 
 
+def rounds_stamped(events):
+    """Each figure event up to ring_complete whose round is not what it should be: null before the
+    first round_complete (round 1), else 1 + the round_complete events seen."""
+    wrong, done = [], 0
+    for e in events:
+        if e.type == "ring_complete":
+            break
+        if e.type == "round_complete":
+            done += 1
+        elif e.figure is not None:
+            want = None if done == 0 else done + 1
+            if e.round != want:
+                wrong.append((e.seq, e.type, e.figure, e.round, want))
+    return wrong
+
+
+async def case_26():
+    import openai
+    misses = []
+    real = CLIENT.responses.with_raw_response.create
+    held = {}
+
+    async def create(**request):  # the Oracle refuses "telegraph"; C's round 2 spends the cap
+        if request["text"]["format"]["name"] == "oracle_answer" and \
+                "telegraph" in request["input"][0]["content"]:
+            raise openai.BadRequestError("probe 400", response=probe.httpx2.Response(
+                400, request=probe.REQUEST), body=None)
+        raw = await real(**request)
+        last = SCRIPT.log[-1]
+        if (last["fmt"], last["fid"], last["round"], last["trip"]) == ("ring_turn", C, 2, 1) \
+                and "trace" in held:
+            held["trace"].add_spend(held["trace"].run_cap_usd)
+        return raw
+    CLIENT.responses.with_raw_response.create = create
+    try:
+        SCRIPT.reset({(2, B): [[ask("telegraph")], [probe.message(turn(B, 2))]]})
+        failed = await probe.run_case(probe.Scenario(scores=RING_SCORES))
+        SCRIPT.reset({(2, C): [[probe.call("search_my_corpus", 1, query="mind and judgement")],
+                               [probe.message(turn(C, 2))]]})
+        spent = await probe.run_case(probe.Scenario(scores=RING_SCORES),
+                                     configure=lambda trace: held.update(trace=trace))
+    finally:
+        CLIENT.responses.with_raw_response.create = real
+    for name, (events, error, run_dir, summary), kind, fid in (
+            ("oracle", failed, "oracle_failed", B), ("budget", spent, "budget_exhausted", C)):
+        wrong = rounds_stamped(events)
+        check(not wrong, f"{name} run: {len(wrong)} events off their round, e.g. {wrong[:3]}",
+              misses)
+        seen = [(e.figure, e.round) for e in events if e.type == kind]
+        check(seen == [(fid, 2)], f"{name} run: {kind} {seen} (want [({fid!r}, 2)])", misses)
+        later = [e for e in events if e.figure and e.round == 2]
+        check(any(e.type == "round_trip" for e in later),
+              f"{name} run: no round 2 round_trip carries its round", misses)
+    check(spent[3]["status"] == "failed" and failed[3]["status"] == "complete",
+          f"statuses {failed[3]['status']} {spent[3]['status']}", misses)
+    return spent[2], misses
+
+
 CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("2  what a seat sees (and never sees)", case_2),
          ("3  consulted_oracle from the record, not the text", case_3),
@@ -1006,7 +1070,8 @@ CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("22 editor_replay on a ring input", case_22),
          ("23 inconsistent declaration: registered, not failed", case_23),
          ("24 an object neither registered nor noticed raises", case_24),
-         ("25 the d5ec turn, rounds 1 and 2: counted, flagged", case_25)]
+         ("25 the d5ec turn, rounds 1 and 2: counted, flagged", case_25),
+         ("26 a later round's lane events carry their round", case_26)]
 
 
 async def offline() -> int:
@@ -1029,9 +1094,10 @@ async def offline() -> int:
         print(f"{'PASS' if not misses else 'FAIL'}  {label:<54} {shown}")
         for miss in misses:
             print(f"      {miss}")
-    ok = all(not m for _, _, m in rows)
-    print(f"\n{len(rows)} cases · all checks {'passed' if ok else 'FAILED'} · 0 live model calls")
-    return 0 if ok else 1
+    failed = [" ".join(label.split()) for label, _, m in rows if m]  # P11-A: say how many, and which
+    print(f"\n{len(rows)} cases · " + (f"{len(failed)} of {len(rows)} failed: {'; '.join(failed)}"
+                                      if failed else "all checks passed") + " · 0 live model calls")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

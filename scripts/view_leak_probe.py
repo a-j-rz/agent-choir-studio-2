@@ -111,9 +111,10 @@ def offline() -> int:
         print(f"{'PASS' if ok else 'FAIL'}  {label}")
         if not ok:
             print(f"      {detail}")
-    ok = all(c for _, c, _ in rows)
-    print(f"\n{len(rows)} cases · all checks {'passed' if ok else 'FAILED'} · 0 model calls")
-    return 0 if ok else 1
+    failed = [" ".join(label.split()) for label, c, _ in rows if not c]  # P11-A: say how many, and which
+    print(f"\n{len(rows)} cases · " + (f"{len(failed)} of {len(rows)} failed: {'; '.join(failed)}"
+                                      if failed else "all checks passed") + " · 0 model calls")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
