@@ -38,7 +38,8 @@ usage; #13/14 the Oracle fails; #15/16 the Host; #17 the Researcher; #19/20 the 
 --run-cap and --role-timeout flags; our own crash after the lanes (until P11-A the unknown path).
 P11-A: O38, our own crash names itself (internal_error, stage from the traceback, where): a KeyError
 in host.cast.roster_input, a TypeError in a core/ helper while the Host scores, one where no frame
-maps; N8 (2), a key fragment in a provider's 401 reaches no file of the run.
+maps; N8 (2), a key fragment in a provider's 401 reaches no file of the run. P11-A_07 (R10): a
+replay of a full run is class replay_refused at stage preflight, its stance reason replay_refused.
 
 10d: waiting out a busy server (K9, amended), and where probes write
     17 503 three times, then an answer: complete; retries 1, 2 and 3 of 3, after 5, 15 and 40 s; four
@@ -181,7 +182,7 @@ def of(events, kind, role=None):
 
 def expect_failure(summary, misses, stage, cls, role=None):
     f = failure(summary)
-    check(summary["status"] == "failed" and summary["schema_version"] == "15",
+    check(summary["status"] == "failed" and summary["schema_version"] == "16",
           f"status {summary['status']} schema {summary['schema_version']}", misses)
     check(f.get("stage") == stage and f.get("class") == cls
           and (role is None or f.get("role") == role) and f.get("error"),
@@ -194,7 +195,7 @@ def expect_failure(summary, misses, stage, cls, role=None):
 async def case_1():
     misses = []
     _, error, run_dir, summary = await run(probe.Scenario())
-    check(summary["status"] == "complete" and summary["schema_version"] == "15"
+    check(summary["status"] == "complete" and summary["schema_version"] == "16"
           and "failure" not in notes(summary) and "degraded_classes" not in notes(summary),
           f"status {summary['status']} {error} annotations {sorted(notes(summary))}", misses)
     return run_dir, misses
@@ -1415,6 +1416,38 @@ async def row_no_stage():
     return run_dir, misses
 
 
+# — R10 (P11-A_07): a refused replay says it was refused
+
+async def row_replay_refused():
+    """A replay of a full run (the Host and the Choir, not host-only): ReplayRefused before any
+    model call. failed; class replay_refused, stage preflight, role system, where and figure null;
+    the stance annotation's reason replay_refused, not applied; 0 round trips, no request sent."""
+    misses = []
+    src = await mrun(probe.Scenario())
+    check(src[3]["status"] == "complete", f"source {src[3]['status']} {src[1]}", misses)
+    CLIENT.sent = []
+    events, error, run_dir, summary = await rrp.run_body(
+        lambda trace: deliberation.replay_run(trace, src[2].name, stance="adversarial"),
+        "failure_probe: replay refused")
+    f = failure(summary)
+    check((summary["status"], summary["schema_version"], f.get("class"), f.get("stage"),
+           f.get("role"), f.get("figure"), f.get("figures"), f.get("where"))
+          == ("failed", "16", "replay_refused", "preflight", "system", None, None, None),
+          f"{summary['status']} schema {summary['schema_version']} {f}", misses)
+    check("ReplayRefused" in (f.get("error") or "") and "not a host-only run" in f["error"],
+          f"error {f.get('error')!r}", misses)
+    stance = notes(summary).get("stance")
+    check(stance == {"chosen": "adversarial", "applied": False, "reason": "replay_refused",
+                     "appendix_sha256": figure_turn.stance_appendix_sha256("adversarial")},
+          f"stance {stance}", misses)
+    trips = of(events, "round_trip")
+    check(not trips and not CLIENT.sent, f"{len(trips)} round trips, sent {CLIENT.sent}", misses)
+    reasons = [e.payload["reason"] for e in of(events, "detective_skipped")]
+    check(reasons == ["the run failed before a valid Editor output (ReplayRefused)"],
+          f"detective_skipped {reasons}", misses)
+    return run_dir, misses
+
+
 async def _quiet_relay(agen):
     """Every event of a run that fails; its exception is the run's, already in the trace."""
     try:
@@ -1567,6 +1600,7 @@ ROWS = [
     ("O38", "TypeError in a core/ helper while scoring: host_score", row_core_helper),
     ("O38", "raised where no frame maps: unknown, internal_error", row_no_stage),
     ("N8", "a key fragment in a provider's 401: nowhere in the run folder", row_key),
+    ("R10", "a replay of a full run: replay_refused, preflight", row_replay_refused),
 ]
 
 

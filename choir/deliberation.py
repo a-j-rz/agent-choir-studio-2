@@ -28,8 +28,9 @@ The stance (P11-A_02): collegiate (the default) or adversarial, validated as the
 goes down to the ring turns of rounds 2 on alone (figure_turn.ring_appendix), never to round 1,
 hub-and-spoke, the Oracle, the Editor, the Detective or the Host. The `stance` annotation, set once
 however the run ends, says what became of it: {chosen, applied, reason, appendix_sha256}; applied
-only in a token-ring that reached round 2, else a reason: ended_at_host, hub_and_spoke or
-ended_in_round_1.
+only in a token-ring that reached round 2, else a reason: ended_at_host, hub_and_spoke,
+ended_in_round_1, or (a replay whose source is not a completed host-only run that proceeded: a
+ReplayRefused, failure class replay_refused; R10) replay_refused.
 
 The dossier arm (P9-D_12, P9-D_14). `arm` reaches every figure turn: D0 no dossier; D1 each
 figure's dossier (the A/B's arms, kept for its replays); `adopted`, the default (Decisions O80),
@@ -162,6 +163,9 @@ async def replay_run(trace: RunTrace, source_run_id: str, arm: Arm = "D0",
     try:
         return await _audited(trace, lambda: _replay(trace, source_run_id, arm, condition, detail,
                                                      run))
+    except ReplayRefused:  # R10 (P11-A_07): refused, not ended at a Host that never ran here
+        run.reached = "replay_refused"
+        raise
     finally:
         trace.annotate("stance", run.record())
 

@@ -1,0 +1,796 @@
+"""The trace-comparison tool (Phase 11; Build Plan, Phase 11): a reader of finished run folders that
+never feeds back into a run.
+
+    python -m scripts.compare_traces [RUN_ID ...] [--set FILE] [--all] [--json OUT] [--md OUT]
+
+RUN_IDs are folders in traces/. --set reads a JSON file and takes every run id in it, at any depth
+(the set's file, `_tmp/p11a-set-runs.json`, maps question numbers to run ids or null). --all takes every
+finished live run in traces/ (live as scripts.run_report means it: every completed round trip's raw
+body is the API's own envelope). The three may be combined. A folder is read only when its events
+hold `run_complete` or `run_failed`, every line of them parses, and summary.json is written: anything
+else may be in flight, and is skipped and named. Without --json or --md the Markdown is printed.
+
+The output is one JSON document and one Markdown report, with the same six measures, each its own
+section and never summed into another (Decisions L12):
+
+    1  host_drift             runs of one question: outcome, decomposition, archetypes, the five
+                              dimension scores (the governing unit's), governing total, topology
+    2  cast_stability         runs of one question: how often each figure is cast, Jaccard between
+                              casts, topology agreement; and roster_position (Decisions R7): cast
+                              frequency against the position each run's roster offered the figure at
+    3  retrieval              per question and figure: passages opened across runs, their overlap,
+                              and passages cited against opened
+    4  leakage                the Detective's hard and soft findings, second-hand chains and the
+                              reconciliation's unbridged hits: per turn, per figure, per round; the
+                              terms behind the hard findings
+    5  deliberation           per token-ring run and round: registered questions and challenges,
+                              declared changes, concessions
+    6  groundedness           the ledger's classes and Groundedness as the scorecard computes them
+
+The rules it keeps:
+
+- **One question** is the Host's canonical question, exact. A run the Host ended has none: it is
+  keyed by the question as asked, marked so, and never joins a canonical group.
+- **Stance** (Decisions R6) is a key of every row of 4, 5 and 6; nothing is pooled across stances. A run
+  recorded before the stance existed (summary schema below 15, so no `stance` annotation) is "before
+  stance", never "collegiate". A later run without one (a host-only run: no Choir) is "no stance
+  recorded", apart from both.
+- **Replays** (`host_replayed`) re-emit another run's Host decision. They are not Host samples: 1, 2
+  and R7 leave them out and count them; 3 to 6, which the Choir makes afresh, read them.
+- **Every number carries its n.** A rate, a median or any figure derived across items is given only
+  where n is at least 3; below that the values themselves are given, with "n < 3: no rate".
+- **Concession** has no field of its own: it is a ring turn that declares a position change
+  (changed_position or refined_position) with a change reason of kind another_figures_argument.
+  Questions and challenges are the registry's: those code registered, not every one a turn declared.
+
+It imports only the standard library, calls no model, and writes nothing but the --json and --md
+files, which it refuses to put inside traces/. No run reads it (scripts.compare_traces_probe checks
+both by import scan).
+"""
+
+import argparse
+from collections import Counter, defaultdict
+from itertools import combinations
+import json
+from pathlib import Path
+import re
+from statistics import median
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parent.parent
+TRACES = ROOT / "traces"
+VERSION = 1
+
+MIN_N = 3  # below this, no rate and no derived figure: the values themselves
+NO_RATE = "n < 3: no rate"
+BEFORE_STANCE = "before stance"  # a run recorded before Decisions R6: never "collegiate"
+NO_STANCE = "no stance recorded"  # summary schema 15 on, no annotation: a host-only run
+STANCE_SCHEMA = 15  # core.trace's summary schema that added the `stance` annotation (P11-A_02)
+AS_ASKED = "as asked"  # a run with no canonical question is keyed by what was asked
+CANONICAL = "canonical"
+# Copied, not imported (the tool imports nothing from the runtime); the probe checks each against
+# its source: host.records.DIMENSIONS, choir.ring_turn.MOVEMENT, choir.scorecard.CLAIM_CLASSES.
+DIMENSIONS = ("value_conflict", "interpretive_ambiguity", "cross_domain_interaction",
+              "challenge_value", "consequence_stakes")
+MOVEMENT = ("changed_position", "refined_position")
+CONCEDED = "another_figures_argument"
+CLAIM_CLASSES = ("traced", "declared", "unsupported", "pack_only", "untraced", "inconsistent")
+BESIDE = ("synthesis", "debate")  # ledger version 3 on: counted beside Groundedness, never in it
+ENDED = ("run_complete", "run_failed")
+RUN_ID = re.compile(r"^\d{8}T\d{6}Z-[0-9a-f]+$")
+
+
+# ---------------------------------------------------------------- n, rates and spreads
+
+def rate(k: int, n: int) -> dict:
+    """k of n, with the rate only where n ≥ MIN_N."""
+    out = {"k": k, "n": n, "rate": round(k / n, 6) if n >= MIN_N else None}
+    if n < MIN_N:
+        out["note"] = NO_RATE
+    return out
+
+
+def spread(values: list[float]) -> dict:
+    """Numbers: the values themselves below MIN_N, else min, median and max."""
+    values = sorted(values)
+    if len(values) < MIN_N:
+        return {"n": len(values), "values": [round(v, 6) for v in values], "note": NO_RATE}
+    return {"n": len(values), "min": round(values[0], 6), "median": round(median(values), 6),
+            "max": round(values[-1], 6)}
+
+
+def counts(values: list) -> dict:
+    """A distribution of the values present (None is absent): n, each value's count, distinct."""
+    present = [v for v in values if v is not None]
+    return {"n": len(present), "counts": dict(sorted(Counter(map(str, present)).items())),
+            "distinct": len(set(map(str, present)))}
+
+
+def jaccard(a: set, b: set) -> float:
+    return len(a & b) / len(a | b) if a | b else 1.0
+
+
+def pairwise(sets: list[set]) -> dict:
+    """Jaccard between every pair: its spread over the pairs."""
+    return spread([jaccard(a, b) for a, b in combinations(sets, 2)])
+
+
+# ---------------------------------------------------------------- reading one run
+
+def load_events(run_dir: Path) -> list[dict] | None:
+    """Every event, or None when a line does not parse (a write in progress)."""
+    try:
+        with (run_dir / "events.jsonl").open(encoding="utf-8") as f:
+            return [json.loads(line) for line in f if line.strip()]
+    except (OSError, ValueError):
+        return None
+
+
+def finished(run_dir: Path) -> tuple[list[dict] | None, str]:
+    """(events, why) — events only for a folder that can be read: run_complete or run_failed in its
+    events, every line parsed, and summary.json written. Why not otherwise: no events; aborted; ended
+    without either (summary.json written, as early runs ending figure_cancelled did); or in flight."""
+    if not (run_dir / "events.jsonl").is_file():
+        return None, "missing"
+    events = load_events(run_dir)
+    if events is None:
+        return None, "in flight (a line does not parse)"
+    if not events:
+        return None, "no events"
+    kinds = {e.get("type") for e in events}
+    summary = (run_dir / "summary.json").is_file()
+    if not kinds & set(ENDED):
+        if "run_aborted" in kinds:
+            return None, "aborted"
+        return None, ("ended without run_complete or run_failed" if summary
+                      else "in flight (no run_complete or run_failed)")
+    if not summary:
+        return None, "in flight (no summary.json)"
+    return events, "finished"
+
+
+def live(run_dir: Path, events: list[dict]) -> bool:
+    """scripts.run_report.liveness, read-only: at least one round trip, and every round trip's raw
+    body the Responses API's envelope (object "response", an id the server issued)."""
+    seen = 0
+    for e in events:
+        if e.get("type") != "round_trip":
+            continue
+        try:
+            raw = json.loads((run_dir / "raw" / e["payload"]["raw_file"]).read_text(encoding="utf-8"))
+        except (OSError, KeyError, ValueError):
+            return False
+        body = raw.get("response")
+        if not (isinstance(body, dict) and body.get("object") == "response"
+                and str(body.get("id", "")).startswith("resp_")):
+            return False
+        seen += 1
+    return seen > 0
+
+
+def _first(events, kind) -> dict | None:
+    return next((e["payload"] for e in events if e.get("type") == kind), None)
+
+
+def _json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _host(events) -> dict | None:
+    """The Host's decision as the run recorded it; None when the Host left no triage."""
+    record = _first(events, "host_decision_record") or {}
+    triage = record.get("triage") or (_first(events, "host_triage") or {}).get("triage")
+    if not triage:
+        return None
+    classification = record.get("classification") or (
+        _first(events, "host_classification") or {}).get("classification") or {}
+    scoring = record.get("scoring") or _first(events, "host_scoring") or {}
+    unit_index = scoring.get("governing_unit")
+    units = classification.get("units") or []
+    unit = units[unit_index] if isinstance(unit_index, int) and unit_index < len(units) else {}
+    canonical = triage.get("canonical_question") or (
+        _first(events, "choir_input") or {}).get("canonical_question")
+    asked = record.get("original_question")
+    return {
+        "question": canonical if canonical else asked,
+        "question_kind": CANONICAL if canonical else AS_ASKED if asked else None,
+        "outcome": triage.get("outcome"),
+        "decomposition": classification.get("decomposition"),
+        "primary_archetype": classification.get("primary_archetype"),
+        "secondary_archetypes": (" + ".join(sorted(classification["secondary_archetypes"])) or "(none)"
+                                 if classification.get("secondary_archetypes") is not None else None),
+        "dimensions": {d: (unit.get(d) or {}).get("score") for d in DIMENSIONS},
+        "governing_total": scoring.get("governing_total"),
+        "topology": scoring.get("topology"),
+    }
+
+
+def _cast(events) -> dict:
+    """The Host's first four (whom it chose, R7's subject), what was asked, and the roster as its
+    cast call was offered it, in order."""
+    record = _first(events, "host_decision_record") or {}
+    cast = record.get("cast") or (_first(events, "host_cast") or {}).get("cast") or {}
+    bound = _first(events, "host_cast_bound") or {}
+    return {"selected": list((cast.get("output") or {}).get("selected") or []),
+            "asked": record.get("cast_asked"),
+            "offered": list(bound.get("figure_id_enum") or [])}
+
+
+def _retrieval(events) -> dict[str, dict]:
+    """Per figure: the passages it opened and those it cited, over every turn of the run."""
+    out: dict[str, dict] = defaultdict(lambda: {"opened": set(), "cited": set()})
+    for e in events:
+        if e.get("type") == "passage_opened" and e.get("figure"):
+            out[e["figure"]]["opened"].add(e["payload"]["passage_id"])
+        elif e.get("type") == "citation_check" and e.get("figure"):
+            out[e["figure"]]["cited"].update(e["payload"].get("cited") or [])
+    return dict(out)
+
+
+def _leakage(events, detective) -> dict:
+    """Each turn that spoke: (figure, round) → hard (count and terms), soft, chains (each counted at
+    the turn where it is found), unbridged (the reconciliation event's). None where not assessed."""
+    turns: dict[tuple[str, int], dict] = {}
+
+    def turn(fid, rnd):
+        return turns.setdefault((fid, rnd), {"figure": fid, "round": rnd, "hard": None,
+                                             "hard_terms": [], "soft": None, "chains": None,
+                                             "unbridged": None})
+    for e in events:
+        if e.get("type") == "horizon_reconciliation" and e.get("figure"):
+            t = turn(e["figure"], e.get("round") or 1)
+            t["unbridged"] = (t["unbridged"] or 0) + len(e["payload"].get("unbridged") or [])
+    if detective:
+        mp = detective.get("model_pass") or {}
+        soft_by = (mp.get("soft_findings_by_turn") or {}) if mp.get("status") == "ok" else None
+        for fid, ts in (detective.get("figures") or {}).items():
+            for r in ts:
+                if r.get("status") != "contributed":
+                    continue
+                rnd = r.get("round") or 1
+                t = turn(fid, rnd)
+                hard = r.get("hard") or []
+                t["hard"], t["hard_terms"] = len(hard), [(h["term"], h["surface"]) for h in hard]
+                t["chains"] = sum(1 for c in r.get("chains") or [] if c.get("at") == r.get("key"))
+                t["soft"] = None if soft_by is None else len(soft_by.get(f"{fid}:{rnd}", []))
+    return {"turns": [turns[k] for k in sorted(turns, key=lambda k: (k[1], k[0]))],
+            "detective": detective is not None,
+            "model_pass": (detective or {}).get("model_pass", {}).get("status")
+            if detective else None}
+
+
+def _ring(ring) -> list[dict] | None:
+    """Per round of a token-ring: turns that spoke, registered questions and challenges, declared
+    changes and concessions."""
+    if not ring or ring.get("topology") != "token_ring":
+        return None
+    registry = ring.get("registry") or {}
+    rows = []
+    for rd in ring.get("rounds") or []:
+        r = rd["round"]
+        spoke = [t for t in rd.get("turns") or [] if t.get("outcome") == "contributed"]
+        changes = [t for t in spoke if set((t.get("turn") or {}).get("declarations") or []) & set(MOVEMENT)]
+        conceded = [t for t in changes if any(c.get("kind") == CONCEDED
+                                              for c in t["turn"].get("change_reasons") or [])]
+        rows.append({"round": r, "turns": len(spoke),
+                     "questions": sum(1 for q in registry.get("questions") or [] if q["at"][0] == r),
+                     "challenges": sum(1 for c in registry.get("challenges") or [] if c["at"][0] == r),
+                     "changes": len(changes), "concessions": len(conceded)})
+    return rows
+
+
+def _groundedness(detective) -> dict:
+    """The claims measure as choir.scorecard computes it from the Detective report's model pass:
+    (traced + declared) over the six classes; synthesis and debate beside it."""
+    mp = (detective or {}).get("model_pass") or {}
+    status = mp.get("status") if detective else "no Detective report"
+    out = {"status": status, "ledger_version": None, "classes": None, "beside": None,
+           "grounded": None, "denominator": None, "ratio": None}
+    if status != "ok":
+        return out
+    g = mp.get("groundedness") or {}
+    version = mp.get("ledger_version", 2)
+    classes = {k: g.get(k, 0) for k in CLAIM_CLASSES}
+    total, grounded = sum(classes.values()), classes["traced"] + classes["declared"]
+    out.update(ledger_version=version, classes=classes, grounded=grounded, denominator=total,
+               beside={k: g.get(k, 0) for k in BESIDE} if version >= 3 else None,
+               ratio=round(grounded / total, 6) if total else None)
+    return out
+
+
+def _stance(summary: dict) -> str:
+    """The stance chosen; else "before stance" for a summary older than the annotation, or "no
+    stance recorded" for a newer one without it."""
+    stance = (summary.get("annotations") or {}).get("stance")
+    if isinstance(stance, dict) and stance.get("chosen"):
+        return stance["chosen"]
+    try:
+        schema = int(summary.get("schema_version"))
+    except (TypeError, ValueError):
+        schema = 0
+    return NO_STANCE if schema >= STANCE_SCHEMA else BEFORE_STANCE
+
+
+def read_run(run_dir: Path, events: list[dict]) -> dict:
+    """Everything the six measures read from one finished run."""
+    summary = _json(run_dir / "summary.json") or {}
+    notes = summary.get("annotations") or {}
+    stance = notes.get("stance")
+    detective = _json(run_dir / "detective.json")
+    replayed = _first(events, "host_replayed")
+    host = _host(events)
+    complete = _first(events, "run_complete") or {}
+    return {
+        "run_id": run_dir.name,
+        "status": "complete" if any(e.get("type") == "run_complete" for e in events) else "failed",
+        "stance": _stance(summary),
+        "stance_applied": stance.get("applied") if isinstance(stance, dict) else None,
+        "replay_of": replayed.get("source_run_id") if replayed else None,
+        "host": host,
+        "question": (host or {}).get("question"),
+        "question_kind": (host or {}).get("question_kind"),
+        "topology": notes.get("topology") or complete.get("topology"),
+        "host_prompts": "|".join(str(notes.get(k)) for k in (
+            "host_prompt_sha256", "host_score_prompt_sha256", "host_cast_prompt_sha256")),
+        "cast": _cast(events),
+        "retrieval": _retrieval(events),
+        "leakage": _leakage(events, detective),
+        "ring": _ring(_json(run_dir / "ring.json")),
+        "groundedness": _groundedness(detective),
+    }
+
+
+# ---------------------------------------------------------------- choosing runs
+
+def set_ids(path: Path) -> list[str]:
+    """Every run id in a JSON document, at any depth, in document order."""
+    found = []
+
+    def walk(x):
+        if isinstance(x, str) and RUN_ID.match(x):
+            found.append(x)
+        elif isinstance(x, dict):
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(json.loads(path.read_text(encoding="utf-8")))
+    return found
+
+
+def select(root: Path, run_ids=(), set_file: Path | None = None,
+           all_runs: bool = False) -> tuple[list[dict], dict[str, list[str]]]:
+    """(runs read, {reason: run ids skipped}). Named runs must be finished; --all's must be live
+    too. A run named twice is read once."""
+    named = list(run_ids) + (set_ids(set_file) if set_file else [])
+    wanted = list(dict.fromkeys(named))
+    if all_runs:
+        wanted += sorted(d.name for d in root.iterdir()
+                         if d.is_dir() and (d / "events.jsonl").is_file() and d.name not in wanted)
+    runs, skipped = [], defaultdict(list)
+    for rid in wanted:
+        events, why = finished(root / rid)
+        if events is None:
+            skipped[why].append(rid)
+        elif rid not in named and not live(root / rid, events):
+            skipped["not live"].append(rid)
+        else:
+            runs.append(read_run(root / rid, events))
+    return runs, dict(skipped)
+
+
+# ---------------------------------------------------------------- 1 and 2: the Host's runs
+
+def host_runs(runs) -> list[dict]:
+    """The Host's own samples: runs that recorded a Host decision and are not replays."""
+    return [r for r in runs if r["host"] is not None and r["replay_of"] is None]
+
+
+def by_question(runs) -> list[tuple[tuple, list[dict]]]:
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for r in runs:
+        groups[(r["question_kind"], r["question"])].append(r)
+    return sorted(groups.items(), key=lambda kv: (-len(kv[1]), str(kv[0][1])))
+
+
+def host_drift(runs) -> list[dict]:
+    out = []
+    for (kind, question), rs in by_question(host_runs(runs)):
+        hs = [r["host"] for r in rs]
+        out.append({
+            "question": question, "question_kind": kind, "n": len(rs),
+            "runs": [r["run_id"] for r in rs],
+            "host_prompts": counts([r["host_prompts"] for r in rs]),
+            **{f: counts([h[f] for h in hs]) for f in (
+                "outcome", "decomposition", "primary_archetype", "secondary_archetypes",
+                "governing_total", "topology")},
+            "dimensions": {d: counts([h["dimensions"][d] for h in hs]) for d in DIMENSIONS},
+        })
+    return out
+
+
+def cast_stability(runs) -> list[dict]:
+    out = []
+    for (kind, question), rs in by_question([r for r in host_runs(runs) if r["cast"]["selected"]]):
+        n = len(rs)
+        cast_in = Counter(f for r in rs for f in r["cast"]["selected"])
+        topologies = Counter(r["host"]["topology"] for r in rs if r["host"]["topology"])
+        modal = topologies.most_common(1)[0][1] if topologies else 0
+        out.append({
+            "question": question, "question_kind": kind, "n": n, "runs": [r["run_id"] for r in rs],
+            "figures": {f: rate(k, n) for f, k in sorted(cast_in.items(), key=lambda x: (-x[1], x[0]))},
+            "jaccard": pairwise([set(r["cast"]["selected"]) for r in rs]),
+            "topology": counts([r["host"]["topology"] for r in rs]),
+            "topology_agreement": rate(modal, sum(topologies.values())),
+            "alternates_asked": sum(1 for r in rs if r["cast"]["asked"] == "alternates"),
+        })
+    return out
+
+
+def roster_position(runs) -> dict:
+    """Decisions R7, banked: for each position in the roster the cast call was offered, how often
+    the figure there was among the Host's four, over the runs that offered that position."""
+    rs = [r for r in host_runs(runs) if r["cast"]["selected"] and r["cast"]["offered"]]
+    width = max((len(r["cast"]["offered"]) for r in rs), default=0)
+    rows = []
+    for p in range(width):
+        offering = [r for r in rs if len(r["cast"]["offered"]) > p]
+        cast = sum(1 for r in offering if r["cast"]["offered"][p] in r["cast"]["selected"])
+        rows.append({"position": p + 1,
+                     "figures": dict(Counter(r["cast"]["offered"][p] for r in offering).most_common()),
+                     **rate(cast, len(offering))})
+    return {"runs": len(rs), "roster_sizes": dict(sorted(Counter(len(r["cast"]["offered"])
+                                                                 for r in rs).items())),
+            "rows": rows}
+
+
+# ---------------------------------------------------------------- 3: retrieval
+
+def retrieval(runs) -> list[dict]:
+    groups: dict[tuple, list[tuple[dict, dict]]] = defaultdict(list)
+    for r in runs:
+        if r["question"] is None:
+            continue
+        for fid, got in r["retrieval"].items():
+            groups[(r["question_kind"], r["question"], fid)].append((r, got))
+    out = []
+    for (kind, question, fid), items in sorted(groups.items(), key=lambda kv: (-len(kv[1]), str(kv[0]))):
+        opened = [got["opened"] for _, got in items]
+        both = sum(len(got["opened"] & got["cited"]) for _, got in items)
+        total = sum(len(o) for o in opened)
+        out.append({
+            "question": question, "question_kind": kind, "figure": fid, "n": len(items),
+            "per_run": [{"run_id": r["run_id"], "stance": r["stance"], "opened": len(got["opened"]),
+                         "cited": len(got["cited"]),
+                         "cited_and_opened": len(got["opened"] & got["cited"]),
+                         "cited_not_opened": len(got["cited"] - got["opened"])}
+                        for r, got in items],
+            "opened_union": len(set().union(*opened)),
+            "opened_in_every_run": len(set.intersection(*opened)) if opened else 0,
+            "jaccard": pairwise(opened),
+            "cited_of_opened": rate(both, total),
+        })
+    return out
+
+
+# ---------------------------------------------------------------- 4, 5, 6: keyed by stance
+
+def by_stance(runs) -> dict[str, list[dict]]:
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for r in runs:
+        groups[r["stance"]].append(r)
+    return dict(sorted(groups.items()))
+
+
+def _per_turn(turns, field) -> dict:
+    """One field over the turns where it was assessed: n turns, a histogram, its total, and the
+    share of turns with any."""
+    vals = [t[field] for t in turns if t[field] is not None]
+    return {"n": len(vals), "histogram": dict(sorted(Counter(vals).items())), "total": sum(vals),
+            "turns_with_any": rate(sum(1 for v in vals if v), len(vals))}
+
+
+def _tally(stance, rows_by_key, key_fields) -> list[dict]:
+    out = []
+    for key, items in sorted(rows_by_key.items(), key=lambda kv: str(kv[0])):
+        def total(field):
+            vals = [t[field] for _, t in items if t[field] is not None]
+            return {"total": sum(vals), "n_turns": len(vals)}
+        out.append({"stance": stance, **dict(zip(key_fields, key)),
+                    "runs": sorted({r["run_id"] for r, _ in items}), "turns": len(items),
+                    **{f: total(f) for f in ("hard", "soft", "chains", "unbridged")}})
+    return out
+
+
+def leakage(runs) -> list[dict]:
+    out = []
+    for stance, rs in by_stance(runs).items():
+        pairs = [(r, t) for r in rs for t in r["leakage"]["turns"]]
+        turns = [t for _, t in pairs]
+        fig, rnd, terms = defaultdict(list), defaultdict(list), defaultdict(list)
+        for r, t in pairs:
+            fig[(t["figure"],)].append((r, t))
+            rnd[(r["topology"], t["round"])].append((r, t))
+            for term, surface in t["hard_terms"]:
+                terms[term].append((r, surface))
+        out.append({
+            "stance": stance, "runs": len(rs), "run_ids": [r["run_id"] for r in rs],
+            "runs_with_detective": sum(1 for r in rs if r["leakage"]["detective"]),
+            "runs_with_model_pass": sum(1 for r in rs if r["leakage"]["model_pass"] == "ok"),
+            "turns": len(turns),
+            "per_turn": {f: _per_turn(turns, f) for f in ("hard", "soft", "chains", "unbridged")},
+            "per_figure": _tally(stance, fig, ("figure",)),
+            "per_round": _tally(stance, rnd, ("topology", "round")),
+            "terms": [{"stance": stance, "term": term, "hard": len(hits),
+                       "surfaces": sorted({s for _, s in hits}),
+                       "runs": sorted({r["run_id"] for r, _ in hits})}
+                      for term, hits in sorted(terms.items(), key=lambda kv: (-len(kv[1]), kv[0]))],
+        })
+    return out
+
+
+def deliberation(runs) -> list[dict]:
+    out = []
+    for stance, rs in by_stance([r for r in runs if r["ring"]]).items():
+        rounds: dict[int, list[tuple[dict, dict]]] = defaultdict(list)
+        for r in rs:
+            for row in r["ring"]:
+                rounds[row["round"]].append((r, row))
+        per_round = []
+        for rnd, items in sorted(rounds.items()):
+            turns = sum(row["turns"] for _, row in items)
+            per_round.append({"stance": stance, "round": rnd, "runs": [r["run_id"] for r, _ in items],
+                              "turns": turns,
+                              **{f: rate(sum(row[f] for _, row in items), turns) for f in (
+                                  "questions", "challenges", "changes", "concessions")}})
+        out.append({
+            "stance": stance, "runs": len(rs), "run_ids": [r["run_id"] for r in rs],
+            "per_round": per_round,
+            "per_run": [{"stance": stance, "run_id": r["run_id"], "rounds": len(r["ring"]),
+                         **{f: sum(row[f] for row in r["ring"]) for f in (
+                             "turns", "questions", "challenges", "changes", "concessions")}}
+                        for r in rs],
+        })
+    return out
+
+
+def groundedness(runs) -> list[dict]:
+    out = []
+    for stance, rs in by_stance(runs).items():
+        versions: dict = defaultdict(list)
+        for r in rs:
+            if r["groundedness"]["ratio"] is not None:
+                versions[r["groundedness"]["ledger_version"]].append(r)
+        out.append({
+            "stance": stance, "runs": len(rs), "run_ids": [r["run_id"] for r in rs],
+            "not_assessed": dict(sorted(Counter(
+                str(r["groundedness"]["status"]) if r["groundedness"]["status"] != "ok"
+                else "no claim in the denominator" for r in rs
+                if r["groundedness"]["ratio"] is None).items())),
+            # Ledger version 2's ratio and version 3's are not comparable (choir.detective_model).
+            "by_ledger_version": [{
+                "stance": stance, "ledger_version": v, "runs": [r["run_id"] for r in vs],
+                "ratio": spread([r["groundedness"]["ratio"] for r in vs]),
+                "classes": {c: {"total": sum(r["groundedness"]["classes"][c] for r in vs),
+                                "n_runs": len(vs)} for c in CLAIM_CLASSES},
+            } for v, vs in sorted(versions.items())],
+            "per_run": [{"stance": stance, "run_id": r["run_id"], **r["groundedness"]} for r in rs],
+        })
+    return out
+
+
+# ---------------------------------------------------------------- the document
+
+def compare(runs, skipped) -> dict:
+    return {
+        "tool": "compare_traces", "version": VERSION,
+        "rules": {"min_n_for_rate": MIN_N, "before_stance": BEFORE_STANCE, "no_stance": NO_STANCE,
+                  "question": "canonical question, exact; else the question as asked, marked",
+                  "replays": "left out of host_drift, cast_stability and roster_position",
+                  "concession": f"a declared {' or '.join(MOVEMENT)} with a change reason {CONCEDED}"},
+        "runs": {"read": len(runs), "ids": [r["run_id"] for r in runs],
+                 "skipped": skipped,
+                 "replays": [r["run_id"] for r in runs if r["replay_of"]],
+                 "by_stance": {s: len(rs) for s, rs in by_stance(runs).items()},
+                 "by_status": dict(sorted(Counter(r["status"] for r in runs).items()))},
+        "host_drift": host_drift(runs),
+        "cast_stability": {"by_question": cast_stability(runs), "roster_position": roster_position(runs)},
+        "retrieval": retrieval(runs),
+        "leakage": leakage(runs),
+        "deliberation": deliberation(runs),
+        "groundedness": groundedness(runs),
+    }
+
+
+# ---------------------------------------------------------------- Markdown
+
+def _r(x: dict) -> str:
+    """A rate cell: "k of n (r)" or "k of n (n < 3)"."""
+    return f"{x['k']} of {x['n']}" + (f" ({x['rate']:.2f})" if x["rate"] is not None else " (n < 3)")
+
+
+def _s(x: dict) -> str:
+    if x["n"] == 0:
+        return "n 0"
+    if "values" in x:
+        return f"n {x['n']}: " + ", ".join(f"{v:.3f}" for v in x["values"]) + " (no rate)"
+    return f"n {x['n']}: {x['min']:.3f} / {x['median']:.3f} / {x['max']:.3f}"
+
+
+def _c(x: dict) -> str:
+    return "; ".join(f"{k} ×{v}" for k, v in x["counts"].items()) or "—"
+
+
+def _q(text, kind) -> str:
+    text = str(text).replace("|", "\\|")
+    return text + (" *(as asked)*" if kind == AS_ASKED else "")
+
+
+def _table(head: list[str], rows: list[list]) -> list[str]:
+    return (["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+            + ["| " + " | ".join(str(c) for c in row) + " |" for row in rows] + [""])
+
+
+def markdown(doc: dict, detail: bool | None = None) -> str:
+    """The report. detail: per-run rows too (default: when 40 runs or fewer were read)."""
+    runs = doc["runs"]
+    detail = runs["read"] <= 40 if detail is None else detail
+    out = ["# Trace comparison", "",
+           f"Runs read: **{runs['read']}** · by stance: "
+           + ", ".join(f"{s} {n}" for s, n in runs["by_stance"].items())
+           + " · by status: " + ", ".join(f"{s} {n}" for s, n in runs["by_status"].items())
+           + f" · replays {len(runs['replays'])} (left out of 1, 2 and R7).", ""]
+    for why, ids in runs["skipped"].items():
+        out.append(f"Skipped, {why}: {len(ids)}" + (f" ({', '.join(ids)})" if len(ids) <= 10 else ""))
+    out += ["", "Each measure is its own section; nothing is summed across them. Every number carries its n; "
+            "below n 3 no rate is given. Stance keys every row of 4, 5 and 6.", ""]
+
+    drift = doc["host_drift"]
+    many = [g for g in drift if g["n"] >= 2]
+    out += ["## 1. Host drift", "",
+            f"{len(drift)} questions; {len(many)} asked in more than one run (shown); "
+            f"{len(drift) - len(many)} in one run only (in the JSON).", ""]
+    for g in many:
+        out += [f"**{_q(g['question'], g['question_kind'])}** · n {g['n']} · Host prompt sets "
+                f"{g['host_prompts']['distinct']}", ""]
+        rows = [[f, g[f]["n"], g[f]["distinct"], _c(g[f])] for f in (
+            "outcome", "decomposition", "primary_archetype", "secondary_archetypes",
+            "governing_total", "topology")]
+        rows += [[d, g["dimensions"][d]["n"], g["dimensions"][d]["distinct"], _c(g["dimensions"][d])]
+                 for d in DIMENSIONS]
+        out += _table(["field", "n", "distinct", "values"], rows)
+
+    cs = doc["cast_stability"]
+    many = [g for g in cs["by_question"] if g["n"] >= 2]
+    out += ["## 2. Cast and topology stability", "",
+            f"{len(many)} questions cast in more than one run (shown).", ""]
+    for g in many:
+        out += [f"**{_q(g['question'], g['question_kind'])}** · n {g['n']} · Jaccard between casts "
+                f"(min / median / max) {_s(g['jaccard'])} · topology {_c(g['topology'])}, modal "
+                f"{_r(g['topology_agreement'])} · alternates asked {g['alternates_asked']}", ""]
+        out += _table(["figure", "cast in"], [[f, _r(x)] for f, x in g["figures"].items()])
+    rp = cs["roster_position"]
+    out += ["### R7: cast frequency by roster position", "",
+            f"Over {rp['runs']} Host runs with a cast (replays left out). Position is the place in the "
+            f"roster the run's cast call was offered (build order). Roster sizes: "
+            + ", ".join(f"{k} figures in {v} runs" for k, v in rp["roster_sizes"].items()) + ".", ""]
+    out += _table(["position", "figure", "cast in (of runs offering it)"],
+                  [[x["position"], ", ".join(x["figures"]), _r(x)] for x in rp["rows"]])
+
+    ret = doc["retrieval"]
+    many = [g for g in ret if g["n"] >= 2]
+    out += ["## 3. Retrieval variation", "",
+            f"{len(ret)} question-and-figure pairs; {len(many)} in more than one run (shown).", ""]
+    out += _table(["question", "figure", "runs", "opened (per run)", "union", "in every run",
+                   "Jaccard (min / median / max)", "cited of opened"],
+                  [[_q(g["question"], g["question_kind"])[:70], g["figure"], g["n"],
+                    ", ".join(str(p["opened"]) for p in g["per_run"]), g["opened_union"],
+                    g["opened_in_every_run"], _s(g["jaccard"]), _r(g["cited_of_opened"])]
+                   for g in many])
+
+    out += ["## 4. Leakage distributions", "",
+            "Hard: the Detective's (unbridged breach terms no channel accounts for). Soft: its model pass's "
+            "valid findings, only where the pass ran. Chains: second-hand chains, counted at the turn "
+            "where they are found. Unbridged: the reconciliation events' own count.", ""]
+    for s in doc["leakage"]:
+        out += [f"### Stance: {s['stance']}", "",
+                f"{s['runs']} runs · {s['runs_with_detective']} with a Detective report · "
+                f"{s['runs_with_model_pass']} with a model pass · {s['turns']} turns", ""]
+        out += _table(["per turn", "n turns", "total", "turns with any", "histogram"],
+                      [[f, x["n"], x["total"], _r(x["turns_with_any"]),
+                        "; ".join(f"{k}: {v}" for k, v in x["histogram"].items()) or "—"]
+                       for f, x in s["per_turn"].items()])
+        cell = lambda x: f"{x['total']} (n {x['n_turns']})" if x["n_turns"] else "— (n 0)"  # noqa: E731
+        out += _table(["topology", "round", "runs", "turns", "hard", "soft", "chains", "unbridged"],
+                      [[x["topology"], x["round"], len(x["runs"]), x["turns"], cell(x["hard"]),
+                        cell(x["soft"]), cell(x["chains"]), cell(x["unbridged"])]
+                       for x in s["per_round"]])
+        out += _table(["figure", "runs", "turns", "hard", "soft", "chains", "unbridged"],
+                      [[x["figure"], len(x["runs"]), x["turns"], cell(x["hard"]), cell(x["soft"]),
+                        cell(x["chains"]), cell(x["unbridged"])] for x in s["per_figure"]])
+        if s["terms"]:
+            out += _table(["term behind hard findings", "hard", "runs", "surfaces"],
+                          [[t["term"], t["hard"], len(t["runs"]), ", ".join(t["surfaces"])]
+                           for t in s["terms"][:25]])
+
+    out += ["## 5. Deliberation (token-ring)", "",
+            "Questions and challenges registered by code; changes declared; concessions as defined "
+            "above. Each cell is k of n turns.", ""]
+    for s in doc["deliberation"]:
+        out += [f"### Stance: {s['stance']} · {s['runs']} token-ring runs", ""]
+        out += _table(["round", "runs", "turns", "questions", "challenges", "changes", "concessions"],
+                      [[x["round"], len(x["runs"]), x["turns"], _r(x["questions"]), _r(x["challenges"]),
+                        _r(x["changes"]), _r(x["concessions"])] for x in s["per_round"]])
+        if detail:
+            out += _table(["run", "rounds", "turns", "questions", "challenges", "changes", "concessions"],
+                          [[x["run_id"], x["rounds"], x["turns"], x["questions"], x["challenges"],
+                            x["changes"], x["concessions"]] for x in s["per_run"]])
+
+    out += ["## 6. Groundedness and the ledger's classes", "",
+            "As the scorecard computes it: (traced + declared) over the six classes. Ledger versions are "
+            "kept apart: version 2's ratio and version 3's are not comparable.", ""]
+    for s in doc["groundedness"]:
+        out += [f"### Stance: {s['stance']} · {s['runs']} runs", ""]
+        if s["not_assessed"]:
+            out += ["Not assessed: " + ", ".join(f"{k} {v}" for k, v in s["not_assessed"].items()), ""]
+        out += _table(["ledger", "Groundedness (min / median / max)"] + list(CLAIM_CLASSES),
+                      [[v["ledger_version"], _s(v["ratio"])]
+                       + [f"{v['classes'][c]['total']} (n {v['classes'][c]['n_runs']})" for c in CLAIM_CLASSES]
+                       for v in s["by_ledger_version"]])
+        if detail:
+            out += _table(["run", "model pass", "ledger", "grounded", "of", "ratio"],
+                          [[x["run_id"], x["status"], x["ledger_version"] or "—",
+                            "—" if x["grounded"] is None else x["grounded"],
+                            "—" if x["denominator"] is None else x["denominator"],
+                            "—" if x["ratio"] is None else f"{x['ratio']:.3f}"] for x in s["per_run"]])
+    return "\n".join(out).rstrip() + "\n"
+
+
+# ---------------------------------------------------------------- the command line
+
+def write_outputs(doc: dict, root: Path, json_out: Path | None, md_out: Path | None) -> None:
+    """The only writes the tool makes; never inside the traces folder."""
+    for path in (json_out, md_out):
+        if path is not None and path.resolve().is_relative_to(root.resolve()):
+            raise ValueError(f"refused: {path} is inside the traces folder, which this tool only reads")
+    if json_out:
+        json_out.write_text(json.dumps(doc, indent=1, ensure_ascii=False, sort_keys=True) + "\n",
+                            encoding="utf-8")
+    if md_out:
+        md_out.write_text(markdown(doc), encoding="utf-8")
+
+
+def main(argv=None, root: Path = TRACES) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("run_ids", nargs="*", metavar="RUN_ID")
+    parser.add_argument("--set", type=Path, dest="set_file")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--json", type=Path)
+    parser.add_argument("--md", type=Path)
+    args = parser.parse_args(argv)
+    if not (args.run_ids or args.set_file or args.all):
+        parser.error("name runs, --set FILE or --all")
+    began = time.monotonic()
+    runs, skipped = select(root, args.run_ids, args.set_file, args.all)
+    doc = compare(runs, skipped)
+    try:
+        write_outputs(doc, root, args.json, args.md)
+    except ValueError as error:
+        print(error)
+        return 2
+    if not (args.json or args.md):
+        print(markdown(doc), end="")
+    took = time.monotonic() - began
+    print(f"compare_traces: read {len(runs)} runs · skipped "
+          + (", ".join(f"{len(v)} {k}" for k, v in skipped.items()) or "none")
+          + f" · {took:.1f} s")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -76,4 +76,4 @@ It opens on **what to look at in this run**, then goes measure by measure:
 - **An abandoned run's cost is a minimum.** A call cut off halfway may still be charged for.
 - **Costs are estimates,** worked out from list prices.
 - **"Nobody changed position" is the figures' own word for it.** Code records what they declare and doesn't argue.
-- **Comparing runs happens outside.** A question you ask never reads another run's folder (a replay, used only in tests, does), and there's no general tool for comparing them yet, only small scripts written for one test each.
+- **Comparing runs happens outside.** A question you ask never reads another run's folder (a replay, used only in tests, does), and comparing finished runs is the job of `scripts/compare_traces.py`, which reads run folders from the outside and never feeds anything back.

@@ -47,11 +47,13 @@ Then the second is used to watch the first, and everything is written down.
 
 **It doesn't learn from one run to the next.** Each run starts clean, so that two of them can be compared.
 
-**It doesn't give anyone a side to argue.** Each figure speaks only from its own books. So when two of them disagree, it's because their evidence does. The price is that they're often very polite.
+**It doesn't give anyone a side to argue.** Each figure speaks only from its own books. Left to the default, collegiate debate, they're very polite: when two of them disagree, it's because their evidence does. Choose an adversarial debate and they're asked to contest what their books give grounds to contest, and they do, far more often. The page shows which kind of debate it was.
 
 ## What it hasn't shown
 
-**That any of this beats simply asking one good model.** It's the obvious question, and the honest answer is that nobody has tested it here yet. A fixed set of questions would be the way to start.
+**That its answers are better than one good model's.** That isn't the claim, and it hasn't been tested. The claim is narrower: an answer reached by deliberation, whose premises you can trace to passages someone actually opened.
+
+**That the figures change their minds.** Asked to contest, they question and challenge each other; left to the default, they rarely do. They refine their positions, sometimes because of another figure's argument. In every debate the comparison tool has read, more than a hundred, none has changed its position.
 
 **That what holds for these figures holds for your documents.** Dead authors were chosen because their leaks are easy to spot. A policy library doesn't come with a date after which it can't know anything.
 

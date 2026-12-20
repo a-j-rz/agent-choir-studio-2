@@ -4368,9 +4368,12 @@ section has yet been tried live unless it says so.
   premises are auditable, not a better answer. Against a model that cites no passages, auditability holds by
   construction, so the baseline would test a claim the instrument does not make. Kept as an idea. *Owed:* the
   README, Why and the Roadmap say so, at the phase's docs pass.
-- **R6 — The debate's stance: collegiate or adversarial.** **DECIDED 2026-12-20 (owner)** (this commit). Claude's
-  Phase 10 census (project notes; not in this file before) found that in 786 turns after round 1 no figure asked a question, made a challenge or declared a
-  change; the owner's reading: the panel is too polite. Collegiate is the ring as it was, byte for byte, with no
+- **R6 — The debate's stance: collegiate or adversarial.** **DECIDED 2026-12-20 (owner)** (this commit). Across
+  the 1,037 live turns after round 1 recorded before this step, figures registered 3 questions and 1 challenge,
+  refined a position 67 times and never changed one (counted by `compare_traces`, R11; an earlier census by
+  Claude, which by its own count found in 786 turns no question, challenge or declared change, counted
+  differently and is superseded); the owner's reading: the panel
+  is too polite. Collegiate is the ring as it was, byte for byte, with no
   instruction written: the control. Adversarial adds one frozen appendix (`012d68c9…`) to ring turns from round 2
   on: contest where your own texts give grounds, with the exact quote; concede when their passage beats yours;
   no agreement asked for or avoided. Never in round 1, hub-and-spoke, the Oracle, the Editor, the Detective or the
@@ -4387,6 +4390,45 @@ section has yet been tried live unless it says so.
 - **R8 — Pins moved by this step** (this commit). `planted_probe` case 10 undoes R3's and R4's request changes as
   it undoes P10-I's; `pack_cite_probe`'s fixture takes Marcus's new `sources_sha256`; the bibliography's inputs
   hash. Each moved because the inputs it pins changed, and each shown to read nothing else that changed.
+- **R9 — The fixed set, run once.** **RESOLVED 2026-12-20** (the set's definition and run ids are in
+  `heldout/phase11_set.json`; the traces stay local). Twelve questions, chosen after the prompts were frozen,
+  read once by the owner (owner-supplied). Each question had one Host decision, from a host-only run; every Choir run is a replay
+  of it (`--arm adopted`), so the two stances differ in the stance alone. 32 invocations, all completed, 909
+  model round trips, $2.43 (estimated from the trace). *Live check, passed before the set:* 158 requests, every
+  one with `store: false` and the encrypted-reasoning `include`; 37 reasoning items sent back, each with its
+  encrypted content; no refusal; the adversarial appendix in all 22 later-round figure requests of its run and in
+  none of the other 36. *The Host:* Q1 reframed, eleven proceeded; nine went to a token-ring, two to
+  hub-and-spoke; `conceptual` seen live for the first time (Q9). Every replay reproduced its source's cast and
+  topology (20 of 20). *The nine debates, side by side, collegiate against adversarial (one run each, so pairs,
+  not rates):* registered questions 3 and 48 (more in the adversarial replay in all nine); challenges 1 and 35
+  (more in eight, none either way in one); stances marked `disagrees` 12 and 24; `refined_position` 6 and 11,
+  citing another figure's argument 2 and 11 times; `changed_position` 0 and 0. Hard findings 1 and 1, both in
+  round 1, before the appendix applies; soft 0 and 3; no chains. Groundedness (ledger 4) higher in the
+  adversarial replay in all nine, on small denominators (2 to 24 claims); cost higher in all nine. *Claude's
+  sealed predictions* (`978900e9…`; the predictions and Claude's scoring are kept in the project notes, not in
+  the repo; opened after the report): 25 of the 35 that could be scored held (one
+  could not be). The Host sent four more questions to a ring than predicted (topology right 7 of 11); the prediction that adversarial pressure would lower
+  Groundedness was wrong in all nine pairs. *Not shown:* that any difference is the stance rather than chance;
+  that it holds for Phase 12's hundred. *Gap:* the runs record the hashes of the Host's, Editor's and Detective's
+  prompts, not the figures', Oracle's or Researcher's; the set file pins what the runs record.
+- **R10 — A refused replay says it was refused.** **RESOLVED 2026-12-21** (this commit). A replay whose source
+  is not a completed host-only run that proceeded was annotated as if the Host had ended it (stance reason
+  `ended_at_host`) and as our own crash in the Choir (`internal_error`, `choir`). It is now class
+  `replay_refused` at stage `preflight`, role `system`, `where` null, and the stance reason is `replay_refused`.
+  The report names the reason in words. Summary schema 16. Found by
+  the first night batch, whose brief asked for replays of full runs (Claude's error; its gate stopped it for
+  $0.01).
+- **R11 — The comparison utility.** **RESOLVED 2026-12-21** (this commit; the Build Plan's Phase 11 second
+  half). `scripts/compare_traces.py` reads finished run folders and never writes to them or feeds anything back;
+  no runtime module imports it, and it imports only the standard library. Six measures, each its own section,
+  never summed: Host drift, cast and topology stability, retrieval variation, leakage, deliberation, and
+  Groundedness by ledger version. Stance is a key of every deliberation and leakage row; runs from before the
+  stance are their own group. Deliberation is counted as separate numbers (registered questions, challenges,
+  `changed_position`, `refined_position` and its reasons), never as a single "concession" count. No rate below
+  n = 3. *Shown:* 14 cases, each measure against hand counts on generated runs, 14 mutations caught; over 512
+  saved live runs, read-only, its Groundedness equals the scorecard's on all 108 with a model pass. *The banked
+  check (R7):* over 63 runs with a roster of 24 or more, no front-of-list advantage in casting is visible; the
+  questions are not a controlled mix, so this neither rules bias in nor out.
 
 ---
 

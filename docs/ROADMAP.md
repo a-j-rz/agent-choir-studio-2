@@ -4,17 +4,17 @@
 
 ## Next
 
-**1. A fixed set of questions.** Eight to twelve, covering both kinds of run, missing facts, modern ideas, and questions the books can't settle. From then on, any two versions can be compared on the same ground. With it comes a tool for comparing finished runs, which sits outside and never feeds anything back.
+**Done: a fixed set of questions.** Twelve, run once each in December 2026, with a tool for comparing finished runs that sits outside and never feeds anything back. Every debate in the set was run twice from the same Host decision, once collegiate and once adversarial. What it showed is in the [Decisions](AGENT_CHOIR_V2_DECISIONS.md) (R9).
 
-It's also the obvious place to ask: **is any of this better than asking one good model?** That isn't decided.
+**1. A hundred questions.** The fixed set shows whether it breaks. This shows how it behaves: who leaks, on what, how often, and how much is just chance. The questions are sealed beforehand, and at least one author won't have seen how it's built.
 
-**2. A hundred questions.** The fixed set shows whether it breaks. This shows how it behaves: who leaks, on what, how often, and how much is just chance. The questions are sealed beforehand, and at least one author won't have seen how it's built.
-
-**3. Closing it down.** Freeze this version, write up what it found, and hand the lessons to whatever comes next.
+**2. Closing it down.** Freeze this version, write up what it found, and hand the lessons to whatever comes next.
 
 ## Ideas, not plans
 
-- **Voices given a side to argue.** Nobody here is told to disagree, which is why disagreement means something and also why there's so little of it. A separate experiment could give voices a position and see what that does to the truth.
+- **Voices given a side to argue.** The adversarial debate asks figures to contest what their own books give them grounds to contest; nobody is handed a position. A separate experiment could give voices a side and see what that does to the truth.
+- **A chair.** One of the four runs the debate: names the open disputes, puts the questions. The thing to measure would be whether the outcome drifts toward the chair.
+- **One good model, asked the same question.** Not the claim here (see [Why](WHY.md)), but a comparison someone could run.
 - **A person at the table.** Let someone take a seat in the debate. The thing to measure would be how fast everyone starts agreeing with them.
 - **The score choosing the model too.** It already picks the route. It could also decide how strong a model each question deserves.
 

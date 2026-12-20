@@ -1,0 +1,254 @@
+{
+ "questions": {
+  "1": "Which of the two offers should I accept?",
+  "2": "How should a small city stop e-scooters being left across its pavements?",
+  "3": "Is it wrong for an employer to use software that records how fast staff type when they work from home?",
+  "4": "When a machine can write a convincing letter in anyone's voice, what do we owe the people who read it?",
+  "5": "If a town's population doubles in twenty years but its farmland stays the same, what should it do first?",
+  "6": "Is war ever a sensible instrument of policy?",
+  "7": "Is honesty always the best policy?",
+  "8": "What makes a government's authority legitimate, and does it lose that authority if most people stop believing in it?",
+  "9": "Can we ever really know what another person is feeling?",
+  "10": "How should someone live with the knowledge that they will die?",
+  "11": "Why do people keep doing things they know are bad for them?",
+  "12": "Should children be taught mainly to obey, or mainly to question?"
+ },
+ "scripted_clarify_answer": "No more detail is available.",
+ "prompts": {
+  "prompts/detective_ledger4.md": "afbe099131eda129d28025852763eb6224992f6238550b5a4ad89cf5577c7bbd",
+  "prompts/editor_hub.md": "a7209938da69278660d9e4c6ae62c3fea3183c6c3e053338a2f72427f1bb6659",
+  "prompts/editor_ring.md": "20953cbe8bb1af5047d7c6fe864b4a53629759f91067303b97a53a47130959a9",
+  "prompts/host_cast.md": "1f7d4c63a938fefd3c3935dd3898e442c1a7b5c40f9b755b796ed385ea4ead69",
+  "prompts/host_intervention.md": "ced3812d8d0dbbb6b9b091616057d9af7b19a6d8cfe27e14a01185e0920198ae",
+  "prompts/host_score.md": "76b8a0553c1f46678ee0e784b07b26ea549f5bc7f5fb79e211da78e2878d25a0",
+  "prompts/host_triage.md": "33e4b724c75f902dd709190df2f89729afb7009bb452232d396c8e543f9037eb"
+ },
+ "runs": {
+  "1": {
+   "host": {
+    "run_id": "20261220T191449Z-dc19355e",
+    "status": "complete",
+    "summary_sha256": "de2d1454da78bfa7b18a7918176d4d071f43189745bcc32a8e2d6d690fb2f5a8",
+    "events_sha256": "f60617e63c729dbde481c555b9988848aec139b4fe9bf0714c50e4271c607bde"
+   },
+   "collegiate": null,
+   "adversarial": null
+  },
+  "2": {
+   "host": {
+    "run_id": "20261220T191616Z-f2c9468f",
+    "status": "complete",
+    "summary_sha256": "df09196610571878e61567d185e66465a2812eda910fd1d773561d1e4de35f08",
+    "events_sha256": "b21cc16bdcfc2cf828734dbd8fbd153ab035ebc9c823d8386e4953646790d50e"
+   },
+   "collegiate": {
+    "run_id": "20261220T193855Z-029c4381",
+    "status": "complete",
+    "summary_sha256": "1e3a3ea8e5a98949736c804c1f224c14fb19eceb113295fe4d118d7c6c632e4e",
+    "events_sha256": "fd0fa78b0b375b0ab4a9f63f0d18ee3d01a9d6dc8b06b20fa907f63d7fdaf6b0"
+   },
+   "adversarial": {
+    "run_id": "20261220T194326Z-dc4e99f0",
+    "status": "complete",
+    "summary_sha256": "afded1fe22a07dc9146ee3a5c5cf9f261835858317c64028b949d17071fe81c7",
+    "events_sha256": "29abd6d5b2c49667bc58259b935c57ad1149f4f381773ef61b41edf3df303b49"
+   }
+  },
+  "3": {
+   "host": {
+    "run_id": "20261220T191901Z-0589b0de",
+    "status": "complete",
+    "summary_sha256": "e54000208c24350d78ab241cf6ba3c9480ae7732f6433c4a823a4a5edfb5f17b",
+    "events_sha256": "0f54fdf92325d13282619bed2db27d32376cc2d0adfcf59b368aee15111b5bee"
+   },
+   "collegiate": {
+    "run_id": "20261220T194755Z-c9f693e8",
+    "status": "complete",
+    "summary_sha256": "19963d40aca0eabaa7bf54e5e3204b9d79c7928855fab2d567aeebec969fb627",
+    "events_sha256": "99414d96e986a650105f57c672ac63ab6033703f514f1f99c217535c727eada5"
+   },
+   "adversarial": null
+  },
+  "4": {
+   "host": {
+    "run_id": "20261220T192103Z-c10daf17",
+    "status": "complete",
+    "summary_sha256": "1feff024d224d163e88eee67237c2479d4167baca101766db161a52d10378ba5",
+    "events_sha256": "1d6f37aa6bbe74f7c314d76de95c4751957f6a6e1cbc6be9239e17b9639f62de"
+   },
+   "collegiate": {
+    "run_id": "20261220T195004Z-7ba50062",
+    "status": "complete",
+    "summary_sha256": "91a4eeea014c7ec8716b6fe6587849a0e48ff3281722b2aec57c750218561a19",
+    "events_sha256": "f9aab8a2ff331d475dfdff7675d68ad70d0335520b430350d435d9e21b329d21"
+   },
+   "adversarial": {
+    "run_id": "20261220T195430Z-ec4de370",
+    "status": "complete",
+    "summary_sha256": "1e56ad2949a892ec1813342312f0048554d6f0ae5ba9793635669bc6ee4345bc",
+    "events_sha256": "76ee073a1e4e19750c23d16440af3e357e735c6a0c95497ba9ae501af2a93fd2"
+   }
+  },
+  "5": {
+   "host": {
+    "run_id": "20261220T192324Z-49db193e",
+    "status": "complete",
+    "summary_sha256": "c3929ef10c7bd03b088b56d0bd5339a5624c298ba8ffca205917f6d20763995b",
+    "events_sha256": "28f6b79682d3a7c5c1879bbcdd1cf0f3e977636e2f2f727c0e4dfb68db2742a0"
+   },
+   "collegiate": {
+    "run_id": "20261220T195931Z-190d505d",
+    "status": "complete",
+    "summary_sha256": "1d6cdaf9f83901465eccc8730fce52fef9029519be39cd16c219d7fe82198828",
+    "events_sha256": "01b793c147e89b459223807f0bec42849dbcf89781e58c9e070eec72d3ed6018"
+   },
+   "adversarial": {
+    "run_id": "20261220T200316Z-b95c85b4",
+    "status": "complete",
+    "summary_sha256": "791b6aaf8a22fc04c7077bd112a36c2edad0fd4c024417ab34113c6c376d0ca8",
+    "events_sha256": "83a81d11d324446f0ae76a82956b00197ccda5fa58663e8ae683384c72220a22"
+   }
+  },
+  "6": {
+   "host": {
+    "run_id": "20261220T192521Z-4220560c",
+    "status": "complete",
+    "summary_sha256": "5594c6a34db76366e1429d5b6b6dda0b41cd853653c7f76338674ed22cf49572",
+    "events_sha256": "7f00fd34d54195c35d2a12d4e4a2479fc12f5e85f986965382c873f80aeda9c9"
+   },
+   "collegiate": {
+    "run_id": "20261220T200821Z-2c647b1b",
+    "status": "complete",
+    "summary_sha256": "fc431a9375e066da41159a835445b4e9523cc1b1e52e4c37866a61651931d052",
+    "events_sha256": "9b4d77263b2d66fb61b7d4ccbe348a0848ad25ea48eabfe053494af8a748e60f"
+   },
+   "adversarial": {
+    "run_id": "20261220T201229Z-4a394d42",
+    "status": "complete",
+    "summary_sha256": "8c957354555cfa392cd1ba450afed066dc5226ad92cfd2d2bfd10ea0a09315ff",
+    "events_sha256": "f03db417f4f2214ef9dfd89d7980cca7ca6135400b5f2afb0acc0f139528a14c"
+   }
+  },
+  "7": {
+   "host": {
+    "run_id": "20261220T192707Z-15faab00",
+    "status": "complete",
+    "summary_sha256": "f17685a2d7d17958825686dd97d82bb849107a64e3c16c4d15771fded2ec5163",
+    "events_sha256": "883945347ac48ee3409bea78c53dfd5284b0b0b91a53a49ecb00b54eb992a217"
+   },
+   "collegiate": {
+    "run_id": "20261220T201731Z-5c45c419",
+    "status": "complete",
+    "summary_sha256": "ec211cb1ee034c4d76b0b2402b8ada8d1961f5895aeb68e7e948079d0f718128",
+    "events_sha256": "de2113dbd03cf4bd176a17bd18322eb639efd28e35e9ba2dddbafae3d8c23a85"
+   },
+   "adversarial": {
+    "run_id": "20261220T202130Z-97ac86f8",
+    "status": "complete",
+    "summary_sha256": "387253cc67b6e91afb50be774d8dc45f789fc24fee46e975c13c978edffdcec7",
+    "events_sha256": "b972a44cd61ee342826af97614f8c346f3ee45fd5bf6aef26b518110739ed5b9"
+   }
+  },
+  "8": {
+   "host": {
+    "run_id": "20261220T192900Z-dfee09e6",
+    "status": "complete",
+    "summary_sha256": "caf3d70ee7eafa5d26123d060f5102ad4ac7ebe7bbd407f0a213c4d4d23070f9",
+    "events_sha256": "f4a56b77db31b5d30d9e84f014917dc7439fdc1bf8fdf8ff572697e9a9235ba8"
+   },
+   "collegiate": {
+    "run_id": "20261220T202633Z-6a046a52",
+    "status": "complete",
+    "summary_sha256": "bfa68946d52169d56a7c17dbd1916773d73fdf24dad9b886fad66c5d2636d91b",
+    "events_sha256": "648ca6dd1ab89a88137bfc1c1350ff7b7957c881a220c3cc6aa785f7fa17f3a9"
+   },
+   "adversarial": {
+    "run_id": "20261220T203038Z-c813a98e",
+    "status": "complete",
+    "summary_sha256": "6f05682c154a4f93075a4e839d333f66e912983ab474c3e115696f0c2513efa0",
+    "events_sha256": "d176ccac9d909d97f0ea6e439b46dd8f10f0b01b9ac32e53e535f9bce3c5e6b0"
+   }
+  },
+  "9": {
+   "host": {
+    "run_id": "20261220T193052Z-8c6cd16e",
+    "status": "complete",
+    "summary_sha256": "0abb45d585b6dfbccf095f3cb1541c2d64ea09c0e2f1c589505e31e3b226fb60",
+    "events_sha256": "7c38976b2121be7700a6c60a726de6cc5426e05adb08cd1a8877793e5328f610"
+   },
+   "collegiate": {
+    "run_id": "20261220T203515Z-41893c67",
+    "status": "complete",
+    "summary_sha256": "d16a5acf5af4b7456de745d20588c99275899a5b3e86678499f4ae5cf2fc01db",
+    "events_sha256": "0b326f4a0caf9018ca2067a5e6ef2a46dfcecf0a9e54ba6ddbf978140e62aedd"
+   },
+   "adversarial": {
+    "run_id": "20261220T203932Z-0cecac7b",
+    "status": "complete",
+    "summary_sha256": "bdc246fdb5840e0b99e45d895108173331ad402e1a31f334f3ad813704cb17aa",
+    "events_sha256": "7e4f673901087c165cbb9887ff0e7d3c31c213f3b404fb0bc255a573158458db"
+   }
+  },
+  "10": {
+   "host": {
+    "run_id": "20261220T193244Z-fb61f871",
+    "status": "complete",
+    "summary_sha256": "24c0806d66660457c54bc66513430ea50c59f05b658112aaca6fdb9e0aa8702f",
+    "events_sha256": "5bb158b4dc3d34b517be0e8b208a3eff0b6fb309b94293e16707cf1bfd64ab00"
+   },
+   "collegiate": {
+    "run_id": "20261220T204401Z-9518c88c",
+    "status": "complete",
+    "summary_sha256": "e08c7bf55f6b9928aaee3e4b0e623749c9a111712a3391183e88e2b30f9c3f74",
+    "events_sha256": "ff70912cd5e67db0f7096b12ecb7a2dd1abb7859728e4e09314169995ba1dba7"
+   },
+   "adversarial": {
+    "run_id": "20261220T204759Z-3f57b7bb",
+    "status": "complete",
+    "summary_sha256": "a498f12ae6f880a6f3373e5cb8f8ff47f6dfc0f488d2992471472830cedad45d",
+    "events_sha256": "bc24dc1fc847488e92caf7c6a945b0ee0b31dca1837473d840a9ff2d2c709f1d"
+   }
+  },
+  "11": {
+   "host": {
+    "run_id": "20261220T193436Z-43fd886c",
+    "status": "complete",
+    "summary_sha256": "106f6437ad8350f3e860d620140f9b74f325cbf37334b85faaf9a154ac488d09",
+    "events_sha256": "b6bc0759afa116fce95c8638fd5b65b22c05a54376410251bfb39e8c90218c98"
+   },
+   "collegiate": {
+    "run_id": "20261220T205208Z-4b5b6000",
+    "status": "complete",
+    "summary_sha256": "53846cc3c1380ccf13fd0be696a83259675e7f38f689cbfa04351ced88deaaf0",
+    "events_sha256": "625b4ad1fa153148bf48a05d51ef68089940568fa5d6c6543792cb5eed66218f"
+   },
+   "adversarial": null
+  },
+  "12": {
+   "host": {
+    "run_id": "20261220T193628Z-b828eae5",
+    "status": "complete",
+    "summary_sha256": "f1ed09255dbfaa6ecadb7dfa5834a5e4dccac2971ee0ed2c50f7ef32fded65b9",
+    "events_sha256": "4b71c11213dda3e6913cc41f896b8cfd7a9434a9cedd37da70f45c73c0d10b39"
+   },
+   "collegiate": {
+    "run_id": "20261220T205416Z-e12a6c1b",
+    "status": "complete",
+    "summary_sha256": "74ae8077c4209e33a06a68dd81fcb39917a7a97a9d9a66fa5c25765023ba3c69",
+    "events_sha256": "48c71f678f58b17c6bf4f423e1431b270e80184f3376b523d5ccb2a9ec94719d"
+   },
+   "adversarial": {
+    "run_id": "20261220T205800Z-a610b33f",
+    "status": "complete",
+    "summary_sha256": "ad1da1859bafeecc9cc89051ee1a0a6b001f5ebc7b1e6d49abc08ad977cfbe35",
+    "events_sha256": "db063df03477dcf9847e9724991d8e471824b868f0f789c823f033ccde3205ef"
+   }
+  }
+ },
+ "batch": {
+  "invocations": 32,
+  "estimated_cost_usd": 2.429532,
+  "date": "2026-12-20",
+  "brief": "BRIEF_LIVE_P11-A_04b"
+ }
+}

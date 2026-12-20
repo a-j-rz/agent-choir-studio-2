@@ -1205,6 +1205,11 @@ such, not class `other`, stage `unknown`; `host_probe`'s and `dossier_ab_probe`'
 "all checks FAILED" when one check failed; `oracle_probe` printing a
 case count; `--check`'s "too few passages" also covering too many. O17's run-cap race, carried here,
 was fixed with the dossier adoption (O80).
+*Status, 2026-12-21:* done. The carried items landed in `ea80893` (Decisions R1, and R2's first half); storage off,
+the `conceptual` posture and the debate's stance (owner's decisions R3, R4, R6) in `fed769e`; the
+twelve-question set ran live on 2026-12-20, each question's Host decision once, every debate replayed
+collegiate and adversarial (R9); the comparison utility is `scripts/compare_traces.py` (R11). No
+one-model baseline (owner, R5).
 
 **Phase 12 — Behaviour study: a hundred questions** (owner, 2026-12-02). *A plan, not a result.*
 Phase 11's regression set shows whether the machine breaks; this phase measures how it behaves.

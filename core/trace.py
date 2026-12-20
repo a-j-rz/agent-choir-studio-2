@@ -30,6 +30,9 @@ CONVERGENCE_FILE = "convergence.json"  # voice convergence (6f.5; L10)
 RING_FILE = "ring.json"
 
 # summary.json's own shape version, separate from the event schema (core.events).
+# 16: a refused replay (choir.deliberation.ReplayRefused) is failure class replay_refused, stage
+#    preflight, role system, where null, and its stance reason replay_refused; until 16 it was
+#    internal_error at stage choir and ended_at_host (R10, P11-A_07).
 # 15: annotations gain `stance` (a deliberation or replay run: {chosen, applied, reason,
 #    appendix_sha256}); config gains calls.store_responses (P11-A_02).
 # 14: the failure annotation gains `where` (null but for our own crash), and an exception that is
@@ -51,7 +54,7 @@ RING_FILE = "ring.json"
 # 5: config gains calls (5a: timeout and retry waits).
 # 4: annotations (3c). 3: config gains oracle (3b). 2: config nested as {roles, embedding, retrieval} (2e).
 # 1: config was {role: ...} flat.
-SUMMARY_SCHEMA_VERSION = "15"
+SUMMARY_SCHEMA_VERSION = "16"
 
 
 def new_run_id(now: datetime) -> str:

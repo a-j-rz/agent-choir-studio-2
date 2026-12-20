@@ -10,6 +10,9 @@ for our own crash (below).
 
     exception                                stage          role        class
     RuntimeError from horizon_preflight      preflight      system      horizon_preflight
+    ReplayRefused (choir.deliberation: the   preflight      system      replay_refused
+    source is not a completed host-only
+    run that proceeded; R10)
     HostTriageInvalid / HostGuardTripped     host_triage    host        invalid / guard_tripped
     HostScoreInvalid                         host_score     host        invalid
     HostCastInvalid                          host_cast      host        invalid
@@ -28,6 +31,9 @@ for our own crash (below).
                                                             class internal_error, with where
     a model call's error from no Host call   unknown        the last round_trip_failed's role,
                                                             else system; class other
+
+A refused replay (R10, P11-A_07) is named by its class, before any model call: until summary schema
+16 it fell through to our own crash (internal_error, stage choir, where set).
 
 Our own crash (O38): an exception no mapping above names and that is not a model call's error is
 class internal_error (the lanes' name for our bugs, D2). `where` is the innermost traceback frame
@@ -75,6 +81,8 @@ FRAME_STAGES = (("host/triage.py", "host_triage"), ("host/score.py", "host_score
                 ("research/", "researcher"), ("choir/editor", "editor"),
                 ("choir/detective", "detective"), ("choir/", "choir"))
 _BY_CLASS = {  # (module, class name) → (stage, role, class)
+    # R10 (P11-A_07): a refused replay is a refusal, not our own crash in the Choir; where stays null
+    ("choir.deliberation", "ReplayRefused"): ("preflight", "system", "replay_refused"),
     ("host.triage", "HostTriageInvalid"): ("host_triage", "host", "invalid"),
     ("host.triage", "HostGuardTripped"): ("host_triage", "host", "guard_tripped"),
     ("host.score", "HostScoreInvalid"): ("host_score", "host", "invalid"),

@@ -135,6 +135,7 @@ WHERE_WORDS = {"preflight": "before it began", "host_triage": "while the Host wa
                "detective": "while the Detective was reading the run",
                "unknown": "at a point it didn’t record"}
 WHY_WORDS = {"horizon_preflight": "The check of what each figure could know didn’t pass.",
+             "replay_refused": "The run it was asked to replay can’t be replayed: only a finished host-only run that went on to the panel can be.",
              "invalid": "{who} broke one of the rules for a reply, and a broken reply is never repaired.",
              "guard_tripped": "The question or the prompt held words it must not.",
              "researcher_failed": "The Researcher’s work couldn’t be used.",

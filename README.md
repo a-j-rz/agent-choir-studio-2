@@ -118,9 +118,9 @@ uvicorn app:app
 
 | | |
 |---|---|
-| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, and the page you ask from |
-| **Next** | A fixed set of questions, so one version can be compared with another |
-| **Then** | A study over a hundred questions: who leaks, when, and how much |
+| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, the page you ask from, and a fixed set of twelve questions with a tool for comparing finished runs |
+| **Next** | A study over a hundred questions: who leaks, when, and how much |
+| **Then** | Closing this version down, and handing on what it found |
 
 How each phase went, and what it taught, is in the [history](docs/HISTORY.md).
 

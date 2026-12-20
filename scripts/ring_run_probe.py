@@ -1192,7 +1192,7 @@ async def case_28():
         check(got == {"chosen": chosen, "applied": applied, "reason": reason,
                       "appendix_sha256": app_sha if chosen == "adversarial" else None},
               f"{name}: the stance annotation {got}", misses)
-        check(summary["schema_version"] == "15", f"{name}: schema {summary['schema_version']}", misses)
+        check(summary["schema_version"] == "16", f"{name}: schema {summary['schema_version']}", misses)
         views_ = [e.payload.get("stance") for e in of(events, "turn_view")]
         check(views_ == [chosen] * len(views_) and bool(views_) == applied,
               f"{name}: turn_view stances {views_}", misses)
