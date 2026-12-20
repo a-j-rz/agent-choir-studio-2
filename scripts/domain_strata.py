@@ -86,9 +86,11 @@ FORM_HEADINGS: dict[str, str] = {
     "Gothic fiction": "the genre of Austen's own novels",
     "Historical drama": "the genre of Shakespeare's own plays",
     "Humorous stories": "the genre of Austen's own novels",
+    "Japanese fiction": "the form of Murasaki's own tale (The Tale of Genji)",
     "Love stories": "the genre of Austen's own novels",
     "Psychological fiction": "the genre of Austen's own novels",
     "Regency fiction": "the genre of Austen's own novels",
+    "Romance fiction": "the genre of Murasaki's own tale (The Tale of Genji)",
     "Satire": "the genre of Austen's own novels",
     "Sonnets, English": "the form of Shakespeare's Sonnets",
     "Tragedies (Drama)": "the genre of Shakespeare's own plays",
@@ -139,7 +141,15 @@ EPONYM_HEADINGS: dict[str, str] = {
     "Montessori method of education": "names Maria Montessori: an eponymous method",
 }
 # Clause 10's hits that are not eponyms, filled per figure: main term -> reason (kept).
-NOT_EPONYM: dict[str, str] = {}
+# A FORM_HEADINGS reason written for one figure, reworded for another who shares the heading: the
+# reason is recorded in a write-once file, so the first figure's own file keeps the original.
+FORM_REASON_FOR: dict[str, dict[str, str]] = {
+    "murasaki_shikibu": {"Psychological fiction": "the genre of Murasaki's own tale (The Tale of Genji)"},
+}
+
+NOT_EPONYM: dict[str, str] = {
+    "Florence (Italy)": "the city (Machiavelli): Florence Nightingale was named after it, not it after her",
+}
 # The figures set only (O50): round 3 never reads these. The six figures with strata were built
 # before the amendment and keep the rule they were built under, so they --check identical.
 EPONYM_AMENDMENT = (
@@ -279,6 +289,8 @@ def figure_strata(figure_id: str, records: dict[int, bytes], rule: str = RULE,
     for heading in raw:
         reason = dropped_reason(heading)
         main = heading.split(" -- ")[0]
+        if main in FORM_REASON_FOR.get(figure_id, {}) and reason == f"a form or genre: {FORM_HEADINGS[main]}":
+            reason = f"a form or genre: {FORM_REASON_FOR[figure_id][main]}"
         if reason is None and drop_own_work and main in OWN_WORK_HEADINGS:
             reason = f"own work: {OWN_WORK_HEADINGS[main]}"
         if reason is None and drop_eponym:
@@ -375,6 +387,14 @@ def write_figure(doc: dict, path: Path) -> bytes:
 def built_figure(figure_id: str):
     if figure_id not in [f.figure_id for f in load_roster() if f.corpus == "built"]:
         raise Refused(f"{figure_id} is not a built figure in host/roster.json")
+
+
+def no_own_strata(figure_id: str) -> str:
+    """Why --check --figure has nothing to compare: not DIFFERS, which reads as a changed file."""
+    if figure_id in ROUND3_FIGURES:
+        return (f"{figure_id} is one of round 3's eight: its strata are in {OUT.name}, checked as a "
+                "set with --check --sf <the SF authority record>, not with --figure")
+    return f"{figure_id} has no strata of its own yet: build them with --build --figure {figure_id}"
 
 
 def dump(doc: dict) -> bytes:
@@ -598,6 +618,19 @@ def selftest() -> int:
              + EPONYM_AMENDMENT)
          and "  10. Amended" not in pre_epo["rule"]
          and "  10. Amended" not in figure_rule("saint_paul")[0])
+    # FORM_REASON_FOR (2026-12-19): the shared heading keeps its reason for everyone else.
+    psych = {1: record((LCSH, "Psychological fiction"), (LCSH, "Ethics"))}
+    why = {f: figure_strata(f, psych)["dropped"][0]["reason"] for f in ("murasaki_shikibu", "jane_austen")}
+    case("form reason for one figure: hers reworded, Austen's unchanged, the heading dropped for both",
+         "Murasaki" in why["murasaki_shikibu"] and "Austen" not in why["murasaki_shikibu"]
+         and why["jane_austen"] == f"a form or genre: {FORM_HEADINGS['Psychological fiction']}"
+         and all(k in FORM_HEADINGS for v in FORM_REASON_FOR.values() for k in v))
+    # --check --figure with no file of its own (2026-12-19): said why, never DIFFERS.
+    case("no own strata: a round-3 figure is sent to --check --sf; another to --build --figure",
+         "--check --sf" in no_own_strata("plato") and "round 3" in no_own_strata("plato")
+         and "--build --figure toy" in no_own_strata("toy") and "round 3" not in no_own_strata("toy"))
+    case("clause 10: \"Florence (Italy)\" is listed as not an eponym, with its reason",
+         "Florence (Italy)" in NOT_EPONYM and "Nightingale" in NOT_EPONYM["Florence (Italy)"])
     print(f"{len(fails)} failed" if fails else "selftest: all passed")
     return 1 if fails else 0
 
@@ -620,10 +653,12 @@ def main():
             parser.error("--figure goes with --build or --check, and takes no --sf")
         try:
             built_figure(args.figure)
-            fig_doc = figure_doc(args.figure, records_for(args.figure))
             path = figure_out(args.figure)
+            if args.check and not path.exists():
+                raise Refused(no_own_strata(args.figure))
+            fig_doc = figure_doc(args.figure, records_for(args.figure))
             if args.check:
-                same = path.exists() and path.read_bytes() == dump(fig_doc)
+                same = path.read_bytes() == dump(fig_doc)
                 print("check: identical" if same else "check: DIFFERS")
                 sys.exit(0 if same else 1)
             doc = write_figure(fig_doc, path)

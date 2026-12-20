@@ -36,7 +36,7 @@
 - **Its world ends the year it died,** or with the date of its text if that year isn't known. Nietzsche's ends in 1889, when his mind gave out, by the owner's one exception. The date never moves to suit one idea. (K15, O13, O67)
 - **The Oracle explains modern words to it, privately.** The Oracle is told the figure's era, never its name. (C5, L4)
 - **Current facts come only from the Researcher,** and each must be found word for word on a page our own code fetched. (M1, M2)
-- **23 of the 24 carry a short description of how they write and reason.** Testing found that it did no harm and no measurable good. Confucius goes without. (O80)
+- **27 of the 28 carry a short description of how they write and reason.** Testing on the first 24 found that it did no harm and no measurable good; the four women's were kept by the same rule, untested. Confucius goes without. (O80, Q24, Q26)
 
 ## Checking
 
@@ -62,6 +62,3 @@
 - **Nothing in it names an employer.** A scan checks every commit. (G1, G8)
 - **No agent frameworks, and the figures' books are searched by our own code on one machine.** Those are the parts being studied. The only outside search is the Researcher's. (Build Plan)
 
-## Decided, but not done yet
-
-- **Four more figures:** Montessori, Murasaki Shikibu, Nightingale and Goldman, making 28. The roster was 22 men and 2 women. They come after Phase 10 and before the fixed question set. (Q18)

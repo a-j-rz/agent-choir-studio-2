@@ -34,6 +34,7 @@ const BIO = {
   florence_nightingale: "Superintendent of nurses, Scutari. Brings the statistics.",
   emma_goldman: "Editor, Mother Earth. Lecturer, often in custody.",
   maria_montessori: "Physician. Opened a school in a Roman tenement.",
+  murasaki_shikibu: "Lady-in-waiting to the Empress. Writing a very long novel.",
 };
 const SC = (() => {
 const svg=(bg,i)=>`<svg class="scene" aria-hidden="true" viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice"><rect width="300" height="260" fill="${bg}"/>${i}</svg>`;

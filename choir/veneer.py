@@ -32,7 +32,8 @@ from pathlib import Path
 import re
 from typing import Any
 
-SHORT = {"marcus_aurelius": "Marcus", "sun_tzu": "Sun Tzu", "saint_paul": "Paul"}
+SHORT = {"marcus_aurelius": "Marcus", "sun_tzu": "Sun Tzu", "saint_paul": "Paul",
+         "murasaki_shikibu": "Murasaki"}  # Shikibu was a court title, not her name
 
 # figure → kind → {printed, shown, passage_id, source}. Lower case: these are not lines we wrote.
 phrases = json.loads(Path(__file__).with_name("phrases.json").read_text(encoding="utf-8"))["figures"]

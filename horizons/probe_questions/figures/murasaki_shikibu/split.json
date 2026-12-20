@@ -1,0 +1,12 @@
+{
+  "schema_version": "1",
+  "seed": "292c63dfc5506f9f90c5f83fa30d0129ec22734857762c1542d209f1de3bf9cc",
+  "rule": "seed = SHA-256 of the strata file's bytes followed by TEMPLATE's UTF-8 bytes; for each stratum, bank = 1 + (int(SHA-256(f\"{seed}:{stratum}\"), 16) mod 3), the question number held out; the other two questions grow the tree",
+  "strata_sha256": "d252290c120f8de50d6211b9e41a4753ec9b143a2d96db008283e7ef9f68ee2f",
+  "template_sha256": "0376dfecb41cd3707a93d1db6a4375f0f621ff470085c4f4ea3d05d4a3bbc3a4",
+  "bank": {
+    "FIG-murasaki_shikibu-1": 1,
+    "FIG-murasaki_shikibu-2": 1,
+    "FIG-murasaki_shikibu-3": 2
+  }
+}

@@ -1875,7 +1875,7 @@ def case_54(m):
 
 
 PHRASES = ROOT / "choir" / "phrases.json"
-PHRASES_SHA256 = "037eebf60ecabecaf23679627b804c27245e0f687e27209e65d3175cbc2b4bb8"
+PHRASES_SHA256 = "b40041ef96f153c86755a884062a498fd16eba33ce6e21e75e7e74b08c7f36b5"
 
 
 def said_by(view, script):
@@ -1956,7 +1956,7 @@ def case_55(m):
     figures = held["figures"]
     check(set(figures) == set(NAMES) and len(figures) == ROSTER_SIZE, f"figures {sorted(figures)}", m)
     check(set(held["kinds"]) == set(OURS) and len(held["kinds"]) == 14, f"kinds {held['kinds']}", m)
-    check(sum(map(len, figures.values())) == 188, "not 188 phrases", m)
+    check(sum(map(len, figures.values())) == 200, "not 200 phrases", m)
     for fid, mine in figures.items():
         check(set(mine) <= set(OURS), f"{fid}: {sorted(set(mine) - set(OURS))}", m)
         for kind, p in mine.items():

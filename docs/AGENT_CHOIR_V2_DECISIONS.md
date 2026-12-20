@@ -4302,14 +4302,36 @@ mistaken for one.)* Written 2026-12-17 from the commits named, each checked agai
   held-out share stayed 12 of 12: its four questions' concepts were not grown, by the rule. *Found:* the Oracle
   lookup ignores spelled terms (O18 governs breach matching only), so "values" maps to price theory as before;
   banked as a code question.
+- **Q26 — Murasaki joins: the roster is twenty-eight** (P10-F30, 2026-12-19 to 12-20; design chat under the owner's
+  delegation). *Roster:* handle "Feeling"; short name "Murasaki" (Shikibu was a court title); `IDENTITY_STEMS`
+  `murasaki`, `shikibu`. *Horizon:* her held files restored; the recompile matched the held hash byte for byte; 38
+  exceptions appended (84 across 15 figures); gate 28 figures, 0 hits, 0 block hits; window identical to the held
+  one. *Presence:* the picture approved by the owner; the bio blind-checked by a fresh reader (three claims, all
+  supported at 1010); twelve lines in her own or her characters' words, approved by the owner (three from the
+  diary; `builds_on` and `holds_with_more` keep the plain line: their only candidates opened a chunk, so the
+  speaker was not in the passage); her greeting is the diary's "So in spite of my better desires I am here".
+  view_probe re-pinned for the approved lines (188 → 200). *Dossier:* one `dossier_writer` call, $0.078; check
+  passed, 14 claims, none cut for a breach; development empty (every unit is dated c. 1010); blind verification by
+  Claude, sealed (`02ed8196…`, project note `murasaki-dossier-seal`): 14 supported; adopted by O80's rule. *Probe:*
+  strata Japan -- Court and courtiers; Man-woman relationships; Princes -- Japan; 15 calls, $0.0072; unmapped
+  27/42 = 0.64; one exact mapping (`email`, beyond); sealed predictions 3 of 6 (`16b73250…`): the questions are
+  written as a present-day asker's, not from her world. *Rulings:* her name stems mask the heroine and two other
+  Shikibus in her own passages: kept (the guard reads spelling, and the frozen writer prompt says `[name]` covers
+  more than the author). *Rejected:* exempting the heroine (a leak guard loosened for one figure). Machiavelli's
+  "Florence (Italy)" listed in `NOT_EPONYM` (the city; his stratum and seed stay as built). *Rejected:* listing it
+  as an eponym (rewrites a measured stratum after the fact); freezing clause 10's names at each build (loosens the
+  guard for every later figure). `--check --figure` on a figure with no strata of its own now refuses with the
+  reason, never DIFFERS (round 3's eight point to `--check --sf`). "Japanese fiction" and "Romance fiction" are
+  form headings; `FORM_REASON_FOR` gives her "Psychological fiction" drop her own reason and keeps Austen's.
+  *Recorded:* the probe's "beyond" lane holds unreached senses too; `find_breaches` flagged "money" for her (no
+  Japanese cell in `price_and_value`): kept, a candidate for the next class round.
 
 ---
 
 ## Locked product behaviour (do not reopen during implementation)
 
 *Amended in Phase 10: three rounds, not four (Q9); the asker may choose between the Host's two fours
-(Q14); a roster of twenty-eight is decided; twenty-seven are built, Murasaki's Horizon waits for the tree
-pass (Q18, Q21).*
+(Q14); a roster of twenty-eight, all built (Q18, Q21, Q26).*
 
 Carried from the source design as settled: exactly four figures per run; roster of twenty-four;
 Host / Choir / Editor naming (+ Detective added in V2); Researcher and Oracle as utilities; only

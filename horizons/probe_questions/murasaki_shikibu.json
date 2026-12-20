@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "source": "generate_domain_questions.py --assemble, no calls; one question per stratum: the question whose number split.json's bank names for that stratum (the seeded split rule), in stratum order, verbatim (O50); FIG-murasaki_shikibu-1.json sha256 c8bac9e9ff0d1d5f8a4c83dc5d4defe617b577f88432f8c6e51a9791baf1f591; FIG-murasaki_shikibu-2.json sha256 7669e197405fc4b6b0b571578e54446d9987fb173bb2bf0c36fdcdbdf50394c2; FIG-murasaki_shikibu-3.json sha256 41f85dae024d2a456c0218091deb8904e2102fb49ef8bd5e82b2c66c6209920f; split.json sha256 1c00585d17ebfe9f54a2dddc4b3a36335be61cdd98a890554f357d6d45e4a903",
+  "questions": [
+    "How might the Heian court’s attention to poetry, ceremony, and subtle social signals help me navigate status and belonging in modern workplaces?",
+    "How can I build a romantic partnership that makes room for both deep commitment and individual independence?",
+    "What does the debate over succession among Japan’s princes reveal about how societies adapt tradition to changing ideas of gender and equality?"
+  ]
+}

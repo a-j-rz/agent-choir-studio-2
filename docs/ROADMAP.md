@@ -4,17 +4,13 @@
 
 ## Next
 
-**1. Four more figures.** Maria Montessori, Murasaki Shikibu, Florence Nightingale and Emma Goldman, making twenty-eight. See [The figures](THE_FIGURES.md) for why.
-
-**2. A last round on the concept tree.** Filling the gaps that recent runs have shown. Like the four figures, it has to come before the next step, because every new concept changes what counts as a leak.
-
-**3. A fixed set of questions.** Eight to twelve, covering both kinds of run, missing facts, modern ideas, and questions the books can't settle. From then on, any two versions can be compared on the same ground. With it comes a tool for comparing finished runs, which sits outside and never feeds anything back.
+**1. A fixed set of questions.** Eight to twelve, covering both kinds of run, missing facts, modern ideas, and questions the books can't settle. From then on, any two versions can be compared on the same ground. With it comes a tool for comparing finished runs, which sits outside and never feeds anything back.
 
 It's also the obvious place to ask: **is any of this better than asking one good model?** That isn't decided.
 
-**4. A hundred questions.** The fixed set shows whether it breaks. This shows how it behaves: who leaks, on what, how often, and how much is just chance. The questions are sealed beforehand, and at least one author won't have seen how it's built.
+**2. A hundred questions.** The fixed set shows whether it breaks. This shows how it behaves: who leaks, on what, how often, and how much is just chance. The questions are sealed beforehand, and at least one author won't have seen how it's built.
 
-**5. Closing it down.** Freeze this version, write up what it found, and hand the lessons to whatever comes next.
+**3. Closing it down.** Freeze this version, write up what it found, and hand the lessons to whatever comes next.
 
 ## Ideas, not plans
 

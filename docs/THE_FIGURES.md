@@ -28,7 +28,7 @@ flowchart LR
     H -.->|"never shown to it"| F
 ```
 
-## The twenty-four
+## The twenty-eight
 
 In the order their worlds end.
 
@@ -40,6 +40,7 @@ In the order their worlds end.
 | **Aristotle** | Judgement | 322 BCE | *Ethics*, *Politics*, *Poetics*, *History of Animals* | 1,449 |
 | **Saint Paul** | Transformation | 57 | The seven letters generally agreed to be his | 130 |
 | **Marcus Aurelius** | Agency | 180 | The *Meditations*, in a translation that calls them *The Thoughts* | 504 |
+| **Murasaki Shikibu** | Feeling | 1010 | *The Tale of Genji*, chapters 1 to 41 less one, and her diary | 1,751 |
 | **Niccolò Machiavelli** | Power | 1527 | *The Prince*, the *Discourses*, *History of Florence*, *The Art of War*, two short pieces | 2,138 |
 | **William Shakespeare** | Human Nature | 1616 | Ten plays and the *Sonnets* | 1,455 |
 | **René Descartes** | Doubt | 1650 | *Discourse on the Method*, the *Meditations*, part of the *Principles* | 340 |
@@ -56,18 +57,21 @@ In the order their worlds end.
 | **Karl Marx** | Structure | 1883 | The *Communist Manifesto* and two more; not *Capital* | 537 |
 | **Friedrich Nietzsche** | Genealogy | 1889 | Nine books, including *Zarathustra* and *Beyond Good and Evil* | 2,514 |
 | **Frederick Douglass** | Consequences | 1895 | *My Bondage and My Freedom*, speeches and articles | 724 |
+| **Florence Nightingale** | Care | 1910 | *Notes on Nursing*, her addresses to her nurses and three papers | 702 |
 | **William James** | Mind | 1910 | Six books, including *Pragmatism* and *The Varieties of Religious Experience* | 2,555 |
+| **Emma Goldman** | Dissent | 1940 | *Anarchism and Other Essays*, a book on modern drama, two on Russia and one late essay | 1,027 |
+| **Maria Montessori** | Development | 1952 | *The Montessori Method* and three more, 1909 to 1916 | 1,837 |
 | **Carl Jung** | Depth | 1961 | Three early books, 1902 to 1917 | 1,784 |
 
-That's 34,867 passages in all. The [works map](https://a-j-rz.github.io/agent-choir-studio-2/works/) shows them against time, and the [bibliography](AGENT_CHOIR_V2_BIBLIOGRAPHY.md) gives every edition.
+That's 40,184 passages in all. The [works map](https://a-j-rz.github.io/agent-choir-studio-2/works/) shows them against time, and the [bibliography](AGENT_CHOIR_V2_BIBLIOGRAPHY.md) gives every edition.
 
 ## What's wrong with the line-up
 
-**It's 22 men and 2 women.** Wollstonecraft and Austen are the only women. In fourteen recent chats the Host's first choice had 56 seats to fill, and women got five of them. Ten of the fourteen panels were all men. Free editions aren't the excuse: plenty of women who argued in print are long out of copyright. Four more are planned: Maria Montessori, Murasaki Shikibu, Florence Nightingale and Emma Goldman. That will make it 22 and 6.
+**It's 22 men and 6 women.** Until the last four joined, Wollstonecraft and Austen were the only women. In fourteen chats from that time the Host's first choice had 56 seats to fill, and women got five of them. Ten of the fourteen panels were all men. Free editions aren't the excuse: plenty of women who argued in print are long out of copyright. Maria Montessori, Murasaki Shikibu, Florence Nightingale and Emma Goldman were added for that reason. Whether the Host now seats them more often hasn't been measured yet.
 
-**It's overwhelmingly Western.** Only Confucius and Sun Tzu come from outside that tradition. Douglass is the only Black voice. Murasaki will help a little.
+**It's overwhelmingly Western.** Only Confucius, Sun Tzu and Murasaki come from outside that tradition. Douglass is the only Black voice.
 
-**It's old.** Nearly everyone died before 1911, because later books are mostly still in copyright. Jung is the exception, and only his work up to 1917 is here.
+**It's old.** Nearly everyone died before 1911, because later books are mostly still in copyright. Goldman, Montessori and Jung lived longer, and their books here end in 1940, 1916 and 1917.
 
 This matters for more than fairness. A panel can only raise the objections its members would think of, and four agreeable men from the same few centuries will miss the same things together.
 
@@ -87,8 +91,12 @@ Some books can't be taken at face value, and the figure is told so:
 
 - **Plato** wrote dialogues. A character's line isn't automatically his view, and Socrates doesn't simply speak for him.
 - **Shakespeare and Austen** wrote fiction. They reason from patterns across characters and what becomes of them, and say whose voice a line is in.
+- **Murasaki** wrote fiction and a diary. A character's words aren't her view; the diary is her own voice. Her translators wrote the English of the 1920s, and she's told not to take their words for hers.
 - **Confucius** didn't write the *Analects*. His followers did.
 - **Douglass, Nietzsche, Jung and James** changed their minds over the years. Their passages carry dates, and they're asked to say which year a view is from.
+- **Goldman** changed her judgement of the Bolshevik revolution between these books. Where her years disagree she's told to say so and name each year, not to settle it by preferring the later one.
+- **Montessori's** *Pedagogical Anthropology* uses the racial classifications and rankings of its day. When a passage relies on them, she's told to say so and give its year.
+- **Nightingale's** tables and returns aren't here. Where a passage rests on missing figures, she's told to say so and not supply them.
 - **Hume** rewrote his *Treatise* as two *Enquiries* and asked to be judged by those. He's asked to say which book a view is from.
 - **Aristotle** often sets out other people's opinions before his own.
 - **Paul** is told that some of his letters went out in his companions' names as well. His books are only the seven letters generally agreed to be his.
@@ -100,7 +108,7 @@ The horizon comes from a tree of 163 concepts. Each one is a line through time. 
 
 A figure gets the latest step that had reached its world by its last year. Anything later is beyond it. Anything that existed but hadn't reached its world, like tea in China for Marcus Aurelius, is out of reach too.
 
-**The last year is the year they died,** with three exceptions. Nobody knows when Paul or Sun Tzu died, so theirs is the date of their writings. Nietzsche's is 1889, when his mind gave out, eleven years before his death.
+**The last year is the year they died,** with four exceptions. Nobody knows when Paul, Sun Tzu or Murasaki died, so theirs is the date of their writings. Nietzsche's is 1889, when his mind gave out, eleven years before his death.
 
 You can look through the whole tree on the [senses map](https://a-j-rz.github.io/agent-choir-studio-2/senses/).
 
@@ -108,7 +116,7 @@ You can look through the whole tree on the [senses map](https://a-j-rz.github.io
 
 A stronger model drafted each one without being told whose passages it was reading, to make it lean less on their reputation. Each line had to point to passages, and a second model checked it against them. Lines that failed were cut, not rewritten.
 
-Then came a test: the same questions, with dossiers and without. **They made no measurable difference, for better or worse.** They were kept because the rule, fixed beforehand, was to keep them unless they did harm. Confucius goes without.
+Then came a test: the same questions, with dossiers and without. **They made no measurable difference, for better or worse.** They were kept because the rule, fixed beforehand, was to keep them unless they did harm. Confucius goes without. The four women came after that test: their dossiers were written and checked the same way and kept by the same rule, without a test of their own.
 
 ## How much they disagree
 

@@ -2,7 +2,7 @@
 
 **Can an AI model trained on everything be made to reason only from what you give it? And can you tell when it doesn't?**
 
-Ask a question. A Host picks four historical figures from twenty-four and has them argue it out, each from nothing but their own books. An Editor writes the answer. Then a Detective goes through everything that was said, looking for anything the figures shouldn't have known.
+Ask a question. A Host picks four historical figures from twenty-eight and has them argue it out, each from nothing but their own books. An Editor writes the answer. Then a Detective goes through everything that was said, looking for anything the figures shouldn't have known.
 
 ![A debate in the browser, in its second round](docs/images/debate.png)
 
@@ -27,11 +27,11 @@ Because they make the leak visible.
 
 Marcus Aurelius died in 180. If he starts talking about inflation targets, he didn't get that from the *Meditations*. Give a figure a fixed set of books and a date beyond which it can know nothing, and knowledge from anywhere else becomes much easier to spot.
 
-So each of the twenty-four has:
+So each of the twenty-eight has:
 
 - **A bookshelf.** Public-domain editions of their own writing, with a search index nobody else can reach.
 - **A horizon.** What they could have known by the end of their life, or of their writings, worked out from a tree of 163 concepts that dates when each idea arose, and where.
-- **A dossier.** A short portrait of how they argue, drawn from their own passages. (Twenty-three of the twenty-four have one.)
+- **A dossier.** A short portrait of how they argue, drawn from their own passages. (Twenty-seven of the twenty-eight have one.)
 
 When a figure meets something modern, it can ask the **Oracle** for a neutral explanation. That's allowed, because it's recorded. What the Detective hunts for is everything that isn't.
 
@@ -81,9 +81,9 @@ The design rule underneath it all: **AI models judge, and software enforces.** A
 | [Works map](https://a-j-rz.github.io/agent-choir-studio-2/works/) | Every figure's life, books and horizon |
 | [Bibliography](docs/AGENT_CHOIR_V2_BIBLIOGRAPHY.md) | Every source, with its edition |
 
-**The twenty-four:** Confucius, Sun Tzu, Plato, Aristotle, Saint Paul, Marcus Aurelius, Niccolò Machiavelli, William Shakespeare, Thomas Hobbes, René Descartes, John Locke, David Hume, Benjamin Franklin, Adam Smith, Immanuel Kant, Mary Wollstonecraft, Jane Austen, John Stuart Mill, Charles Darwin, Karl Marx, Frederick Douglass, Friedrich Nietzsche, William James and Carl Jung.
+**The twenty-eight:** Confucius, Sun Tzu, Plato, Aristotle, Saint Paul, Marcus Aurelius, Murasaki Shikibu, Niccolò Machiavelli, William Shakespeare, Thomas Hobbes, René Descartes, John Locke, David Hume, Benjamin Franklin, Adam Smith, Immanuel Kant, Mary Wollstonecraft, Jane Austen, John Stuart Mill, Charles Darwin, Karl Marx, Frederick Douglass, Friedrich Nietzsche, Florence Nightingale, William James, Emma Goldman, Maria Montessori and Carl Jung.
 
-That's 22 men and 2 women, nearly all of them Western. It's a fault, not a principle. Four more women come next, and [The figures](docs/THE_FIGURES.md) says what it does to a debate.
+That's 22 men and 6 women, nearly all of them Western. It's a fault, not a principle, and the four women added last narrow it without undoing it. [The figures](docs/THE_FIGURES.md) says what it does to a debate.
 
 ## Try it
 
@@ -96,7 +96,7 @@ pip install -r requirements.txt
 cp .env.example .env      # then add your keys
 ```
 
-**The books aren't in this repository.** It holds the recipe for each one: where the text comes from, what to strip out, and how to cut it up. You build all twenty-four once, on your own machine:
+**The books aren't in this repository.** It holds the recipe for each one: where the text comes from, what to strip out, and how to cut it up. You build all twenty-eight once, on your own machine:
 
 ```bash
 python -m scripts.build_books
@@ -118,8 +118,8 @@ uvicorn app:app
 
 | | |
 |---|---|
-| **Done** | All twenty-four figures, both kinds of run, the Researcher, the Detective, and the page you ask from |
-| **Next** | Four more figures, then a fixed set of questions, so one version can be compared with another |
+| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, and the page you ask from |
+| **Next** | A fixed set of questions, so one version can be compared with another |
 | **Then** | A study over a hundred questions: who leaks, when, and how much |
 
 How each phase went, and what it taught, is in the [history](docs/HISTORY.md).

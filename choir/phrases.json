@@ -243,6 +243,20 @@
    "changes": {"printed": "it made me smile to think I had not seen it before", "shown": "It made me smile to think I had not seen it before.", "passage_id": "mm-met-c16-031", "source": "The Montessori Method (1909), Ch. XVI, Methods for the Teaching of Reading and Writing"},
    "falls_short": {"printed": "I have not made experiments along this line", "shown": "I have not made experiments along this line.", "passage_id": "mm-met-c17-038", "source": "The Montessori Method (1909), Ch. XVII, Description of the Method and Didactic Material Used"},
    "rests": {"printed": "it is enough that we state our point", "shown": "It is enough that we state our point.", "passage_id": "mm-met-c01-020", "source": "The Montessori Method (1909), Ch. I, A Critical Consideration of the New Pedagogy in Its Relation to Modern Science"}
+  },
+  "murasaki_shikibu": {
+   "arrives": {"printed": "So in spite of my better desires I am here", "shown": "So in spite of my better desires I am here.", "passage_id": "ms-diary-1-001", "source": "The Diary of Murasaki Shikibu (c. 1010), Part 1: As the autumn season approaches"},
+   "agrees": {"printed": "That is just what I think", "shown": "That is just what I think.", "passage_id": "ms-genji-05-027", "source": "the priest, in The Tale of Genji (c. 1010), Chapter 5: Murasaki"},
+   "disagrees": {"printed": "On the contrary", "shown": "On the contrary.", "passage_id": "ms-genji-31-004", "source": "Tō no Chūjō, in The Tale of Genji (c. 1010), Chapter 31: Makibashira"},
+   "asks": {"printed": "What do you think of that", "shown": "What do you think of that?", "passage_id": "ms-genji-29-033", "source": "the Lady from Ōmi, in The Tale of Genji (c. 1010), Chapter 29: The Royal Visit"},
+   "challenges": {"printed": "How can you say such a thing", "shown": "How can you say such a thing?", "passage_id": "ms-genji-21-024", "source": "Princess Ōmiya, in The Tale of Genji (c. 1010), Chapter 21: The Maiden"},
+   "answers": {"printed": "If you ask my opinion", "shown": "If you ask my opinion.", "passage_id": "ms-genji-26-037", "source": "her friend the dancer, in The Tale of Genji (c. 1010), Chapter 26: A Bed of Carnations"},
+   "asks_oracle": {"printed": "What is this thing", "shown": "What is this thing?", "passage_id": "ms-genji-41-010", "source": "Genji, in The Tale of Genji (c. 1010), Chapter 41: Mirage"},
+   "holds": {"printed": "I think I am not in the wrong", "shown": "I think I am not in the wrong.", "passage_id": "ms-diary-3-018", "source": "The Diary of Murasaki Shikibu (c. 1010), Part 3: Lady Dainagon is very small"},
+   "refines": {"printed": "let me explain what I mean", "shown": "Let me explain what I mean.", "passage_id": "ms-genji-13-026", "source": "the Akashi priest, in The Tale of Genji (c. 1010), Chapter 13: Akashi"},
+   "changes": {"printed": "I see that I have made a great mistake", "shown": "I see that I have made a great mistake.", "passage_id": "ms-genji-24-030", "source": "Genji, in The Tale of Genji (c. 1010), Chapter 24: The Butterflies"},
+   "falls_short": {"printed": "I am sorry I cannot describe it all exactly", "shown": "I am sorry I cannot describe it all exactly.", "passage_id": "ms-diary-1-022", "source": "The Diary of Murasaki Shikibu (c. 1010), Part 1: As the autumn season approaches"},
+   "rests": {"printed": "there is no more to be said", "shown": "There is no more to be said.", "passage_id": "ms-genji-30-008", "source": "Prince Sochi, in The Tale of Genji (c. 1010), Chapter 30: Blue Trousers"}
   }
  }
 }

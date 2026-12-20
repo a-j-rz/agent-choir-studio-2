@@ -63,7 +63,8 @@ benjamin_franklin:{s:A,h:'#c9c1b6',k:'long',f:'recede',g:1,w:'cravat',c:'#7b5136
 william_james:{s:A,h:'#7d6a58',f:'recede',b:'short',m:'full',w:'coat',c:'#4e5f4c',e:1},
 florence_nightingale:{s:A,h:'#5a3a26',k:'long',f:'part',x:1,w:'dress',c:'#1e1c22',t:['soft','#fbf8f1']},
 emma_goldman:{s:A,h:'#3a2a22',k:'long',f:'curly',g:1,x:1,w:'dress',c:'#3a3f4a'},
-maria_montessori:{s:A,h:'#cfcac2',k:'bun',f:'part',x:1,w:'dress',c:'#2c2a33',n:1}};
+maria_montessori:{s:A,h:'#cfcac2',k:'bun',f:'part',x:1,w:'dress',c:'#2c2a33',n:1},
+murasaki_shikibu:{s:'#f8f1e8',h:'#141012',k:'long',f:'part',w:'robe',c:'#6b3d8a'}};
 
 const call=(t,v,d)=>!v?'':Array.isArray(v)?t[v[0]](v[1]):t[v](d);
 const svg=i=>`<svg class="av" viewBox="0 0 100 100" aria-hidden="true">${i}</svg>`;
@@ -84,7 +85,7 @@ const lum=x=>{const n=parseInt(x.slice(1,7),16);return((n>>16)*.3+((n>>8)&255)*.
 const duo=(s,a,b,f=t=>t)=>s.replace(/#fff(?![0-9a-f])/g,'#ffffff').replace(/#[0-9a-f]{6}/g,x=>mix(a,b,f(lum(x))));
 const X=(id,v)=>{F[id].x2=v};
 X('frederick_douglass','dot broad firm angry 1');X('charles_darwin','tired round calm worry 1');X('william_shakespeare','narrow long smirk one');X('aristotle','dot long firm flat');X('karl_marx','dot broad firm angry 1');X('mary_wollstonecraft','dot long firm flat');X('david_hume','happy round grin arch');X('john_stuart_mill','tired long small worry 1');X('rene_descartes','side hook calm one');X('confucius','happy small calm arch 1');X('friedrich_nietzsche','wide long firm angry 1');X('niccolo_machiavelli','side hook smirk one');X('benjamin_franklin','happy round grin arch 1');X('william_james','narrow long calm one');X('marcus_aurelius','tired hook calm worry');
-X('maria_montessori','happy round calm arch 1');X('florence_nightingale','dot small calm flat');X('emma_goldman','dot round firm flat 1');
+X('maria_montessori','happy round calm arch 1');X('florence_nightingale','dot small calm flat');X('emma_goldman','dot round firm flat 1');X('murasaki_shikibu','narrow small small arch');
 Object.assign(F.niccolo_machiavelli,{f:'recede',z:1,q:0});Object.assign(F.aristotle,{h:'#5b4636',f:'swept',b:'short'});
 const arm=c=>P('M36 88Q18 76 -8 54L-8 110H34Z',c)+L('M20 96Q10 88 2 84',1.800);
 const PIC={
@@ -141,7 +142,16 @@ maria_montessori:()=>R('#dfe9d3')+Array.from({length:7},(_,i)=>E(50,50,47-i*2.2,
 // the lady with the lamp: the Turkish lantern on her night rounds at Scutari
 florence_nightingale:()=>R('#16162a')+[[64,80],[80,76],[92,73]].map(([x,y],i)=>R('#24223a',x,y,14-i*3,4-i*.8)).join('')+[46,36,27,20].map((r,i)=>C(26,64,r,['#201f34','#2e2738','#463532','#6a4a30'][i])).join('')+G_('translate(14 4) scale(.9)',fig('florence_nightingale'))+`<path d="M60 0H100V100H60Q74 60 60 0Z" fill="#0c0b18" opacity=".55"/>`+P('M44 84Q34 82 28 74L32 70Q38 76 46 78Z','#1e1c22')+E(29,71,2.600,2.200,A)+L('M28 58V68',1.600,'#3a2a1c')+E(28,56,3,3,'none',`stroke="#3a2a1c" stroke-width="1.600"`)+P('M21 70H35L33 67H23Z','#5a4a3a')+`<rect x="20" y="70" width="16" height="26" rx="5" fill="#ffe08a" ${S}/>`+[75,80,85,90].map(y=>L(`M20.500 ${y}H35.500`,1,'#d9a54a')).join('')+P('M21 96H35L33 99H23Z','#5a4a3a')+E(28,83,3.500,6,'#fff4c8',''),
 // arrested again: the police photograph
-emma_goldman:()=>duo(R('#b8b4ac')+Array.from({length:9},(_,i)=>L(`M0 ${8+i*10}H100`,.8,'#e8e4dc')+L(`M0 ${8+i*10}H7`,1.6,'#2b2b2b')).join('')+G_('translate(0 4)',fig('emma_goldman',{c:'#55524e'})),'#141210','#f2eee6')+`<rect x="30" y="80" width="40" height="17" rx="1" fill="#141210"/>`+L('M35 86H52M35 91H62',1.600,'#f2eee6')
+emma_goldman:()=>duo(R('#b8b4ac')+Array.from({length:9},(_,i)=>L(`M0 ${8+i*10}H100`,.8,'#e8e4dc')+L(`M0 ${8+i*10}H7`,1.6,'#2b2b2b')).join('')+G_('translate(0 4)',fig('emma_goldman',{c:'#55524e'})),'#141210','#f2eee6')+`<rect x="30" y="80" width="40" height="17" rx="1" fill="#141210"/>`+L('M35 86H52M35 91H62',1.600,'#f2eee6'),
+// eyes lowered to her page
+murasaki_shikibu:()=>R('#e6d3a4')+E(14,22,18,4,'#f3e3b6','')+E(80,12,16,3.500,'#f3e3b6','')+E(8,70,16,9,'#b9b48a','')+E(20,74,10,6,'#a8a676','')+R('#5b3a6a',93,0,7,70)+L('M93 0V70',1.200,'#2b1d1a')
++G_('rotate(-12 48 44)',P('M32 40C28 62 32 78 40 82H62C70 78 72 60 67 38Z','#1d1719')+D_('M31.500 34Q21 62 6 104H31Q30 72 34.500 46Z','#1d1719cc')+D_('M67.500 33Q79 60 98 104H74Q70 72 65.500 46Z','#1d1719cc')+Array.from({length:12},(_,i)=>L(`M${31.5+i*.25} ${34+i*1.2}Q${24-i*.4+(i%3)} ${64+i} ${6+i*2.1} 104`,.5+(i%4)*.35,'#0f0b0c')).join('')+Array.from({length:12},(_,i)=>L(`M${67.5-i*.2} ${33+i*1.2}Q${78+i*.3-(i%3)} ${62+i} ${98-i*2.1} 104`,.5+(i%4)*.35,'#0f0b0c')).join(''))
++P('M42 60L58 58L60 84L42 86Z','#f8f1e8')
++P('M-2 100Q4 80 28 76Q42 72 50 80Q66 72 84 78Q100 84 102 100Z','#6b3d8a')+[[14,92],[80,92],[90,82],[30,84]].map(([x,y])=>C(x,y,3.600,'#8a5cb0')+C(x,y,1.500,'#c9a95a')).join('')
++L('M40 74L54 100L72 74',7,'#e7d3a8')+L('M38 76L54 104L74 75',2.600,'#c0392f')+L('M45 76L54 94L64 76',2.200,'#b89ac8')
++G_('rotate(-12 48 44)',P('M46 17C34 19 30 33 32 46C34 60 42 68 52 68C62 67 68 58 67 44C66 30 58 16 46 17Z','#f8f1e8')
++L('M36 44Q39.500 46.200 43 44.500',1.500)+L('M50 43.500Q54 46.200 58 43.800',1.500)+E(39,35.500,2.600,1,'#4a3a3a','')+E(53.500,35,3,1,'#4a3a3a','')+L('M44.500 49Q42.500 54 45.500 55.500',1.300,'#9a6a52')+E(46,61,2.400,1.200,'#c0392f','')+E(37,53,3.400,1.800,'#e0705a33','')+E(59,52,3.400,1.800,'#e0705a33','')
++P('M45.200 14.500C36 15.500 30 25 31 40C33.500 31 38 25.500 44.400 22.500Z','#1d1719',`stroke="#141012" stroke-width="1"`)+P('M47.200 14.500C58 14.500 68.500 23 68 40C64.500 31 58 24.500 47.800 22.500Z','#1d1719',`stroke="#141012" stroke-width="1"`)+L('M46.100 15.600Q45.600 19 45.200 23.500',1.200,'#f8f1e8'))
 };
 const person=id=>PIC[id]?svg(PIC[id]()):null;
 const stone=(x,y,w,t,c)=>P(`M${x} ${y}L${x+1.500} ${y-t}L${x+w-1} ${y-t-1}L${x+w} ${y}Z`,c);

@@ -189,6 +189,13 @@
       "handle": "Development",
       "primary_contribution": "The child's spontaneous activity, the prepared environment, observation",
       "corpus": "built"
+    },
+    {
+      "figure_id": "murasaki_shikibu",
+      "name": "Murasaki Shikibu",
+      "handle": "Feeling",
+      "primary_contribution": "Feeling and its expression, rank and favour at court, women's lives, impermanence, the uses of fiction",
+      "corpus": "built"
     }
   ]
 }

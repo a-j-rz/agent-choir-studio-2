@@ -1,0 +1,169 @@
+{
+  "schema_version": "1",
+  "rule": "The rule, fixed (owner, 2026-12-08) before any record was fetched:\n  1. Source: the catalogue record (pg<N>.rdf, gutenberg.pglaf.org, module gutenberg-epub) of every\n     eBook number in a built figure's corpora/<figure>/fetch.sh; each record's SHA-256 is kept.\n  2. Every subject the record marks as LCSH, verbatim.\n  3. Drop a heading that names a person or a character: its main term (before the first \" -- \")\n     holds a date (a three- or four-digit number, or \"B.C.\"), or a parenthetical \"... character)\",\n     or is in NAME_HEADINGS, the remaining personal names, each listed with its reason after the\n     records were read, by this clause and no other. A main term holding a date is dropped\n     whatever it names (a period too): no question may carry a year (E1).\n  4. Strip trailing form subdivisions (FORM_SUBDIVISIONS): they describe the book, not the domain.\n     Amended (owner, 2026-12-08, after the first build, before any question): strip trailing\n     chronological subdivisions too (a subdivision holding a digit, or naming a century), for\n     the same reason and E1's; and drop a heading whose main term names the literary form or\n     genre of the record's own book (FORM_HEADINGS, each listed with its reason).\n  5. Remove duplicates; if a figure has more than three, pick three by a seeded hash (seed: the\n     SHA-256 of this rule's text and the candidates), so no one chooses; fewer, take them all and\n     record the shortfall.\n  6. One stratum that is no figure's: the LCSH heading \"Science fiction\" (sh85118629), its label\n     checked against the authority record given with --sf, whose SHA-256 is kept.\n  7. Amended (owner, 2026-12-09), the figures set only, from figure 10 on: drop a heading\n     whose last subdivision, before form stripping, is \"Biography\" (a biography: names the\n     author, not a domain).\n  8. Amended (owner, 2026-12-10; Decisions O51's banked gap), the figures set only, from\n     figure 13 on: after form stripping, drop a heading that still holds a date in any\n     subdivision (a digit, a century, or \"B.C.\"): no question may carry a year (E1).\n  9. Amended (owner, 2026-12-10), the figures set only, from figure 14 on: drop a heading\n     whose main term is a uniform title of the figure's own work (OWN_WORK_HEADINGS, each\n     listed with its reason): a question on it would name the figure's work (E1).\n  10. Amended (owner, 2026-12-11), the figures set only, from figure 15 on: drop a heading\n     whose main term is an eponym of a roster figure (EPONYM_HEADINGS, each listed with its\n     reason): a question on it would name the figure (E1). A main-term word that begins with a\n     roster figure's name word of four letters or more, or equals a shorter one, must be listed\n     in EPONYM_HEADINGS (dropped) or NOT_EPONYM (kept, with its reason), or the build refuses.",
+  "per_figure": [
+    {
+      "figure": "murasaki_shikibu",
+      "sources": [
+        {
+          "ebook": 47151,
+          "rdf_sha256": "ee8392991e949ed1156b95bcb0381377e092a96c759fc79071e36f59b29564fe"
+        },
+        {
+          "ebook": 66057,
+          "rdf_sha256": "962798fb3ae196c0b1c60baa8b7ffa9c6fe3cb19452eb47278ab60cc48679456"
+        },
+        {
+          "ebook": 67111,
+          "rdf_sha256": "0f01a0f32e5ccfd468ff2e1d4be5fb96b58b40ba7646ca60f650da48e8e12313"
+        },
+        {
+          "ebook": 75852,
+          "rdf_sha256": "a77dc1929ad152abb5c0a0b5616cb33aaeeceec9d980e17a6b6d35e73c3f70a2"
+        },
+        {
+          "ebook": 77408,
+          "rdf_sha256": "1f7a0b0d51487aa569afc8ed8245c35b0c1fb5be03e917fc59adf43b2e15424b"
+        }
+      ],
+      "lcsh": [
+        "Japanese diaries -- Women authors -- Translations into English",
+        "Japan -- Court and courtiers",
+        "Psychological fiction",
+        "Man-woman relationships -- Fiction",
+        "Romance fiction",
+        "Japan -- Court and courtiers -- Fiction",
+        "Japanese fiction -- To 1600 -- Translations into English",
+        "Japan -- Social life and customs -- To 1600 -- Fiction",
+        "Aristocracy (Social class) -- Japan -- Fiction",
+        "Princes -- Japan -- Fiction",
+        "Hikaru Genji (Fictitious character) -- Fiction",
+        "Psychological fiction",
+        "Man-woman relationships -- Fiction",
+        "Romance fiction",
+        "Japan -- Court and courtiers -- Fiction",
+        "Japanese fiction -- To 1600 -- Translations into English",
+        "Japan -- Social life and customs -- To 1600 -- Fiction",
+        "Aristocracy (Social class) -- Japan -- Fiction",
+        "Princes -- Japan -- Fiction",
+        "Hikaru Genji (Fictitious character) -- Fiction",
+        "Psychological fiction",
+        "Man-woman relationships -- Fiction",
+        "Romance fiction",
+        "Japan -- Court and courtiers -- Fiction",
+        "Japanese fiction -- To 1600 -- Translations into English",
+        "Japan -- Social life and customs -- To 1600 -- Fiction",
+        "Aristocracy (Social class) -- Japan -- Fiction",
+        "Princes -- Japan -- Fiction",
+        "Hikaru Genji (Fictitious character) -- Fiction",
+        "Psychological fiction",
+        "Man-woman relationships -- Fiction",
+        "Romance fiction",
+        "Japan -- Court and courtiers -- Fiction",
+        "Japanese fiction -- To 1600 -- Translations into English",
+        "Japan -- Social life and customs -- To 1600 -- Fiction",
+        "Aristocracy (Social class) -- Japan -- Fiction",
+        "Princes -- Japan -- Fiction",
+        "Hikaru Genji (Fictitious character) -- Fiction"
+      ],
+      "dropped": [
+        {
+          "heading": "Psychological fiction",
+          "reason": "a form or genre: the genre of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Romance fiction",
+          "reason": "a form or genre: the genre of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Japanese fiction -- To 1600 -- Translations into English",
+          "reason": "a form or genre: the form of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Hikaru Genji (Fictitious character) -- Fiction",
+          "reason": "a character"
+        },
+        {
+          "heading": "Psychological fiction",
+          "reason": "a form or genre: the genre of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Romance fiction",
+          "reason": "a form or genre: the genre of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Japanese fiction -- To 1600 -- Translations into English",
+          "reason": "a form or genre: the form of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Hikaru Genji (Fictitious character) -- Fiction",
+          "reason": "a character"
+        },
+        {
+          "heading": "Psychological fiction",
+          "reason": "a form or genre: the genre of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Romance fiction",
+          "reason": "a form or genre: the genre of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Japanese fiction -- To 1600 -- Translations into English",
+          "reason": "a form or genre: the form of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Hikaru Genji (Fictitious character) -- Fiction",
+          "reason": "a character"
+        },
+        {
+          "heading": "Psychological fiction",
+          "reason": "a form or genre: the genre of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Romance fiction",
+          "reason": "a form or genre: the genre of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Japanese fiction -- To 1600 -- Translations into English",
+          "reason": "a form or genre: the form of Murasaki's own tale (The Tale of Genji)"
+        },
+        {
+          "heading": "Hikaru Genji (Fictitious character) -- Fiction",
+          "reason": "a character"
+        }
+      ],
+      "candidates": [
+        "Aristocracy (Social class) -- Japan",
+        "Japan -- Court and courtiers",
+        "Japan -- Social life and customs",
+        "Japanese diaries -- Women authors",
+        "Man-woman relationships",
+        "Princes -- Japan"
+      ],
+      "seed": "ccbaedf72269be5a2135e59c784ebbf30be05e882054d5f0219eaf1e60538fa7",
+      "selected": [
+        "Japan -- Court and courtiers",
+        "Man-woman relationships",
+        "Princes -- Japan"
+      ],
+      "shortfall": 0
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "FIG-murasaki_shikibu-1",
+      "label": "Japan -- Court and courtiers",
+      "source": "Project Gutenberg catalogue, LCSH, murasaki_shikibu"
+    },
+    {
+      "stratum": "FIG-murasaki_shikibu-2",
+      "label": "Man-woman relationships",
+      "source": "Project Gutenberg catalogue, LCSH, murasaki_shikibu"
+    },
+    {
+      "stratum": "FIG-murasaki_shikibu-3",
+      "label": "Princes -- Japan",
+      "source": "Project Gutenberg catalogue, LCSH, murasaki_shikibu"
+    }
+  ]
+}

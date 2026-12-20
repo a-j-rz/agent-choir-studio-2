@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "figure_id": "murasaki_shikibu",
+  "lived": {
+    "born": null,
+    "died": null
+  },
+  "horizon_year": 1010,
+  "horizon_year_basis": "No death year is recorded, so the horizon is the date of her received text (O13; Sun Tzu's and Paul's precedent): her diary, whose entries run from the autumn of 1008 into 1010, the latest of her texts in this corpus; the parts of The Tale of Genji here (chapters 1–41, less one Waley omitted) were circulating by then, the diary mentioning the tale in 1008. She is last securely attested at court in 1013, in Fujiwara no Sanesuke's diary; proposed dates for her death run from about 1014 to 1031. Born about 973 (estimates run from 970 to 978). Tradition japanese, a new column (owner, 2026-12-18).",
+  "milieu": "Born into a minor branch of the Fujiwara at the Heian capital; her father, Fujiwara no Tametoki, was a scholar of Chinese and a provincial governor. Learned Chinese, which a woman was not expected to know, by listening to her brother's lessons. Went with her father to Echizen when he became its governor (996). Married Fujiwara no Nobutaka (about 998 or 999); her daughter, later known as Daini no Sanmi, was born about 999; widowed in 1001. Entered the service of Empress Shōshi, daughter of Fujiwara no Michinaga, about 1005 or 1006, and secretly taught her the poetry of Bai Juyi. Her diary records the birth of Shōshi's son, Prince Atsuhira, in 1008, and court life to 1010. Her name is a sobriquet: Shikibu refers to her father's post in the Ministry of Ceremonial, Murasaki perhaps to the heroine of her tale. Wrote The Tale of Genji (54 chapters), the diary and a collection of poems, in Japanese, in the kana script of court women.",
+  "traditions": [
+    {
+      "tradition": "japanese",
+      "basis": "Lived at the Heian court of Japan, c. 973 to after 1013: a world of Japanese court poetry and kana prose, Buddhism of the Tendai and Shingon schools, and Chinese learning (the classics, the histories, the poetry of Bai Juyi) received and naturalised over four centuries. The column is researched to her text date on Japanese sources and does not inherit chinese (owner, 2026-12-18): what reached the Heian court from China is dated where it reached Japan.",
+      "confidence": "high"
+    }
+  ],
+  "exceptions": [],
+  "oracle_epoch": "An educated person at the Heian court of Japan around the year 1010."
+}

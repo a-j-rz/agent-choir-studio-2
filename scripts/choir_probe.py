@@ -1897,6 +1897,7 @@ IDENTITY_STEMS = {
     "florence_nightingale": {"florenc", "nightingal"},
     "emma_goldman": {"emma", "goldman"},
     "maria_montessori": {"maria", "montessori"},
+    "murasaki_shikibu": {"murasaki", "shikibu"},
 }
 
 

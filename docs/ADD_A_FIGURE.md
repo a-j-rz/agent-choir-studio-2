@@ -35,7 +35,7 @@ The text stays on your machine. The recipe goes in the repository.
 
 **7. Work out the horizon.** A script does this from the tree and the dates.
 
-**8. Test it against their own words.** If the word check would accuse someone of a leak for a word in their own book, either the tree is wrong or the word is an exception, written down with its reason. There are 39 of those so far, across 11 figures.
+**8. Test it against their own words.** If the word check would accuse someone of a leak for a word in their own book, either the tree is wrong or the word is an exception, written down with its reason. There are 84 of those so far, across 15 figures.
 
 **9. Ask ordinary questions and see what's missing.** This measures the gaps. It doesn't fill them one figure at a time, or the tree would depend on the order people were added in.
 
