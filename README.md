@@ -14,8 +14,8 @@ This is a learning instrument, not a product. You do get an answer, but the poin
 
 ## The problem
 
-> What makes language models powerful is that they know everything.
-> What makes them hard to trust as a component is that they know everything.
+> What makes language models powerful is that they're trained on everything.
+> What makes them hard to trust inside an agentic system is the same thing: they bring in what they've read elsewhere, right or wrong.
 
 Tell a model to answer only from the documents you hand it, and it mostly will. Then it fills a gap from memory, in exactly the same voice, and you can't see the join.
 
