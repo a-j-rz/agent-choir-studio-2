@@ -15,7 +15,7 @@
    TYPE Spectral for titles, Inter for everything read
    LAYOUT title and tallies across the top, controls, then the chart full width with a sticky reading panel at the right */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e7f2);--mut:light-dark(#6b6660,#9a97ab);--rule:light-dark(#e4e1dc,#262838);--pan:light-dark(#f6f4f0,#151726);--acc:light-dark(#1d2bd8,#8f99ff);
---greco-roman:light-dark(#d4572a,#f07a4f);--chinese:light-dark(#b08a12,#e2bd45);--latin-medieval:light-dark(#8a4fb3,#b98ae0);--islamic-golden-age:light-dark(#5f7f1f,#9cc256);--european-early-modern:light-dark(#2f6fd6,#6ea2ff);--european-modern:light-dark(#0f7f7c,#3cc3bd);--global-modern:light-dark(#c8336e,#f1709f)}
+--greco-roman:light-dark(#d4572a,#f07a4f);--chinese:light-dark(#b08a12,#e2bd45);--latin-medieval:light-dark(#8a4fb3,#b98ae0);--islamic-golden-age:light-dark(#5f7f1f,#9cc256);--european-early-modern:light-dark(#2f6fd6,#6ea2ff);--european-modern:light-dark(#0f7f7c,#3cc3bd);--global-modern:light-dark(#c8336e,#f1709f);--japanese:light-dark(#8c5a2b,#d39a5e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -157,7 +157,7 @@ tr.sel td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CLS={A:'General works',B:'Philosophy, psychology, religion',C:'Auxiliary sciences of history',D:'World history',G:'Geography, anthropology',H:'Social sciences',J:'Political science',K:'Law',L:'Education',P:'Language and literature',Q:'Science',R:'Medicine',S:'Agriculture',T:'Technology',U:'Military science',V:'Naval science'};
-const TN={'greco-roman':'Greek and Roman','chinese':'Chinese','latin-medieval':'Latin medieval','islamic-golden-age':'Islamic golden age','european-early-modern':'European early modern','european-modern':'European modern','global-modern':'Global modern'};
+const TN={'greco-roman':'Greek and Roman','chinese':'Chinese','latin-medieval':'Latin medieval','islamic-golden-age':'Islamic golden age','european-early-modern':'European early modern','european-modern':'European modern','global-modern':'Global modern','japanese':'Japanese'};
 const yr=y=>y<0?(-y)+' BCE':String(y);
 const col=t=>`var(--${t})`;
 const KN=[[-1000,0],[-300,.19],[500,.3],[1500,.43],[1800,.62],[2030,1]];
