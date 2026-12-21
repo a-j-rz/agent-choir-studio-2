@@ -410,8 +410,8 @@ function counted() {  // beside the last step; apart from the list, so that its 
 const order = () => ROSTER.length ? ROSTER.map(f => f.figure_id) : AV.ids;  // the roster's, which the Host follows
 // P11-A_02: the faces are shown in time order, a sorted copy; order() above, which judged() reads, never changes
 const byTime = list => [...list].sort((a, b) => (a.sort_year ?? Infinity) - (b.sort_year ?? Infinity) || (a.figure_id < b.figure_id ? -1 : a.figure_id > b.figure_id ? 1 : 0));
-const shown = () => ROSTER.length ? byTime(ROSTER).map(f => f.figure_id) : AV.ids;
-const all24 = () => `<div class="grid24" style="--cols:${Math.ceil(shown().length / 4)}">${shown().map(f => face(f, fullName(f))).join('')}</div>`;  // four rows
+const faceOrder = () => ROSTER.length ? byTime(ROSTER).map(f => f.figure_id) : AV.ids;
+const all24 = () => `<div class="grid24" style="--cols:${Math.ceil(faceOrder().length / 4)}">${faceOrder().map(f => face(f, fullName(f))).join('')}</div>`;  // four rows
 let wrote = {key: '', ids: []};
 function judged() {  // whose assessment is written. The view says how many, and who is next: in the roster's order that says who
   const C = V.progress.cast, key = `${run}/${V.pauses.length}/${C?.attempt}`, all = order();
@@ -1135,7 +1135,7 @@ function route() {
 }
 window.onhashchange = route;
 document.head.append(Object.assign(document.createElement('style'), {textContent: SC.css}));
-const waits = () => { const all = shown(); $('wait').style.cssText = `--half:${Math.ceil(all.length / 2)};--quarter:${Math.ceil(all.length / 4)}`; redraw($('wait'), all.map((f, i) => face(f, fullName(f), {alone: true, tab: i ? -1 : 0})).join('')); };  // two rows, or four on a narrow screen
+const waits = () => { const all = faceOrder(); $('wait').style.cssText = `--half:${Math.ceil(all.length / 2)};--quarter:${Math.ceil(all.length / 4)}`; redraw($('wait'), all.map((f, i) => face(f, fullName(f), {alone: true, tab: i ? -1 : 0})).join('')); };  // two rows, or four on a narrow screen
 function named(roster) { ROSTER = roster; waits(); if (V) pane(); }
 waits(); pane(); route();
 fetch('/view/roster').then(r => r.ok ? r.json() : Promise.reject()).then(named).catch(() => {});

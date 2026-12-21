@@ -126,6 +126,10 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
         picture, the pane's gallery and the About strip, from /view/roster's sort_year in the roster's order; the
         guess of who is assessed still reads the roster's order; the columns n/4 and n/2 from the roster's length
         (needs a JavaScript engine: without one, a SKIP)
+    84  P11-A_12: every page's script parses as a whole: each page under frontend/ and docs/ with an inline
+        script, its inline scripts joined in document order, and every .js under frontend/; parsed, never run,
+        by node --check, else JavaScriptCore's checkSyntax, named in the case's line; a name declared twice
+        must fail it too (needs a JavaScript engine: without one, a SKIP)
     80  the docs hold together (P10-J): every relative link in the README and docs/*.md leads to a file that
         exists, and to a heading there when it names one; no code names a page that doesn't exist
     81  the run page is gone (P10-K): the folder docs/run does not exist, and no tracked .html, .py, .md or .js file
@@ -1760,6 +1764,68 @@ def case_81(m):
     return None
 
 
+# ---------------------------------------------------------------- P11-A_12: every page's script parses
+
+
+# The parser: node's --check when node is here, else JavaScriptCore's own checkSyntax. Each parses a whole file as
+# a script and runs none of it. Chosen once, so the case's line can say which ran.
+NODE = shutil.which("node")
+JSC_HERE = shutil.which("jsc") or (JSC if Path(JSC).is_file() else None)
+JS_PARSER = "node --check" if NODE else "jsc checkSyntax" if JSC_HERE else None
+SCRIPT = re.compile(r"<script(\s[^>]*)?>(.*?)</script>", re.S | re.I)  # to the first </script>, as a browser reads
+CANARY = "(a name declared twice)"
+
+
+def parse(sources: dict[str, str]) -> dict[str, tuple[str, int | None]]:
+    """The error of each source that does not parse, and its line, by JS_PARSER: parsed whole, none of it run."""
+    with tempfile.TemporaryDirectory() as tmp:
+        files = {name: Path(tmp) / f"{i}.js" for i, name in enumerate(sources)}
+        for name, file in files.items():
+            file.write_text(sources[name], encoding="utf-8")
+        if NODE:
+            errors = {}
+            for name, file in files.items():
+                done = subprocess.run([NODE, "--check", str(file)], capture_output=True, text=True, timeout=60)
+                if done.returncode:
+                    line = re.search(rf"{re.escape(str(file))}:(\d+)", done.stderr)
+                    said = re.search(r"^\w*Error: .*$", done.stderr, re.M)
+                    errors[name] = (said.group(0) if said else done.stderr.strip()[-300:],
+                                    int(line.group(1)) if line else None)
+            return errors
+        driver = Path(tmp) / "driver.js"
+        driver.write_text(f"const F={json.dumps({n: str(f) for n, f in files.items()})},OUT={{}};\n"
+                          "for(const n in F)try{checkSyntax(F[n])}catch(e){OUT[n]=[String(e),e.line??null]}\n"
+                          "print(JSON.stringify(OUT))", encoding="utf-8")
+        done = subprocess.run([JSC_HERE, str(driver)], capture_output=True, text=True, timeout=120)
+    if done.returncode:
+        raise RuntimeError((done.stdout + done.stderr)[-900:])
+    return {name: tuple(error) for name, error in json.loads(done.stdout).items()}
+
+
+def case_84(m):
+    if JS_PARSER is None:
+        return Skip("no JavaScript engine here")
+    sources = {}
+    for page in sorted([*(ROOT / "frontend").rglob("*.html"), *DOCS.rglob("*.html")]):
+        name = str(page.relative_to(ROOT))
+        inline = [(attrs.strip(), body) for attrs, body in SCRIPT.findall(page.read_text(encoding="utf-8"))
+                  if not re.search(r"\bsrc\s*=", attrs)]
+        for attrs, _ in inline:
+            check(not attrs, f"{name}: an inline <script {attrs}>, which this case cannot parse as a plain script", m)
+        if inline:  # one realm sees a page's scripts one after another; a ; between keeps two from joining
+            sources[name] = "\n;\n".join(body for _, body in inline)
+    sources |= {str(f.relative_to(ROOT)): f.read_text(encoding="utf-8") for f in sorted((ROOT / "frontend").rglob("*.js"))}
+    sources[CANARY] = "let twice = 1;\nlet twice = 2;\n"
+    errors = parse(sources)
+    check(CANARY in errors, f"{JS_PARSER} passed a name declared twice: it is not parsing", m)
+    for name, (said, line) in errors.items():
+        if name != CANARY:
+            text = sources[name].splitlines()[line - 1].strip()[:90] if line else "?"
+            m.append(f"{name}: {said} (line {line} of its scripts: {text})")
+    check(len(sources) >= 11 and "frontend/view.html" in sources, f"only {sorted(sources)}: the list is broken", m)
+    return None
+
+
 # ---------------------------------------------------------------- 10-G: the answer's length
 
 
@@ -2887,7 +2953,7 @@ def case_76(m):
     got = drawn(f"const VIEWS={json.dumps(views)},ROSTER={json.dumps(roster)},AV={{ids:['x']}},OUT={{}},face=f=>f;let wrote={{key:'',ids:[]}};"
                 "OUT.wall=all24();"
                 "for(const k in VIEWS){run=k;OUT[k]=VIEWS[k].map(v=>{V=v;return [hostList(),counted(),judged()]})}",
-                "h", "count", "facts", "list2", "order", "byTime", "shown", "fullName", "all24",
+                "h", "count", "facts", "list2", "order", "byTime", "faceOrder", "fullName", "all24",
                 functions=("hostList", "counted", "judged"))
     if isinstance(got, Skip):
         return got
@@ -2957,9 +3023,9 @@ async def case_83(m):
     code = ("let wrote={key:'',ids:[]};const OUT={},W={style:{}},$=()=>W,redraw=(e,x)=>{e.html=x},face=f=>`[${f}]`,"
             "AV={ids:['x']};let ROSTER;"
             "for(const [k,r] of Object.entries(ROSTERS)){ROSTER=r;wrote={key:'',ids:[]};const wall=all24();waits();"
-            "V=VIEW;OUT[k]={wall,home:[W.style.cssText,W.html],shown:shown(),order:order(),lit:judged()}}")
+            "V=VIEW;OUT[k]={wall,home:[W.style.cssText,W.html],shown:faceOrder(),order:order(),lit:judged()}}")
     got = drawn(f"const VIEW={json.dumps(view)},ROSTERS={json.dumps({'all': roster, 'small': small})};" + code,
-                "h", "order", "byTime", "shown", "fullName", "all24", "waits", functions=("judged",))
+                "h", "order", "byTime", "faceOrder", "fullName", "all24", "waits", functions=("judged",))
     if isinstance(got, Skip):
         return got
     a, s = got["all"], got["small"]
@@ -3393,6 +3459,7 @@ CASES = [
     ("81 the run page is gone, and nothing links to it", case_81),
     ("82 the stance: posted, refused, shown beside the length", case_82),
     ("83 the faces in time order, in even rows", case_83),
+    (f"84 every page's script parses as a whole · {JS_PARSER or 'no engine'}", case_84),
 ]
 
 
