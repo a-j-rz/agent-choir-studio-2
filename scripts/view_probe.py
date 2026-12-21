@@ -1996,25 +1996,41 @@ def css_rules(source) -> list[tuple[list[str], dict[str, str]]]:
     sheet = re.sub(r"/\*.*?\*/", "", source[source.index("<style>") + 7:source.index("</style>")], flags=re.S)
     out = []
     for head, body in re.findall(r"([^{}]+)\{([^{}]*)\}", sheet):
-        selectors, depth, part = [], 0, ""
-        for ch in head.strip():  # split at commas outside brackets: :has(…), :not(…) and :is(…) hold their own
-            depth += (ch in "([") - (ch in ")]")
-            if ch == "," and depth == 0:
-                selectors.append(part.strip())
-                part = ""
-            else:
-                part += ch
-        selectors.append(part.strip())
         decls = dict(d.split(":", 1) for d in (x.strip() for x in body.split(";")) if ":" in d)
-        out.append(([s for s in selectors if s], {k.strip(): v.strip() for k, v in decls.items()}))
+        out.append((selector_list(head), {k.strip(): v.strip() for k, v in decls.items()}))
     return out
 
 
+def selector_list(head) -> list[str]:
+    """A selector list split at its commas outside brackets: :has(…), :not(…) and :is(…) hold their own."""
+    selectors, depth, part = [], 0, ""
+    for ch in head.strip():
+        depth += (ch in "([") - (ch in ")]")
+        if ch == "," and depth == 0:
+            selectors.append(part.strip())
+            part = ""
+        else:
+            part += ch
+    selectors.append(part.strip())
+    return [s for s in selectors if s]
+
+
 def specificity(selector) -> tuple[int, int, int]:
-    """Enough for the selectors these cases weigh: ids; classes, attributes and pseudo-classes; elements."""
-    plain = selector.replace("::", " ")
-    return (plain.count("#"), plain.count(".") + plain.count("[") + plain.count(":"),
-            len(re.findall(r"(?:^|[\s>~+(])([a-z]+)", plain)))
+    """Enough for the selectors these cases weigh: ids; classes, attributes and pseudo-classes; elements. As in
+    Selectors 4, :not(), :is() and :has() count as their most specific argument, and :where() as nothing (16b)."""
+    total, rest = (0, 0, 0), selector
+    while found := re.search(r":(not|is|has|where)\(", rest):
+        depth, end = 1, found.end()
+        while depth:
+            depth += (rest[end] == "(") - (rest[end] == ")")
+            end += 1
+        if found.group(1) != "where":
+            best = max(specificity(a) for a in selector_list(rest[found.end():end - 1]))
+            total = tuple(x + y for x, y in zip(total, best))
+        rest = rest[:found.start()] + rest[end:]
+    plain = rest.replace("::", " ")
+    return (total[0] + plain.count("#"), total[1] + plain.count(".") + plain.count("[") + plain.count(":"),
+            total[2] + len(re.findall(r"(?:^|[\s>~+(])([a-z]+)", plain)))
 
 
 def case_89(m):
@@ -2041,12 +2057,14 @@ def case_90(m):
             continue
         named = re.search(r'aria-label="([^"]*)"', group.group(1))
         check(named and named.group(1) == caption, f"{fid}: its name {named and named.group(1)!r}", m)
-        check(re.fullmatch(rf'<div class="stops"></div><span class="mark"></span><span class="cap">{caption}</span>',
+        check(re.fullmatch(rf'<div class="stops"></div><span class="mark"></span><span class="cap" aria-hidden="true">'
+                           rf'{caption}</span>',
                            group.group(2)), f"{fid}: the track, its icon, then its caption: {group.group(2)!r}", m)
     for gone_ in ("Length of the answer", "How the panel debates"):
         check(gone_ not in source, f"still there: {gone_}", m)
     cap = [d for sels, d in css_rules(source) if ".cap" in sels]
-    check(cap and cap[0].get("border-top") == "1px solid var(--line)" and cap[0].get("font-size") == "12px"
+    check(cap and cap[0].get("border-top") == "1px solid var(--line)" and cap[0].get("font-size") == "11px"
+          and cap[0].get("margin-top") == "4px" and cap[0].get("padding-top") == "2px"
           and cap[0].get("color") == "var(--soft)" and cap[0].get("text-align") == "center", f"the caption: {cap}", m)
     pick = [d for sels, d in css_rules(source) if ".pick" in sels]  # the caption under the track, as wide as it
     check(pick and pick[0].get("grid-template-columns") == "auto auto", f"the caption's column: {pick}", m)
@@ -2066,9 +2084,9 @@ def case_91(m):
           and re.search(r"document\.querySelector\('#stance \.mark'\)\.innerHTML = marks\(STANCE\);", source),
           "the icons are not put beside the tracks", m)
     rules = css_rules(source)
-    hidden = [d for sels, d in rules if ".mark svg" in sels]
+    hidden = [d for sels, d in rules if ".pick .mark svg" in sels]
     check(hidden and hidden[0].get("display") == "none" and hidden[0].get("color") == "var(--tc)"
-          and hidden[0].get("width") == hidden[0].get("height") == "28px", f"the icons: {hidden}", m)
+          and hidden[0].get("width") == hidden[0].get("height") == "22px", f"the icons: {hidden}", m)
     tc_uses = {sel: d for sels, d in rules for sel in sels if "var(--tc)" in " ".join(d.values())}
     for sel, prop in ((".stops label::after", "background"), (".stops input", "border"),
                       (".stops input:checked", "background")):
@@ -2121,6 +2139,77 @@ def case_92(m):
     check(not boxed, f"a border or box: {boxed}", m)
     pick = [d for sels, d in css_rules(source) if ".pick" in sels]
     check(pick and pick[0].get("border") == "0", "a fieldset with a border", m)
+
+
+def case_93(m):
+    """The question first (16b): a tall question, and the choices one low row under it, with Ask at its right."""
+    source = PAGE.read_text(encoding="utf-8")
+    style = source[source.index("<style>"):source.index("</style>") + 8]
+    narrow = re.search(r"@media\(max-width:599px\)\{((?:[^{}]*\{[^{}]*\})*)\}", style)
+    wide = css_rules(style.replace(narrow.group(0), "") if narrow else style)  # the rules at 600px and wider
+    small = css_rules(f"<style>{narrow.group(1)}</style>") if narrow else []
+    one = lambda rules, sel: {k: v for sels, d in rules if sel in sels for k, v in d.items()}  # later rules win
+    tall = re.fullmatch(r"(\d+)px", one(wide, ".box textarea").get("min-height", ""))
+    check(tall and int(tall.group(1)) >= 250, f"the question's min-height: {one(wide, '.box textarea').get('min-height')}", m)
+    check(re.search(r'<div class="ask"><div class="picks"><fieldset id="length" [^>]*>.*?</fieldset>'
+                    r'<fieldset id="stance" [^>]*>.*?</fieldset></div><button id="send" class="go"', source),
+          "not the length, then the stance, then Ask", m)
+    for sel in (".ask", ".picks"):  # a row: flex, not turned to a column, centred
+        d = one(wide, sel)
+        check(d.get("display") == "flex" and d.get("flex-direction", "row") == "row" and d.get("align-items") == "center",
+              f"{sel} is not a centred row at 600px and wider: {d}", m)
+    check(one(wide, ".picks").get("gap") == "22px", f"the choices are not 22px apart: {one(wide, '.picks')}", m)
+    check(one(wide, ".box .go").get("margin-left") == "auto", f"Ask is not pushed to the right: {one(wide, '.box .go')}", m)
+    check(narrow, "no rule below 600px", m)
+    check(one(small, ".box .go").get("width") == "100%", f"Ask is not full width below 600px: {one(small, '.box .go')}", m)
+    check(one(small, ".ask").get("display") == "grid" and "grid-template-columns" not in one(small, ".ask")
+          and one(small, ".picks").get("flex-direction") == "column", "below 600px, not the choices stacked over Ask", m)
+    for fid, caption in CAPTIONS.items():
+        group = re.search(rf'<fieldset id="{fid}" [^>]*aria-label="([^"]*)"[^>]*>.*?<span class="cap"([^>]*)>([^<]*)</span>',
+                          source)
+        check(group and group.group(1) == group.group(3) == caption, f"{fid}: the caption is not its name", m)
+        check(group and group.group(2) == ' aria-hidden="true"', f"{fid}: a caption screen readers would read twice", m)
+
+
+# the shown icon's ancestors, from its span up: (element, its id and classes)
+ICON_UP = [("span", {".mark"}), ("fieldset", {"#length", "#stance", ".pick"}), ("div", {".picks"}), ("div", {".ask"}),
+           ("div", {".box"}), ("div", set()), ("section", {"#home"}), ("main", {"#mid"}), ("div", {"#app"}),
+           ("body", set()), ("html", set())]
+
+
+def case_94(m):
+    """The icon's size (16b): the rule that sizes the shown icon gives 22px, and every other rule that could reach it
+    and sizes it is strictly less specific. 16's `.mark svg` tied the page's `svg:not(…)`, and won on order alone."""
+    source = PAGE.read_text(encoding="utf-8")
+
+    def compound(part, tag, names):  # the part's element and its ids and classes, its :…(…) and […] set aside
+        bare = re.sub(r"\[[^\]]*\]", "", re.sub(r":[\w-]+(\((?:[^()]|\([^()]*\))*\))?", "", part))
+        element = re.match(r"[a-z]*", bare).group(0)
+        return (not element or element == tag) and set(re.findall(r"[#.][\w-]+", bare)) <= names
+
+    def reaches(sel):  # descendant or child, both read as descendant: more rules are weighed, never fewer
+        hollow = re.sub(r"\((?:[^()]|\([^()]*\))*\)", "()", sel)  # what is inside :not(…) or :has(…) is no step up
+        parts = [x for x in re.split(r"\s*[\s>~+]\s*", hollow) if x]
+        if "::" in parts[-1] or not compound(parts[-1], "svg", set()):
+            return False
+        up = iter(ICON_UP)
+        return all(any(compound(p, tag, names) for tag, names in up) for p in reversed(parts[:-1]))
+
+    sizing = [(specificity(sel), sel, d) for sels, d in css_rules(source) for sel in sels
+              if reaches(sel) and ({"width", "height"} & d.keys())]
+    check(not [s for _, s, d in sizing if "!important" in d.get("width", "") + d.get("height", "")],
+          "an !important size on the icon", m)
+    shown = [x for x in sizing if x[2].get("display") == "none" and x[2].get("color") == "var(--tc)"]  # the icon rule
+    check(len(shown) == 1, f"the icon's own rule: {[x[1] for x in shown]}", m)
+    if not shown:
+        return None
+    spec, sel, d = shown[0]
+    check(d.get("width") == d.get("height") == "22px", f"{sel} sizes the icon at {d.get('width')} × {d.get('height')}", m)
+    rivals = [f"{s} {sp}" for sp, s, _ in sizing if s != sel and sp >= spec]
+    check(not rivals, f"as specific as {sel} {spec}, or more: {rivals}", m)
+    check(re.search(r'const marks = .*<svg data-for="\$\{v\}" viewBox="2 2 20 20" aria-hidden="true">', source),
+          "the icons are not framed on their drawings", m)
+    return None
 
 
 # ---------------------------------------------------------------- 10-G: the answer's length
@@ -3768,6 +3857,8 @@ CASES = [
     ("90 each choice's caption, and its group's name", case_90),
     ("91 each choice's icon and colour; Full essay still not available", case_91),
     ("92 no switch, and no box round a stance", case_92),
+    ("93 the question first: a tall box, then the choices and Ask in one row", case_93),
+    ("94 the icon's size: one rule gives 22px, and none as specific overrides it", case_94),
 ]
 
 
