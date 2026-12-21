@@ -1881,8 +1881,11 @@ async def case_82(m):
     order = [box.find(x) for x in ('<fieldset id="length"', '<fieldset id="stance"', '<button id="send"')]
     check(-1 not in order and order == sorted(order), f"the box: {order}", m)
     check('<fieldset id="stance" role="radiogroup" aria-label="How the panel debates"><div class="two">'
-          '</div><span class="small">Applies when the panel takes turns.</span></fieldset>' in box,
-          "the control or its one line", m)
+          '</div></fieldset>' in box, "the control", m)
+    # owner, 2026-12-21: no explainer line; collegiate green and adversarial red when chosen
+    check(re.search(r"#stance label:has\(\[value=collegiate\]:checked\)\{background:var\(--ok\)\}", source)
+          and re.search(r"#stance label:has\(\[value=adversarial\]:checked\)\{background:var\(--hot\)\}", source)
+          and "--hot:light-dark(" in source, "each stance's colour when chosen", m)
     made = re.search(r"querySelector\('#stance \.two'\)\.innerHTML = (.*);\n", source).group(1)
     labels = run_js(f"{page_js('STANCE')}\nconst OUT={made};")
     if isinstance(labels, Skip):
