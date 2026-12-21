@@ -125,6 +125,9 @@ max-height:230px;overflow:auto;white-space:pre-wrap}
 .record dl{display:grid;grid-template-columns:150px 1fr;gap:2px 12px;margin:6px 0;font-size:13px}
 .record dt{color:var(--muted)}.record dd{margin:0;white-space:pre-wrap}
 .record .oracle{border-left:3px solid var(--line);padding-left:10px;margin:6px 0}
+.record .move{margin:6px 0 8px 22px;padding:1px 0 1px 12px;border-left:3px solid var(--line);font-size:13px}
+.record .move p{margin:2px 0}.record .mv-quote{font-family:var(--serif)}.record .mv-reply{white-space:pre-wrap}
+.record .mv-outcome{color:var(--muted);font-size:12px}
 .record .private{color:var(--muted);font-size:12px;font-style:italic;margin:0}
 .record details.passage{font-size:13px;margin:2px 0}.record details.passage summary{cursor:pointer}
 .record details.passage p{white-space:pre-wrap;color:var(--muted);margin:4px 0 6px 16px}
@@ -423,7 +426,88 @@ def oracle_html(o) -> str:
             f"{dl(rows)}</div>")
 
 
-def turn_html(t) -> str:
+# ---------------------------------------------------------------- P11-A_15b: a turn's moves, in order
+
+RELATIONS = {"agrees": "Agrees with", "disagrees": "Disagrees with", "builds_on": "Builds on"}
+MOVED = {"respond": "Answers the challenge from", "close": "Closes its challenge to"}
+MOVE_IDS = {"respond": "Responds to challenge", "close": "Closes challenge"}  # with the id, when no turn holds it
+NO = object()  # a move with no quote, or no reply, of its own
+
+
+def ring_of(rounds) -> dict:
+    """The run's turns by round and seat (a question's or challenge's id names them), and its names."""
+    turns = [t for r in rounds for t in r["turns"]]
+    return {"turns": {(t["round"], t["seat"]): t for t in turns},
+            "names": {t["figure_id"]: t["name"] for t in turns}}
+
+
+def raised(ring, ref):
+    """A question (q2.1) or challenge (c2.1.1: round, seat, number) by its id: (the turn that raised it, the
+    object), or None when no turn holds it."""
+    m = re.fullmatch(r"([qc])(\d+)\.(\d+)(?:\.(\d+))?", str(ref or ""))
+    t = m and (ring or {}).get("turns", {}).get((int(m[2]), int(m[3])))
+    if not t:
+        return None
+    if m[1] == "q":
+        x = None if m[4] else t.get("question")
+    else:
+        mine = t.get("challenges") or []
+        x = mine[int(m[4]) - 1] if m[4] and 1 <= int(m[4]) <= len(mine) else None
+    return (t, x) if x else None
+
+
+def who(ring, fid) -> str:
+    """A figure by name, never by id; a target outside the cast as it was written."""
+    return f"<b>{e(((ring or {}).get('names') or {}).get(fid) or fid)}</b>"
+
+
+def move_html(head, quote=NO, reply=NO, outcome=None) -> str:
+    """One move: what it is and to whom, the words it answers, then its own words, then the registry's outcome."""
+    return ('<div class="move">' + f'<p class="mv-head">{head}</p>'
+            + ("" if quote is NO else f'<p class="mv-quote">{val(quote) if quote is None else f"“{e(quote)}”"}</p>')
+            + ("" if reply is NO else f'<p class="mv-reply">{val(reply)}</p>')
+            + ("" if outcome is None else f'<p class="mv-outcome">{e(outcome_text(outcome))}</p>') + "</div>")
+
+
+def moves_html(t, ring) -> str:
+    """The turn's moves in the page's order: the answer, withdrawals, stances, its question, its challenges,
+    its challenge moves. A question or challenge named by id is said in words when a turn holds it."""
+    out = []
+    a = t.get("answer")
+    if a is not None:
+        q = raised(ring, a["question_id"])
+        out.append(move_html(f"Answers the question from {who(ring, q[0]['figure_id'])}", q[1].get("text"),
+                             a["text"], a["outcome"]) if q else
+                   move_html(f"Answers question {e(a['question_id'])}", NO, a["text"], a["outcome"]))
+    for w in t.get("withdrawals") or []:
+        out.append(move_html("Withdraws", w.get("quote"), NO, w["outcome"]))
+    for s in t.get("stances") or []:
+        rel = s.get("relation")
+        out.append(move_html(f"{e(RELATIONS.get(rel, rel))} {who(ring, s.get('to'))}", s.get("quote"), NO,
+                             s["outcome"]))
+    q = t.get("question")
+    if q is not None:
+        head, up = f"Asks {who(ring, q.get('to'))}", q.get("from_challenge")
+        if up:
+            c = raised(ring, up)
+            head += (f", escalating its challenge to {who(ring, c[1].get('to'))} (round {e(c[0]['round'])})"
+                     if c else f", from {e(up)}")
+        out.append(move_html(head, q.get("quote"), q.get("text"), q["outcome"]))
+    for c in t.get("challenges") or []:
+        out.append(move_html(f"Challenges {who(ring, c.get('to'))}", c.get("quote"), c.get("claim"), c["outcome"]))
+    for mv in t.get("challenge_moves") or []:
+        c, kind = raised(ring, mv.get("challenge_id")), mv.get("move")
+        if c and kind in MOVED:
+            whom = c[0]["figure_id"] if kind == "respond" else c[1].get("to")
+            out.append(move_html(f"{MOVED[kind]} {who(ring, whom)} (round {e(c[0]['round'])})", c[1].get("claim"),
+                                 NO, mv["outcome"]))
+        else:
+            out.append(move_html(f"{e(MOVE_IDS.get(kind, kind))} {e(mv.get('challenge_id'))}", NO, NO,
+                                 mv["outcome"]))
+    return "".join(out)
+
+
+def turn_html(t, ring=None) -> str:
     rnd = "" if t["round"] is None else f' data-round="{e(t["round"])}"'
     seat = "" if t["seat"] is None else f" · seat {e(t['seat'])}"
     model = f" · {e(t['model'])}" if t.get("model") else ""  # P10-I: the one this turn ran on
@@ -433,11 +517,7 @@ def turn_html(t) -> str:
             f'<span class="meta2">{seat}{model}</span></p>')
     if not t["contributed"]:
         return head + dl([("Status", "failed"), ("Failure", t["failure"])]) + "</article>"
-    rows = [("Status", t["status"])]
-    if t.get("answer") is not None:
-        rows += [("Answer to", t["answer"]["question_id"]), ("Answer", t["answer"]["text"]),
-                 ("Answer outcome", outcome_text(t["answer"]["outcome"]))]
-    body = dl(rows)
+    body = dl([("Status", t["status"])])
     body += f'<dl><dt>Position</dt><dd class="f-position">{e(t["position"])}</dd></dl>'
     rows = [("Reasoning", t["reasoning"]), ("Extrapolation", t["extrapolation"])]
     if t.get("insufficiency") is not None:
@@ -448,20 +528,9 @@ def turn_html(t) -> str:
         rows += [("Declaration notice", outcome_text(n)) for n in t["declaration_notices"]]
         rows.append(("Change reasons", [f"{c.get('kind')} · {c.get('ref')} · {c.get('detail')}"
                                         for c in t["change_reasons"] or []]))
-    for key, label, fields in (("withdrawals", "Withdrawal", ("quote",)),
-                               ("stances", "Stance", ("relation", "to", "quote")),
-                               ("challenges", "Challenge", ("to", "claim", "quote")),
-                               ("challenge_moves", "Move", ("challenge_id", "move"))):
-        for obj in t.get(key) or []:
-            rows.append((label, " · ".join(str(obj.get(f)) for f in fields)
-                         + " — " + outcome_text(obj["outcome"])))
-    if t.get("question") is not None:
-        q = t["question"]
-        rows.append(("Question", f"{q.get('to')} · {q.get('text')} · {q.get('quote')}"
-                     + (f" · from {q.get('from_challenge')}" if q.get("from_challenge") else "")
-                     + " — " + outcome_text(q["outcome"])))
-    rows += [("Notice", outcome_text(n)) for n in t["other_notices"]]
-    body += dl(rows)
+    body += dl(rows) + moves_html(t, ring)  # P11-A_15b: its own position first, then each move
+    notices = [("Notice", outcome_text(n)) for n in t["other_notices"]]
+    body += dl(notices) if notices else ""
     cites = "".join(
         f'<details class="passage" name="passages"><summary>{val(c["locator"])} · '
         f'{e(c["passage_id"])} — {e(c["supports"])}</summary><p>{val(c["text"])}</p></details>'
@@ -530,9 +599,9 @@ def record_html(rec) -> str:
     choir = rec["choir"]
     if choir is not None:
         if "rounds" in choir:
-            iv = rec.get("intervention") or {}
+            iv, ring = rec.get("intervention") or {}, ring_of(choir["rounds"])
             body = "".join(f'<h3 class="round">Round {e(r["round"])}</h3>'
-                           + "".join(turn_html(t) for t in r["turns"]) + stop_html(r["stop"])
+                           + "".join(turn_html(t, ring) for t in r["turns"]) + stop_html(r["stop"])
                            + check_html(iv, r["round"])
                            for r in choir["rounds"])
         else:

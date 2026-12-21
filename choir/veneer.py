@@ -70,9 +70,9 @@ HELD_WITH_MORE = ("My position stands, and I have more to bring to it.",
                   "I am where I was, but there is more to say.",
                   "I keep my position and add to it.",
                   "My view is unchanged, though I have more to bring.")
-HELD = ("I have nothing to add. My case rests.", "I rest on what I have said.",
+HELD = ("I hold to my position.", "I rest on what I have said.",
         "My position stands as it was.")
-HELD_AT_THE_END = ("I have nothing to add.",)  # `last` follows it
+HELD_AT_THE_END = ("I stand by what I have said.",)  # `last` follows it
 MORE = ("I have something to add.", "I bring something new.")
 CHALLENGE_STANDS = "My challenge stands."
 LAST = ("That is my final position on the matter.", "There I rest my case.",

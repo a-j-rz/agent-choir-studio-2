@@ -130,6 +130,18 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
         script, its inline scripts joined in document order, and every .js under frontend/; parsed, never run,
         by node --check, else JavaScriptCore's checkSyntax, named in the case's line; a name declared twice
         must fail it too (needs a JavaScript engine: without one, a SKIP)
+    85  P11-A_15: a generated token-ring turn with an answer, a withdrawal, a stance, a question, a challenge and
+        a challenge move, as the page draws it: the position comes first, then each move in that order, as one
+        block, never one inside another
+    86  P11-A_15: in each block the label and whom, the figure's line, the quote, then the reply; the block
+        ruled on its left in its addressee's colour, 22px in, 3px, square
+    87  P11-A_15: the challenge move reads "Answers the challenge from Carl Jung (round 2)", its claim quoted, and
+        no ring id is shown; an id no turn holds is shown as it is
+    88  P11-A_15b: a move's label names its addressee only when the figure's line for it does not: a printed line
+        with its "to", a scripted line with {to}, or a line whose words hold the short name, each takes the
+        label alone; a line naming nobody, or naming another, and no line keep the name; a close names whom it
+        challenged (case 87)
+        (85 to 88 need a JavaScript engine: without one, a SKIP)
     80  the docs hold together (P10-J): every relative link in the README and docs/*.md leads to a file that
         exists, and to a heading there when it names one; no code names a page that doesn't exist
     81  the run page is gone (P10-K): the folder docs/run does not exist, and no tracked .html, .py, .md or .js file
@@ -758,7 +770,7 @@ SAYS = [  # (place, what the figure's turn holds, its variants)
           "I am where I was, but there is more to say.", "I keep my position and add to it.",
           "My view is unchanged, though I have more to bring.")),
         (["no_material_change"],
-         ("I have nothing to add. My case rests.", "I rest on what I have said.",
+         ("I hold to my position.", "I rest on what I have said.",
           "My position stands as it was.")),
         (["new_argument"], ("I have something to add.", "I bring something new.")),
         (["new_evidence", "direct_challenge_remains"],
@@ -838,7 +850,7 @@ def case_18(m):
     got, seq = spoken(round=1, status="insufficient_corpus_basis")
     check(text(got["declares"]) == SAYS[-1][2][seq % 3], f"round 1's status: {text(got['declares'])}", m)
     got, _ = spoken(round=3, declarations=["no_material_change"])
-    check(text(got["declares"]) == "I have nothing to add.", f"round 3: {text(got['declares'])}", m)
+    check(text(got["declares"]) == "I stand by what I have said.", f"round 3: {text(got['declares'])}", m)
     run = ring_run().events
     view = build_view(run, NAMES)
     got = veneer.script(view)
@@ -1058,9 +1070,10 @@ def case_26(m):
 
 
 # The standalone report of reported()'s run, from scripts/run_report.py as it was before 10b. A
-# change meant to alter the standalone report replaces this: last P10-J, the report that says what it
-# found (choir.findings), and the cast read from the Host's record.
-STANDALONE_SHA256 = "02af6c7859280baeb04ffc79f1cf9e014542dc642944a529a8efd70d960ca012"
+# change meant to alter the standalone report replaces this: P10-J, the report that says what it found
+# (choir.findings), and the cast read from the Host's record; last P11-A_15b, a turn's moves in order (here only
+# their CSS: this run has no moves).
+STANDALONE_SHA256 = "3488da009bb3a57a3903d5500541fe9e1c6d0c7a1ced4f1c90e7ae3aa2663998"
 
 
 def reported(root: Path, n=0, kind="run_complete", **payload) -> Path:
@@ -1826,6 +1839,139 @@ def case_84(m):
     return None
 
 
+# ---------------------------------------------------------------- P11-A_15: a debate turn reads in order
+
+
+POSITIONS = {A: "Duty is owed to the city before the self.", B: "The self must be known before any duty.",
+             C: "Love is the fulfilling of the law.", D: "Every battle is won before it is fought."}
+MARCUS = "Duty comes first, and it is learned."
+JUNG_CLAIM = "Duty without self-knowledge is only obedience."
+# Marcus's moves in the order the page draws them: the label, whom it answers, and the words a reply follows, if any
+MOVES = [("Answers the question from", B, "He owes it to the cosmos, the greater city."), ("Withdraws", A, None),
+         ("Agrees with", C, None), ("Asks", D, "Is a war won by duty?"),
+         ("Challenges", B, "Self-knowledge needs a city to be known in."), ("Answers the challenge from", B, None)]
+
+
+def debate_turn():
+    """The page's msg() of a token-ring turn with every kind of move. Jung (round 2, seat 1) asks Marcus a question
+    and challenges him; Marcus (seat 2) answers, withdraws, agrees with Paul, asks Sun Tzu, challenges Jung and
+    responds to Jung's challenge. And moved() of a challenge id that no turn holds."""
+    r = Run().host()
+    for f in CAST:
+        r.bind(f)
+    for f in CAST:
+        r.speak(f, position=POSITIONS[f])
+    r.round_end(1, CAST, "round_1_blind")
+    r.bind(B, 2, 1)
+    r.speak(B, 2, 1, position="Jung holds.", challenges=[{"to": A, "claim": JUNG_CLAIM, "quote": "before the self"}],
+            question={"to": A, "text": "What does one owe who has no city?", "quote": "owed to the city",
+                      "from_challenge": None})
+    r.bind(A, 2, 2)
+    r.speak(A, 2, 2, position=MARCUS, answer={"question_id": "q2.1", "text": MOVES[0][2]},
+            withdrawals=[{"quote": "before the self"}],
+            stances=[{"to": C, "relation": "agrees", "quote": "the fulfilling of the law"}],
+            question={"to": D, "text": MOVES[3][2], "quote": "won before it is fought", "from_challenge": None},
+            challenges=[{"to": B, "claim": MOVES[4][2], "quote": "known before any duty"}],
+            challenge_moves=[{"challenge_id": "c2.1.1", "move": "respond"}])
+    view = build_view(r.events, NAMES)
+    return view, drawn(
+        f"V={json.dumps(view)};S={json.dumps(veneer.script(view))};"
+        "const age=()=>0,entry=(c,a,s)=>`class=\"${c}\" style=\"${s}\"`,disc=()=>'';"
+        "const OUT={turn:msg(V.turns.at(-1),false),lost:moved({challenge_id:'c9.9.9',move:'close',notice:null}),"
+        "closed:moved({challenge_id:'c2.1.1',move:'close',notice:null}),"  # Jung closing his own challenge
+        "lines:S.turns.at(-1)};const x=V.turns.at(-1).said.stances[0],L=t=>({voice:'figure',parts:[{text:t}],own:null});"
+        "OUT.hand={words:quoted(x,L('Well said, '+short(x.to)+'.'),'Agrees with'),other:quoted(x,L('As Jung said.'),'Agrees with'),"
+        "printed:quoted(x,{voice:'figure',parts:[],own:{shown:'Thou sayest well.',source:'s',to:null}},'Agrees with')};",
+        *NAMING, "flag", "lab", "own", "parts", "say", "lines", "settles", "lacking", "declared", "block", "voiceNames", "toWhom",
+        "RELATION", "MOVE", "MOVED", "DECLARED",
+        functions=("words", "raised", "quoted", "answers", "moved", "ended", "msg"))
+
+
+def moves(html) -> list[str]:
+    """A turn's move blocks, each from its <div class="mv" to the next (the last to the turn's end)."""
+    return html.split('<div class="mv"')[1:]
+
+
+def case_85(m):
+    view, got = debate_turn()
+    if isinstance(got, Skip):
+        return got
+    html = got["turn"]
+    first = html.find('<div class="mv"')
+    check(0 <= html.find(MARCUS) < first, f"the position is not before the first move: {plain_text(html)[:160]}", m)
+    labels = [re.sub(r"<[^>]*>", "", re.search(r'<p class="lab">(.*?)</p>', b).group(1)) for b in moves(html)]
+    want = [label for label, _, _ in MOVES]
+    check([x.split(" ")[0] for x in labels] == [x.split(" ")[0] for x in want] and
+          all(x.startswith(w) for x, w in zip(labels, want)), f"the moves' order: {labels}", m)
+    depth, nested = 0, []
+    for tag in re.findall(r'<div class="mv"|<div\b|</div>', html):  # a block never inside another
+        if tag == '<div class="mv"':
+            nested += [depth] if depth else []
+            depth = 1
+        elif depth:
+            depth += 1 if tag == "<div" else -1
+    check(not nested, f"a move block inside another, {len(nested)} times", m)
+    return None
+
+
+def case_86(m):
+    view, got = debate_turn()
+    if isinstance(got, Skip):
+        return got
+    blocks, seats = moves(got["turn"]), [c["figure_id"] for c in view["cast"]]
+    check(len(blocks) == len(MOVES), f"{len(blocks)} move blocks, not {len(MOVES)}", m)
+    for b, (label, to, reply) in zip(blocks, MOVES):
+        colour = re.match(r' style="([^"]*)"', b)
+        check(colour and colour.group(1) == f"--c:var(--s{seats.index(to) % 4})",
+              f"{label}: the rule's colour {colour and colour.group(1)}, not {to}'s", m)
+        at = [b.find('<p class="lab">'), b.find('<div class="lead">'), b.find('class="ref"'),
+              b.find(f">{reply}<") if reply else len(b)]
+        lead = label != MOVES[-1][0]  # the script has a line for every move but a challenge move
+        check(at[0] == b.find(">") + 1 and (at[0] < at[1] < at[2] if lead else at[1] == -1) and 0 < at[2] < at[3],
+              f"{label}: label, line, quote, reply at {at}", m)
+    css = re.search(r"\.mv\{([^}]*)\}", PAGE.read_text(encoding="utf-8"))
+    rule = css.group(1) if css else ""
+    check(all(x in rule for x in ("22px", "border-left:3px solid var(--c", "border-radius:0")),
+          f"the block's rule: {rule}", m)
+    return None
+
+
+def case_87(m):
+    view, got = debate_turn()
+    if isinstance(got, Skip):
+        return got
+    last, plain = moves(got["turn"])[-1], plain_text(got["turn"])
+    check(f"Answers the challenge from {NAMES[B]} (round 2)" in plain_text(last) and
+          f"<q>{JUNG_CLAIM}</q>" in last, f"the challenge move: {plain_text(last)[:160]}", m)
+    check(not re.search(r"\b[cq]\d+\.\d", plain), f"an id in the turn: {re.findall(r'[cq]\d+[.\d]+', plain)}", m)
+    check(plain_text(got["lost"]).startswith("Closes challenge c9.9.9"), f"an id no turn holds: {got['lost']}", m)
+    seats = [c["figure_id"] for c in view["cast"]]  # P11-A_15b: a close names the figure challenged, in its colour
+    check(plain_text(got["closed"]).startswith(f"Closes its challenge to {NAMES[A]} (round 2)")
+          and got["closed"].startswith(f'<div class="mv" style="--c:var(--s{seats.index(A) % 4})">')
+          and f"<q>{JUNG_CLAIM}</q>" in got["closed"], f"a close: {got['closed']}", m)
+    return None
+
+
+def case_88(m):
+    view, got = debate_turn()
+    if isinstance(got, Skip):
+        return got
+    heads = [plain_text(re.search(r'<p class="lab">(.*?)</p>', b).group(1)) for b in moves(got["turn"])]
+    want = [f"Answers the question from {NAMES[B]}", "Withdraws", "Agrees with", "Asks", "Challenges",
+            f"Answers the challenge from {NAMES[B]} (round 2)"]
+    check(heads == want, f"the labels: {heads}", m)
+    lines = got["lines"]  # the kinds this turn holds, so that each is met
+    kinds = {"a printed line with its to": (lines["stances"][0] or {}).get("own", {}).get("to", {}).get("figure_id") == C,
+             "a scripted line with {to}": any(p.get("figure_id") == D for p in (lines["question"] or {}).get("parts", [])),
+             "a line that names nobody": B not in json.dumps(lines["answer"]) and "Jung" not in json.dumps(lines["answer"])}
+    check(all(kinds.values()), f"the turn lacks a kind: {kinds}", m)
+    hand = {k: plain_text(re.search(r'<p class="lab">(.*?)</p>', v).group(1)) for k, v in got["hand"].items()}
+    check(hand == {"words": "Agrees with", "other": f"Agrees with {NAMES[C]}", "printed": f"Agrees with {NAMES[C]}"},
+          f"a line in words, another's name, a printed line with no to: {hand}", m)
+    check(all(f"--c:var(--s" in b[:40] for b in moves(got["turn"])), "a block without its addressee's colour", m)
+    return None
+
+
 # ---------------------------------------------------------------- 10-G: the answer's length
 
 
@@ -2423,7 +2569,7 @@ def case_64(m):
         ends = {t["round"] for t, s in zip(view["turns"], script["turns"]) if s["last"]}
         check(ends == {limit}, f"{name}: last words in rounds {ends}", m)
         before = {t["round"] for t, s in zip(view["turns"], script["turns"])
-                  if text(s["declares"]) == "I have nothing to add."}
+                  if text(s["declares"]) == "I stand by what I have said."}
         check(before == {limit}, f"{name}: the line before them in rounds {before}", m)
         check(not any(x["rests"] for x in script["rounds"]), f"{name}: they rest their cases at the cap", m)
         with unphrased():
@@ -2536,7 +2682,7 @@ def case_66(m):
                 "const cp=Array.from(t.said.position.slice(0,c)).length;"
                 "OUT.inside=at({field:'position',index:null,start:cp+5,end:cp+13});"
                 "V={...V,cast:[]};OUT.nobody=hn('carl_jung & plato');",
-                *NAMING, "flag", "lab", functions=("words", "quoted"))
+                *NAMING, "flag", "lab", "block", "voiceNames", "toWhom", functions=("words", "quoted"))
     if isinstance(got, Skip):
         return got
     want = ("\U0001d49c As Jung and Sun Tzu's men say, a telephone is no use; Jung's telephone, not CARL_JUNG, "
@@ -3463,6 +3609,10 @@ CASES = [
     ("82 the stance: posted, refused, shown beside the length", case_82),
     ("83 the faces in time order, in even rows", case_83),
     (f"84 every page's script parses as a whole · {JS_PARSER or 'no engine'}", case_84),
+    ("85 a debate turn: its position, then each move beneath it", case_85),
+    ("86 a move: to whom, its line, the quote, then the reply, ruled in the addressee's colour", case_86),
+    ("87 a challenge move in words: whose, which round, its claim", case_87),
+    ("88 the addressee named once: not again when the move's line names them", case_88),
 ]
 
 

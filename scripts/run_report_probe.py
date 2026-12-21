@@ -14,6 +14,8 @@ arm D0 (no dossier), so none needs a corpus's files: the probe runs on a fresh c
     direct     the Host answered directly          reframed   the Host reframed the question
     rejected   the Host rejected it, with a scripted body (a host_probe-style trace, never listed)
     failed     token-ring, the Editor refused (a 400): failed; three rounds, no stance
+    moves      token-ring (P11-A_15b): every kind of move, registered by the real ring: a question and a
+               challenge to Marcus; his answer, withdrawal, stance, question, challenge and response; their close
     replayed   hub-and-spoke whose own Detective call was refused (a 400): no Detective round trip in
                the run; its model pass is then made the way a replay makes one
                (scripts.detective.model_pass, the real Detective call on the fake model)
@@ -61,6 +63,14 @@ with run_complete) to FILE.
     22  escaped: a position holding <script> and & renders as text, with no new element
     23  hub-and-spoke: four contributions with their insufficiency blocks, no rounds
     24  a run that ended at the Host: the Host block only, no empty Choir or Editor
+
+P11-A_15b: a turn reads in order (the `moves` run)
+    25  each turn's position comes before its moves; Marcus's six in the page's order: the answer, withdrawals,
+        stances, the question, challenges, challenge moves
+    26  in each move the quote, then the reply
+    27  a question or challenge named by id reads in words (whose, which round); no c… or q… id where a turn
+        holds it; every move registered by the ring
+    28  a move names every figure by name, never by id
     13  every generated run renders, then every local trace with run_complete; both topologies
         (met by the generated runs: the result does not depend on what is in traces/)
 
@@ -128,6 +138,23 @@ A, B, C, D = probe.CAST
 WAIT_S = 0.3  # how long the scripted asker takes to answer each pause: the waits case 5g reads
 VIEW_SECRET = "VIEW-TEXT-91c2 my own private opinion"  # the ring's view answer (case 20)
 DISAGREES = {"to": A, "relation": "disagrees", "quote": rrp.QUOTE_1}  # A's round 1 words
+# P11-A_15b: every kind of move, registered by the real ring. Round 2 seats B C D A: Plato (seat 1) asks Marcus a
+# question (q2.1) and challenges him (c2.1.1); Marcus (seat 4) answers it, withdraws, builds on Douglass, asks
+# Darwin, challenges Plato and responds to c2.1.1. Round 3 seats C D A B: Plato closes c2.1.1.
+EVERY_MOVE = {
+    (2, B): [[probe.message(rrp.turn(B, 2, ("new_argument",), question={
+        "to": A, "text": "What governs the mind when judgement fails?", "quote": rrp.QUOTE_1, "from_challenge": None},
+        challenges=[{"to": A, "claim": "Judgement alone cannot govern the mind.", "quote": "what is in your power"}]))]],
+    (2, A): [[probe.message(rrp.turn(A, 2, ("refined_position",),
+        answer={"question_id": "q2.1", "text": "Habit governs it, until judgement returns."},
+        change_reasons=[{"kind": "another_figures_argument", "ref": B, "detail": "Plato's question."}],
+        withdrawals=[{"quote": rrp.QUOTE_1}],
+        stances=[{"to": C, "relation": "builds_on", "quote": "judging what is in your power"}],
+        question={"to": D, "text": "Is a habit a judgement?", "quote": "what is in your", "from_challenge": None},
+        challenges=[{"to": B, "claim": "A question is not yet an argument.", "quote": "that judgement governs"}],
+        challenge_moves=[{"challenge_id": "c2.1.1", "move": "respond"}]))]],
+    (3, B): [[probe.message(rrp.turn(B, 3, ("new_argument",),
+        challenge_moves=[{"challenge_id": "c2.1.1", "move": "close"}]))]]}
 TRIAGES = {
     "direct": {**probe.TRIAGE, "outcome": "answer_directly", "canonical_question": None,
                "answer_criterion": None, "factual_posture": None,
@@ -210,6 +237,7 @@ async def generate() -> dict[str, Path]:
         "failed": await make("failed", probe.Scenario(scores=ring, errors={("editor", 1): [
             refused()]}), ring={(2, B): [[probe.message(rrp.turn(B, 2, ("new_argument",)))]]}),
         "replayed": await make("replayed", probe.Scenario(errors={("detective", 1): [refused()]})),
+        "moves": await make("moves", probe.Scenario(scores=ring), ring=EVERY_MOVE),
     }
 
 
@@ -604,6 +632,37 @@ def generated_cases(gen: dict[str, Path], case) -> list[tuple[str, Path]]:
          '<details class="record">' in page and 'class="rec-host"' in page
          and 'class="rec-choir"' not in page and 'class="rec-editor"' not in page
          and '<article class="turn"' not in page)
+
+    # 25 to 28 (P11-A_15b): a turn reads in order, on the run with every kind of move
+    moves_page = rr.render(sc.build_scorecard(gen["moves"]))
+    turns = [(attr(a, "data-figure"), attr(a, "data-round"), inner) for a, inner in blocks(moves_page)]
+    mine = re.findall(r'<div class="move">(.*?)</div>', moves_page, re.S)
+    text = [re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]*>", " ", x))) for x in mine]  # one space between words
+    heads = {(f, r): [html_lib.unescape(re.sub(r"<[^>]*>", "", h)) for h in re.findall(r'<p class="mv-head">(.*?)</p>', inner)]
+             for f, r, inner in turns}
+    want = ["Answers the question from", "Withdraws", "Builds on", "Asks", "Challenges", "Answers the challenge from"]
+    late = [(f, r) for f, r, inner in turns if 'class="move"' in inner
+            and not -1 < inner.find('class="f-position"') < inner.find('class="move"')]
+    case("25 a turn's position, then its moves in the page's order",
+         not late and len(mine) == 9 and len(heads[A, "2"]) == 6
+         and all(h.startswith(w) for h, w in zip(heads[A, "2"], want)),
+         f"moves before the position in {late}; {len(mine)} moves; Marcus's: {heads.get((A, '2'))}")
+    replied = [x for x in mine if 'class="mv-reply"' in x]
+    case("26 in each move the quote, then the reply",
+         len(replied) == 5 and all(-1 < x.find('class="mv-quote"') < x.find('class="mv-reply"') for x in replied)
+         and all('class="mv-quote"' in x for x in mine),
+         f"{len(replied)} moves with a reply; out of order: {[t[:80] for t, x in zip(text, mine) if x in replied and x.find('mv-quote') > x.find('mv-reply')]}")
+    ids = [t for t in text if re.search(r"\b[cq]\d+\.\d", t)]
+    said = " | ".join(text)
+    registered = all(re.search(r'<p class="mv-outcome">registered</p>', x) for x in mine)
+    case("27 questions and challenges in words: no id where a turn holds it",
+         not ids and registered and f"Answers the question from {probe.NAMES[B]}" in said
+         and f"Answers the challenge from {probe.NAMES[B]} (round 2)" in said
+         and f"Closes its challenge to {probe.NAMES[A]} (round 2)" in said,
+         f"ids in {ids[:2]}; all registered: {registered}")
+    shown_ids = [f for f in probe.CAST if any(re.search(rf"\b{f}\b", t) for t in text)]
+    case("28 a move names figures by name, never by id",
+         not shown_ids and all(probe.NAMES[f] in said for f in probe.CAST), f"ids shown: {shown_ids}")
 
     # 13, first part: every generated run renders, and both topologies are among them
     renders = []
