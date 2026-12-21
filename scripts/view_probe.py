@@ -119,7 +119,7 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
 
     79  a run's id ends in eight characters, or four for a run from before P10-J (P10-J): both are listed, in
         order, opened, stepped through, reported on and looked up for a replay; no other length is
-    82  P11-A_02: the stance's two-way control beside the length, its one line, posted; any other refused by
+    82  P11-A_02: the stance's two stops under the length (P11-A_16), posted; any other refused by
         the server, each known one passed to the run; the view shows it beside the length, an older run's not
         (needs a JavaScript engine: without one, a SKIP)
     83  P11-A_02: the faces in time order (birth, else the horizon year; ties by id) on the home screen, the casting
@@ -142,6 +142,12 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
         label alone; a line naming nobody, or naming another, and no line keep the name; a close names whom it
         challenged (case 87)
         (85 to 88 need a JavaScript engine: without one, a SKIP)
+    89  P11-A_16: the ask screen's title, in words, and on two lines only from 600px wide
+    90  P11-A_16: each choice's caption under its track, and the same words as its group's name
+    91  P11-A_16: for every stop that can be chosen, the page's own CSS shows the one icon of that choice, coloured
+        like its track: the length's the wall's, the style's green for Collegiate and red for Adversarial; Full
+        essay stays disabled and greyed as before (needs a JavaScript engine: without one, a SKIP)
+    92  P11-A_16: no two-way switch is left, and nothing draws a border or a box round a stance's stop
     80  the docs hold together (P10-J): every relative link in the README and docs/*.md leads to a file that
         exists, and to a heading there when it names one; no code names a page that doesn't exist
     81  the run page is gone (P10-K): the folder docs/run does not exist, and no tracked .html, .py, .md or .js file
@@ -1972,6 +1978,151 @@ def case_88(m):
     return None
 
 
+# ---------------------------------------------------------------- P11-A_16: the ask box
+
+
+TITLE = "What would you ask a panel of history’s brightest?"
+CAPTIONS = {"length": "Answer length", "stance": "Debating style"}
+# Each choice's picture, as the owner approved it; and the colour of each track's choice
+PICTURES = {"one_paragraph": "paragraph", "three_paragraphs": "page", "short_essay": "book",
+            "collegiate": "handshake", "adversarial": "swords"}
+TRACK = {("length", "one_paragraph"): "wall", ("length", "three_paragraphs"): "wall", ("length", "short_essay"): "wall",
+         ("stance", "collegiate"): "ok", ("stance", "adversarial"): "hot"}
+
+
+def css_rules(source) -> list[tuple[list[str], dict[str, str]]]:
+    """The page's style sheet as (selectors, declarations), in order. A rule inside @media is read as one outside it,
+    which is all these cases need: the one @media rule they mean is matched as text."""
+    sheet = re.sub(r"/\*.*?\*/", "", source[source.index("<style>") + 7:source.index("</style>")], flags=re.S)
+    out = []
+    for head, body in re.findall(r"([^{}]+)\{([^{}]*)\}", sheet):
+        selectors, depth, part = [], 0, ""
+        for ch in head.strip():  # split at commas outside brackets: :has(…), :not(…) and :is(…) hold their own
+            depth += (ch in "([") - (ch in ")]")
+            if ch == "," and depth == 0:
+                selectors.append(part.strip())
+                part = ""
+            else:
+                part += ch
+        selectors.append(part.strip())
+        decls = dict(d.split(":", 1) for d in (x.strip() for x in body.split(";")) if ":" in d)
+        out.append(([s for s in selectors if s], {k.strip(): v.strip() for k, v in decls.items()}))
+    return out
+
+
+def specificity(selector) -> tuple[int, int, int]:
+    """Enough for the selectors these cases weigh: ids; classes, attributes and pseudo-classes; elements."""
+    plain = selector.replace("::", " ")
+    return (plain.count("#"), plain.count(".") + plain.count("[") + plain.count(":"),
+            len(re.findall(r"(?:^|[\s>~+(])([a-z]+)", plain)))
+
+
+def case_89(m):
+    source = PAGE.read_text(encoding="utf-8")
+    home = source[source.index('<section id="home"'):]
+    h1 = re.search(r"<h1>(.*?)</h1>", home).group(1)
+    words = re.sub(r"\s+", " ", re.sub(r"<br>", " ", h1)).strip()
+    check(words == TITLE, f"the title: {words!r}", m)
+    check(h1 == "What would you ask a panel<br> of history’s brightest?", f"not broken after panel: {h1!r}", m)
+    check(re.search(r"@media\(max-width:599px\)\{[^{}]*?#home h1 br\{display:none\}", source),
+          "the break is not hidden below 600px", m)
+    home_h1 = [d for sels, d in css_rules(source) if "#home h1" in sels]
+    check(any(d.get("font-style") == "italic" and d.get("text-align") == "center"
+              and d.get("font-size") == "clamp(32px,4.6vw,50px)" for d in home_h1), f"centred, italic, its size: {home_h1}", m)
+
+
+def case_90(m):
+    source = PAGE.read_text(encoding="utf-8")
+    box = source[source.index('<div class="box">'):source.index('<div id="askstat"')]
+    for fid, caption in CAPTIONS.items():
+        group = re.search(rf'<fieldset id="{fid}" ([^>]*)>(.*?)</fieldset>', box)
+        check(group, f"no fieldset {fid}", m)
+        if not group:
+            continue
+        named = re.search(r'aria-label="([^"]*)"', group.group(1))
+        check(named and named.group(1) == caption, f"{fid}: its name {named and named.group(1)!r}", m)
+        check(re.fullmatch(rf'<div class="stops"></div><span class="mark"></span><span class="cap">{caption}</span>',
+                           group.group(2)), f"{fid}: the track, its icon, then its caption: {group.group(2)!r}", m)
+    for gone_ in ("Length of the answer", "How the panel debates"):
+        check(gone_ not in source, f"still there: {gone_}", m)
+    cap = [d for sels, d in css_rules(source) if ".cap" in sels]
+    check(cap and cap[0].get("border-top") == "1px solid var(--line)" and cap[0].get("font-size") == "12px"
+          and cap[0].get("color") == "var(--soft)" and cap[0].get("text-align") == "center", f"the caption: {cap}", m)
+    pick = [d for sels, d in css_rules(source) if ".pick" in sels]  # the caption under the track, as wide as it
+    check(pick and pick[0].get("grid-template-columns") == "auto auto", f"the caption's column: {pick}", m)
+
+
+def case_91(m):
+    """The icon follows the checked radio in CSS (:has), so whatever checks it (a click, setLevel, setStance or
+    openAsk's defaults) shows the right one. For each choosable stop, the rules keyed on it are read off the page."""
+    source = PAGE.read_text(encoding="utf-8")
+    made = {f: re.search(rf"querySelector\('#{f} \.stops'\)\.innerHTML = (.*?(?:\n  \+ .*?)?);\n", source).group(1)
+            for f in CAPTIONS}
+    got = run_js(page_js("LENGTH", "STANCE", "MARK", "ICON", "marks") + "\nconst OUT={stops:{length:" + made["length"]
+                 + ",stance:" + made["stance"] + "},marks:{length:marks(LENGTH),stance:marks(STANCE)},ICON,MARK};")
+    if isinstance(got, Skip):
+        return got
+    check(re.search(r"document\.querySelector\('#length \.mark'\)\.innerHTML = marks\(LENGTH\);", source)
+          and re.search(r"document\.querySelector\('#stance \.mark'\)\.innerHTML = marks\(STANCE\);", source),
+          "the icons are not put beside the tracks", m)
+    rules = css_rules(source)
+    hidden = [d for sels, d in rules if ".mark svg" in sels]
+    check(hidden and hidden[0].get("display") == "none" and hidden[0].get("color") == "var(--tc)"
+          and hidden[0].get("width") == hidden[0].get("height") == "28px", f"the icons: {hidden}", m)
+    tc_uses = {sel: d for sels, d in rules for sel in sels if "var(--tc)" in " ".join(d.values())}
+    for sel, prop in ((".stops label::after", "background"), (".stops input", "border"),
+                      (".stops input:checked", "background")):
+        check("var(--tc)" in tc_uses.get(sel, {}).get(prop, ""), f"{sel} does not take the track's colour", m)
+    count = 0
+    for f in CAPTIONS:
+        stops, svgs = got["stops"][f], dict(re.findall(r'<svg data-for="(\w+)"[^>]*>(.*?)</svg>', got["marks"][f]))
+        check(all('aria-hidden="true"' in x for x in re.findall(r"<svg[^>]*>", got["marks"][f])),
+              f"{f}: an icon screen readers would read", m)
+        choosable = [v for v, off in re.findall(r'value="(\w+)"( disabled)?', stops) if not off]
+        for v in choosable:
+            count += 1
+            here = {f"#{f}", ".pick"}  # what the fieldset is: its id, its class
+            shown = {x for sels, d in rules if d.get("display") == "block" for sel in sels
+                     for (on, val, x) in re.findall(r"^(#\w+|\.pick):has\(\[value=(\w+)\]:checked\) \[data-for=(\w+)\]$", sel)
+                     if on in here and val == v and x in svgs}
+            check(shown == {v}, f"{f} at {v}: the icons shown {sorted(shown)}", m)
+            check(v in PICTURES and svgs.get(v) == got["ICON"].get(PICTURES[v]), f"{f} at {v}: not the "
+                                                                                 f"{PICTURES.get(v, 'picture of any choice')}", m)
+            colour = [(specificity(sel), i, d["--tc"]) for i, (sels, d) in enumerate(rules) if "--tc" in d
+                      for sel in sels if sel in here | {f"{x}:has([value={v}]:checked)" for x in here}]
+            want = TRACK.get((f, v), "(no choice of the brief's)")
+            check(colour and max(colour)[2] == f"var(--{want})", f"{f} at {v}: the track is {colour and max(colour)[2]}, "
+                                                                 f"not var(--{want})", m)
+    check(count == len(TRACK), f"{count} choosable stops, not {len(TRACK)}", m)
+    last = got["stops"]["length"][got["stops"]["length"].rindex("<label"):]
+    check('<label class="off" title="Not available"><input type="radio" name="detail" value="full_essay" disabled>' in last,
+          f"Full essay is not disabled: {last}", m)
+    check(".stops .off span{opacity:.75}.stops .off input{border-color:var(--line);background:var(--tint)}" in source,
+          "Full essay is not greyed as before", m)
+    return None
+
+
+def case_92(m):
+    source = PAGE.read_text(encoding="utf-8")
+    check(not re.search(r"\.two\b|class=\"[^\"]*\btwo\b", source), "the two-way switch is still there", m)
+    # every rule that could reach a stance's stop: a label in the track, the track, either fieldset or the two of them.
+    # A pseudo-element draws the track itself, and the focus outline stays
+    boxed = []
+    for sels, d in css_rules(source):
+        for sel in sels:
+            last = re.split(r"[\s>~+]+", sel.strip())[-1]
+            reaches = not re.search(r"::|:focus", last) and (
+                re.match(r"label\b", last) and re.search(r"#stance|\.stops|\.pick|^label", sel)
+                or re.match(r"(#stance|#length|\.picks?|\.stops)(?![\w-])", last))
+            if reaches:
+                for prop, value in d.items():
+                    if prop.startswith("border") and value not in ("0", "none") or prop in ("background", "box-shadow"):
+                        boxed.append(f"{sel} {{{prop}:{value}}}")
+    check(not boxed, f"a border or box: {boxed}", m)
+    pick = [d for sels, d in css_rules(source) if ".pick" in sels]
+    check(pick and pick[0].get("border") == "0", "a fieldset with a border", m)
+
+
 # ---------------------------------------------------------------- 10-G: the answer's length
 
 
@@ -1984,7 +2135,7 @@ def page_js(*names) -> str:
 
 async def case_50(m):
     source = PAGE.read_text(encoding="utf-8")
-    made = re.search(r"querySelector\('\.stops'\)\.innerHTML = (.*\n  \+ .*);\n", source).group(1)
+    made = re.search(r"querySelector\('#length \.stops'\)\.innerHTML = (.*\n  \+ .*);\n", source).group(1)
     stops = run_js(f"{page_js('LENGTH')}\nconst OUT={made};")
     if isinstance(stops, Skip):
         return stops
@@ -1995,7 +2146,7 @@ async def case_50(m):
     last = stops[stops.rindex("<label"):]
     check('title="Not available"' in last and '<span class="vh">. Not available</span>' in last,
           f"the last stop does not say so: {last}", m)
-    check('<fieldset id="length" role="radiogroup" aria-label="Length of the answer">' in source,
+    check('<fieldset id="length" class="pick" role="radiogroup" aria-label="Answer length">' in source,
           "the group has no name", m)
     lines = run_js(f"{page_js('LENGTH')}\nconst OUT=LENGTH;")
     check(list(lines) == list(DETAIL_LEVELS) and lines == {
@@ -2018,7 +2169,7 @@ def case_51(m):
 
 
 async def case_82(m):
-    """P11-A_02 (S3 e): the stance's two-way control, beside the length at the start, is posted; the
+    """P11-A_02 (S3 e): the stance's two stops, under the length at the start (P11-A_16), are posted; the
     server refuses any other; the view shows the stance a ring turn was composed under, beside the
     length, and an older run's view is what it was."""
     from choir.figure_turn import DEFAULT_STANCE, STANCES
@@ -2026,13 +2177,13 @@ async def case_82(m):
     box = source[source.index('<div class="box">'):source.index('<div id="askstat"')]
     order = [box.find(x) for x in ('<fieldset id="length"', '<fieldset id="stance"', '<button id="send"')]
     check(-1 not in order and order == sorted(order), f"the box: {order}", m)
-    check('<fieldset id="stance" role="radiogroup" aria-label="How the panel debates"><div class="two">'
-          '</div></fieldset>' in box, "the control", m)
-    # owner, 2026-12-21: no explainer line; collegiate green and adversarial red when chosen
-    check(re.search(r"#stance label:has\(\[value=collegiate\]:checked\)\{background:var\(--ok\)\}", source)
-          and re.search(r"#stance label:has\(\[value=adversarial\]:checked\)\{background:var\(--hot\)\}", source)
+    check('<fieldset id="stance" class="pick" role="radiogroup" aria-label="Debating style"><div class="stops">'
+          '</div>' in box, "the control", m)
+    # owner, 2026-12-21: no explainer line; collegiate green and adversarial red when chosen (the track's, case 91)
+    check("#stance:has([value=collegiate]:checked){--tc:var(--ok)}" in source
+          and "#stance:has([value=adversarial]:checked){--tc:var(--hot)}" in source
           and "--hot:light-dark(" in source, "each stance's colour when chosen", m)
-    made = re.search(r"querySelector\('#stance \.two'\)\.innerHTML = (.*);\n", source).group(1)
+    made = re.search(r"querySelector\('#stance \.stops'\)\.innerHTML = (.*);\n", source).group(1)
     labels = run_js(f"{page_js('STANCE')}\nconst OUT={made};")
     if isinstance(labels, Skip):
         return labels
@@ -3613,6 +3764,10 @@ CASES = [
     ("86 a move: to whom, its line, the quote, then the reply, ruled in the addressee's colour", case_86),
     ("87 a challenge move in words: whose, which round, its claim", case_87),
     ("88 the addressee named once: not again when the move's line names them", case_88),
+    ("89 the ask screen's title", case_89),
+    ("90 each choice's caption, and its group's name", case_90),
+    ("91 each choice's icon and colour; Full essay still not available", case_91),
+    ("92 no switch, and no box round a stance", case_92),
 ]
 
 
