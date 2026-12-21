@@ -2212,6 +2212,21 @@ def case_94(m):
     return None
 
 
+def case_95(m):
+    """The README's pictures fit the About page (P11-A 17): marked draws them as <img> at natural size, 2400px wide
+    for debate.png, unless the page's sheet says otherwise. One `img` rule reaches every picture, the linked map too."""
+    rules = css_rules((ABOUT / "readme.html").read_text(encoding="utf-8"))
+    sizing = [d for sels, d in rules if "img" in sels]
+    check(len(sizing) == 1 and sizing[0].get("max-width") == "100%" and sizing[0].get("height") == "auto",
+          f"the img rules: {sizing}", m)
+    others = [s for sels, d in rules for s in sels
+              if s != "img" and re.search(r"(?:^|[\s>~+])img\b", s) and {"max-width", "width", "height"} & d.keys()]
+    check(not others, f"another rule sizes a picture: {others}", m)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")  # the map is a picture inside a link, and keeps it
+    check(re.search(r"^\[!\[[^\]]*\]\(docs/built/built\.svg\)\]\(https://[^)]*/built/\)$", readme, re.M),
+          "the README's map is no longer a linked picture", m)
+
+
 # ---------------------------------------------------------------- 10-G: the answer's length
 
 
@@ -3859,6 +3874,7 @@ CASES = [
     ("92 no switch, and no box round a stance", case_92),
     ("93 the question first: a tall box, then the choices and Ask in one row", case_93),
     ("94 the icon's size: one rule gives 22px, and none as specific overrides it", case_94),
+    ("95 the README's pictures fit the About page, the linked map too", case_95),
 ]
 
 
