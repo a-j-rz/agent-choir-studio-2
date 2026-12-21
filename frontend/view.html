@@ -319,7 +319,7 @@ function ended(t) {  // a turn with no words, or one that failed after them
 
 function msg(t, full) {
   const s = t.said, l = lines(t), p = [];
-  if (!full && !(t.round > 1)) p.push(arrival(S.cast[t.figure_id]));
+  if (!full && !(t.round > 1)) p.push(!chatRun() ? arrival(S.cast[t.figure_id]) : s ? lab('Opening argument') : '');  // P11-A_18: in a chat, the arrival is a message of its own
   if (full) p.push(oracle(t));
   if (s) {  // P11-A_15: its own position first, then each move as a block beneath it
     if (s.declaration_notices.length) p.push(lab(`Declares: ${declared(s)}`), ...s.declaration_notices.map(flag));  // contradictory: no line
@@ -378,9 +378,20 @@ function pauseCard(p) {  // a question to the asker: open, a card to answer; ans
   return `<article class="msg card" id="card" tabindex="-1" aria-label="The Host asks you">${bot('H')}<div><b>Host</b><fieldset>${body}</fieldset><p class="small" id="left"></p><p class="flag" id="cardsays" role="status"></p></div></article>`;
 }
 
-function cell(c) {  // one seat of round 1
+function cell(c) {  // one seat of the private rooms
   const t = V.turns.find(t => t.figure_id === c.figure_id && !(t.round > 1));
   return t ? msg(t) : `<article class="msg" style="${col(c.figure_id)}">${disc(c.figure_id, c.name)}<div><b>${h(c.name)}</b><p class="small">Not here yet</p></div></article>`;
+}
+
+// P11-A_18: a chat's round 1 reads as a chat. Nobody in it hears anybody, and the narrator says so, here and at its end.
+// The four arrive in seat order, each once bound; then the openings, in the order they were finished: the turn's own seq,
+// else its failure's, else last. A figure still at work shows nothing yet.
+const comes = c => !S.cast[c.figure_id]?.arrives ? '' : `<article ${entry('msg', age(s => s.kind === 'arrives' && s.figure_id === c.figure_id), col(c.figure_id))}>${disc(c.figure_id, c.name)}<div><b>${h(c.name)}</b>${arrival(S.cast[c.figure_id])}</div></article>`;
+const doneAt = t => t.seq ?? steps.find(s => s.kind === 'figure_failed' && s.figure_id === t.figure_id && s.round === 1)?.seq ?? Infinity;
+const seatOf = t => V.cast.findIndex(c => c.figure_id === t.figure_id);
+function roundOne() {
+  const openings = V.turns.filter(t => t.round === 1 && (t.state !== 'working' || over())).sort((a, b) => doneAt(a) - doneAt(b) || seatOf(a) - seatOf(b));
+  return day('Round 1') + say(S.opens_round_1) + V.cast.map(comes).join('') + openings.map(t => msg(t)).join('');
 }
 
 function roundEnd(r) {
@@ -397,8 +408,8 @@ function chat() {
   const asks = late => pauses().filter(p => (p.kind === 'view') === late).map(pauseCard).join('');
   let o = asks(false) + (V.host ? hostCard() : '') + asks(true);
   if (V.turns.length) {
-    o += day(chatRun() ? 'Round 1, behind walls' : V.cast.length > 1 ? 'Four private rooms' : 'One private room');
-    o += `<div class="rooms">${V.cast.map(cell).join('')}</div>`;
+    if (chatRun()) o += roundOne();
+    else o += day(V.cast.length > 1 ? 'Four private rooms' : 'One private room') + `<div class="rooms">${V.cast.map(cell).join('')}</div>`;
     const last = Math.max(1, ...V.turns.map(t => t.round ?? 1));
     for (let r = 1; r <= last; r++) {
       if (r > 1) o += day(`Round ${r}`) + say(S.rounds.find(x => x.round === r)?.opens) + V.turns.filter(t => t.round === r).map(t => msg(t)).join('');

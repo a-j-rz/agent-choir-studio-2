@@ -9,7 +9,8 @@ skips it, as absent runs do: a SKIP is never a pass.
      1  the same events give byte-identical JSON
      2  every string in the fold of the first N events, read from disk as the page's request reads
         it, is a string value inside those N events, a roster name or one of the module's codes
-     3  round 1 finishing out of order still gives cast order, and the page's cells follow it
+     3  round 1 finishing out of order still gives cast order, and the page's cells in private rooms, and a
+        chat's arrivals, follow it
      4  K8: the asker's view is "answered" or "skipped"; its text is nowhere in the view
      5  error text is nowhere in the view: figure_failed, oracle_failed, run_failed
      6  a citation's text comes from that figure's opening in an earlier round; null when none
@@ -152,6 +153,17 @@ P10-J (64 to 66 and 68 to 71 need a JavaScript engine: without one, a SKIP)
         exists, and to a heading there when it names one; no code names a page that doesn't exist
     81  the run page is gone (P10-K): the folder docs/run does not exist, and no tracked .html, .py, .md or .js file
         outside docs/AGENT_CHOIR_V2_* links to it, at run/ after a / or a ../
+
+P11-A_18: round 1 of a chat reads as a chat (96 to 99 need a JavaScript engine: without one, a SKIP)
+    96  a finished chat whose round 1 finished out of seat order: the day, the opening line, the four arrivals in
+        seat order, the four openings in the order finished, each labelled, then the end line and Round 2; no grid.
+        A figure that failed in round 1 is where it failed, by the same order
+    97  live, two of four openings in: the day, the line and all four arrivals, then those two alone, in the order
+        finished
+    98  no round-1 opening in a chat holds an arrival or a greeting
+    99  private rooms as before: the day line, then the grid, each cell with its arrival and no label
+   100  the veneer: a chat's opening line from the moment its cast is fixed, before any turn, at every event; none
+        in private rooms, at any; round 1's end line
 
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run, and case 57's rule
@@ -458,9 +470,11 @@ def case_3(m):
         check(got == CAST, f"first {n}: cast {got}", m)
     seats = {t["figure_id"]: t["seat"] for t in build_view(run, NAMES)["turns"] if t["round"] == 1}
     check(seats == {f: i for i, f in enumerate(CAST, 1)}, f"round 1 seats {seats}", m)
-    # Read from the source, not run: the page builds the walled grid from the cast, one cell each.
+    # Read from the source, not run: the page builds the private rooms' grid from the cast, one cell each, and a
+    # chat's arrivals from the cast, one each (P11-A_18; case 96 runs it)
     check('<div class="rooms">${V.cast.map(cell).join' in PAGE.read_text(encoding="utf-8"),
           "the page's grid is not drawn from view.cast", m)
+    check("V.cast.map(comes)" in page_fn("roundOne"), "a chat's arrivals are not drawn from view.cast", m)
 
 
 def case_4(m):
@@ -789,7 +803,7 @@ SAYS = [  # (place, what the figure's turn holds, its variants)
 ]
 LAST_WORDS = ("That is my final position on the matter.", "There I rest my case.",
               "That is where I stand.")
-ENDINGS = {"round_1_blind": "Round 1 ends. The walls come down.",
+ENDINGS = {"round_1_blind": "Round 1 ends. Everyone has been heard, and the debate begins.",
            "no_stop_signal": "Round 2 ends. No reason to stop yet, so it goes on.",
            "blocked": "Round 2 ends. Someone is still owed a reply, so it goes on.",
            "all_no_material_change": "Round 2 ends. Nobody moved and nobody brought anything new, "
@@ -2227,6 +2241,172 @@ def case_95(m):
           "the README's map is no longer a linked picture", m)
 
 
+# ---------------------------------------------------------------- P11-A_18: round 1 as a chat
+
+
+OPENS_1 = ("Round 1. Each has prepared an opening argument alone, without hearing the others. Whoever is ready first "
+           "speaks first. The debate begins once everyone has been heard.")
+ENDS_1 = "Round 1 ends. Everyone has been heard, and the debate begins."
+
+
+def chatted(events):
+    """The page's own chat() of these events, as the server would send them: the view, its script and the steps."""
+    view = build_view(events, NAMES)
+    return drawn(
+        f"V={json.dumps(view)};S={json.dumps(veneer.script(view))};let steps={json.dumps(steps(events))},room=null;"
+        "const AV={role:()=>''},age=()=>null,entry=(c,a,s)=>`class=\"${c}\" style=\"${s}\"`,disc=()=>'',bot=()=>'',isNew=()=>null,"
+        "hostCard=()=>'',pauseCard=()=>'',pauses=()=>[],verdict=()=>'';const OUT=chat();",
+        *NAMING, "flag", "lab", "own", "parts", "say", "arrival", "lines", "settles", "lacking", "declared", "block",
+        "voiceNames", "toWhom", "chatRun", "over", "watching", "retries", "busy", "nar", "card", "comes", "doneAt", "seatOf",
+        "RELATION", "MOVE", "MOVED", "DECLARED", "FAILURE", "WHY", "DISP", "ENDED",
+        functions=("words", "raised", "quoted", "answers", "moved", "ended", "msg", "cell", "roundOne", "roundEnd", "chat"))
+
+
+def pieces(html) -> list[tuple[str, str, str]]:
+    """The chat as it reads: (kind, who or words, the piece's html). A day, a narrator's line, an arrival (a message
+    with no turn: its name) or a turn's message (its key)."""
+    out = []
+    for piece in re.split(r'(?=<article |<p class="day">|<p class="sc nar">|<p class="nar">)', html):
+        if piece.startswith("<article "):
+            key = re.search(r'data-key="([^"]*)"', piece.split(">", 1)[0])
+            out.append(("turn", key.group(1), piece) if key else
+                       ("arrival", re.search(r"<b>([^<]*)</b>", piece).group(1), piece))
+        elif piece.startswith("<p"):
+            out.append(("day" if 'class="day"' in piece[:20] else "nar", plain_text(piece.split("</p>", 1)[0]), piece))
+    return out
+
+
+def round_one(html) -> list[tuple[str, str]]:
+    """The pieces from round 1's day to the next day, as (kind, who or words)."""
+    got = [(k, w) for k, w, _ in pieces(html)]
+    start = got.index(("day", "Round 1")) if ("day", "Round 1") in got else len(got)
+    end = next((i for i in range(start + 1, len(got)) if got[i][0] == "day"), len(got))
+    return got[start:end + 1]
+
+
+def name_of(f) -> str:
+    return NAMES[f]
+
+
+def case_96(m):
+    run = ring_run().events  # bound C, A, D, B; finished D, B, A, C; seats A, B, C, D
+    got = chatted(run)
+    if isinstance(got, Skip):
+        return got
+    want = [("day", "Round 1"), ("nar", OPENS_1), *[("arrival", name_of(f)) for f in CAST],
+            *[("turn", f"{f}/1") for f in (D, B, A, C)], ("nar", ENDS_1)]
+    seen = round_one(got)
+    check(seen[:len(want)] == want, f"round 1 reads {seen}", m)
+    check(seen[-1] == ("day", "Round 2") and all(k == "nar" for k, _ in seen[len(want):-1]),
+          f"after the end line: {seen[len(want):]}", m)
+    openings = [x for k, w, x in pieces(got) if k == "turn" and w.endswith("/1")]
+    check(len(openings) == 4 and all('<p class="lab">Opening argument</p>' in x for x in openings),
+          "an opening without its label", m)
+    check('class="rooms"' not in got, "a chat still draws the grid", m)
+    r = Run().host()  # a figure that fails in round 1 is where it failed: second, between two openings
+    for f in CAST:
+        r.bind(f)
+    r.speak(D)
+    r.emit("figure_failed", "figure", {"failure_class": "tool_error", "error": SECRET}, C)
+    r.speak(A)
+    r.speak(B)
+    r.round_end(1, CAST, "round_1_blind")
+    seen = round_one(chatted(r.events))
+    want = [("day", "Round 1"), ("nar", OPENS_1), *[("arrival", name_of(f)) for f in CAST], ("turn", f"{D}/1"),
+            ("turn", f"{C}/1"), ("nar", "Paul has dropped out."), ("turn", f"{A}/1"), ("turn", f"{B}/1"), ("nar", ENDS_1)]
+    check(seen == want, f"with a failure, round 1 reads {seen}", m)
+    return None
+
+
+def case_97(m):
+    r = Run().host()
+    for f in (C, A, D, B):
+        r.bind(f)
+    r.speak(D)  # seat 4 finishes first, then seat 2; seats 1 and 3 are still at work
+    r.emit("corpus_search", "figure", {"query": "a search"}, A)
+    r.speak(B)
+    r.emit("corpus_search", "figure", {"query": "another"}, C)
+    got = chatted(r.events)
+    if isinstance(got, Skip):
+        return got
+    want = [("day", "Round 1"), ("nar", OPENS_1), *[("arrival", name_of(f)) for f in CAST],
+            ("turn", f"{D}/1"), ("turn", f"{B}/1")]
+    check(round_one(got) == want, f"mid-round reads {round_one(got)}", m)
+    check(not any(x in got for x in ("Not here yet", "Considering", "Reading about", 'class="rooms"')),
+          "a figure still at work shows something", m)
+    return None
+
+
+def case_98(m):
+    run = ring_run()
+    seen = 0
+    for events in (run.events, spoken_by_all()):
+        got = chatted(events)
+        if isinstance(got, Skip):
+            return got
+        for kind, who, html in pieces(got):
+            if kind == "turn" and who.endswith("/1"):
+                seen += 1
+                check(not any(x in html for x in ('class="arr"', 'class="greet"', "has arrived")),
+                      f"{who}: an arrival inside the opening: {plain_text(html)[:120]}", m)
+    check(seen == 8, f"{seen} openings looked at, not 8", m)
+    return None
+
+
+def spoken_by_all():
+    """A chat's round 1 where every figure has a greeting: printed words where phrases.json has them."""
+    r = Run().host()
+    for f in CAST:
+        r.bind(f)
+    for f in CAST:
+        r.speak(f)
+    return r.events
+
+
+def case_99(m):
+    alone = Run()  # one figure and no Host, as in Phase 2
+    alone.emit("run_started", "system", {"note": "probe"})
+    alone.bind(A)
+    alone.speak(A)
+    for n, run in ((4, Run().host("hub_and_spoke").four()), (1, alone)):
+        got = chatted(run.events)
+        if isinstance(got, Skip):
+            return got
+        day = "Four private rooms" if n == 4 else "One private room"
+        check(f'<p class="day">{day}</p><div class="rooms">' in got, f"{n}: no grid under its day line", m)
+        cells = got.split('<div class="rooms">', 1)[-1].split("<article ")[1:]
+        check(len(cells) == n and all('data-key="' in c and '<p class="arr">' in c for c in cells),
+              f"{n}: {len(cells)} cells, or a cell without its arrival", m)
+        check(not any(x in got for x in ("Opening argument", OPENS_1, '<p class="day">Round 1')),
+              f"{n}: the chat's round 1 in private rooms", m)
+    return None
+
+
+def case_100(m):
+    for topology, line in (("token_ring", OPENS_1), ("hub_and_spoke", None)):
+        r = Run().host(topology)
+        for f in (C, A, D, B):
+            r.bind(f, None)
+        for f in (D, B, A, C):
+            r.speak(f)
+        if topology == "token_ring":
+            r.round_end(1, CAST, "round_1_blind")
+        events = r.end().events
+        fixed = next(n for n, e in enumerate(events, 1) if e["type"] == "host_decision_record")
+        for n in range(1, len(events) + 1):
+            view = build_view(events[:n], NAMES)
+            got = veneer.script(view)["opens_round_1"]
+            want = line if n >= fixed else None
+            check(text(got) == want and (got is None or got["voice"] == "narrator"),
+                  f"{topology}, first {n}: {got}", m)
+            if n == fixed:
+                check(not view["turns"], f"{topology}: a turn before the cast is fixed", m)
+    r = Run().host().four()
+    r.round_end(1, CAST, "round_1_blind")
+    check(text(veneer.script(build_view(r.events, NAMES))["rounds"][0]["ends"]) == ENDS_1, "round 1's end line", m)
+    return None
+
+
 # ---------------------------------------------------------------- 10-G: the answer's length
 
 
@@ -3212,7 +3392,8 @@ def case_71(m):
           f"printed: {got['printed']}", m)
     check((got["none"], got["not here"]) == (line(quiet), ""), f"none: {got}", m)
     source = PAGE.read_text(encoding="utf-8")
-    check("p.push(arrival(S.cast[t.figure_id]));" in source and "gloss" not in source, "how the page draws them", m)
+    check("p.push(!chatRun() ? arrival(S.cast[t.figure_id]) :" in source and "${arrival(S.cast[c.figure_id])}" in source
+          and "gloss" not in source, "how the page draws them", m)  # P11-A_18: in a chat, a message of its own
     greet, arr = (re.search(rf"\.{x}\{{([^}}]*)\}}", source).group(1) for x in ("greet", "arr"))
     check(greet == "font:600 18px/1.35 var(--serif)" and "italic" in arr and "center" not in arr
           and ".nar{text-align:center" in source, f"their looks: {greet} / {arr}", m)
@@ -3562,7 +3743,7 @@ const OUT={};let calling=null,hold=null,at_=0,queue=[],steps=[],k=0,room=null,sc
 let seen=[],signs=[],chatted='',focused=0,inview=0,away=false;const ROSTER=[{figure_id:'x'}],innerWidth=1280;
 const setTimeout=(f,ms)=>{const t={f,at:at_+ms};queue.push(t);return t},clearTimeout=t=>{queue=queue.filter(x=>x!==t)};
 const still={matches:false},document={title:'',get hidden(){return away},hasFocus:()=>!away},performance={now:()=>at_};
-const SC={},AV={ids:[]},face=f=>f,nar=x=>x,day=x=>x,say=()=>'',hostCard=()=>'',cell=()=>'',msg=()=>'',roundEnd=()=>'',side=()=>{},clock=()=>{};
+const SC={},AV={ids:[]},face=f=>f,nar=x=>x,day=x=>x,say=()=>'',hostCard=()=>'',cell=()=>'',roundOne=()=>'',msg=()=>'',roundEnd=()=>'',side=()=>{},clock=()=>{};
 const pauseCard=p=>p.open?'ASKS':'asked',dom={stage:{},card24:{scrollIntoView(){inview++}}},card={focus(){focused++},scrollIntoView(){}};
 const $=i=>i==='card'?(chatted.includes('ASKS')?card:null):dom[i]??=({});
 const picture=()=>{const w=V&&!room?work():null;$('stage').hidden=!w;return !w?null:calling&&calling.at<4?calling.cast[calling.at].figure_id:w.four?'wall':w.key};
@@ -3875,6 +4056,11 @@ CASES = [
     ("93 the question first: a tall box, then the choices and Ask in one row", case_93),
     ("94 the icon's size: one rule gives 22px, and none as specific overrides it", case_94),
     ("95 the README's pictures fit the About page, the linked map too", case_95),
+    ("96 a chat's round 1: the line, the arrivals in seat order, the openings as finished, the end", case_96),
+    ("97 live, mid-round: every arrival, and only the openings finished, in that order", case_97),
+    ("98 no arrival inside a chat's opening", case_98),
+    ("99 private rooms as before: the day line and the grid", case_99),
+    ("100 the veneer: a chat's opening line from the fixed cast on, none in private rooms; the end line", case_100),
 ]
 
 

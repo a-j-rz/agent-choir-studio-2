@@ -16,6 +16,10 @@ An arrival (P10-J) is two things: the narrator's line, `arrives`, always; and un
 figure's greeting: its own printed words where phrases.json has them, else a line of GREETINGS, else
 None. Only the first carries `own`.
 
+Round 1 of a chat (P11-A_18) has a line of its own, `opens_round_1`, given from the moment the cast is
+fixed and before any turn: `rounds` holds only rounds that have a turn, and the page draws this one first.
+Nobody hears anybody in round 1, and it says so. A run in private rooms has none.
+
 The last words, the line before them and "rest their cases" wait for the last round, which is the run's
 own (view["last_round"]), never today's.
 
@@ -96,10 +100,12 @@ GREETINGS = {
 # ---- The narrator's voice.
 ARRIVES = "{name} has arrived."
 FAILED = "{name} has dropped out."
+OPENS_ROUND_1 = ("Round 1. Each has prepared an opening argument alone, without hearing the others. "
+                 "Whoever is ready first speaks first. The debate begins once everyone has been heard.")
 OPENS = "Round {n}. {first} speaks first."
 OPENS_ROUND_2 = OPENS + " Each now hears everyone who has spoken."
 ENDS = {
-    "round_1_blind": "Round 1 ends. The walls come down.",
+    "round_1_blind": "Round 1 ends. Everyone has been heard, and the debate begins.",
     "no_stop_signal": "Round {n} ends. No reason to stop yet, so it goes on.",
     "blocked": "Round {n} ends. Someone is still owed a reply, so it goes on.",
     "all_no_material_change": "Round {n} ends. Nobody moved and nobody brought anything new, so "
@@ -143,6 +149,7 @@ def script(view: dict[str, Any]) -> dict[str, Any]:
                  for c in view["cast"]},
         "two_casts": _two_casts(view),
         "turns": turns,
+        "opens_round_1": _opens_round_1(view),
         "rounds": _rounds(view, people),
         "failures": [_narrator(FAILED, name=[_person(people, t["figure_id"])])
                      for t in view["turns"] if t["state"] == "failed"],
@@ -346,6 +353,14 @@ def _declares(turn, pick, own: _Own, at_the_end: bool) -> dict[str, Any] | None:
 
 
 # ---------------------------------------------------------------- the rounds
+
+
+def _opens_round_1(view) -> dict[str, Any] | None:
+    """A chat's, once its cast is fixed; None in private rooms. A chat as the page knows one: the Host
+    routed it so, or the trace has a later round."""
+    chat = ((view["host"] or {}).get("topology") == "token_ring" or bool(view["rounds"])
+            or any((t["round"] or 0) > 1 for t in view["turns"]))
+    return _narrator(OPENS_ROUND_1) if chat and view["cast"] else None
 
 
 def _rounds(view, people) -> list[dict[str, Any]]:
