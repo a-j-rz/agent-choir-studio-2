@@ -1,0 +1,1213 @@
+{
+  "counts": {
+    "drawn": 100,
+    "kept": 168,
+    "lines": 168,
+    "removed": 0
+  },
+  "groups": {
+    "A1": {
+      "drawn": [
+        "A1-10",
+        "A1-14",
+        "A1-05",
+        "A1-13",
+        "A1-16",
+        "A1-02",
+        "A1-04",
+        "A1-07",
+        "A1-08",
+        "A1-11"
+      ],
+      "reserve": [
+        "A1-03",
+        "A1-15",
+        "A1-09",
+        "A1-12",
+        "A1-01",
+        "A1-06"
+      ]
+    },
+    "A2": {
+      "drawn": [
+        "A2-08",
+        "A2-14",
+        "A2-01",
+        "A2-07",
+        "A2-04",
+        "A2-10",
+        "A2-13",
+        "A2-15",
+        "A2-02",
+        "A2-12"
+      ],
+      "reserve": [
+        "A2-06",
+        "A2-03",
+        "A2-11",
+        "A2-05",
+        "A2-09",
+        "A2-16"
+      ]
+    },
+    "A3": {
+      "drawn": [
+        "A3-12",
+        "A3-14",
+        "A3-01",
+        "A3-11",
+        "A3-10",
+        "A3-16",
+        "A3-15",
+        "A3-05",
+        "A3-03",
+        "A3-09"
+      ],
+      "reserve": [
+        "A3-04",
+        "A3-13",
+        "A3-08",
+        "A3-02",
+        "A3-07",
+        "A3-06"
+      ]
+    },
+    "A4": {
+      "drawn": [
+        "A4-12",
+        "A4-08",
+        "A4-16",
+        "A4-09",
+        "A4-01",
+        "A4-03",
+        "A4-07",
+        "A4-06",
+        "A4-05",
+        "A4-14"
+      ],
+      "reserve": [
+        "A4-13",
+        "A4-11",
+        "A4-10",
+        "A4-04",
+        "A4-02",
+        "A4-15"
+      ]
+    },
+    "A5": {
+      "drawn": [
+        "A5-11",
+        "A5-03",
+        "A5-05",
+        "A5-01",
+        "A5-14",
+        "A5-12",
+        "A5-13",
+        "A5-06",
+        "A5-02",
+        "A5-07"
+      ],
+      "reserve": [
+        "A5-15",
+        "A5-08",
+        "A5-04",
+        "A5-09",
+        "A5-10",
+        "A5-16"
+      ]
+    },
+    "A6": {
+      "drawn": [
+        "A6-10",
+        "A6-06",
+        "A6-01",
+        "A6-08",
+        "A6-05",
+        "A6-07",
+        "A6-02",
+        "A6-14",
+        "A6-03",
+        "A6-15"
+      ],
+      "reserve": [
+        "A6-16",
+        "A6-04",
+        "A6-09",
+        "A6-11",
+        "A6-13",
+        "A6-12"
+      ]
+    },
+    "A7": {
+      "drawn": [
+        "A7-14",
+        "A7-01",
+        "A7-12",
+        "A7-07",
+        "A7-08",
+        "A7-09",
+        "A7-11",
+        "A7-16",
+        "A7-06",
+        "A7-13"
+      ],
+      "reserve": [
+        "A7-03",
+        "A7-15",
+        "A7-10",
+        "A7-04",
+        "A7-05",
+        "A7-02"
+      ]
+    },
+    "A8": {
+      "drawn": [
+        "A8-16",
+        "A8-07",
+        "A8-03",
+        "A8-11",
+        "A8-06",
+        "A8-15",
+        "A8-14",
+        "A8-04",
+        "A8-01",
+        "A8-12"
+      ],
+      "reserve": [
+        "A8-05",
+        "A8-09",
+        "A8-10",
+        "A8-02",
+        "A8-08",
+        "A8-13"
+      ]
+    },
+    "B1": {
+      "drawn": [
+        "B1-02",
+        "B1-06",
+        "B1-01",
+        "B1-04"
+      ],
+      "reserve": [
+        "B1-08",
+        "B1-05",
+        "B1-07",
+        "B1-03"
+      ]
+    },
+    "B2": {
+      "drawn": [
+        "B2-07",
+        "B2-03",
+        "B2-04",
+        "B2-01"
+      ],
+      "reserve": [
+        "B2-08",
+        "B2-06",
+        "B2-05",
+        "B2-02"
+      ]
+    },
+    "B3": {
+      "drawn": [
+        "B3-02",
+        "B3-04",
+        "B3-01",
+        "B3-06"
+      ],
+      "reserve": [
+        "B3-08",
+        "B3-05",
+        "B3-03",
+        "B3-07"
+      ]
+    },
+    "B4": {
+      "drawn": [
+        "B4-03",
+        "B4-06",
+        "B4-07",
+        "B4-08"
+      ],
+      "reserve": [
+        "B4-01",
+        "B4-02",
+        "B4-04",
+        "B4-05"
+      ]
+    },
+    "B5": {
+      "drawn": [
+        "B5-04",
+        "B5-08",
+        "B5-01",
+        "B5-03"
+      ],
+      "reserve": [
+        "B5-06",
+        "B5-05",
+        "B5-07",
+        "B5-02"
+      ]
+    }
+  },
+  "listed": [
+    {
+      "code": "A3-06",
+      "kind": "lower_case_name_stem",
+      "word": "locking"
+    },
+    {
+      "code": "B1-03",
+      "kind": "capitalised_mid_sentence",
+      "word": "Canada"
+    },
+    {
+      "code": "B1-05",
+      "kind": "capitalised_mid_sentence",
+      "word": "Fe"
+    },
+    {
+      "code": "B1-06",
+      "kind": "capitalised_mid_sentence",
+      "word": "Gregorian"
+    },
+    {
+      "code": "B1-07",
+      "kind": "capitalised_mid_sentence",
+      "word": "Celsius"
+    },
+    {
+      "code": "B1-08",
+      "kind": "capitalised_mid_sentence",
+      "word": "Europe"
+    },
+    {
+      "code": "B1-08",
+      "kind": "capitalised_mid_sentence",
+      "word": "Africa"
+    },
+    {
+      "code": "B1-08",
+      "kind": "capitalised_mid_sentence",
+      "word": "Americas"
+    },
+    {
+      "code": "B2-01",
+      "kind": "capitalised_mid_sentence",
+      "word": "Manchester"
+    },
+    {
+      "code": "B2-03",
+      "kind": "capitalised_mid_sentence",
+      "word": "January"
+    },
+    {
+      "code": "B4-01",
+      "kind": "capitalised_mid_sentence",
+      "word": "Bank"
+    },
+    {
+      "code": "B4-01",
+      "kind": "capitalised_mid_sentence",
+      "word": "England"
+    },
+    {
+      "code": "B4-02",
+      "kind": "capitalised_mid_sentence",
+      "word": "Bristol"
+    },
+    {
+      "code": "B4-02",
+      "kind": "capitalised_mid_sentence",
+      "word": "London"
+    },
+    {
+      "code": "B4-03",
+      "kind": "capitalised_mid_sentence",
+      "word": "United"
+    },
+    {
+      "code": "B4-03",
+      "kind": "capitalised_mid_sentence",
+      "word": "Kingdom"
+    },
+    {
+      "code": "B4-04",
+      "kind": "capitalised_mid_sentence",
+      "word": "House"
+    },
+    {
+      "code": "B4-04",
+      "kind": "capitalised_mid_sentence",
+      "word": "Commons"
+    },
+    {
+      "code": "B4-06",
+      "kind": "capitalised_mid_sentence",
+      "word": "Britain"
+    },
+    {
+      "code": "B4-07",
+      "kind": "capitalised_mid_sentence",
+      "word": "England"
+    },
+    {
+      "code": "B4-08",
+      "kind": "capitalised_mid_sentence",
+      "word": "Leeds"
+    },
+    {
+      "code": "B5-02",
+      "kind": "capitalised_mid_sentence",
+      "word": "WhatsApp"
+    },
+    {
+      "code": "B5-03",
+      "kind": "capitalised_mid_sentence",
+      "word": "TikTok"
+    },
+    {
+      "code": "B5-07",
+      "kind": "capitalised_mid_sentence",
+      "word": "AI"
+    }
+  ],
+  "order": {
+    "A1-02": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A1-04": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A1-05": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A1-07": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A1-08": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A1-10": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A1-11": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A1-13": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A1-14": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A1-16": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A2-01": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A2-02": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A2-04": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A2-07": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A2-08": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A2-10": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A2-12": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A2-13": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A2-14": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A2-15": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A3-01": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A3-03": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A3-05": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A3-09": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A3-10": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A3-11": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A3-12": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A3-14": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A3-15": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A3-16": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A4-01": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A4-03": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A4-05": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A4-06": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A4-07": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A4-08": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A4-09": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A4-12": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A4-14": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A4-16": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A5-01": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A5-02": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A5-03": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A5-05": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A5-06": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A5-07": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A5-11": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A5-12": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A5-13": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A5-14": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A6-01": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A6-02": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A6-03": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A6-05": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A6-06": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A6-07": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A6-08": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A6-10": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A6-14": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A6-15": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A7-01": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A7-06": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A7-07": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A7-08": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A7-09": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A7-11": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A7-12": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A7-13": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A7-14": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A7-16": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A8-01": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A8-03": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A8-04": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A8-06": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A8-07": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A8-11": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "A8-12": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "A8-14": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "A8-15": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "A8-16": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "B1-01": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "B1-02": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "B1-04": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "B1-06": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "B2-01": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "B2-03": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "B2-04": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "B2-07": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "B3-01": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "B3-02": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "B3-04": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "B3-06": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    },
+    "B4-03": {
+      "solo_first": "astra",
+      "stance_first": "adversarial"
+    },
+    "B4-06": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "B4-07": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "B4-08": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "B5-01": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "B5-03": {
+      "solo_first": "terra",
+      "stance_first": "collegiate"
+    },
+    "B5-04": {
+      "solo_first": "terra",
+      "stance_first": "adversarial"
+    },
+    "B5-08": {
+      "solo_first": "astra",
+      "stance_first": "collegiate"
+    }
+  },
+  "questions": {
+    "A1-01": "Is it ever right to tell a lie if it spares someone from a painful shock?",
+    "A1-02": "When should a person return lost money rather than keep it for themselves?",
+    "A1-03": "How do you judge whether a harsh criticism was meant to help or to wound?",
+    "A1-04": "Why do people often forgive close friends for faults they condemn in strangers?",
+    "A1-05": "Should someone report a colleague for cutting corners when nobody has been hurt yet?",
+    "A1-06": "Does a good deed lose its value if the person does it mainly for praise?",
+    "A1-07": "Where is the line between standing up for yourself and acting out of spite?",
+    "A1-08": "Can an apology still count if it only comes after you get caught?",
+    "A1-09": "When is it fair to break a promise you made under pressure?",
+    "A1-10": "Why do communities disagree so sharply over what counts as basic decency?",
+    "A1-11": "Should we hold people as responsible for harm they caused by carelessness as for deliberate harm?",
+    "A1-12": "Is it wrong to enjoy gossip if you never repeat it to anyone else?",
+    "A1-13": "How can you tell when loyalty to a group has turned into complicity?",
+    "A1-14": "Do we owe anything to future generations that we would not owe to neighbours today?",
+    "A1-15": "When a rule feels unjust, what decides whether someone ought to follow it anyway?",
+    "A1-16": "Why do people find it easier to spot hypocrisy in others than in themselves?",
+    "A2-01": "How do you know when to hold your ground in a negotiation and when to walk away?",
+    "A2-02": "Why do some rivals bring out the best in each other while others turn bitter?",
+    "A2-03": "When is it smarter to reveal your plans early than to keep them quiet?",
+    "A2-04": "In what ways can a small team compete fairly against an organisation with ten times the budget?",
+    "A2-05": "What makes people underestimate a competitor until it is too late?",
+    "A2-06": "Is it better to build a reputation for toughness or for being hard to read?",
+    "A2-07": "After a public misstep in a competitive field, how do you rebuild credibility?",
+    "A2-08": "When does patience stop being a strategy and start becoming hesitation?",
+    "A2-09": "Why do alliances between former rivals so often fall apart once the common threat fades?",
+    "A2-10": "Could someone tell whether a colleague is offering genuine advice or setting a trap?",
+    "A2-11": "Should you ever concede a minor point just to win trust on a bigger one?",
+    "A2-12": "What habits separate people who stay calm under pressure from those who panic?",
+    "A2-13": "Under what conditions should you prepare for a contest whose rules might change halfway through?",
+    "A2-14": "Why do people sometimes sabotage their own advantage right before a breakthrough?",
+    "A2-15": "When is staying out of a dispute the sharpest move you can make?",
+    "A2-16": "By what measure can you judge progress in a rivalry when the scoreboard is unclear?",
+    "A3-01": "Should juries be allowed to ignore a law if they think it is unfair in a specific case?",
+    "A3-02": "How much privacy should citizens give up in exchange for faster public services?",
+    "A3-03": "Why do parliaments and councils so often struggle to fix small everyday problems?",
+    "A3-04": "What happens to public trust when officials rarely admit a mistake in plain words?",
+    "A3-05": "Should local councils have more power to raise and spend their own taxes?",
+    "A3-06": "How do you design a licensing system that protects safety without locking out newcomers?",
+    "A3-07": "When is a curfew or ban justified to calm a rowdy town centre?",
+    "A3-08": "Why do courts take years to settle disputes that seem straightforward on paper?",
+    "A3-09": "Should civil servants be protected from dismissal when ministers change direction?",
+    "A3-10": "In what ways can a country keep its borders orderly without creating a permanent underclass?",
+    "A3-11": "What makes a constitution durable when everyday politics turns bitter?",
+    "A3-12": "Is mandatory voting a healthy habit of citizenship or an intrusion on conscience?",
+    "A3-13": "By what standard should regulators decide whether a new public risk needs a ban or a warning?",
+    "A3-14": "Why do people often demand tougher sentences in general yet sympathise with defendants they know?",
+    "A3-15": "Which method is fairest for drawing electoral boundaries when neighbourhoods keep shifting?",
+    "A3-16": "Could charities that campaign heavily on policy keep the same tax relief as soup kitchens?",
+    "A4-01": "Why do housing costs keep rising faster than wages in so many growing cities?",
+    "A4-02": "How do you decide whether to pay off a mortgage early or invest the spare cash?",
+    "A4-03": "What makes a local high street recover after losing its main anchor shops?",
+    "A4-04": "Should employers pay more for unsocial hours or offer extra time off instead?",
+    "A4-05": "Why do people stay in jobs they dislike when they know the pay is mediocre?",
+    "A4-06": "Under what conditions can a small business survive its first three winters without ruinous debt?",
+    "A4-07": "What happens to a town's economy when one factory or port closes down?",
+    "A4-08": "Is inflation mostly a monetary problem or a story about bottlenecks and pricing power?",
+    "A4-09": "By what formula should a household split bills when one partner earns double the other?",
+    "A4-10": "Why do some apprenticeships train skilled craftspeople while others feel like cheap labour?",
+    "A4-11": "When does a subsidy help a struggling industry and when does it just keep waste alive?",
+    "A4-12": "Could a shopper tell the difference between a bargain and a false economy?",
+    "A4-13": "What drives people to buy on credit even when interest rates are punishing?",
+    "A4-14": "Should pensioners receive universal support or means-tested help based on savings?",
+    "A4-15": "Why do productivity figures sometimes look flat even when offices seem busier than ever?",
+    "A4-16": "In what ways can workers protect their bargaining power without pricing themselves out of jobs?",
+    "A5-01": "Why is it so hard to tell someone you are hurt without turning it into an argument?",
+    "A5-02": "How do friendships survive when two people's lives move at completely different speeds?",
+    "A5-03": "What makes a memory feel sharper years later than it did on the day it happened?",
+    "A5-04": "Can you genuinely care for someone and still feel relieved when they leave the room?",
+    "A5-05": "Where do people get the urge to rehearse conversations that never actually take place?",
+    "A5-06": "After a period of quiet isolation, how do you rebuild confidence?",
+    "A5-07": "What separates healthy jealousy from a habit of checking up on everyone?",
+    "A5-08": "In families, why do some keep old grievances alive for decades while others let them drop?",
+    "A5-09": "By what signs can you tell whether you are tired, grieving, or simply bored?",
+    "A5-10": "Is it easier to confide in a stranger on a train than in your closest relatives?",
+    "A5-11": "What changes when a shared hobby turns into an obligation?",
+    "A5-12": "When bad news arrives, why do some people smile through it and break down over a spilled cup?",
+    "A5-13": "Could you support a friend who keeps making choices you know will backfire?",
+    "A5-14": "Does growing up actually change the way you handle disappointment?",
+    "A5-15": "Why do some rooms or songs pull a mood out of you before you can name it?",
+    "A5-16": "At what point do you know a relationship has run its course rather than hit a rough patch?",
+    "A6-01": "How do we know a scientific result is reliable if nobody has replicated it yet?",
+    "A6-02": "What makes a correlation worth investigating instead of dismissing as coincidence?",
+    "A6-03": "Why do people find statistical risk so much harder to grasp than a vivid anecdote?",
+    "A6-04": "When should researchers stop collecting data and publish what they have found?",
+    "A6-05": "By what clues can you tell whether a chart is clarifying a trend or exaggerating it?",
+    "A6-06": "What limits how much we can ever know about events that left no fossils or records?",
+    "A6-07": "Why do experts sometimes change their advice sharply without losing all credibility?",
+    "A6-08": "Is a negative result in an experiment as useful as a positive one?",
+    "A6-09": "In what ways do instruments shape what we think exists in the natural world?",
+    "A6-10": "Where is the boundary between being sceptical and simply refusing to look?",
+    "A6-11": "Why do two teams looking at the same dataset sometimes reach opposite conclusions?",
+    "A6-12": "Could we give ancient observations as much weight as modern measurements?",
+    "A6-13": "What makes a hypothesis testable in practice rather than just clever on paper?",
+    "A6-14": "Why do people struggle to accept uncertainty even when scientists are upfront about it?",
+    "A6-15": "Through what checks can everyday citizens tell if a health claim has real evidence?",
+    "A6-16": "When does a new classification help us understand nature and when does it blur things?",
+    "A7-01": "How do you decide what matters enough to fill your limited free weekends?",
+    "A7-02": "Can someone have a fulfilling life without ever leaving the valley where they were born?",
+    "A7-03": "What makes a decade feel meaningful in hindsight even if it felt messy at the time?",
+    "A7-04": "Should you aim to be useful to others first or content in yourself first?",
+    "A7-05": "In later life, how do people cope with never mastering half the crafts they admire?",
+    "A7-06": "What role does routine play in keeping a life steady versus trapping it?",
+    "A7-07": "Is it better to finish ordinary projects or keep starting ambitious ones you abandon?",
+    "A7-08": "By what test can you tell when you are chasing status rather than real desires?",
+    "A7-09": "Why do so many people only rethink their priorities after an illness or a move?",
+    "A7-10": "What makes a quiet evening at home feel richer than a crowded night out?",
+    "A7-11": "After a costly mistake, how do you keep faith in your own judgement?",
+    "A7-12": "Should a good life leave a mark on the world or leave as light a footprint as possible?",
+    "A7-13": "Why do people envy lives they would never actually trade places with for a week?",
+    "A7-14": "As you get older, how do you stay curious without turning into a collector of trivia?",
+    "A7-15": "Where do you draw the line of enough once your basic needs are met?",
+    "A7-16": "Could you carry regret without letting it sour everything that comes next?",
+    "A8-01": "Why do some customs stay comforting for centuries while others suddenly feel embarrassing?",
+    "A8-02": "How do dialects survive in an age of radio, television and shared screens?",
+    "A8-03": "What happens to a neighbourhood's character when pubs and corner shops close?",
+    "A8-04": "When does borrowing a tradition from another culture become appreciation rather than theft?",
+    "A8-05": "Behind funerals and weddings, why do such rigid scripts persist even among sceptics?",
+    "A8-06": "In schools, how can teachers cover local history without turning it into a list of grievances?",
+    "A8-07": "What makes a piece of slang stick for a generation while another vanishes in a month?",
+    "A8-08": "At dinner tables, why do people argue so fiercely about manners nobody writes down?",
+    "A8-09": "Does shifting from printed books to screens change what a community reads together?",
+    "A8-10": "What keeps a festival alive when most locals treat it as a tourist event?",
+    "A8-11": "Across borders, why do countries draw such different lines around noise, queues and space?",
+    "A8-12": "By what means do sporting rivalries shape civic pride in places with little else in common?",
+    "A8-13": "When should a museum restore an old building to how it looked and when leave the scars?",
+    "A8-14": "Why do proverbs often contradict one another yet both sound true in the right moment?",
+    "A8-15": "After moving abroad, how do you start noticing your own home customs differently?",
+    "A8-16": "Could a shared meal remain a stubborn way to keep peace between strangers?",
+    "B1-01": "How many sides does a regular hexagon have?",
+    "B1-02": "Which planet in our solar system has the shortest day?",
+    "B1-03": "What is the capital city of Canada?",
+    "B1-04": "In standard metric units, how many millimetres are there in one metre?",
+    "B1-05": "On the periodic table, which chemical element has the symbol Fe?",
+    "B1-06": "How many days are there in a leap year in the Gregorian calendar?",
+    "B1-07": "At standard atmospheric pressure, what is the freezing point of pure water in Celsius?",
+    "B1-08": "Between Europe, Africa and the Americas, which ocean lies there?",
+    "B2-01": "Should I take the job offer in Manchester or stay where I am?",
+    "B2-02": "Is it worth renewing my season ticket for next winter?",
+    "B2-03": "How much should I set aside for my tax bill this January?",
+    "B2-04": "Would it be better to repair my boiler or replace the whole system?",
+    "B2-05": "Should I tell my sister what I overheard at the family dinner?",
+    "B2-06": "At this stage, is it sensible to downsize to a smaller flat?",
+    "B2-07": "How long will it take me to drive there before rush hour starts?",
+    "B2-08": "Ought I to accept the committee seat if it means giving up my evenings?",
+    "B3-01": "What was the very first thought that crossed the mind of the first human?",
+    "B3-02": "If nothing in the universe had ever existed, what colour would that emptiness be?",
+    "B3-03": "Which decision I never made would have given me the happiest life?",
+    "B3-04": "In a forest, what would a tree say if it had a voice and cared about politics?",
+    "B3-05": "At what exact second did childhood stop and adulthood begin for everyone?",
+    "B3-06": "Across all time, how many jokes have never been told and will never be invented?",
+    "B3-07": "If time ran backwards for five minutes, what would the wind remember?",
+    "B3-08": "Can anyone measure the true weight of a regret that nobody else knows about?",
+    "B4-01": "What is the current Bank of England base interest rate today?",
+    "B4-02": "How much does a standard adult single train ticket from Bristol to London cost right now?",
+    "B4-03": "At the latest release, what is the unemployment rate published for the United Kingdom?",
+    "B4-04": "How many active members are currently sitting in the House of Commons?",
+    "B4-05": "In pounds sterling, what is the spot price of a troy ounce of gold today?",
+    "B4-06": "For workers aged twenty-one and over in Britain, what is the current statutory minimum wage?",
+    "B4-07": "By today's calendar, how many days are left until the next local council elections in England?",
+    "B4-08": "Across Leeds this month, what is the average asking price for a terraced house?",
+    "B5-01": "How should schools set rules for students using large language models on homework?",
+    "B5-02": "Can you trust a voice note on WhatsApp anymore without calling the person back?",
+    "B5-03": "What happens to local journalism when people get their news from TikTok feeds?",
+    "B5-04": "Should councils ban delivery robots from narrow pavements during the school run?",
+    "B5-05": "By what methods do you stop deepfake videos from ruining evidence in small claims disputes?",
+    "B5-06": "Is it fair for music streaming apps to pay artists per stream instead of per sale?",
+    "B5-07": "In clinics, how should hospitals handle patients who bring AI-written symptom summaries?",
+    "B5-08": "Under what conditions is a smart doorbell camera a helpful deterrent rather than a nuisance?"
+  },
+  "removed": [],
+  "repeat_order": [
+    "A5-12",
+    "A6-10",
+    "A2-08",
+    "A1-11",
+    "B5-01",
+    "A1-07",
+    "B1-01",
+    "A4-12",
+    "A3-01",
+    "A8-04",
+    "A8-01",
+    "A3-03",
+    "A6-01",
+    "A2-07",
+    "A6-03",
+    "A1-04",
+    "A8-14",
+    "A1-16",
+    "B2-04",
+    "A4-09",
+    "B4-08",
+    "A4-06",
+    "A6-06",
+    "A1-14",
+    "A6-08",
+    "B1-06",
+    "A3-05",
+    "A7-07",
+    "B3-01",
+    "B1-02",
+    "A5-01",
+    "A2-02",
+    "A8-12",
+    "A4-07",
+    "A3-12",
+    "B5-03",
+    "A4-05",
+    "B4-07",
+    "B5-08",
+    "A4-14",
+    "B5-04",
+    "B4-06",
+    "A4-08",
+    "A3-16",
+    "A4-01",
+    "A2-12",
+    "A5-03",
+    "A4-16",
+    "A5-11",
+    "A7-14",
+    "A3-09",
+    "A1-02",
+    "A7-11",
+    "A8-03",
+    "B3-04",
+    "A6-02",
+    "B2-01",
+    "A5-06",
+    "A3-14",
+    "A7-01",
+    "B3-02",
+    "A1-05",
+    "A2-10",
+    "A2-14",
+    "A1-13",
+    "A7-06",
+    "A8-15",
+    "A2-15",
+    "A5-07",
+    "A6-07",
+    "B3-06",
+    "A3-10",
+    "A6-05",
+    "A1-10",
+    "B2-07",
+    "A5-14",
+    "A8-16",
+    "A6-14",
+    "A7-16",
+    "A1-08",
+    "A4-03",
+    "A7-08",
+    "A2-01",
+    "A8-11",
+    "A5-13",
+    "A5-05",
+    "A8-07",
+    "A8-06",
+    "A7-09",
+    "B2-03",
+    "A2-04",
+    "A6-15",
+    "A3-15",
+    "A7-13",
+    "A3-11",
+    "B1-04",
+    "B4-03",
+    "A2-13",
+    "A5-02",
+    "A7-12"
+  ],
+  "schema_version": 1,
+  "source": {
+    "commit": "7748c08355d55da8d99fbbb1b5b7752c63b91f61",
+    "file_sha256": "7b9439fa5b5aba27fb659aebb0b78de9eefa745a2814397702925db434bc6d06",
+    "rule": "seed = sha256(file_sha256 + '\\n' + commit); every order by sha256(seed + '\\n' + label + '\\n' + code)",
+    "seed": "7be345b79ed31900cfb4d5aa1dd2d4fc554e6004ea689af5392f8a895f05cbb8"
+  },
+  "strikes": [],
+  "tranches": [
+    {
+      "codes": [
+        "A1-10",
+        "A2-08",
+        "A3-12",
+        "A4-12",
+        "A5-11",
+        "A6-10",
+        "A7-14",
+        "A8-16",
+        "B4-03",
+        "B5-01"
+      ],
+      "tranche": 1
+    },
+    {
+      "codes": [
+        "A1-14",
+        "A2-14",
+        "A3-14",
+        "A4-08",
+        "A5-03",
+        "A6-06",
+        "A7-01",
+        "A8-07",
+        "B4-06",
+        "B5-03"
+      ],
+      "tranche": 2
+    },
+    {
+      "codes": [
+        "A1-05",
+        "A2-01",
+        "A3-01",
+        "A4-16",
+        "A5-05",
+        "A6-01",
+        "A7-12",
+        "A8-03",
+        "B4-07",
+        "B3-02"
+      ],
+      "tranche": 3
+    },
+    {
+      "codes": [
+        "A1-13",
+        "A2-07",
+        "A3-11",
+        "A4-09",
+        "A5-01",
+        "A6-08",
+        "A7-07",
+        "A8-11",
+        "B4-08",
+        "B3-04"
+      ],
+      "tranche": 4
+    },
+    {
+      "codes": [
+        "A1-16",
+        "A2-04",
+        "A3-10",
+        "A4-01",
+        "A5-14",
+        "A6-05",
+        "A7-08",
+        "A8-06",
+        "B1-02",
+        "B3-01"
+      ],
+      "tranche": 5
+    },
+    {
+      "codes": [
+        "A1-02",
+        "A2-10",
+        "A3-16",
+        "A4-03",
+        "A5-12",
+        "A6-07",
+        "A7-09",
+        "A8-15",
+        "B1-06",
+        "B3-06"
+      ],
+      "tranche": 6
+    },
+    {
+      "codes": [
+        "A1-04",
+        "A2-13",
+        "A3-15",
+        "A4-07",
+        "A5-13",
+        "A6-02",
+        "A7-11",
+        "A8-14",
+        "B1-01",
+        "B2-07"
+      ],
+      "tranche": 7
+    },
+    {
+      "codes": [
+        "A1-07",
+        "A2-15",
+        "A3-05",
+        "A4-06",
+        "A5-06",
+        "A6-14",
+        "A7-16",
+        "A8-04",
+        "B1-04",
+        "B2-03"
+      ],
+      "tranche": 8
+    },
+    {
+      "codes": [
+        "A1-08",
+        "A2-02",
+        "A3-03",
+        "A4-05",
+        "A5-02",
+        "A6-03",
+        "A7-06",
+        "A8-01",
+        "B5-04",
+        "B2-04"
+      ],
+      "tranche": 9
+    },
+    {
+      "codes": [
+        "A1-11",
+        "A2-12",
+        "A3-09",
+        "A4-14",
+        "A5-07",
+        "A6-15",
+        "A7-13",
+        "A8-12",
+        "B5-08",
+        "B2-01"
+      ],
+      "tranche": 10
+    }
+  ]
+}
