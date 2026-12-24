@@ -25,6 +25,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 from epistemic import horizon
@@ -134,6 +135,26 @@ def page_counts_free(page=OUT.parent / "index.html"):
             f"{len(spots)} spots read; {len(stale)} with digits" if stale or not spots else "")
 
 
+MAP_PAGES = (OUT.parent / "index.html", REPO / "docs" / "works" / "index.html")
+
+
+def tradition_styles(traditions_file, pages=MAP_PAGES):
+    """P12-A_01b (S7): (every tradition in traditions.json has a colour (--id:) and a name ('id':) in
+    both map pages, what is missing)."""
+    ids = [t["tradition_id"] for t in json.loads(Path(traditions_file).read_text(encoding="utf-8"))
+           ["traditions"]]
+    missing = []
+    for page in pages:
+        text = Path(page).read_text(encoding="utf-8")
+        names = re.search(r"const TN=\{(.*?)\};", text)
+        for tid in ids:
+            if not re.search(rf"--{re.escape(tid)}:", text):
+                missing.append(f"{Path(page).parent.name}: no colour for {tid}")
+            if not names or f"'{tid}':" not in names.group(1):
+                missing.append(f"{Path(page).parent.name}: no name for {tid}")
+    return not missing, f"{missing}" if missing else ""
+
+
 def page_draws_inherited(page=OUT.parent / "index.html"):
     """A text check on the page, not a rendering check: the figure-table row and the figure
     summary each read f.ti, and the stylesheet defines the inherited swatch class. (ok, detail)"""
@@ -204,6 +225,8 @@ def selftest(horizons=HORIZONS) -> int:
                       not off, f"{off}" if off else "")
     failures += _case("(i) the page reads f.ti in table and summary; defines .inh",
                       *page_draws_inherited())
+    failures += _case("(j) every tradition has a colour and a name in both map pages",
+                      *tradition_styles(horizons / "traditions.json"))
     print("\nSELFTEST", "PASSED" if not failures else f"FAILED ({failures})")
     return 0 if not failures else 1
 

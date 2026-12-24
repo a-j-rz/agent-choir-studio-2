@@ -358,8 +358,9 @@ def _declares(turn, pick, own: _Own, at_the_end: bool) -> dict[str, Any] | None:
 def _opens_round_1(view) -> dict[str, Any] | None:
     """A chat's, once its cast is fixed; None in private rooms. A chat as the page knows one: the Host
     routed it so, or the trace has a later round."""
-    chat = ((view["host"] or {}).get("topology") == "token_ring" or bool(view["rounds"])
-            or any((t["round"] or 0) > 1 for t in view["turns"]))
+    chat = not view["run"].get("topology") and (  # P12-A_01b: a solo or openings run is no chat
+        (view["host"] or {}).get("topology") == "token_ring" or bool(view["rounds"])
+        or any((t["round"] or 0) > 1 for t in view["turns"]))
     return _narrator(OPENS_ROUND_1) if chat and view["cast"] else None
 
 

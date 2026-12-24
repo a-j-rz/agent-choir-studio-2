@@ -16,7 +16,10 @@ phase did not record is None. `editor.length` ({detail, words}, P10-G) alone is 
 None when the trace has no level, so the view of an older run is what it was, byte for byte. So are
 a turn's `model` (the one its own calls ran on) and `detective.ledger` (version 3's counts), both P10-I,
 and `detective.failed`, true where its report was never made (P10-J), and `run.stance`, the stance
-the latest ring turn was composed under (P11-A_02: from round 2 of a token-ring).
+the latest ring turn was composed under (P11-A_02: from round 2 of a token-ring). So is `run.topology`
+(P12-A_01b): `solo` or `openings` where the run is one (its solo_arm or openings_replayed event), and
+then its turns have no round, as hub-and-spoke's have none: neither is a debate, whatever the Host
+chose; absent from every other run.
 
 `last_round` is the most rounds this chat may have, from its own round_complete events: known from the
 end of round 1, None before it and in private rooms.
@@ -217,14 +220,21 @@ def _with_figure(events):
         yield e, e.get("figure") or (solo if e["role"] in ("figure", "oracle", solo) else None)
 
 
+def _own_topology(events) -> str | None:
+    """P12-A_01b: `solo` or `openings` where the run says it is one; else None."""
+    kinds = {e["type"] for e in events}
+    return "openings" if "openings_replayed" in kinds else "solo" if "solo_arm" in kinds else None
+
+
 def _topology(events) -> str | None:
     record = _last(events, "host_decision_record") or {}
-    return (record.get("scoring") or {}).get("topology")
+    return _own_topology(events) or (record.get("scoring") or {}).get("topology")
 
 
 def _unbound_round(topology) -> int | None:
-    """The round of a turn bound with none: round 1, or none at all under hub-and-spoke."""
-    return None if topology == "hub_and_spoke" else 1
+    """The round of a turn bound with none: round 1, or none at all under hub-and-spoke, and in a
+    solo or openings run (P12-A_01b), which have no rounds."""
+    return None if topology in ("hub_and_spoke", "solo", "openings") else 1
 
 
 def _selected(events) -> list[str]:
@@ -254,6 +264,9 @@ def _run(events) -> dict[str, Any]:
     stance = (_last(events, "turn_view") or {}).get("stance")
     if stance:  # P11-A_02: the stance a ring turn was composed under; absent where none says one
         out["stance"] = stance
+    own = _own_topology(events)
+    if own:  # P12-A_01b: a solo or openings run; absent from every other
+        out["topology"] = own
     return out
 
 

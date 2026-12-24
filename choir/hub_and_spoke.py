@@ -27,6 +27,7 @@ from choir.figure_turn import Arm, RoundTripCapReached, figure_turn
 from choir.ring_turn import RingTurnInvalid
 import openai
 
+from core.config import RoleConfig
 from core.llm import BudgetExhausted, ToolCallInvalid, ToolError, TransientExhausted
 from core.trace import LaneTrace, RunTrace
 from host.records import ChoirInput
@@ -185,12 +186,14 @@ def first_recorded(trace: RunTrace, stops: list[tuple[str, BaseException]],
 
 async def run_lanes(trace: RunTrace, choir_input: ChoirInput, cast: list[str], condition: str,
                     model, oracle_cast: list[str] | None = None,
-                    arm: Arm = "D0") -> dict[str, dict[str, Any]]:
+                    arm: Arm = "D0", config: RoleConfig | None = None) -> dict[str, dict[str, Any]]:
     """The four blind turns at once, one lane each; a second failure cancels the rest. Shared by
-    hub-and-spoke and token-ring's round 1. oracle_cast: token-ring's cast, for redaction. arm:
-    the dossier A/B's arm (P9-D_12), for every turn."""
+    hub-and-spoke, token-ring's round 1 and the solo arm. oracle_cast: token-ring's cast, for
+    redaction. arm: the dossier A/B's arm (P9-D_12), for every turn. config (P12-A_01b): the solo
+    arm's model and effort for the figures' own calls; None everywhere else."""
     def turn(lane):
-        return figure_turn(lane, choir_input, condition, model, oracle_cast=oracle_cast, arm=arm)
+        return figure_turn(lane, choir_input, condition, model, oracle_cast=oracle_cast, arm=arm,
+                           config=config)
     tasks = {asyncio.create_task(_lane(trace, fid, turn), name=f"lane:{fid}"): fid
              for fid in cast}
     lanes: dict[str, dict[str, Any]] = {}

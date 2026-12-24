@@ -257,7 +257,9 @@ def _row(run_dir: Path) -> dict[str, Any] | None:
         return None
     view = load_view(run_dir)["view"]
     host = view["host"] or {}
-    return {"run_id": run_dir.name, "question": host.get("asked"), "topology": host.get("topology"),
+    return {"run_id": run_dir.name, "question": host.get("asked"),
+            # P12-A_01b: a solo or openings run's own, never the Host's token_ring
+            "topology": view["run"].get("topology") or host.get("topology"),
             "status": view["run"]["status"], "arm": view["run"]["arm"],
             "outcome": (host.get("triage") or {}).get("outcome"),
             # who sat, which need not be the Host's first choice (P10-J)
@@ -380,7 +382,8 @@ ABOUT_TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css
                ".json": "application/json", ".md": "text/markdown", ".txt": "text/plain",
                ".png": "image/png", ".svg": "image/svg+xml"}
 ABOUT_HEADERS = {"Content-Security-Policy": "default-src 'self' 'unsafe-inline'; "
-                                            "img-src 'self' data:; frame-ancestors 'self'"}
+                                            "img-src 'self' data:; frame-ancestors 'self'",
+                 "Cache-Control": "no-cache"}  # P12-A_01b (S7): a changed page is fetched again
 SKIN = ('<link rel="stylesheet" href="/about/skin.css"><script src="/view/avatars.js"></script>'
         '<script src="/view/scenes.js"></script><script src="/about/skin.js"></script>')
 

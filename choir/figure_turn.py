@@ -26,6 +26,15 @@ the figure's current chunks.jsonl; it never falls back to D0. The prompt guard r
 `adopted` (P9-D_14, Decisions O80): the dossier of each figure listed in dossiers/ADOPTED.json, refused
 also when its block's SHA-256 is not the pinned one; an empty slot for a figure not listed, whose
 dossier file is never read.
+
+Every prompt file the turn's instructions were built from is recorded (P12-A_01b, S1): figure_bound's
+`prompts` maps each one's repo-relative path to the SHA-256 of the bytes read for this turn (never a
+second read): figure_standin.md; from round 2 also figure_ring.md; in an adversarial ring turn also
+figure_ring_adversarial.md. `instructions_sha256` is the SHA-256 of the filled text as sent. A trace
+from before has neither key.
+
+`config` (P12-A_01b, S2): the model and effort of the figure's own calls, for round 1 as for a ring
+turn; its Oracle's are never changed. A run passes none, but for the solo arm (choir.deliberation).
 """
 
 import asyncio
@@ -148,11 +157,21 @@ def horizon_block(ctx) -> str:
     return "What your own world understood, where it touches on later things:\n" + "\n".join(lines)
 
 
+def read_prompt(path: Path, read: dict[str, str] | None = None) -> str:
+    """A prompt file's text, decoded as Path.read_text decodes it (UTF-8, universal newlines). Given
+    `read`, the file's repo-relative path is recorded there with the SHA-256 of these same bytes."""
+    data = path.read_bytes()
+    if read is not None:
+        rel = path.relative_to(REPO).as_posix() if path.is_relative_to(REPO) else str(path)
+        read[rel] = hashlib.sha256(data).hexdigest()
+    return data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+
+
 def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: str = "",
-                dossier: str = "") -> str:
+                dossier: str = "", read: dict[str, str] | None = None) -> str:
     """The stand-in prompt, filled from the Manifest, profile and config. Missing keys raise.
     `appendix` (a ring turn: figure_ring.md) is added after it, before the guard. `dossier` is the
-    {dossier} slot's value (arm_slot): empty in D0.
+    {dossier} slot's value (arm_slot): empty in D0. `read` (S1): see read_prompt.
 
     Guard: the combined prompt must contain no breach term — it never hands the figure modern
     vocabulary. Raises naming the hits.
@@ -166,7 +185,7 @@ def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: s
                  f"from about {year_label(profile.horizon_year)}.")
     else:
         lived = f"You lived from {year_label(born)} to {year_label(died)}."
-    text = PROMPT.read_text(encoding="utf-8").format(
+    text = read_prompt(PROMPT, read).format(
         author=manifest["author"],
         works=", ".join(manifest["included_works"]),
         edition=manifest["prompt_edition"],
@@ -188,10 +207,10 @@ def fill_prompt(manifest: dict[str, Any], ctx, condition: Condition, appendix: s
     return text
 
 
-def fill_ring_prompt(prompt: Path | None = None) -> str:
+def fill_ring_prompt(prompt: Path | None = None, read: dict[str, str] | None = None) -> str:
     """figure_ring.md filled from choir.ring's constants, read at call time: never literals.
     prompt: another template in its place (scripts.contest_test only)."""
-    return (prompt or RING_PROMPT).read_text(encoding="utf-8").format(
+    return read_prompt(prompt or RING_PROMPT, read).format(
         last_round=ring_rules.LAST_ROUND,
         quote_min=ring_rules.QUOTE_MIN_WORDS,
         quote_max=ring_rules.QUOTE_MAX_WORDS,
@@ -210,9 +229,9 @@ def check_stance(stance: str) -> Stance:
     return stance
 
 
-def fill_stance_appendix() -> str:
+def fill_stance_appendix(read: dict[str, str] | None = None) -> str:
     """figure_ring_adversarial.md filled with the ring's last round, as the ring prompt is."""
-    return ADVERSARIAL_PROMPT.read_text(encoding="utf-8").format(last_round=ring_rules.LAST_ROUND)
+    return read_prompt(ADVERSARIAL_PROMPT, read).format(last_round=ring_rules.LAST_ROUND)
 
 
 def stance_appendix_sha256(stance: Stance) -> str | None:
@@ -222,13 +241,14 @@ def stance_appendix_sha256(stance: Stance) -> str | None:
     return hashlib.sha256(fill_stance_appendix().encode("utf-8")).hexdigest()
 
 
-def ring_appendix(stance: Stance, ring_prompt: Path | None = None) -> str:
+def ring_appendix(stance: Stance, ring_prompt: Path | None = None,
+                  read: dict[str, str] | None = None) -> str:
     """What a ring turn adds after the stand-in: the filled ring prompt, then, for adversarial, its
     appendix after a blank line. Collegiate is the filled ring prompt alone, byte for byte."""
-    ring = fill_ring_prompt(ring_prompt)
+    ring = fill_ring_prompt(ring_prompt, read)
     if check_stance(stance) == "collegiate":
         return ring
-    return ring.rstrip("\n") + "\n\n" + fill_stance_appendix()
+    return ring.rstrip("\n") + "\n\n" + fill_stance_appendix(read)
 
 
 def citation_check(contribution, state, figure, extra_items: int,
@@ -344,7 +364,7 @@ async def _load(lane: LaneTrace, model):
 
 
 def _bind(lane, figure, model, ctx, condition, load_ms, pack, question, round=None, appended=None,
-          **oracle_kwargs):
+          prompts=None, instructions=None, **oracle_kwargs):
     corpus_schemas, corpus_handlers, turn_state = bind_corpus_tools(figure, model, lane)
     oracle_schema, ask_oracle, oracle_state = oracle.bind_oracle(lane.figure_id, lane, ctx=ctx,
                                                                  **oracle_kwargs)
@@ -366,7 +386,11 @@ def _bind(lane, figure, model, ctx, condition, load_ms, pack, question, round=No
         # substrate version every turn ran on.
         "appended_view_sha256": (hashlib.sha256(appended.view_text.encode("utf-8")).hexdigest()
                                  if appended else None),
-        "thinker_line": each_thinker(question)}, round=round)  # P10-J: as figure_message has it
+        "thinker_line": each_thinker(question),  # P10-J: as figure_message has it
+        # P12-A_01b (S1): the prompt files these instructions were built from, by the bytes read
+        "prompts": dict(sorted((prompts or {}).items())),
+        "instructions_sha256": hashlib.sha256(instructions.encode("utf-8")).hexdigest()},
+        round=round)
     return schemas, handlers, turn_state, oracle_state
 
 
@@ -442,16 +466,20 @@ async def figure_turn(
     max_round_trips: int = MAX_ROUND_TRIPS,
     oracle_cast: list[str] | None = None,
     arm: Arm = "D0",
+    config: RoleConfig | None = None,
 ) -> dict[str, Any]:
-    """Round 1 in both topologies (blind). oracle_cast: token-ring's cast, for redaction."""
+    """Round 1 in both topologies (blind). oracle_cast: token-ring's cast, for redaction. config: the
+    solo arm's model and effort for the figure's own calls (P12-A_01b); a run passes none."""
     figure_id = lane.figure_id
     question = choir_input.canonical_question  # with the pack, all that reaches here from the Host
     pack = choir_input.fact_pack  # frozen: the same object in every lane and every round
     figure, ctx, load_ms = await _load(lane, model)
+    prompts: dict[str, str] = {}
     instructions = fill_prompt(figure["manifest"], ctx, condition,
-                               dossier=arm_slot(figure_id, arm))  # guard runs here
+                               dossier=arm_slot(figure_id, arm), read=prompts)  # guard runs here
     schemas, handlers, turn_state, oracle_state = _bind(lane, figure, model, ctx, condition,
-                                                        load_ms, pack, question, cast=oracle_cast)
+                                                        load_ms, pack, question, prompts=prompts,
+                                                        instructions=instructions, cast=oracle_cast)
 
     result = await call_model(
         role="figure",
@@ -462,6 +490,7 @@ async def figure_turn(
         trace=lane,
         max_round_trips=max_round_trips,
         text_format=TEXT_FORMAT,
+        config=config,
     )
     if result.stop_reason == "round_trip_cap_reached":
         raise RoundTripCapReached(f"{figure_id}: no answer within {max_round_trips} round trips")
@@ -503,11 +532,13 @@ async def ring_figure_turn(
     pack = choir_input.fact_pack  # frozen: the same object in every lane and every round
     appended = choir_input.appended_facts  # 7c: set only after the intervention
     figure, ctx, load_ms = await _load(lane, model)
+    prompts: dict[str, str] = {}
     instructions = fill_prompt(figure["manifest"], ctx, condition,
-                               appendix=ring_appendix(stance, ring_prompt),
-                               dossier=arm_slot(figure_id, arm))  # the guard runs on all
+                               appendix=ring_appendix(stance, ring_prompt, read=prompts),
+                               dossier=arm_slot(figure_id, arm), read=prompts)  # the guard runs on all
     schemas, handlers, turn_state, oracle_state = _bind(
         lane, figure, model, ctx, condition, load_ms, pack, question, round=r, appended=appended,
+        prompts=prompts, instructions=instructions,
         cast=view.cast, carried=view.carried, first_number=view.first_number)
 
     items = compose_ring_input(figure_message(question, pack, appended), view)

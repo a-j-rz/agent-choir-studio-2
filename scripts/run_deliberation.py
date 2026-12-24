@@ -13,6 +13,10 @@
     … [--detail one_paragraph|three_paragraphs|short_essay] # P10-G: the answer's length
     … [--stance collegiate|adversarial]                     # P11-A_02: the debate's stance
     … [--run-cap USD] [--role-timeout ROLE=SECONDS …]       # 8b: run-scoped fault flags
+    python -m scripts.run_deliberation --replay-host RUN_ID --arm adopted --solo terra|astra
+                                                          # live: the four alone, blind (P12-A_01b)
+    python -m scripts.run_deliberation --openings-of RUN_ID
+                                                          # live: a debate's round 1, written up
 
 P9-D_12 (the dossier A/B): --host-only runs choir.deliberation.host_only_run (the Host, the
 correction boundary answered by the script, no Choir); --replay-host runs replay_run on that run's
@@ -24,6 +28,13 @@ P10-G: --detail is how much of the deliberation the Editor's answer carries (cho
 one_paragraph when not given), for a plain run or a replay; --host-only has no Editor and refuses it.
 P11-A_02: --stance is the debate's stance (choir.figure_turn.Stance; collegiate when not given), for a
 plain run or a replay, so a set's arms can replay one frozen Host decision; --host-only refuses it.
+
+P12-A_01b: --solo (with --replay-host and --arm) runs choir.deliberation.solo_run: the four seated
+figures alone and blind on a host-only run that proceeded to a token-ring, on core.config.SOLO's model;
+it refuses --stance and --detail (there is no debate and no Editor) and --run-cap (its cap is the solo
+model's own). --openings-of runs choir.deliberation.openings_run: a completed token-ring run's round 1,
+written up by the hub Editor; it takes no --arm, --stance, --detail or --solo. parse_args(argv) is the
+command line's whole check, and scripts.phase12 proves its own command lines against it.
 
 8b (§4): --run-cap sets this run's spend cap (D1) and --role-timeout one role's request timeout,
 both on the run's own trace (global config is never changed). Every flag used is recorded in the
@@ -54,11 +65,12 @@ import time
 from typing import Any
 
 from choir.deliberation import (DEFAULT_ARM, deliberation_run, horizon_preflight, host_only_run,
-                                replay_run)
+                                openings_run, replay_run, solo_run)
 from choir.editor import DEFAULT_DETAIL, DETAIL_LEVELS
 from choir.figure_turn import DEFAULT_STANCE, STANCES
 from core import pause
 from core.events import Event
+from core.config import SOLO
 from core.runner import relay
 from core.trace import TRACES_DIR
 from host.cast import SEARCH_PASSAGES, load_roster, roster_input
@@ -393,7 +405,8 @@ def render_report(run_id: str) -> str:
     return f"traces/{run_id}/report.html"
 
 
-def main():
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """The command line, every pairing checked; a bad one exits through parser.error (status 2)."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("question", nargs="?")
     parser.add_argument("--prepare", action="store_true")
@@ -419,16 +432,36 @@ def main():
     parser.add_argument("--stance", choices=STANCES,
                         help=f"P11-A_02: the debate's stance in a token-ring (default "
                              f"{DEFAULT_STANCE}); with a question or --replay-host")
-    args = parser.parse_args()
+    parser.add_argument("--solo", choices=list(SOLO),
+                        help="P12-A_01b: the four alone and blind on this model; with --replay-host "
+                             "and --arm")
+    parser.add_argument("--openings-of", metavar="RUN_ID",
+                        help="P12-A_01b: a completed token-ring run's round 1, written up by the "
+                             "hub Editor")
+    args = parser.parse_args(argv)
     try:
-        role_timeouts = parse_role_timeouts(args.role_timeout)
+        args.role_timeouts = parse_role_timeouts(args.role_timeout)
     except ValueError as error:
         parser.error(str(error))
     if args.run_cap is not None and args.run_cap <= 0:
         parser.error("--run-cap must be positive")
     if sum((args.prepare, args.check, args.question is not None,
-            args.replay_host is not None)) != 1:
-        parser.error("give exactly one of --prepare, --check, a question or --replay-host")
+            args.replay_host is not None, args.openings_of is not None)) != 1:
+        parser.error("give exactly one of --prepare, --check, a question, --replay-host or "
+                     "--openings-of")
+    if args.openings_of is not None and (args.arm or args.stance or args.detail or args.solo
+                                         or args.auto or args.host_only
+                                         or args.scripted_answers is not None):
+        parser.error("--openings-of takes no --arm, --stance, --detail, --solo, --auto, --host-only "
+                     "or --scripted-answers")
+    if args.solo is not None:
+        if args.replay_host is None:
+            parser.error("--solo goes with --replay-host")
+        if args.stance is not None or args.detail is not None:
+            parser.error("--solo has no debate and no Editor: not with --stance or --detail")
+        if args.run_cap is not None:
+            parser.error("--solo sets its own run cap (core.config.SOLO_RUN_CAP_USD): not with "
+                         "--run-cap")
     if args.replay_host is not None and args.arm is None:
         parser.error("--replay-host needs --arm")
     if args.arm is not None and args.replay_host is None and (args.question is None
@@ -438,30 +471,44 @@ def main():
                                                        and args.replay_host is None)):
         parser.error("--detail goes with a question (not --host-only, which has no Editor) or with "
                      "--replay-host")
-    detail = args.detail or DEFAULT_DETAIL
     if args.stance is not None and (args.host_only or (args.question is None
                                                        and args.replay_host is None)):
         parser.error("--stance goes with a question (not --host-only, which has no Choir) or with "
                      "--replay-host")
-    stance = args.stance or DEFAULT_STANCE
     if args.replay_host is not None and (args.auto or args.host_only
                                          or args.scripted_answers is not None):
         parser.error("--replay-host asks no pause: not with --auto, --host-only or "
                      "--scripted-answers")
     if args.host_only and (args.question is None or args.scripted_answers is None):
         parser.error("--host-only goes with a question and --scripted-answers")
+    if not (args.prepare or args.check):
+        if args.auto and args.question is None:
+            parser.error("--auto goes with a question")
+        if args.scripted_answers is not None:
+            if args.auto or args.question is None:
+                parser.error("--scripted-answers goes with a question, and not with --auto")
+            if not args.scripted_answers.strip():
+                parser.error("--scripted-answers needs a non-empty clarify answer")
+    return args
+
+
+def main():
+    args = parse_args()
+    detail = args.detail or DEFAULT_DETAIL
+    stance = args.stance or DEFAULT_STANCE
     if args.prepare:
         sys.exit(prepare())
     if args.check:
         sys.exit(check())
-    if args.auto and args.question is None:
-        parser.error("--auto goes with a question")
-    if args.scripted_answers is not None:
-        if args.auto or args.question is None:
-            parser.error("--scripted-answers goes with a question, and not with --auto")
-        if not args.scripted_answers.strip():
-            parser.error("--scripted-answers needs a non-empty clarify answer")
-    configure = fault_configure(args.run_cap, role_timeouts)
+    configure = fault_configure(args.run_cap, args.role_timeouts)
+    if args.openings_of is not None:
+        body = partial(openings_run, source_run_id=args.openings_of)
+        sys.exit(asyncio.run(live(None, interactive=False, configure=configure, body=body,
+                                  note=f"openings of {args.openings_of}")))
+    if args.solo is not None:
+        body = partial(solo_run, source_run_id=args.replay_host, solo=args.solo, arm=args.arm)
+        sys.exit(asyncio.run(live(None, interactive=False, configure=configure, body=body,
+                                  note=f"solo ({args.solo}) on {args.replay_host} ({args.arm})")))
     if args.replay_host is not None:
         body = partial(replay_run, source_run_id=args.replay_host, arm=args.arm,
                        detail=detail, stance=stance)

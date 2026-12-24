@@ -229,7 +229,7 @@ const bot = r => `<span class="disc" aria-hidden="true">${AV.role(r)}</span>`;
 const who = (f, name) => `<div class="who">${disc(f, name)}<b>${h(name)}</b></div>`;
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
 const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
-const chatRun = () => V.host?.topology === 'token_ring' || V.turns.some(t => t.round > 1) || V.rounds.length > 0;
+const chatRun = () => !V.run.topology && (V.host?.topology === 'token_ring' || V.turns.some(t => t.round > 1) || V.rounds.length > 0);  // P12-A_01b: a solo or openings run is no chat
 const over = () => V.run.status !== 'running' || run in gone;
 const watching = () => live !== null && run === live.id;
 const keyOf = t => `${t.figure_id}/${t.round ?? ''}`;
@@ -409,7 +409,7 @@ function chat() {
   let o = asks(false) + (V.host ? hostCard() : '') + asks(true);
   if (V.turns.length) {
     if (chatRun()) o += roundOne();
-    else o += day(V.cast.length > 1 ? 'Four private rooms' : 'One private room') + `<div class="rooms">${V.cast.map(cell).join('')}</div>`;
+    else o += day({solo: 'Four figures alone', openings: 'The openings of a debate, written up'}[V.run.topology] ?? (V.cast.length > 1 ? 'Four private rooms' : 'One private room')) + `<div class="rooms">${V.cast.map(cell).join('')}</div>`;  // P12-A_01b: a solo or openings run's own day line
     const last = Math.max(1, ...V.turns.map(t => t.round ?? 1));
     for (let r = 1; r <= last; r++) {
       if (r > 1) o += day(`Round ${r}`) + say(S.rounds.find(x => x.round === r)?.opens) + V.turns.filter(t => t.round === r).map(t => msg(t)).join('');
@@ -741,7 +741,7 @@ function toPart(id) {  // a part of the pane, just under its heading row
 // ---- The left: runs, then rooms
 const when = id => `${id.slice(0, 4)}-${id.slice(4, 6)}-${id.slice(6, 8)} ${id.slice(9, 11)}:${id.slice(11, 13)} UTC`;
 const arm = a => a === 'D0' ? 'Without dossiers' : a === 'adopted' || a === 'D1' ? 'With dossiers' : '';
-const TOPOLOGY = {token_ring: 'The chat', hub_and_spoke: 'Four private rooms'};
+const TOPOLOGY = {token_ring: 'The chat', hub_and_spoke: 'Four private rooms', solo: 'Four figures alone', openings: 'The openings of a debate, written up'};
 function grouped() {  // the runs by identical question, newest first; null gathers those with none
   const by = new Map();
   (RUNS ?? []).forEach(r => { const q = r.question?.trim() || null; if (!by.has(q)) by.set(q, []); by.get(q).push(r); });

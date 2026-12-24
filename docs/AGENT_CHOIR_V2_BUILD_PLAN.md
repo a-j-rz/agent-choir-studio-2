@@ -1217,6 +1217,10 @@ It runs on the apparatus as tagged at the end of Phase 11, after Phase 11's comp
 exists, and its results feed the handoff's findings pack. The runs are stateless, so each is an
 independent sample and order cannot matter.
 
+*Amended 2026-12-23 (Decisions S1 to S5):* the laptop, in tranches, one run at a time; three runs,
+not four, for the repeats; one outside author; solo and openings arms. The bullets below are the
+original plan.
+
 - **The set.** About 100 questions, written after every prompt is frozen and never shown to one.
   They cover the archetypes, both topology bands and controls (answer directly, reframe,
   insufficient basis, needs the Oracle). Authors: the owner, Claude, and at least one author who

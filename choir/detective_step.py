@@ -42,8 +42,9 @@ def skip(trace: RunTrace, reason: str) -> None:
     trace.emit("detective_skipped", ROLE, {"reason": reason})
 
 
-async def detective_step(trace: RunTrace) -> dict[str, Any]:
-    """Returns a short record of what was written (for the caller's use, never a model's)."""
+async def detective_step(trace: RunTrace, after: str = AFTER) -> dict[str, Any]:
+    """Returns a short record of what was written (for the caller's use, never a model's). after: the
+    stage audited, as the report names it; a solo run, which has no Editor, gives its own."""
     run_dir = trace.dir
     _, upto_seq, _ = events_prefix(run_dir)
 
@@ -67,7 +68,7 @@ async def detective_step(trace: RunTrace) -> dict[str, Any]:
     # 3: the deterministic report. If even this raises, the run still goes on.
     record: dict[str, Any] = {"model_pass": section.get("status")}
     try:
-        report = build_report(run_dir, section, after=AFTER)
+        report = build_report(run_dir, section, after=after)
         name, sha = trace.write_detective(serialise(report))
     except Exception as error:
         trace.emit("detective_error", ROLE, {"stage": "report", "error": repr(error)})

@@ -40,6 +40,7 @@ class ModelPrice(BaseModel):
 LUNA = "gpt-6-luna"
 TERRA = "gpt-6.1-terra"
 SOL = "gpt-6.2-sol"
+ASTRA = "gpt-6.3-astra"
 
 # Checked against OpenAI's model page 2026-11-12 (Decisions H3). Prices drift; re-check on change.
 # Re-checked 2026-11-25, before the Host's first live call: prices unchanged; structured outputs,
@@ -52,6 +53,9 @@ PRICES: Mapping[str, ModelPrice] = MappingProxyType(
         LUNA: ModelPrice(input=0.10, cached_input=0.01, cache_write=0.125, output=0.50),
         TERRA: ModelPrice(input=1.00, cached_input=0.05, cache_write=1.25, output=5.00),
         SOL: ModelPrice(input=2.00, cached_input=0.10, cache_write=2.50, output=10.00),
+        # P12-A_01b (S2): the solo arm's top rung only; assigned to no seat. OpenAI's model page, the
+        # copy of 2026-12-20.
+        ASTRA: ModelPrice(input=8.00, cached_input=0.40, cache_write=10.00, output=40.00),
     }
 )
 
@@ -81,6 +85,17 @@ ROLES: Mapping[str, RoleConfig] = MappingProxyType(
         # a figure run. Sol's price ($2 / $10 per 1M tokens) re-checked against OpenAI's pricing
         # 2026-12-13 (H3).
         "dossier_writer": RoleConfig(model=SOL, reasoning_effort="high"),
+    }
+)
+
+
+# P12-A_01b (S2): the solo arm (run_deliberation --replay-host ID --arm adopted --solo NAME): the four
+# seated figures alone and blind, as a token-ring's round 1, on this model for the figure's own calls
+# alone (their Oracle stays on its role's). It assigns no seat: ROLES is unchanged.
+SOLO: Mapping[str, RoleConfig] = MappingProxyType(
+    {
+        "terra": RoleConfig(model=TERRA, reasoning_effort="low"),
+        "astra": RoleConfig(model=ASTRA, reasoning_effort="low"),
     }
 )
 
@@ -213,6 +228,11 @@ CALLS = CallsConfig(timeout_s=180, role_timeout_s={"editor": 600, "detective": 6
                     run_cap_usd=0.50,
                     store_responses=False)
 
+# P12-A_01b (S2): a solo run's spend cap, set on its trace with source "solo" (never through the
+# fault_injection annotation). Terra's is the default cap.
+SOLO_RUN_CAP_USD: Mapping[str, float] = MappingProxyType({"terra": CALLS.run_cap_usd, "astra": 2.00})
+assert set(SOLO_RUN_CAP_USD) == set(SOLO), "every solo model has a run cap"
+
 
 class PauseConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -270,6 +290,8 @@ def price_for(model: str) -> ModelPrice:
 # Every role must have a price, checked at import: a promoted seat without one fails here.
 for _role, _cfg in ROLES.items():
     price_for(_cfg.model)
+for _cfg in SOLO.values():  # and every solo model
+    price_for(_cfg.model)
 # 7c: the intervention check runs on exactly what the Host's triage call runs on.
 assert ROLES["host_intervention"] == ROLES["host"], "host_intervention must match host"
 # An override for a role that does not exist is a typo: fail at import.
@@ -299,4 +321,7 @@ def config_snapshot() -> dict[str, dict[str, Any]]:
                      if name.startswith(("EXA_", "RESEARCH_"))},
         "intervention": {"INTERVENTION_MAX_ROUND_TRIPS": INTERVENTION_MAX_ROUND_TRIPS,
                          "INTERVENTION_SUBSTRATE_VERSION": INTERVENTION_SUBSTRATE_VERSION},
+        # P12-A_01b (S2): the solo arm's models (with their prices) and run caps; no seat
+        "solo": {name: {**cfg.model_dump(), "usd_per_1m_tokens": price_for(cfg.model).model_dump(),
+                        "run_cap_usd": SOLO_RUN_CAP_USD[name]} for name, cfg in SOLO.items()},
     }

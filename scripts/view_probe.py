@@ -164,6 +164,9 @@ P11-A_18: round 1 of a chat reads as a chat (96 to 99 need a JavaScript engine: 
     99  private rooms as before: the day line, then the grid, each cell with its arrival and no label
    100  the veneer: a chat's opening line from the moment its cast is fixed, before any turn, at every event; none
         in private rooms, at any; round 1's end line
+   101  P12-A_01b: a solo run and an openings run, though the Host routed both to a token-ring, are drawn by the
+        page's own chat() as their own day line over the grid, never as a chat: no round, no opening line, no
+        "Round 1"; the view says which (run.topology) and its turns have no round
 
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run, and case 57's rule
@@ -2382,6 +2385,28 @@ def case_99(m):
     return None
 
 
+def case_101(m):
+    for kind, event, day in (("solo", "solo_arm", "Four figures alone"),
+                             ("openings", "openings_replayed", "The openings of a debate, written up")):
+        r = Run().host("token_ring")
+        r.emit(event, "system", {})
+        r.four()
+        view = build_view(r.events, NAMES)
+        check(view["run"].get("topology") == kind and all(t["round"] is None for t in view["turns"])
+              and veneer.script(view)["opens_round_1"] is None,
+              f"{kind}: the view says {view['run'].get('topology')}, turn rounds "
+              f"{sorted({str(t['round']) for t in view['turns']})}", m)
+        got = chatted(r.events)
+        if isinstance(got, Skip):
+            return got
+        check(f'<p class="day">{day}</p><div class="rooms">' in got, f"{kind}: not its own day line over the grid", m)
+        check(not any(x in got for x in ("Opening argument", OPENS_1, '<p class="day">Round 1', "Four private rooms")),
+              f"{kind}: drawn as a chat or as a hub run", m)
+    plain = Run().host("token_ring").four()
+    check("topology" not in build_view(plain.events, NAMES)["run"], "a plain run's view gained run.topology", m)
+    return None
+
+
 def case_100(m):
     for topology, line in (("token_ring", OPENS_1), ("hub_and_spoke", None)):
         r = Run().host(topology)
@@ -4061,6 +4086,7 @@ CASES = [
     ("98 no arrival inside a chat's opening", case_98),
     ("99 private rooms as before: the day line and the grid", case_99),
     ("100 the veneer: a chat's opening line from the fixed cast on, none in private rooms; the end line", case_100),
+    ("101 solo and openings: their own day line over the grid, never a chat", case_101),
 ]
 
 

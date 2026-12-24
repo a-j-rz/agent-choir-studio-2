@@ -4430,6 +4430,37 @@ section has yet been tried live unless it says so.
   check (R7):* over 63 runs with a roster of 24 or more, no front-of-list advantage in casting is visible; the
   questions are not a controlled mix, so this neither rules bias in nor out.
 
+## S. The hundred questions (Phase 12)
+
+*Design and offline build only. Nothing in this section has run live.*
+
+- **S1 — A fair test, on the laptop.** **DECIDED 2026-12-23 (owner).** Two arms differ in one thing. The study runs on
+  the owner's laptop in ten tranches of ten questions, then three of repeats, not on a Mac Mini; the Mac-to-Mac rebuild
+  stays owed. Arm order is drawn per question. Nothing but health is read between tranches. Spend stops at $90 in all.
+- **S2 — Solo figures on Terra and Astra.** **DECIDED 2026-12-23 (owner); built** (this commit). Round 1 of every
+  debate is already each figure alone on Luna, so the solo runs use Terra, which the later rounds use, and
+  `gpt-6.3-astra`. An experiment only: no seat moves (H1), and it is not the one-model baseline (R5). *Rejected:* Luna
+  solos (already in hand twice a question); Astra without Terra (two things would change at once).
+- **S3 — The openings write-up.** **DECIDED 2026-12-23 (owner); built** (this commit). Whether debate improves grounding
+  is measured by writing up the same debate twice: from its first round alone, and whole. *Limits:* the two Editor
+  prompts differ, and the later rounds run on Terra. *Rejected:* an Editor for one voice; four fresh runs.
+- **S4 — Repeats.** **DECIDED 2026-12-23 (owner);** amends the Build Plan. Twenty questions that went to a ring have
+  three runs of each stance in all, on one Host decision. The spread between them is the noise.
+- **S5 — One outside author.** **DECIDED 2026-12-23 (owner);** amends the Build Plan's three. Gemini wrote all 168
+  candidates from a brief that names neither the panel nor the hypotheses. They were saved unread and hashed before the
+  prompts froze (`7b9439fa…`). A seeded draw picks 80 ordinary questions and 20 controls. *Lost:* authors can't be compared.
+- **S6 — Every prompt's hash is in every run** (this commit; closes R9's gap). The figures', Oracle's and Researcher's
+  join the others. Summary schema 17.
+- **S7 — A replay keeps its facts.** **RESOLVED 2026-12-24** (this commit). A replay of a question that had a fact pack
+  could never add facts mid-debate, because the pack's event was not re-emitted. Found by the build, before any study run.
+- **S8 — Letters and couriers in China: held back** (Claude, 2026-12-24; R2's gap stays banked). A Chinese cell dated
+  536 BCE, from Shuxiang's letter to Zichan, was drafted and not built. The blind check before it put the earliest securely
+  dated letters at about 223 BCE (the Shuihudi letters), later than Confucius; it found relay couriers in the *Zuo zhuan*
+  from 627 BCE, and letters there from 610 BCE, which it rated less secure. So "letter", "courier" or "messenger" in
+  Confucius or Sun Tzu still reads as a leak. The owner decides.
+- **S9 — Answers that name several questions are left alone** (Claude, 2026-12-23). Fixing the prompt would change what is
+  measured. The comparison tool counts them both ways.
+
 ---
 
 ## Locked product behaviour (do not reopen during implementation)

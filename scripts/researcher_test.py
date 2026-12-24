@@ -135,8 +135,8 @@ def told(arm: str, texts: dict[str, str]):
     taken off its message and the old prompt in place of the new."""
     real = researcher.compose
 
-    def compose(research_input, today):
-        _, items = real(research_input, today)
+    def compose(research_input, today, prompt=None):
+        _, items = real(research_input, today, prompt)
         message = items[0]["content"]
         if not message.startswith(date_line(today)):
             raise Refused("the message does not begin with the date line")

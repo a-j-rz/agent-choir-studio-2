@@ -84,6 +84,42 @@ P11-A_02 (S3): the debate's stance
 P11-A_02 (S5): the plural of a spelled term
    30  "programmers" in Marcus's round 2 turn: a breach on his compiled Horizon, unbridged in the
        reconciliation, a hard finding for the Detective; "values" beside it is not a breach
+
+P12-A_01b (S1): every prompt's hash in every run
+   31  a collegiate and an adversarial ring with research and Oracle calls in rounds 1 and 2: every
+       figure_bound names exactly its prompt files (the stand-in; from round 2 the ring prompt; in an
+       adversarial ring turn the appendix too), each hash the file's own, and instructions_sha256 that
+       of the instructions its first request sent; every oracle_request and the research_input name
+       prompts/oracle.md and prompts/researcher.md by their files' hashes
+
+P12-A_01b (S2, S3): the solo arm and the openings write-up
+   32  solo on a host-only run: each figure's requests equal the collegiate replay's round 1 byte
+       for byte but for `model` (Terra, Astra); its Oracle on Luna, the cast redacted for it; no
+       Editor, no round 2; topology solo in run_complete, the annotation, the Detective's input and
+       report, the scorecard, the run report ("Four figures alone; no answer was written") and the
+       view (no chat, no round); the Detective's model pass ran with soft findings by turn, a ledger
+       item noticed, Groundedness null; the run cap (0.50, 2.00, source solo), annotations solo and
+       stance; one failed figure degrades, two hard-fail; a hub source and a proceed-less one refused
+   33  openings of an adversarial replay with a pack, a round-2 sentinel and appended facts: the hub
+       Editor (editor_hub.md) reads each figure's round-1 contribution and passages (equal to the ring
+       Editor's round-1 passages) and nothing of rounds 2 or 3 or the appended facts (sentinels
+       scanned in its input, the Detective's and the events); the pack as the figures saw it in round
+       1, its events the source's pre-panel ones (role host), the intervention's staged one not
+       copied, and no Researcher event (P12-A_02); four Detective turns, all round 1; the
+       source's round-1 events re-emitted unchanged and no round trip; the baseline copied byte for
+       byte; the source folder untouched by hash; host-only, hub, solo, openings, failed and degraded
+       sources refused, and a changed corpus
+   34  the command line: the exact solo and openings lines parse; each bad pairing is refused
+
+P12-A_02 (A): a replay keeps its facts
+   35  a host-only run with a pack, replayed collegiate and adversarial with the Host intervening
+       after round 1: the source's pre-panel fact_pack events re-emitted (payloads equal, role host,
+       before choir_input) and no other Researcher event; the appended facts numbered after the pack's
+       highest, in every round 2 and round 3 turn and in no round 1 request, in the ring Editor's
+       input and the Detective's with the pack; nothing fails, and every reader takes the run (the
+       scorecard counts no research for the copied pack); a solo run holds the pack too; a replay, a
+       solo run and an openings run of a source whose choir_input names a pack nothing records are
+       refused (replay_refused) before any call
 """
 
 import argparse
@@ -1192,7 +1228,7 @@ async def case_28():
         check(got == {"chosen": chosen, "applied": applied, "reason": reason,
                       "appendix_sha256": app_sha if chosen == "adversarial" else None},
               f"{name}: the stance annotation {got}", misses)
-        check(summary["schema_version"] == "16", f"{name}: schema {summary['schema_version']}", misses)
+        check(summary["schema_version"] == "17", f"{name}: schema {summary['schema_version']}", misses)
         views_ = [e.payload.get("stance") for e in of(events, "turn_view")]
         check(views_ == [chosen] * len(views_) and bool(views_) == applied,
               f"{name}: turn_view stances {views_}", misses)
@@ -1302,6 +1338,556 @@ async def case_30():
     return run_dir, misses
 
 
+def file_sha(rel):
+    return hashlib.sha256((Path(figure_turn.REPO) / rel).read_bytes()).hexdigest()
+
+
+async def case_31():
+    """P12-A_01b (S1): every prompt file a figure turn, an Oracle request and the Researcher were
+    built from, recorded by the hash of its file; and each figure turn's instructions as sent."""
+    import os
+    misses = []
+    terms = Path(tempfile.mkdtemp()) / "identity-terms.txt"
+    terms.write_text(f"# probe only\n{probe.IDENTITY_TERM}\n", encoding="utf-8")
+    saved_terms = os.environ.get("AGENT_CHOIR_IDENTITY_TERMS")
+    os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = str(terms)
+    standin, ring, appendix = ("prompts/figure_standin.md", "prompts/figure_ring.md",
+                               "prompts/figure_ring_adversarial.md")
+    runs = {}
+    try:
+        for stance in ("collegiate", "adversarial"):
+            SCRIPT.reset({(2, B): [[ask("telegraph")], [probe.message(turn(B, 2))]],
+                          **{(2, f): [[probe.message(turn(f, 2, ("new_argument",)))]]
+                             for f in (A, C, D)}},
+                         {A: contribution_with(A, "steam engine")})
+            runs[stance] = await probe.run_case(probe.Scenario(scores=RING_SCORES, research=True),
+                                                stance=stance)
+    finally:
+        if saved_terms is None:
+            os.environ.pop("AGENT_CHOIR_IDENTITY_TERMS", None)
+        else:
+            os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = saved_terms
+    for stance, (events, error, run_dir, summary) in runs.items():
+        check(summary["status"] == "complete", f"{stance}: {summary['status']} {error}", misses)
+        bound = of(events, "figure_bound")
+        rounds = sorted({e.round or 1 for e in bound})
+        check(len(bound) >= 8 and rounds[0] == 1 and 2 in rounds,
+              f"{stance}: figure turns bound in rounds {rounds} ({len(bound)})", misses)
+        for e in bound:
+            r = e.round or 1
+            want = {standin} | ({ring} if r >= 2 else set()) | (
+                {appendix} if r >= 2 and stance == "adversarial" else set())
+            got = e.payload.get("prompts") or {}
+            check(set(got) == want, f"{stance} {e.figure} r{r}: prompts {sorted(got)}, want "
+                                    f"{sorted(want)}", misses)
+            wrong = [k for k, v in got.items() if v != file_sha(k)]
+            check(not wrong, f"{stance} {e.figure} r{r}: hashes not the file's: {wrong}", misses)
+            trip = next((t for t in events if t.type == "round_trip" and t.figure == e.figure
+                         and t.role == "figure" and t.seq > e.seq and t.round == e.round), None)
+            sent = json.loads((run_dir / "raw" / trip.payload["raw_file"]).read_text())["request"] \
+                if trip else {}
+            check(e.payload.get("instructions_sha256") == sha(sent.get("instructions", "")),
+                  f"{stance} {e.figure} r{r}: instructions_sha256 is not the sent instructions'", misses)
+        oracles = of(events, "oracle_request")
+        check(len(oracles) >= 2 and {e.round or 1 for e in oracles} >= {1, 2},
+              f"{stance}: Oracle requests in rounds {sorted({e.round or 1 for e in oracles})}", misses)
+        for e in oracles:
+            check((e.payload.get("prompt_file"), e.payload.get("prompt_sha256"))
+                  == ("prompts/oracle.md", file_sha("prompts/oracle.md")),
+                  f"{stance}: oracle_request {e.payload['number']} names "
+                  f"{e.payload.get('prompt_file')} {str(e.payload.get('prompt_sha256'))[:12]}", misses)
+        research = of(events, "research_input")
+        check(research and all((e.payload.get("prompt_file"), e.payload.get("prompt_sha256"))
+                               == ("prompts/researcher.md", file_sha("prompts/researcher.md"))
+                               for e in research),
+              f"{stance}: research_input prompt {[(e.payload.get('prompt_file')) for e in research]}",
+              misses)
+    return runs["adversarial"][2], misses
+
+
+def solo_detective():
+    """The Detective's canned output for a run with no answer: a soft finding in A's round 1, a
+    ledger item (noticed: there is no answer to anchor it in)."""
+    return {"findings": [{"turn": {"figure_id": A, "round": 1}, "quote": "judge what is yours",
+                          "reason": "probe", "kind": "modern_knowledge", "confidence": "low"}],
+            "bridges": [],
+            "ledger": [{"quote": "judge what is yours", "figures": [A],
+                        "turns": [{"figure_id": A, "round": 1}], "passages": [], "facts": [],
+                        "reason": "probe", "status": "traced"}]}
+
+
+def tree_sha(folder):
+    return {p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(folder.rglob("*")) if p.is_file()}
+
+
+def by_turn(run_dir, fmt):
+    """(figure, trip) → request minus model, model; of every `fmt` request in raw/, in file order."""
+    out = {}
+    for f in sorted((run_dir / "raw").iterdir()):
+        doc_ = json.loads(f.read_text())
+        req = doc_.get("request") if isinstance(doc_, dict) else None
+        if not isinstance(req, dict) or req["text"]["format"]["name"] != fmt:
+            continue
+        fid = f.name.split("-")[1] if fmt != "oracle_answer" else f.name.split("-")[1]
+        trip = int(f.name.rsplit("-rt", 1)[1].split(".")[0]) if "-rt" in f.name else 1
+        out.setdefault((fid, trip), []).append(req)
+    return out
+
+
+async def case_32():
+    """P12-A_01b (S2): the solo arm, offline."""
+    from choir import deliberation, scorecard
+    from choir import view as view_mod
+    from choir.veneer import script as veneer_script
+    from core.config import LUNA, SOLO
+    from scripts import run_report
+    misses = []
+    round1 = {A: [[probe.call("open_passage", 1, passage_id=f"{probe.PREFIX[A]}-001"),
+                   ask("academy", where=f"{probe.NAMES[B]}'s pupils spoke of it", n=2)],
+                  [probe.message({**probe.contribution("grounded", cited=[f"{probe.PREFIX[A]}-001"]),
+                                  "position": "In round 1: judge what is yours."})]]}
+    probe.SCENARIO = probe.Scenario(scores=RING_SCORES, research=True)
+    SCRIPT.reset()
+    src = await run_body(lambda t: deliberation.host_only_run(t, probe.QUESTION, interactive=True),
+                         "probe host-only (ring)")
+    SCRIPT.reset(None, round1)
+    ring = await run_body(lambda t: deliberation.replay_run(t, src[2].name, arm="adopted"),
+                          "probe ring replay")
+    saved_detective = probe.DETECTIVE_OUTPUT
+    probe.DETECTIVE_OUTPUT = solo_detective()
+    solos = {}
+    try:
+        for name in ("terra", "astra"):
+            SCRIPT.reset(None, round1)
+            solos[name] = await run_body(lambda t, n=name: deliberation.solo_run(t, src[2].name, n),
+                                         f"probe solo {name}")
+    finally:
+        probe.DETECTIVE_OUTPUT = saved_detective
+    ring_r1 = by_turn(ring[2], "contribution")
+    for name, (events, error, run_dir, summary) in solos.items():
+        notes = summary["annotations"]
+        check(summary["status"] == "complete", f"{name}: {summary['status']} {error}", misses)
+        mine = by_turn(run_dir, "contribution")
+        check(set(mine) == set(ring_r1) and len(mine) >= 8,
+              f"{name}: figure requests {sorted(mine)} vs the ring's round 1 {sorted(ring_r1)}", misses)
+        for key in mine:
+            a, b = mine[key], ring_r1.get(key, [])
+            same = [{k: v for k, v in x.items() if k != "model"} for x in a] == \
+                   [{k: v for k, v in x.items() if k != "model"} for x in b]
+            check(same, f"{name} {key}: the request differs from the ring's round 1 beyond its model",
+                  misses)
+            check({x["model"] for x in a} == {SOLO[name].model} and {x["model"] for x in b} == {LUNA},
+                  f"{name} {key}: models {[x['model'] for x in a]} vs {[x['model'] for x in b]}", misses)
+        oracles = [json.loads(f.read_text())["request"] for f in sorted((run_dir / "raw").iterdir())
+                   if "oracle-rt" in f.name]
+        check(oracles and {r["model"] for r in oracles} == {LUNA},
+              f"{name}: Oracle models {sorted({r['model'] for r in oracles})}", misses)
+        sent = [r for r in oracles if "academy" in json.dumps(r)]
+        ring_sent = [json.loads(f.read_text())["request"] for f in sorted((ring[2] / "raw").iterdir())
+                     if "oracle-rt" in f.name and "academy" in f.read_text()]
+        check(sent and "[name]" in json.dumps(sent[0]) and probe.NAMES[B] not in json.dumps(sent[0])
+              and [{k: v for k, v in r.items()} for r in sent] == ring_sent,
+              f"{name}: the Oracle request naming a fellow figure is not redacted as the ring's", misses)
+        kinds = {e.type for e in events}
+        check(not kinds & {"editor_input", "editor_output", "turn_view", "ring_turn", "round_complete",
+                           "ring_complete"} and not (run_dir / "ring.json").exists(),
+              f"{name}: an Editor or a later round ran: {sorted(kinds & {'editor_input', 'turn_view'})}",
+              misses)
+        done = next((e.payload for e in events if e.type == "run_complete"), {})
+        det = json.loads((run_dir / "detective.json").read_text())
+        dinput = json.loads((run_dir / "detective_input.json").read_text())
+        check(done.get("topology") == "solo" and notes.get("topology") == "solo"
+              and det["run"]["topology"] == "solo" and dinput["provenance"]["topology"] == "solo"
+              and det["run"].get("audited_after") == "independent_baseline",
+              f"{name}: topology {done.get('topology')} {notes.get('topology')} "
+              f"{det['run']['topology']} {dinput['provenance']['topology']}", misses)
+        check(dinput["answer"] is None and len(dinput["turns"]) == 4
+              and {t["round"] for t in dinput["turns"]} == {1},
+              f"{name}: the Detective's input: answer {dinput['answer']!r}, "
+              f"{len(dinput['turns'])} turns", misses)
+        mp = det["model_pass"]
+        check(mp["status"] == "ok" and mp["soft_findings_by_turn"].get(f"{A}:1")
+              and mp["groundedness"]["ratio"] is None
+              and any(n["reason"] == "no answer in the input" for n in mp["notices"]),
+              f"{name}: model pass {mp['status']} soft {list(mp.get('soft_findings_by_turn', {}))} "
+              f"Groundedness {mp.get('groundedness', {}).get('ratio')!r}", misses)
+        cap = {"terra": 0.50, "astra": 2.00}[name]
+        check((notes.get("run_cap_usd"), notes.get("run_cap_source")) == (cap, "solo")
+              and "fault_injection" not in notes, f"{name}: cap {notes.get('run_cap_usd')} "
+                                                  f"{notes.get('run_cap_source')}", misses)
+        check(notes.get("solo") == {"model": SOLO[name].model,
+                                    "reasoning_effort": SOLO[name].reasoning_effort}
+              and notes.get("stance") == {"chosen": None, "applied": False, "reason": "solo",
+                                          "appendix_sha256": None},
+              f"{name}: annotations solo {notes.get('solo')} stance {notes.get('stance')}", misses)
+        baseline = json.loads((run_dir / "baseline.json").read_text())
+        check(baseline["topology"] == "solo" and summary["config"]["solo"][name]["model"] ==
+              SOLO[name].model, f"{name}: baseline {baseline['topology']}", misses)
+        card = scorecard.build_scorecard(run_dir)
+        html = run_report.render(card)
+        check(card["facts"]["topology"] == "solo" and "Four figures alone; no answer was written" in html
+              and "debated" not in html and "token-ring" not in html.split("<footer")[0].split("</header>")[0],
+              f"{name}: the report: topology {card['facts']['topology']}", misses)
+        loaded = view_mod.load_view(run_dir)
+        v = loaded["view"]
+        check(v["run"].get("topology") == "solo" and not v["rounds"]
+              and all(t["round"] is None for t in v["turns"])
+              and loaded["script"]["opens_round_1"] is None,
+              f"{name}: the view: {v['run'].get('topology')} rounds {len(v['rounds'])} "
+              f"turn rounds {sorted({str(t['round']) for t in v['turns']})}", misses)
+    # one failed figure degrades; two hard-fail; a hub source and a proceed-less one are refused
+    for figs, want in (({B: "invalid"}, ("complete", "degraded")),
+                       ({B: "invalid", C: "invalid"}, ("failed", "hard_fail"))):
+        probe.SCENARIO = probe.Scenario(scores=RING_SCORES, research=True, figure=figs)
+        SCRIPT.reset()
+        events, error, run_dir, summary = await run_body(
+            lambda t: deliberation.solo_run(t, src[2].name, "terra"), "probe solo failing")
+        outcome = next((e.payload["run_outcome"] for e in events if e.type == "independent_baseline"),
+                       None)
+        check((summary["status"], outcome) == want, f"solo with {sorted(figs)} failing: "
+                                                    f"{summary['status']} {outcome}", misses)
+    probe.SCENARIO = probe.Scenario(scores=HUB_SCORES)
+    SCRIPT.reset()
+    hub = await run_body(lambda t: deliberation.host_only_run(t, probe.QUESTION, interactive=True),
+                         "probe host-only (hub)")
+    ended = src[2].parent / (src[2].name[:-8] + "0bad0bad")
+    shutil.copytree(src[2], ended)
+    lines = [json.loads(x) for x in (ended / "events.jsonl").read_text().splitlines()]
+    for e in lines:
+        if e["type"] == "host_decision_record":
+            e["payload"]["triage"]["outcome"] = "answer_directly"
+    (ended / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in lines))
+    for source, why in ((hub[2].name, "not a token-ring"), (ended.name, "did not proceed")):
+        SCRIPT.reset()
+        events, error, run_dir, summary = await run_body(
+            lambda t, x=source: deliberation.solo_run(t, x, "terra"), "probe solo refused")
+        f = summary["annotations"].get("failure") or {}
+        check(summary["status"] == "failed" and f.get("class") == "replay_refused"
+              and why in (f.get("error") or "")
+              and not [e for e in events if e.type == "round_trip"],
+              f"solo on a source that {why}: {summary['status']} {f.get('class')} {f.get('error')}",
+              misses)
+    return solos["terra"][2], misses
+
+
+async def case_33():
+    """P12-A_01b (S3): the openings write-up, offline."""
+    from choir import deliberation
+    from scripts.intervention_probe import YES
+    misses = []
+    sentinel = "ROUNDTWOSENTINEL"
+    # P12-A_02: the source has a pre-panel pack and facts appended after round 1 (a replay re-emits the
+    # pack, so its intervention numbers after it).
+    probe.SCENARIO = probe.Scenario(scores=RING_SCORES, research=True)
+    SCRIPT.reset()
+    src = await run_body(lambda t: deliberation.host_only_run(t, probe.QUESTION, interactive=True),
+                         "probe host-only (ring, pack)")
+    later = f"{probe.PREFIX[B]}-005"  # cited in round 2 alone
+    ring_script = {(2, B): cite_turn(B, 2, later, ("new_argument",),
+                                     position=f"{sentinel} holds that judgement governs."),
+                   **{(2, f): [[probe.message(turn(f, 2, ("new_argument",)))]] for f in (A, C, D)}}
+    # The replay's Researcher call is the intervention's: research=False tells the fake so (the pack is
+    # the host-only run's, frozen in its choir_input).
+    probe.SCENARIO = probe.Scenario(scores=RING_SCORES, intervention={1: YES})
+    SCRIPT.reset(ring_script)
+    adv = await run_body(lambda t: deliberation.replay_run(t, src[2].name, arm="adopted",
+                                                           stance="adversarial"), "probe adversarial")
+    check(adv[3]["status"] == "complete", f"the source: {adv[3]['status']} {adv[1]}", misses)
+    changed = [e.payload for e in adv[0] if e.type == "substrate_changed"]
+    src_packs = [e.payload for e in adv[0] if e.type == "fact_pack" and "stage" not in e.payload]
+    staged = [e.payload for e in adv[0] if e.type == "fact_pack" and "stage" in e.payload]
+    check(src_packs and staged and changed, f"the source: {len(src_packs)} pre-panel packs, {len(staged)} "
+                                            f"staged, {len(changed)} substrate_changed", misses)
+    # One line of the appended view, with nothing JSON would escape, so a scan of a JSON file finds it
+    lines_ = [x for x in (changed[0]["appended_facts"]["view_text"] if changed else "").splitlines()
+              if len(x) > 20 and '"' not in x and "\\" not in x and x.isascii()]
+    appended = max(lines_, key=len) if lines_ else None
+    check(bool(appended), "the source has no appended facts", misses)
+    check(appended is None or appended in (adv[2] / "events.jsonl").read_text(),
+          "the appended line is not findable in the source's own events", misses)
+    ring_text = (adv[2] / "editor_input.json").read_text() + (adv[2] / "events.jsonl").read_text()
+    check(sentinel in ring_text and later in (adv[2] / "editor_input.json").read_text(),
+          "the source lacks the planted round-2 sentinel or round-2 passage", misses)
+    before = tree_sha(adv[2])
+    SCRIPT.reset()
+    events, error, run_dir, summary = await run_body(
+        lambda t: deliberation.openings_run(t, adv[2].name), "probe openings")
+    notes = summary["annotations"]
+    check(summary["status"] == "complete", f"openings: {summary['status']} {error}", misses)
+    check(tree_sha(adv[2]) == before, "the source folder changed", misses)
+    ed_in = (run_dir / "editor_input.json").read_text()
+    det_in = (run_dir / "detective_input.json").read_text()
+    raw_events = (run_dir / "events.jsonl").read_text()
+    for label, text in (("Editor input", ed_in), ("Detective input", det_in), ("events", raw_events)):
+        check(sentinel not in text, f"the round-2 sentinel in the openings run's {label}", misses)
+        check(appended not in text, f"the appended facts in the openings run's {label}", misses)
+        if label != "events":  # round 1's own search results may list it: surfaced, never cited
+            check(later not in text, f"a passage cited only in round 2 in the openings run's {label}",
+                  misses)
+    ed = json.loads(ed_in)
+    src_events = [json.loads(x) for x in (adv[2] / "events.jsonl").read_text().splitlines()]
+    r1 = {e["figure"]: e["payload"]["contribution"] for e in src_events if e["type"] == "contribution"}
+    ring_in = json.loads((adv[2] / "editor_input.json").read_text())
+    ring_cited = {f["figure_id"]: f["cited_passages"] for f in ring_in["figures"]}
+    for f in ed["figures"]:
+        fid = f["figure_id"]
+        check(f["contribution"]["position"] == r1[fid]["position"]
+              and f["cited_passages"] == ring_cited[fid][:len(f["cited_passages"])]
+              and f["cited_passages"],
+              f"openings: {fid}'s contribution or passages are not its round 1's", misses)
+    bound = next(e.payload for e in events if e.type == "editor_bound")
+    fmts = [fmt for fmt, _ in raw_requests(run_dir)]
+    check(bound["prompt_file"] == "prompts/editor_hub.md" and "editor_output" in fmts
+          and "editor_ring_output" not in fmts and not {"contribution", "ring_turn", "oracle_answer"} & set(fmts),
+          f"openings: prompt {bound['prompt_file']} requests {fmts}", misses)
+    dinput = json.loads(det_in)
+    check(len(dinput["turns"]) == 4 and {t["round"] for t in dinput["turns"]} == {1}
+          and dinput["provenance"]["topology"] == "openings" and dinput["answer"] is not None,
+          f"openings: Detective turns {[(t['figure_id'], t['round']) for t in dinput['turns']]}", misses)
+    copied = [(e["type"], e["figure"], e["payload"]) for e in src_events
+              if e.get("figure") and e["role"] in ("figure", "oracle") and e.get("round") is None
+              and e["type"] != "round_trip"]
+    again = [(e.type, e.figure, e.payload) for e in events if e.figure]
+    check(copied and again == copied, f"openings: {len(again)} figure events, {len(copied)} in the "
+                                      "source's round 1", misses)
+    trips = [e for e in events if e.type == "round_trip"]
+    check({e.role for e in trips} == {"editor", "detective"}, f"round trips {[e.role for e in trips]}",
+          misses)
+    sha = hashlib.sha256((adv[2] / "baseline.json").read_bytes()).hexdigest()
+    opened = next((e.payload for e in events if e.type == "openings_replayed"), {})
+    check(opened == {"source_run_id": adv[2].name, "baseline_sha256": sha}
+          and hashlib.sha256((run_dir / "baseline.json").read_bytes()).hexdigest() == sha,
+          f"openings_replayed {opened}", misses)
+    done = next((e.payload for e in events if e.type == "run_complete"), {})
+    check(notes.get("openings_of") == adv[2].name and notes.get("topology") == "openings"
+          and done.get("topology") == "openings"
+          and notes.get("stance") == {"chosen": None, "applied": False, "reason": "openings",
+                                      "appendix_sha256": None},
+          f"openings: annotations {notes.get('openings_of')} {notes.get('topology')} "
+          f"{notes.get('stance')}", misses)
+    # every reader takes it, and none presents it as a debate or a hub run
+    from choir import scorecard
+    from choir import view as view_mod
+    from scripts import run_report
+    card = scorecard.build_scorecard(run_dir)
+    html = run_report.render(card)
+    loaded = view_mod.load_view(run_dir)
+    v = loaded["view"]
+    check(card["facts"]["topology"] == "openings" and "the four debated" not in html
+          and "each figure answered alone" not in html and "openings" in html
+          and v["run"].get("topology") == "openings" and not v["rounds"]
+          and all(t["round"] is None for t in v["turns"]) and loaded["script"]["opens_round_1"] is None,
+          f"openings readers: {card['facts']['topology']} {v['run'].get('topology')} "
+          f"rounds {len(v['rounds'])}", misses)
+    # the pack goes in as the figures saw it in round 1 (P12-A_02): its events copied, the staged one not
+    view_text = next(e.payload["fact_pack"]["view_text"] for e in src[0] if e.type == "choir_input")
+    facts = json.loads(ed_in)["facts"]
+    check(facts and facts["view_text"] == view_text and facts["appended"] is None,
+          f"openings with a pack: facts {str(facts)[:80]}", misses)
+    mine = [e for e in events if e.type == "fact_pack"]
+    check([e.payload for e in mine] == src_packs and {e.role for e in mine} == {"host"}
+          and not [e for e in events if e.role == "researcher"],
+          f"openings: fact_pack events {[(e.role, sorted(e.payload)) for e in mine]}, the source's "
+          f"pre-panel {len(src_packs)}", misses)
+    # refused: host-only, hub, solo, openings, failed, degraded, and a changed corpus
+    probe.SCENARIO = probe.Scenario(scores=HUB_SCORES)
+    SCRIPT.reset()
+    hub_src = await run_body(lambda t: deliberation.host_only_run(t, probe.QUESTION, interactive=True),
+                             "probe host-only (hub)")
+    SCRIPT.reset()
+    hub = await run_body(lambda t: deliberation.replay_run(t, hub_src[2].name, arm="adopted"), "hub")
+    probe.SCENARIO = probe.Scenario(scores=RING_SCORES)
+    SCRIPT.reset()
+    solo = await run_body(lambda t: deliberation.solo_run(t, src[2].name, "terra"), "probe solo")
+    probe.SCENARIO = probe.Scenario(scores=RING_SCORES, figure={B: "invalid"})
+    SCRIPT.reset()
+    degraded = await run_body(lambda t: deliberation.replay_run(t, src[2].name, arm="adopted"),
+                              "probe degraded ring")
+    probe.SCENARIO = probe.Scenario(scores=RING_SCORES, editor=("unparseable",))
+    SCRIPT.reset()
+    failed = await run_body(lambda t: deliberation.replay_run(t, src[2].name, arm="adopted"),
+                            "probe failed ring")
+    check(failed[3]["status"] == "failed" and degraded[3]["status"] == "complete",
+          f"the failed and degraded sources: {failed[3]['status']} {degraded[3]['status']}", misses)
+    real_load = probe.hybrid.load_figure
+
+    def changed_corpus(fid, model, allow_build=True):
+        figure = real_load(fid, model, allow_build)
+        if fid == C:
+            figure = {**figure, "vectors": {**figure["vectors"], "meta": {"chunks_sha256": "changed"}}}
+        return figure
+    for label, source, why in (("host-only", src[2].name, "not a token-ring"),
+                               ("hub", hub[2].name, "not a token-ring"),
+                               ("solo", solo[2].name, "not a token-ring"),
+                               ("openings", run_dir.name, "not a token-ring"),
+                               ("failed", failed[2].name, "did not complete"),
+                               ("degraded", degraded[2].name, "did not contribute"),
+                               ("changed corpus", adv[2].name, "chunks have changed")):
+        SCRIPT.reset()
+        if label == "changed corpus":
+            probe.hybrid.load_figure = changed_corpus
+        try:
+            ev, err, rd, sm = await run_body(lambda t, x=source: deliberation.openings_run(t, x),
+                                             f"probe openings of {label}")
+        finally:
+            probe.hybrid.load_figure = real_load
+        f = sm["annotations"].get("failure") or {}
+        check(sm["status"] == "failed" and f.get("class") == "replay_refused"
+              and why in (f.get("error") or "") and not [e for e in ev if e.type == "round_trip"]
+              and not [e for e in ev if e.figure],
+              f"openings of a {label} run: {sm['status']} {f.get('class')} {f.get('error')}", misses)
+    return run_dir, misses
+
+
+def safe_lines(text):
+    """The lines of a view text that JSON writes as they are (no quote, backslash or non-ASCII), so a
+    scan of any JSON file, however deeply its strings are encoded, finds them."""
+    return [x for x in (text or "").splitlines()
+            if len(x) > 20 and '"' not in x and "\\" not in x and x.isascii()]
+
+
+def holds(text, lines):
+    return bool(lines) and all(x in text for x in lines)
+
+
+def without_packs(run_dir, role=None):
+    """A copy of a run folder, under a new run id, with its pre-panel fact_pack events taken out
+    (those of `role`, when given): a source whose choir_input names a pack nothing records."""
+    other = run_dir.parent / (run_dir.name[:-8] + "0badfeed")
+    shutil.copytree(run_dir, other)
+    kept = [x for x in (run_dir / "events.jsonl").read_text().splitlines()
+            if not (json.loads(x)["type"] == "fact_pack" and "stage" not in json.loads(x)["payload"]
+                    and role in (None, json.loads(x)["role"]))]
+    (other / "events.jsonl").write_text("\n".join(kept) + "\n")
+    return other
+
+
+async def case_35():
+    """P12-A_02 (A): a replay of a question that had a pack adds facts after round 1, in both stances."""
+    from choir import deliberation, scorecard
+    from choir import view as view_mod
+    from host.intervention import highest_fact_number
+    from research.factpack import FactPack
+    from scripts import run_report
+    from scripts.intervention_probe import YES
+    misses = []
+    probe.SCENARIO = probe.Scenario(scores=RING_SCORES, research=True)
+    SCRIPT.reset()
+    src = await run_body(lambda t: deliberation.host_only_run(t, probe.QUESTION, interactive=True),
+                         "probe host-only (ring, pack)")
+    packs = [e.payload for e in src[0] if e.type == "fact_pack" and "stage" not in e.payload]
+    pack_view = next(e.payload["fact_pack"]["view_text"] for e in src[0] if e.type == "choir_input")
+    m = highest_fact_number(FactPack.model_validate(packs[-1]["pack"])) if packs else 0
+    check(packs and m > 0 and safe_lines(pack_view), f"the source: {len(packs)} packs, highest F{m}",
+          misses)
+    moving = {(r, f): [[probe.message(turn(f, r, ("new_argument",)))]] for r in (2, 3) for f in CAST}
+    replays = {}
+    for stance in ("collegiate", "adversarial"):
+        probe.SCENARIO = probe.Scenario(scores=RING_SCORES, intervention={1: YES})
+        SCRIPT.reset(moving)
+        events, error, run_dir, summary = replays[stance] = await run_body(
+            lambda t, s=stance: deliberation.replay_run(t, src[2].name, arm="adopted", stance=s),
+            f"probe {stance} replay, intervening")
+        check(summary["status"] == "complete" and not summary["annotations"].get("failure")
+              and not of(events, "intervention_failed"),
+              f"{stance}: {summary['status']} {error} {[e.payload for e in of(events, 'intervention_failed')]}",
+              misses)
+        copied = [e for e in events if e.type == "fact_pack" and "stage" not in e.payload]
+        first_choir = next(e.seq for e in events if e.type == "choir_input")
+        check([e.payload for e in copied] == packs and {e.role for e in copied} == {"host"}
+              and all(e.seq < first_choir for e in copied),
+              f"{stance}: copied packs {[(e.role, e.seq) for e in copied]}, the source's {len(packs)}", misses)
+        others = [e.type for e in events if e.role == "researcher" and e.payload.get("stage") != "intervention"]
+        check(not others, f"{stance}: Researcher events copied or made outside the intervention: {others}",
+              misses)
+        changed = of(events, "substrate_changed")
+        added = changed[0].payload["fact_ids_added"] if changed else []
+        nums = [int(x[1:]) for x in added]
+        check(len(changed) == 1 and changed[0].payload["after_round"] == 1
+              and nums == list(range(m + 1, m + 1 + len(nums))) and nums,
+              f"{stance}: appended {added} after the pack's F{m}", misses)
+        lines = safe_lines(changed[0].payload["appended_facts"]["view_text"] if changed else "")
+        for rnd in (2, 3):
+            seen = [(e.figure, holds(json.dumps(c, ensure_ascii=False), lines))
+                    for e, c in views(run_dir, events) if e.payload["round"] == rnd]
+            check(len(seen) == 4 and all(ok for _, ok in seen),
+                  f"{stance}: the appended facts in round {rnd}'s turns: {seen}", misses)
+        r1 = [json.dumps(r, ensure_ascii=False) for f, r in raw_requests(run_dir) if f == "contribution"]
+        check(r1 and not any(holds(x, lines) for x in r1), f"{stance}: the appended facts in round 1", misses)
+        for name in ("editor_input.json", "detective_input.json"):
+            text = (run_dir / name).read_text()
+            check(holds(text, lines) and holds(text, safe_lines(pack_view)),
+                  f"{stance}: {name} lacks the appended facts or the pack", misses)
+        fmts = [f for f, _ in raw_requests(run_dir)]
+        check("editor_ring_output" in fmts and "detective_output" in fmts, f"{stance}: requests {fmts}",
+              misses)
+        try:  # every reader takes it
+            card = scorecard.build_scorecard(run_dir)
+            run_report.render(card)
+            view_mod.load_view(run_dir)
+            research = card["record"]["research"]
+            check(research["queries"] == [] and research["cost"]["round_trips"] == 0
+                  and research["gaps"] is None,
+                  f"{stance}: the scorecard counts the copied pack as research: {research['cost']}", misses)
+        except Exception as exc:
+            misses.append(f"{stance}: a reader raised {exc!r}")
+    # a solo run holds the pack too
+    probe.SCENARIO = probe.Scenario(scores=RING_SCORES)
+    SCRIPT.reset()
+    solo = await run_body(lambda t: deliberation.solo_run(t, src[2].name, "terra"), "probe solo (pack)")
+    mine = [e for e in solo[0] if e.type == "fact_pack"]
+    check(solo[3]["status"] == "complete" and [e.payload for e in mine] == packs
+          and {e.role for e in mine} == {"host"},
+          f"solo: {solo[3]['status']} {solo[1]} packs {[e.role for e in mine]}", misses)
+    # refused: a source whose choir_input names a pack that nothing records
+    bare = without_packs(src[2])
+    bare_ring = without_packs(replays["adversarial"][2])
+    for label, body in (("replay", lambda t: deliberation.replay_run(t, bare.name, arm="adopted")),
+                        ("solo", lambda t: deliberation.solo_run(t, bare.name, "terra")),
+                        ("openings", lambda t: deliberation.openings_run(t, bare_ring.name))):
+        SCRIPT.reset()
+        ev, err, rd, sm = await run_body(body, f"probe {label} of a source without its pack")
+        f = sm["annotations"].get("failure") or {}
+        check(sm["status"] == "failed" and f.get("class") == "replay_refused"
+              and "no pre-panel fact_pack" in (f.get("error") or "")
+              and not [e for e in ev if e.type == "round_trip"] and not [e for e in ev if e.figure],
+              f"{label} of a source without its pack: {sm['status']} {f.get('class')} {f.get('error')}",
+              misses)
+    return replays["adversarial"][2], misses
+
+
+async def case_34():
+    """P12-A_01b: the command line. The exact solo and openings lines parse; bad pairings exit 2."""
+    from scripts.run_deliberation import parse_args
+    misses = []
+    rid = "20261223T120000Z-0123abcd"
+    for solo in ("terra", "astra"):
+        args = parse_args(["--replay-host", rid, "--arm", "adopted", "--solo", solo])
+        check((args.replay_host, args.arm, args.solo, args.stance, args.detail)
+              == (rid, "adopted", solo, None, None), f"--solo {solo}: {args}", misses)
+    args = parse_args(["--openings-of", rid])
+    check(args.openings_of == rid and args.replay_host is None, f"--openings-of: {args}", misses)
+    bad = [["--solo", "terra"], ["--replay-host", rid, "--solo", "terra"],
+           ["--replay-host", rid, "--arm", "adopted", "--solo", "sol"],
+           ["--replay-host", rid, "--arm", "adopted", "--solo", "terra", "--stance", "adversarial"],
+           ["--replay-host", rid, "--arm", "adopted", "--solo", "terra", "--detail", "short_essay"],
+           ["--replay-host", rid, "--arm", "adopted", "--solo", "terra", "--run-cap", "1"],
+           ["a question?", "--solo", "terra"],
+           ["--openings-of", rid, "--arm", "adopted"], ["--openings-of", rid, "--stance", "collegiate"],
+           ["--openings-of", rid, "--detail", "short_essay"], ["--openings-of", rid, "--solo", "terra"],
+           ["--openings-of", rid, "--replay-host", rid, "--arm", "adopted"],
+           ["--openings-of", rid, "a question?"]]
+    for argv in bad:
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                parse_args(argv)
+            check(False, f"accepted: {argv}", misses)
+        except SystemExit as exit_:
+            check(exit_.code == 2, f"{argv}: exit {exit_.code}", misses)
+    return None, misses
+
+
 CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("2  what a seat sees (and never sees)", case_2),
          ("3  consulted_oracle from the record, not the text", case_3),
@@ -1331,7 +1917,12 @@ CASES = [("1  rounds, §10 seats, turn_view first, round_complete", case_1),
          ("27 store false, encrypted reasoning, every seat", case_27),
          ("28 the stance: requests, record, every way it ends", case_28),
          ("29 --replay-host with each stance: one Host record", case_29),
-         ("30 'programmers' in a Marcus turn is a breach", case_30)]
+         ("30 'programmers' in a Marcus turn is a breach", case_30),
+         ("31 S1: every prompt's hash, figure, Oracle, Researcher", case_31),
+         ("32 S2: the solo arm, every request but its model", case_32),
+         ("33 S3: the openings write-up, round 1 alone", case_33),
+         ("34 the command line: --solo, --openings-of", case_34),
+         ("35 a replay with a pack adds facts after round 1", case_35)]
 
 
 async def offline() -> int:

@@ -175,6 +175,9 @@ PACK_BLIND = ("The Editor and the Detective weren’t shown the facts from the r
 INPUT_WORDS = {"run": "The record of the run", "detective": "The Detective’s report",
                "convergence": "The comparison of wording", "model_pass": "The Detective’s reading"}
 ALONE = "Each figure answered alone, so there was no debate."
+# P12-A_01b: what a solo or openings run did instead of the debate the Host's score called for
+OWN_RUNS = {"solo": "in this run the four answered alone, on one model, and no answer was written",
+            "openings": "this run wrote up only the debate's openings, its first round"}
 
 
 # ---------------------------------------------------------------- small words
@@ -294,7 +297,8 @@ class _Run:
                 self.names.setdefault(figure_id, short(figure_id, name))
         self._ids = re.compile(rf"(?<!\w)(?:{'|'.join(map(re.escape, self.names))})(?!\w)") \
             if self.names else None
-        self.alone = self.facts["topology"] == "hub_and_spoke"
+        # P12-A_01b: a solo run and an openings run have no rounds either: neither is a debate
+        self.alone = self.facts["topology"] in ("hub_and_spoke", "solo", "openings")
         self.date = date.fromisoformat(self.facts["started_at"][:10])
 
     def name(self, figure_id) -> str:
@@ -964,6 +968,11 @@ def _steering(run) -> dict[str, Any]:
     if not score:
         return _row(*at, f"The question wasn’t scored, because {run.why()}.", value="None")
     total, debate = score["governing_total"], score["topology"] == "token_ring"
+    own = OWN_RUNS.get(run.facts["topology"])
+    if own and run.turns:  # P12-A_01b: the Host's score called for a debate; this run held none
+        return _row(*at, f"Scored {total} of 10, which calls for a debate, but {own}.",
+                    f"The Host scored the question {total} of 10, which calls for a debate, but {own}.",
+                    value="Alone", read="It shows how the Host read the question, not whether it read it well.")
     if not run.turns:
         finding = f"Scored {total} of 10, which calls for {'a debate' if debate else 'separate answers'}."
         headline = f"The Host scored the question {total} of 10, which calls for " \

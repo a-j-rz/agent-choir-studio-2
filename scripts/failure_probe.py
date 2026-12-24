@@ -182,7 +182,7 @@ def of(events, kind, role=None):
 
 def expect_failure(summary, misses, stage, cls, role=None):
     f = failure(summary)
-    check(summary["status"] == "failed" and summary["schema_version"] == "16",
+    check(summary["status"] == "failed" and summary["schema_version"] == "17",
           f"status {summary['status']} schema {summary['schema_version']}", misses)
     check(f.get("stage") == stage and f.get("class") == cls
           and (role is None or f.get("role") == role) and f.get("error"),
@@ -195,7 +195,7 @@ def expect_failure(summary, misses, stage, cls, role=None):
 async def case_1():
     misses = []
     _, error, run_dir, summary = await run(probe.Scenario())
-    check(summary["status"] == "complete" and summary["schema_version"] == "16"
+    check(summary["status"] == "complete" and summary["schema_version"] == "17"
           and "failure" not in notes(summary) and "degraded_classes" not in notes(summary),
           f"status {summary['status']} {error} annotations {sorted(notes(summary))}", misses)
     return run_dir, misses
@@ -1432,7 +1432,7 @@ async def row_replay_refused():
     f = failure(summary)
     check((summary["status"], summary["schema_version"], f.get("class"), f.get("stage"),
            f.get("role"), f.get("figure"), f.get("figures"), f.get("where"))
-          == ("failed", "16", "replay_refused", "preflight", "system", None, None, None),
+          == ("failed", "17", "replay_refused", "preflight", "system", None, None, None),
           f"{summary['status']} schema {summary['schema_version']} {f}", misses)
     check("ReplayRefused" in (f.get("error") or "") and "not a host-only run" in f["error"],
           f"error {f.get('error')!r}", misses)

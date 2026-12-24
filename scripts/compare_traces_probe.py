@@ -39,6 +39,15 @@ summary kept), one with no events, one not live (a raw body without the envelope
     12  imports: the tool imports the standard library only and writes only in write_outputs; no
         runtime module names it
     13  the tool's copied constants and liveness match their sources
+
+P12-A_01b (S4), on folders written by hand in a second temporary folder (hand counts below), with
+two stand-in Horizon profiles so that one figure stands in two traditions:
+    14  arms and Host sources; leaks per turn by arm and figure and by arm and tradition (three columns,
+        a figure in two traditions in both); the model ladder and H8's rungs; debated against
+        openings; position-borne Groundedness; answers both ways; noise (spreads, and the median
+        difference only from n 3); solo and openings runs in none of 3 to 6
+    15  real offline runs (host-only, both stances, openings, both solos) read: each its arm, joined by
+        its Host source, kept out of 3 to 6 and in 7 to 9; the Markdown has sections 7 to 12
 """
 
 import argparse
@@ -63,6 +72,7 @@ from choir.ring_turn import MOVEMENT
 import core.llm as llm
 from core.runner import relay
 import host.cast as host_cast
+from core.config import SOLO
 from host.records import DIMENSIONS
 import scripts.choir_probe as probe
 from scripts import compare_traces as ct, offline_traces, run_report as rr
@@ -646,8 +656,269 @@ def cases(gen, root: Path, extra: dict[str, Path], case) -> None:
     case("13 copied constants and liveness match their sources",
          list(ct.DIMENSIONS) == list(DIMENSIONS) and tuple(ct.MOVEMENT) == tuple(MOVEMENT)
          and tuple(ct.CLAIM_CLASSES) == tuple(sc.CLAIM_CLASSES) and tuple(ct.BESIDE) == tuple(sc.BESIDE)
+         and ct.SOLO_MODELS == {cfg.model: name for name, cfg in SOLO.items()}
          and live_same and not ct.live(extra["not_live"], ct.load_events(extra["not_live"])),
          f"live_same {live_same}")
+
+
+# ---------------------------------------------------------------- P12-A_01b (S4): folders by hand
+
+H = "20261223T000000Z-0000000a"  # the Host source every hand run names
+FX, FY = "fig_x", "fig_y"  # fig_x stands in two traditions (t_one, t_two), fig_y in one (t_one)
+Q12 = "What should a careful neighbour do about the shared well?"
+# (figure, round) → (hard, soft, unbridged), per run; written out, never computed
+LEAKS = {
+    "col1": {(FX, 1): (1, 0, 2), (FY, 1): (0, 1, 0), (FX, 2): (0, 0, 1), (FY, 2): (2, 1, 0)},
+    "col2": {(FX, 1): (0, 0, 0), (FY, 1): (0, 0, 0), (FX, 2): (1, 1, 1), (FY, 2): (0, 0, 0)},
+    "col3": {(FX, 1): (1, 1, 1), (FY, 1): (0, 0, 0), (FX, 2): (0, 0, 0), (FY, 2): (0, 0, 3)},
+    "adv1": {(FX, 1): (0, 1, 0), (FY, 1): (1, 0, 0), (FX, 2): (2, 0, 1), (FY, 2): (0, 0, 0),
+             (FX, 3): (1, 1, 1), (FY, 3): (0, 2, 0)},
+    "adv2": {(FX, 1): (0, 0, 0), (FY, 1): (0, 0, 0), (FX, 2): (0, 0, 0), (FY, 2): (0, 0, 0),
+             (FX, 3): (3, 0, 0), (FY, 3): (0, 0, 0)},
+    "adv3": {(FX, 1): (1, 0, 0), (FY, 1): (0, 0, 0), (FX, 2): (0, 0, 0), (FY, 2): (0, 0, 0),
+             (FX, 3): (0, 0, 0), (FY, 3): (0, 0, 0)},
+    "open1": {(FX, 1): (0, 1, 0), (FY, 1): (1, 0, 0)},
+    "terra": {(FX, 1): (2, 0, 1), (FY, 1): (0, 0, 0)},
+    "astra": {(FX, 1): (0, 0, 0), (FY, 1): (1, 1, 1)},
+}
+CLASSES = {  # the ledger's classes (version 4) per run: Groundedness is traced + declared over six
+    "col1": {"traced": 1, "untraced": 1}, "col2": {"traced": 3, "untraced": 1},
+    "col3": {"traced": 1, "untraced": 3}, "adv1": {"traced": 3, "declared": 1, "unsupported": 2},
+    "adv2": {"traced": 1}, "adv3": {"untraced": 2}, "open1": {"traced": 2, "untraced": 2},
+    "terra": {}, "astra": {}}
+SAID = {(FX, 1): ("Judgement governs the mind and its restless motions.", None),
+        (FY, 2): ("Duty first.", "the claim about markets stands unanswered")}
+LEDGER_ADV1 = [  # H1's hand assignment, by content stems shared
+    {"quote": "judgement governs the restless mind", "class": "traced",
+     "turns": [{"figure_id": FX, "round": 1}]},  # position 4, exchange 0: position-borne
+    {"quote": "the challenge about markets stands", "class": "unsupported",
+     "turns": [{"figure_id": FY, "round": 2}]},  # position 0, exchange 2: exchange-borne
+    {"quote": "no turn is listed for this one", "class": "declared", "turns": []},  # none listed
+    {"quote": "judgement governs the restless mind", "class": "pack_only",
+     "turns": [{"figure_id": FX, "round": 1}]},  # not a class H1 assigns
+    {"quote": "duty and markets", "class": "inconsistent",
+     "turns": [{"figure_id": FY, "round": 2}]},  # 1 and 1: a tie, position-borne
+]
+
+
+def answer_turn(seat, fid, qid, unmatched):
+    return {"seat": seat, "figure_id": fid, "outcome": "contributed",
+            "turn": {"position": "p", "declarations": ["no_material_change"],
+                     "answer": None if qid is None else {"question_id": qid, "text": "an answer"}},
+            "notices": [{"kind": "answer_unmatched", "figure": fid, "ref": qid, "reason": "probe"}]
+            if unmatched else []}
+
+
+RING_ADV1 = {  # matched 1; unmatched 4, of which meant to answer 1 (q2.3 and q3.1, both still owed to fig_y)
+    "topology": "token_ring",
+    "registry": {"questions": [
+        {"id": "q2.1", "asker": FX, "to": FY, "text": "?", "at": [2, 1], "state": "answered"},
+        {"id": "q2.3", "asker": "fig_z", "to": FY, "text": "?", "at": [2, 3], "state": "outstanding"},
+        {"id": "q3.1", "asker": FX, "to": FY, "text": "?", "at": [3, 1], "state": "outstanding"}],
+        "challenges": []},
+    "rounds": [{"round": 1, "turns": []},
+               {"round": 2, "turns": [answer_turn(1, FX, None, False), answer_turn(2, FY, "q9.9", True),
+                                      answer_turn(3, "fig_z", None, False)]},
+               {"round": 3, "turns": [answer_turn(1, FX, "q2.1", True),  # not its question: not meant
+                                      answer_turn(2, FY, "q2.1", False)]},  # matched: q2.1 answered
+               # synthetic later rounds: two ids, one already answered (not meant); two, both owed (meant)
+               {"round": 4, "turns": [answer_turn(2, FY, "q2.1 and q2.3", True)]},
+               {"round": 5, "turns": [answer_turn(2, FY, "q2.3, q3.1", True)]}]}
+
+
+def hand_run(root: Path, name: str, rid: str, notes: dict) -> None:
+    """One finished folder: the Host's record, a turn per LEAKS key, the Detective's report."""
+    folder = root / rid
+    folder.mkdir(parents=True)
+    events = [{"type": "run_started", "payload": {}}]
+    if name != "host":
+        events.append({"type": "host_replayed", "payload": {"source_run_id": H}})
+    events.append({"type": "host_decision_record", "payload": {
+        "original_question": Q12, "triage": {"outcome": "proceed", "canonical_question": Q12},
+        "scoring": {"topology": "token_ring", "governing_total": 6, "governing_unit": 0},
+        "cast": {"output": {"selected": [FX, FY]}}}})
+    report = {"figures": {}, "model_pass": {"status": "ok", "ledger_version": 4,
+                                            "soft_findings_by_turn": {}, "ledger": [],
+                                            "groundedness": {}}}
+    if name != "host":
+        events.append({"type": "dossier_arm", "payload": {"arm": "D0", "dossiers": {}}})
+    for (fid, rnd), (hard, soft, unbridged) in LEAKS.get(name, {}).items():
+        position, exchange = SAID.get((fid, rnd), ("A plain position.", None))
+        r = None if rnd == 1 else rnd
+        events.append({"type": "figure_bound", "figure": fid, "round": r, "payload": {}})
+        if rnd == 1:
+            events.append({"type": "contribution", "figure": fid, "round": None,
+                           "payload": {"contribution": {"position": position, "reasoning": ""}}})
+        else:
+            events.append({"type": "ring_turn", "figure": fid, "round": r, "payload": {
+                "round": rnd, "turn": {"position": position, "reasoning": "",
+                                       "challenges": [{"claim": exchange}] if exchange else []}}})
+        events.append({"type": "horizon_reconciliation", "figure": fid, "round": r,
+                       "payload": {"unbridged": [{}] * unbridged}})
+        report["figures"].setdefault(fid, []).append(
+            {"status": "contributed", "round": r, "key": f"turn:{rnd}.1:{fid}",
+             "hard": [{"term": "t", "surface": "s"}] * hard, "chains": []})
+        if soft:
+            report["model_pass"]["soft_findings_by_turn"][f"{fid}:{rnd}"] = [{}] * soft
+    classes = CLASSES.get(name, {})
+    report["model_pass"]["groundedness"] = {c: classes.get(c, 0) for c in ct.CLAIM_CLASSES}
+    report["model_pass"]["ledger"] = LEDGER_ADV1 if name == "adv1" else []
+    events.append({"type": "run_complete", "payload": {"topology": notes.get("topology")}})
+    (folder / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events))
+    (folder / "summary.json").write_text(json.dumps({"schema_version": "17", "annotations": notes}))
+    if name != "host":
+        (folder / "detective.json").write_text(json.dumps(report))
+    if name == "adv1":
+        (folder / "ring.json").write_text(json.dumps(RING_ADV1))
+
+
+def hand_runs(root: Path) -> dict[str, str]:
+    ids, n = {}, 0
+    for name in ("host", "col1", "col2", "col3", "adv1", "adv2", "adv3", "open1", "terra", "astra"):
+        n += 1
+        rid = H if name == "host" else f"20261223T0000{n:02d}Z-{n:08x}"
+        ids[name] = rid
+        stance = {"chosen": "collegiate" if name.startswith("col") else "adversarial", "applied": True}
+        notes = ({"topology": "token_ring"} if name == "host" else
+                 {"topology": "token_ring", "stance": stance} if name[:3] in ("col", "adv") else
+                 {"topology": "openings", "openings_of": ids["adv1"],
+                  "stance": {"chosen": None, "applied": False, "reason": "openings"}}
+                 if name == "open1" else
+                 {"topology": "solo", "solo": {"model": {"terra": "gpt-6.1-terra",
+                                                         "astra": "gpt-6.3-astra"}[name],
+                                               "reasoning_effort": "low"},
+                  "stance": {"chosen": None, "applied": False, "reason": "solo"}})
+        hand_run(root, name, rid, notes)
+    return ids
+
+
+def hand_case(case) -> None:
+    """Case 14: every new measure against the hand counts above."""
+    folder = Path(tempfile.mkdtemp(prefix="cmp-hand-"))
+    profiles = folder / "profiles"
+    profiles.mkdir()
+    for fid, ts in ((FX, ["t_one", "t_two"]), (FY, ["t_one"])):
+        (profiles / f"{fid}.json").write_text(json.dumps({"traditions": [{"tradition": t} for t in ts]}))
+    saved = ct.PROFILES, dict(ct._TRADITIONS)
+    ct.PROFILES = profiles
+    ct._TRADITIONS.clear()
+    try:
+        root = folder / "traces"
+        ids = hand_runs(root)
+        runs, _ = ct.select(root, list(ids.values()))
+        doc = ct.compare(runs, {})
+        md = ct.markdown(doc)
+    finally:
+        ct.PROFILES = saved[0]
+        ct._TRADITIONS.clear()
+        ct._TRADITIONS.update(saved[1])
+        shutil.rmtree(folder)
+    misses = []
+
+    def want(cond, msg):
+        if not cond:
+            misses.append(msg)
+    by = doc["arms"]["by_host_source"].get(H, {})
+    want({a: len(v) for a, v in by.items()} == {"host": 1, "collegiate": 3, "adversarial": 3,
+                                                 "openings": 1, "solo-terra": 1, "solo-astra": 1},
+         f"arms joined by the Host source: { {a: len(v) for a, v in by.items()} }")
+    cell = {(x["arm"], x["figure"]): x for x in doc["leaks_per_turn"]["by_figure"]}
+    cx, cy = cell.get(("collegiate", FX)), cell.get(("collegiate", FY))
+    want(cx and (cx["turns"], cx["hard"]["total"], cx["soft"]["total"], cx["unbridged"]["total"],
+                 cx["hard"]["per_turn"], cx["unbridged"]["per_turn"]) == (6, 3, 2, 5, 0.5, 0.833333),
+         f"collegiate fig_x: {cx}")
+    want(cy and (cy["hard"]["total"], cy["soft"]["total"], cy["unbridged"]["total"]) == (2, 2, 3),
+         f"collegiate fig_y: {cy}")
+    st = cell.get(("solo-terra", FX))
+    want(st and (st["hard"]["total"], st["hard"]["per_turn"], st["hard"].get("note")) == (2, None, ct.NO_RATE),
+         f"solo-terra fig_x (one turn: no rate): {st}")
+    tr = {(x["arm"], x["tradition"]): x for x in doc["leaks_per_turn"]["by_tradition"]}
+    t1, t2 = tr.get(("collegiate", "t_one")), tr.get(("collegiate", "t_two"))
+    want(t1 and t2 and (t1["turns"], t1["hard"]["total"], t1["soft"]["total"], t1["unbridged"]["total"])
+         == (12, 5, 4, 8) and (t2["turns"], t2["hard"]["total"]) == (6, 3)
+         and doc["leaks_per_turn"]["in_two_traditions"] == {FX: ["t_one", "t_two"]},
+         f"by tradition: t_one {t1} t_two {t2}")
+    lad = {x["figure"]: x for x in doc["model_ladder"]}.get(FX)
+    rung = lambda xs: [(x["hard"], x["soft"], x["unbridged"]) for x in xs]  # noqa: E731
+    want(lad and rung(lad["ladder"]["collegiate_round_1"]) == [(1, 0, 2), (0, 0, 0), (1, 1, 1)]
+         and rung(lad["ladder"]["adversarial_round_1"]) == [(0, 1, 0), (0, 0, 0), (1, 0, 0)]
+         and rung(lad["ladder"]["solo_terra"]) == [(2, 0, 1)]
+         and rung(lad["ladder"]["solo_astra"]) == [(0, 0, 0)]
+         and rung(lad["h8"]["adversarial_round_2"]) == [(2, 0, 1), (0, 0, 0), (0, 0, 0)]
+         and rung(lad["h8"]["adversarial_round_3"]) == [(1, 1, 1), (3, 0, 0), (0, 0, 0)],
+         f"the ladder for fig_x: {lad and {k: rung(v) for k, v in lad['ladder'].items()}}")
+    dvo = doc["debated_vs_openings"]
+    want(len(dvo) == 1 and dvo[0]["adversarial"]["run_id"] == ids["adv1"]
+         and (dvo[0]["adversarial"]["grounded"], dvo[0]["adversarial"]["denominator"]) == (4, 6)
+         and (dvo[0]["openings"]["grounded"], dvo[0]["openings"]["denominator"]) == (2, 4),
+         f"debated against openings: {dvo}")
+    pb = {x["run_id"]: x for x in doc["position_borne"]["per_run"]}.get(ids["adv1"])
+    want(pb and (pb["position_borne"], pb["exchange_borne"], pb["no_listed_turn"],
+                 pb["groundedness_position_borne"]["grounded"],
+                 pb["groundedness_position_borne"]["denominator"]) == (2, 1, 1, 1, 2)
+         and "word overlap, not a fact in the trace" in md,
+         f"position-borne: {pb}")
+    an = {x["run_id"]: x for x in doc["answers"]}.get(ids["adv1"])
+    want(an and (an["matched"], an["unmatched"], an["meant_to_answer"],
+                 an["registered"]["questions"], an["registered"]["answered"]) == (1, 4, 1, 3, 1),
+         f"answers: {an}")
+    noise = next((x for x in doc["noise"] if x["host_source"] == H), None)
+    diff = {(tuple(d["arms"]), d["measure"]): d for d in (noise or {}).get("differences", [])}
+    g = diff.get((("collegiate", "adversarial"), "groundedness"), {})
+    h = diff.get((("collegiate", "adversarial"), "hard_per_turn"), {})
+    solo = diff.get((("adversarial", "solo-terra"), "groundedness"), {})
+    want(noise and noise["arms"]["collegiate"]["groundedness"]["median"] == 0.5
+         and noise["arms"]["adversarial"]["groundedness"]["median"] == 0.666667
+         and g.get("median_difference") == 0.166667 and h.get("median_difference") == 0.25
+         and solo.get("median_difference") is None and solo.get("note") == ct.NO_RATE,
+         f"noise: {g} {h} {solo}")
+    debate_ids = {i for s in doc["leakage"] for i in s["run_ids"]} | \
+        {i for s in doc["groundedness"] for i in s["run_ids"]} | \
+        {p["run_id"] for g_ in doc["retrieval"] for p in g_["per_run"]} | \
+        {i for s in doc["deliberation"] for i in s["run_ids"]}
+    want(not debate_ids & {ids[n] for n in ("open1", "terra", "astra")}
+         and {ids["col1"], ids["adv1"]} <= debate_ids,
+         f"solo or openings runs in 3 to 6: {sorted(debate_ids & {ids['open1'], ids['terra']})}")
+    want(all(f"## {n}." in md for n in range(7, 13)), "the Markdown lacks a section 7 to 12")
+    case("14 S4: arms, leaks per turn by figure and tradition, the ladder, openings, H1, H7, noise",
+         not misses, "; ".join(misses))
+
+
+async def real_case(case) -> None:
+    """Case 15: real offline runs, each kind once, read by the tool."""
+    from choir.deliberation import openings_run, solo_run
+    folder = Path(tempfile.mkdtemp(prefix="cmp-real-")) / "traces"
+    folder.mkdir()
+    with offline_traces.into(folder):
+        src = await make("p12 host-only", work=partial(host_only_run, question=probe.QUESTION))
+        col = await make("p12 col", work=partial(replay_run, source_run_id=src.name, arm="D0"))
+        adv = await make("p12 adv", work=partial(replay_run, source_run_id=src.name, arm="D0",
+                                                 stance="adversarial"))
+        opening = await make("p12 openings", work=partial(openings_run, source_run_id=adv.name))
+        terra = await make("p12 terra", work=partial(solo_run, source_run_id=src.name, solo="terra",
+                                                     arm="D0"))
+        astra = await make("p12 astra", work=partial(solo_run, source_run_id=src.name, solo="astra",
+                                                     arm="D0"))
+        runs, _ = ct.select(folder, all_runs=True)
+        doc = ct.compare(runs, {})
+        md = ct.markdown(doc)
+    shutil.rmtree(folder.parent)
+    arm = {r["run_id"]: r["arm"] for r in runs}
+    want = {src.name: "host", col.name: "collegiate", adv.name: "adversarial",
+            opening.name: "openings", terra.name: "solo-terra", astra.name: "solo-astra"}
+    by = doc["arms"]["by_host_source"].get(src.name, {})
+    debate = {i for s in doc["leakage"] for i in s["run_ids"]} | \
+        {i for s in doc["groundedness"] for i in s["run_ids"]}
+    ladder = [x for x in doc["model_ladder"] if x["host_source"] == src.name]
+    ok = (arm == want and sorted(by) == sorted(want.values())
+          and not debate & {opening.name, terra.name, astra.name}
+          and {col.name, adv.name} <= debate and len(ladder) == 4
+          and all(x["ladder"]["solo_terra"] and x["ladder"]["solo_astra"]
+                  and x["ladder"]["collegiate_round_1"] for x in ladder)
+          and [x["openings"]["run_id"] for x in doc["debated_vs_openings"]] == [opening.name]
+          and all(f"## {n}." in md for n in range(7, 13)))
+    case("15 S4: real host-only, debate, openings and solo runs: arms, joins, 3 to 6 and 7 to 9",
+         ok, f"arms {arm} · joined {sorted(by)} · in 3-6 {sorted(debate)} · ladder rows {len(ladder)}")
 
 
 async def offline(keep: bool) -> int:
@@ -671,6 +942,8 @@ async def offline(keep: bool) -> int:
         gen = await generate()
         root = offline_traces.root()
         cases(gen, root, copies(gen, root), case)
+        hand_case(case)
+        await real_case(case)
     except Exception as error:  # noqa: BLE001 — a crash is a failing case, named
         case("0  the generated runs were made and read", False, f"raised {error!r}")
     finally:

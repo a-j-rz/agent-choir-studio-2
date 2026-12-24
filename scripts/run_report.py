@@ -623,6 +623,7 @@ def record_html(rec) -> str:
 
 
 SHORTFALL = "What this length asked for and the debate did not give"
+SOLO_WORDS = "Four figures alone; no answer was written."  # P12-A_01b: a solo run's answer line
 
 
 def render(card, embedded: bool = False) -> str:
@@ -670,6 +671,9 @@ def answer_html(f) -> str:
                 f'<p class="a"><span class="lead">A:</span>{e(host["text"])}</p>'
                 + (f'<p class="asked">Suggested question: "{e(host["suggested_question"])}"</p>'
                    if host.get("suggested_question") else ""))
+    if f.get("topology") == "solo":  # P12-A_01b: no Editor by design, and never a debate
+        return ('<h2>Quality: yours to judge</h2><p class="a"><span class="lead">A:</span>'
+                f'{e(SOLO_WORDS)}</p>')
     return ('<h2>Quality: yours to judge</h2><p class="a"><span class="lead">A:</span>'
             'No Editor answer in this run.</p>')
 

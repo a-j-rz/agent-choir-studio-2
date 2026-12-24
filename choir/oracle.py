@@ -17,11 +17,14 @@ Under token-ring (Decisions L4) the binding also takes the cast, and redacts eve
 name, not only the asker's; and it is seeded with the figure's own earlier answered requests, so
 `repeat_of` reaches across rounds and numbering continues.
 A technical failure returns an error to the figure and never fails the figure (Decisions N4).
+oracle_request records the prompt it was composed from (P12-A_01b, S1): prompt_file, and prompt_sha256
+of the bytes read for that request; a trace from before has neither.
 The request gets the same logged retries as every role (core.llm; Decisions K9): the former
 "no retry" was in fact two silent SDK retries.
 """
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -184,8 +187,9 @@ def not_a_concept(concept) -> str | None:
     return None
 
 
-def compose(epoch, concept, look, where):
-    """The Oracle's whole input: instructions from prompts/oracle.md, and the concept."""
+def compose(epoch, concept, look, where, read=None):
+    """The Oracle's whole input: instructions from prompts/oracle.md, and the concept. Given `read`,
+    the prompt's repo-relative path is recorded there with the SHA-256 of the bytes read."""
     lines = []
     if look["kind"] in ("beyond", "unreached"):
         target, asker = look["target_sense"], look["asker_sense"]
@@ -199,7 +203,10 @@ def compose(epoch, concept, look, where):
             lines.append(UNREACHED_LINE.format(label=target["label"], summary=target["summary"]))
     elif look["kind"] == "unmapped":
         lines.append(UNMAPPED_LINE)
-    instructions = PROMPT.read_text(encoding="utf-8").format(
+    data = PROMPT.read_bytes()
+    if read is not None:
+        read[PROMPT.relative_to(ROOT).as_posix()] = hashlib.sha256(data).hexdigest()
+    instructions = data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n").format(
         oracle_epoch=epoch, asker_sense_block="\n".join(lines), concept=concept,
         where_encountered=where)
     return {"instructions": instructions, "input": [{"role": "user", "content": concept}]}
@@ -238,7 +245,8 @@ def prepare(concept, where_encountered, ctx):
     flagged = sorted({stem for _, stem in analyse(f"{concept} {where}")} & names)
     sent_concept, concept_changed = redact(concept, names)
     sent_where, where_changed = redact(where, names)
-    composed = compose(ctx["profile"].oracle_epoch, sent_concept, look, sent_where)
+    read: dict[str, str] = {}
+    composed = compose(ctx["profile"].oracle_epoch, sent_concept, look, sent_where, read=read)
     # Our guarantee: after redaction, nothing that is sent carries the figure's name.
     sent_stems = {stem for _, stem in analyse(
         composed["instructions"] + " " + " ".join(i["content"] for i in composed["input"]))}
@@ -247,7 +255,7 @@ def prepare(concept, where_encountered, ctx):
         raise RuntimeError(f"composed Oracle input carries identity stems {leaked}")
     return {"lookup": look, "where_encountered": where, "truncated": truncated,
             "identity_terms_in_request": flagged, "redacted": concept_changed or where_changed,
-            "composed": composed}
+            "composed": composed, "prompt_file": next(iter(read)), "prompt_sha256": next(iter(read.values()))}
 
 
 def parse_answer(message_texts):
@@ -321,7 +329,8 @@ def bind_oracle(figure_id, lane, ctx=None, cast=None, carried=(), first_number=1
             **{k: record[k] for k in ("number", "concept", "where_encountered", "truncated",
                                       "lookup", "identity_terms_in_request", "redacted",
                                       "repeat_of")},
-            "identity_guarantee_held": True, "requests_used": used + 1, "input_file": input_file})
+            "identity_guarantee_held": True, "requests_used": used + 1, "input_file": input_file,
+            "prompt_file": prep["prompt_file"], "prompt_sha256": prep["prompt_sha256"]})
         record["input_file"] = input_file
 
         result = None

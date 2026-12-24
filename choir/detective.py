@@ -106,9 +106,16 @@ def load_ring(run_dir: Path) -> dict[str, Any] | None:
 
 
 def topology_of(events: list[dict[str, Any]], ring: dict[str, Any] | None) -> str:
+    """run_complete's topology; before it (a live run's Detective step), solo or openings where the
+    run says so (P12-A_01b: solo_arm, openings_replayed), else token_ring or hub_and_spoke."""
     for e in events:
         if e["type"] == "run_complete" and e["payload"].get("topology"):
             return e["payload"]["topology"]
+    kinds = {e["type"] for e in events}
+    if "openings_replayed" in kinds:
+        return "openings"
+    if "solo_arm" in kinds:
+        return "solo"
     if ring is not None or any(e["type"] in ("round_complete", "turn_view") for e in events):
         return "token_ring"
     return "hub_and_spoke"

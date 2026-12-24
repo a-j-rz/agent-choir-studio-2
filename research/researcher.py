@@ -27,6 +27,8 @@ research() composes the prompt and one input message, runs call_model, parses th
 exactly one message item must validate), runs verify(), and emits the pack and its Choir view. The
 message begins with the UTC date the run began (P10-J: the trace's started_at; recorded as `today` in
 research_input; given to no other seat).
+research_input also names the prompt (P12-A_01b, S1): prompt_file, and prompt_sha256 of the bytes read
+once for this call, before the event; compose is given that text. A trace from before has neither.
 An output that cannot be read emits research_invalid and raises ResearchFailed: no repair, no guess.
 Faults in the form of one that can (factpack.settle, P10-J) do not: each is settled towards giving the
 figures less, and named in one research_faults event before fact_pack. With none there is no such event.
@@ -236,14 +238,23 @@ class _Staged:
         return getattr(self._trace, name)
 
 
-def compose(research_input: ResearchInput, today: str) -> tuple[str, list[dict[str, Any]]]:
+def load_prompt() -> tuple[str, str]:
+    """(the prompt's text, decoded as Path.read_text decodes it; the SHA-256 of the bytes read)."""
+    data = PROMPT.read_bytes()
+    return (data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n"),
+            hashlib.sha256(data).hexdigest())
+
+
+def compose(research_input: ResearchInput, today: str,
+            prompt: str | None = None) -> tuple[str, list[dict[str, Any]]]:
     """(instructions, input items): the prompt, then one message: the date, the question as context,
-    the gaps. today (P10-J): YYYY-MM-DD, given and never read from a clock here."""
+    the gaps. today (P10-J): YYYY-MM-DD, given and never read from a clock here. prompt (S1): the
+    text research() read and hashed; read here only when not given."""
     gaps = "\n".join(f"{g.gap_id}: {g.text}" for g in research_input.gaps)
     message = (f"Today's date: {today}\n\n"
                f"The question (context only; do not research it):\n"
                f"{research_input.canonical_question}\n\nThe gaps:\n{gaps}")
-    return PROMPT.read_text(encoding="utf-8"), [{"role": "user", "content": message}]
+    return (prompt if prompt is not None else load_prompt()[0]), [{"role": "user", "content": message}]
 
 
 def parse_output(message_texts: list[str]) -> ResearcherOutput:
@@ -271,9 +282,12 @@ async def research(research_input: ResearchInput, trace, search_backend,
     if stage != "pre_panel":
         trace = _Staged(trace, stage)
     today = trace.started_at.date().isoformat()  # the UTC date the run began, in both stages
+    prompt, prompt_sha = load_prompt()  # S1: read once; this call's instructions are these bytes
     trace.emit("research_input", ROLE, {"input": research_input.model_dump(), "today": today,
                                         "machine_label": os.environ.get("MACHINE_LABEL") or None,
-                                        "source_run_id": source_run_id})
+                                        "source_run_id": source_run_id,
+                                        "prompt_file": PROMPT.relative_to(ROOT).as_posix(),
+                                        "prompt_sha256": prompt_sha})
     terms = load_terms(terms_path())
     if not terms and getattr(search_backend, "name", None) == "exa":
         failure = ResearchFailed(["identity_terms_missing"],
@@ -283,7 +297,7 @@ async def research(research_input: ResearchInput, trace, search_backend,
         raise failure
     tools, handlers, state = bind_research(research_input, trace, search_backend, fetch_backend,
                                            identity_terms=terms)
-    instructions, items = compose(research_input, today)
+    instructions, items = compose(research_input, today, prompt=prompt)
     result = await call_model(role=ROLE, instructions=instructions, input_items=items,
                               tools=tools, handlers=handlers, trace=trace,
                               max_round_trips=RESEARCH_MAX_ROUND_TRIPS, text_format=TEXT_FORMAT)

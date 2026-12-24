@@ -103,6 +103,8 @@ If its books don't settle the matter, a figure can say so. That counts as an ans
 | Round 2 | B | C | D | A |
 | Round 3 | C | D | A | B |
 
+In round one the four prepare at the same time and whoever is ready first speaks first, so the table's first row is the seating, not the speaking order.
+
 A figure may agree, disagree, build on a point, ask one question or raise a challenge, and it has to quote the exact words it's answering. Each turn it must say whether its position changed. In the default, collegiate debate nobody is told to disagree, and when they all agree, that's a finding, and the report says so. If you choose an adversarial debate, figures are asked from round 2 on to contest what their own books give grounds to contest, and to concede when another's passage beats theirs. The Editor and the Detective aren't told which you chose.
 
 **The debate ends after three rounds,** or sooner if everyone says nothing has changed and nobody has brought anything new, or if for two rounds running nobody's books settle it. It can't end early while somebody is owed a reply. A figure that has failed never counts as agreeing.

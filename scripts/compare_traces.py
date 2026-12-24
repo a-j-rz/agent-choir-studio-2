@@ -27,6 +27,25 @@ section and never summed into another (Decisions L12):
                               declared changes, concessions
     6  groundedness           the ledger's classes and Groundedness as the scorecard computes them
 
+Phase 12 (P12-A_01b, S4) adds six more, each its own section too:
+
+    7  leaks_per_turn         hard, soft and unbridged (three columns, never added) per turn, by arm and
+                              figure and by arm and tradition (the Horizon profile's own list: a figure
+                              in two traditions counts in both, and the table says so)
+    8  model_ladder           H9: per question and figure, round 1 of the collegiate and of the
+                              adversarial run (Luna), solo-terra and solo-astra; and H8's second half:
+                              solo-terra beside rounds 2 and 3 of the adversarial run
+    9  debated_vs_openings    H8's first half: per question, the adversarial run's Groundedness and its
+                              openings run's, each with its denominator
+   10  position_borne         H1: Groundedness over the ledger items code assigns to the turns'
+                              position and reasoning (an assignment by word overlap, not a fact in the
+                              trace); the exchange-borne count; the items with no listed turn
+   11  answers                H7: per ring run, answers matched, unmatched, and of those the ones "meant
+                              to answer" (a question_id holding two or more ids, all outstanding and
+                              addressed to that figure); the registry's counts are unchanged
+   12  noise                  where one Host source has several runs of one arm, each measure's spread,
+                              beside the difference between the arms
+
 The rules it keeps:
 
 - **One question** is the Host's canonical question, exact. A run the Host ended has none: it is
@@ -39,6 +58,11 @@ The rules it keeps:
   and R7 leave them out and count them; 3 to 6, which the Choir makes afresh, read them.
 - **Every number carries its n.** A rate, a median or any figure derived across items is given only
   where n is at least 3; below that the values themselves are given, with "n < 3: no rate".
+- **Arms** (P12-A_01b): every run is keyed by one of ARMS: host (a run with no Choir), collegiate,
+  adversarial (a token-ring's stance; a run from before the stance keeps "before stance"), hub,
+  openings (`openings_of`), solo-terra, solo-astra (`solo`). Runs that share a Host source (the run a
+  replay names in host_replayed, or the run's own id) are joined by it. Solo and openings runs never
+  enter the debate rows: 3 to 6 read every other run as before, and none of those.
 - **Concession** has no field of its own: it is a ring turn that declares a position change
   (changed_position or refined_position) with a change reason of kind another_figures_argument.
   Questions and challenges are the registry's: those code registered, not every one a turn declared.
@@ -78,6 +102,22 @@ CONCEDED = "another_figures_argument"
 CLAIM_CLASSES = ("traced", "declared", "unsupported", "pack_only", "untraced", "inconsistent")
 BESIDE = ("synthesis", "debate")  # ledger version 3 on: counted beside Groundedness, never in it
 ENDED = ("run_complete", "run_failed")
+ARMS = ("host", "collegiate", "adversarial", "hub", "openings", "solo-terra", "solo-astra")
+SOLO_MODELS = {"gpt-6.1-terra": "terra", "gpt-6.3-astra": "astra"}  # core.config.SOLO, by model
+NOT_DEBATE = ("openings", "solo-terra", "solo-astra")  # never in 3 to 6
+PROFILES = ROOT / "horizons" / "profiles"
+STANCES_ = ("collegiate", "adversarial")
+OVERLAP = ("This is an assignment by word overlap, not a fact in the trace: a ledger item is exchange-borne "
+           "when its quote shares more content stems with its listed turns' challenges and answer than "
+           "with their position and reasoning, and position-borne otherwise, ties included.")
+STOP = set("""a about above after again against all am an and any are as at be because been before being
+below between both but by can could did do does doing down during each few for from further had has
+have having he her here hers herself him himself his how i if in into is it its itself just me more
+most my myself no nor not now of off on once only or other our ours ourselves out over own same she
+should so some such than that the their theirs them themselves then there these they this those
+through to too under until up very was we were what when where which while who whom why will with
+would you your yours yourself yourselves also may might must shall one ones""".split())
+QID = re.compile(r"q\d+\.\d+")
 RUN_ID = re.compile(r"^\d{8}T\d{6}Z-[0-9a-f]+$")
 
 
@@ -315,8 +355,72 @@ def _stance(summary: dict) -> str:
     return NO_STANCE if schema >= STANCE_SCHEMA else BEFORE_STANCE
 
 
+def arm_of(notes: dict, events, stance_label: str, topology) -> str:
+    """The run's arm (ARMS), from its own annotations and events."""
+    if notes.get("openings_of"):
+        return "openings"
+    solo = notes.get("solo")
+    if isinstance(solo, dict):
+        return f"solo-{SOLO_MODELS.get(solo.get('model'), solo.get('model'))}"
+    if not any(e.get("type") in ("dossier_arm", "figure_bound") for e in events):
+        return "host"  # no Choir ran: a host-only run, or one the Host ended (its topology aside)
+    if topology == "token_ring":
+        return stance_label
+    if topology == "hub_and_spoke":
+        return "hub"
+    return "host"
+
+
+def _said(events) -> dict[str, dict]:
+    """(figure:round) → the turn's said text by part: position and reasoning; challenges and answer."""
+    out = {}
+    for e in events:
+        if e.get("type") not in ("contribution", "ring_turn") or not e.get("figure"):
+            continue
+        p = e["payload"]
+        turn = p.get("contribution") if e["type"] == "contribution" else p.get("turn")
+        turn = turn or {}
+        rnd = p.get("round") or e.get("round") or 1
+        answer = turn.get("answer") or {}
+        out[f"{e['figure']}:{rnd}"] = {
+            "position": " ".join(filter(None, [turn.get("position"), turn.get("reasoning")])),
+            "exchange": " ".join(filter(None, [*(c.get("claim") for c in turn.get("challenges") or []),
+                                                answer.get("text")]))}
+    return out
+
+
+def _answers(ring) -> dict | None:
+    """H7, from ring.json alone: every ring turn's answer, matched or not by the registry (an
+    answer_unmatched notice), and the unmatched ones "meant to answer": a question_id holding two or
+    more question ids, each outstanding at that turn and addressed to the answering figure."""
+    if not ring or ring.get("topology") != "token_ring":
+        return None
+    questions = (ring.get("registry") or {}).get("questions") or []
+    answered_at: dict[str, tuple] = {}
+    matched = unmatched = meant = 0
+    for rd in ring.get("rounds") or []:
+        for t in rd.get("turns") or []:
+            answer = (t.get("turn") or {}).get("answer")
+            if t.get("outcome") != "contributed" or not answer:
+                continue
+            at, fid, qid = (rd["round"], t["seat"]), t["figure_id"], answer.get("question_id") or ""
+            if any(n.get("kind") == "answer_unmatched" for n in t.get("notices") or []):
+                unmatched += 1
+                ids = QID.findall(qid)
+                owed = {q["id"] for q in questions if q.get("to") == fid and tuple(q["at"]) < at
+                        and (q["id"] not in answered_at or answered_at[q["id"]] >= at)}
+                if len(ids) >= 2 and all(i in owed for i in ids):
+                    meant += 1
+            else:
+                matched += 1
+                answered_at.setdefault(qid, at)
+    return {"matched": matched, "unmatched": unmatched, "meant_to_answer": meant,
+            "registered": {"questions": len(questions),
+                           "answered": sum(1 for q in questions if q.get("state") == "answered")}}
+
+
 def read_run(run_dir: Path, events: list[dict]) -> dict:
-    """Everything the six measures read from one finished run."""
+    """Everything the measures read from one finished run."""
     summary = _json(run_dir / "summary.json") or {}
     notes = summary.get("annotations") or {}
     stance = notes.get("stance")
@@ -324,6 +428,9 @@ def read_run(run_dir: Path, events: list[dict]) -> dict:
     replayed = _first(events, "host_replayed")
     host = _host(events)
     complete = _first(events, "run_complete") or {}
+    topology = notes.get("topology") or complete.get("topology")
+    ring = _json(run_dir / "ring.json")
+    mp = (detective or {}).get("model_pass") or {}
     return {
         "run_id": run_dir.name,
         "status": "complete" if any(e.get("type") == "run_complete" for e in events) else "failed",
@@ -339,8 +446,16 @@ def read_run(run_dir: Path, events: list[dict]) -> dict:
         "cast": _cast(events),
         "retrieval": _retrieval(events),
         "leakage": _leakage(events, detective),
-        "ring": _ring(_json(run_dir / "ring.json")),
+        "ring": _ring(ring),
         "groundedness": _groundedness(detective),
+        # P12-A_01b (S4)
+        "arm": arm_of(notes, events, _stance(summary), topology),
+        "host_source": replayed.get("source_run_id") if replayed else run_dir.name,
+        "openings_of": notes.get("openings_of"),
+        "said": _said(events),
+        "ledger": (list(mp.get("ledger") or []) if mp.get("status") == "ok" else None),
+        "ledger_version": mp.get("ledger_version", 2) if mp.get("status") == "ok" else None,
+        "answers": _answers(ring),
     }
 
 
@@ -584,9 +699,207 @@ def groundedness(runs) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- 7 to 12: Phase 12 (P12-A_01b, S4)
+
+LEAK_FIELDS = ("hard", "soft", "unbridged")  # three columns, never added
+BORNE = ("traced", "declared", "unsupported", "inconsistent")  # the classes H1 assigns
+NOISE = ("groundedness", "hard_per_turn", "soft_per_turn", "unbridged_per_turn")
+_TRADITIONS: dict[str, list[str]] = {}
+
+
+def traditions(fid: str) -> list[str]:
+    """The figure's traditions, as its Horizon profile lists them (a file read, not an import)."""
+    if fid not in _TRADITIONS:
+        profile = _json(PROFILES / f"{fid}.json") or {}
+        _TRADITIONS[fid] = [t["tradition"] for t in profile.get("traditions") or []] or ["(no profile)"]
+    return _TRADITIONS[fid]
+
+
+def _arm_key(arm: str) -> int:
+    return ARMS.index(arm) if arm in ARMS else len(ARMS)
+
+
+def _sources(runs) -> dict[str, dict[str, list[dict]]]:
+    groups: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    for r in runs:
+        groups[r["host_source"]][r["arm"]].append(r)
+    return groups
+
+
+def arms(runs) -> dict:
+    """Every run's arm, and the runs joined by their Host source."""
+    return {"arms": list(ARMS),
+            "by_arm": dict(sorted(Counter(r["arm"] for r in runs).items(), key=lambda kv: _arm_key(kv[0]))),
+            "by_host_source": {src: {a: [r["run_id"] for r in rs]
+                                     for a, rs in sorted(by.items(), key=lambda kv: _arm_key(kv[0]))}
+                               for src, by in sorted(_sources(runs).items())}}
+
+
+def _cell(turns, field) -> dict:
+    """One leak column over the turns where it was assessed: its total, n turns, and per turn from n 3."""
+    vals = [t[field] for t in turns if t[field] is not None]
+    n = len(vals)
+    out = {"total": sum(vals), "n_turns": n, "per_turn": round(sum(vals) / n, 6) if n >= MIN_N else None}
+    if n < MIN_N:
+        out["note"] = NO_RATE
+    return out
+
+
+def leaks_per_turn(runs) -> dict:
+    by_figure, by_tradition = defaultdict(list), defaultdict(list)
+    for r in runs:
+        for t in r["leakage"]["turns"]:
+            by_figure[(r["arm"], t["figure"])].append((r, t))
+            for tradition in traditions(t["figure"]):
+                by_tradition[(r["arm"], tradition)].append((r, t))
+
+    def rows(groups, key):
+        return [{"arm": arm, key: k, "runs": len({r["run_id"] for r, _ in items}), "turns": len(items),
+                 **{f: _cell([t for _, t in items], f) for f in LEAK_FIELDS}}
+                for (arm, k), items in sorted(groups.items(), key=lambda kv: (_arm_key(kv[0][0]), str(kv[0])))]
+    two = sorted({t["figure"] for r in runs for t in r["leakage"]["turns"] if len(traditions(t["figure"])) > 1})
+    return {"by_figure": rows(by_figure, "figure"), "by_tradition": rows(by_tradition, "tradition"),
+            "in_two_traditions": {f: traditions(f) for f in two},
+            "note": "A figure in two traditions counts in both. Hard, soft and unbridged are never added."}
+
+
+def _leaks(r: dict, fid: str, rounds: tuple[int, ...]) -> dict | None:
+    """One run's turns of a figure in these rounds: each leak column summed, None where unassessed."""
+    ts = [t for t in r["leakage"]["turns"] if t["figure"] == fid and t["round"] in rounds]
+    if not ts:
+        return None
+    return {"run_id": r["run_id"], "turns": len(ts),
+            **{f: None if any(t[f] is None for t in ts) else sum(t[f] for t in ts) for f in LEAK_FIELDS}}
+
+
+def model_ladder(runs) -> list[dict]:
+    """H9 per question and figure; H8's second half beside it. Every run of a rung is listed."""
+    out = []
+    for src, by in sorted(_sources(runs).items()):
+        if not (by.get("solo-terra") or by.get("solo-astra")):
+            continue
+        rungs = {"collegiate_round_1": ("collegiate", (1,)), "adversarial_round_1": ("adversarial", (1,)),
+                 "solo_terra": ("solo-terra", (1,)), "solo_astra": ("solo-astra", (1,))}
+        h8 = {"solo_terra": ("solo-terra", (1,)), "adversarial_round_2": ("adversarial", (2,)),
+              "adversarial_round_3": ("adversarial", (3,))}
+        figures = sorted({t["figure"] for rs in by.values() for r in rs for t in r["leakage"]["turns"]})
+        question = next((r["question"] for rs in by.values() for r in rs if r["question"]), None)
+        for fid in figures:
+            def cells(spec):
+                return {name: [x for r in by.get(arm, []) if (x := _leaks(r, fid, rounds))]
+                        for name, (arm, rounds) in spec.items()}
+            out.append({"host_source": src, "question": question, "figure": fid,
+                        "ladder": cells(rungs), "h8": cells(h8)})
+    return out
+
+
+def debated_vs_openings(runs) -> list[dict]:
+    """H8's first half: each openings run beside the adversarial run it wrote up."""
+    by_id = {r["run_id"]: r for r in runs}
+
+    def g(r):
+        return {"run_id": r["run_id"], **{k: r["groundedness"][k] for k in (
+            "status", "ledger_version", "grounded", "denominator", "ratio")}}
+    out = []
+    for o in sorted((r for r in runs if r["arm"] == "openings"), key=lambda r: r["run_id"]):
+        src = by_id.get(o["openings_of"])
+        out.append({"host_source": o["host_source"], "question": o["question"],
+                    "adversarial": g(src) if src else {"run_id": o["openings_of"], "status": "not read"},
+                    "openings": g(o)})
+    return out
+
+
+def stems(text: str | None) -> set[str]:
+    """Content stems: lower-case words of three letters or more, not stop words, with one common
+    suffix taken off. Written here, as the tool imports nothing from the runtime."""
+    out = set()
+    for w in re.findall(r"[a-z]+", (text or "").lower()):
+        if len(w) < 3 or w in STOP:
+            continue
+        for suffix in ("ingly", "edly", "ing", "ed", "es", "s", "ly"):
+            if w.endswith(suffix) and len(w) - len(suffix) >= 3:
+                w = w[:-len(suffix)]
+                break
+        out.add(w)
+    return out
+
+
+def borne(r: dict) -> dict | None:
+    """H1 for one run whose model pass ran: each traced, declared, unsupported or inconsistent item
+    with listed turns, assigned to position or exchange by its quote's stems shared with each part."""
+    if r["ledger"] is None:
+        return None
+    position = exchange = none = grounded = 0
+    for item in r["ledger"]:
+        if item.get("class") not in BORNE:
+            continue
+        turns = item.get("turns") or []
+        if not turns:
+            none += 1
+            continue
+        said = [r["said"].get(f"{t['figure_id']}:{t['round']}") or {} for t in turns]
+        quote = stems(item.get("quote"))
+        p = len(quote & stems(" ".join(s.get("position", "") for s in said)))
+        e = len(quote & stems(" ".join(s.get("exchange", "") for s in said)))
+        if e > p:
+            exchange += 1
+        else:
+            position += 1
+            grounded += item["class"] in ("traced", "declared")
+    return {"run_id": r["run_id"], "arm": r["arm"], "ledger_version": r["ledger_version"],
+            "position_borne": position, "exchange_borne": exchange, "no_listed_turn": none,
+            "groundedness_position_borne": {
+                "grounded": grounded, "denominator": position,
+                "ratio": round(grounded / position, 6) if position else None}}
+
+
+def position_borne(runs) -> dict:
+    return {"statement": OVERLAP,
+            "per_run": [x for r in runs if (x := borne(r))]}
+
+
+def answers(runs) -> list[dict]:
+    return [{"run_id": r["run_id"], "arm": r["arm"], **r["answers"]} for r in runs if r["answers"]]
+
+
+def _measures(r: dict) -> dict:
+    out = {"groundedness": r["groundedness"]["ratio"]}
+    for f in LEAK_FIELDS:
+        vals = [t[f] for t in r["leakage"]["turns"] if t[f] is not None]
+        out[f"{f}_per_turn"] = round(sum(vals) / len(vals), 6) if vals else None
+    return out
+
+
+def noise(runs) -> list[dict]:
+    """Per Host source with several runs of one arm: each arm's spread of each measure, and the
+    difference of medians between two arms where both have n ≥ 3."""
+    out = []
+    for src, by in sorted(_sources(runs).items()):
+        by = {a: rs for a, rs in by.items() if a != "host"}
+        if not any(len(rs) >= 2 for rs in by.values()):
+            continue
+        per_arm = {}
+        for a, rs in sorted(by.items(), key=lambda kv: _arm_key(kv[0])):
+            ms = [_measures(r) for r in rs]
+            per_arm[a] = {"runs": [r["run_id"] for r in rs],
+                          **{m: spread([x[m] for x in ms if x[m] is not None]) for m in NOISE}}
+        diffs = []
+        for a, b in combinations(per_arm, 2):
+            for m in NOISE:
+                x, y = per_arm[a][m], per_arm[b][m]
+                both = x["n"] >= MIN_N and y["n"] >= MIN_N
+                diffs.append({"arms": [a, b], "measure": m,
+                              "median_difference": round(y["median"] - x["median"], 6) if both else None,
+                              **({} if both else {"note": NO_RATE})})
+        question = next((r["question"] for rs in by.values() for r in rs if r["question"]), None)
+        out.append({"host_source": src, "question": question, "arms": per_arm, "differences": diffs})
+    return out
+
+
 # ---------------------------------------------------------------- the document
 
 def compare(runs, skipped) -> dict:
+    debate = [r for r in runs if r["arm"] not in NOT_DEBATE]
     return {
         "tool": "compare_traces", "version": VERSION,
         "rules": {"min_n_for_rate": MIN_N, "before_stance": BEFORE_STANCE, "no_stance": NO_STANCE,
@@ -597,13 +910,21 @@ def compare(runs, skipped) -> dict:
                  "skipped": skipped,
                  "replays": [r["run_id"] for r in runs if r["replay_of"]],
                  "by_stance": {s: len(rs) for s, rs in by_stance(runs).items()},
+                 "by_arm": dict(sorted(Counter(r["arm"] for r in runs).items())),
                  "by_status": dict(sorted(Counter(r["status"] for r in runs).items()))},
         "host_drift": host_drift(runs),
         "cast_stability": {"by_question": cast_stability(runs), "roster_position": roster_position(runs)},
-        "retrieval": retrieval(runs),
-        "leakage": leakage(runs),
-        "deliberation": deliberation(runs),
-        "groundedness": groundedness(runs),
+        "retrieval": retrieval(debate),
+        "leakage": leakage(debate),
+        "deliberation": deliberation(debate),
+        "groundedness": groundedness(debate),
+        "arms": arms(runs),
+        "leaks_per_turn": leaks_per_turn(runs),
+        "model_ladder": model_ladder(runs),
+        "debated_vs_openings": debated_vs_openings(runs),
+        "position_borne": position_borne(runs),
+        "answers": answers(runs),
+        "noise": noise(runs),
     }
 
 
@@ -748,7 +1069,82 @@ def markdown(doc: dict, detail: bool | None = None) -> str:
                             "—" if x["grounded"] is None else x["grounded"],
                             "—" if x["denominator"] is None else x["denominator"],
                             "—" if x["ratio"] is None else f"{x['ratio']:.3f}"] for x in s["per_run"]])
+    out += phase12_markdown(doc)
     return "\n".join(out).rstrip() + "\n"
+
+
+def _leak_cell(x: dict) -> str:
+    return (f"{x['total']} (n {x['n_turns']}" + (f", {x['per_turn']:.3f} per turn)" if x["per_turn"]
+                                                 is not None else ", n < 3)")) if x["n_turns"] else "— (n 0)"
+
+
+def _rung(items: list[dict]) -> str:
+    if not items:
+        return "—"
+    return "; ".join(f"{x['run_id'][-8:]}: " + "/".join("—" if x[f] is None else str(x[f])
+                                                      for f in LEAK_FIELDS) for x in items)
+
+
+def _g(x: dict) -> str:
+    if x.get("denominator") is None:
+        return str(x.get("status"))
+    return f"{x['grounded']} of {x['denominator']}" + ("" if x["ratio"] is None else f" ({x['ratio']:.3f})")
+
+
+def phase12_markdown(doc: dict) -> list[str]:
+    """Sections 7 to 12 (P12-A_01b). Only where the document has them: an older document has none."""
+    if "leaks_per_turn" not in doc:
+        return []
+    out = ["## 7. Leaks per turn, by arm", "",
+           "Hard, soft and unbridged are three columns, never added. " + doc["leaks_per_turn"]["note"].split(". ")[0]
+           + " (figures in two: " + (", ".join(f"{f} ({' + '.join(t)})" for f, t in
+                                      doc["leaks_per_turn"]["in_two_traditions"].items()) or "none") + ").", ""]
+    lp = doc["leaks_per_turn"]
+    out += _table(["arm", "figure", "runs", "turns", "hard", "soft", "unbridged"],
+                  [[x["arm"], x["figure"], x["runs"], x["turns"], *(_leak_cell(x[f]) for f in LEAK_FIELDS)]
+                   for x in lp["by_figure"]])
+    out += _table(["arm", "tradition", "runs", "turns", "hard", "soft", "unbridged"],
+                  [[x["arm"], x["tradition"], x["runs"], x["turns"], *(_leak_cell(x[f]) for f in LEAK_FIELDS)]
+                   for x in lp["by_tradition"]])
+    out += ["## 8. The model ladder (H9) and solo-terra beside the debate (H8)", "",
+            "Each cell: per run, hard/soft/unbridged for that figure's turns (— where not assessed).", ""]
+    out += _table(["question", "figure", "collegiate r1", "adversarial r1", "solo-terra", "solo-astra",
+                   "adversarial r2", "adversarial r3"],
+                  [[_q(x["question"], CANONICAL)[:50], x["figure"],
+                    *(_rung(x["ladder"][k]) for k in ("collegiate_round_1", "adversarial_round_1",
+                                                      "solo_terra", "solo_astra")),
+                    _rung(x["h8"]["adversarial_round_2"]), _rung(x["h8"]["adversarial_round_3"])]
+                   for x in doc["model_ladder"]])
+    out += ["## 9. Debated against openings (H8)", "",
+            "Groundedness of the adversarial run and of its openings run, each with its denominator.", ""]
+    out += _table(["question", "adversarial", "Groundedness", "openings", "Groundedness"],
+                  [[_q(x["question"], CANONICAL)[:60], x["adversarial"]["run_id"], _g(x["adversarial"]),
+                    x["openings"]["run_id"], _g(x["openings"])] for x in doc["debated_vs_openings"]])
+    pb = doc["position_borne"]
+    out += ["## 10. Position-borne Groundedness (H1)", "", pb["statement"], ""]
+    out += _table(["run", "arm", "Groundedness, position-borne", "exchange-borne", "no listed turn"],
+                  [[x["run_id"], x["arm"], _g({**x["groundedness_position_borne"], "status": "—"}),
+                    x["exchange_borne"], x["no_listed_turn"]] for x in pb["per_run"]])
+    out += ["## 11. Answers, both ways (H7)", "",
+            "Matched and unmatched by the registry; of the unmatched, those meant to answer (a question id "
+            "naming two or more questions, all outstanding and addressed to that figure). The registry's "
+            "own counts are unchanged.", ""]
+    out += _table(["run", "arm", "matched", "unmatched", "meant to answer", "registered", "answered"],
+                  [[x["run_id"], x["arm"], x["matched"], x["unmatched"], x["meant_to_answer"],
+                    x["registered"]["questions"], x["registered"]["answered"]] for x in doc["answers"]])
+    out += ["## 12. Noise", "",
+            "Where one Host source has several runs of one arm: each arm's spread (min / median / max, or "
+            "the values below n 3), beside the difference of medians between two arms (only where both "
+            "have n 3 or more).", ""]
+    for x in doc["noise"]:
+        out += [f"**{_q(x['question'], CANONICAL)}** · Host source {x['host_source']}", ""]
+        out += _table(["arm", "runs", *NOISE], [[a, len(v["runs"]), *(_s(v[m]) for m in NOISE)]
+                                                for a, v in x["arms"].items()])
+        out += _table(["arms", "measure", "median difference"],
+                      [[" vs ".join(d["arms"]), d["measure"],
+                        "n < 3" if d["median_difference"] is None else f"{d['median_difference']:+.3f}"]
+                       for d in x["differences"]])
+    return out
 
 
 # ---------------------------------------------------------------- the command line
