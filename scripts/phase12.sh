@@ -1,14 +1,22 @@
 #!/bin/bash
 # Phase 12's tranche runner (scripts/phase12.py) under a trap (P12-A_01b, S6).
 #
-#   scripts/phase12.sh freeze | run N | status | test-push
+#   bash scripts/phase12.sh freeze | run N [--tranche-cap USD] | preflight N | status | test-push
+#
+# Python: $PYTHON if set, else the repository's .venv when there is one, else python3.
 #
 # If `run` ends without having sent a message (the runner was killed, or died), the EXIT trap runs
 # `phase12 after-exit`, which stops any run it left behind and sends "stopped". No secret is ever on
 # a command line: the runner reads NTFY_TOPIC and NTFY_TOKEN from .env itself.
 set -u
 cd "$(dirname "$0")/.." || exit 2
-PY="${PYTHON:-python3}"
+if [ -n "${PYTHON:-}" ]; then
+  PY="$PYTHON"
+elif [ -x .venv/bin/python ]; then
+  PY=.venv/bin/python
+else
+  PY=python3
+fi
 PHASE12_INVOCATION="$(date -u +%Y%m%dT%H%M%SZ)-$$"
 export PHASE12_INVOCATION
 command="${1:-}"

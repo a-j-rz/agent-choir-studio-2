@@ -17,6 +17,7 @@
                                                           # live: the four alone, blind (P12-A_01b)
     python -m scripts.run_deliberation --openings-of RUN_ID
                                                           # live: a debate's round 1, written up
+    … --checked                                            # P12-A_06: the caller ran --check; this run skips it
 
 P9-D_12 (the dossier A/B): --host-only runs choir.deliberation.host_only_run (the Host, the
 correction boundary answered by the script, no Choir); --replay-host runs replay_run on that run's
@@ -35,6 +36,11 @@ it refuses --stance and --detail (there is no debate and no Editor) and --run-ca
 model's own). --openings-of runs choir.deliberation.openings_run: a completed token-ring run's round 1,
 written up by the hub Editor; it takes no --arm, --stance, --detail or --solo. parse_args(argv) is the
 command line's whole check, and scripts.phase12 proves its own command lines against it.
+
+P12-A_06: --checked says the caller ran --check, so this run skips it and prints `check: skipped (the
+caller ran it)`. It goes only with --host-only, --replay-host or --openings-of, never with a plain run
+or --check. Everything the run itself checks stays: the Horizon pre-flight, the dossier pins, and each
+lane's load with allow_build=False, so a missing or stale cache still fails the run and is never built.
 
 8b (§4): --run-cap sets this run's spend cap (D1) and --role-timeout one role's request timeout,
 both on the run's own trace (global config is never changed). Every flag used is recorded in the
@@ -319,11 +325,13 @@ def plain_arm(arm: str | None) -> str:
 async def live(question: str | None, interactive: bool = True, configure=None,
                scripted: str | None = None, body=None, note: str | None = None,
                arm: str | None = None, detail: str = DEFAULT_DETAIL,
-               stance: str = DEFAULT_STANCE) -> int:
+               stance: str = DEFAULT_STANCE, checked: bool = False) -> int:
     """--check, then exactly one run: a deliberation run, or `body` (host-only, replay). Never a
     retry. `scripted`: the clarify text for --scripted-answers (every pause answered by
-    scripted_answer), or None (the terminal)."""
-    if check() != 0:
+    scripted_answer), or None (the terminal). `checked`: the caller ran --check (P12-A_06)."""
+    if checked:
+        print("check: skipped (the caller ran it)", flush=True)
+    elif check() != 0:
         print("no run started: --check failed (0 model calls)")
         return 1
     if body is None:
@@ -334,6 +342,8 @@ async def live(question: str | None, interactive: bool = True, configure=None,
     try:
         async for event in relay(body, note, render=lambda e: e, configure=configure):
             print(line(event), flush=True)
+            if not events:  # P12-A_04: the id while the run runs, for a runner reading this output
+                print(f"trace: traces/{event.run_id}", flush=True)
             events.append(event)
             if event.type == "awaiting_user":
                 if scripted is not None:
@@ -387,7 +397,7 @@ async def live(question: str | None, interactive: bool = True, configure=None,
         elif e.type in ("detective_skipped", "detective_error", "convergence_report"):
             print(f"detective    {e.type} · " + json.dumps(e.payload, ensure_ascii=False)[:160])
     print(f"last event   {events[-1].type}")
-    print(f"trace: traces/{run_id}")
+    print(f"trace: traces/{run_id}", flush=True)
     print(f"report       {render_report(run_id)}")
     return 0 if events[-1].type == "run_complete" else 1
 
@@ -438,6 +448,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--openings-of", metavar="RUN_ID",
                         help="P12-A_01b: a completed token-ring run's round 1, written up by the "
                              "hub Editor")
+    parser.add_argument("--checked", action="store_true",
+                        help="P12-A_06: the caller ran --check, so this run skips it; with "
+                             "--host-only, --replay-host or --openings-of")
     args = parser.parse_args(argv)
     try:
         args.role_timeouts = parse_role_timeouts(args.role_timeout)
@@ -479,6 +492,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                                          or args.scripted_answers is not None):
         parser.error("--replay-host asks no pause: not with --auto, --host-only or "
                      "--scripted-answers")
+    if args.checked and not (args.host_only or args.replay_host is not None
+                             or args.openings_of is not None):
+        parser.error("--checked goes with --host-only, --replay-host or --openings-of")
     if args.host_only and (args.question is None or args.scripted_answers is None):
         parser.error("--host-only goes with a question and --scripted-answers")
     if not (args.prepare or args.check):
@@ -504,20 +520,23 @@ def main():
     if args.openings_of is not None:
         body = partial(openings_run, source_run_id=args.openings_of)
         sys.exit(asyncio.run(live(None, interactive=False, configure=configure, body=body,
-                                  note=f"openings of {args.openings_of}")))
+                                  note=f"openings of {args.openings_of}", checked=args.checked)))
     if args.solo is not None:
         body = partial(solo_run, source_run_id=args.replay_host, solo=args.solo, arm=args.arm)
         sys.exit(asyncio.run(live(None, interactive=False, configure=configure, body=body,
-                                  note=f"solo ({args.solo}) on {args.replay_host} ({args.arm})")))
+                                  note=f"solo ({args.solo}) on {args.replay_host} ({args.arm})",
+                                  checked=args.checked)))
     if args.replay_host is not None:
         body = partial(replay_run, source_run_id=args.replay_host, arm=args.arm,
                        detail=detail, stance=stance)
         sys.exit(asyncio.run(live(None, interactive=False, configure=configure, body=body,
-                                  note=f"replay of {args.replay_host} ({args.arm})")))
+                                  note=f"replay of {args.replay_host} ({args.arm})",
+                                  checked=args.checked)))
     if args.host_only:
         body = partial(host_only_run, question=args.question, interactive=True)
         sys.exit(asyncio.run(live(args.question, configure=configure, body=body,
-                                  note="host-only run", scripted=args.scripted_answers)))
+                                  note="host-only run", scripted=args.scripted_answers,
+                                  checked=args.checked)))
     sys.exit(asyncio.run(live(args.question, interactive=not args.auto, configure=configure,
                               scripted=args.scripted_answers, arm=args.arm, detail=detail,
                               stance=stance)))

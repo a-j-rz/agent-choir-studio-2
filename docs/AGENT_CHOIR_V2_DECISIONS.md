@@ -4457,9 +4457,16 @@ section has yet been tried live unless it says so.
   536 BCE, from Shuxiang's letter to Zichan, was drafted and not built. The blind check before it put the earliest securely
   dated letters at about 223 BCE (the Shuihudi letters), later than Confucius; it found relay couriers in the *Zuo zhuan*
   from 627 BCE, and letters there from 610 BCE, which it rated less secure. So "letter", "courier" or "messenger" in
-  Confucius or Sun Tzu still reads as a leak. The owner decides.
+  Confucius or Sun Tzu still reads as a leak. It stays out; H6 is counted without those flags for the two (Claude,
+  2026-12-24, under the owner's delegation).
 - **S9 — Answers that name several questions are left alone** (Claude, 2026-12-23). Fixing the prompt would change what is
   measured. The comparison tool counts them both ways.
+- **S10 — The runner can restart** (this commit). Found by reading the committed code: after three failures, or at a
+  tranche's cap, a restart stopped again at once, for good; and a killed run's id and cost were lost. The first proof
+  tested each stop but no restart, and its stand-in made a run's folder only as the run ended, so a run killed part-way
+  left no id or cost to check. The run's id is now printed at its first event, and the stand-in prints what the real
+  child prints, when it prints it. The full check of all 28 figures runs once a tranche, not before every run.
+  A tranche says how it is going once an hour, during a run as well as between runs.
 
 ---
 

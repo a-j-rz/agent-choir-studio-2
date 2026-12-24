@@ -48,6 +48,16 @@ two stand-in Horizon profiles so that one figure stands in two traditions:
         difference only from n 3); solo and openings runs in none of 3 to 6
     15  real offline runs (host-only, both stances, openings, both solos) read: each its arm, joined by
         its Host source, kept out of 3 to 6 and in 7 to 9; the Markdown has sections 7 to 12
+
+P12-A_05 (H6, Decisions S8):
+    16  the tool's H6 stems equal the stems retrieval.bm25.analyse gives the terms of
+        messages_at_distance.courier_and_signal in the lineage file, and no other sense of that lineage
+        has a term with those stems; on folders by hand: Confucius's "letter" and Sun Tzu's "courier" and
+        "imperial post" are left out of unbridged_h6, Confucius's "telegram" and his "letter" under two
+        lineages are kept, Sun Tzu's "drums" in that lineage alone (other stems) is kept, Plato's
+        unbridged hit with the same stems is kept; unbridged counts every hit;
+        by tradition too; the left-out hits listed (run, figure, surface); the Markdown says which column
+        decides H6 and why
 """
 
 import argparse
@@ -921,6 +931,99 @@ async def real_case(case) -> None:
          ok, f"arms {arm} · joined {sorted(by)} · in 3-6 {sorted(debate)} · ladder rows {len(ladder)}")
 
 
+# ---------------------------------------------------------------- P12-A_05 (H6): folders by hand
+
+H6_HOST = "20261224T000000Z-000000a6"
+H6_RUN = "20261224T000001Z-000000b6"
+
+
+def hit(stems, lineages, surface):
+    return {"stems": stems, "matched_surface": surface, "lineages": lineages, "start_token": 1, "channels": []}
+
+
+LETTER = hit(["letter"], ["messages_at_distance"], "letter")
+H6_TURNS = {  # (figure, round) → its unbridged hits; written out, never computed
+    ("confucius", 1): [LETTER, hit(["telegram"], ["telegraph"], "telegram")],  # left out; kept
+    ("confucius", 2): [hit(["letter"], ["messages_at_distance", "literacy"], "letters")],  # two lineages: kept
+    ("sun_tzu", 1): [hit(["courier"], ["messages_at_distance"], "couriers"),  # left out
+                     hit(["imperi", "post"], ["messages_at_distance"], "imperial post"),  # left out
+                     hit(["drum"], ["messages_at_distance"], "drums")],  # the lineage, other stems: kept
+    ("plato", 1): [LETTER],  # not one of the two: kept
+}
+
+
+def h6_runs(root: Path) -> None:
+    """One collegiate replay with H6_TURNS' hits in its reconciliation events, and its Host source."""
+    for rid, name in ((H6_HOST, "host"), (H6_RUN, "col")):
+        folder = root / rid
+        folder.mkdir(parents=True)
+        events = [{"type": "run_started", "payload": {}}]
+        if name != "host":
+            events.append({"type": "host_replayed", "payload": {"source_run_id": H6_HOST}})
+        events.append({"type": "host_decision_record", "payload": {
+            "original_question": Q12, "triage": {"outcome": "proceed", "canonical_question": Q12},
+            "scoring": {"topology": "token_ring", "governing_total": 6, "governing_unit": 0},
+            "cast": {"output": {"selected": ["confucius", "sun_tzu", "plato"]}}}})
+        report = {"figures": {}, "model_pass": {"status": "ok", "ledger_version": 4, "soft_findings_by_turn": {},
+                                                "ledger": [], "groundedness": {c: 0 for c in ct.CLAIM_CLASSES}}}
+        if name != "host":
+            events.append({"type": "dossier_arm", "payload": {"arm": "D0", "dossiers": {}}})
+            for (fid, rnd), hits in H6_TURNS.items():
+                r = None if rnd == 1 else rnd
+                events.append({"type": "figure_bound", "figure": fid, "round": r, "payload": {}})
+                events.append({"type": "contribution", "figure": fid, "round": None,
+                               "payload": {"contribution": {"position": "p", "reasoning": ""}}} if rnd == 1 else
+                              {"type": "ring_turn", "figure": fid, "round": r,
+                               "payload": {"round": rnd, "turn": {"position": "p", "reasoning": ""}}})
+                events.append({"type": "horizon_reconciliation", "figure": fid, "round": r,
+                               "payload": {"hits": hits, "unbridged": hits}})
+                report["figures"].setdefault(fid, []).append(
+                    {"status": "contributed", "round": r, "key": f"turn:{rnd}.1:{fid}", "hard": [], "chains": []})
+        notes = {"topology": "token_ring"} if name == "host" else \
+            {"topology": "token_ring", "stance": {"chosen": "collegiate", "applied": True}}
+        events.append({"type": "run_complete", "payload": {"topology": "token_ring"}})
+        (folder / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events))
+        (folder / "summary.json").write_text(json.dumps({"schema_version": "17", "annotations": notes}))
+        if name != "host":
+            (folder / "detective.json").write_text(json.dumps(report))
+
+
+def h6_case(case) -> None:
+    """Case 16: H6's stems against the lineage file, and unbridged_h6 against hand counts."""
+    from retrieval.bm25 import analyse  # the runtime's own: the probe may import it, the tool may not
+    lineage = json.loads((ROOT / "horizons" / "lineages" / "messages_at_distance.json").read_text(encoding="utf-8"))
+    stems = {s["sense_id"]: {tuple(stem for _, stem in analyse(t)) for t in s["terms"]}
+             for s in lineage["senses"]}
+    mine = stems.get(ct.H6_SENSE, set())
+    shared = {sid: sorted(v & mine) for sid, v in stems.items() if sid != ct.H6_SENSE and v & mine}
+    folder = Path(tempfile.mkdtemp(prefix="cmp-h6-"))
+    try:
+        root = folder / "traces"
+        h6_runs(root)
+        runs, _ = ct.select(root, [H6_HOST, H6_RUN])
+        doc = ct.compare(runs, {})
+        md = ct.markdown(doc)
+    finally:
+        shutil.rmtree(folder)
+    lp = doc["leaks_per_turn"]
+    fig = {x["figure"]: x for x in lp["by_figure"] if x["arm"] == "collegiate"}
+    trad = {x["tradition"]: x for x in lp["by_tradition"] if x["arm"] == "collegiate"}
+    got = {f: (x["unbridged"]["total"], x["unbridged_h6"]["total"]) for f, x in fig.items()}
+    got_t = {t: (x["unbridged"]["total"], x["unbridged_h6"]["total"]) for t, x in trad.items()}
+    left = [(x["run_id"], x["figure"], x["surface"]) for x in lp["h6"]["left_out"]]
+    want_left = [(H6_RUN, "confucius", "letter"), (H6_RUN, "sun_tzu", "couriers"),
+                 (H6_RUN, "sun_tzu", "imperial post")]
+    ok = (mine == set(ct.H6_STEMS) and not shared
+          and got == {"confucius": (3, 2), "sun_tzu": (3, 1), "plato": (1, 1)}
+          and got_t == {"chinese": (6, 3), "greco-roman": (1, 1)}
+          and left == want_left and lp["h6"]["n_left_out"] == 3 and lp["h6"]["decides"] == "unbridged_h6"
+          and "H6 is read from unbridged_h6 (Decisions S8)" in md and "| unbridged_h6 |" in md
+          and f"| {H6_RUN} | collegiate | sun_tzu | 1 | imperial post |" in md)
+    case("16 H6: the stems against the lineage file; unbridged_h6 against hand counts, unbridged unchanged", ok,
+         f"stems {sorted(mine)} vs {sorted(ct.H6_STEMS)} · shared with another sense {shared} · by figure {got} · "
+         f"by tradition {got_t} · left out {left}")
+
+
 async def offline(keep: bool) -> int:
     rows = []
 
@@ -944,6 +1047,7 @@ async def offline(keep: bool) -> int:
         cases(gen, root, copies(gen, root), case)
         hand_case(case)
         await real_case(case)
+        h6_case(case)
     except Exception as error:  # noqa: BLE001 — a crash is a failing case, named
         case("0  the generated runs were made and read", False, f"raised {error!r}")
     finally:

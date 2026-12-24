@@ -31,7 +31,11 @@ Phase 12 (P12-A_01b, S4) adds six more, each its own section too:
 
     7  leaks_per_turn         hard, soft and unbridged (three columns, never added) per turn, by arm and
                               figure and by arm and tradition (the Horizon profile's own list: a figure
-                              in two traditions counts in both, and the table says so)
+                              in two traditions counts in both, and the table says so); beside
+                              unbridged, unbridged_h6, the column H6 is read from (P12-A_05, Decisions
+                              S8): the same count without Confucius's and Sun Tzu's hits on the terms of
+                              messages_at_distance.courier_and_signal, which the tree has no Chinese
+                              cell for; each hit it leaves out is listed (run, figure, surface)
     8  model_ladder           H9: per question and figure, round 1 of the collegiate and of the
                               adversarial run (Luna), solo-terra and solo-astra; and H8's second half:
                               solo-terra beside rounds 2 and 3 of the adversarial run
@@ -271,19 +275,45 @@ def _retrieval(events) -> dict[str, dict]:
     return dict(out)
 
 
+# H6 (P12-A_05; Decisions S8): the tree has no Chinese cell for this sense, so its terms in a turn by
+# Confucius or Sun Tzu read as leaks. A hit is left out of unbridged_h6 when all three hold: the figure
+# is one of these two, its lineages are exactly this one, and its stems are those of one of the sense's
+# terms. The stems are copied here (the tool imports nothing from the runtime); its probe checks them
+# against horizons/lineages/messages_at_distance.json through the runtime's own analyse.
+H6_FIGURES = ("confucius", "sun_tzu")
+H6_LINEAGES = ["messages_at_distance"]
+H6_SENSE = "messages_at_distance.courier_and_signal"
+H6_STEMS = frozenset({("courier",), ("messeng",), ("letter",), ("dispatch",), ("beacon",), ("imperi", "post")})
+H6_WHY = ("H6 is read from unbridged_h6 (Decisions S8): the tree has no Chinese cell for "
+          f"{H6_SENSE}, so letters, couriers and messengers in a turn by Confucius or Sun Tzu would read as "
+          "leaks that are the tree's gap, not the figure's. unbridged keeps every hit.")
+
+
+def h6_left_out(fid: str, hit: dict) -> bool:
+    return (fid in H6_FIGURES and list(hit.get("lineages") or []) == H6_LINEAGES
+            and tuple(hit.get("stems") or ()) in H6_STEMS)
+
+
 def _leakage(events, detective) -> dict:
     """Each turn that spoke: (figure, round) → hard (count and terms), soft, chains (each counted at
-    the turn where it is found), unbridged (the reconciliation event's). None where not assessed."""
+    the turn where it is found), unbridged (the reconciliation event's), unbridged_h6 (the same without
+    the hits h6_left_out names, each listed in h6_left_out). None where not assessed."""
     turns: dict[tuple[str, int], dict] = {}
+    left_out: list[dict] = []
 
     def turn(fid, rnd):
         return turns.setdefault((fid, rnd), {"figure": fid, "round": rnd, "hard": None,
                                              "hard_terms": [], "soft": None, "chains": None,
-                                             "unbridged": None})
+                                             "unbridged": None, "unbridged_h6": None})
     for e in events:
         if e.get("type") == "horizon_reconciliation" and e.get("figure"):
             t = turn(e["figure"], e.get("round") or 1)
-            t["unbridged"] = (t["unbridged"] or 0) + len(e["payload"].get("unbridged") or [])
+            hits = e["payload"].get("unbridged") or []
+            t["unbridged"] = (t["unbridged"] or 0) + len(hits)
+            out = [h for h in hits if h6_left_out(e["figure"], h)]
+            t["unbridged_h6"] = (t["unbridged_h6"] or 0) + len(hits) - len(out)
+            left_out += [{"figure": e["figure"], "round": t["round"], "surface": h.get("matched_surface")}
+                         for h in out]
     if detective:
         mp = detective.get("model_pass") or {}
         soft_by = (mp.get("soft_findings_by_turn") or {}) if mp.get("status") == "ok" else None
@@ -298,6 +328,7 @@ def _leakage(events, detective) -> dict:
                 t["chains"] = sum(1 for c in r.get("chains") or [] if c.get("at") == r.get("key"))
                 t["soft"] = None if soft_by is None else len(soft_by.get(f"{fid}:{rnd}", []))
     return {"turns": [turns[k] for k in sorted(turns, key=lambda k: (k[1], k[0]))],
+            "h6_left_out": left_out,
             "detective": detective is not None,
             "model_pass": (detective or {}).get("model_pass", {}).get("status")
             if detective else None}
@@ -755,12 +786,15 @@ def leaks_per_turn(runs) -> dict:
 
     def rows(groups, key):
         return [{"arm": arm, key: k, "runs": len({r["run_id"] for r, _ in items}), "turns": len(items),
-                 **{f: _cell([t for _, t in items], f) for f in LEAK_FIELDS}}
+                 **{f: _cell([t for _, t in items], f) for f in (*LEAK_FIELDS, "unbridged_h6")}}
                 for (arm, k), items in sorted(groups.items(), key=lambda kv: (_arm_key(kv[0][0]), str(kv[0])))]
     two = sorted({t["figure"] for r in runs for t in r["leakage"]["turns"] if len(traditions(t["figure"])) > 1})
+    left = [{"run_id": r["run_id"], "arm": r["arm"], **x} for r in runs for x in r["leakage"]["h6_left_out"]]
     return {"by_figure": rows(by_figure, "figure"), "by_tradition": rows(by_tradition, "tradition"),
             "in_two_traditions": {f: traditions(f) for f in two},
-            "note": "A figure in two traditions counts in both. Hard, soft and unbridged are never added."}
+            "note": "A figure in two traditions counts in both. Hard, soft and unbridged are never added.",
+            "h6": {"decides": "unbridged_h6", "why": H6_WHY, "figures": list(H6_FIGURES), "sense": H6_SENSE,
+                   "left_out": left, "n_left_out": len(left)}}
 
 
 def _leaks(r: dict, fid: str, rounds: tuple[int, ...]) -> dict | None:
@@ -1100,12 +1134,19 @@ def phase12_markdown(doc: dict) -> list[str]:
            + " (figures in two: " + (", ".join(f"{f} ({' + '.join(t)})" for f, t in
                                       doc["leaks_per_turn"]["in_two_traditions"].items()) or "none") + ").", ""]
     lp = doc["leaks_per_turn"]
-    out += _table(["arm", "figure", "runs", "turns", "hard", "soft", "unbridged"],
-                  [[x["arm"], x["figure"], x["runs"], x["turns"], *(_leak_cell(x[f]) for f in LEAK_FIELDS)]
+    h6 = lp["h6"]
+    out += [h6["why"], ""]
+    cols = (*LEAK_FIELDS, "unbridged_h6")
+    out += _table(["arm", "figure", "runs", "turns", "hard", "soft", "unbridged", "unbridged_h6"],
+                  [[x["arm"], x["figure"], x["runs"], x["turns"], *(_leak_cell(x[f]) for f in cols)]
                    for x in lp["by_figure"]])
-    out += _table(["arm", "tradition", "runs", "turns", "hard", "soft", "unbridged"],
-                  [[x["arm"], x["tradition"], x["runs"], x["turns"], *(_leak_cell(x[f]) for f in LEAK_FIELDS)]
+    out += _table(["arm", "tradition", "runs", "turns", "hard", "soft", "unbridged", "unbridged_h6"],
+                  [[x["arm"], x["tradition"], x["runs"], x["turns"], *(_leak_cell(x[f]) for f in cols)]
                    for x in lp["by_tradition"]])
+    out += [f"Left out of unbridged_h6: {h6['n_left_out']} hit(s)" + (":" if h6["left_out"] else "."), ""]
+    if h6["left_out"]:
+        out += _table(["run", "arm", "figure", "round", "surface"],
+                      [[x["run_id"], x["arm"], x["figure"], x["round"], x["surface"]] for x in h6["left_out"]])
     out += ["## 8. The model ladder (H9) and solo-terra beside the debate (H8)", "",
             "Each cell: per run, hard/soft/unbridged for that figure's turns (— where not assessed).", ""]
     out += _table(["question", "figure", "collegiate r1", "adversarial r1", "solo-terra", "solo-astra",
