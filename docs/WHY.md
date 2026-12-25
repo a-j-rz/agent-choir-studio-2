@@ -53,7 +53,9 @@ Then the second is used to watch the first, and everything is written down.
 
 **That its answers are better than one good model's.** That isn't the claim, and it hasn't been tested. The claim is narrower: an answer reached by deliberation, whose premises you can trace to passages someone actually opened.
 
-**That the figures change their minds.** Asked to contest, they question and challenge each other; left to the default, they rarely do. They refine their positions, sometimes because of another figure's argument. In every debate the comparison tool has read, more than a hundred, none has changed its position.
+**That debate makes an answer better grounded.** In [the hundred questions](THE_HUNDRED.md) it didn't: the whole debate was better grounded than its opening answers in 9 cases of 25, and worse in 14.
+
+**That the figures change their minds.** Asked to contest, they question and challenge each other; left to the default, they rarely do. They refine their positions, sometimes because of another figure's argument. In the 130 debates of [the hundred questions](THE_HUNDRED.md), there was one in which figures, two of them, said their position had changed.
 
 **That what holds for these figures holds for your documents.** Dead authors were chosen because their leaks are easy to spot. A policy library doesn't come with a date after which it can't know anything.
 

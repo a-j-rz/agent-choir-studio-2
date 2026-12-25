@@ -36,10 +36,10 @@ flowchart TD
     P6 --> P7["7 · Researcher + fact freezing<br/>+ the one intervention"]:::done
     P7 --> P8["8 · Failure hardening"]:::done
     P8 --> P9["9 · Scale toward 24<br/>cast-steering checkpoint"]:::donecheck
-    P9 --> P10["10 · The deliberation view"]:::next
-    P10 --> P11["11 · Regression set +<br/>external trace comparison"]
-    P11 --> P12["12 · Behaviour study<br/>a hundred questions"]
-    P12 --> P13["13 · Handoff to V3"]
+    P9 --> P10["10 · The deliberation view"]:::done
+    P10 --> P11["11 · Regression set +<br/>external trace comparison"]:::done
+    P11 --> P12["12 · Behaviour study<br/>a hundred questions"]:::done
+    P12 --> P13["13 · Handoff to V3"]:::next
 
     subgraph Machine["Prove the machine — on four figures"]
         P1
@@ -1211,7 +1211,9 @@ twelve-question set ran live on 2026-12-20, each question's Host decision once, 
 collegiate and adversarial (R9); the comparison utility is `scripts/compare_traces.py` (R11). No
 one-model baseline (owner, R5).
 
-**Phase 12 — Behaviour study: a hundred questions** (owner, 2026-12-02). *A plan, not a result.*
+**Phase 12 — Behaviour study: a hundred questions** (owner, 2026-12-02). ✅ **Done 2026-12-25** (Decisions S1 to S14).
+*Result:* 362 runs in 13 tranches on the laptop, $30.27 estimated from the traces, 355 of 366 items usable. Two of nine
+sealed hypotheses held, four were refuted, three undecided (S11). *The plan follows as written.*
 Phase 11's regression set shows whether the machine breaks; this phase measures how it behaves.
 It runs on the apparatus as tagged at the end of Phase 11, after Phase 11's comparison utility
 exists, and its results feed the handoff's findings pack. The runs are stateless, so each is an

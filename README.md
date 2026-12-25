@@ -39,6 +39,7 @@ When a figure meets something modern, it can ask the **Oracle** for a neutral ex
 
 Small numbers, one builder, one family of models. Each of these is something the records show, not a law.
 
+- **Most of what we expected was wrong.** In [a study of a hundred questions](docs/THE_HUNDRED.md), two of nine sealed expectations held, four failed and three couldn't be settled. Debate didn't make answers better grounded, and neither did asking the figures to argue.
 - **A model can be held close to its evidence, but not all the way.** In recent chats, about four in five of the scored sentences in the answers stood up: a figure said it, and a passage or fact it cited backed it. Many of the rest gave a point to more of the figures than had made it.
 - **The detector needs watching too.** When we counted in mid-December, a quarter of the serious findings the word check had raised were one mistake of ours: Confucius using "value" as an ordinary verb.
 - **It catches planted leaks, and that proves less than it sounds.** We hid twenty and it found them all. But we wrote the plants, so that's its best case. A clean report is never proof of a clean debate, and every report says so.
@@ -118,9 +119,8 @@ uvicorn app:app
 
 | | |
 |---|---|
-| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, the page you ask from, and a fixed set of twelve questions with a tool for comparing finished runs |
-| **Next** | A study over a hundred questions: who leaks, when, and how much |
-| **Then** | Closing this version down, and handing on what it found |
+| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, the page you ask from, a fixed set of twelve questions, and a study over a hundred |
+| **Next** | Closing this version down, and handing on what it found |
 
 How each phase went, and what it taught, is in the [history](docs/HISTORY.md).
 
@@ -132,6 +132,7 @@ How each phase went, and what it taught, is in the [history](docs/HISTORY.md).
 | A question followed from start to finish | [How it works](docs/HOW_IT_WORKS.md) |
 | Who the figures are, and what's wrong with the line-up | [The figures](docs/THE_FIGURES.md) |
 | How leaks are found, and what's missed | [Finding leaks](docs/FINDING_LEAKS.md) |
+| What a hundred questions showed | [The hundred](docs/THE_HUNDRED.md) |
 | What every run writes down | [What a run records](docs/RUN_RECORD.md) |
 | How to add someone | [How to add a figure](docs/ADD_A_FIGURE.md) |
 | The decisions in force | [What stands](docs/WHAT_STANDS.md) |

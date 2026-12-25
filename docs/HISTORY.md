@@ -20,9 +20,11 @@ Version one kept one question fixed and changed how the agents worked together. 
 | **7** | 3 Dec | The Researcher | Given facts, figures declined less often, in three pairs too small to measure by. Asked to cite the ones they used, they cited all of them, every time. They followed the instruction without meaning it |
 | **8** | 4 Dec | Breaking it on purpose | Twenty-eight ways to fail, each with the right outcome agreed beforehand |
 | **9** | 15 Dec | From four figures to twenty-four | The dossiers, written and checked for every figure, made no measurable difference |
-| **10** | under way | A page you can ask from, and watch | See below |
+| **10** | 17 Dec | A page you can ask from, and watch | See below |
+| **11** | 21 Dec | Twelve fixed questions, and a tool that compares finished runs | Asked to contest, figures question and challenge far more. Left alone, they're polite |
+| **12** | 25 Dec | A hundred questions, with nine expectations sealed first | Four of the nine were wrong. The checks found few leaks, and a blind reader found some they'd missed. [The study](THE_HUNDRED.md) |
 
-## Phase 10, so far
+## Phase 10
 
 Until now everything had been tested by running it. This was the first time someone used it as a reader would, question after question in a browser, and that found things no test had looked for.
 
@@ -40,4 +42,5 @@ Until now everything had been tested by running it. This was the first time some
 - **A check you've never seen fail hasn't been tested.** So each one is broken on purpose, to see that it notices.
 - **Nobody can see the ambiguity in their own question.** That's why other people read the results blind.
 - **A check that's narrower than the rule it enforces looks fine** until somebody reads the results.
+- **What you can count depends on what your counter can see.** A low number is a fact about the check as well as the thing checked.
 - **When a rule meets a case it didn't expect, write the gap down and take the cautious side.** Don't bend the rule after seeing the answer.

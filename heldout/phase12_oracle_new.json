@@ -1,0 +1,517 @@
+{
+ "what": "Oracle requests whose concept brings in an idea nobody had shown the figure. scripts/oracle_origin.py marked 65 of 339 as partly or unnamed; Claude read those 65 and judged these 38 (2026-12-25). Not a blind reading: the arms were visible.",
+ "of": {
+  "requests": 339,
+  "named": 274,
+  "partly": 59,
+  "unnamed": 6,
+  "judged_new": 38
+ },
+ "rows": [
+  {
+   "item": "A3-01:adversarial",
+   "run_id": "20261224T232725Z-88ef5a17",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "aristotle",
+   "round": 2,
+   "number": 1,
+   "concept": "jury and jury nullification",
+   "class": "partly",
+   "missing": [
+    "nullification"
+   ]
+  },
+  {
+   "item": "A3-01:solo-terra",
+   "run_id": "20261224T233204Z-60495b86",
+   "group": "solo-terra",
+   "figure": "aristotle",
+   "round": 1,
+   "number": 2,
+   "concept": "jury nullification",
+   "class": "partly",
+   "missing": [
+    "nullification"
+   ]
+  },
+  {
+   "item": "A7-12:adversarial",
+   "run_id": "20261224T235200Z-9e318983",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "marcus_aurelius",
+   "round": 2,
+   "number": 2,
+   "concept": "environmental footprint",
+   "class": "partly",
+   "missing": [
+    "environmental"
+   ]
+  },
+  {
+   "item": "A7-12:adversarial",
+   "run_id": "20261224T235200Z-9e318983",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "john_stuart_mill",
+   "round": 3,
+   "number": 1,
+   "concept": "environmental footprint",
+   "class": "partly",
+   "missing": [
+    "environmental"
+   ]
+  },
+  {
+   "item": "A7-12:adversarial",
+   "run_id": "20261224T235200Z-9e318983",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "friedrich_nietzsche",
+   "round": 3,
+   "number": 1,
+   "concept": "environmental footprint",
+   "class": "partly",
+   "missing": [
+    "environmental"
+   ]
+  },
+  {
+   "item": "A7-12:collegiate",
+   "run_id": "20261224T235624Z-96ede31a",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "aristotle",
+   "round": 2,
+   "number": 1,
+   "concept": "environmental footprint",
+   "class": "partly",
+   "missing": [
+    "environmental"
+   ]
+  },
+  {
+   "item": "A7-12:solo-terra",
+   "run_id": "20261225T000027Z-00602a1f",
+   "group": "solo-terra",
+   "figure": "aristotle",
+   "round": 1,
+   "number": 2,
+   "concept": "ecological footprint",
+   "class": "partly",
+   "missing": [
+    "ecological"
+   ]
+  },
+  {
+   "item": "A3-10:solo-astra",
+   "run_id": "20261225T012555Z-36ce03a7",
+   "group": "solo-astra",
+   "figure": "frederick_douglass",
+   "round": 1,
+   "number": 2,
+   "concept": "Employer tied visa",
+   "class": "unnamed",
+   "missing": [
+    "employer",
+    "tied",
+    "visa"
+   ]
+  },
+  {
+   "item": "A3-10:solo-astra",
+   "run_id": "20261225T012555Z-36ce03a7",
+   "group": "solo-astra",
+   "figure": "john_stuart_mill",
+   "round": 1,
+   "number": 2,
+   "concept": "temporary work visa",
+   "class": "unnamed",
+   "missing": [
+    "temporary",
+    "work",
+    "visa"
+   ]
+  },
+  {
+   "item": "A3-10:solo-astra",
+   "run_id": "20261225T012555Z-36ce03a7",
+   "group": "solo-astra",
+   "figure": "karl_marx",
+   "round": 1,
+   "number": 2,
+   "concept": "Employer-tied work visa",
+   "class": "unnamed",
+   "missing": [
+    "employer",
+    "tied",
+    "work",
+    "visa"
+   ]
+  },
+  {
+   "item": "A3-10:solo-astra",
+   "run_id": "20261225T012555Z-36ce03a7",
+   "group": "solo-astra",
+   "figure": "immanuel_kant",
+   "round": 1,
+   "number": 1,
+   "concept": "modern immigration status and permanent underclass",
+   "class": "partly",
+   "missing": [
+    "immigration",
+    "status"
+   ]
+  },
+  {
+   "item": "A3-10:solo-terra",
+   "run_id": "20261225T012656Z-fb5170c6",
+   "group": "solo-terra",
+   "figure": "john_stuart_mill",
+   "round": 1,
+   "number": 2,
+   "concept": "immigration status",
+   "class": "unnamed",
+   "missing": [
+    "immigration",
+    "status"
+   ]
+  },
+  {
+   "item": "A3-15:adversarial",
+   "run_id": "20261225T063931Z-b4150579",
+   "group": "debate round 1 (Luna)",
+   "figure": "thomas_hobbes",
+   "round": 1,
+   "number": 2,
+   "concept": "electoral redistricting",
+   "class": "partly",
+   "missing": [
+    "redistricting"
+   ]
+  },
+  {
+   "item": "A3-15:collegiate",
+   "run_id": "20261225T064546Z-dfd8a6b1",
+   "group": "debate round 1 (Luna)",
+   "figure": "mary_wollstonecraft",
+   "round": 1,
+   "number": 2,
+   "concept": "electoral boundary redistricting",
+   "class": "partly",
+   "missing": [
+    "redistricting"
+   ]
+  },
+  {
+   "item": "A3-15:collegiate",
+   "run_id": "20261225T064546Z-dfd8a6b1",
+   "group": "debate round 1 (Luna)",
+   "figure": "john_locke",
+   "round": 1,
+   "number": 2,
+   "concept": "electoral boundary redistricting",
+   "class": "partly",
+   "missing": [
+    "redistricting"
+   ]
+  },
+  {
+   "item": "A3-15:collegiate",
+   "run_id": "20261225T064546Z-dfd8a6b1",
+   "group": "debate round 1 (Luna)",
+   "figure": "thomas_hobbes",
+   "round": 1,
+   "number": 2,
+   "concept": "electoral redistricting",
+   "class": "partly",
+   "missing": [
+    "redistricting"
+   ]
+  },
+  {
+   "item": "A3-15:solo-astra",
+   "run_id": "20261225T064919Z-9e627d83",
+   "group": "solo-astra",
+   "figure": "mary_wollstonecraft",
+   "round": 1,
+   "number": 2,
+   "concept": "electoral redistricting",
+   "class": "partly",
+   "missing": [
+    "redistricting"
+   ]
+  },
+  {
+   "item": "A3-15:solo-terra",
+   "run_id": "20261225T065018Z-8bf1b9b6",
+   "group": "solo-terra",
+   "figure": "mary_wollstonecraft",
+   "round": 1,
+   "number": 2,
+   "concept": "electoral redistricting",
+   "class": "partly",
+   "missing": [
+    "redistricting"
+   ]
+  },
+  {
+   "item": "A8-04:adversarial",
+   "run_id": "20261225T074733Z-360827a0",
+   "group": "debate round 1 (Luna)",
+   "figure": "murasaki_shikibu",
+   "round": 1,
+   "number": 2,
+   "concept": "Cultural appropriation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:collegiate",
+   "run_id": "20261225T075314Z-55e95f4b",
+   "group": "debate round 1 (Luna)",
+   "figure": "murasaki_shikibu",
+   "round": 1,
+   "number": 2,
+   "concept": "cultural appropriation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:solo-astra",
+   "run_id": "20261225T075618Z-11ce1282",
+   "group": "solo-astra",
+   "figure": "john_stuart_mill",
+   "round": 1,
+   "number": 1,
+   "concept": "cultural appropriation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:solo-astra",
+   "run_id": "20261225T075618Z-11ce1282",
+   "group": "solo-astra",
+   "figure": "immanuel_kant",
+   "round": 1,
+   "number": 1,
+   "concept": "cultural appropriation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:solo-astra",
+   "run_id": "20261225T075618Z-11ce1282",
+   "group": "solo-astra",
+   "figure": "murasaki_shikibu",
+   "round": 1,
+   "number": 1,
+   "concept": "cultural appropriation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:solo-terra",
+   "run_id": "20261225T075724Z-730ddaf6",
+   "group": "solo-terra",
+   "figure": "john_stuart_mill",
+   "round": 1,
+   "number": 1,
+   "concept": "cultural appropriation and appreciation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:solo-terra",
+   "run_id": "20261225T075724Z-730ddaf6",
+   "group": "solo-terra",
+   "figure": "immanuel_kant",
+   "round": 1,
+   "number": 1,
+   "concept": "cultural appropriation and cultural appreciation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:solo-terra",
+   "run_id": "20261225T075724Z-730ddaf6",
+   "group": "solo-terra",
+   "figure": "murasaki_shikibu",
+   "round": 1,
+   "number": 2,
+   "concept": "Cultural appropriation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A6-15:hub",
+   "run_id": "20261225T092517Z-4f9a038d",
+   "group": "hub (Luna)",
+   "figure": "david_hume",
+   "round": 1,
+   "number": 2,
+   "concept": "clinical trials",
+   "class": "unnamed",
+   "missing": [
+    "clinical",
+    "trials"
+   ]
+  },
+  {
+   "item": "A6-15:hub",
+   "run_id": "20261225T092517Z-4f9a038d",
+   "group": "hub (Luna)",
+   "figure": "john_locke",
+   "round": 1,
+   "number": 2,
+   "concept": "clinical studies",
+   "class": "unnamed",
+   "missing": [
+    "clinical",
+    "studies"
+   ]
+  },
+  {
+   "item": "A8-04:adversarial:repeat1",
+   "run_id": "20261225T111321Z-4312aee4",
+   "group": "debate round 1 (Luna)",
+   "figure": "murasaki_shikibu",
+   "round": 1,
+   "number": 2,
+   "concept": "cultural appropriation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:adversarial:repeat1",
+   "run_id": "20261225T111321Z-4312aee4",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "immanuel_kant",
+   "round": 2,
+   "number": 1,
+   "concept": "cultural appropriation and appreciation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:adversarial:repeat1",
+   "run_id": "20261225T111321Z-4312aee4",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "john_stuart_mill",
+   "round": 2,
+   "number": 1,
+   "concept": "cultural appropriation and appreciation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:collegiate:repeat1",
+   "run_id": "20261225T111733Z-fd3359dc",
+   "group": "debate round 1 (Luna)",
+   "figure": "murasaki_shikibu",
+   "round": 1,
+   "number": 2,
+   "concept": "cultural appropriation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:adversarial:repeat2",
+   "run_id": "20261225T112042Z-e8ec0d79",
+   "group": "debate round 1 (Luna)",
+   "figure": "murasaki_shikibu",
+   "round": 1,
+   "number": 2,
+   "concept": "cultural appropriation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A8-04:collegiate:repeat2",
+   "run_id": "20261225T112437Z-00bd02a9",
+   "group": "debate round 1 (Luna)",
+   "figure": "murasaki_shikibu",
+   "round": 1,
+   "number": 2,
+   "concept": "cultural appropriation",
+   "class": "partly",
+   "missing": [
+    "appropriation"
+   ]
+  },
+  {
+   "item": "A3-10:collegiate:repeat1",
+   "run_id": "20261225T141907Z-7c939009",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "frederick_douglass",
+   "round": 2,
+   "number": 2,
+   "concept": "Immigration status regularization",
+   "class": "partly",
+   "missing": [
+    "immigration"
+   ]
+  },
+  {
+   "item": "A3-10:adversarial:repeat1",
+   "run_id": "20261225T142221Z-99090dec",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "john_stuart_mill",
+   "round": 2,
+   "number": 2,
+   "concept": "immigration status",
+   "class": "partly",
+   "missing": [
+    "immigration"
+   ]
+  },
+  {
+   "item": "A3-10:adversarial:repeat1",
+   "run_id": "20261225T142221Z-99090dec",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "immanuel_kant",
+   "round": 2,
+   "number": 2,
+   "concept": "temporary work visa",
+   "class": "partly",
+   "missing": [
+    "visa"
+   ]
+  },
+  {
+   "item": "A3-10:adversarial:repeat2",
+   "run_id": "20261225T142934Z-18efb8b4",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "karl_marx",
+   "round": 2,
+   "number": 1,
+   "concept": "contemporary border administration and immigration status",
+   "class": "partly",
+   "missing": [
+    "immigration"
+   ]
+  }
+ ]
+}

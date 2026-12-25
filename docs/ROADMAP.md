@@ -6,12 +6,14 @@
 
 **Done: a fixed set of questions.** Twelve, run once each in December 2026, with a tool for comparing finished runs that sits outside and never feeds anything back. Every debate in the set was run twice from the same Host decision, once collegiate and once adversarial. What it showed is in the [Decisions](AGENT_CHOIR_V2_DECISIONS.md) (R9).
 
-**1. A hundred questions.** The fixed set shows whether it breaks. This shows how it behaves: who leaks, on what, how often, and how much is just chance. The questions are sealed beforehand, and at least one author won't have seen how it's built.
+**Done: a hundred questions.** 362 runs in December 2026, with nine expectations sealed beforehand. Two held, four were wrong and three couldn't be settled. [What it showed](THE_HUNDRED.md).
 
-**2. Closing it down.** Freeze this version, write up what it found, and hand the lessons to whatever comes next.
+**1. Closing it down.** Freeze this version, write up what it found, and hand the lessons to whatever comes next.
 
 ## Ideas, not plans
 
+- **The same figures with the engineering switched off.** No books, no horizon, no Oracle: just the model asked to be Marx. Without it, nobody can say how much of the good behaviour the engineering bought.
+- **Checking where an Oracle request came from.** Code could compare each one with the question, the facts and the pages opened, and mark the ones nobody had mentioned.
 - **Voices given a side to argue.** The adversarial debate asks figures to contest what their own books give them grounds to contest; nobody is handed a position. A separate experiment could give voices a side and see what that does to the truth.
 - **A chair.** One of the four runs the debate: names the open disputes, puts the questions. The thing to measure would be whether the outcome drifts toward the chair.
 - **One good model, asked the same question.** Not the claim here (see [Why](WHY.md)), but a comparison someone could run.
@@ -20,7 +22,7 @@
 
 ## Later, once this version is done
 
-- **A document as the subject.** Give the panel a document of your own, and measure whether anyone knows more about the topic than the document told them. Planned for after the hundred questions.
+- **A document as the subject.** Give the panel a document of your own, and measure whether anyone knows more about the topic than the document told them. Planned for this version's end.
 
 ## Left out on purpose
 

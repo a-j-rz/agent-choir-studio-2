@@ -4432,7 +4432,7 @@ section has yet been tried live unless it says so.
 
 ## S. The hundred questions (Phase 12)
 
-*Design and offline build only. Nothing in this section has run live.*
+*S1 to S10 are the design and the build, written before the study ran. S11 on are what it showed.*
 
 - **S1 — A fair test, on the laptop.** **DECIDED 2026-12-23 (owner).** Two arms differ in one thing. The study runs on
   the owner's laptop in ten tranches of ten questions, then three of repeats, not on a Mac Mini; the Mac-to-Mac rebuild
@@ -4467,6 +4467,34 @@ section has yet been tried live unless it says so.
   left no id or cost to check. The run's id is now printed at its first event, and the stand-in prints what the real
   child prints, when it prints it. The full check of all 28 figures runs once a tranche, not before every run.
   A tranche says how it is going once an hour, during a run as well as between runs.
+- **S11 — The nine, scored.** **RESOLVED 2026-12-25** (this commit). Sealed in `7748c08` before the draw (`287ef23`) and the
+  freeze (`1f32122`). 362 runs, $30.27 estimated from the traces, 12.4 hours of run time; 355 of 366 items usable. Three were
+  lost to the provider's project spend limit, reached during tranche 2, which nobody had checked against the study's cap and the
+  preflight does not see; four to invalid model output (three Editors, one Host cast); four were skipped as a result. None was
+  re-run. `scripts/phase12_score.py` was built and proven before it read a study run (its probe: 57 cases, 14 mutations); Claude recomputed all
+  nine from the per-run records with separate code, and all agree. *Held:* H2 (0 of 50 debates with a change of position; one of the 80 repeats had two), H6 (3
+  word leaks in 99 turns against 10 in 497, so thin). *Refuted:* H1 (12 of 24 pairs), H3 (questions 24 of 24, challenges 7 of
+  24), H4 (23 of 75), H8 (grounding better in 9 of 25). *Undecided:* H5 (hard in 9 of 50; 7 leaks of meaning in all), H7 (2
+  collegiate answers), H9 (words 4 in 100 against 10 in 192; meaning 2 against 2). The full table is `heldout/phase12_scores.md`.
+  *Noise:* over 19 questions, Groundedness moves by a median of 0.246 between three identical runs; the stance's effect on it is
+  0.019. *Seen, not predicted:* word leaks fall by round over all 130 debates, 23 in 520 turns, 10 in 520, 1 in 504 (round 1 is on Luna, the
+  rest on Terra; Terra alone leaked in 3 of 104). The Host ended all 16 controls of kinds B1 to B4 before a panel. No seat moves (H1).
+- **S12 — The blind reading beside H9** (Claude, 2026-12-25; decides nothing). Forty round-1 or solo turns, 20 Astra and 20 Luna of the same 20
+  cells, read unlabelled by a model in a fresh chat (`heldout/phase12_blind_reading.md`). It flagged 10 Astra turns and 4 Luna; "supplied by
+  nothing shown" in 8 and 0. Checked against each turn's facts and Oracle answers (not the text of its passages), after unblinding and so not blind: 7 and 1.
+  The Detective's one finding in the forty was on another matter. *So:* counts of meaning are a floor, not a rate; and Astra may leak
+  more ideas, not fewer. *Limits:* one reader, forty turns, several flags arguable; Astra wrote about twice as many words.
+- **S13 — The Oracle can launder outside knowledge.** **OPEN** (found 2026-12-25). `ask_oracle` takes `where_encountered` as free text and
+  nothing checks it. A figure can ask about a thing nobody had shown it; once bridged, every later use counts as supplied, to
+  the reconciliation and the Detective alike. `scripts/oracle_origin.py` compares each request's words with everything the figure had been shown: of 339 requests,
+  274 named, 59 partly, 6 not at all. Claude read those 65, not blind, and judged 38 to bring in something new
+  (`heldout/phase12_oracle_new.json`), all on six questions. Most give the question's idea its modern name (cultural appropriation, jury
+  nullification); a few add to it (an employer-tied visa, clinical trials). In the first runs: Astra alone 8 of 100 turns, Terra alone 7 of 104, Luna's
+  round 1 6 of 200. *Recommended, not decided:* record the origin in the trace and show it, not refuse the request; the asking is
+  often sensible, and the fault is that the record doesn't say whose idea it was.
+- **S14 — Two faults in the instrument, found by the study.** **OPEN.** (1) The key redactor (`core/redact.py`) takes the `sk-` in some of
+  Darwin's passage ids for an API key and masks them in the trace. By the code, the Detective's input would fail if he opened
+  one; no study run did. (2) Hard findings and word leaks were equal in all 2,056 turns read: in this study they are one measure under two names.
 
 ---
 

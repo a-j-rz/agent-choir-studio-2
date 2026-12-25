@@ -87,7 +87,7 @@ sequenceDiagram
 - **The figure sees no scores.** It has to choose what to read by reading.
 - **It can only reach its own shelf.** Each figure has a separate index, so there's no filter to get wrong.
 
-If it meets something modern it can ask the **Oracle**, up to three times a turn. The Oracle explains what the thing is, in terms someone of that era could follow, and gives no opinion. It's told the era and never the name. Code strips out the figures' names, and refuses anything that's a question or longer than six words.
+If it meets something modern it can ask the **Oracle**, up to three times a turn. The Oracle explains what the thing is, in terms someone of that era could follow, and gives no opinion. It's told the era and never the name. Code strips out the figures' names, and refuses anything that's a question or longer than six words. Nothing yet checks where the figure met the idea, which is [a known gap](FINDING_LEAKS.md).
 
 If its books don't settle the matter, a figure can say so. That counts as an answer.
 
