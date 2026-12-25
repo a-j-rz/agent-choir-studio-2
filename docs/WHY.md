@@ -55,6 +55,8 @@ Then the second is used to watch the first, and everything is written down.
 
 **That debate makes an answer better grounded.** In [the hundred questions](THE_HUNDRED.md) it didn't: the whole debate was better grounded than its opening answers in 9 cases of 25, and worse in 14.
 
+**That all of this machinery prevents leaks better than books and a polite request.** [Tested without it](THE_HUNDRED.md#and-without-the-machinery), the cheapest model brought in more later ideas, by a thin margin. Given only its books, it did as well as with everything. What the full version has that the others don't is a record of what each figure was told.
+
 **That the figures change their minds.** Asked to contest, they question and challenge each other; left to the default, they rarely do. They refine their positions, sometimes because of another figure's argument. In the 130 debates of [the hundred questions](THE_HUNDRED.md), there was one in which figures, two of them, said their position had changed.
 
 **That what holds for these figures holds for your documents.** Dead authors were chosen because their leaks are easy to spot. A policy library doesn't come with a date after which it can't know anything.

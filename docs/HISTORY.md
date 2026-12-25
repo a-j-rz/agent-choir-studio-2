@@ -22,7 +22,7 @@ Version one kept one question fixed and changed how the agents worked together. 
 | **9** | 15 Dec | From four figures to twenty-four | The dossiers, written and checked for every figure, made no measurable difference |
 | **10** | 17 Dec | A page you can ask from, and watch | See below |
 | **11** | 21 Dec | Twelve fixed questions, and a tool that compares finished runs | Asked to contest, figures question and challenge far more. Left alone, they're polite |
-| **12** | 25 Dec | A hundred questions, with nine expectations sealed first | Four of the nine were wrong. The checks found few leaks, and a blind reader found some they'd missed. [The study](THE_HUNDRED.md) |
+| **12** | 25 Dec | A hundred questions, with nine expectations sealed first | Four of the nine were wrong. The checks found few leaks, and a blind reader found some they'd missed. Run again with the machinery off, books alone did as well as everything, in a small test. [The study](THE_HUNDRED.md) |
 
 ## Phase 10
 

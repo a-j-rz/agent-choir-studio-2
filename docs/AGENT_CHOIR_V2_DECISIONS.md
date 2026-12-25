@@ -4495,6 +4495,20 @@ section has yet been tried live unless it says so.
 - **S14 — Two faults in the instrument, found by the study.** **OPEN.** (1) The key redactor (`core/redact.py`) takes the `sk-` in some of
   Darwin's passage ids for an API key and masks them in the trace. By the code, the Detective's input would fail if he opened
   one; no study run did. (2) Hard findings and word leaks were equal in all 2,056 turns read: in this study they are one measure under two names.
+- **S15 — The control: the engineering switched off.** **RESOLVED 2026-12-25** (owner's go; this commit). The study's 26 debate questions, the
+  Host's same four figures, each alone, one run each, on Luna and on Terra: *bare* (a name and the question), *books* (the search tools and a polite
+  request) and *full* (already run: Luna's round 1, and solo Terra). 416 new turns, none failed, $0.97. Four expectations sealed first
+  (`heldout/control_hypotheses.md`, `de20c62f…`), by Claude, who had seen the study's results. Every later word counts, whoever supplied it,
+  unless it is in the question; else full would win by definition. *C1 refuted:* on Luna bare is 1.15 times full on later words (6 in 104 turns against 10
+  in 200), not twice. *C2 undecided:* 3 and 4 on Terra, under the ten needed. *C3 holds, at its line exactly:* a blind reader flagged 8 of 20
+  bare turns, 3 of books and 3 of full, and at least 5 more was the mark. All five deciding cells go the same way, but three of the five rest on
+  low-confidence flags. *C4 undecided,* since it depended on C1. *Beside them:* the three "app"s on Luna and all four words on Terra came from a fact
+  pack; without the two questions that had one, bare is 1.63 times full on Luna, and Terra's is 3 against 0. Of full's three flagged turns, one
+  repeats supplied facts, one an Oracle explanation, and one ("enabling") nothing on record; read after unblinding. The word verdicts were
+  recomputed by Claude from the per-turn records and agree. *So:* no evidence that the Horizon, the Oracle and the rules prevent more than books
+  and a request do, and too little to say they don't; what full adds that was seen here is the record of what was supplied. *Limits:* the whole package,
+  not its parts; one run of each; one reader; twenty cells. No seat or prompt moves on it. *Gotcha:* its two files in `prompts/` add to the set `phase12.sh run` holds
+  frozen, so by the build's report that runner now refuses; the study is over. *Not the one-model baseline (R5):* the figures are the same.
 
 ---
 

@@ -34,8 +34,24 @@ It cost about $30. Of 366 planned runs, 355 could be used.
 
 **The Host is a good doorkeeper.** Sixteen control questions had a plain answer, had no possible answer, left something out, or needed looking up. It kept all sixteen away from the panel.
 
+## And without the machinery?
+
+A follow-up the same day asked what all this is worth. The 26 debate questions went to the same figures again, each answering alone, in three ways: told only who they were; given their books and politely asked to use them; and the full version, with its time limit, its Oracle and its rules, which had already run. Four more expectations were sealed first.
+
+| Cheapest model, answering alone | Only a name | Name and books | Everything |
+|---|---|---|---|
+| Later words, per 100 answers | 5.8 | 1.9 | 5.0 |
+| Answers of 20 in which a blind reader found a later idea | 8 | 3 | 3 |
+
+- **On words, the machinery did little.** We expected it to halve them. It didn't, even leaving out the two questions that came with modern facts. And there was little to cut: told only "You are Karl Marx", the model rarely used a later word.
+- **On ideas it helped, by the smallest margin we'd agreed to accept.** One flag fewer among the name-only answers would have reversed the verdict, and three of the five answers that made the difference were flagged with low confidence.
+- **Books and a polite request did as well as everything together.** On this evidence we can't say the time limit, the Oracle and the rules prevent anything more. The counts are too small to say they don't.
+- **What the full version adds is a trail.** Two of its three flagged answers can be followed back to a fact or an explanation it had been given. With books alone, there was no modern fact or explanation on record to follow back to.
+
+The other two expectations couldn't be settled. The numbers are in [the control's scores](../heldout/control_scores.md) and [its blind reading](../heldout/control_blind_reading.md).
+
 ## What it doesn't show
 
-- **How much the engineering bought.** Nothing here ran the same figures without their books and their limits. That's the next comparison worth making.
+- **Which part of the machinery does the work.** The follow-up tested the whole, once, with one blind reader.
 - **Whether debate gives better answers.** Grounding was measured. Usefulness wasn't.
 - **Whether it holds elsewhere.** One author wrote all the questions, and one family of models answered them.

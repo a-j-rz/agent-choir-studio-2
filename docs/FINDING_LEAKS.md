@@ -58,6 +58,7 @@ So now it's shown them. We tested that with two planted lines that a figure's in
 - **Planted leaks:** we hid twelve in finished debates, and later eight more. It found all twenty, read once. The version before it missed one of the eight. We wrote the plants ourselves, so this is the best it could be expected to do, not how often it catches real ones.
 - **Serious findings:** when we counted in mid-December, a quarter were our mistake: Confucius used "value" as an ordinary verb, and the word list took it for an economic term.
 - **In the hundred questions:** 13 later words that nobody had supplied, in 596 debate turns, and 7 possible leaks of ideas. Another reader, given forty answers blind, found ideas the Detective hadn't reported. [What the study showed](THE_HUNDRED.md).
+- **With the machinery switched off:** the word check found little either way. A blind reader flagged 8 answers of 20 with only a name, 3 with books and 3 with everything. [The comparison](THE_HUNDRED.md#and-without-the-machinery).
 - **Grounded claims:** about four in five, in recent chats. Many of the rest give a point to more of the figures than made it.
 
 ## What gets past, and what's wrongly caught

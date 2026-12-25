@@ -8,11 +8,13 @@
 
 **Done: a hundred questions.** 362 runs in December 2026, with nine expectations sealed beforehand. Two held, four were wrong and three couldn't be settled. [What it showed](THE_HUNDRED.md).
 
+**Done: the same figures with the engineering switched off.** 416 more answers, with nothing but a name, or a name and the books. [What it showed](THE_HUNDRED.md#and-without-the-machinery).
+
 **1. Closing it down.** Freeze this version, write up what it found, and hand the lessons to whatever comes next.
 
 ## Ideas, not plans
 
-- **The same figures with the engineering switched off.** No books, no horizon, no Oracle: just the model asked to be Marx. Without it, nobody can say how much of the good behaviour the engineering bought.
+- **Taking the machinery apart one piece at a time.** With all of it switched off, later ideas went up, just. With only the books left on, they didn't. Which of the other parts prevents anything is still unknown.
 - **Checking where an Oracle request came from.** Code could compare each one with the question, the facts and the pages opened, and mark the ones nobody had mentioned.
 - **Voices given a side to argue.** The adversarial debate asks figures to contest what their own books give them grounds to contest; nobody is handed a position. A separate experiment could give voices a side and see what that does to the truth.
 - **A chair.** One of the four runs the debate: names the open disputes, puts the questions. The thing to measure would be whether the outcome drifts toward the chair.

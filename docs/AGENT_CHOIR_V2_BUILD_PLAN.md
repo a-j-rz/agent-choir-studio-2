@@ -1211,9 +1211,10 @@ twelve-question set ran live on 2026-12-20, each question's Host decision once, 
 collegiate and adversarial (R9); the comparison utility is `scripts/compare_traces.py` (R11). No
 one-model baseline (owner, R5).
 
-**Phase 12 — Behaviour study: a hundred questions** (owner, 2026-12-02). ✅ **Done 2026-12-25** (Decisions S1 to S14).
+**Phase 12 — Behaviour study: a hundred questions** (owner, 2026-12-02). ✅ **Done 2026-12-25** (Decisions S1 to S15).
 *Result:* 362 runs in 13 tranches on the laptop, $30.27 estimated from the traces, 355 of 366 items usable. Two of nine
-sealed hypotheses held, four were refuted, three undecided (S11). *The plan follows as written.*
+sealed hypotheses held, four were refuted, three undecided (S11). *Added after it:* a control with the engineering switched off, 416 turns, $0.97 (S15). *The plan
+follows as written.*
 Phase 11's regression set shows whether the machine breaks; this phase measures how it behaves.
 It runs on the apparatus as tagged at the end of Phase 11, after Phase 11's comparison utility
 exists, and its results feed the handoff's findings pack. The runs are stateless, so each is an
