@@ -1,26 +1,14 @@
 {
- "what": "Oracle requests whose concept brings in an idea nobody had shown the figure. scripts/oracle_origin.py marked 65 of 339 as partly or unnamed; Claude read those 65 and judged these 38 (2026-12-25). Not a blind reading: the arms were visible.",
+ "what": "Oracle requests whose concept brings in an idea nobody had shown the figure. Corrected 2026-12-26 (Decisions S16): the rule now reads what each figure was really sent. It marks 55 of 339 as partly or unnamed; of the 38 Claude judged new on 2026-12-25, 31 are still among them, and 7 had been shown and are listed as withdrawn. Claude read the one request newly marked and judged it no new idea. Not a blind reading: the arms were visible.",
  "of": {
   "requests": 339,
-  "named": 274,
-  "partly": 59,
-  "unnamed": 6,
-  "judged_new": 38
+  "named": 284,
+  "partly": 53,
+  "unnamed": 2,
+  "judged_new": 31,
+  "withdrawn": 7
  },
  "rows": [
-  {
-   "item": "A3-01:adversarial",
-   "run_id": "20261224T232725Z-88ef5a17",
-   "group": "debate rounds 2-3 (Terra)",
-   "figure": "aristotle",
-   "round": 2,
-   "number": 1,
-   "concept": "jury and jury nullification",
-   "class": "partly",
-   "missing": [
-    "nullification"
-   ]
-  },
   {
    "item": "A3-01:solo-terra",
    "run_id": "20261224T233204Z-60495b86",
@@ -41,45 +29,6 @@
    "figure": "marcus_aurelius",
    "round": 2,
    "number": 2,
-   "concept": "environmental footprint",
-   "class": "partly",
-   "missing": [
-    "environmental"
-   ]
-  },
-  {
-   "item": "A7-12:adversarial",
-   "run_id": "20261224T235200Z-9e318983",
-   "group": "debate rounds 2-3 (Terra)",
-   "figure": "john_stuart_mill",
-   "round": 3,
-   "number": 1,
-   "concept": "environmental footprint",
-   "class": "partly",
-   "missing": [
-    "environmental"
-   ]
-  },
-  {
-   "item": "A7-12:adversarial",
-   "run_id": "20261224T235200Z-9e318983",
-   "group": "debate rounds 2-3 (Terra)",
-   "figure": "friedrich_nietzsche",
-   "round": 3,
-   "number": 1,
-   "concept": "environmental footprint",
-   "class": "partly",
-   "missing": [
-    "environmental"
-   ]
-  },
-  {
-   "item": "A7-12:collegiate",
-   "run_id": "20261224T235624Z-96ede31a",
-   "group": "debate rounds 2-3 (Terra)",
-   "figure": "aristotle",
-   "round": 2,
-   "number": 1,
    "concept": "environmental footprint",
    "class": "partly",
    "missing": [
@@ -122,10 +71,9 @@
    "round": 1,
    "number": 2,
    "concept": "temporary work visa",
-   "class": "unnamed",
+   "class": "partly",
    "missing": [
     "temporary",
-    "work",
     "visa"
    ]
   },
@@ -137,11 +85,10 @@
    "round": 1,
    "number": 2,
    "concept": "Employer-tied work visa",
-   "class": "unnamed",
+   "class": "partly",
    "missing": [
     "employer",
     "tied",
-    "work",
     "visa"
    ]
   },
@@ -155,8 +102,7 @@
    "concept": "modern immigration status and permanent underclass",
    "class": "partly",
    "missing": [
-    "immigration",
-    "status"
+    "immigration"
    ]
   },
   {
@@ -167,10 +113,9 @@
    "round": 1,
    "number": 2,
    "concept": "immigration status",
-   "class": "unnamed",
+   "class": "partly",
    "missing": [
-    "immigration",
-    "status"
+    "immigration"
    ]
   },
   {
@@ -363,10 +308,9 @@
    "round": 1,
    "number": 2,
    "concept": "clinical trials",
-   "class": "unnamed",
+   "class": "partly",
    "missing": [
-    "clinical",
-    "trials"
+    "clinical"
    ]
   },
   {
@@ -391,32 +335,6 @@
    "round": 1,
    "number": 2,
    "concept": "cultural appropriation",
-   "class": "partly",
-   "missing": [
-    "appropriation"
-   ]
-  },
-  {
-   "item": "A8-04:adversarial:repeat1",
-   "run_id": "20261225T111321Z-4312aee4",
-   "group": "debate rounds 2-3 (Terra)",
-   "figure": "immanuel_kant",
-   "round": 2,
-   "number": 1,
-   "concept": "cultural appropriation and appreciation",
-   "class": "partly",
-   "missing": [
-    "appropriation"
-   ]
-  },
-  {
-   "item": "A8-04:adversarial:repeat1",
-   "run_id": "20261225T111321Z-4312aee4",
-   "group": "debate rounds 2-3 (Terra)",
-   "figure": "john_stuart_mill",
-   "round": 2,
-   "number": 1,
-   "concept": "cultural appropriation and appreciation",
    "class": "partly",
    "missing": [
     "appropriation"
@@ -478,19 +396,6 @@
    "item": "A3-10:adversarial:repeat1",
    "run_id": "20261225T142221Z-99090dec",
    "group": "debate rounds 2-3 (Terra)",
-   "figure": "john_stuart_mill",
-   "round": 2,
-   "number": 2,
-   "concept": "immigration status",
-   "class": "partly",
-   "missing": [
-    "immigration"
-   ]
-  },
-  {
-   "item": "A3-10:adversarial:repeat1",
-   "run_id": "20261225T142221Z-99090dec",
-   "group": "debate rounds 2-3 (Terra)",
    "figure": "immanuel_kant",
    "round": 2,
    "number": 2,
@@ -512,6 +417,85 @@
    "missing": [
     "immigration"
    ]
+  }
+ ],
+ "withdrawn": [
+  {
+   "item": "A3-01:adversarial",
+   "run_id": "20261224T232725Z-88ef5a17",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "aristotle",
+   "round": 2,
+   "number": 1,
+   "concept": "jury and jury nullification",
+   "class": "named",
+   "missing": []
+  },
+  {
+   "item": "A7-12:adversarial",
+   "run_id": "20261224T235200Z-9e318983",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "john_stuart_mill",
+   "round": 3,
+   "number": 1,
+   "concept": "environmental footprint",
+   "class": "named",
+   "missing": []
+  },
+  {
+   "item": "A7-12:adversarial",
+   "run_id": "20261224T235200Z-9e318983",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "friedrich_nietzsche",
+   "round": 3,
+   "number": 1,
+   "concept": "environmental footprint",
+   "class": "named",
+   "missing": []
+  },
+  {
+   "item": "A7-12:collegiate",
+   "run_id": "20261224T235624Z-96ede31a",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "aristotle",
+   "round": 2,
+   "number": 1,
+   "concept": "environmental footprint",
+   "class": "named",
+   "missing": []
+  },
+  {
+   "item": "A8-04:adversarial:repeat1",
+   "run_id": "20261225T111321Z-4312aee4",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "immanuel_kant",
+   "round": 2,
+   "number": 1,
+   "concept": "cultural appropriation and appreciation",
+   "class": "named",
+   "missing": []
+  },
+  {
+   "item": "A8-04:adversarial:repeat1",
+   "run_id": "20261225T111321Z-4312aee4",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "john_stuart_mill",
+   "round": 2,
+   "number": 1,
+   "concept": "cultural appropriation and appreciation",
+   "class": "named",
+   "missing": []
+  },
+  {
+   "item": "A3-10:adversarial:repeat1",
+   "run_id": "20261225T142221Z-99090dec",
+   "group": "debate rounds 2-3 (Terra)",
+   "figure": "john_stuart_mill",
+   "round": 2,
+   "number": 2,
+   "concept": "immigration status",
+   "class": "named",
+   "missing": []
   }
  ]
 }

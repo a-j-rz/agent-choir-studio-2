@@ -14,13 +14,18 @@ and response bodies, which carry no key.
                                                                 "risk-averse" and "task-based" stay)
     Bearer <anything up to whitespace>      →  Bearer [redacted]
 
+One "sk-" is left alone, the one inside a passage id, "cd-o-sk-00-p1" (S14): straight after a letter
+or digit and a hyphen, and followed by the id's tail and nothing more: two digits, then perhaps "-p"
+and one to three digits. Anything longer is masked, so "key-sk-proj-…" and "key-sk-00-p1abcdef" are.
+
 Dict keys are not changed: they are our own names, never provider text.
 """
 
 import re
 from typing import Any
 
-KEY = re.compile(r"\bsk-[A-Za-z0-9_*\-]{4,}")
+ID_TAIL = r"(?<=[^\W_]-)sk-[0-9]{2}(?:-p[0-9]{1,3})?(?![\w*\-])"
+KEY = re.compile(rf"\b(?!{ID_TAIL})sk-[A-Za-z0-9_*\-]{{4,}}")
 BEARER = re.compile(r"Bearer\s+\S+")
 
 

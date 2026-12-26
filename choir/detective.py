@@ -7,7 +7,13 @@ Schema 2 (6f.3) adds a `model_pass` section: choir.detective_model's result, or
 statement is dropped. Otherwise `soft` stays "not assessed". The deterministic sections are
 unchanged.
 
-It reads a frozen trace: events.jsonl, and ring.json where present. It writes nothing and calls
+Schema 3 (Phase 13; Decisions S13) adds `oracle_origins`: per turn, each request the Oracle was sent, with
+whether its words had been sent to the figure by then (choir.oracle_origin), and at run level the counts.
+It is a signal beside the rest: no count, grade or status reads it, and the model pass is not sent it. If
+it cannot be computed the report says {"status": "failed", "error": <the class>} in its place.
+
+It reads a frozen trace: events.jsonl, ring.json where present, and for `oracle_origins` the raw requests in
+which a figure asked the Oracle. It writes nothing and calls
 no model. It gathers the records the run already made after every figure turn: the Horizon
 reconciliation, the citation check, the registry's notices and the Oracle's refusals. From
 these it builds one report per run. The same trace always gives the same report.
@@ -38,7 +44,7 @@ from typing import Any
 from choir.reconcile import METHOD as RECONCILE_METHOD
 from host.records import seated
 
-SCHEMA_VERSION = 2  # 2: the model_pass section (6f.3)
+SCHEMA_VERSION = 3  # 2: the model_pass section (6f.3). 3: oracle_origins (Phase 13)
 METHOD_VERSION = "6f.1/1"
 SOFT = "not assessed (6f.3)"
 ANSWERED = ("bridged", "cannot_bridge")
@@ -358,6 +364,28 @@ def _figure_turn_report(turn, checked, notices) -> dict[str, Any]:
     return entry
 
 
+def add_origins(events: list[dict[str, Any]], topology: str, turns: list[dict[str, Any]],
+                reports: list[dict[str, Any]], run_dir: Path) -> dict[str, Any]:
+    """Puts `oracle_origins` on each turn's report and returns the run's: the counts by class, and of the
+    words carried. Whatever goes wrong here is said in its place, and costs the report nothing else."""
+    from choir import oracle_origin  # it reads this module's turns
+    try:
+        requests = oracle_origin.origins(events, topology, run_dir)
+        level = {"status": "ok",
+                 **{c: sum(r["class"] == c for r in requests)
+                    for c in (*oracle_origin.CLASSES, oracle_origin.UNAVAILABLE)},
+                 "carried": oracle_origin.carried_words(requests)}
+        by_turn = [[{k: r[k] for k in ("number", "concept", "class", "missing", "carried")}
+                    for r in requests if (r["figure"], r["round"]) == (t["figure"], t["round"] or 1)]
+                   for t in turns]
+    except Exception as error:  # noqa: BLE001 — a signal never costs the run its report
+        level = {"status": "failed", "error": type(error).__name__}
+        by_turn = [level] * len(turns)
+    for report, mine in zip(reports, by_turn):
+        report["oracle_origins"] = mine
+    return level
+
+
 def build_report(run_dir: Path, model_pass: dict[str, Any] | None = None,
                  after: str | None = None) -> dict[str, Any]:
     """model_pass: choir.detective_model's section, or None when the pass did not run. Its
@@ -385,6 +413,7 @@ def build_report(run_dir: Path, model_pass: dict[str, Any] | None = None,
     for t in turns:
         checked = channels_checked(t, turns, orders, failed_keys)
         reports.append(_figure_turn_report(t, checked, notices.pop((t["figure"], t["round"]), [])))
+    origin_counts = add_origins(events, topology, turns, reports, run_dir)
     by_key = {r["key"]: (t, r) for t, r in zip(turns, reports) if r["key"]}
 
     # Second-hand chains: listed where they start and where they end.
@@ -445,6 +474,7 @@ def build_report(run_dir: Path, model_pass: dict[str, Any] | None = None,
             "signals": dict(sorted(signal_counts.items())),
             "second_hand_chains": {"count": len(chains_total), "ends": dict(sorted(ends.items()))},
             "soft": model_pass["soft_count"] if ran else SOFT,
+            "oracle_origins": origin_counts,
             "not_taken": [{"figure": t["figure"], "round": t["round"], "seat": t["seat"],
                            "status": r["status"], "failure_class": r.get("failure_class")}
                           for t, r in zip(turns, reports) if r["status"] != "contributed"],

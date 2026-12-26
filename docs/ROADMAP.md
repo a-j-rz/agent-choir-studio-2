@@ -10,21 +10,24 @@
 
 **Done: the same figures with the engineering switched off.** 416 more answers, with nothing but a name, or a name and the books. [What it showed](THE_HUNDRED.md#and-without-the-machinery).
 
-**1. Closing it down.** Freeze this version, write up what it found, and hand the lessons to whatever comes next.
+**Done: closing it down.** Version two is frozen, tagged `v2.0`. [What it showed, and what's worth taking](HANDOFF.md).
+
+**1. Version 2.1: a document as the subject.** Give the panel a document of your own. Code splits it and numbers its parts, and every figure gets the whole of it. The document is what's judged, and the books are what it's judged by. The first test comes before the building: does a figure's judgement change when its books do?
+
+**2. The cloud.** The same thing, running where the owner's laptop doesn't have to be.
 
 ## Ideas, not plans
 
 - **Taking the machinery apart one piece at a time.** With all of it switched off, later ideas went up, just. With only the books left on, they didn't. Which of the other parts prevents anything is still unknown.
-- **Checking where an Oracle request came from.** Code could compare each one with the question, the facts and the pages opened, and mark the ones nobody had mentioned.
 - **Voices given a side to argue.** The adversarial debate asks figures to contest what their own books give them grounds to contest; nobody is handed a position. A separate experiment could give voices a side and see what that does to the truth.
 - **A chair.** One of the four runs the debate: names the open disputes, puts the questions. The thing to measure would be whether the outcome drifts toward the chair.
 - **One good model, asked the same question.** Not the claim here (see [Why](WHY.md)), but a comparison someone could run.
 - **A person at the table.** Let someone take a seat in the debate. The thing to measure would be how fast everyone starts agreeing with them.
 - **The score choosing the model too.** It already picks the route. It could also decide how strong a model each question deserves.
 
-## Later, once this version is done
+## Later
 
-- **A document as the subject.** Give the panel a document of your own, and measure whether anyone knows more about the topic than the document told them. Planned for this version's end.
+- **Version three.** A separate project, written from scratch: a panel to work with over time.
 
 ## Left out on purpose
 

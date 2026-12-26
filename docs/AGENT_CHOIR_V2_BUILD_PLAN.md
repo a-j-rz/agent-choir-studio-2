@@ -39,7 +39,8 @@ flowchart TD
     P9 --> P10["10 · The deliberation view"]:::done
     P10 --> P11["11 · Regression set +<br/>external trace comparison"]:::done
     P11 --> P12["12 · Behaviour study<br/>a hundred questions"]:::done
-    P12 --> P13["13 · Handoff to V3"]:::next
+    P12 --> P13["13 · V2 closed<br/>and handed on"]:::done
+    P13 --> V21["V2.1 · A document<br/>for the panel"]:::next
 
     subgraph Machine["Prove the machine — on four figures"]
         P1
@@ -1255,7 +1256,8 @@ killed mid-run and resumed without repeating a question, shown offline and once 
 distribution report, from code; the blind sample's sealed scores. *Out:* changing anything on the
 results during the study; a prompt change mid-batch voids the batch.
 
-**V2.1 — a document upload, banked** (owner, 2026-12-03). *A plan, not a result.* After Phase
+**V2.1 — a document upload, next** (owner, 2026-12-03; placed after V2's close and before the cloud move,
+2026-12-26, S18). *A plan, not a result.* After Phase
 12, on V2 as tagged: a user's document given to the Choir as the subject of a question, following
 the fact pack's pattern. Text intake, split at the document's own headings, frozen and hashed,
 given whole to every figure, cited by section id, with its own `proposal` reconciliation channel,
@@ -1264,11 +1266,11 @@ and its traces are not compared with V2's. What it would measure: whether a figu
 about the document's subject than the document told it, a question each figure's horizon year
 makes answerable. *Rejected:* building it in Phases 8–11 (it would change the apparatus the
 regression set and the study measure); leaving it to V3 only (that loses the one setting where a
-document's influence can be told apart from the model's own knowledge). Not drawn in the phase
-diagram.
+document's influence can be told apart from the model's own knowledge).
 
 **Phase 13 — Handoff to V3** (owner, 2026-11-30; Phase 11 until 2026-12-02, Phase 12 until
-2026-12-11). V2 is an instrument, stateless so that it can be
+2026-12-11). ✅ **Done 2026-12-26,** in a shorter form than planned (Decisions S16 to S18): three last fixes, one page
+([HANDOFF.md](HANDOFF.md)) and the tag `v2.0`. *The plan follows as written.* V2 is an instrument, stateless so that it can be
 measured; V3, a choir to work with over time, is a tool, stateful so that it can be useful: a
 distinct construct that shares V2's apparatus. The handoff, after Phase 12: (1) V2 frozen as the
 reference instrument, a tagged release with the regression set and its traces, so V3's first runs

@@ -34,7 +34,8 @@ rows the failed figure's votes; in the D3 rows oracle_unresolved. A request sent
 spend is at or over its cap fails any row. Rows: #1 one transient per role, recovered; #2 a 400
 on one figure; #3 each figure failure class; #4 two fail; #11 a bug in a lane; #12 impossible
 usage; #13/14 the Oracle fails; #15/16 the Host; #17 the Researcher; #19/20 the intervention;
-#22 the Editor; #24 abort mid-ring; #25 the run cap at each stage; #26 the account's quota; the
+#22 the Editor; #24 abort mid-ring; #25 the run cap at each stage; #26 the account's quota and the
+project's spend limit, in both topologies; S14 what the redactor masks and what it leaves; the
 --run-cap and --role-timeout flags; our own crash after the lanes (until P11-A the unknown path).
 P11-A: O38, our own crash names itself (internal_error, stage from the traceback, where): a KeyError
 in host.cast.roster_input, a TypeError in a core/ helper while the Host scores, one where no frame
@@ -82,8 +83,11 @@ import openai
 import choir.deliberation as deliberation
 import choir.figure_turn as figure_turn
 import core.config as config
+from choir.findings import ACCOUNT_LIMIT, findings
+from choir.scorecard import build_scorecard
 from core.failure import _call_class
 import core.llm as llm
+from core.redact import redact_secrets
 from core.trace import RunTrace
 from epistemic import horizon
 import host.cast as host_cast
@@ -1267,23 +1271,33 @@ async def row_25_editor_split():
 
 # #26: the account's quota
 
-def row_26(where):
+def row_26(where, code="insufficient_quota"):
     async def go():
         misses = []
-        if where == "figure":
-            got = await mrun(probe.Scenario(errors={(B, 1): [probe.err_quota()]},
+        if where == "ring":  # round 2: round 1 is over, and the ring stops the run
+            got = await mrun(probe.Scenario(scores=RING), ring_errors={(2, A, 1): [probe.err_quota(code)]})
+            stage, role, figure = "choir", "figure", A
+        elif where == "figure":
+            got = await mrun(probe.Scenario(errors={(B, 1): [probe.err_quota(code)]},
                                             delay={A: 0.4, C: 0.4, D: 0.4}))
             stage, role, figure = "choir", "figure", B
         else:
-            got = await mrun(probe.Scenario(errors={("host_triage", 1): [probe.err_quota()]}))
+            got = await mrun(probe.Scenario(errors={("host_triage", 1): [probe.err_quota(code)]}))
             stage, role, figure = "host_triage", "host", None
         f = expect(got, misses, status="failed",
                    failure={"stage": stage, "role": role, "figure": figure,
                             "class": "budget_exhausted", "source": "account_quota",
                             "cap_usd": config.CALLS.run_cap_usd},
-                   editor=False, skipped=SKIP_BUDGET)
+                   editor=False, skipped=SKIP_BUDGET, baseline=where == "ring")
         budget_tuple(f, misses)
         no_figure_failed(got[0], misses)
+        last = of(got[0], "round_trip_failed")
+        check([(e.payload["code"], e.payload["attempts"]) for e in last] == [(code, 1)],
+              f"round_trip_failed {[e.payload for e in last]}", misses)
+        check("spending limit was reached" in f.get("error", "") and "nothing is wrong with the question"
+              in f["error"], f"the error says {f.get('error')!r}", misses)
+        why = findings(build_scorecard(got[2]))["top"]["ended"]["why"]
+        check(why == ACCOUNT_LIMIT, f"the report says {why!r}", misses)
         return got[2], misses
     return go
 
@@ -1500,6 +1514,28 @@ async def row_key():
     return run_dir, misses
 
 
+async def row_ids():
+    """S14. A key is masked wherever it stands, after "key-" too; an "sk-" right after a letter or digit and a
+    hyphen is left only where the tail of an id follows and nothing more. Every chunk_id of the corpora built here comes through, alone and inside a sentence, a list and a dict."""
+    misses, key = [], "sk-proj-abc1****wxyz"
+    for before in ("", " ", '"', "'", "=", ":", "(", "/", "\n", "x ", "key=", "Bearer: ", "-", " -", "--", "_-", "key-", "x-", "9-"):
+        got = redact_secrets({"t": [f"{before}{key}"]})["t"][0]
+        check(got == f"{before}sk-[redacted]", f"after {before!r}: {got!r}", misses)
+    for text in ("key-sk-00-p1abcdef", "x-sk-abc123", "9-sk-abcdef", "x-sk-00-p1234", "x-sk-000-p1", "x-sk-00-p1-p2",
+                 "x-sk-00-p1_a", "x-sk-00-p1*", "x-sk-00-pa", "x-sk-0a-p1", "-sk-00-p1", "sk-00-p1"):
+        want = text[:text.index("sk-")] + "sk-[redacted]"
+        got = redact_secrets(f"sent {text}, refused")
+        check(got == f"sent {want}, refused", f"{text!r}: {got!r}", misses)
+    ids = ["cd-o-sk-00-p1", "cd-o-sk-00-p123", "cd-o-sk-00"]
+    for path in sorted((ROOT / "corpora").glob("*/data/chunks.jsonl")):
+        ids += [json.loads(line)["chunk_id"] for line in path.open(encoding="utf-8") if line.strip()]
+    changed = [i for i in ids if redact_secrets([i, f"It cites {i}, and ({i}).", {"id": i, "of": [i]}])
+               != [i, f"It cites {i}, and ({i}).", {"id": i, "of": [i]}]]
+    check(not changed, f"{len(changed)} ids changed: {changed[:3]}", misses)
+    return f"{len(ids)} ids", misses
+
+
+SPEND_LIMIT = "project_spend_limit_exceeded"
 ROWS = [
     ("1", "figure (hub) transient, recovered", row_1(probe.Scenario(errors={(A, 1): five()}))),
     ("1", "figure (ring R2) transient, recovered",
@@ -1593,6 +1629,10 @@ ROWS = [
     ("25", "run cap: Detective (run completes)", row_25_detective),
     ("26", "insufficient_quota in a figure lane", row_26("figure")),
     ("26", "insufficient_quota in a Host call", row_26("host")),
+    ("26", "insufficient_quota in ring round 2", row_26("ring")),
+    ("26", "project_spend_limit_exceeded in a figure lane", row_26("figure", SPEND_LIMIT)),
+    ("26", "project_spend_limit_exceeded in a Host call", row_26("host", SPEND_LIMIT)),
+    ("26", "project_spend_limit_exceeded in ring round 2", row_26("ring", SPEND_LIMIT)),
     ("—", "flags: --run-cap, --role-timeout recorded and applied", row_flags),
     ("—", "our own crash after the lanes: choir from the traceback, role from round_trip_failed",
      row_unknown),
@@ -1600,6 +1640,7 @@ ROWS = [
     ("O38", "TypeError in a core/ helper while scoring: host_score", row_core_helper),
     ("O38", "raised where no frame maps: unknown, internal_error", row_no_stage),
     ("N8", "a key fragment in a provider's 401: nowhere in the run folder", row_key),
+    ("S14", "the redactor: every key masked, every corpus id left alone", row_ids),
     ("R10", "a replay of a full run: replay_refused, preflight", row_replay_refused),
 ]
 

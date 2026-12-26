@@ -23,6 +23,7 @@ Version one kept one question fixed and changed how the agents worked together. 
 | **10** | 17 Dec | A page you can ask from, and watch | See below |
 | **11** | 21 Dec | Twelve fixed questions, and a tool that compares finished runs | Asked to contest, figures question and challenge far more. Left alone, they're polite |
 | **12** | 25 Dec | A hundred questions, with nine expectations sealed first | Four of the nine were wrong. The checks found few leaks, and a blind reader found some they'd missed. Run again with the machinery off, books alone did as well as everything, in a small test. [The study](THE_HUNDRED.md) |
+| **13** | 26 Dec | The last fixes, and [the handoff](HANDOFF.md) | A check that had passed every test accused three figures wrongly in its first real debate. The tests had only shown that it agreed with the old one |
 
 ## Phase 10
 
@@ -43,4 +44,5 @@ Until now everything had been tested by running it. This was the first time some
 - **Nobody can see the ambiguity in their own question.** That's why other people read the results blind.
 - **A check that's narrower than the rule it enforces looks fine** until somebody reads the results.
 - **What you can count depends on what your counter can see.** A low number is a fact about the check as well as the thing checked.
+- **Showing that new code matches the old only shows you've kept its mistakes.**
 - **When a rule meets a case it didn't expect, write the gap down and take the cautious side.** Don't bend the rule after seeing the answer.

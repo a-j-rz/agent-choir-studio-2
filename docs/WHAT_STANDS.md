@@ -41,14 +41,14 @@
 ## Checking
 
 - **The Detective reads every finished answer** and changes nothing. Its result is never green, because finding no leak doesn't prove there was none. It's shown what each figure was told beforehand, so it doesn't report them for knowing it. (L12 to L15, Q16)
-- **The Oracle's requests aren't checked for where the idea came from.** A figure can ask about something nobody mentioned, and it then counts as supplied. Known, counted and not yet fixed. (S13)
+- **A figure may ask the Oracle about something nobody had shown it, and the report says so.** It's never refused, and it changes no count or colour. The explanation still counts as supplied. (S13, S16)
 - **The report's colours come from fixed rules,** shown beside each one. No model writes the report. (L14)
 - **A change is tested against what it replaces,** with the pass mark set first. Unexpected results are reported, never run again. (working rule)
 
 ## Which models
 
 - **Every part of a run starts on the cheapest model, Luna.** A part moves up only when a test shows it needs to. One has: the figures in rounds two and three, on Terra. With an error planted in front of them, they objected in 14 of 16 turns on Terra and in none on Luna. (H1, Q7)
-- **A run stops itself at 50 cents.** (N2, Q7)
+- **A run stops itself at 50 cents,** and at once if the account or project has reached its spending limit. (N2, Q7, S17)
 - **One figure can fail and the run goes on. Two, and it stops.** (K9, and the locked list)
 - **No part moved after the hundred questions.** Nothing in them showed a stronger model leaking less. (S11, S12)
 

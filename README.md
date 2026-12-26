@@ -120,8 +120,8 @@ uvicorn app:app
 
 | | |
 |---|---|
-| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, the page you ask from, a fixed set of twelve questions, and a study over a hundred |
-| **Next** | Closing this version down, and handing on what it found |
+| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, the page you ask from, a fixed set of twelve questions, a study over a hundred, and [the handoff](docs/HANDOFF.md). Version two is closed, tagged `v2.0` |
+| **Next** | Version 2.1: giving the panel a document of your own |
 
 How each phase went, and what it taught, is in the [history](docs/HISTORY.md).
 
@@ -136,6 +136,7 @@ How each phase went, and what it taught, is in the [history](docs/HISTORY.md).
 | What a hundred questions showed | [The hundred](docs/THE_HUNDRED.md) |
 | What every run writes down | [What a run records](docs/RUN_RECORD.md) |
 | How to add someone | [How to add a figure](docs/ADD_A_FIGURE.md) |
+| What it showed, and what to take from it | [The handoff](docs/HANDOFF.md) |
 | The decisions in force | [What stands](docs/WHAT_STANDS.md) |
 | What comes next, and what's left out | [Roadmap](docs/ROADMAP.md) |
 | The words, in plain ones | [Glossary](docs/GLOSSARY.md) |

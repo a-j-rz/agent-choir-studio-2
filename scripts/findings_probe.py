@@ -9,7 +9,8 @@ all the live ones, and SKIP where they are absent.
      2  a failing sentence's evidence: its own reason, what each figure marked, the passages; how to read it
      3  Groundedness with nothing to score, nothing checked, sentences that could not be matched
      4  Citations: all opened, never opened, from outside, both, none
-     5  the Detective: a word, a line, both, neither, its report failed, no reading; what is marked in a turn
+     5  the Detective: a word, a line, both, neither, its report failed, no reading; what is marked in a turn;
+        requests to the Oracle in words nobody had shown: a line and a list, never a finding or a card
      6  Research: not needed, given, old, undated, added after a round, nothing found, failed; every reason
         a fact is dropped for
      7  Challenges: every mix of counts; a challenge and a question that came too late to be answered
@@ -42,7 +43,7 @@ from typing import get_args
 
 from choir import detective_model, ring, ring_turn, scorecard as sc
 from choir.detective import STATEMENTS
-from choir.findings import (CLASS_WORDS, DECLARED_WORDS, DIMENSION_WORDS, DROPPED_WORDS, FIGURE_FAILURES,
+from choir.findings import (ACCOUNT_LIMIT, CLASS_WORDS, DECLARED_WORDS, DIMENSION_WORDS, DROPPED_WORDS, FIGURE_FAILURES,
                             GAP_WORDS, HOST_WORDS, KIND_WORDS, PAGE_WORDS, REFUSED_WORDS,
                             RESEARCH_FAULT_WORDS, SEAT_WORDS, STANCE_WORDS, STATEMENT_WORDS, SURE_WORDS,
                             VOTE_WORDS, WHERE_WORDS, WHY_WORDS, contest_words, findings)
@@ -329,6 +330,26 @@ def case_5(m):
         card = made()
         measure(card, "detective").update(pass_status=status, status=colour)
         check(row(card, "detective")["finding"] == want, f"{status}: {row(card, 'detective')['finding']}", m)
+    asked = {"figure": "plato", "round": 2, "number": 1, "concept": "Employer visa", "class": "partly",
+             "missing": ["visa"], "carried": []}
+    used = {**asked, "figure": "david_hume", "round": 1, "class": "unnamed", "missing": ["Employer", "visa"],
+            "carried": [{"surface": "visa", "round": 1}, {"surface": "employer", "round": 1}, {"surface": "visa", "round": 3}]}
+    for requests, count in (([asked], "1 request"), ([asked, used], "2 requests")):
+        plain, card = made(), made()
+        card["record"]["oracle_unshown"] = requests
+        a, b = row(plain, "detective"), row(card, "detective")
+        extra = b["sections"][len(a["sections"]):]
+        check({**b, "sections": b["sections"][:len(a["sections"])]} == a and findings(card)["top"] == findings(plain)["top"],
+              "the requests change the row, its marks or the top", m)
+        check(extra[0]["lines"] == [f"{count} to the Oracle used words nobody had shown the figure. The Oracle’s answer "
+                                    "makes them count as supplied, so check whose idea it was."]
+              and extra[-1]["lines"] == ["Matched by words, so a thing asked about in other words can appear here too."],
+              f"{extra}", m)
+        lines = [(f["text"], f["under"]) for f in extra[1]["facts"]]
+        check(lines == [("Plato, round 2: “Employer visa”", "Nobody had shown it: “visa”."),
+                        ("Hume, round 1: “Employer visa”", "Nobody had shown it: “Employer, visa”. It then used “visa” and "
+                         "“employer” in round 1, with no other source. It then used “visa” in round 3, with no other "
+                         "source.")][:len(requests)], f"{lines}", m)
 
 
 def fact(when="2026-01-05", **more):
@@ -632,7 +653,11 @@ def case_9(m):
              "This run failed while the figures were answering.",
              "Two figures failed, and it can’t go on with two. plato: one of its tools broke."),
             ({"stage": "editor", "class": "stopped", "figures": {}, "reasons": []},
-             "This run was stopped while the Editor was writing.", "It was stopped before it finished.")):
+             "This run was stopped while the Editor was writing.", "It was stopped before it finished."),
+            ({"stage": "choir", "class": "budget_exhausted", "source": "run_cap", "figures": {}, "reasons": []},
+             "This run failed while the figures were answering.", "The spending limit was reached."),
+            ({"stage": "choir", "class": "budget_exhausted", "source": "account_quota", "figures": {}, "reasons": []},
+             "This run failed while the figures were answering.", ACCOUNT_LIMIT)):
         card = nothing("framed", ended)
         top = findings(card)["top"]
         check((top["ended"]["text"], top["ended"]["why"]) == (where, why) and top["none"] is None, f"{top}", m)

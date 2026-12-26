@@ -75,7 +75,7 @@ That's also why the Detective's result is never shown in green. It can say "noth
 
 The known gaps:
 
-- **The Oracle.** A figure can ask about something nobody mentioned. Once the Oracle explains it, both searches count it as supplied. In the hundred questions 38 of 339 requests did this, by our own reading. It isn't fixed yet; `scripts/oracle_origin.py` counts the candidates.
+- **The Oracle.** A figure can ask about something nobody mentioned. Once the Oracle explains it, both searches count it as supplied. In the hundred questions 31 of 339 requests did this, by our own reading. It's still allowed, but the page and the report now say so: *Nobody had shown it: “visa”*. That check matches words, so it can be wrong both ways.
 - **Ideas in period dress.** In that blind reading, the Detective had reported none of the ideas the reader couldn't account for.
 - **Its own reading.** Two readings of the same answer can differ: one scored it 55% grounded, and the next 42%. One reading also reported four figures for *declining* to make a claim about their whole lives.
 - **Old words with new meanings.** "Anxiety" existed long before it was a diagnosis. The word check can't tell the two apart.

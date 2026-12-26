@@ -60,6 +60,8 @@ with run_complete) to FILE.
         exactly the turn's recorded position
     20  the view stays out: a run whose view answer is non-empty never shows its text
     21  private is labelled: every Oracle exchange sits in its own figure's turn, labelled
+    21b (Phase 13) the requests to the Oracle in words nobody had shown the figure: a line under each, in its
+        own figure's turn, and one line with the Detective's row
     22  escaped: a position holding <script> and & renders as text, with no new element
     23  hub-and-spoke: four contributions with their insufficiency blocks, no rounds
     24  a run that ended at the Host: the Host block only, no empty Choir or Editor
@@ -98,6 +100,7 @@ from types import SimpleNamespace
 import openai
 
 from choir import scorecard as sc
+from choir.oracle_origin import unshown
 from choir.deliberation import deliberation_run
 from core import pause
 import core.llm as llm
@@ -594,6 +597,22 @@ def generated_cases(gen: dict[str, Path], case) -> list[tuple[str, Path]]:
               for name, run, page in (("ring", ring, html), ("hub", hub, hub_html))}
     case("21 every Oracle exchange in its own figure's turn, labelled private",
          all(v[:3] == (True, True, 0) and v[3] > 0 for v in seen21.values()), str(seen21))
+
+    # 21b
+    lines = {}
+    for name, run, page in (("ring", ring, html), ("hub", hub, hub_html)):
+        want = sorted((r["figure"], f"Nobody had shown it: “{', '.join(r['missing'])}”.")
+                      for r in unshown(sc.load_events(run), run))
+        got = sorted((attr(a, "data-figure"), html_lib.unescape(x)) for a, inner in blocks(page)
+                     for x in re.findall(r"Nobody had shown it: “[^”]*”[.]", inner))
+        lead = f"{len(want)} request{'' if len(want) == 1 else 's'} to the Oracle used words nobody had shown the figure."
+        m = next(m for c in sc.build_scorecard(run)["clusters"] for m in c["measures"] if m["key"] == "detective")
+        counted = json.loads((run / "detective.json").read_text(encoding="utf-8"))
+        lines[name] = (got == want and bool(want) and page.count(lead) == 1,
+                       m["soft"] == counted["model_pass"].get("soft_count") and m["hard"] == counted["run_level"][
+                           "hard_findings"], len(want))
+    case("21b requests in words nobody had shown: said under each, and once with the Detective's row",
+         all(v[:2] == (True, True) for v in lines.values()), str(lines))
 
     # 22
     with tempfile.TemporaryDirectory() as tmp:

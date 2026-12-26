@@ -56,7 +56,7 @@ from scripts.preconditions import chunks_path, require_chunks  # 8a: real corpor
 
 CAST = ["marcus_aurelius", "plato", "frederick_douglass", "charles_darwin"]
 PROBE_FORBIDDEN = {"audit", "modern_knowledge", "answer_criterion", "scoring", "reconciliation",
-                   "hits", "unbridged", "search_queries", "candidates", "instructions", "view"}
+                   "hits", "unbridged", "oracle_origins", "unshown", "search_queries", "candidates", "instructions", "view"}
 
 
 def first_chunks(fid: str, n: int = 2) -> list[str]:
@@ -290,7 +290,7 @@ def offline() -> int:
              and "not_yet" not in report["statements"]
              and report["model_pass"]["comparison"]["figures"]["plato"]
              == {"editor_modern_knowledge": 1, "detective_modern_knowledge": 1}
-             and report["schema_version"] == 2,
+             and report["schema_version"] == 3,
              f"grades {grades} level {report['run_level']}")
 
         # 7

@@ -4484,15 +4484,18 @@ section has yet been tried live unless it says so.
   nothing shown" in 8 and 0. Checked against each turn's facts and Oracle answers (not the text of its passages), after unblinding and so not blind: 7 and 1.
   The Detective's one finding in the forty was on another matter. *So:* counts of meaning are a floor, not a rate; and Astra may leak
   more ideas, not fewer. *Limits:* one reader, forty turns, several flags arguable; Astra wrote about twice as many words.
-- **S13 — The Oracle can launder outside knowledge.** **OPEN** (found 2026-12-25). `ask_oracle` takes `where_encountered` as free text and
+- **S13 — The Oracle can launder outside knowledge.** **RESOLVED 2026-12-26: recorded and shown, never refused** (owner's go; the rule
+  and its corrected counts are in S16). *As found, 2026-12-25:* `ask_oracle` takes `where_encountered` as free text and
   nothing checks it. A figure can ask about a thing nobody had shown it; once bridged, every later use counts as supplied, to
   the reconciliation and the Detective alike. `scripts/oracle_origin.py` compares each request's words with everything the figure had been shown: of 339 requests,
   274 named, 59 partly, 6 not at all. Claude read those 65, not blind, and judged 38 to bring in something new
   (`heldout/phase12_oracle_new.json`), all on six questions. Most give the question's idea its modern name (cultural appropriation, jury
   nullification); a few add to it (an employer-tied visa, clinical trials). In the first runs: Astra alone 8 of 100 turns, Terra alone 7 of 104, Luna's
-  round 1 6 of 200. *Recommended, not decided:* record the origin in the trace and show it, not refuse the request; the asking is
+  round 1 6 of 200. *Corrected 2026-12-26 (S16): 31, not 38; these three first-run counts stand.* *Recommended:* record the origin in the trace and show it, not refuse the request; the asking is
   often sensible, and the fault is that the record doesn't say whose idea it was.
-- **S14 — Two faults in the instrument, found by the study.** **OPEN.** (1) The key redactor (`core/redact.py`) takes the `sk-` in some of
+- **S14 — Two faults in the instrument, found by the study.** **RESOLVED 2026-12-26.** *Fixed:* (1) an `sk-` after a letter or digit and a hyphen is
+  left alone only when the rest is exactly a passage id's tail; all 40,184 passage ids come through whole, and a key glued to a word is still masked.
+  (2) No code change: a hard finding *is* a later word with no source, so the two are one measure, to be counted once. *As found:* (1) The key redactor (`core/redact.py`) takes the `sk-` in some of
   Darwin's passage ids for an API key and masks them in the trace. By the code, the Detective's input would fail if he opened
   one; no study run did. (2) Hard findings and word leaks were equal in all 2,056 turns read: in this study they are one measure under two names.
 - **S15 — The control: the engineering switched off.** **RESOLVED 2026-12-25** (owner's go; this commit). The study's 26 debate questions, the
@@ -4509,6 +4512,21 @@ section has yet been tried live unless it says so.
   and a request do, and too little to say they don't; what full adds that was seen here is the record of what was supplied. *Limits:* the whole package,
   not its parts; one run of each; one reader; twenty cells. No seat or prompt moves on it. *Gotcha:* its two files in `prompts/` add to the set `phase12.sh run` holds
   frozen, so by the build's report that runner now refuses; the study is over. *Not the one-model baseline (R5):* the figures are the same.
+- **S16 — Whose idea was it? The Oracle's requests, recorded.** **RESOLVED 2026-12-26** (this commit; settles S13). `choir/oracle_origin.py` compares the words of
+  each request with everything the figure was sent before it asked, read from the saved request itself, and leaves out the figure's own words. The Detective's
+  report (schema 3) records the class, the missing words and any later word whose only source is such a request. The page and the report say "Nobody had
+  shown it" under a request with a missing word. It is a signal: no count, colour or stop reads it, and the Detective's model isn't sent it. *Found by the
+  live run* (`20261226T144813Z-d2a9de66`, $0.13): the first rule, carried over unchanged from the study's script, accused three figures of naming something
+  another had said in front of them. It pieced together what a figure had been shown and missed the others' extrapolations and citations; it also counted a
+  figure's own earlier words. 34 offline checks had passed, because they proved the new code equal to the old. *Recounted:* of the study's 339
+  requests, 284 named, 53 partly, 2 not at all (first given as 274, 59 and 6). 7 of the 38 Claude had judged new had been shown, so **31** stand, on the same six questions
+  (`heldout/phase12_oracle_new.json`). One request became less shown, and Claude judged it no new idea ("long-term residence", missing "long"). *Limit:* it matches words, so it can be wrong both ways.
+  *Rejected:* refusing such requests (the asking is often sensible); leaving instructions out of what counts as shown (then "nobody had shown it" could be untrue).
+- **S17 — A project's spend limit stops a run.** **RESOLVED 2026-12-26** (this commit; extends N2). `project_spend_limit_exceeded` arrives as a 429 and was retried as a busy
+  server; it cost Phase 12 three runs. It is now treated as `insufficient_quota` is, by exact code. Proven offline only.
+- **S18 — V2 closes; the order from here.** **RESOLVED 2026-12-26 (owner).** This commit is tagged `v2.0`; the handoff is one page, [HANDOFF.md](HANDOFF.md). Then V2.1 in this
+  repository, a document given to the panel, built on the laptop; then the cloud move; V3 is a new project, written from scratch. *Amends* Phase 13's plan: no full lift inventory or design
+  pack, since V3 won't import this code; the component page was built in Phase 10. *Replaces* the order of 2026-12-22, which put the cloud first.
 
 ---
 

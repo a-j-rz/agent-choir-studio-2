@@ -19,7 +19,9 @@ and `detective.failed`, true where its report was never made (P10-J), and `run.s
 the latest ring turn was composed under (P11-A_02: from round 2 of a token-ring). So is `run.topology`
 (P12-A_01b): `solo` or `openings` where the run is one (its solo_arm or openings_replayed event), and
 then its turns have no round, as hub-and-spoke's have none: neither is a debate, whatever the Host
-chose; absent from every other run.
+chose; absent from every other run. So is an Oracle request's `unshown` (Phase 13): the words of its
+concept nobody had shown the figure by then, absent where there are none or it can't be told. load_view
+adds it, from the run's raw files; build_view alone never has it.
 
 `last_round` is the most rounds this chat may have, from its own round_complete events: known from the
 end of round 1, None before it and in private rooms.
@@ -45,6 +47,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from choir.detective import events_prefix, report_failed
+from choir.oracle_origin import unshown
 from choir.ring import anchor_valid, normalise, said_fields
 from choir.ring_turn import load_stored_turn
 from choir.veneer import script
@@ -127,8 +130,18 @@ def load_view(run_dir: Path, upto: int | None = None) -> dict[str, Any]:
     events = events_prefix(run_dir)[0]
     prefix = events if upto is None else events_prefix(run_dir, upto)[0]
     view = build_view(prefix, load_names())
+    _add_unshown(view, prefix, run_dir)
     return {"view": view, "steps": steps(events), "script": script(view),
             "models": load_models(run_dir, any(e["type"] == "turn_view" for e in events))}
+
+
+def _add_unshown(view, events, run_dir: Path) -> None:
+    """Phase 13: on each Oracle request, the words of its concept nobody had shown the figure. Here and not in
+    the fold: what a figure was sent is in the run's raw files, not in its events."""
+    asked = {(t["figure_id"], o["number"]): o for t in view["turns"] for o in t["private"]["oracle"]}
+    for r in unshown(events, run_dir) if asked else []:
+        if (r["figure"], r["number"]) in asked:
+            asked[r["figure"], r["number"]]["unshown"] = r["missing"]
 
 
 def load_models(run_dir: Path, rounds: bool = True) -> dict[str, Any] | None:

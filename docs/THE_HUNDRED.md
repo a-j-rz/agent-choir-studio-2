@@ -30,7 +30,7 @@ It cost about $30. Of 366 planned runs, 355 could be used.
 
 **No single check is enough.** The word check caught Confucius saying "public relations", which the reader missed. The reader caught Mill saying "cultural appropriation", which both of our checks missed.
 
-**The Oracle can launder what a figure already knew.** Asked about orderly borders, Marx asked the Oracle to explain a work visa tied to one employer. Nobody had mentioned one. He had to know of it to ask. The Oracle explained, and from then on the idea counted as supplied. Of 339 requests in the study, 38 named something nobody had shown the figure, by our own reading. All three models did it, on six of the questions. Most only gave the question's idea its modern name, such as "jury nullification". A few brought in something new.
+**The Oracle can launder what a figure already knew.** Asked about orderly borders, Marx asked the Oracle to explain a work visa tied to one employer. Nobody had mentioned one. He had to know of it to ask. The Oracle explained, and from then on the idea counted as supplied. Of 339 requests in the study, 31 named something nobody had shown the figure, by our own reading. (We first published 38. A later run showed that our count had missed part of what figures are shown in a debate.) All three models did it, on six of the questions. Most only gave the question's idea its modern name, such as "jury nullification". A few brought in something new. The report now says when nobody had shown it.
 
 **The Host is a good doorkeeper.** Sixteen control questions had a plain answer, had no possible answer, left something out, or needed looking up. It kept all sixteen away from the panel.
 

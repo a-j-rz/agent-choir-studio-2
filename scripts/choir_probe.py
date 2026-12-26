@@ -59,6 +59,13 @@ CANONICAL = "How should a person govern their own mind?"
 
 # ---------------------------------------------------------------- fake figures
 
+IDS = {}  # (figure, i) → an id of its own for that fake passage
+
+
+def chunk_id(fid, i):
+    return IDS.get((fid, i), f"{PREFIX[fid]}-{i:03d}")
+
+
 def passage_text(fid, i):
     """Unique marker words per figure, so a leak of another lane's text is detectable."""
     return f"Passage {i} by the {PREFIX[fid]}marker writer on mind, duty and conduct, line {i}."
@@ -128,7 +135,7 @@ def fake_load_figure(figure_id, model, allow_build=True):
     if STATE["load_delay"]:
         time.sleep(STATE["load_delay"])  # blocks its thread, as a real index load does
     # Two books (1–3, 4–6), so the Editor's same-book neighbour rule is actually exercised.
-    chunks = [{"chunk_id": f"{PREFIX[figure_id]}-{i:03d}", "locator": f"{i}",
+    chunks = [{"chunk_id": chunk_id(figure_id, i), "locator": f"{i}",
                "book": 1 if i <= 3 else 2,
                "text": passage_text(figure_id, i), "figure_id": figure_id} for i in range(1, 7)]
     lexical = bm25.build_from_analysed([{**c, "tokens": bm25.analyse(c["text"])} for c in chunks])
@@ -150,7 +157,7 @@ def fake_load_figure(figure_id, model, allow_build=True):
 def fake_chunks(figure_id):
     """The fake figure's chunks as the Detective's input compiler reads them (6f.5): the same
     ids and text fake_load_figure serves, and a stand-in file hash."""
-    chunks = {f"{PREFIX[figure_id]}-{i:03d}": {"chunk_id": f"{PREFIX[figure_id]}-{i:03d}",
+    chunks = {chunk_id(figure_id, i): {"chunk_id": chunk_id(figure_id, i),
                                                "locator": f"{i}", "text": passage_text(figure_id, i)}
               for i in range(1, 7)}
     return chunks, f"probe-{figure_id}"
@@ -183,9 +190,9 @@ def err_connection():
     return openai.APIConnectionError(request=REQUEST)
 
 
-def err_quota():
+def err_quota(code="insufficient_quota"):
     return openai.RateLimitError("probe quota", response=httpx2.Response(
-        429, request=REQUEST), body={"code": "insufficient_quota", "message": "quota"})
+        429, request=REQUEST), body={"code": code, "message": "quota"})
 
 
 def message(obj):
@@ -423,7 +430,7 @@ GROUNDED = json.loads((Path(__file__).resolve().parent / "fixtures"
 def figure_script(name, fid, trip):
     """The canned turn for one figure: trip 1 searches, trip 2 opens and asks the Oracle,
     trip 3 answers. Variants change the answer or skip steps."""
-    first = f"{PREFIX[fid]}-001"
+    first = chunk_id(fid, 1)
     if name == "pack_term" and trip >= 3:  # R10: the modern term from the pack, not the question
         return [message({**contribution("grounded", cited=[first]),
                          "position": f"Keep {PACK_TERM} away from the mind before sleep."})]
@@ -858,20 +865,59 @@ async def case_4():
     return run_dir, misses
 
 
-async def case_5():
-    sc = Scenario(errors={("plato", 1): [err_quota()]})
+async def case_5(code="insufficient_quota"):
+    sc = Scenario(errors={("plato", 1): [err_quota(code)]})
     events, error, run_dir, summary = await run_case(sc)
     misses = []
     failed = [e for e in events if e.type == "round_trip_failed"]
     check(not [e for e in events if e.type == "round_trip_retry"], "retried the spend cap", misses)
     check(len(failed) == 1 and failed[0].payload["transient"] is False
-          and failed[0].payload["code"] == "insufficient_quota"
+          and failed[0].payload["code"] == code and failed[0].payload["attempts"] == 1
           and failed[0].payload["status"] == 429, f"failed {failed}", misses)
     # 8b (D1): the account's quota stops the run (budget_exhausted), never a degraded figure
     f = summary["annotations"].get("failure") or {}
     check(summary["status"] == "failed" and "degraded" not in summary["annotations"]
           and f.get("class") == "budget_exhausted" and f.get("source") == "account_quota",
           f"status {summary['status']} failure {f}", misses)
+    return run_dir, misses
+
+
+async def case_5_near():
+    """A code that only holds the words is an ordinary 429: retried, and the run goes on."""
+    misses = []
+    for code in ("project_spend_limit_exceeded_soon", "rate_limit_exceeded", None):
+        events, _, run_dir, summary = await run_case(Scenario(errors={("plato", 1): [err_quota(code)]}))
+        waits = [e.payload["wait_s"] for e in events if e.type == "round_trip_retry"]
+        check(waits == [CALLS.busy_retry_waits_s[0]] and summary["status"] == "complete"
+              and "degraded" not in summary["annotations"], f"{code}: waits {waits}, {summary['status']}", misses)
+    return run_dir, misses
+
+
+async def case_sk():
+    """S14: a turn that opens and cites a passage of Darwin's whose id holds "sk-". The id is whole in every
+    event, the citation check finds it opened, the Detective reads its text, the report names its place."""
+    from scripts.run_report import render_run
+    from choir.scorecard import build_scorecard
+    misses, fid, pid = [], "charles_darwin", "cd-o-sk-00-p1"
+    IDS[fid, 1] = pid
+    try:
+        events, _, run_dir, summary = await run_case(Scenario())
+        text = (run_dir / "events.jsonl").read_text(encoding="utf-8")
+        opened = [e.payload["passage_id"] for e in lane_events(events, fid) if e.type == "passage_opened"]
+        cites = next(e.payload for e in lane_events(events, fid) if e.type == "citation_check")
+        check(summary["status"] == "complete" and opened == [pid] and "[redacted]" not in text,
+              f"{summary['status']} opened {opened}, masked {text.count('[redacted]')}", misses)
+        check(cites["cited"] == [pid] and not cites["cited_not_opened"] and not cites["cited_unknown_ids"],
+              f"the citation check: {cites}", misses)
+        read = (run_dir / "detective_input.json").read_text(encoding="utf-8")
+        check(pid in read and passage_text(fid, 1) in read, "the Detective's input lacks the passage", misses)
+        rows = [r for r in next(m for c in build_scorecard(run_dir)["clusters"] for m in c["measures"]
+                                if m["key"] == "citations")["breakdown"]["rows"] if r[0] == fid]
+        page = render_run(run_dir)
+        check([r[2:] for r in rows] == [[pid, "1", "yes"]] and pid in page and "[redacted]" not in page,
+              f"the report: {rows}", misses)
+    finally:
+        IDS.clear()
     return run_dir, misses
 
 
@@ -2034,6 +2080,8 @@ async def offline() -> int:
         await run("3  one transient error, recovered", case_3())
         r4 = await run("4  two transient errors → degraded", case_4())
         await run("5  insufficient_quota: final, no retry", case_5())
+        await run("5b project_spend_limit_exceeded: final, no retry", case_5("project_spend_limit_exceeded"))
+        await run("5c any other 429, a near miss of the code included: retried as busy", case_5_near())
         await run("6  invalid contribution, never retried", case_6())
         await run("7  insufficient needs a reason; grounded may give one", case_7())
         await run("8  check flags", case_8())
@@ -2080,6 +2128,7 @@ async def offline() -> int:
         await run("R10 reconciliation: the pack is its own channel", case_r10())
         await run("R11 R10 on a token-ring round 2 turn", case_r11())
         await run("R12 the date: the Researcher's alone, from the trace", case_r12())
+        await run("S14 a Darwin id with sk- in it: opened, cited, checked, read, reported", case_sk())
         await run("L1 dated figures: filled prompts as before the slot", case_l1())
         await run("L2 undated figure: the undated line, no placeholder", case_l2())
         await run("L3 name stems: names only; a full cast passes", case_l3())

@@ -421,9 +421,10 @@ def oracle_html(o) -> str:
             rows.append(("Repeat of", o["repeat_of"]))
         if o.get("failed"):
             rows.append(("Failed", o["failed"]))
+    unshown = f'<p class="small">Nobody had shown it: “{e(", ".join(o["unshown"]))}”.</p>' if o.get("unshown") else ""
     return (f'<div class="oracle" data-oracle="{e(o["number"])}"><p class="private">'
             f'private to this figure</p><h4>The Oracle, request {e(o["number"])}</h4>'
-            f"{dl(rows)}</div>")
+            f"{dl(rows)}{unshown}</div>")
 
 
 # ---------------------------------------------------------------- P11-A_15b: a turn's moves, in order

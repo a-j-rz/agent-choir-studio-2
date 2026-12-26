@@ -23,6 +23,14 @@ ring_turn, citation_check, horizon_reconciliation, ring_notice, round_complete, 
        before them has the channel
    11  the trace that first failed for want of it (1ade) builds, with one hard finding; its folder is as it
        was. SKIP where that run is not in traces/
+   12  where an Oracle request came from (Phase 13): named, partly and unnamed, from the saved request it was made
+       in; a word carried only where every channel is an unnamed request of the figure's own, in that turn or a
+       later one; every other part of the report as it was; the stop words the comparison tool's
+   13  origins that cannot be computed: the report is written, says so, and is otherwise the same
+   14  a saved request that is missing, broken or another call's: `unavailable`, nothing missing, nothing carried,
+       nothing for a reader; every other request and the rest of the report as they were
+   15  a word sent in one place alone: each place another could tell it is `named`; each way the figure's own
+       words can come back to it, a tool's description, and what is said after it asked, are not
 """
 
 import argparse
@@ -33,10 +41,10 @@ from pathlib import Path
 import sys
 import tempfile
 
-from choir import detective as det
+from choir import detective as det, oracle_origin as oo, scorecard as sc
 from choir.reconcile import METHOD
 from core.trace import TRACES_DIR
-from scripts import detective as replay
+from scripts import compare_traces, detective as replay
 
 CAST = ["alpha", "beta", "gamma", "delta"]
 FAILED_RUN = "20261216T160407Z-1ade"
@@ -154,6 +162,107 @@ def chain_ring(root, name):
            hits=[("railway", ["turn:2.1:beta"])])
     t.round_complete(3, order3, ["grounded"])
     return t.write(topology="token_ring")
+
+
+def user(doc):
+    """One user message, as choir.figure_turn sends it: the question is text, the rest is JSON."""
+    return {"role": "user", "content": doc if isinstance(doc, str) else json.dumps(doc)}
+
+
+def spoke(fid, rnd, seat, said=("I speak.",), locator="Ch. I"):
+    """A turn as the transcript shows it (choir.token_ring.transcript_entry)."""
+    return {"round": rnd, "seat": seat, "speaker": fid.title(), "speaker_id": fid, "said": list(said),
+            "citations": [{"passage_id": "p-9", "locator": locator}], "fact_citations": [], "consulted_oracle": False}
+
+
+def looked(name, arguments, output, call_id):
+    """A figure's own tool call and the result it was sent."""
+    return [{"type": "function_call", "name": name, "call_id": call_id, "arguments": json.dumps(arguments)},
+            {"type": "function_call_output", "call_id": call_id, "output": json.dumps(output)}]
+
+
+def sends(t, fid, inputs, instructions="Be brief.", calls=("ask_oracle",), body=None):
+    """One model call of a figure: its saved request, and the event that names it. body: other bytes for the file."""
+    raw = t.dir / "raw"
+    raw.mkdir(exist_ok=True)
+    name = f"{len(t.events) + 1:04d}-{fid}-figure-rt1.json"
+    (raw / name).write_text(json.dumps({"request": {
+        "instructions": instructions, "input": inputs, "tools": [{"name": "ask_oracle", "description": "a zeppelin"}]},
+        "response": {}}) if body is None else body, encoding="utf-8")
+    t.emit("round_trip", {"raw_file": name, "tool_calls_requested": [{"name": c} for c in calls]}, fid)
+    return raw / name
+
+
+def asking(root, name):
+    """A ring of two rounds. alpha is shown a passage with "employer" in it, then asks after an employer visa
+    (partly) and of what the question holds (named), and says "visa", "employer" and "live"; in round 2 it
+    asks after a passport (unnamed) and still says "visa". beta says "visa" from alpha's turn."""
+    t = Trace(root, name)
+    t.start()
+    question = user("How should one live?")
+
+    def turn(fid, rnd, seat, asks=(), hits=(), view=None, sent=(), opened=()):
+        r = rnd if rnd > 1 else None
+        t.emit("figure_bound", {"figure_id": fid}, fid, r)
+        if view:
+            t.emit("turn_view", {"round": rnd, "seat": seat, "transcript_turns": view[0],
+                                 "oracle_requests_carried": view[1]}, fid, rnd)
+        for pid in opened:
+            t.emit("passage_opened", {"passage_id": pid}, fid)
+        if asks:
+            sends(t, fid, [question, *sent])
+        for number, concept in asks:
+            t.emit("oracle_request", {"number": number, "concept": concept}, fid, None, "oracle")
+            t.emit("oracle_bridge", {"number": number, "answer": {
+                "status": "bridged", "explanation": f"It is {concept}."}}, fid, None, "oracle")
+        said = {"status": "grounded", "position": f"{fid} speaks", "reasoning": "r", "citations": [],
+                "extrapolation": [], "insufficiency": None}
+        t.emit(*(("contribution", {"contribution": said}) if rnd == 1 else
+                 ("ring_turn", {"round": rnd, "seat": seat, "turn": said})), fid, r)
+        listed = [{"stems": [w], "matched_surface": w, "lineages": ["lin"], "start_token": i, "channels": ch}
+                  for i, (w, ch) in enumerate(hits)]
+        t.emit("horizon_reconciliation", {
+            "hits": listed, "unbridged": [h for h in listed if not h["channels"]], "bridges_unused": [],
+            "uptake": {}, "horizon_gaps": [], "method": METHOD}, fid, r)
+    turn("alpha", 1, 1, [(1, "Employer Visa"), (2, "how to live"), (3, "telegraph")], opened=["p-1"], sent=[
+        *looked("search_my_corpus", {"query": "wages"}, {"results": [{"passage_id": "p-2", "preview": "a telegraph"}]}, "c1"),
+        *looked("open_passage", {"passage_id": "p-1"}, {"passage_id": "p-1", "text": "The employer paid."}, "c2")], hits=[
+        ("visa", ["oracle:1"]), ("employer", ["oracle:1", "passage:p-1"]), ("live", ["question", "oracle:1"]),
+        ("wire", ["oracle:1", "oracle:2"]), ("steam", [])])
+    for seat, fid in enumerate(CAST[1:], 2):
+        turn(fid, 1, seat)
+    t.round_complete(1, CAST, ["grounded"] * 4)
+    r1 = [[1, s] for s in range(1, 5)]
+    turn("alpha", 2, 1, [(4, "passport"), (5, "visa")], view=(r1, [1, 2, 3]), sent=[
+        user({"transcript": [spoke(f, 1, s) for s, f in enumerate(CAST, 1)]}),
+        user({"your_oracle_answers": [{"round": 1, "number": 1, "concept": "Employer Visa", "returned": {
+            "status": "bridged", "explanation": "It is Employer Visa."}}]})], hits=[
+        ("visa", ["oracle:1.1"]), ("passport", ["oracle:4", "oracle:1.1"])])
+    turn("beta", 2, 2, view=(r1 + [[2, 1]], []), hits=[("visa", ["turn:1.1:alpha"])], asks=[(1, "alpha speaks")],
+         sent=[user({"transcript": [spoke("alpha", 2, 1, ["alpha speaks"])]})])
+    for seat, fid in enumerate(CAST[2:], 3):
+        turn(fid, 2, seat, view=(r1, []))
+    t.round_complete(2, CAST, ["grounded"] * 4)
+    return t.write(topology="token_ring")
+
+
+def met(root, name, concept="zeppelin", sent=(), later=(), **trip):
+    """alpha's request in round 2, in a run where it was sent `sent` beside a plain question, transcript and
+    obligations: its class. later: what beta says after it, in the same round."""
+    t = Trace(root, name)
+    t.start()
+    t.emit("figure_bound", {"figure_id": "alpha"}, "alpha", 2)
+    t.emit("turn_view", {"round": 2, "seat": 1, "transcript_turns": [[1, 1], [1, 2]],
+                         "oracle_requests_carried": []}, "alpha", 2)
+    sends(t, "alpha", [user("How should one live?"), *sent], **trip)
+    t.emit("oracle_request", {"number": 1, "concept": concept}, "alpha", None, "oracle")
+    for word in later:
+        said = {"position": word, "reasoning": word, "extrapolation": [word]}
+        t.emit("figure_bound", {"figure_id": "beta"}, "beta", 2)
+        t.emit("ring_turn", {"round": 2, "seat": 2, "turn": said}, "beta", 2)
+        sends(t, "beta", [user({"transcript": [spoke("beta", 2, 2, [word])]})])
+        sends(t, "alpha", [user({"transcript": [spoke("beta", 2, 2, [word])]})])  # alpha's next call, after it asked
+    return [x["class"] for x in oo.read_requests(t.events, "token_ring", t.dir)]
 
 
 def turns_of(report, fid):
@@ -372,6 +481,131 @@ def offline() -> int:
                 hard = repr(error)
             case(label, hard == [("john_locke", 1, "technology")]
                  and before == {p.name: p.stat().st_mtime_ns for p in run.iterdir()}, str(hard))
+
+        # 12
+        d = asking(root, "asking")
+        r = det.build_report(d)
+        got = [[(o["number"], o["class"], o["missing"], [(w["surface"], w["round"]) for w in o["carried"]])
+                for o in t["oracle_origins"]] for t in turns_of(r, "alpha")]
+        want = [[(1, "partly", ["visa"], [("visa", 1), ("visa", 2), ("passport", 2)]), (2, "named", [], []),
+                 (3, "named", [], [])],
+                [(4, "unnamed", ["passport"], [("passport", 2)]), (5, "named", [], [])]]
+        # Round 2 before its end, as a live page reads it: beta was shown alpha's turn of that round.
+        def told_of(events):
+            try:
+                return oo.origins(events, "token_ring", d)
+            except KeyError as error:
+                return repr(error)
+        open_round = [e for e in det.load_events(d) if (e["type"], e["round"]) not in (
+            ("round_complete", 2), ("run_complete", None))]
+        level = r["run_level"]
+        case("12 where an Oracle request came from: the class, the missing words, what was carried",
+             got == want and level["oracle_origins"] == {
+                 "status": "ok", "named": 4, "partly": 1, "unnamed": 1, "unavailable": 0, "carried": 2}
+             and [[o["class"] for o in t["oracle_origins"]] for t in turns_of(r, "beta")] == [[], ["named"]]
+             and told_of(open_round) == told_of(det.load_events(d))
+             and r["schema_version"] == 3 and level["hard_findings"] == 1 and level["signals"] == {}
+             and level["soft"] == "not assessed (6f.3)"
+             and [x["missing"] for x in oo.unshown(det.load_events(d), d)] == [["Visa"], ["passport"]]
+             and oo.STOP == compare_traces.STOP,
+             f"{got} {level}")
+
+        clean = hub(root, "clean")  # nothing found by a pass that ran: no request changes that, here or on the card
+        ran = {"status": "ok", "soft_count": 0, "soft_findings_by_turn": {}, "bridges": [], "ledger": []}
+        told = det.build_report(d, ran)
+        for x in (told, quiet := det.build_report(clean, ran)):
+            for t in (t for ts in x["figures"].values() for t in ts):
+                t["hard"] = []
+            x["run_level"]["hard_findings"] = 0
+        cards = [{k: sc.measure_detective(x, ran)[k] for k in ("soft", "hard", "status", "colour", "display")}
+                 for x in (told, quiet)]
+        case("12 the signal is no finding: soft stays 0, and the card's counts, status and colour with it",
+             told["run_level"]["soft"] == 0 and cards[0] == cards[1] and cards[0]["soft"] == 0, f"{cards}")
+
+        # 13
+        real, oo.read_requests = oo.read_requests, lambda *a, **k: {}["no such thing"]
+        try:
+            broken, shown = det.build_report(d), oo.unshown(det.load_events(d), d)
+        except KeyError as error:
+            broken, shown = {**r, "run_level": {**r["run_level"], "oracle_origins": repr(error)}}, None
+        finally:
+            oo.read_requests = real
+
+        def without(report):
+            report = json.loads(det.serialise(report))
+            for t in [report["run_level"], *(t for ts in report["figures"].values() for t in ts)]:
+                t.pop("oracle_origins")
+            return report
+        case("13 origins that cannot be computed: said so, and the rest of the report the same",
+             broken["run_level"]["oracle_origins"] == {"status": "failed", "error": "KeyError"}
+             and shown == [] and without(broken) == without(r), str(broken["run_level"]["oracle_origins"]))
+
+        # 14
+        for how in ("gone", "broken", "no transcript speaker", "another call"):
+            e = asking(root, f"unread {how}")
+            events = det.load_events(e)
+            first = next(x for x in events if x["type"] == "round_trip")
+            raw = e / "raw" / first["payload"]["raw_file"]
+            if how == "gone":
+                raw.unlink()
+            elif how == "broken":
+                raw.write_text(raw.read_text(encoding="utf-8")[:-40], encoding="utf-8")
+            elif how == "another call":
+                first["payload"]["tool_calls_requested"] = [{"name": "open_passage"}]
+                (e / "events.jsonl").write_text("".join(json.dumps(x) + "\n" for x in events), encoding="utf-8")
+            else:
+                doc = json.loads(raw.read_text(encoding="utf-8"))
+                doc["request"]["input"].append(user({"transcript": [{"said": ["visa"]}]}))
+                raw.write_text(json.dumps(doc), encoding="utf-8")
+            u = det.build_report(e)
+            got = [[(o["class"], o["missing"], [w["surface"] for w in o["carried"]]) for o in t["oracle_origins"]]
+                   for t in turns_of(u, "alpha")]
+            a, b = without(u), without(r)
+            a["run"], b["run"] = None, None  # its name, and the hash of its events
+            case(f"14 the saved request can't be read ({how}): unavailable, and nothing shown",
+                 got == [[("unavailable", [], [])] * 3, [("unnamed", ["passport"], []), ("named", [], [])]]
+                 and u["run_level"]["oracle_origins"] == {"status": "ok", "named": 2, "partly": 0, "unnamed": 1,
+                                                          "unavailable": 3, "carried": 0}
+                 and [x["missing"] for x in oo.unshown(det.load_events(e), e)] == [["passport"]] and a == b,
+                 f"{got} {u['run_level']['oracle_origins']}")
+
+        # 15
+        z = "zeppelin"
+        duties = {"must_answer": [], "own_question": None, "challenges_raised": {"unresolved": 0}, "challenges_against": []}
+        answer = {"round": 1, "number": 1, "concept": "a kite", "returned": {"status": "bridged", "explanation": "It flies."}}
+        told = {
+            "the question": {"sent": [user(f"Is a {z} safe?")]},
+            "the instructions": {"instructions": f"You wrote of the {z}."},
+            "another's turn (its extrapolation)": {"sent": [user({"transcript": [spoke("beta", 1, 2, ["p", f"a {z}"])]})]},
+            "another's citation supports": {"sent": [user({"transcript": [spoke("beta", 1, 2, ["p", "r", "e", f"on {z}s"])]})]},
+            "another's locator": {"sent": [user({"transcript": [spoke("beta", 1, 2, locator=f"The {z}, I")]})]},
+            "a question put to it": {"sent": [user({"your_obligations": {**duties, "must_answer": [
+                {"id": "q1", "from": "beta", "text": f"What of the {z}?"}]}})]},
+            "a challenge against it": {"sent": [user({"your_obligations": {**duties, "challenges_against": [
+                {"id": "c1", "from": "beta", "claim": f"The {z} fails."}]}})]},
+            "an earlier Oracle answer": {"sent": [user({"your_oracle_answers": [
+                {**answer, "returned": {"status": "bridged", "explanation": f"A {z}."}}]})]},
+            "a passage": {"sent": looked("open_passage", {"passage_id": "p-1"}, {"passage_id": "p-1", "text": f"the {z}"}, "c")},
+            "a search preview": {"sent": looked("search_my_corpus", {"query": z}, {"results": [{"preview": f"the {z}"}]}, "c")}}
+        own = {
+            "nothing": {},
+            "its own earlier turn": {"sent": [user({"transcript": [
+                spoke("alpha", 1, 1, ["p", f"a {z}"], locator=z), spoke("beta", 1, 2)]})]},
+            "its own search query": {"sent": looked("search_my_corpus", {"query": z}, {"results": []}, "c")},
+            "its own refused request": {"sent": looked("ask_oracle", {"concept": f"{z}?", "where_encountered": z},
+                                                       {"error": "not_a_concept: name one term"}, "c")},
+            "a result's echo of its call": {"sent": looked("open_passage", {"passage_id": z}, {"passage_id": z, "text": "t"}, "c")},
+            "an error's echo of its call": {"sent": looked("open_passage", {"passage_id": z}, {"error": f"no passage {z}"}, "c")},
+            "its own open question": {"sent": [user({"your_obligations": {**duties, "own_question": {
+                "id": "q1", "to": "beta", "text": f"What of the {z}?"}}})]},
+            "the concept beside an earlier answer": {"sent": [user({"your_oracle_answers": [{**answer, "concept": z}]})]},
+            "its own reasoning and message": {"sent": [{"type": "reasoning", "summary": [{"text": z}]},
+                                                       {"type": "message", "role": "assistant", "content": z}]},
+            "said by another later in the round": {"later": [z]}}
+        for places, want in ((told, "named"), (own, "unnamed")):
+            for place, made in places.items():
+                got = met(root, f"met {want} {place}".replace("'", ""), **made)
+                case(f"15 a word only in {place}: {want}", got == [want], str(got))
 
     for label, ok, detail in rows:
         print(f"{'PASS' if ok else 'FAIL'}  {label}")

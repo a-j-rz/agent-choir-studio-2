@@ -75,7 +75,8 @@ so they run with no phrases
         and an end mark away from `printed`, or in ordinary case where that is all capitals
     56  every phrase stands in the passage it names, in this machine's corpora; without them, a SKIP
     57  the first line of a kind is the phrase and the next is ours, for every figure and kind, in both
-        topologies; every other line is the one the run has with no phrases
+        topologies; every other line is the one the run has with no phrases, and so is the first where another
+        figure has just said the same words (104)
     58  a prefix reads as the whole at every event. A turn whose own notices are still being written is
         left out until its stop, as the page leaves it: a refusal is recorded after the turn it refuses
     59  the addressee never chooses the phrase, and is never in it
@@ -167,6 +168,10 @@ P11-A_18: round 1 of a chat reads as a chat (96 to 99 need a JavaScript engine: 
    101  P12-A_01b: a solo run and an openings run, though the Host routed both to a token-ring, are drawn by the
         page's own chat() as their own day line over the grid, never as a chat: no round, no opening line, no
         "Round 1"; the view says which (run.topology) and its turns have no round
+   102  P13-A: under an Oracle request, the words nobody had shown the figure; nothing under any other
+   103  P13-A: a run's "solo" is there from its solo_arm event on, and in no run without one
+   104  P13-A: two figures who share a phrase never say it twice running; the second has our line, and the
+        phrase at its next
 
     29  historical: every live run's script builds at every step; every place slices to its quote;
         cases 30 to 32 hold on every live run, and case 57's rule
@@ -415,10 +420,14 @@ def strings(obj) -> set[str]:
 
 def invented(view, prefix) -> set[str]:
     """Strings with no source: not a value in the events, a roster name or a code, nor the one thing
-    the view derives, the hostname of an address the Researcher opened."""
+    the view derives, the hostname of an address the Researcher opened. An Oracle request's `unshown` words
+    are its own concept's. The run's "solo" is its solo_arm event's, and only there."""
+    if view["run"].get("topology") == "solo" and any(e["type"] == "solo_arm" for e in prefix):
+        view = {**view, "run": {k: v for k, v in view["run"].items() if k != "topology"}}
     opened = {urlsplit(e["payload"]["url"]).hostname.removeprefix("www.") for e in prefix
               if e["type"] == "research_fetch"}
-    return strings(view) - strings(prefix) - set(NAMES.values()) - CODES - opened
+    asked = {w for t in view["turns"] for o in t["private"]["oracle"] for w in o.get("unshown", []) if w in o["concept"]}
+    return strings(view) - strings(prefix) - set(NAMES.values()) - CODES - opened - asked
 
 
 def write(root: Path, run: Run, finished=True, body=None) -> Path:
@@ -1297,6 +1306,58 @@ def case_32(m):
     check(len(set(chosen)) == 1, f"the probe's seqs do not all choose one variant: {chosen}", m)
     m += steady(r.events, "synthetic")
     m += steady(ring_run().events, "ring")
+
+
+def case_103(m):
+    """The "solo" of a run is its solo_arm event's: from that event on, and in no run without one."""
+    def run(solo):
+        r = Run().host("hub_and_spoke")
+        if solo:
+            r.emit("solo_arm", "system", {"name": "astra", "model": "a model"})
+        for f in CAST:
+            r.bind(f)
+        r.speak(A)
+        return r.end("run_failed", error="x").events
+    for solo in (True, False):
+        events = run(solo)
+        for n in range(1, len(events) + 1):
+            view, there = build_view(events[:n], NAMES), any(e["type"] == "solo_arm" for e in events[:n])
+            check(view["run"].get("topology") == ("solo" if there else None),
+                  f"solo_arm {there}, first {n}: {view['run'].get('topology')!r}", m)
+            check(not invented(view, events[:n]), f"first {n}: {sorted(invented(view, events[:n]))[:3]}", m)
+        labelled = {**view, "run": {**view["run"], "topology": "solo"}}
+        check(invented(labelled, events) == (set() if solo else {"solo"}), "a label with no event passes", m)
+        check("solo" in invented({**labelled, "elsewhere": "solo"}, events), "a \"solo\" elsewhere passes", m)
+
+
+def case_104(m):
+    """Two figures with one phrase, "I would fain know.": never twice running; the second has our line, and
+    its phrase at its next."""
+    shared = {f: veneer.phrases[f]["asks"]["shown"] for f in ("john_locke", "thomas_hobbes")}
+    check(len(set(shared.values())) == 1, f"the probe's two no longer share a phrase: {shared}", m)
+
+    def asked(*rounds):
+        r = Run().host()
+        for f in CAST:
+            r.bind(f)
+        for f in CAST:
+            r.speak(f)
+        for n, order in enumerate(rounds, 2):
+            for i, f in enumerate(order, 1):
+                r.bind(f, n, i)
+                r.speak(f, n, i, question={"to": D, "text": "q"})
+        events = json.loads(json.dumps(r.events).replace(B, "john_locke").replace(C, "thomas_hobbes"))
+        view = build_view(events, NAMES)
+        m.extend(steady(events, "one phrase"))
+        replaced(view, "one phrase", m)
+        return [(t["figure_id"], (x["question"].get("own") or {}).get("shown")) for t, x in
+                zip(view["turns"], veneer.script(view)["turns"]) if x["question"]]
+    words = shared["john_locke"]
+    locke, hobbes = ("john_locke", words), ("thomas_hobbes", words)
+    got = asked((B, C), (C,), (C,))
+    check(got == [locke, ("thomas_hobbes", None), hobbes, ("thomas_hobbes", None)], f"running: {got}", m)
+    got = asked((B, A, C))
+    check(got[0] == locke and got[2] == hobbes, f"with a line between them: {got}", m)
 
 
 def history_10b(run_dir: Path) -> tuple[list[str], int]:
@@ -2407,6 +2468,46 @@ def case_101(m):
     return None
 
 
+def case_102(m):
+    """S13: under a request in words nobody had shown the figure, those words; under any other, nothing."""
+    r = Run().host()
+    for f in CAST:
+        r.bind(f)
+    asked = {n: {"request": {"instructions": "Be brief.", "input": [{"role": "user", "content": told}]}}
+             for n, told in ((1, "the employer paid"), (2, "a question"), (3, "a visa"))}
+    for number, concept in ((1, "Employer Visa <b>"), (2, "a question"), (3, "Visa")):
+        r.emit("round_trip", "figure", {"est_cost_usd": 0, "raw_file": f"asked-{number}.json",
+                                        "tool_calls_requested": [{"name": "ask_oracle"}]}, A)
+        r.emit("oracle_request", "oracle", {"number": number, "concept": concept, "where_encountered": "w",
+                                            "repeat_of": None}, A)
+        r.bridge(A, number) if number > 1 else r.emit("oracle_bridge", "oracle", {"number": 1, "answer": {
+            "status": "bridged", "explanation": "a visa", "anchors": [], "left_out": []}}, A)
+    r.emit("oracle_request_refused", "oracle", {"number": 4, "concept": "passport", "reason": "x"}, A)
+    r.speak(A)
+    want = {1: ["Visa"], 2: None, 3: None, 4: None}
+    with tempfile.TemporaryDirectory() as tmp:
+        d = write(Path(tmp), r)
+        for number, body in asked.items():
+            (d / "raw" / f"asked-{number}.json").write_text(json.dumps(body), encoding="utf-8")
+        for n in range(1, len(r.events) + 1):  # at every step: as soon as it asks, and the same from then on
+            view = load_view(d, upto=n)["view"]
+            for o in (o for t in view["turns"] for o in t["private"]["oracle"]):
+                check(o.get("unshown") == want[o["number"]] and ("unshown" in o) == (want[o["number"]] is not None),
+                      f"after {n}: request {o['number']} says {o.get('unshown')}", m)
+            check(not invented(view, r.events[:n]), f"after {n}: {invented(view, r.events[:n])}", m)
+        (d / "raw" / "asked-1.json").unlink()  # it cannot be told: nothing, and no error
+        lost = load_view(d)["view"]
+        check(not any("unshown" in o for t in lost["turns"] for o in t["private"]["oracle"]), "told without the file", m)
+    got = drawn(f"V={json.dumps(view)};S={json.dumps(veneer.script(view))};const bot=()=>'';const OUT=oracle(V.turns[0]);",
+                *NAMING, "parts", "say", "lines", "ORACLE", "oracle")
+    if isinstance(got, Skip):
+        return got
+    each = got.split('<div class="orc">')[1:]
+    check([("Nobody had shown it: “Visa”." in plain_text(x)) for x in each] == [True, False, False, False]
+          and got.count("Nobody had shown it") == 1, f"the thread: {plain_text(got)}", m)
+    return None
+
+
 def case_100(m):
     for topology, line in (("token_ring", OPENS_1), ("hub_and_spoke", None)):
         r = Run().host(topology)
@@ -2656,10 +2757,11 @@ def said_by(view, script):
 
 def replaced(view, name, m) -> list[tuple[str, str]]:
     """Section 2's rule on one view, against the same view's script with no phrases: the (figure, kind)
-    of every phrase shown, and a miss for any other difference."""
+    of every phrase shown, and a miss for any other difference. A phrase whose words are those of the last line
+    of its kind is not shown, and must not be: ours stands there, and the phrase is still that figure's to use."""
     with unphrased():
         ours = veneer.script(view)
-    got, shown = veneer.script(view), []
+    got, shown, last = veneer.script(view), [], {}  # last: kind → the phrase shown last; None: ours was
     was, now = list(said_by(view, ours)), list(said_by(view, got))
     check(len(was) == len(now), f"{name}: {len(was)} lines, now {len(now)}", m)
     for (fid, old), (_, new) in zip(was, now):
@@ -2671,10 +2773,12 @@ def replaced(view, name, m) -> list[tuple[str, str]]:
             if mine is None:  # ours, or none: the same with no phrases
                 check(new == ours["cast"][fid]["greets"], f"{name}: {fid} greets: {new}", m)
                 continue
-        elif not mine or (fid, kind) in shown:
+        elif not mine or (fid, kind) in shown or mine["shown"] == last.get(kind):
             check(new == old, f"{name}: {fid}: {new}, not {old}", m)
+            last[kind] = None
             continue
         shown.append((fid, kind))
+        last[kind] = mine["shown"]
         to = next((p for p in old["parts"] if "name" in p), None) if kind in ADDRESSED else None
         more = [{"text": veneer.CHALLENGE_STANDS}] if text(old).endswith(
             " " + veneer.CHALLENGE_STANDS) else []
@@ -4087,6 +4191,9 @@ CASES = [
     ("99 private rooms as before: the day line and the grid", case_99),
     ("100 the veneer: a chat's opening line from the fixed cast on, none in private rooms; the end line", case_100),
     ("101 solo and openings: their own day line over the grid, never a chat", case_101),
+    ("102 the Oracle's thread: the words nobody had shown the figure, and nothing under any other", case_102),
+    ("103 a run's \"solo\" is its solo_arm event's, and no run without one has it", case_103),
+    ("104 two figures with one phrase: never twice running", case_104),
 ]
 
 

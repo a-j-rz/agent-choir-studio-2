@@ -28,8 +28,11 @@ Nothing is paraphrased, summarised or joined, and a field that is missing stays 
               and, if the substrate changed, after which round, the gap, the Host's reason, the
               appended view and fact ids, the id mapping and the intervention's Researcher cost;
               if it failed, the reasons. None when no check ran
+    oracle_unshown  (Phase 13) each request to the Oracle that used words nobody had shown the figure
+              (choir.oracle_origin.unshown); the exchange in its turn then holds `unshown`, those words
 
-Never read: corpora/, the view's answer text, raw/ files.
+Never read: corpora/, the view's answer text. Of raw/, only what `oracle_unshown` needs: the requests in
+which a figure asked the Oracle.
 """
 
 import json
@@ -37,6 +40,7 @@ from pathlib import Path
 from typing import Any
 
 from choir.detective import segment_turns, topology_of, load_ring, cast_of
+from choir.oracle_origin import unshown
 
 RING_OBJECTS = ("stances", "withdrawals", "challenges", "challenge_moves")
 
@@ -237,6 +241,12 @@ def choir_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] 
             "contributions": [turn_record(t, names, passages, [], models) for t in here]}
 
 
+def turns_of(choir: dict[str, Any] | None) -> list[dict[str, Any]]:
+    if choir is None:
+        return []
+    return [t for r in choir["rounds"] for t in r["turns"]] if "rounds" in choir else choir["contributions"]
+
+
 def editor_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] | None:
     out = _first(events, "editor_output")
     data = _json(run_dir / "editor_output.json")
@@ -337,6 +347,12 @@ def intervention_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
 
 def build_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any]:
     run_dir = Path(run_dir)
-    return {"host": host_record(events), "choir": choir_record(run_dir, events),
+    choir, asked = choir_record(run_dir, events), unshown(events, run_dir)
+    missing = {(r["figure"], r["number"]): r["missing"] for r in asked}
+    for t in turns_of(choir):
+        for o in t.get("oracle") or []:
+            if (t["figure_id"], o["number"]) in missing and "refused" not in o:
+                o["unshown"] = missing[t["figure_id"], o["number"]]
+    return {"host": host_record(events), "choir": choir, "oracle_unshown": asked,
             "editor": editor_record(run_dir, events), "research": research_record(events),
             "intervention": intervention_record(events)}

@@ -146,6 +146,8 @@ WHY_WORDS = {"horizon_preflight": "The check of what each figure could know didn
              "internal_error": "Something broke in our own code.",
              "other": "The reason isn’t one we have words for.",
              "stopped": "It was stopped before it finished."}
+# The provider's own refusal (core.llm.LIMIT_CODES), not the run's cap.
+ACCOUNT_LIMIT = "The account’s or the project’s spending limit was reached. Nothing is wrong with the question."
 RESEARCH_FAULT_WORDS = {  # why a Researcher's output could not be used: saved runs and new ones
     "claims_on_unfound": "The Researcher listed facts under something it had marked as not found.",
     "found_without_claims": "The Researcher marked something as found and listed no fact.",
@@ -545,7 +547,35 @@ def catch_words(rate: dict[str, Any] | None) -> str:
             f"It caught {', then '.join(caught)}. We wrote the plants, so treat that as its best case.")
 
 
+def _origins(run) -> list[dict[str, Any]]:
+    """Phase 13 (S13): the requests to the Oracle whose words nobody had shown the figure. Never a finding,
+    a mark or a colour: a line, the requests, and how they were matched."""
+    asked = run.record.get("oracle_unshown") or []
+    if not asked:
+        return []
+
+    def one(r):
+        said = f"Nobody had shown it: “{', '.join(r['missing'])}”."
+        for rnd in dict.fromkeys(w["round"] for w in r["carried"]):
+            used = listed(f"“{w['surface']}”" for w in r["carried"] if w["round"] == rnd)
+            said += f" It then used {used}{'' if run.alone else f' in round {rnd}'}, with no other source."
+        return {"text": f"{run.turn(r['figure'], r['round'])}: “{run.words(r['concept'])}”", "under": said,
+                "url": None, "mark": None, "note": None, "disputed": None}
+    return [{"title": "What it asked the Oracle" if len({r["figure"] for r in asked}) == 1 else
+             "What they asked the Oracle", "lines": [
+                 f"{many(len(asked), 'request')} to the Oracle used words nobody had shown the figure. The "
+                 "Oracle’s answer makes them count as supplied, so check whose idea it was."]},
+            {"title": None, "facts": [one(r) for r in asked]},
+            {"title": None, "lines": [
+                "Matched by words, so a thing asked about in other words can appear here too."]}]
+
+
 def _detective(run) -> dict[str, Any]:
+    row = _detective_row(run)
+    return {**row, "sections": row["sections"] + _origins(run)}
+
+
+def _detective_row(run) -> dict[str, Any]:
     m, at = run.m["detective"], ("evidence", "detective", "Detective")
     status, turns = m["pass_status"], m.get("turns") or []
     if status == "report_failed":
@@ -1138,6 +1168,8 @@ def ended_words(run) -> tuple[str, str] | None:
         return f"This run was stopped {where}.", WHY_WORDS["stopped"]
     who = {"editor": "The Editor"}.get(ended["stage"], "The Host")
     why = say(WHY_WORDS, ended["class"]).format(who=who)
+    if ended["class"] == "budget_exhausted" and ended.get("source") == "account_quota":
+        why = ACCOUNT_LIMIT
     if ended["reasons"]:
         why = " ".join(say(RESEARCH_FAULT_WORDS, r) for r in ended["reasons"])
     if ended["figures"]:

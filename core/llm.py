@@ -6,7 +6,7 @@ emits a `tool_result` event. It never stops silently: the loop ends either `answ
 `round_trip_cap_reached` event.
 
 Retry (Decisions K9, amended in 10d): a request the server turned away
-because it is busy (5xx, or a 429 other than insufficient_quota) is retried up to three times, after
+because it is busy (5xx, or a 429 whose code is not in LIMIT_CODES) is retried up to three times, after
 the waits in config; a timeout or a connection error once. Each error is judged by its own kind, and
 no request is sent more than four times. Every retry is logged as `round_trip_retry`, before its
 wait; the last failure, or any final error, as `round_trip_failed`, and raised. The retry wraps only
@@ -21,7 +21,8 @@ call: the first time it raises, `on_text_failed` says so and it is not called ag
 
 Budget (8b, D1): the run's spend (est_cost_usd of every round trip, and the Researcher's searches)
 is counted on the trace, and checked before every request, its retry included: at or over the run's
-cap it emits budget_exhausted and raises RunBudgetExhausted. A 429 insufficient_quota emits the same
+cap it emits budget_exhausted and raises RunBudgetExhausted. A 429 whose code is in LIMIT_CODES (the
+account's quota, or the project's spend limit) emits the same
 event (source account_quota) and raises AccountQuotaExhausted, never retried. Both are
 BudgetExhausted, which every role-level catch-all lets through: a budget stop fails the run.
 
@@ -101,7 +102,7 @@ class RunBudgetExhausted(BudgetExhausted):
 
 
 class AccountQuotaExhausted(BudgetExhausted):
-    """The provider's 429 insufficient_quota (source account_quota)."""
+    """The provider's 429 for the account's or the project's spending limit (source account_quota)."""
 
 
 class ToolCallInvalid(Exception):
@@ -115,6 +116,14 @@ class ToolError(Exception):
     def __init__(self, tool: str):
         super().__init__(f"tool {tool!r} raised")
         self.tool = tool
+
+
+# The codes, exactly, of a 429 that waiting cannot cure.
+LIMIT_CODES = ("insufficient_quota", "project_spend_limit_exceeded")
+
+
+def _spending_limit(error: Exception) -> bool:
+    return isinstance(error, openai.RateLimitError) and error.code in LIMIT_CODES
 
 
 class NoUsage(openai.OpenAIError):
@@ -161,7 +170,7 @@ def _retry_rule(error: Exception) -> tuple[str, tuple[float, ...]]:
     if isinstance(error, openai.APIConnectionError):  # timeouts included
         return "connection", (CALLS.retry_wait_s,)
     if isinstance(error, openai.InternalServerError) or (
-            isinstance(error, openai.RateLimitError) and error.code != "insufficient_quota"):
+            isinstance(error, openai.RateLimitError) and not _spending_limit(error)):
         return "busy", CALLS.busy_retry_waits_s
     return "final", ()
 
@@ -286,11 +295,12 @@ async def _create(client, request: dict[str, Any], trace: RunTrace, role: str, t
                 "attempts": attempt, "error": repr(error)})
             if transient:
                 raise TransientExhausted(f"{role} trip {trip}: {error!r}") from error
-            if isinstance(error, openai.RateLimitError) and error.code == "insufficient_quota":
+            if _spending_limit(error):
                 detail = _budget_event(trace, role, "account_quota")  # 8b (D1): stops the run
                 trace.emit("budget_exhausted", role, detail)
                 raise AccountQuotaExhausted(
-                    f"account quota exhausted at {role}: {error!r}", source="account_quota",
+                    f"the account's or the project's spending limit was reached at {role}; nothing is "
+                    f"wrong with the question: {error!r}", source="account_quota",
                     role=role, figure=detail["figure"], spent_usd=detail["spent_usd"],
                     cap_usd=detail["cap_usd"]) from error
             raise

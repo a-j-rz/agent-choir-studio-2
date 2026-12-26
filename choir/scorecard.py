@@ -1045,8 +1045,8 @@ _STAGE_AT = {"host_bound": "host_triage", "host_score_bound": "host_score", "hos
 
 
 def how_it_ended(run_dir: Path, events, facts) -> dict[str, Any] | None:
-    """{stage, class, figures, reasons} of a run that failed or was stopped, else None. Codes only: an
-    error's text is never in it (Decisions N8)."""
+    """{stage, class, figures, source (a budget stop's), reasons} of a run that failed or was stopped, else
+    None. Codes only: an error's text is never in it (Decisions N8)."""
     if facts["status"] not in ("failed", "aborted"):
         return None
     if facts["status"] == "aborted":
@@ -1061,7 +1061,7 @@ def how_it_ended(run_dir: Path, events, facts) -> dict[str, Any] | None:
         figures = {e["figure"]: e["payload"].get("failure_class") for e in events
                    if e["type"] == "figure_failed" and e.get("figure")}
     return {"stage": named.get("stage") or stage, "class": named.get("class") or cls,
-            "figures": figures or {},
+            "figures": figures or {}, "source": named.get("source"),
             "reasons": list((_first(events, "researcher_failed") or {}).get("payload", {})
                             .get("reasons") or [])}
 

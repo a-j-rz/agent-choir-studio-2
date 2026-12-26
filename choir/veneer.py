@@ -27,8 +27,10 @@ A figure's own printed words (P10-H; choir/phrases.json, read once, at import). 
 run that a figure needs a line of a kind it has a phrase for, the line carries `own`: {"shown",
 "source", "passage_id", "to"}, `to` the addressee where our line names one, else None. `parts` then
 holds only words of ours that follow, or nothing: the two never share a string, and no name goes
-inside the printed words. After that, and for every other kind, the line is ours. The speaker, the
-kind and what that speaker has used decide it; the addressee never does.
+inside the printed words. After that, and for every other kind, the line is ours. Two figures can share
+a phrase: where its words are those of the last line shown of that kind, the line is ours this time, and
+the phrase waits for that figure's next. The speaker, the kind, what that speaker has used and the last
+line of the kind decide it; the addressee never does.
 """
 
 import json
@@ -237,19 +239,23 @@ class _Variants:
 
 
 class _Own:
-    """A figure's own printed words, each kind once in a run. Asked in the order things were said,
-    like _Variants; a line that is withheld never asks."""
+    """A figure's own printed words, each kind once in a run and never the words just shown. Asked in
+    the order things were said, like _Variants; a line that is withheld never asks."""
 
     def __init__(self):
         self.used: set[tuple[str, str]] = set()
+        self.last: dict[str, str | None] = {}  # kind → the printed words last shown; None: ours were
 
     def line(self, figure_id: str, kind: str, to: dict[str, str] | None = None,
              follows: str = "") -> dict[str, Any] | None:
         """The line in the figure's own words, `follows` ours after them; None: the line is ours."""
         phrase = phrases.get(figure_id, {}).get(kind)
-        if phrase is None or (figure_id, kind) in self.used:
+        if (phrase is None or (figure_id, kind) in self.used
+                or phrase["shown"] == self.last.get(kind)):
+            self.last[kind] = None
             return None
         self.used.add((figure_id, kind))
+        self.last[kind] = phrase["shown"]
         return {"voice": "figure", "parts": [{"text": follows}] if follows else [],
                 "own": {"shown": phrase["shown"], "source": phrase["source"],
                         "passage_id": phrase["passage_id"], "to": to}}
