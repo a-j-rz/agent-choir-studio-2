@@ -603,7 +603,7 @@ def case_refusals(tmp: Path) -> None:
     check("an existing packet", refuses("--blind", tmp / "b", "--key", tmp / "c"))
     check("an output inside traces/", refuses("--score", "--json", REPO / "traces" / "x.json", "--md", tmp / "x.md"))
     imports = [p.name for p in REPO.rglob("*.py") if ".venv" not in p.parts and "_tmp" not in p.parts
-               and p.name not in ("control_arm.py", "control_arm_probe.py")
+               and p.name not in ("control_arm.py", "control_arm_probe.py", "books_test.py", "books_test_probe.py")
                and re.search(r"\bcontrol_arm\b", p.read_text(encoding="utf-8"))]
     check("nothing else names the script", not imports, imports)
 

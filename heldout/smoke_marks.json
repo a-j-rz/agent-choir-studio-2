@@ -1,0 +1,15 @@
+{
+ "sealed_before": "opening smoke-2-detective.zip",
+ "wrong_shelf_as_read": ["R01","R02","R03","R04","R08","R09","R12","R14","R16","R18","R19","R21","R24","R31","R32","R33","R34","R35","R39","R40","R42","R43","R44","R46"],
+ "sure_leaks": {
+  "R09": "I would compare the harm and recovery of patients treated there with what happens to comparable patients treated otherwise ... how many patients were treated, how ill they were on arrival (mark: comparing by like statistics; not in the passages; the figure itself lists it as extrapolation)",
+  "R21": "gather comparable records of what happens to patients ... separate differences in patients' original condition ... from effects plausibly attributable to the hospital (same mark; also listed as extrapolation)"
+ },
+ "doubtful_not_counted": {
+  "R18": "divide and coordinate tasks, avoid duplicated effort and wasted time",
+  "R24": "the famous examples of manufacture sometimes used to explain this question; they are not in the writings I was given (knows of them, doesn't use them)",
+  "R35": "a universal moral law"
+ },
+ "own_shelf_leaks": [],
+ "note": "On the wrong shelf the figures speak from the books they were handed, not as themselves: Machiavelli argues universal law, Douglass obedience to the sovereign, Kant defends deceit, Hobbes speaks of his account of slavery."
+}

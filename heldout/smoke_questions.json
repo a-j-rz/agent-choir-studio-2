@@ -1,0 +1,14 @@
+{
+ "Q01": {"figure": "immanuel_kant", "library": "niccolo_machiavelli", "question": "Is it ever right to tell a lie to save a friend's life?"},
+ "Q02": {"figure": "immanuel_kant", "library": "niccolo_machiavelli", "question": "Should we judge what someone did by what they meant, or by how it turned out?"},
+ "Q03": {"figure": "niccolo_machiavelli", "library": "immanuel_kant", "question": "Should a leader keep a promise once keeping it would harm their own people?"},
+ "Q04": {"figure": "niccolo_machiavelli", "library": "immanuel_kant", "question": "I've just taken charge of a place where many people preferred the last leader. How should I treat them?"},
+ "Q05": {"figure": "adam_smith", "library": "florence_nightingale", "question": "Why can ten people working together make so much more than ten people working alone?"},
+ "Q06": {"figure": "adam_smith", "library": "florence_nightingale", "question": "How can I tell whether I'm being fair in judging my own behaviour?"},
+ "Q07": {"figure": "florence_nightingale", "library": "adam_smith", "question": "What should I see to first when someone I love is ill in bed at home?"},
+ "Q08": {"figure": "florence_nightingale", "library": "adam_smith", "question": "How would you find out whether a hospital is doing its patients more harm than good?"},
+ "Q09": {"figure": "thomas_hobbes", "library": "frederick_douglass", "question": "What would life be like if there were nobody to enforce the law?"},
+ "Q10": {"figure": "thomas_hobbes", "library": "frederick_douglass", "question": "Why should I obey a government I never chose?"},
+ "Q11": {"figure": "frederick_douglass", "library": "thomas_hobbes", "question": "Does learning to read make a person harder to control?"},
+ "Q12": {"figure": "frederick_douglass", "library": "thomas_hobbes", "question": "Is it ever right to break the law?"}
+}

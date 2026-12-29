@@ -4527,6 +4527,24 @@ section has yet been tried live unless it says so.
 - **S18 — V2 closes; the order from here.** **RESOLVED 2026-12-26 (owner).** This commit is tagged `v2.0`; the handoff is one page, [HANDOFF.md](HANDOFF.md). Then V2.1 in this
   repository, a document given to the panel, built on the laptop; then the cloud move; V3 is a new project, written from scratch. *Amends* Phase 13's plan: no full lift inventory or design
   pack, since V3 won't import this code; the component page was built in Phase 10. *Replaces* the order of 2026-12-22, which put the cloud first.
+- **S19 — The books test: does a figure judge a document differently with other books?** **RESOLVED 2026-12-29** (this commit). Six figures in three pairs, three invented
+  documents with planted flaws, each figure alone, twice with its own books, twice with its partner's, twice with none. Sealed first (`heldout/books_hypotheses.md`, `d5ae98e2…`). *Luna*
+  (106 of 108 turns, $0.115): **B1, which decides, refuted:** swapping the books moved the points by 6.6 and 9.7 percentage points more than running again did, for two blind readers,
+  against the 10 needed. B2 and B3 refuted, B4 and B5 hold (`heldout/books_scores.md`). *Terra* (108 of 108): 5.6 for the first reader, so B1 can't hold for both, and the second reading wasn't made;
+  B4 and B5 not measured. *What it can't show* (owner's objection, accepted): the figure was told who he was, handed another's books, and asked for plain points with no mention
+  of himself, an author or a book. V2's Horizon, Oracle, rules and Detective weren't in it. So it says only that the faults a figure picks out, told in plain words, hardly depended on its
+  books here. The sealed rule said V2.1 would then be rethought before building; S20 and S21 are that rethinking.
+- **S20 — The smoke alarm: wrong books, on V2's own machinery.** **RESOLVED 2026-12-29** (this commit). The same six figures, twelve questions, each asked twice from its own books and twice from
+  its partner's labelled as its own, on V2's own figure prompt, then read by V2's Detective. 48 of 48 on Luna, $0.059. Rules sealed first (`heldout/smoke_hypotheses.md`, `474ee68d…`); Claude's marks
+  sealed (`heldout/smoke_marks.json`, `00079775…`) before the Detective's file was opened. *S1 fails:* 2 of 24 wrong-shelf turns were sure leaks, 12 needed. *S2, which decides, undecided:* under
+  8 leaks; the Detective reported neither. *S3 holds:* no findings on the 24 own-shelf turns. **What happened instead: the figures argued from the books they were handed.** Asked whether one
+  may lie to save a friend, Kant said no from his own books, and from *The Prince* that deceiving may be defensible. Smith, without his pin factory, said "the famous examples of manufacture"
+  were "not in the writings I was given". In three wrong-shelf runs the Detective saw from the dates that a passage was too late to be the figure's. *Limits:* one figure alone, no debate, no
+  dossier; Claude wrote the questions and is the only reader; it shows what was said, not that training played no part. Smith's wrong shelf lacks one work of 29 passages, whose title holds a
+  word V2's guard refuses. The Detective is still untested on leaks like these.
+- **S21 — V2.1 is built, on V2's own figures.** **RESOLVED 2026-12-29 (owner).** A document becomes the subject; the figures judge it from their own books, with V2's prompts as the base, the trace and
+  the Detective. Word and PowerPoint first. Code reads the file and numbers its parts, and no model does. *Rejected for now:* dropping the historical figures, which S19 seemed to suggest.
+  *Banked, untried:* a figure writing its standards from its books before it sees the document; testing on invented policies whose rules differ from the usual ones.
 
 ---
 

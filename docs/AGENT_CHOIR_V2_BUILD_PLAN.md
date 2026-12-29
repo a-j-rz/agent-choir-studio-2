@@ -1257,7 +1257,7 @@ distribution report, from code; the blind sample's sealed scores. *Out:* changin
 results during the study; a prompt change mid-batch voids the batch.
 
 **V2.1 — a document upload, next** (owner, 2026-12-03; placed after V2's close and before the cloud move,
-2026-12-26, S18). *A plan, not a result.* After Phase
+2026-12-26, S18; go-ahead to build, Word and PowerPoint first, 2026-12-29, S21). *A plan, not a result.* After Phase
 12, on V2 as tagged: a user's document given to the Choir as the subject of a question, following
 the fact pack's pattern. Text intake, split at the document's own headings, frozen and hashed,
 given whole to every figure, cited by section id, with its own `proposal` reconciliation channel,

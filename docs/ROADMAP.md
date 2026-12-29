@@ -12,7 +12,7 @@
 
 **Done: closing it down.** Version two is frozen, tagged `v2.0`. [What it showed, and what's worth taking](HANDOFF.md).
 
-**1. Version 2.1: a document as the subject.** Give the panel a document of your own. Code splits it and numbers its parts, and every figure gets the whole of it. The document is what's judged, and the books are what it's judged by. The first test comes before the building: does a figure's judgement change when its books do?
+**1. Version 2.1: a document as the subject.** Give the panel a document of your own. Code splits it and numbers its parts, and every figure gets the whole of it. The document is what's judged, and the books are what it's judged by. Word and PowerPoint come first. Two small tests came before the building. Asked only for a document's faults, in plain words, figures said much the same whoever's books they held. Asked questions in version two's own way, they argued from whatever books they were handed: Kant, given Machiavelli's, found a case for deceit. The numbers are in the [Decisions](AGENT_CHOIR_V2_DECISIONS.md) (S19 to S21).
 
 **2. The cloud.** The same thing, running where the owner's laptop doesn't have to be.
 

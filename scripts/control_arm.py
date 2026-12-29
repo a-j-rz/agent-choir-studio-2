@@ -6,7 +6,8 @@
     python -m scripts.control_arm --blind DIR --key DIR       the blind reader's packet and, elsewhere, its key
 
 heldout/control_hypotheses.md decides; this only runs and computes. It is an experiment beside the runtime:
-it imports from it, and nothing imports this. LIVE CALLS COST MONEY: only --live makes any.
+it imports from it, and nothing in the runtime imports this (scripts/books_test.py borrows its
+helpers). LIVE CALLS COST MONEY: only --live makes any.
 
 A cell is a question code and one of its four figures: 26 codes, 104 cells. Two new arms, each on two models:
     bare    prompts/control_bare.md, no tools; answers with position and reasoning
