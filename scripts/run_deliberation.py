@@ -17,6 +17,7 @@
                                                           # live: the four alone, blind (P12-A_01b)
     python -m scripts.run_deliberation --openings-of RUN_ID
                                                           # live: a debate's round 1, written up
+    … "<question>" --document FILE                          # V2.1: live, with a .docx or .pptx for the panel to judge
     … --checked                                            # P12-A_06: the caller ran --check; this run skips it
 
 P9-D_12 (the dossier A/B): --host-only runs choir.deliberation.host_only_run (the Host, the
@@ -66,6 +67,7 @@ import argparse
 import asyncio
 from functools import partial
 import json
+from pathlib import Path
 import sys
 import time
 from typing import Any
@@ -79,6 +81,7 @@ from core.events import Event
 from core.config import SOLO
 from core.runner import relay
 from core.trace import TRACES_DIR
+from document.carry import DocumentPromptRefused, Held, check_frozen, load
 from host.cast import SEARCH_PASSAGES, load_roster, roster_input
 from host.cast import _search_all as cast_search_all
 from host.records import cast_text_format, seated
@@ -86,7 +89,8 @@ from retrieval import hybrid, vectors
 from retrieval.tools import my_works
 
 
-def line(event: Event) -> str:
+def line(event: Event, document: bool = False) -> str:
+    """document (V2.1): the run has one, so nothing that may hold its words is printed."""
     p = event.payload
     if event.type == "round_trip":
         d = (f"{p['latency_s']}s · in {p['input_tokens']} / out {p['output_tokens']} "
@@ -106,7 +110,7 @@ def line(event: Event) -> str:
     elif event.type == "intervention_failed":
         d = f"round {p['round']} · {', '.join(p['reasons'])} · the facts did not change"
     else:
-        d = json.dumps(p, ensure_ascii=False)[:200]
+        d = "" if document else json.dumps(p, ensure_ascii=False)[:200]
     return f"#{event.seq:<3} {event.type:<22} {event.role:<7} {d}"
 
 
@@ -325,10 +329,11 @@ def plain_arm(arm: str | None) -> str:
 async def live(question: str | None, interactive: bool = True, configure=None,
                scripted: str | None = None, body=None, note: str | None = None,
                arm: str | None = None, detail: str = DEFAULT_DETAIL,
-               stance: str = DEFAULT_STANCE, checked: bool = False) -> int:
+               stance: str = DEFAULT_STANCE, checked: bool = False, document: Held | None = None) -> int:
     """--check, then exactly one run: a deliberation run, or `body` (host-only, replay). Never a
     retry. `scripted`: the clarify text for --scripted-answers (every pause answered by
-    scripted_answer), or None (the terminal). `checked`: the caller ran --check (P12-A_06)."""
+    scripted_answer), or None (the terminal). `checked`: the caller ran --check (P12-A_06).
+    `document`: what --document read; then the console shows no words that may be its own."""
     if checked:
         print("check: skipped (the caller ran it)", flush=True)
     elif check() != 0:
@@ -336,12 +341,13 @@ async def live(question: str | None, interactive: bool = True, configure=None,
         return 1
     if body is None:
         body = partial(deliberation_run, question=question, condition="A", interactive=interactive,
-                       arm=plain_arm(arm), detail=detail, stance=stance)
-        note = "deliberation run" + ("" if interactive else " (--auto)")
+                       arm=plain_arm(arm), detail=detail, stance=stance,
+                       **({} if document is None else {"document": document}))
+        note = "deliberation run" + ("" if interactive else " (--auto)") + (" with a document" if document else "")
     events, error = [], None
     try:
         async for event in relay(body, note, render=lambda e: e, configure=configure):
-            print(line(event), flush=True)
+            print(line(event, document is not None), flush=True)
             if not events:  # P12-A_04: the id while the run runs, for a runner reading this output
                 print(f"trace: traces/{event.run_id}", flush=True)
             events.append(event)
@@ -351,7 +357,7 @@ async def live(question: str | None, interactive: bool = True, configure=None,
                 else:
                     await answer_pause(event)
     except Exception as exc:  # the run failed; it is in the trace as run_failed
-        error = repr(exc)
+        error = repr(exc) if document is None else type(exc).__name__
     if not events:
         print(f"RUN FAILED before any event: {error}")
         return 1
@@ -384,7 +390,7 @@ async def live(question: str | None, interactive: bool = True, configure=None,
             p = e.payload
             print(f"pause        {p['kind']} · via {p['via']} · {json.dumps(p['answer'], ensure_ascii=False)}"
                   + (f" · {p['correction']}" if "correction" in p else ""))
-        elif e.type == "decision_delta":
+        elif e.type == "decision_delta" and document is None:
             print(f"delta        before {json.dumps(e.payload['before'], ensure_ascii=False)}")
             print(f"             after  {json.dumps(e.payload['after'], ensure_ascii=False)}")
     editor_invalid = any(e.type == "editor_invalid" for e in events)
@@ -395,14 +401,15 @@ async def live(question: str | None, interactive: bool = True, configure=None,
             print(f"detective    model_pass {e.payload['model_pass']} · hard {e.payload['hard']} · "
                   f"soft {e.payload['soft']} · {e.payload['file']}")
         elif e.type in ("detective_skipped", "detective_error", "convergence_report"):
-            print(f"detective    {e.type} · " + json.dumps(e.payload, ensure_ascii=False)[:160])
+            print(f"detective    {e.type}" + ("" if document else " · " + json.dumps(
+                e.payload, ensure_ascii=False)[:160]))
     print(f"last event   {events[-1].type}")
     print(f"trace: traces/{run_id}", flush=True)
-    print(f"report       {render_report(run_id)}")
+    print(f"report       {render_report(run_id, document is not None)}")
     return 0 if events[-1].type == "run_complete" else 1
 
 
-def render_report(run_id: str) -> str:
+def render_report(run_id: str, document: bool = False) -> str:
     """The run report, rendered after the relay has ended: finish() has written summary.json,
     so the trace is final (6f.5). From the run folder alone, with no flags. Returns the report's
     path relative to the repo, or why it was not rendered."""
@@ -411,7 +418,7 @@ def render_report(run_id: str) -> str:
     try:
         (run_dir / "report.html").write_text(render_run(run_dir), encoding="utf-8")
     except Exception as error:  # noqa: BLE001 — a report failure never changes the run
-        return f"not rendered: {error!r}"
+        return f"not rendered: {type(error).__name__ if document else repr(error)}"
     return f"traces/{run_id}/report.html"
 
 
@@ -448,6 +455,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--openings-of", metavar="RUN_ID",
                         help="P12-A_01b: a completed token-ring run's round 1, written up by the "
                              "hub Editor")
+    parser.add_argument("--document", metavar="FILE", type=Path,
+                        help="V2.1: a .docx or .pptx the question is about; with a question alone")
     parser.add_argument("--checked", action="store_true",
                         help="P12-A_06: the caller ran --check, so this run skips it; with "
                              "--host-only, --replay-host or --openings-of")
@@ -462,6 +471,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             args.replay_host is not None, args.openings_of is not None)) != 1:
         parser.error("give exactly one of --prepare, --check, a question, --replay-host or "
                      "--openings-of")
+    if args.document is not None and (args.question is None or args.host_only):
+        parser.error("--document goes with a question, and not with --host-only")
     if args.openings_of is not None and (args.arm or args.stance or args.detail or args.solo
                                          or args.auto or args.host_only
                                          or args.scripted_answers is not None):
@@ -508,6 +519,20 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return args
 
 
+def read_document_file(path: Path) -> Held | None:
+    """The document, read and its prompts checked before anything else; or None after saying why not."""
+    from document.read import DocumentRefused
+    try:
+        held = load(path.read_bytes())
+        check_frozen()
+        return held
+    except OSError:
+        print("The file couldn't be opened.")
+    except (DocumentRefused, DocumentPromptRefused) as refused:
+        print(refused)
+    return None
+
+
 def main():
     args = parse_args()
     detail = args.detail or DEFAULT_DETAIL
@@ -516,6 +541,11 @@ def main():
         sys.exit(prepare())
     if args.check:
         sys.exit(check())
+    document = None
+    if args.document is not None:
+        document = read_document_file(args.document)
+        if document is None:
+            sys.exit(1)
     configure = fault_configure(args.run_cap, args.role_timeouts)
     if args.openings_of is not None:
         body = partial(openings_run, source_run_id=args.openings_of)
@@ -539,7 +569,7 @@ def main():
                                   checked=args.checked)))
     sys.exit(asyncio.run(live(args.question, interactive=not args.auto, configure=configure,
                               scripted=args.scripted_answers, arm=args.arm, detail=detail,
-                              stance=stance)))
+                              stance=stance, document=document)))
 
 
 if __name__ == "__main__":

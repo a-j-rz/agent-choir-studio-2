@@ -6,6 +6,8 @@ corpora. It is deterministic and hashed.
 The document holds exactly what prompts/detective.md describes, in that order:
 
     question   the canonical question only
+    document   (V2.1) only when the question came with one: its text, exactly as every figure saw it; each
+               turn then holds the figure's `points` too, and `said` their texts
     facts      (schema 2, 7b.2) the pack's view text exactly as the figures saw it, and its fact
                ids; null without a pack (trace_facts). Schema 3 (7c) adds `appended`: the facts
                the token-ring intervention added ({after_round, view_text, fact_ids}, from
@@ -118,6 +120,8 @@ def said_named(turn: Contribution | RingTurn) -> dict[str, Any]:
         return s if s.strip() else None
     out: dict[str, Any] = {"position": keep(turn.position), "reasoning": keep(turn.reasoning),
                            "extrapolation": [e for e in turn.extrapolation if e.strip()]}
+    if hasattr(turn, "points"):  # with a document (V2.1)
+        out["points"] = [p.point for p in turn.points if p.point.strip()]
     if turn.insufficiency is not None:
         out["looked_for"] = keep(turn.insufficiency.looked_for)
         out["not_found"] = keep(turn.insufficiency.not_found)
@@ -277,8 +281,8 @@ def build_detective_input(run_dir: Path, upto_seq: int | None = None,
     topology = topology_of(events, ring)
     cast = cast_of(events, ring)
     names = {f.figure_id: f.name for f in load_roster()}
-    question = next(e["payload"]["canonical_question"] for e in events
-                    if e["type"] == "choir_input")
+    choir_input = next(e["payload"] for e in events if e["type"] == "choir_input")
+    question, document = choir_input["canonical_question"], choir_input.get("document")
     turns = segment_turns(events, topology)
     orders = {e["payload"]["round"]: e["payload"]["seat_order"]
               for e in events if e["type"] == "round_complete"}
@@ -347,6 +351,7 @@ def build_detective_input(run_dir: Path, upto_seq: int | None = None,
         turn_doc = {
             "figure_id": t["figure"], "round": round_of(t), "seat": t["seat"],
             "said": named,
+            **({"points": [p.model_dump() for p in said.points]} if document is not None else {}),
             "opened": list(dict.fromkeys(e["payload"]["passage_id"] for e in t["events"]
                                          if e["type"] == "passage_opened")),
             "cited": list(dict.fromkeys(c.passage_id for c in said.citations))}
@@ -358,6 +363,8 @@ def build_detective_input(run_dir: Path, upto_seq: int | None = None,
         out_turns.append({**turn_doc, "explanations_held": sorted(held), "shown": shown})
 
     doc = {"question": question}
+    if document is not None:
+        doc["document"] = document["text"]
     if schema >= 2:
         doc["facts"] = facts_doc(events, schema)
     doc |= {

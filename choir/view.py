@@ -591,10 +591,12 @@ def _quoted_turn(quote, to, speaker, earlier) -> dict[str, Any] | None:
 
 def _texts(body) -> list[tuple[str | None, int | None, str]]:
     """(field, index, text) of everything the figure said, in choir.ring.said_fields' order. What a
-    fact citation supports is said but not sent to the page, so it has no field."""
+    fact citation supports is said but not sent to the page, so it has no field; nor has a point about a
+    document (V2.1)."""
     lacking, answer, question = (body.get(k) or {} for k in ("insufficiency", "answer", "question"))
     found = [("position", None, body.get("position")), ("reasoning", None, body.get("reasoning")),
              *(("extrapolation", i, t) for i, t in enumerate(body.get("extrapolation") or [])),
+             *((None, i, p.get("point")) for i, p in enumerate(body.get("points") or [])),  # V2.1: as said_fields has it
              ("insufficiency.looked_for", None, lacking.get("looked_for")),
              ("insufficiency.not_found", None, lacking.get("not_found")),
              *(("citations", i, c.get("supports")) for i, c in enumerate(body.get("citations") or [])),

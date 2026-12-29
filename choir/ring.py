@@ -48,6 +48,8 @@ def said_fields(turn: Contribution | RingTurn) -> list[str]:
     citation's passage id or fact id (6b adds locators, 7b.2 fact ids, to the transcript
     separately)."""
     fields = [turn.position, turn.reasoning, *turn.extrapolation]
+    # V2.1: what it would say to a document's author; the document's own words, quoted beside it, are not its.
+    fields += [p.point for p in getattr(turn, "points", ())]
     if turn.insufficiency is not None:
         fields += [turn.insufficiency.looked_for, turn.insufficiency.not_found]
     fields += [c.supports for c in turn.citations]

@@ -4545,6 +4545,15 @@ section has yet been tried live unless it says so.
 - **S21 — V2.1 is built, on V2's own figures.** **RESOLVED 2026-12-29 (owner).** A document becomes the subject; the figures judge it from their own books, with V2's prompts as the base, the trace and
   the Detective. Word and PowerPoint first. Code reads the file and numbers its parts, and no model does. *Rejected for now:* dropping the historical figures, which S19 seemed to suggest.
   *Banked, untried:* a figure writing its standards from its books before it sees the document; testing on invented policies whose rules differ from the usual ones.
+- **S22 — A document reaches the panel.** **DECIDED 2026-12-29 (owner); built** (this commit). `python -m scripts.run_deliberation --document FILE`. Code turns a Word or PowerPoint file into
+  numbered parts and names what it couldn't read; no model does. The Host's first call and every figure get the whole of it; the score and the cast get only the restated question. Each figure
+  gives up to five points: a place, the exact words or null, the point, and the passages of its own that ground it, or none. Code checks the place, the quote and that each passage was opened, and records
+  what fails. The Editor only groups points, by id, and code checks that none is lost. The Detective gains `misread_document`. The Researcher is off, since a search could carry the document outside. Four frozen
+  prompts (`prompts/document_*.md`) are added to V2's and used only with a document: without one, 114 requests in four runs, offline, equal `226a1d1`'s. *Proof, by the build's report:* reader 124 of 124, run 169 of 169,
+  81 mutations caught. *First live run* (`20261229T163203Z-9ebe85c0`, an invented library plan, $0.019): all four figures named the same weakness; 7 points, 6 with a passage. Franklin brought the terms of his own subscription
+  library; the Editor judged four of the six passages only partly to support their use. *Found by it:* three correct quotes were marked wrong, because the figure named the section and the words were in a
+  paragraph under it; and a true claim about what the document says counted against Groundedness. Both open. *Not seen live:* a debate with a document. The Host scored that question 1 of 10 without seeing what it was
+  about. *Rejected:* giving the figures pictures directly, since what they saw couldn't be traced.
 
 ---
 

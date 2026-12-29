@@ -19,6 +19,9 @@ input: the question, then the pack block; the prompt is unchanged), and the topo
 that final score. The pack is frozen into ChoirInput. A correction at the boundary repeats the
 whole path, the Researcher included, so it spends a second query budget. Any Researcher exception
 fails the run with outcome researcher_failed; a pack with nothing found is not a failure.
+
+With a document (V2.1) triage alone is shown it, and the Researcher is off: what it searches for could
+carry the document outside. The gaps it would have looked into are in one research_skipped event.
 """
 
 from collections import Counter
@@ -27,6 +30,7 @@ from typing import Any, Awaitable, Callable, NamedTuple
 
 from core.llm import BudgetExhausted
 from core.trace import RunTrace
+from document.carry import RunDocument
 from host.cast import Cast, select_cast
 from host.records import (ChoirInput, Clarification, FactPackForChoir, HostDecisionRecord,
                           PACK_BLOCK_SHA256, ResearchSummary, ScoreChange)
@@ -79,7 +83,8 @@ Ask = Callable[[str, dict[str, Any]], Awaitable[Any]]  # (kind, what is asked) -
 def _finish(trace: RunTrace, question: str, t: Triaged, scored: Scored | None,
             cast: Cast | None = None, clarification: Clarification | None = None,
             outcome: str | None = None, path: HostPath | None = None,
-            failed: ResearcherFailed | None = None, cast_asked: str = "first") -> HostDecision:
+            failed: ResearcherFailed | None = None, cast_asked: str = "first",
+            document: RunDocument | None = None) -> HostDecision:
     out = t.output
     prompts = {"triage": t.prompt_sha256}
     if scored is not None:
@@ -92,7 +97,8 @@ def _finish(trace: RunTrace, question: str, t: Triaged, scored: Scored | None,
     record = HostDecisionRecord(
         original_question=question, prompt_sha256=prompts, triage=out,
         research_needed=t.research_needed,
-        researcher_status=("failed" if failed else "ran" if path and path.research else None),
+        researcher_status=("failed" if failed else "ran" if path and path.research else
+                           "off" if document is not None and t.research_needed else None),
         research=path.research if path else None,
         classification=scored.classification if scored else None,
         scoring_provisional=provisional.scoring if provisional else None,
@@ -103,8 +109,9 @@ def _finish(trace: RunTrace, question: str, t: Triaged, scored: Scored | None,
 
     choir_input = None
     if out.outcome == "proceed" and failed is None:
+        with_it = {} if document is None else {"schema_version": "5", "document": document}
         choir_input = ChoirInput(canonical_question=out.canonical_question,
-                                 fact_pack=path.fact_pack if path else None)
+                                 fact_pack=path.fact_pack if path else None, **with_it)
         trace.emit("choir_input", "host", {**choir_input.model_dump(),
                                            "pack_block_sha256": PACK_BLOCK_SHA256})
     trace.emit("host_decision_record", "host", record.model_dump())
@@ -133,11 +140,19 @@ def _sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-async def _score_and_cast(trace: RunTrace, t: Triaged) -> HostPath:
-    """Score; with a needs_research gap, provisional → Researcher → final. Then the cast."""
+def research_skipped(trace: RunTrace, stage: str, gaps: list[str], round: int | None = None) -> None:
+    """A run with a document searches for nothing (V2.1): what it would have looked for, and why not."""
+    trace.emit("research_skipped", "host", {"reason": "document", "stage": stage, "gaps": gaps}, round=round)
+
+
+async def _score_and_cast(trace: RunTrace, t: Triaged, document: RunDocument | None = None) -> HostPath:
+    """Score; with a needs_research gap, provisional → Researcher → final. Then the cast. A document
+    turns the Researcher off, and neither call is shown it."""
     question = t.output.canonical_question
     provisional = summary = fact_pack = change = None
-    if t.research_needed:
+    if document is not None and t.research_needed:
+        research_skipped(trace, "pre_panel", [g.text for g in research_input(t).gaps])
+    if t.research_needed and document is None:
         provisional = await score_canonical(trace, question, status="provisional")
         search, fetch = research_backends()
         try:
@@ -182,26 +197,26 @@ def _snapshot(t: Triaged, scored: Scored | None, cast: Cast | None) -> dict[str,
 
 
 async def host_decide(trace: RunTrace, question: str, ask: Ask | None = None,
-                      boundary: bool = False) -> HostDecision:
+                      boundary: bool = False, document: RunDocument | None = None) -> HostDecision:
     """Triage, then (on proceed) scoring and cast; with `ask`, the clarify pause; with `boundary`,
     the correction boundary. With neither, the same events as host_run, in the same order."""
     call1_input, own_words = question, [question]
     asked = answered = correction = None
     outcome = None  # set only when the pauses decide it
     cast_asked = "first"  # P10-J: the alternates only where the asker says so
-    t = await run_triage(trace, call1_input, own_words)
+    t = await run_triage(trace, call1_input, own_words, document)
     if t.output.outcome == "clarify" and ask is not None:
         asked = t.output.clarifying_question
         answered = await ask("clarify", {"question": asked})
         call1_input = f"{question}\n\nThe asker was asked: {asked}\nThey answered: {answered}"
         own_words.append(answered)
-        t = await run_triage(trace, call1_input, own_words)
+        t = await run_triage(trace, call1_input, own_words, document)
         if t.output.outcome == "clarify":
             outcome = "clarification_unresolved"  # at most one clarify answer per run
     scored = cast = path = None
     if t.output.outcome == "proceed":
         try:
-            path = await _score_and_cast(trace, t)
+            path = await _score_and_cast(trace, t, document)
         except ResearcherFailed as failure:
             await _research_failed(trace, question, t, failure,
                                    Clarification(question=asked, answer=answered, correction=None)
@@ -225,12 +240,12 @@ async def host_decide(trace: RunTrace, question: str, ask: Ask | None = None,
                                 f"\"{t.output.canonical_question}\", the asker corrected it: "
                                 f"{correction}")
                 own_words.append(correction)
-                t = await run_triage(trace, call1_input, own_words)
+                t = await run_triage(trace, call1_input, own_words, document)
                 scored = cast = path = None
                 cast_asked = "first"  # the Host chooses again, and nobody is asked again
                 if t.output.outcome == "proceed":  # the whole path again, Researcher included
                     try:
-                        path = await _score_and_cast(trace, t)
+                        path = await _score_and_cast(trace, t, document)
                     except ResearcherFailed as failure:
                         await _research_failed(trace, question, t, failure,
                                                Clarification(question=asked, answer=answered,
@@ -243,7 +258,7 @@ async def host_decide(trace: RunTrace, question: str, ask: Ask | None = None,
     clarification = (Clarification(question=asked, answer=answered, correction=correction)
                      if asked is not None or correction is not None else None)
     return _finish(trace, question, t, scored, cast, clarification, outcome, path,
-                   cast_asked=cast_asked)
+                   cast_asked=cast_asked, document=document)
 
 
 async def host_run(trace: RunTrace, question: str) -> dict[str, Any]:

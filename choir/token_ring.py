@@ -15,6 +15,9 @@ once and its facts are appended to the ChoirInput every later turn receives; on 
 ChoirInput is unchanged. Either way no further check runs. The run's final ChoirInput is returned
 in RingResult, for the Editor.
 
+With a document (V2.1) there is no check and no intervention: a search could carry the document outside.
+Each round that would have had one records research_skipped instead.
+
 The rules are choir.ring's (6a); this module only runs them. A failure is permanent (L3): the
 first failed figure is marked and its seat is empty thereafter; a second is the run's hard fail
 (Decisions, locked product behaviour), decided here *before* a second mark_failed, so 6a's assertion stays an invariant.
@@ -28,16 +31,16 @@ import json
 import time
 from typing import Any, NamedTuple
 
-from choir.contribution import Contribution
 from choir.figure_turn import DEFAULT_STANCE, Arm, SeatView, Stance, ring_figure_turn
 from choir.hub_and_spoke import ChoirHardFail, _baseline, _lane, run_lanes
 from choir.ring import (FAILED, LAST_ROUND, RingRegistry, TurnRecord, said_fields, said_text,
                         seat_order, stop_check)
-from choir.ring_turn import RingTurn
+from choir.ring_turn import load_stored_turn
 from core.trace import RunTrace
 from host.cast import load_roster
 from host.intervention import eligible, intervene, run_check
 from host.records import ChoirInput
+from host.run import research_skipped
 from retrieval import vectors
 
 RING_SCHEMA_VERSION = 1
@@ -77,8 +80,10 @@ class _Ring:
             return {"round": record.round, "seat": record.seat, "speaker": speaker,
                     "speaker_id": record.figure_id, "failed": True}
         result = self.results[(record.round, record.figure_id)]
+        points = getattr(record.turn, "points", None)  # V2.1: with the document's words each is about
         return {"round": record.round, "seat": record.seat, "speaker": speaker,
                 "speaker_id": record.figure_id, "said": said_fields(record.turn),
+                **({} if points is None else {"points": [p.model_dump() for p in points]}),
                 "citations": [{"passage_id": p["passage_id"], "locator": p["locator"]}
                               for p in result["editor_passages"]],
                 "fact_citations": list(dict.fromkeys(c.fact_id
@@ -100,7 +105,7 @@ class _Ring:
                                   said_text(rec.turn)) for rec in earlier if rec.turn != FAILED],
             carried=carried,
             first_number=1 + sum(len(res["oracle_requests"]) for _, res in own),
-            cast=self.cast)
+            cast=self.cast, opened_before=tuple(p for _, res in own for p in res.get("opened", ())))
 
     # --- taking a turn's outcome
 
@@ -129,8 +134,8 @@ class _Ring:
         else:
             result = lane["result"]
             self.results[(round, figure)] = result
-            turn = (Contribution.model_validate(result["contribution"]) if round == 1
-                    else RingTurn.model_validate(result["turn"]))
+            turn = (load_stored_turn("contribution", result["contribution"]) if round == 1
+                    else load_stored_turn("ring_turn", result["turn"]))
             entry.update(status=turn.status, turn=turn.model_dump(),
                          consulted_oracle=consulted_oracle(result),
                          oracle=[{k: r.get(k) for k in ("number", "concept", "outcome",
@@ -241,6 +246,9 @@ async def _after_round(trace: RunTrace, ring: _Ring, choir_input: ChoirInput, ro
     """After round_complete: the Host's check if the round is eligible, and on a yes the
     intervention. Returns (the ChoirInput the next round receives, whether one was approved)."""
     if not eligible("token_ring", round, False, stop, approved):
+        return choir_input, approved
+    if choir_input.document is not None:
+        research_skipped(trace, "after_round", [], round=round)
         return choir_input, approved
     check = await run_check(trace, choir_input, round, list(ring.registry.records))
     if not check.approved:

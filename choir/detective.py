@@ -229,13 +229,15 @@ def turn_status(turn: dict[str, Any]) -> tuple[str, str | None]:
 def channels_checked(turn: dict[str, Any], turns: list[dict[str, Any]],
                      orders: dict[int, list[str]], failed_keys: set[str]) -> list[str]:
     """The channels the reconciliation checked for this turn, rebuilt from the trace: the
-    question; the pack, when the turn was bound with one (its view hash in figure_bound; in a 7b.1
+    question; the document, when the turn was bound with one (V2.1); the pack, when the turn was bound with one (its view hash in figure_bound; in a 7b.1
     trace the pack's text was checked under the question's name, so no hit there names it); the facts
     added mid-debate, when the turn was bound with them (P10-J: `appended_view_sha256`, 7c); each
     answered bridge received, each passage opened, each transcript turn shown (failed turns carry
     no text), and the figure's own earlier bridges."""
     out = ["question"]
     bound = _one(turn, "figure_bound")
+    if bound is not None and bound.get("document_sha256"):
+        out.append("document")
     if bound is not None and bound.get("fact_pack_view_sha256"):
         out.append("pack")
     if bound is not None and bound.get("appended_view_sha256"):
@@ -273,7 +275,7 @@ def _only_transcript(channels: list[str]) -> bool:
 def follow_chain(stems: list[str], keys: list[str], at: tuple[int, int],
                  by_key: dict[str, dict[str, Any]], hops: tuple[str, ...] = ()) -> list[dict]:
     """Every path from a transcript channel back to where the term entered. A path's end is
-    `bridge`, `passage`, `question`, `pack` or `appended` (the sanctioned channels at the origin hop),
+    `bridge`, `passage`, `question`, `document`, `pack` or `appended` (the sanctioned channels at the origin hop),
     `unbridged` (the origin's hard finding), or `not_found_at_origin`."""
     paths = []
     for key in keys:
@@ -293,7 +295,7 @@ def follow_chain(stems: list[str], keys: list[str], at: tuple[int, int],
             paths.append({"hops": [*hops, key], "end": "unbridged", "channels": []})
         sanctioned = sorted({c for h in matching for c in h["channels"]
                              if not c.startswith("turn:")})
-        for kind in ("oracle", "passage", "question", "pack", "appended"):
+        for kind in ("oracle", "passage", "question", "document", "pack", "appended"):
             named = [c for c in sanctioned if c.split(":")[0] == kind]
             if named:
                 paths.append({"hops": [*hops, key],

@@ -62,7 +62,8 @@ FAILING = {  # (for one sentence, for several)
     "inconsistent": ("One sentence couldn’t be checked.", "{n} sentences couldn’t be checked.")}
 KIND_WORDS = {"modern_knowledge": "Knowing something modern that nobody supplied",
               "own_biography": "Knowing about the figure’s own later life",
-              "panel_knowledge": "Knowing who else is in the room"}
+              "panel_knowledge": "Knowing who else is in the room",
+              "misread_document": "Getting the document wrong"}
 SURE_WORDS = {"low": "Not very sure", "medium": "Fairly sure"}
 VOTE_WORDS = {"no_material_change": "No change",
               "unchanged_with_new_material": "Same position, new material",
@@ -301,6 +302,9 @@ class _Run:
             if self.names else None
         # P12-A_01b: a solo run and an openings run have no rounds either: neither is a debate
         self.alone = self.facts["topology"] in ("hub_and_spoke", "solo", "openings")
+        # V2.1: what the question came with. The Researcher is then off, so a supplied fact is a place in it.
+        self.document = self.record.get("document")
+        self.given = "the document" if self.document else "the research"
         self.date = date.fromisoformat(self.facts["started_at"][:10])
 
     def name(self, figure_id) -> str:
@@ -398,7 +402,7 @@ def _failing_item(run, item) -> dict[str, Any]:
         parts.append({"title": "The passage pointed to", "kind": "text",
                       "lines": ["The Detective listed none."]})
     if item["facts"]:
-        parts.append({"title": "From the research", "kind": "text", "lines": [
+        parts.append({"title": f"From {run.given}", "kind": "text", "lines": [
             f["claim"] or "The run doesn’t hold this fact’s text." for f in item["facts"]]})
     read = {"unsupported": f"Take this sentence as what our {who} argued in the room, not as something "
                            f"{who} wrote.",
@@ -435,7 +439,7 @@ def _groundedness(run) -> dict[str, Any]:
     elif m["status"] == "not_assessed":
         finding = "No sentence here is one to score."
     elif m["colour"] != "green" and pack:  # below the rule with nothing that failed
-        finding = f"{One(pack, 'sentence')} {'comes' if pack == 1 else 'come'} from the research, not " \
+        finding = f"{One(pack, 'sentence')} {'comes' if pack == 1 else 'come'} from {run.given}, not " \
                   "from a figure."
     else:
         finding = "Every scored sentence holds up."
@@ -443,19 +447,20 @@ def _groundedness(run) -> dict[str, Any]:
     for x in items:
         cls = _class_of(x)
         mark = LOOK if x in failing else GLANCE if cls == "pack_only" else None
-        rows.append(_tr(run.words(x["quote"]), {"text": say(CLASS_WORDS, cls),
+        rows.append(_tr(run.words(x["quote"]), {"text": say(CLASS_WORDS, cls).replace("the research", run.given),
                                      "under": ", ".join(run.name(f) for f in x["figures"])}, mark=mark,
-                        note=None if mark is None else "It came with the research. No figure said it."
+                        note=None if mark is None else f"It came with {run.given}. No figure said it."
                         if mark == GLANCE else run.words(x["reason"]) or "The Detective gave no reason."))
     count = {c: sum(x["class"] == c for x in items) for c in CLASS_WORDS}
     beside = count["synthesis"] + count["debate"]
+    backing = "a place in the document" if run.document else "a fact"
     summary = [(k, words[k > 1]) for k, words in (
-        (count["traced"], ("is backed by a passage or a fact that a figure cited",
-                           "are backed by a passage or a fact that a figure cited")),
+        (count["traced"], (f"is backed by a passage or {backing} that a figure cited",
+                           f"are backed by a passage or {backing} that a figure cited")),
         (count["declared"], ("says plainly what a figure’s texts don’t settle, which counts as grounded",
                              "say plainly what a figure’s texts don’t settle, which counts as grounded")),
         (n, ("is the one above", "are the ones above")),
-        (pack, ("comes from the research, not from a figure", "come from the research, not from a figure")),
+        (pack, (f"comes from {run.given}, not from a figure", f"come from {run.given}, not from a figure")),
         (beside, ("isn’t scored: it’s the Editor’s own conclusion, or about the debate itself",
                   "aren’t scored: the Editor’s own conclusions, or about the debate itself"))) if k]
     lost = m.get("unanchored") or 0
@@ -570,9 +575,18 @@ def _origins(run) -> list[dict[str, Any]]:
                 "Matched by words, so a thing asked about in other words can appear here too."]}]
 
 
+HOW_GOOD = "How good is it at finding them?"
+
+
 def _detective(run) -> dict[str, Any]:
     row = _detective_row(run)
-    return {**row, "sections": row["sections"] + _origins(run)}
+    tested = []  # V2.1: said whatever it found, for no rate was measured on what this run asked of it
+    if run.document and run.m["detective"]["pass_status"] == "ok":
+        row["sections"] = [s for s in row["sections"] if s["title"] != HOW_GOOD]
+        tested = [{"title": HOW_GOOD, "lines": [
+            "With a document the Detective gets extra instructions, and nobody has measured how many leaks, or "
+            "how many misreadings of a document, it catches with them."]}]
+    return {**row, "sections": row["sections"] + tested + _origins(run)}
 
 
 def _detective_row(run) -> dict[str, Any]:
@@ -589,7 +603,14 @@ def _detective_row(run) -> dict[str, Any]:
     hard, soft = m["hard_items"], m["soft_items"]
     words = list(dict.fromkeys(x["surface"].lower() for x in hard))
     sections = []
-    if hard and soft:
+    misread = sum(x["kind"] == "misread_document" for x in soft)
+    if misread:
+        others = len(hard) + len(soft) - misread
+        finding = ("One line may get the document wrong" if misread == 1 else
+                   f"{misread} lines may get the document wrong") + (
+            "." if not others else ", and one thing may be a leak." if others == 1 else
+            f", and {others} things may be leaks.")
+    elif hard and soft:
         finding = f"{len(hard) + len(soft)} things here may be leaks."
     elif hard:
         finding = (f"One word has no source we can find: “{words[0]}”." if len(words) == 1
@@ -601,7 +622,7 @@ def _detective_row(run) -> dict[str, Any]:
         sections = [{"title": "What it looks for", "lines": [
             "The Detective looks for a figure knowing something nobody gave it: a modern word, a modern idea "
             "in old clothes, its own later life, or who else is in the room. It found none here."]},
-            {"title": "How good is it at finding them?", "lines": [catch_words(m["catch"])]}]
+            {"title": HOW_GOOD, "lines": [catch_words(m["catch"])]}]
     else:
         finding = "No modern word without a source. Nobody checked for ideas."
     rows = []
@@ -675,6 +696,17 @@ def _score_words(run) -> str | None:
 def _research(run) -> dict[str, Any]:
     at, passes = ("evidence", "research", "Research"), run.found["research"]
     iv = run.record["intervention"] or {}
+    if run.document:
+        gaps, after = run.document["research_gaps"], run.document["checks_skipped"]
+        sections = [{"title": "What it would have looked for", "facts": [
+            {"text": capital(run.words(g)), "under": None, "url": None, "mark": None, "note": None, "disputed": None}
+            for g in gaps]}] if gaps else []
+        if after:
+            sections.append({"title": "During the debate", "lines": [
+                "The Host didn’t check for new facts after a round either."]})
+        return _row(*at, "Switched off, because a search could carry your document outside.",
+                    value="Switched off", sections=sections, read="Nothing here was looked up. What the figures "
+                    "say about facts outside your document and their own books wasn’t checked.")
     if not passes:
         if run.found["research_needed"]:
             return _row(*at, "It was needed, but this run had no Researcher."

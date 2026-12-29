@@ -36,12 +36,17 @@ and for stored outputs; nothing stored is classified again.
 Version 4 (P10-J) is version 3 with one more thing shown: what each figure was `told` before it began, on
 prompts/detective_ledger4.md. Its output, classes, checks and Groundedness are version 3's own code. It is
 what a run uses now: its live test (scripts.ledger_test --told) adopted it.
+
+With a document (V2.1) prompts/document_detective.md follows version 4's: `misread_document` is a kind of
+finding, a ledger item's `facts` may name places in the document, and a place carries a claim for a figure
+whose points name it.
 """
 
+import copy
 import hashlib
 import json
 from pathlib import Path
-from typing import Any, Collection, Literal, NamedTuple
+from typing import Any, Collection, Literal, NamedTuple, get_args
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
@@ -51,6 +56,7 @@ from choir.editor import _drift, _enum, _obj
 from choir.ring import QUOTE_MIN_WORDS, anchor_valid, normalise
 from core.config import role_config
 from core.llm import BudgetExhausted, call_model
+from document.carry import after
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "prompts" / "detective.md"
@@ -188,6 +194,25 @@ DETECTIVE_FORMAT_3 = {
 _drift(DETECTIVE_FORMAT_3["schema"], DetectiveOutput3, skip=())
 
 
+# With a document (V2.1): a fourth kind of finding. The ledger is version 4's, and `facts` may name places.
+DOCUMENT_ADDITION = "document_detective.md"
+DocumentKind = Literal[Kind, "misread_document"]
+
+
+class DocumentFinding(Finding):
+    kind: DocumentKind
+
+
+class DocumentDetectiveOutput(DetectiveOutput3):
+    findings: list[DocumentFinding]
+
+
+DOCUMENT_DETECTIVE_FORMAT = copy.deepcopy(DETECTIVE_FORMAT_3)
+DOCUMENT_DETECTIVE_FORMAT["schema"]["properties"]["findings"]["items"]["properties"]["kind"] = _enum(
+    get_args(DocumentKind))
+_drift(DOCUMENT_DETECTIVE_FORMAT["schema"], DocumentDetectiveOutput, skip=())
+
+
 class _Ledger(NamedTuple):
     """What differs between the ledger's versions in a call and in reading its output."""
     prompt: Path
@@ -198,7 +223,11 @@ class _Ledger(NamedTuple):
 LEDGER_VERSION = 4  # what a run uses
 
 
-def _ledger(version: int) -> _Ledger:
+def _ledger(version: int, document: bool = False) -> _Ledger:
+    if document:
+        if version != LEDGER_VERSION:
+            raise ValueError(f"a run with a document is read in ledger version {LEDGER_VERSION} alone")
+        return _Ledger(PROMPT_4, DOCUMENT_DETECTIVE_FORMAT, DocumentDetectiveOutput)
     if version == 2:
         return _Ledger(PROMPT, DETECTIVE_FORMAT, DetectiveOutput)
     if version == 3:
@@ -338,17 +367,24 @@ def check_detective_output(out: DetectiveOutput | DetectiveOutput3, doc: dict[st
     by_figure: dict[str, list[str]] = {}
     for t in doc["turns"]:
         by_figure.setdefault(t["figure_id"], []).extend(flatten_said(t["said"]))
+    own: dict[str, str] = {}  # V2.1: the document's places, which a figure's points name
+    if "document" in doc:
+        from document.read import places
+        own = places(doc["document"])
     cited_and_opened, facts_cited, declared = {}, {}, {}
     for f in doc["figures"]:
         fid = f["figure_id"]
         mine = [t for t in doc["turns"] if t["figure_id"] == fid]
-        cited = {p for t in mine for p in t["cited"]}
+        points = [p for t in mine for p in t.get("points", [])]
+        cited = {p for t in mine for p in t["cited"]} | {p for x in points for p in x["passages"]}
         opened = {p["passage_id"] for p in f["passages_opened"]}
         cited_and_opened[fid] = cited & opened
         facts_cited[fid] = {x for t in mine for x in t.get("cited_facts", [])}  # none at schema 1
+        facts_cited[fid] |= {x["place"] for x in points if x["place"] in own}
         declared[fid] = any((fid, t["round"]) in insufficient for t in mine)
     facts = doc.get("facts") or {}  # 7c: the pack's ids and any appended ones, one union
-    fact_ids = [*facts.get("fact_ids", []), *((facts.get("appended") or {}).get("fact_ids", []))]
+    fact_ids = [*facts.get("fact_ids", []), *((facts.get("appended") or {}).get("fact_ids", [])),
+                *own]
     listed = [(f["figure_id"], e["round"], e["number"])
               for f in doc["figures"] for e in f["explanations"]]
     answer_strings = list(_strings(doc["answer"])) if doc.get("answer") else []
@@ -620,18 +656,22 @@ async def run_model_pass(trace, input_bytes: bytes, insufficient: Collection[tup
     (check_detective_output); it is not sent. `trace` receives the bound event, the call's own
     events and raw files, and the output record. The input is the one
     ledger_input gives for the same `ledger_version`."""
-    ledger = _ledger(ledger_version)
-    marked = {} if ledger_version == 2 else {"ledger_version": ledger_version}
     doc = json.loads(input_bytes)
+    ledger = _ledger(ledger_version, "document" in doc)
+    marked = {} if ledger_version == 2 else {"ledger_version": ledger_version}
     input_sha = hashlib.sha256(input_bytes).hexdigest()
     cfg = role_config(ROLE)
     prompt, prompt_sha = load_prompt(ledger.prompt)
+    added, sent_sha = {}, prompt_sha
+    if "document" in doc:  # V2.1: the section names the prompt as sent, which no catch rate was measured on
+        prompt, files = after(prompt, DOCUMENT_ADDITION)
+        added, sent_sha = {"document_prompt": files}, hashlib.sha256(prompt.encode("utf-8")).hexdigest()
     trace.emit("detective_bound", ROLE, {
         "prompt_file": str(ledger.prompt.relative_to(ROOT)), "prompt_sha256": prompt_sha,
         "role_config": cfg.model_dump(), "max_round_trips": MAX_ROUND_TRIPS,
-        "input_sha256": input_sha, **marked})
-    base = {"input_sha256": input_sha, "prompt_sha256": prompt_sha,
-            "role_config": cfg.model_dump(), **marked}
+        "input_sha256": input_sha, **marked, **added})
+    base = {"input_sha256": input_sha, "prompt_sha256": sent_sha,
+            "role_config": cfg.model_dump(), **marked, **added}
 
     result, call_error = None, None
     try:
@@ -680,7 +720,7 @@ def section_from_output(texts: list[str], doc: dict[str, Any], base: dict[str, A
     """The checked section from a call's message texts: parse (H4), check, Groundedness. Pure,
     so a live pass and a re-score (scripts.detective_plants --rescore) are one code path."""
     try:
-        parsed = parse_detective_output(texts, _ledger(ledger_version).output)
+        parsed = parse_detective_output(texts, _ledger(ledger_version, "document" in doc).output)
     except DetectiveInvalid as error:
         return {"status": "invalid", **base, "errors": [error.args[0], *error.args[1]],
                 "usage": usage}

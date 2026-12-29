@@ -13,7 +13,9 @@ import hashlib
 import re
 from typing import Annotated, Any, ClassVar, Literal, get_args
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, model_serializer
+from pydantic import BaseModel, BeforeValidator, ConfigDict, model_serializer, model_validator
+
+from document.carry import RunDocument, with_document
 
 Outcome = Literal["answer_directly", "clarify", "reframe_or_reject", "proceed"]
 
@@ -483,32 +485,44 @@ def each_thinker(text: str | None) -> bool:
 
 
 def figure_message(canonical_question: str, fact_pack: "FactPackForChoir | None",
-                   appended: "AppendedFacts | None" = None) -> str:
+                   appended: "AppendedFacts | None" = None,
+                   document: RunDocument | None = None) -> str:
     """question_message as a figure is sent it, in every round. Where the question asks it of each
     thinker, THINKER_LINE follows the question, after a blank line and before any facts; for any other
-    question the two are the same bytes. Figures only: no other seat's message is composed here."""
+    question the two are the same bytes. A document comes last (V2.1), the same bytes in every request.
+    Figures only: no other seat's message is composed here."""
     asked = (f"{canonical_question}\n\n{THINKER_LINE}" if each_thinker(canonical_question)
              else canonical_question)
-    return question_message(asked, fact_pack, appended)
+    return with_document(question_message(asked, fact_pack, appended), document)
 
 
-class ChoirInput(BaseModel):
+class ChoirInput(_LaterFields):
     """Everything a figure is given about the question. The only type Phase 5 hands a figure.
 
     It carries the canonical question and, from Phase 7 (7b.1), the frozen fact pack; from 7c, in
-    token-ring, any facts appended by the one intervention — nothing else.
+    token-ring, any facts appended by the one intervention; from V2.1, the document the question came
+    with, if it came with one — nothing else.
     It must never carry (Decisions J4): the original wording, the clarification
     exchange, the user's own view, archetype labels, complexity scores or rationale, cast
     rationale, or near-miss candidates. Those stay in HostDecisionRecord and the trace.
     """
 
+    LATER: ClassVar[tuple[str, ...]] = ("document",)  # a run without one is written as it always was
+
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    # 2: fact_pack (7b.1). 3: fact_pack.fact_ids (7b.2). 4: appended_facts (7c)
-    schema_version: Literal["4"] = "4"
+    # 2: fact_pack (7b.1). 3: fact_pack.fact_ids (7b.2). 4: appended_facts (7c). 5: only with a document (V2.1)
+    schema_version: Literal["4", "5"] = "4"
     canonical_question: str
     fact_pack: FactPackForChoir | None = None  # None when no research ran
     appended_facts: AppendedFacts | None = None  # 7c: set from the round after an intervention
+    document: RunDocument | None = None  # V2.1
+
+    @model_validator(mode="after")
+    def _version_says_document(self):
+        if (self.schema_version == "5") != (self.document is not None):
+            raise ValueError("schema 5 is a ChoirInput with a document, and only that")
+        return self
 
 
 class Clarification(BaseModel):
@@ -550,7 +564,9 @@ class HostDecisionRecord(_LaterFields):
     prompt_sha256: dict[str, str]  # {"triage": ...}, plus "score" and "cast" when they ran
     triage: TriageOutput
     research_needed: bool | None  # derived in code on proceed; None otherwise
-    researcher_status: Literal["ran", "failed"] | None  # None when research was not needed
+    # None when research was not needed; "off": it was, and the run has a document (V2.1), which a search could
+    # have carried outside
+    researcher_status: Literal["ran", "failed", "off"] | None
     research: ResearchSummary | None  # when the Researcher ran
     classification: ClassificationOutput | None  # call 2 (the final one); None unless proceed
     scoring_provisional: Scoring | None  # before the Researcher; None when it did not run

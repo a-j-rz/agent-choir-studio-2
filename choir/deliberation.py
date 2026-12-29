@@ -100,12 +100,13 @@ from typing import Any
 
 from choir.contribution import Contribution
 from choir.detective_step import AFTER, detective_step, skip
-from choir.editor import (DEFAULT_DETAIL, DetailLevel, EditorInvalid, _passage_block, check_detail,
+from choir.editor import (DEFAULT_DETAIL, DetailLevel, DocumentPoints, EditorInvalid, _passage_block, check_detail,
                           run_editor, run_ring_editor)
 from choir.figure_turn import (DEFAULT_STANCE, Arm, Stance, arm_block, block_sha256, check_stance,
                                editor_passages, stance_appendix_sha256)
 from choir.hub_and_spoke import ChoirHardFail, ChoirResult, _baseline, run_lanes
 from choir.hub_and_spoke import hub_and_spoke
+from choir.points import numbered
 from choir.ring_turn import load_stored_turn
 from choir.token_ring import token_ring
 from core import pause
@@ -113,6 +114,7 @@ from core.config import SOLO, SOLO_RUN_CAP_USD, RoleConfig
 from core.llm import BudgetExhausted
 from core.pause import ask_user
 from core.trace import BASELINE_FILE, TRACES_DIR, RunTrace
+from document.carry import Held, check_frozen
 from epistemic import horizon
 from host.cast import load_roster
 from host.records import ChoirInput, HostDecisionRecord, seated
@@ -211,12 +213,17 @@ def canonical_sha256(obj: Any) -> str:
 async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
                            interactive: bool = False, arm: Arm = DEFAULT_ARM,
                            detail: DetailLevel = DEFAULT_DETAIL,
-                           stance: Stance = DEFAULT_STANCE) -> dict[str, Any]:
+                           stance: Stance = DEFAULT_STANCE,
+                           document: Held | None = None) -> dict[str, Any]:
+    """document (V2.1; Decisions S21): one read by document.carry.load, for the panel to judge. Its four
+    frozen prompts are checked before the trace is touched."""
     check_detail(detail)
+    if document is not None:
+        check_frozen()
     run = _StanceRun(check_stance(stance))
     try:
         return await _audited(trace, lambda: _deliberate(trace, question, condition, interactive, arm,
-                                                         detail, run))
+                                                         detail, run, document))
     finally:  # synchronous, and once: however the run ends, it says what became of the stance
         trace.annotate("stance", run.record())
 
@@ -341,7 +348,10 @@ def _as_json(obj: Any) -> Any:
 
 def _rebuilt(source: str, choir_payload: dict, record_payload: dict) -> tuple[ChoirInput,
                                                                                HostDecisionRecord]:
-    """The source's ChoirInput and Host record, rebuilt; refused when either differs from its event."""
+    """The source's ChoirInput and Host record, rebuilt; refused when either differs from its event, or when
+    its question came with a document (V2.1), which only a deliberation run takes."""
+    if choir_payload.get("document") is not None:
+        raise ReplayRefused(f"{source}: its question came with a document")
     # The payload carries pack_block_sha256 beside the ChoirInput's own fields (host.run._finish).
     fields = {k: v for k, v in choir_payload.items() if k != "pack_block_sha256"}
     choir_input = ChoirInput.model_validate(fields)
@@ -376,14 +386,18 @@ async def _replay(trace: RunTrace, source: str, arm: Arm, condition: str,
 
 
 async def _deliberate(trace: RunTrace, question: str, condition: str, interactive: bool, arm: Arm,
-                      detail: DetailLevel, stance: _StanceRun) -> tuple[dict[str, Any], bool]:
+                      detail: DetailLevel, stance: _StanceRun,
+                      document: Held | None = None) -> tuple[dict[str, Any], bool]:
     """The run as before 6f.5. Returns (what run_complete carries, whether there is a valid
     Editor output to audit)."""
     horizon_preflight()
     if arm != "D0":  # refuse before any model call, whichever figures the Host casts
         dossier_preflight([f.figure_id for f in load_roster() if f.corpus == "built"], arm)
     ask = (lambda kind, payload: ask_user(trace, kind, payload)) if interactive else None
-    decision = await host_decide(trace, question, ask=ask, boundary=True)
+    if document is not None:
+        trace.emit("document_read", "system", document.record.model_dump(mode="json"))
+    decision = await host_decide(trace, question, ask=ask, boundary=True,
+                                 document=document.given if document else None)
     if decision.choir_input is None:
         return decision.returned, False
     scoring = decision.scored.scoring
@@ -411,13 +425,28 @@ async def _choir(trace: RunTrace, choir_input: ChoirInput, record: HostDecisionR
         ring = await token_ring(trace, choir_input, cast, condition, arm=arm, stance=stance.chosen,
                                 reached_round_2=stance.applied)
         # 7c: the ChoirInput the ring ended with, appended facts included if it intervened.
-        editor = await run_ring_editor(trace, ring.choir_input, record, ring, names, detail)
+        last = {fid: (r, result) for (r, fid), result in sorted(ring.results.items())}
+        editor = await run_ring_editor(trace, ring.choir_input, record, ring, names, detail,
+                                       _points(trace, choir_input, cast, last))
         return {**returned, "choir": ring.summary, "editor": editor}, True
     stance.reached = "hub_and_spoke"  # one round, in parallel: the stance never applies
     choir = await hub_and_spoke(trace, choir_input, cast, condition, arm=arm)
     editor = await run_editor(trace, choir_input, record, choir, names,
-                              degraded=choir.summary["run_outcome"] == "degraded", detail=detail)
+                              degraded=choir.summary["run_outcome"] == "degraded", detail=detail,
+                              points=_points(trace, choir_input, cast,
+                                             {fid: (1, r) for fid, r in choir.results.items()}))
     return {**returned, "choir": choir.summary, "editor": editor}, True
+
+
+def _points(trace: RunTrace, choir_input: ChoirInput, cast: list[str], last: dict[str, tuple[int, dict]]
+            ) -> DocumentPoints | None:
+    """With a document (V2.1), the points that count, numbered and recorded; without one, None."""
+    if choir_input.document is None:
+        return None
+    points = numbered(cast, last)
+    trace.emit("document_points", "system", {"points": points})
+    return DocumentPoints(choir_input.document, points,
+                          {fid: result["point_passages"] for fid, (_, result) in last.items()})
 
 
 # ---------------------------------------------------------------- P12-A_01b: the solo arm (S2)

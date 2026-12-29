@@ -23,6 +23,8 @@ insufficiency too, is a declaration rule from 10d. The declaration rules (declar
 question_breach) are applied by the registry, never here: a breach is a notice, and the turn still
 counts. Declarations have two axes: position (MOVEMENT, or no_material_change) and contribution
 (CONTRIBUTION), which may stand beside no_material_change.
+
+With a document (V2.1): DocumentRingTurn and DOCUMENT_TEXT_FORMAT, as choir.contribution has them.
 """
 
 from typing import Literal
@@ -30,7 +32,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
 
 from choir.contribution import (TEXT_FORMAT as CONTRIBUTION_FORMAT, Citation, Contribution,
-                                FactCitation, Insufficiency)
+                                DocumentContribution, FactCitation, Insufficiency, Point, with_points)
 
 DECLARATIONS = ("changed_position", "refined_position", "new_argument", "new_evidence",
                 "direct_challenge_remains", "no_material_change", "insufficient_corpus_basis")
@@ -112,6 +114,10 @@ class RingTurn(_Frozen):
         if self.status == "insufficient_corpus_basis" and self.insufficiency is None:
             raise ValueError("insufficient_corpus_basis requires insufficiency")
         return self
+
+
+class DocumentRingTurn(RingTurn):
+    points: list[Point]
 
 
 def declaration_breaches(turn: RingTurn) -> list[str]:
@@ -216,6 +222,9 @@ assert tuple(_props["declarations"]["items"]["enum"]) == Declaration.__args__
 assert tuple(_props["change_reasons"]["items"]["properties"]["kind"]["enum"]) == (
     ChangeReason.model_fields["kind"].annotation.__args__)
 
+DOCUMENT_TEXT_FORMAT = with_points(TEXT_FORMAT)
+assert set(DOCUMENT_TEXT_FORMAT["schema"]["required"]) == set(DocumentRingTurn.model_fields) - {"schema_version"}
+
 
 class RingTurnInvalid(Exception):
     def __init__(self, reason: str, errors: list[str | None]):
@@ -224,12 +233,12 @@ class RingTurnInvalid(Exception):
         self.errors = errors  # per message item: the validation error, or None if it validated
 
 
-def parse_ring_turn(message_texts: list[str]) -> tuple[RingTurn, int]:
+def parse_ring_turn(message_texts: list[str], model: type[RingTurn] = RingTurn) -> tuple[RingTurn, int]:
     """Exactly one item must validate. Returns (ring turn, extra message items)."""
     valid, errors = [], []
     for text in message_texts:
         try:
-            valid.append(RingTurn.model_validate_json(text))
+            valid.append(model.model_validate_json(text))
             errors.append(None)
         except ValidationError as error:
             errors.append(str(error))
@@ -250,8 +259,9 @@ def load_stored_turn(kind: Literal["contribution", "ring_turn"],
     reader of stored turns. A record from before 7b.2 (Contribution schema 2, RingTurn schema 3)
     had no fact citations, so it is read with fact_citations empty; one that carries the field
     anyway is refused. Every other record is validated as it stands. Never on a model's output:
-    parse_contribution and parse_ring_turn stay strict."""
-    model = Contribution if kind == "contribution" else RingTurn
+    parse_contribution and parse_ring_turn stay strict. One with `points` is from a run with a document."""
+    models = (DocumentContribution, DocumentRingTurn) if "points" in record else (Contribution, RingTurn)
+    model = models[kind == "ring_turn"]
     if record.get("schema_version") == _BEFORE_FACT_CITATIONS[kind]:
         if "fact_citations" in record:
             raise ValueError(f"a stored {kind} at schema {record['schema_version']} cannot carry "

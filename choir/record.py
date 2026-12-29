@@ -28,6 +28,7 @@ Nothing is paraphrased, summarised or joined, and a field that is missing stays 
               and, if the substrate changed, after which round, the gap, the Host's reason, the
               appended view and fact ids, the id mapping and the intervention's Researcher cost;
               if it failed, the reasons. None when no check ran
+    document  (V2.1) only for a run with one: what each figure said about which place (document_record)
     oracle_unshown  (Phase 13) each request to the Oracle that used words nobody had shown the figure
               (choir.oracle_origin.unshown); the exchange in its turn then holds `unshown`, those words
 
@@ -41,6 +42,7 @@ from typing import Any
 
 from choir.detective import segment_turns, topology_of, load_ring, cast_of
 from choir.oracle_origin import unshown
+from choir.points import in_order
 
 RING_OBJECTS = ("stances", "withdrawals", "challenges", "challenge_moves")
 
@@ -108,7 +110,7 @@ def host_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
 def _passages(run_dir: Path) -> dict[tuple[str, str], dict[str, Any]]:
     data = _json(run_dir / "editor_input.json") or {}
     return {(f["figure_id"], p["passage_id"]): {"locator": p.get("locator"), "text": p.get("text")}
-            for f in data.get("figures", []) for p in f.get("cited_passages", [])}
+            for f in data.get("figures", []) for p in [*f.get("cited_passages", []), *f.get("point_passages", [])]}
 
 
 def _outcome(notices: list[dict[str, Any]], ref: str) -> str | dict[str, Any]:
@@ -156,6 +158,8 @@ def turn_record(turn: dict[str, Any], names, passages, notices, models) -> dict[
         "declaration_notices": [n for n in notices if n.get("ref") == "declarations"],
         "change_reasons": body.get("change_reasons"),
     })
+    if "points" in body:  # V2.1: with a document
+        out["points"] = body["points"]
     for key in RING_OBJECTS:
         if key not in body:
             continue
@@ -345,6 +349,47 @@ def intervention_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
     return out
 
 
+def document_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """What the figures said about the question's document (V2.1), or None without one: the notes in the
+    document's order, as document_notes has them, or every point alone where the Editor gave none; `points`
+    None when the run ended before the points were counted. Each point with what code found of it, and its
+    passages' text from editor_input.json. Then what couldn't be read, and what research was left undone."""
+    read = _first(events, "document_read")
+    if read is None:
+        return None
+    from document.carry import given
+    from document.read import Document, places
+    from host.cast import load_roster
+    document = given(Document.model_validate(read["payload"]))
+    own, names = places(document.text), {f.figure_id: f.name for f in load_roster()}
+    counted = _first(events, "document_points")
+    points = counted["payload"]["points"] if counted else []
+    grouped = _first(events, "document_notes")
+    groups = grouped["payload"]["notes"] if grouped else in_order([[p["id"]] for p in points], points, document.ids)
+    texts, by_id = _passages(run_dir), {p["id"]: p for p in points}
+
+    def drawn(p):
+        fid = p["figure_id"]
+        return {**p, "name": names[fid], "checks": {**p["checks"], "passages": [
+            {**x, "text": texts.get((fid, x["passage_id"]), {}).get("text")} for x in p["checks"]["passages"]]}}
+    notes = []
+    for group in groups:
+        mine = [by_id[i] for i in group]
+        notes.append({"places": [{"id": i, "exists": i in own, "heading": own.get(i.split(".")[0]) or None}
+                                 for i in dict.fromkeys(p["place"] for p in mine)],
+                      "quotes": list(dict.fromkeys(p["quote"] for p in mine if p["checks"]["quote"] == "found")),
+                      "points": [drawn(p) for p in mine]})
+    skipped = [e["payload"] for e in events if e["type"] == "research_skipped"]
+    return {"counted": counted is not None, "notes": notes, "places": own,
+            "fell_back": bool(grouped and grouped["payload"]["fell_back"]),
+            "not_read": list(document.not_read),
+            "counts": {"points": len(points),
+                       "with_passage": sum(any(x["opened"] for x in p["checks"]["passages"]) for p in points),
+                       "quotes_not_found": sum(p["checks"]["quote"] in ("elsewhere", "not_found") for p in points)},
+            "research_gaps": list(dict.fromkeys(g for s in skipped for g in s["gaps"])),
+            "checks_skipped": sum(s["stage"] == "after_round" for s in skipped)}
+
+
 def build_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any]:
     run_dir = Path(run_dir)
     choir, asked = choir_record(run_dir, events), unshown(events, run_dir)
@@ -353,6 +398,7 @@ def build_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any]:
         for o in t.get("oracle") or []:
             if (t["figure_id"], o["number"]) in missing and "refused" not in o:
                 o["unshown"] = missing[t["figure_id"], o["number"]]
+    document = document_record(run_dir, events)
     return {"host": host_record(events), "choir": choir, "oracle_unshown": asked,
             "editor": editor_record(run_dir, events), "research": research_record(events),
-            "intervention": intervention_record(events)}
+            "intervention": intervention_record(events), **({} if document is None else {"document": document})}

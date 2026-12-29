@@ -51,14 +51,16 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from typing import Any, Callable, Literal, NamedTuple, get_args
+from typing import Any, Callable, Collection, Literal, NamedTuple, get_args
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from choir.points import check_notes, in_order
 from choir.ring_turn import load_stored_turn
 from core.config import RoleConfig, role_config
 from core.llm import BudgetExhausted, call_model
 from core.trace import RunTrace
+from document.carry import RunDocument, after
 from host.records import seated
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -269,10 +271,30 @@ class RingEditorOutput(_Model):
     synthesis: Synthesis
 
 
+# With a document (V2.1): the same output, and the figures' points in groups, each a list of point ids.
+
+class DocumentEditorOutput(EditorOutput):
+    schema_version: Literal[4] = 4
+    notes: list[list[str]]
+
+
+class DocumentRingEditorOutput(RingEditorOutput):
+    schema_version: Literal[4] = 4
+    notes: list[list[str]]
+
+
+class DocumentPoints(NamedTuple):
+    """What an Editor is given of a run with a document, beside the rest of its input."""
+    document: RunDocument
+    points: list[dict[str, Any]]  # choir.points.numbered
+    passages: dict[str, list[dict[str, Any]]]  # per figure, what its points rest on, in full
+
+
 def stored_output_model(topology: str, schema_version: int) -> type[BaseModel]:
     """The model a stored editor_output.json's `parsed` reads with, by its own schema_version."""
     return {("hub_and_spoke", 1): EditorOutputV1, ("hub_and_spoke", 2): EditorOutputV2,
-            ("hub_and_spoke", 3): EditorOutput, ("token_ring", 1): RingEditorOutputV1,
+            ("hub_and_spoke", 3): EditorOutput, ("hub_and_spoke", 4): DocumentEditorOutput,
+            ("token_ring", 4): DocumentRingEditorOutput, ("token_ring", 1): RingEditorOutputV1,
             ("token_ring", 2): RingEditorOutputV2,
             ("token_ring", 3): RingEditorOutput}[(topology, schema_version)]
 
@@ -388,10 +410,23 @@ class EditorSpec(NamedTuple):
     prompt: Path
     text_format: dict[str, Any]
     model: type[BaseModel]
+    addition: str | None = None  # V2.1: the frozen prompt that follows it when the run has a document
 
 
 HUB_SPEC = EditorSpec(PROMPT, EDITOR_FORMAT, EditorOutput)
 RING_SPEC = EditorSpec(RING_PROMPT, EDITOR_RING_FORMAT, RingEditorOutput)
+
+
+def _with_notes(spec: EditorSpec, model: type[BaseModel]) -> EditorSpec:
+    fmt = copy.deepcopy(spec.text_format)
+    fmt["schema"]["properties"]["notes"] = {"type": "array", "items": {"type": "array", "items": _S}}
+    fmt["schema"]["required"] = list(fmt["schema"]["properties"])
+    _drift(fmt["schema"], model)
+    return EditorSpec(spec.prompt, fmt, model, "document_editor.md")
+
+
+HUB_DOCUMENT_SPEC = _with_notes(HUB_SPEC, DocumentEditorOutput)
+RING_DOCUMENT_SPEC = _with_notes(RING_SPEC, DocumentRingEditorOutput)
 
 
 def _part_format(name: str, part: str) -> dict[str, Any]:
@@ -430,11 +465,12 @@ def cited_passages(facts: dict[str, Any]) -> list[str]:
 
 
 def editor_request(spec: EditorSpec, sent: str, detail: DetailLevel,
-                   facts: dict[str, Any]) -> dict[str, Any]:
+                   facts: dict[str, Any], point_ids: Collection[str] = ()) -> dict[str, Any]:
     """What one Editor call sends beside its prompt: the frozen input exactly as it is, then the
     level on a line of its own; and the format, with two lists from `facts` (hub_check_facts or
     ring_check_facts), each defined once ($defs, which strict mode allows): every figure id one of
-    the cast, every passage id one that was cited. Nothing cited: passage ids stay plain strings."""
+    the cast, every passage id one that was cited. Nothing cited: passage ids stay plain strings.
+    point_ids (V2.1): what `notes` may name, in the same way."""
     fmt = copy.deepcopy(spec.text_format)
     schema = fmt["schema"]
     audit, synthesis = (schema["properties"][part]["properties"] for part in ("audit", "synthesis"))
@@ -451,6 +487,9 @@ def editor_request(spec: EditorSpec, sent: str, detail: DetailLevel,
                      synthesis["historical_citations"]["items"]):
             item["properties"]["passage_id"] = {"$ref": "#/$defs/cited_passage"}
         schema["$defs"]["cited_passage"] = _enum(cited)
+    if point_ids:
+        schema["properties"]["notes"]["items"]["items"] = {"$ref": "#/$defs/point"}
+        schema["$defs"]["point"] = _enum(point_ids)
     return {"input_items": [{"role": "user", "content": sent},
                             {"role": "user", "content": f"Detail level: {check_detail(detail)}"}],
             "text_format": fmt}
@@ -677,6 +716,34 @@ def compile_ring_editor_input(choir_input, record, ring: dict[str, Any],
     }
 
 
+def add_document(editor_input: dict[str, Any], held: DocumentPoints) -> dict[str, Any]:
+    """Either Editor's input for a run with a document (V2.1): the document after the question; in each figure's
+    block its numbered points with what code found of them, and the text of the passages they rest on that it
+    did not also cite. Those points are its last turn's, so that turn's own copy is left out; earlier rounds
+    keep theirs."""
+    figures, last = [], {p["figure_id"]: p["round"] for p in held.points}
+    for block in editor_input["figures"]:
+        fid = block["figure_id"]
+        if "contribution" in block:
+            block = {**block, "contribution": {k: v for k, v in block["contribution"].items() if k != "points"}}
+        cited = {p["passage_id"] for p in block.get("cited_passages", [])}
+        figures.append({**block, "points": [{k: v for k, v in p.items() if k != "figure_id"}
+                                            for p in held.points if p["figure_id"] == fid],
+                        "point_passages": [p for p in held.passages.get(fid, []) if p["passage_id"] not in cited]})
+    out = {}
+    for key, value in editor_input.items():
+        out[key] = value
+        if key == "question":
+            out["document"] = held.document.text
+    out["figures"] = figures
+    if "ring" in out:
+        out["ring"] = {**out["ring"], "rounds": [{**r, "turns": [
+            {**t, "turn": {k: v for k, v in t["turn"].items() if k != "points"}}
+            if "turn" in t and last.get(t["figure_id"]) == r["round"] else t for t in r["turns"]]}
+            for r in out["ring"]["rounds"]]}
+    return out
+
+
 def _turn_outcomes(body: dict[str, Any], notices: list[dict[str, Any]], round: int, seat: int,
                    registered: set[str]) -> dict[str, Any]:
     """What the registry did with each object the turn declared: its registered id, or the
@@ -881,31 +948,39 @@ def _common_checks(out, cast: list[str], contributed: set[str], cited: dict[str,
 # ---------------------------------------------------------------- the run step
 
 async def run_editor(trace: RunTrace, choir_input, record, choir_result, names: dict[str, str],
-                     degraded: bool, detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
-    """Compile, freeze, call, record, check. Returns the disposition; raises EditorInvalid."""
+                     degraded: bool, detail: DetailLevel = DEFAULT_DETAIL,
+                     points: DocumentPoints | None = None) -> dict[str, Any]:
+    """Compile, freeze, call, record, check. Returns the disposition; raises EditorInvalid.
+    points: with a document only (V2.1)."""
     baseline = choir_result.baseline
     editor_input = compile_editor_input(choir_input, record, baseline,
                                         choir_result.editor_passages, names)
+    if points is not None:
+        editor_input = add_document(editor_input, points)
     input_file, input_sha = trace.write_editor_input(serialise(editor_input))
     trace.emit("editor_input", ROLE, {"file": input_file, "sha256": input_sha})
     # Exactly what was written is what is sent: read back, never rebuilt.
     sent = (trace.dir / input_file).read_text(encoding="utf-8")
     return await call_editor(trace, sent, input_sha, baseline, seats_rejected(record),
-                             degraded, _fact_ids(choir_input), detail=detail)
+                             degraded, _fact_ids(choir_input), detail=detail, points=points)
 
 
 async def run_ring_editor(trace: RunTrace, choir_input, record, ring_result,
                           names: dict[str, str],
-                          detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
-    """The token-ring Editor (L8): compile, freeze, call, record, check. Raises EditorInvalid."""
+                          detail: DetailLevel = DEFAULT_DETAIL,
+                          points: DocumentPoints | None = None) -> dict[str, Any]:
+    """The token-ring Editor (L8): compile, freeze, call, record, check. Raises EditorInvalid.
+    points: with a document only (V2.1)."""
     ring = ring_result.ring
     editor_input = compile_ring_editor_input(choir_input, record, ring, ring_result.results, names)
+    if points is not None:
+        editor_input = add_document(editor_input, points)
     input_file, input_sha = trace.write_editor_input(serialise(editor_input))
     trace.emit("editor_input", ROLE, {"file": input_file, "sha256": input_sha})
     sent = (trace.dir / input_file).read_text(encoding="utf-8")  # read back, never rebuilt
     return await call_ring_editor(trace, sent, input_sha,
                                   ring_check_facts(ring, _fact_ids(choir_input)),
-                                  seats_rejected(record), detail=detail)
+                                  seats_rejected(record), detail=detail, points=points)
 
 
 def _fact_ids(choir_input) -> list[str]:
@@ -918,37 +993,46 @@ def _fact_ids(choir_input) -> list[str]:
 async def call_editor(trace: RunTrace, sent: str, input_sha: str, baseline: dict[str, Any],
                       would_reject: list[str], degraded: bool, fact_ids: list[str],
                       config: RoleConfig | None = None,
-                      detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
+                      detail: DetailLevel = DEFAULT_DETAIL,
+                      points: DocumentPoints | None = None) -> dict[str, Any]:
     """Send one frozen hub-and-spoke input (`sent`, already written to the trace) to the Editor;
     record and check. Returns the disposition; raises EditorInvalid. run_editor and the replay
     use it. `config` overrides the Editor's model and effort (the replay's model test)."""
-    return await _call(trace, sent, input_sha, HUB_SPEC,
+    return await _call(trace, sent, input_sha, HUB_SPEC if points is None else HUB_DOCUMENT_SPEC,
                        lambda out: check_editor_output(out, baseline, would_reject, degraded,
                                                        fact_ids),
-                       config, detail, hub_check_facts(baseline, fact_ids))
+                       config, detail, hub_check_facts(baseline, fact_ids), points)
 
 
 async def call_ring_editor(trace: RunTrace, sent: str, input_sha: str, facts: dict[str, Any],
                            would_reject: list[str], config: RoleConfig | None = None,
-                           detail: DetailLevel = DEFAULT_DETAIL) -> dict[str, Any]:
+                           detail: DetailLevel = DEFAULT_DETAIL,
+                           points: DocumentPoints | None = None) -> dict[str, Any]:
     """As call_editor, for a frozen token-ring input: editor_ring.md, its format and checks."""
-    return await _call(trace, sent, input_sha, RING_SPEC,
+    return await _call(trace, sent, input_sha, RING_SPEC if points is None else RING_DOCUMENT_SPEC,
                        lambda out: check_ring_editor_output(out, facts, would_reject), config,
-                       detail, facts)
+                       detail, facts, points)
 
 
 async def _call(trace: RunTrace, sent: str, input_sha: str, spec: EditorSpec,
                 check: Callable[[Any], list[str]], config: RoleConfig | None,
-                detail: DetailLevel, facts: dict[str, Any]) -> dict[str, Any]:
-    """One Editor call on a frozen input: bind, call, write the output, parse (H4), check."""
-    request = editor_request(spec, sent, detail, facts)  # an unknown level stops here
+                detail: DetailLevel, facts: dict[str, Any],
+                points: DocumentPoints | None = None) -> dict[str, Any]:
+    """One Editor call on a frozen input: bind, call, write the output, parse (H4), check. With a document
+    (V2.1) its groups of points are checked too; a fault there is recorded, and never fails the run."""
+    ids = [p["id"] for p in points.points] if points is not None else []
+    request = editor_request(spec, sent, detail, facts, ids)  # an unknown level stops here
     cfg = config if config is not None else role_config(ROLE)
     prompt, prompt_sha = load_prompt(spec.prompt)
+    more = {}
+    if spec.addition is not None:
+        prompt, added = after(prompt, spec.addition)
+        more = {"document_prompt": added}
     trace.annotate("editor_prompt_sha256", prompt_sha)
     trace.emit("editor_bound", ROLE, {
         "prompt_file": str(spec.prompt.relative_to(ROOT)), "prompt_sha256": prompt_sha,
         "role_config": cfg.model_dump(), "max_round_trips": MAX_ROUND_TRIPS,
-        "input_sha256": input_sha, "detail": detail})
+        "input_sha256": input_sha, "detail": detail, **more})
 
     result, call_error = None, None
     try:
@@ -990,6 +1074,10 @@ async def _call(trace: RunTrace, sent: str, input_sha: str, spec: EditorSpec,
                             f"{len(violations)} check violation(s)") from call_error
     trace.emit("editor_audit", ROLE, parsed.audit.model_dump())
     trace.emit("editor_synthesis", ROLE, parsed.synthesis.model_dump())
+    if points is not None:
+        groups, faults = check_notes(parsed.notes, points.points)
+        trace.emit("document_notes", ROLE, {"notes": in_order(groups, points.points, points.document.ids),
+                                            "fell_back": bool(faults), "faults": faults})
     trace.annotate("disposition", parsed.synthesis.disposition)
     return {"disposition": parsed.synthesis.disposition, "input_sha256": input_sha,
             "output_sha256": out_sha}

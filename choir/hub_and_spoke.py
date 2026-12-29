@@ -40,6 +40,7 @@ class ChoirResult(NamedTuple):
     summary: dict[str, Any]  # what the run returns
     baseline: dict[str, Any]  # exactly what baseline.json holds
     editor_passages: dict[str, list[dict[str, Any]]]  # per contributing figure; in memory only
+    results: dict[str, dict[str, Any]] = {}  # the same figures' whole results; in memory only
 
 
 class ChoirHardFail(Exception):
@@ -158,6 +159,8 @@ def _baseline(trace: RunTrace, choir_input: ChoirInput, cast: list[str],
             entry.update({k: r[k] for k in ("contribution", "check_flags", "search_queries",
                                             "opened", "cited", "oracle_bridges",
                                             "oracle_unresolved")})  # 8b (D3)
+            if "points_check" in r:  # V2.1: a run with a document
+                entry["points_check"] = r["points_check"]
         else:
             entry.update({"failure_class": lane.get("failure_class"), "error": lane.get("error")})
         figures.append(entry)
@@ -277,4 +280,5 @@ async def hub_and_spoke(trace: RunTrace, choir_input: ChoirInput, cast: list[str
                "figures": {fid: lanes[fid]["outcome"] for fid in cast}, "baseline_sha256": sha}
     passages = {fid: lanes[fid]["result"]["editor_passages"] for fid in cast
                 if lanes[fid]["outcome"] == "contributed"}
-    return ChoirResult(summary, baseline, passages)
+    results = {fid: lanes[fid]["result"] for fid in passages}
+    return ChoirResult(summary, baseline, passages, results)

@@ -562,6 +562,7 @@ def claim_items(run_dir: Path, events, section, record) -> list[dict[str, Any]]:
                            for c in g["accepted"]})
     added = ((record["intervention"] or {}).get("changed") or {}).get("view_text") or ""
     claims.update(re.findall(r"^(F\d+) \[[^\]]*\] (.*)$", added, re.M))
+    claims |= (record.get("document") or {}).get("places", {})  # V2.1: a place in the document, by its own words
     out = []
     for x in section["ledger"]:
         figures = list(dict.fromkeys(x["figures"] if "figures" in x else [x["figure_id"]]

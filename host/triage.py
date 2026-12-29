@@ -23,6 +23,7 @@ from pydantic import ValidationError
 from core.config import role_config
 from core.llm import call_model
 from core.trace import RunTrace
+from document.carry import RunDocument, after, with_document
 from host.records import TEXT_FORMAT, TriageOutput
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -153,22 +154,29 @@ def host_outcome(out: TriageOutput) -> str:
             "proceed": "framed"}[out.outcome]
 
 
-async def run_triage(trace: RunTrace, question: str,
-                     asker_texts: list[str] | None = None) -> Triaged:
+async def run_triage(trace: RunTrace, question: str, asker_texts: list[str] | None = None,
+                     document: RunDocument | None = None) -> Triaged:
     """Call 1 on `question` (the original, or the original with the asker's exchange appended).
     The J4 tripwire allows only the asker's own words: `asker_texts` (original, answer,
     correction), never the Host's clarifying question. Raises (run failed) on invalid output or
-    a tripped guard."""
+    a tripped guard. With a document (V2.1) its prompt follows the Host's own, and the document `question`."""
     prompt, sha = load_prompt()
+    more = {}
+    if document is not None:
+        prompt, more = after(prompt, "document_triage.md")
+        hits = tripwire_hits(prompt)
+        if hits:
+            raise HostGuardTripped(f"the triage prompt for a document contains tripwire phrase(s): {hits}")
+        more = {"document_prompt": more}
     trace.annotate("host_prompt_sha256", {"triage": sha})
     trace.emit("host_bound", "host", {
         "prompt_file": str(PROMPT.relative_to(ROOT)), "prompt_sha256": sha,
-        "role_config": role_config("host").model_dump(), "max_round_trips": MAX_ROUND_TRIPS})
+        "role_config": role_config("host").model_dump(), "max_round_trips": MAX_ROUND_TRIPS, **more})
 
     result = await call_model(
         role="host",
         instructions=prompt,
-        input_items=[{"role": "user", "content": question}],
+        input_items=[{"role": "user", "content": with_document(question, document)}],
         tools=[],
         handlers={},
         trace=trace,

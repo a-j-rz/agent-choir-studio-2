@@ -3,8 +3,8 @@
 List A: post-horizon terms the figure actually used (find_breaches over its contribution).
 List B: the sanctioned channels that could account for each — the question; from 7b.2 the fact
 pack's view text as its own channel, `pack`, right after the question (in 7b.1 it shared the
-question's channel); from 7c, for a turn after the token-ring intervention only, the appended
-facts' view as `appended`, after `pack`; an Oracle answer the figure received, or a passage it
+question's channel); from V2.1, the document the question came with, as `document`, after
+`question`; from 7c, for a turn after the token-ring intervention only, the appended facts' view as `appended`, after `pack`; an Oracle answer the figure received, or a passage it
 opened; under token-ring (Decisions L5(2)) also each transcript turn the figure was shown
 (`turn:{round}.{seat}:{figure}`) and its own bridges from earlier rounds
 (`oracle:{round}.{number}`), so a second-hand term chains to the turn it came from, whose own
@@ -40,18 +40,21 @@ def _occurs(seq, stems):
 
 
 def reconcile(turn, question, oracle_requests, opened_passages, compiled, transcript=(),
-              prior_bridges=(), fact_pack_view=None, appended_view=None) -> dict:
+              prior_bridges=(), fact_pack_view=None, appended_view=None, document_text=None) -> dict:
     """oracle_requests: the Oracle binding's state(); opened_passages: [(passage_id, text)];
     transcript: [(key, said text)] of the turns shown; prior_bridges: the figure's own earlier
     request records, each with its `round`. Both default empty: hub-and-spoke is unchanged.
     fact_pack_view: the frozen pack's view text, or None: then exactly as before 7b.1. With a
     pack, its own channel `pack`, after `question` (7b.2). appended_view (7c): the appended
-    facts' view, only for a turn after the intervention; its own channel `appended`."""
+    facts' view, only for a turn after the intervention; its own channel `appended`. document_text
+    (V2.1): the document as every figure was given it; its own channel `document`."""
     text = figure_text(turn)
     text_stems = _stems(text)
     answered = [r for r in oracle_requests if r.get("outcome") in ANSWERED]
 
     channels = [("question", _stems(question))]
+    if document_text is not None:
+        channels.append(("document", _stems(document_text)))
     if fact_pack_view is not None:
         channels.append(("pack", _stems(fact_pack_view)))
     if appended_view is not None:

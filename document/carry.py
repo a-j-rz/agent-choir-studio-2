@@ -1,0 +1,91 @@
+"""A document on its way through a run (V2.1; Decisions S21): what of it the run holds, and the four frozen
+prompts that go with it. A run without a document never reads a prompt here, nor opens a document library.
+
+    held = load(data)                      the parsed record, and what the panel is given of it
+    with_document(message, document)       the message, then one plain line, then the document
+    frozen(name)                           a prompt's text and its SHA-256, or DocumentPromptRefused
+"""
+
+import hashlib
+from pathlib import Path
+from typing import TYPE_CHECKING, NamedTuple
+
+from pydantic import BaseModel, ConfigDict
+
+if TYPE_CHECKING:
+    from document.read import Document
+
+PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
+PINS = {
+    "document_triage.md": "e3cd30efc0446b2171ba559dc7a62872124abbd09de6b972cb9e16b521d0c22f",
+    "document_figure.md": "323a51f4a13064bb08a3ecd9012d93ade111574a30c45ffbddbdf48c04054fb2",
+    "document_editor.md": "dbbe59198248f6f4adfefd5d6bb0333672af33cf44c28de0887508404d5703a8",
+    "document_detective.md": "cbc22b665c187ca4142a2eac14b5dc2d70fd71e5f342dac7c647d7baa80b9941",
+}
+MAX_WORDS = 12_000
+LINE = "The document that comes with this question:"
+
+
+class DocumentPromptRefused(RuntimeError):
+    """A frozen prompt is missing or is not the pinned one: no call is made."""
+
+
+class RunDocument(BaseModel):
+    """What the panel is given of a document, and what it is told of the rest. Never the file or its name."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    text: str  # document.read.render, as every seat that gets the document gets it
+    sha256: str  # of `text`
+    text_sha256: str  # the parsed record's own
+    ids: tuple[str, ...]  # every place in it, in its order
+    not_read: tuple[str, ...]  # a sentence for each thing left out, and where
+
+
+class Held(NamedTuple):
+    record: "Document"  # the whole parsed record, for the event document_read
+    given: RunDocument
+
+
+def load(data: bytes) -> Held:
+    """Raises document.read.DocumentRefused, with a sentence for the asker."""
+    from document.read import DocumentRefused, read_document
+    record = read_document(data)
+    if record.words > MAX_WORDS:
+        raise DocumentRefused(f"This document has {record.words:,} words, and a run takes at most {MAX_WORDS:,}. "
+                              "Give it a shorter one, or a part of this one.")
+    return Held(record, given(record))
+
+
+def given(record: "Document") -> RunDocument:
+    from document.read import places, printed, render
+    text = render(record)
+    return RunDocument(
+        text=text, sha256=hashlib.sha256(text.encode("utf-8")).hexdigest(), text_sha256=record.text_sha256,
+        ids=tuple(places(text)),
+        not_read=tuple(n.sentence + (f" In {', '.join(n.parts)}." if n.parts else "") for n in printed(record)))
+
+
+def frozen(name: str) -> tuple[str, str]:
+    path = PROMPTS / name
+    data = path.read_bytes() if path.is_file() else b""
+    sha = hashlib.sha256(data).hexdigest()
+    if sha != PINS[name]:
+        raise DocumentPromptRefused(f"prompts/{name} is not the frozen one (sha256 {sha[:12]}…, pinned "
+                                    f"{PINS[name][:12]}…)")
+    return data.decode("utf-8"), sha
+
+
+def check_frozen() -> None:
+    for name in PINS:
+        frozen(name)
+
+
+def after(prompt: str, name: str) -> tuple[str, dict[str, str]]:
+    """The prompt with a frozen one after it, and that one's path and hash, for the event that records it."""
+    text, sha = frozen(name)
+    return f"{prompt.rstrip()}\n\n{text}", {f"prompts/{name}": sha}
+
+
+def with_document(message: str, document: RunDocument | None) -> str:
+    return message if document is None else f"{message}\n\n{LINE}\n\n{document.text}"

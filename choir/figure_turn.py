@@ -35,6 +35,10 @@ from before has neither key.
 
 `config` (P12-A_01b, S2): the model and effort of the figure's own calls, for round 1 as for a ring
 turn; its Oracle's are never changed. A run passes none, but for the solo arm (choir.deliberation).
+
+A document (V2.1; Decisions S21): in every round its figure prompt follows the stand-in, before the ring's
+and the stance's texts; the document follows the question in the message; the answer has `points`, which
+code checks and records in points_check, never repairs, and never fails a turn for.
 """
 
 import asyncio
@@ -47,12 +51,16 @@ from typing import Any, Literal, NamedTuple, get_args
 
 from choir import oracle
 from choir import ring as ring_rules
-from choir.contribution import TEXT_FORMAT, ContributionInvalid, parse_contribution
+from choir.contribution import (DOCUMENT_TEXT_FORMAT, TEXT_FORMAT, Contribution, ContributionInvalid,
+                                DocumentContribution, parse_contribution)
+from choir.points import MAX_POINTS, check_points
 from choir.reconcile import reconcile
-from choir.ring_turn import TEXT_FORMAT as RING_TEXT_FORMAT, RingTurnInvalid, parse_ring_turn
+from choir.ring_turn import (DOCUMENT_TEXT_FORMAT as RING_DOCUMENT_TEXT_FORMAT, TEXT_FORMAT as RING_TEXT_FORMAT,
+                             DocumentRingTurn, RingTurn, RingTurnInvalid, parse_ring_turn)
 from core.config import ORACLE, RETRIEVAL, RoleConfig, role_config
 from core.llm import call_model
 from core.trace import LaneTrace
+from document.carry import RunDocument, frozen
 from host.records import ChoirInput, each_thinker, figure_message
 from epistemic.horizon import find_breaches
 from retrieval import hybrid, vectors
@@ -219,6 +227,16 @@ def fill_ring_prompt(prompt: Path | None = None, read: dict[str, str] | None = N
     )
 
 
+def document_appendix(document: RunDocument | None, rest: str = "", read: dict[str, str] | None = None) -> str:
+    """What follows the stand-in: a document's figure prompt, where there is a document, then `rest`."""
+    if document is None:
+        return rest
+    text, sha = frozen("document_figure.md")
+    if read is not None:
+        read["prompts/document_figure.md"] = sha
+    return f"{text.rstrip()}\n\n{rest}" if rest else text
+
+
 class UnknownStance(ValueError):
     """A stance that is not one of STANCES: refused before the trace is touched."""
 
@@ -296,6 +314,14 @@ def citation_check(contribution, state, figure, extra_items: int,
     }
 
 
+def point_passages(turn, figure, opened: set[str]) -> list[dict[str, Any]]:
+    """The passages a turn's points rest on, in full, each once: those it opened. For the Editor's input and the
+    report, as editor_passages is."""
+    named = dict.fromkeys(p for point in turn.points for p in point.passages)
+    chunks = [figure["chunks"][figure["position"][p]] for p in named if p in opened and p in figure["position"]]
+    return [{"passage_id": c["chunk_id"], "locator": c["locator"], "text": c["text"]} for c in chunks]
+
+
 def editor_passages(contribution, figure) -> list[dict[str, Any]]:
     """Each cited passage, in citation order, in full, with one neighbour each side from the same
     book (open_context's rule at window 1), marked by side. For the Editor input only (K10):
@@ -333,6 +359,7 @@ class SeatView(NamedTuple):
     carried: list[dict[str, Any]]  # its own earlier answered request records, each with round
     first_number: int  # its next Oracle request number; numbering continues across rounds
     cast: list[str]  # every cast member's name is redacted for the Oracle (L4(1))
+    opened_before: tuple[str, ...] = ()  # the passages it opened in earlier rounds (V2.1: a point may rest on one)
 
 
 def compose_ring_input(question: str, view: SeatView) -> list[dict[str, Any]]:
@@ -364,7 +391,7 @@ async def _load(lane: LaneTrace, model):
 
 
 def _bind(lane, figure, model, ctx, condition, load_ms, pack, question, round=None, appended=None,
-          prompts=None, instructions=None, **oracle_kwargs):
+          prompts=None, instructions=None, document=None, **oracle_kwargs):
     corpus_schemas, corpus_handlers, turn_state = bind_corpus_tools(figure, model, lane)
     oracle_schema, ask_oracle, oracle_state = oracle.bind_oracle(lane.figure_id, lane, ctx=ctx,
                                                                  **oracle_kwargs)
@@ -389,14 +416,16 @@ def _bind(lane, figure, model, ctx, condition, load_ms, pack, question, round=No
         "thinker_line": each_thinker(question),  # P10-J: as figure_message has it
         # P12-A_01b (S1): the prompt files these instructions were built from, by the bytes read
         "prompts": dict(sorted((prompts or {}).items())),
-        "instructions_sha256": hashlib.sha256(instructions.encode("utf-8")).hexdigest()},
+        "instructions_sha256": hashlib.sha256(instructions.encode("utf-8")).hexdigest(),
+        **({} if document is None else {
+            "document_sha256": hashlib.sha256(document.text.encode("utf-8")).hexdigest()})},
         round=round)
     return schemas, handlers, turn_state, oracle_state
 
 
 def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, turn_state,
             oracle_state, key, round=None, transcript=(), prior_bridges=(),
-            pack=None, appended=None) -> dict[str, Any]:
+            pack=None, appended=None, document=None, opened_before=()) -> dict[str, Any]:
     """After a valid turn: the citation check, the reconciliation, and the result. The fact ids
     the check judges against are those available to this turn (7c): the pack's, plus the
     appended ones only after the intervention; None when the turn had neither."""
@@ -408,8 +437,16 @@ def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, t
     state, requests = turn_state(), oracle_state()
     chunks = {c["chunk_id"]: c["text"] for c in figure["chunks"]}
     opened = [(pid, chunks[pid]) for pid in dict.fromkeys(o["passage_id"] for o in state["opens"])]
+    pointed = {}
+    if document is not None:
+        ever = {*opened_before, *(pid for pid, _ in opened)}
+        checks = check_points(turn.points, document, ever, {c["chunk_id"]: c for c in figure["chunks"]})
+        lane.emit("points_check", ROLE, {"points": checks, "over_the_limit": max(0, len(checks) - MAX_POINTS)},
+                  round=round)
+        pointed = {"points_check": checks, "point_passages": point_passages(turn, figure, ever)}
     reconciliation = reconcile(turn, question, requests, opened, ctx["compiled"],
                                transcript=transcript, prior_bridges=prior_bridges,
+                               document_text=document.text if document else None,
                                fact_pack_view=pack.view_text if pack else None,  # its own channel
                                appended_view=appended.view_text if appended else None)
     lane.emit("horizon_reconciliation", ROLE, {"condition": condition, **reconciliation},
@@ -446,6 +483,7 @@ def _settle(lane, turn, result, figure, ctx, question, condition, extra_items, t
         "editor_passages": editor_passages(turn, figure),
         # In memory only: the Detective's (K7). Never in the baseline, ring.json or Editor input.
         "reconciliation": reconciliation,
+        **pointed,  # V2.1: with a document only
     }
 
 
@@ -473,30 +511,34 @@ async def figure_turn(
     figure_id = lane.figure_id
     question = choir_input.canonical_question  # with the pack, all that reaches here from the Host
     pack = choir_input.fact_pack  # frozen: the same object in every lane and every round
+    document = choir_input.document  # V2.1: the same in every lane and every round
     figure, ctx, load_ms = await _load(lane, model)
     prompts: dict[str, str] = {}
     instructions = fill_prompt(figure["manifest"], ctx, condition,
+                               appendix=document_appendix(document, read=prompts),
                                dossier=arm_slot(figure_id, arm), read=prompts)  # guard runs here
     schemas, handlers, turn_state, oracle_state = _bind(lane, figure, model, ctx, condition,
                                                         load_ms, pack, question, prompts=prompts,
-                                                        instructions=instructions, cast=oracle_cast)
+                                                        instructions=instructions, cast=oracle_cast,
+                                                        document=document)
 
     result = await call_model(
         role="figure",
         instructions=instructions,
-        input_items=[{"role": "user", "content": figure_message(question, pack)}],
+        input_items=[{"role": "user", "content": figure_message(question, pack, document=document)}],
         tools=schemas,
         handlers=handlers,
         trace=lane,
         max_round_trips=max_round_trips,
-        text_format=TEXT_FORMAT,
+        text_format=DOCUMENT_TEXT_FORMAT if document else TEXT_FORMAT,
         config=config,
     )
     if result.stop_reason == "round_trip_cap_reached":
         raise RoundTripCapReached(f"{figure_id}: no answer within {max_round_trips} round trips")
 
     try:
-        contribution, extra_items = parse_contribution(result.message_texts)
+        contribution, extra_items = parse_contribution(
+            result.message_texts, DocumentContribution if document else Contribution)
     except ContributionInvalid as error:
         lane.emit("contribution_invalid", ROLE, {
             "reason": error.reason, "stop_reason": result.stop_reason,
@@ -506,7 +548,7 @@ async def figure_turn(
         "contribution": contribution.model_dump(), "stop_reason": result.stop_reason,
         "oracle_unresolved": unresolved(oracle_state())})  # 8b (D3)
     return _settle(lane, contribution, result, figure, ctx, question, condition, extra_items,
-                   turn_state, oracle_state, "contribution", pack=pack)
+                   turn_state, oracle_state, "contribution", pack=pack, document=document)
 
 
 async def ring_figure_turn(
@@ -531,17 +573,19 @@ async def ring_figure_turn(
     question = choir_input.canonical_question
     pack = choir_input.fact_pack  # frozen: the same object in every lane and every round
     appended = choir_input.appended_facts  # 7c: set only after the intervention
+    document = choir_input.document  # V2.1: the same in every lane and every round
     figure, ctx, load_ms = await _load(lane, model)
     prompts: dict[str, str] = {}
     instructions = fill_prompt(figure["manifest"], ctx, condition,
-                               appendix=ring_appendix(stance, ring_prompt, read=prompts),
+                               appendix=document_appendix(
+                                   document, ring_appendix(stance, ring_prompt, read=prompts), prompts),
                                dossier=arm_slot(figure_id, arm), read=prompts)  # the guard runs on all
     schemas, handlers, turn_state, oracle_state = _bind(
         lane, figure, model, ctx, condition, load_ms, pack, question, round=r, appended=appended,
-        prompts=prompts, instructions=instructions,
+        prompts=prompts, instructions=instructions, document=document,
         cast=view.cast, carried=view.carried, first_number=view.first_number)
 
-    items = compose_ring_input(figure_message(question, pack, appended), view)
+    items = compose_ring_input(figure_message(question, pack, appended, document), view)
     composed = {"instructions": instructions, "input": items}
     # Evidence first, then the event that names it. No `await` between these two.
     input_file = lane.write_raw(f"turn-view-r{r}", composed)
@@ -560,14 +604,14 @@ async def ring_figure_turn(
         handlers=handlers,
         trace=lane,
         max_round_trips=max_round_trips,
-        text_format=RING_TEXT_FORMAT,
+        text_format=RING_DOCUMENT_TEXT_FORMAT if document else RING_TEXT_FORMAT,
         config=config or role_config(RING_CONFIG),
     )
     if result.stop_reason == "round_trip_cap_reached":
         raise RoundTripCapReached(f"{figure_id}: no answer within {max_round_trips} round trips")
 
     try:
-        turn, extra_items = parse_ring_turn(result.message_texts)
+        turn, extra_items = parse_ring_turn(result.message_texts, DocumentRingTurn if document else RingTurn)
     except RingTurnInvalid as error:
         lane.emit("ring_turn_invalid", ROLE, {
             "round": r, "seat": view.seat, "reason": error.reason,
@@ -580,4 +624,5 @@ async def ring_figure_turn(
               round=r)
     return _settle(lane, turn, result, figure, ctx, question, condition, extra_items, turn_state,
                    oracle_state, "turn", round=r, transcript=view.transcript_channels,
-                   prior_bridges=view.carried, pack=pack, appended=appended)
+                   prior_bridges=view.carried, pack=pack, appended=appended, document=document,
+                   opened_before=view.opened_before)

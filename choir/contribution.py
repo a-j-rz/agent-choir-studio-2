@@ -14,9 +14,14 @@ Schema 3 (7b.2): `fact_citations`, after `citations`: each supplied fact the ans
 its id (F1, …), and what it supports. Required, may be empty. Which ids are real is recorded by
 the citation check, never enforced here. A stored schema 2 record is read through
 choir.ring_turn.load_stored_turn, never through the live parser, which stays strict.
+
+With a document (V2.1) a turn has one more field, `points`: what the figure would say to the document's
+author. DocumentContribution and DOCUMENT_TEXT_FORMAT are that turn; nothing else about a turn differs, and
+a run without a document uses neither. What a point claims is checked by choir.points, never here.
 """
 
-from typing import Literal
+import copy
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError, field_validator, model_validator
 
@@ -66,6 +71,19 @@ class Contribution(BaseModel):
         if self.status == "insufficient_corpus_basis" and self.insufficiency is None:
             raise ValueError("insufficient_corpus_basis requires insufficiency")
         return self
+
+
+class Point(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    place: str  # the id of the piece of the document it is about
+    quote: str | None  # that piece's own words; None where something is missing from it
+    point: str
+    passages: list[str]  # the figure's ground for it, by id; empty where its writings give none
+
+
+class DocumentContribution(Contribution):
+    points: list[Point]
 
 
 # Hand-written so it can be read. Strict mode: every field required, no extra properties.
@@ -141,6 +159,29 @@ assert set(_insufficiency["properties"]) == set(_insufficiency["required"]) == s
     Insufficiency.model_fields)
 
 
+def with_points(text_format: dict[str, Any]) -> dict[str, Any]:
+    """A turn's format with `points` after `extrapolation`, five at most."""
+    fmt = copy.deepcopy(text_format)
+    schema, properties = fmt["schema"], {}
+    for name, value in schema["properties"].items():
+        properties[name] = value
+        if name == "extrapolation":
+            properties["points"] = {"type": "array", "maxItems": 5, "items": {
+                "type": "object",
+                "properties": {"place": {"type": "string"}, "quote": {"type": ["string", "null"]},
+                               "point": {"type": "string"},
+                               "passages": {"type": "array", "items": {"type": "string"}}},
+                "required": ["place", "quote", "point", "passages"], "additionalProperties": False}}
+    schema["properties"], schema["required"] = properties, list(properties)
+    return fmt
+
+
+DOCUMENT_TEXT_FORMAT = with_points(TEXT_FORMAT)
+_points = DOCUMENT_TEXT_FORMAT["schema"]["properties"]["points"]["items"]
+assert list(_points["properties"]) == _points["required"] == list(Point.model_fields)
+assert set(DOCUMENT_TEXT_FORMAT["schema"]["required"]) == set(DocumentContribution.model_fields) - {"schema_version"}
+
+
 class ContributionInvalid(Exception):
     def __init__(self, reason: str, errors: list[str | None]):
         super().__init__(reason)
@@ -148,12 +189,13 @@ class ContributionInvalid(Exception):
         self.errors = errors  # per message item: the validation error, or None if it validated
 
 
-def parse_contribution(message_texts: list[str]) -> tuple[Contribution, int]:
+def parse_contribution(message_texts: list[str],
+                       model: type[Contribution] = Contribution) -> tuple[Contribution, int]:
     """Exactly one item must validate. Returns (contribution, extra message items)."""
     valid, errors = [], []
     for text in message_texts:
         try:
-            valid.append(Contribution.model_validate_json(text))
+            valid.append(model.model_validate_json(text))
             errors.append(None)
         except ValidationError as error:
             errors.append(str(error))
