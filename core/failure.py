@@ -21,6 +21,7 @@ for our own crash (below).
     EditorInvalid                            editor         editor      invalid, or
                                                                         transient_exhausted /
                                                                         non_transient (call error)
+    WriterInvalid (V2.1; a run of its own)   writer         writer      invalid
     TransientExhausted or an openai error    host_triage / host_score / host_cast, from the last
     from a Host call                         host_bound / host_score_bound / host_cast_bound
                                                             host        transient_exhausted /
@@ -43,7 +44,8 @@ frame listed decides:
 
     host/triage.py → host_triage     host/score.py → host_score     host/cast.py → host_cast
     host/intervention.py → intervention                             research/ → researcher
-    choir/editor* → editor           choir/detective* → detective   any other choir/ → choir
+    choir/editor* → editor           choir/detective* → detective   choir/writer* → writer
+    any other choir/ → choir
 
 Frames anywhere else (core/, retrieval/, epistemic/, scripts/, host/run.py, …) are passed over;
 when no frame is listed the stage is unknown. The role follows a stage that names one: host_triage,
@@ -79,7 +81,7 @@ HOST_STAGES = {"host_bound": "host_triage", "host_score_bound": "host_score",
 FRAME_STAGES = (("host/triage.py", "host_triage"), ("host/score.py", "host_score"),
                 ("host/cast.py", "host_cast"), ("host/intervention.py", "intervention"),
                 ("research/", "researcher"), ("choir/editor", "editor"),
-                ("choir/detective", "detective"), ("choir/", "choir"))
+                ("choir/detective", "detective"), ("choir/writer", "writer"), ("choir/", "choir"))
 _BY_CLASS = {  # (module, class name) → (stage, role, class)
     # R10 (P11-A_07): a refused replay is a refusal, not our own crash in the Choir; where stays null
     ("choir.deliberation", "ReplayRefused"): ("preflight", "system", "replay_refused"),
@@ -90,6 +92,7 @@ _BY_CLASS = {  # (module, class name) → (stage, role, class)
     ("host.run", "ResearcherFailed"): ("researcher", "researcher", "researcher_failed"),
     ("choir.hub_and_spoke", "ChoirHardFail"): ("choir", "figure", "hard_fail"),
     ("choir.editor", "EditorInvalid"): ("editor", "editor", "invalid"),
+    ("choir.writer", "WriterInvalid"): ("writer", "writer", "invalid"),
 }
 
 
@@ -144,7 +147,7 @@ def _repo_frames(exc: BaseException) -> list[tuple[str, int, str]]:
 # The role a mapped stage names (P11-A); choir and unknown name none.
 STAGE_ROLES = {"host_triage": "host", "host_score": "host", "host_cast": "host",
                "intervention": "host", "researcher": "researcher", "editor": "editor",
-               "detective": "detective"}
+               "detective": "detective", "writer": "writer"}
 
 
 def _where(frames: list[tuple[str, int, str]]) -> str | None:
@@ -162,7 +165,8 @@ def _stage_of(frames: list[tuple[str, int, str]]) -> str:
 
 
 BUDGET_STAGES = {"figure": "choir", "oracle": "choir", "host_intervention": "intervention",
-                 "researcher": "researcher", "editor": "editor", "detective": "detective"}
+                 "researcher": "researcher", "editor": "editor", "detective": "detective",
+                 "writer": "writer"}
 
 
 def _budget(exc: BaseException, trace, out: dict[str, Any]) -> dict[str, Any]:

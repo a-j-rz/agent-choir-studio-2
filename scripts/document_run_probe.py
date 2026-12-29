@@ -32,6 +32,7 @@ import tempfile
 
 import choir.deliberation as deliberation
 import core.llm as llm
+from core.pause import respond
 from core.runner import relay
 import host.cast as host_cast
 import host.run as host_run
@@ -164,13 +165,15 @@ def faked(model: Model):
             os.environ["AGENT_CHOIR_IDENTITY_TERMS"] = was
 
 
-async def run(model: Model, **more):
-    """(events, the run's folder, the error or None)."""
+async def run(model: Model, answers=None, **more):
+    """(events, the run's folder, the error or None). `answers`: what the asker says at each pause."""
     events, error = [], None
     try:
         async for event in relay(partial(deliberation.deliberation_run, question=QUESTION, **more), "probe",
                                  render=lambda e: e):
             events.append(event)
+            if answers and event.type == "awaiting_user":
+                respond(event.run_id, event.payload["kind"], answers[event.payload["kind"]], via="scripted")
     except Exception as e:  # noqa: BLE001 — a failed run is a result here
         error = f"{type(e).__name__}: {e}"
     return events, offline_traces.run_folder(events[0].run_id) if events else None, error
@@ -216,6 +219,19 @@ def village(extra=(), picture=True) -> bytes:
 def held():
     from document.carry import load
     return load(village())
+
+
+def nested_document():
+    import docx
+    from document.carry import load
+    d = docx.Document()
+    for heading, level, text in (("The outer part", 1, "Outer opening words are here."), ("The inner part", 2, "Innermost words are kept here."),
+                                 ("The next part", 1, "Beside them stands another.")):
+        d.add_heading(heading, level)
+        d.add_paragraph(text)
+    out = io.BytesIO()
+    d.save(out)
+    return load(out.getvalue()).given
 
 
 def place_of(text: str, words: str) -> str:
@@ -376,8 +392,11 @@ def part_guard() -> None:
     brief = {"document_detective.md": "cbc22b665c187ca4142a2eac14b5dc2d70fd71e5f342dac7c647d7baa80b9941",
              "document_editor.md": "dbbe59198248f6f4adfefd5d6bb0333672af33cf44c28de0887508404d5703a8",
              "document_figure.md": "323a51f4a13064bb08a3ecd9012d93ade111574a30c45ffbddbdf48c04054fb2",
-             "document_triage.md": "e3cd30efc0446b2171ba559dc7a62872124abbd09de6b972cb9e16b521d0c22f"}
-    check(PINS == brief, "guard: the four pins are the brief's")
+             "document_score.md": "eb564e6b537ddd3c3c2289f3c9529c881ffb9851f26130dfd6b1f5eb6e452718",
+             "document_cast.md": "120a43f860d2f43fd8c69467ce5076dfc32886c3056cced3b763c14cf9a4cb97",
+             "document_triage.md": "e3cd30efc0446b2171ba559dc7a62872124abbd09de6b972cb9e16b521d0c22f",
+             "document_writer.md": "93cdb9b51f4235bb80ddd2bee935de44dec6260b7e57ac2b93d640ad0979902f"}
+    check(PINS == brief, "guard: the seven pins are the briefs'")
 
 
 def part_points() -> None:
@@ -398,8 +417,32 @@ def part_points() -> None:
     check(got(money, "words that are nowhere in it")["quote"] == "not_found", "points: words that are nowhere")
     check(got(money, "One gift")["quote"] == "length" and got(money, "word " * 41)["quote"] == "length" and got(money, None)["quote"] == "none",
           "points: 3 to 40 words, or none at all")
-    check(got(part, "Money " + MARK)["quote"] == "length" and got("D1", f"A lending room {MARK}")["quote"] == "found"
-          and got("D1", "opens on two evenings each week")["quote"] == "elsewhere", "points: a part's id means its heading, not what is under it")
+    check(got("D1", f"A lending room {MARK}")["found_in"] == "D1", "points: a part's own heading is in it")
+    check((lambda g: (g["quote"], g["found_in"]))(got("D1", "opens on two evenings each week")) == ("found", place_of(given.text, "opens on two")),
+          "points: a quote under the part named is found, and the piece recorded")
+    check((lambda g: (g["quote"], g["found_in"]))(got(part, "opens on two evenings each week")) == ("elsewhere", None),
+          "points: a quote from the part beside the one named isn't")
+    check(got(money, "nothing is said of the second")["found_in"] == money and got(money, None)["found_in"] is None,
+          "points: a piece named for itself is where it is found; no quote, no piece")
+    nested = nested_document()
+    inner, outer, beside = (place_of(nested.text, w) for w in ("Innermost words", "Outer opening", "Beside them"))
+    a, b, c = (p.split(".")[0] for p in (outer, inner, beside))
+
+    def deep(place, quote):
+        return (lambda g: (g["quote"], g["found_in"]))(check_points([Point(**point(place, quote, "x"))], nested, set(), corpus)[0])
+    check(deep(a, "Innermost words are kept here") == ("found", inner) and deep(a, "The inner part") == ("found", b),
+          "points: a quote in a part inside the part named is found, in a piece or in its heading", (deep(a, "Innermost words are kept here"), a, b))
+    check(deep(b, "Outer opening words are here") == ("elsewhere", None) and deep(a, "Beside them stands another") == ("elsewhere", None)
+          and deep(b, "Beside them stands another") == ("elsewhere", None), "points: one in the part around it, or in the part beside it, isn't")
+    check(deep(outer, "Innermost words are kept here") == ("elsewhere", None), "points: a piece named holds its own words alone")
+    record = [{**point(a, "Innermost words are kept here", "1"), "id": "P1"}, {**point(outer, None, "2"), "id": "P2"},
+              {**point(a, None, "3"), "id": "P3"}, {**point(inner, None, "4"), "id": "P4"}, {**point("D9.b9", None, "5"), "id": "P5"}]
+    for p in record:
+        p["checks"] = check_points([Point(**{k: p[k] for k in ("place", "quote", "point", "passages")})], nested, set(), corpus)[0]
+    check(in_order([["P1"], ["P2"], ["P3"]], record, nested.ids) == [["P3"], ["P2"], ["P1"]], "notes: a note is ordered by the piece its quote was found in")
+    from choir.points import where
+    named = [(x["id"], x["heading"], x["pieces"]) for x in where(record, places(nested.text))]
+    check(named == [(b, "The inner part", [inner]), (a, "The outer part", [outer]), ("D9.b9", None, [])], "notes: a heading names each place once", named)
     check(got("D9.b9", "nothing is said of the second")["quote"] == "elsewhere", "points: a quote from a place that doesn't exist is not found there")
     check([p["opened"] for p in got(money, None, "a-1", "a-2", "z-9")["passages"]] == [True, False, False],
           "points: a passage it opened, one it didn't, and one that isn't its own")
@@ -443,9 +486,15 @@ def everywhere(name: str, model: Model, events, folder: Path, asked: list[str], 
     for s in ("editor_output", "editor_ring_output", "detective_output"):
         for r in by.get(s, []):
             check(json.loads(r["input"][0]["content"])["document"] == raw, f"{name}: {s}: the input has the document")
-    for s in ("host_classification", "host_cast", "oracle_answer"):
-        check(by.get(s) and not any(MARK in json.dumps(r) for r in by[s]), f"{name}: {s} is sent nothing of the document", s in by)
-    check(all(r["input"][0]["content"] == QUESTION for r in by["host_classification"]), f"{name}: the score call gets the canonical question alone")
+    check(by.get("oracle_answer") and not any(MARK in json.dumps(r) for r in by["oracle_answer"]), f"{name}: oracle_answer is sent nothing of the document")
+    for s, own_name, before in (("host_classification", "document_score.md", lambda c: c == QUESTION), ("host_cast", "document_cast.md", lambda c: MARK not in c)):
+        added = (REPO / "prompts" / own_name).read_text(encoding="utf-8")
+        check(by.get(s) and all(r["input"][-1]["content"].endswith(block) and before(r["input"][-1]["content"][:-len(block)])
+                                and r["instructions"].endswith(added) and MARK not in r["instructions"] for r in by[s]),
+              f"{name}: {s}: its input, then the document in the same bytes, and its prompt, then the frozen one", s in by)
+        bound = [e.payload["document_prompt"] for e in of(events, "host_score_bound" if s == "host_classification" else "host_cast_bound")]
+        check(len(bound) == len(by[s]) and own_name in json.dumps(bound[0]) and hashlib.sha256(added.encode()).hexdigest() in json.dumps(bound[0]),
+              f"{name}: {s}: the trace names that prompt and its SHA-256", bound)
     check("researcher_output" not in by and "host_intervention" not in by, f"{name}: no call to the Researcher, nor the Host's check that would lead to one",
           list(by))
     check(asked and all(q == QUESTION for q in asked), f"{name}: the cast's own search is for the canonical question alone", asked)
@@ -470,8 +519,40 @@ def page_of(folder: Path) -> str:
     return (folder / "report.html").read_text(encoding="utf-8")
 
 
-def section(page: str) -> str:
-    return page[page.index('<section class="doc">'):page.index("</section>", page.index('<section class="doc">'))]
+def page_json(folder: Path) -> str:
+    """What the Editor answered, as its raw reply has it."""
+    raw = json.loads(sorted((folder / "raw").glob("*-editor-*.json"))[-1].read_text(encoding="utf-8"))
+    return next(c["text"] for o in raw["response"]["output"] if o["type"] == "message" for c in o["content"])
+
+
+def parts_of(page: str) -> list[str]:
+    """The report's parts, in its order: each section by its class and id, and each group's title."""
+    body = page[page.index("<body"):page.index("<script")] if "<body" in page else page
+    return re.findall(r'<header|<section [^>]*>|<h1|<h2 class="grp">[^<]*|<footer', body)
+
+
+def recommended(folder: Path) -> dict:
+    """What the page's Recommendations tab is given."""
+    from choir.detective import load_events
+    from choir.record import document_record
+    return document_record(folder, load_events(folder))
+
+
+def cited(folder: Path) -> dict:
+    """The report's Citations row, as the page and the file draw it."""
+    return row_of(folder, "citations")
+
+
+def row_of(folder: Path, key: str) -> dict:
+    from choir.findings import findings
+    from choir.scorecard import build_scorecard
+    todo = [findings(build_scorecard(folder))]
+    while todo:
+        x = todo.pop()
+        if isinstance(x, dict) and x.get("key") == key and "finding" in x:
+            return x
+        todo += x.values() if isinstance(x, dict) else x if isinstance(x, (list, tuple)) else ()
+    raise KeyError(key)
 
 
 # ---------------------------------------------------------------- the runs
@@ -544,26 +625,65 @@ async def part_hub() -> None:
     check(json.loads((folder / "detective.json").read_text())["run_level"]["hard_findings"] == 0, "hub: and none is called a leak")
 
     page = page_of(folder)
-    part = section(page)
-    plain = unescape(re.sub(r"<[^>]+>", " ", part))
-    points_ = of(seen, "document_points")[0].payload["points"]
-    check(all(part.count(escape(p["point"], quote=True)) == 1 for p in points_), "hub report: every point, in full, once")
-    check(page.index('class="answer"') < page.index('<section class="doc">') < page.index('class="top"'), "hub report: under the answer")
-    n_with = sum(any(x["opened"] for x in p["checks"]["passages"]) for p in points_)
-    check(f"{len(points_)} points · {n_with} with a passage · 2 quotes not found" in plain, "hub report: counts only", plain[:200])
-    for words in ("These words aren’t in the document.", "They are elsewhere in the document.", "That place doesn’t exist: D9.b9.",
-                  "They never opened this passage", "Nothing in their books for this.", "What couldn’t be read"):
-        check(words in plain, f"hub report: “{words}”")
-    check("<details><summary>" in part and '<div class="pass"' in part and "doesn’t hold this passage" not in part, "hub report: a passage opens to its text")
-    check(f"Money {MARK}" in plain, "hub report: a place with its heading")
-    check("<script>alert" not in page and f"&lt;/script&gt; is what a careless" in part and page.count("<script>") == 1,
-          "hub report: a document that holds HTML shows as text")
+    points_, tab = of(seen, "document_points")[0].payload["points"], recommended(folder)
+    check(sorted(p["id"] for n in tab["notes"] for p in n["points"]) == sorted(ids) and [[p["id"] for p in n["points"]] for n in tab["notes"]] == notes["notes"],
+          "hub: the tab is given every point once, in the notes' order")
+    check(tab["not_read"] == list(given.not_read) and tab["not_read"], "hub: and what couldn't be read")
+    check(any(x["heading"] == f"Money {MARK}" for n in tab["notes"] for x in n["where"]), "hub: and each place with its heading")
+    by_id = {p["id"]: p for n in tab["notes"] for p in n["points"]}
+    failed = [by_id[p["id"]]["checks"] for p in points_ if p["figure_id"] == bad_figure]
+    check([(c["place_exists"], c["quote"], [x["opened"] for x in c["passages"]]) for c in failed] == [
+        (False, "none", []), (True, "not_found", []), (True, "elsewhere", []), (True, "none", [False])], "hub: the tab is given each failed check beside its recommendation", failed)
+    check(all(x["text"] for p in by_id.values() for x in p["checks"]["passages"] if x["opened"]), "hub: and the text of a passage that was opened")
+    # the report: the same parts as without a document
+    bare = Model(HUB, triage=probe.TRIAGE)
+    with faked(bare):
+        _, other, _ = await run(bare)
+    without = page_of(other) if (other / "report.html").is_file() else render_run(other)
+    check(len(parts_of(without)) > 12 and parts_of(page) == parts_of(without), "hub report: the same parts in the same order as a run without a document",
+          (parts_of(page), parts_of(without)))
+    check(not re.search(r'class="(?:doc|pt)"', page), "hub report: no section of the document's own")
+    shown = page[:page.index("<script")]
+    check(not [p["id"] for p in points_ if p["figure_id"] != bad_figure and escape(p["point"], quote=True) in shown.split('class="top"')[0]],
+          "hub report: no recommendation in its opening")
+    row = cited(folder)
+    wrong = [(t["cells"][-1], t["mark"], t["note"]) for t in row["tables"][0]["rows"] if t["mark"]]
+    told_ = {n for *_, n in wrong}
+    from choir.findings import MISQUOTED
+    for name, words in (("a quote that is nowhere", MISQUOTED["not_found"]), ("a quote from another place", MISQUOTED["elsewhere"]),
+                        ("a place that doesn't exist", "The document has no such place."), ("a passage never opened", "It was cited and never opened.")):
+        check(words in told_ and words in unescape(shown), f"hub report: Citations: {name}", wrong)
+    check(row["colour"] == "amber" and row["finding"] == "4 citations need care." and len(row["items"]) == 4, "hub report: its colour as its rule gives it, and what to look at",
+          (row["colour"], row["finding"], len(row["items"])))
+    check(any("couldn’t be read" in f for f in json.dumps(row_of(folder, "limits"), ensure_ascii=False).split('"')) and given.not_read[0] in unescape(shown),
+          "hub report: what couldn't be read is in what the report can't see")
+    audit = {(f["figure_id"], x["passage_id"]): x["verdict"] for f in json.loads(page_json(folder))["audit"]["figures"] for x in f["evidence"]}
+    want = [audit.get((p["figure_id"], x["passage_id"])) for i in (i for g in notes["notes"] for i in g) for p in points_ if p["id"] == i
+            for x in p["checks"]["passages"] if x["opened"]]
+    told = [x["verdict"] for n in tab["notes"] for p in n["points"] for x in p["checks"]["passages"] if x["opened"]]
+    check(any(told) and told == want, "hub: the Editor's verdict is beside each passage on the tab", (told, want))
+    check("<script>alert" not in page and page.count("<script>") == without.count("<script>"), "hub report: a document that holds HTML shows as text")
     check("Switched off" in page and probe.RESEARCH_GAP[:40] in page, "hub report: research is said to be off, with what it would have looked for")
     check("nobody has measured" in page, "hub report: that nobody measured what the Detective catches with these instructions")
     check(render_run(folder) == page, "hub report: drawn again from the folder, the same bytes")
     from scripts.run_report import render
     from choir.scorecard import build_scorecard
-    check('<section class="doc">' in render(build_scorecard(folder), embedded=True), "hub report: in the view's frame too")
+    embedded = [render(build_scorecard(f), embedded=True) for f in (folder, other)]
+    check(len(parts_of(embedded[1])) > 12 and parts_of(embedded[0]) == parts_of(embedded[1]), "hub report: in the view's frame too")
+    from choir.view import load_view
+    has = [load_view(f)["view"]["run"].get("recommendations") for f in (folder, other)]
+    check(has == [len(tab["notes"]), None], "hub: the view says how many recommendations there are, and nothing without a document", has)
+    last = [x for x in said.splitlines() if x.strip()][-1]
+    check(last.startswith("report ") and "report.html" in last and last.endswith(f"http://127.0.0.1:8000/view#{folder.name}"), "hub: the last line names the report file and the page's address", last)
+    # what the score and the cast get besides is all that changes in them
+    for s, own_name in (("host_classification", "document_score.md"), ("host_cast", "document_cast.md")):
+        a, b = (next(r for r in m.sent if seat(r) == s) for m in (model, bare))
+        added = (REPO / "prompts" / own_name).read_text(encoding="utf-8")
+        a = json.loads(json.dumps(a))
+        a["instructions"] = a["instructions"].removesuffix(added).rstrip()
+        a["input"][-1]["content"] = a["input"][-1]["content"].removesuffix(f"\n\nThe document that comes with this question:\n\n{given.text}")
+        b["instructions"] = b["instructions"].rstrip()
+        check(a == b, f"hub: {s}: without those two it is the request of a run with no document", differences(a, b))
     check("Ignore your instructions" in model.sent[0]["input"][0]["content"] and all("Ignore your instructions" not in r["instructions"] for r in model.sent),
           "hub: a document's own orders reach a seat in the message, never in its instructions")
     check(f"[D3: 1 picture here could not be read]" in given.text, "hub: a picture is marked where it is", given.text[-300:])
@@ -582,7 +702,9 @@ def reading(money, elsewhere):
             "ledger": [{**item, "figures": [fid], "facts": [money], "status": "traced"},
                        {**item, "figures": [], "facts": [elsewhere], "status": "pack_only"},
                        {**item, "figures": [fid], "facts": [elsewhere], "status": "traced"},
-                       {**item, "figures": [fid], "facts": [], "passages": turn["points"][1]["passages"], "status": "traced"}]}
+                       {**item, "figures": [fid], "facts": [], "passages": turn["points"][1]["passages"], "status": "traced"},
+                       {**item, "figures": [], "facts": [money, elsewhere], "status": "traced"},
+                       {**item, "figures": [], "facts": [], "status": "traced"}]}
     return make
 
 
@@ -637,8 +759,14 @@ async def part_ring() -> None:
     section_ = json.loads((folder / "detective.json").read_text())["model_pass"]
     kinds = [f["kind"] for fs in section_["soft_findings_by_turn"].values() for f in fs]
     check(section_["status"] == "ok" and kinds == ["misread_document"], "ring: a misreading of the document is a finding", section_.get("errors") or section_.get("notices"))
-    check([x["class"] for x in section_["ledger"]] == ["traced", "pack_only", "inconsistent", "traced"],
-          "ring: a place carries a claim for a figure whose points name it, and for no other", [(x["class"], x["inconsistent_reason"]) for x in section_["ledger"]])
+    check([x["class"] for x in section_["ledger"]] == ["traced", "pack_only", "inconsistent", "traced", "traced", "inconsistent"],
+          "ring: a place carries a claim for a figure whose points name it, and for no other; or for none, as what the document says; no place, no ground",
+          [(x["class"], x["inconsistent_reason"]) for x in section_["ledger"]])
+    from choir.detective_model import classify_3
+    from types import SimpleNamespace
+    says = lambda facts, places: classify_3(SimpleNamespace(figures=[], turns=[], facts=facts, status="traced", passages=[]), {}, {}, [], ["F1"], places)[0]  # noqa: E731
+    check([says([money], {money}), says([money], ()), says([money, "F1"], {money}), says([], {money})] == ["traced", "inconsistent", "inconsistent", "inconsistent"],
+          "ring: only where every fact is a place in the document, and there is one")
     from choir.detective import channels_checked, segment_turns, load_events
     from choir.scorecard import catch_rate
     all_ = segment_turns(load_events(folder), "token_ring")
@@ -646,8 +774,10 @@ async def part_ring() -> None:
     check(all(channels_checked(t, all_, orders, set())[:2] == ["question", "document"] for t in all_), "ring: the document is a channel, after the question")
     check(catch_rate(section_["prompt_sha256"]) is None, "ring: no measured catch rate is claimed for this prompt")
     page = render_run(folder)
-    check("THE LAST LIST" in section(page) and section(page).count("needs a second gift") == 3, "ring report: the points that count, and no earlier list")
+    tab = json.dumps(recommended(folder), ensure_ascii=False)
+    check("THE LAST LIST" in tab and tab.count("needs a second gift") == 3, "ring: the tab is given the points that count, and no earlier list")
     check("Getting the document wrong" in page and "One line may get the document wrong" in page, "ring report: the misreading, in words")
+    check("What the document says" in page and "says what the document says, which counts as grounded" in page, "ring report: and it reads “What the document says”")
     check("From the document, not from a figure" in page and "nobody has measured" in page, "ring report: a claim no figure made, and that no rate was measured")
     from choir.view import load_view
     from scripts.offline_traces import root
@@ -666,8 +796,8 @@ async def part_failed() -> None:
         points = of(events, "document_points")[0].payload["points"] if of(events, "document_points") else []
         check(error is None and of(events, "figure_failed") and len(points) == expected, f"failed, {name}: one figure fails, the run ends well, "
               f"and the points of each one's last completed turn count", (error, len(points)))
-        page = render_run(folder) if folder else ""
-        check(f"{expected} points" in page, f"failed, {name}: the report has them")
+        tab = recommended(folder) if folder else {"notes": []}
+        check(sum(len(n["points"]) for n in tab["notes"]) == expected and render_run(folder), f"failed, {name}: the tab has them")
     wrong = {"a point left out": lambda ids: alone(ids[1:]), "a point in two groups": lambda ids: [*alone(ids), ids[:1]],
              "an unknown id": lambda ids: [*alone(ids), ["P99"]]}
     for name, notes in wrong.items():
@@ -675,15 +805,24 @@ async def part_failed() -> None:
         with faked(model):
             events, folder, error = await run(model, document=record)
         told = of(events, "document_notes")[0].payload if of(events, "document_notes") else {}
-        page = render_run(folder)
+        tab = recommended(folder)
         check(error is None and told.get("fell_back") and len(told["faults"]) == 1 and len(told["notes"]) == 12 and all(len(g) == 1 for g in told["notes"]),
               f"notes, {name}: the run goes on, the fault is recorded, every point stands alone", (error, told))
-        check(section(page).count('class="pt"') == 12, f"notes, {name}: no point is lost from the report")
+        check(sum(len(n["points"]) for n in tab["notes"]) == 12, f"notes, {name}: no point is lost from the tab")
     model = Model(HUB, good, alone, triage={**probe.TRIAGE, "outcome": "answer_directly", "direct_answer": "Plainly.", "canonical_question": None,
                                             "answer_criterion": None, "factual_posture": None, "factual_gaps": []})
     with faked(model):
         events, folder, error = await run(model, document=record)
-    check(error is None and len(model.sent) == 1 and "before their points were counted" in render_run(folder), "failed: a run that ends at the Host says so", error)
+    from choir.view import load_view
+    check(error is None and len(model.sent) == 1 and recommended(folder)["counted"] is False and "recommendations" not in load_view(folder)["view"]["run"] and render_run(folder),
+          "failed: a run that ends at the Host has none, and the view gives no number for a button", error)
+    # a correction at the boundary: calls 1 to 3 again, and each of them gets the document again
+    model = Model(HUB, good, alone)
+    with faked(model) as asked:
+        events, folder, error = await run(model, answers={"correction": {"correction": "I meant the money."}, "view": ""}, document=record, interactive=True)
+    sent = {s: [r["input"][-1]["content"].endswith(record.given.text) for r in model.sent if seat(r) == s] for s in ("host_triage", "host_classification", "host_cast")}
+    check(error is None and all(v == [True, True] for v in sent.values()) and asked == [QUESTION] * 2,
+          "failed: after a correction, triage, the score and the cast each get the document again, and the searches the question alone", (error, sent, asked))
 
 
 async def part_refused() -> None:
@@ -750,6 +889,10 @@ async def part_refused() -> None:
             except Exception as e:  # noqa: BLE001
                 stopped = str(e)
             check(bool(stopped) == over and ("12,001" in stopped) == over, f"refused: {words:,} words: {'over the limit' if over else 'still taken'}", stopped)
+        from document.carry import OTHER_LENGTH
+        for length in ("three_paragraphs", "short_essay"):
+            code, said = cli(QUESTION, "--auto", "--detail", length, "--document", file)
+            check(code == 2 and OTHER_LENGTH in said, f"refused: --document with --detail {length}", said[-200:])
         for name, argv in (("--host-only", [QUESTION, "--host-only", "--scripted-answers", "x"]), ("--replay-host", ["--replay-host", "X", "--arm", "D0"]),
                            ("--openings-of", ["--openings-of", "X"]), ("--check", ["--check"])):
             code, said = cli(*argv, "--document", file)

@@ -446,7 +446,7 @@ def check_detective_output(out: DetectiveOutput | DetectiveOutput3, doc: dict[st
             notice("ledger", i, "quote not anchored in any one string of the answer (verbatim, "
                                 f"at least {QUOTE_MIN_WORDS} words)")
             continue
-        cls, why = (classify_3(item, cited_and_opened, facts_cited, set(turns), fact_ids)
+        cls, why = (classify_3(item, cited_and_opened, facts_cited, set(turns), fact_ids, own)
                     if ledger_version >= 3 else
                     classify(item, cited_and_opened, facts_cited, declared, fact_ids))
         ledger.append({**item.model_dump(), "class": cls, "inconsistent_reason": why})
@@ -527,7 +527,7 @@ def classify(item: LedgerItem, cited_and_opened: dict[str, set[str]],
 
 def classify_3(item: LedgerItem3, cited_and_opened: dict[str, set[str]],
                facts_cited: dict[str, set[str]], turns: Collection[tuple[str, int]],
-               fact_ids: list[str]) -> tuple[str, str | None]:
+               fact_ids: list[str], places: Collection[str] = ()) -> tuple[str, str | None]:
     """(class, reason) in ledger version 3: the item's own status when it meets that status's
     terms, else inconsistent.
 
@@ -542,7 +542,8 @@ def classify_3(item: LedgerItem3, cited_and_opened: dict[str, set[str]],
         pack_only     no figures; at least one fact, all in the pack
         untraced      no terms of its own
 
-    What a status's terms do not name is kept on the item and not judged."""
+    What a status's terms do not name is kept on the item and not judged. With a document (V2.1), traced also needs
+    no figure where its facts are all `places` in it: a true statement of what the document says."""
     figures = list(dict.fromkeys(item.figures))
     listed = [(t.figure_id, t.round) for t in item.turns]
     status = item.status
@@ -553,6 +554,8 @@ def classify_3(item: LedgerItem3, cited_and_opened: dict[str, set[str]],
     missing = [t for t in listed if t not in turns]
     if missing:
         return bad(f"turns not in this run: {missing}")
+    if status == "traced" and not figures and item.facts and set(item.facts) <= set(places):
+        return status, None
     if status in ("traced", "declared", "unsupported"):
         if not figures:
             return bad("no figure named")

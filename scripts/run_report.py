@@ -626,60 +626,6 @@ def record_html(rec) -> str:
             + "".join(parts) + "</details>")
 
 
-# ---------------------------------------------------------------- V2.1: a run with a document
-
-DOCUMENT_CSS = """
-.doc{margin:0 0 36px}.doc>h2{font:500 24px/1.2 var(--serif)}.doc h4{font-size:14px;color:var(--muted);margin:18px 0 5px}
-.doc article{border-top:1px solid var(--line);padding:16px 0}.doc h3{font-size:15px}
-.doc article p{margin:6px 0;white-space:pre-wrap}.doc summary{cursor:pointer;font-size:14px;color:var(--muted)}
-.doc .pt{margin:12px 0 0 16px}.doc .bad{color:var(--amber);font-size:14px}
-"""
-QUOTE_FAULTS = {"not_found": "These words aren’t in the document.",
-                "elsewhere": "These words aren’t in that place. They are elsewhere in the document.",
-                "length": "These words weren’t checked: a quote is 3 to 40 words."}
-
-
-def point_html(p) -> str:
-    checks = p["checks"]
-    out = f'<div class="pt"><p><b>{e(p["name"])}</b></p><p>{e(p["point"])}</p>'
-    if not checks["place_exists"]:
-        out += f'<p class="bad">That place doesn’t exist: {e(p["place"])}.</p>'
-    if checks["quote"] in QUOTE_FAULTS:
-        out += f'<p class="bad">“{e(p["quote"])}” {e(QUOTE_FAULTS[checks["quote"]])}</p>'
-    for x in checks["passages"]:
-        work, at = x["work"] or "", x["locator"] or ""
-        where = at if at.startswith(work) else f"{work}, {at}" if at else work
-        if not x["opened"]:
-            out += f'<p class="bad">They never opened this passage: {e(where or x["passage_id"])}.</p>'
-        else:
-            out += (f'<details><summary>{e(where)}</summary><div class="pass" tabindex="0">'
-                    f'{e(x["text"] or "The run doesn’t hold this passage’s text.")}</div></details>')
-    if not checks["passages"]:
-        out += '<p class="small">Nothing in their books for this.</p>'
-    return out + "</div>"
-
-
-def document_html(doc) -> str:
-    """What each figure said about which place, in the document's order. Everything from the document is
-    escaped: a file that holds HTML shows as text."""
-    n = doc["counts"]
-    counts = (f'{n["points"]} point{"" if n["points"] == 1 else "s"} · {n["with_passage"]} with a passage · '
-              f'{n["quotes_not_found"]} quote{"" if n["quotes_not_found"] == 1 else "s"} not found')
-    notes = ""
-    for note in doc["notes"]:
-        where = " · ".join(e(x["id"]) + (f' {e(x["heading"])}' if x["heading"] else "") for x in note["places"])
-        notes += (f"<article><h3>{where}</h3>" + "".join(f'<p class="quote">“{e(q)}”</p>' for q in note["quotes"])
-                  + "".join(point_html(p) for p in note["points"]) + "</article>")
-    if not doc["counted"]:
-        notes, counts = "<p>The run ended before their points were counted.</p>", ""
-    elif not doc["notes"]:
-        notes = "<p>Nobody made a point about it.</p>"
-    lost = "".join(f"<li>{e(x)}</li>" for x in doc["not_read"])
-    return (f'<section class="doc"><h2>What they said about your document</h2>'
-            + (f'<p class="small">{counts}</p>' if counts else "") + notes
-            + (f"<h4>What couldn’t be read</h4><ul>{lost}</ul>" if lost else "") + "</section>")
-
-
 SHORTFALL = "What this length asked for and the debate did not give"
 SOLO_WORDS = "Four figures alone; no answer was written."  # P12-A_01b: a solo run's answer line
 
@@ -691,8 +637,6 @@ def render(card, embedded: bool = False) -> str:
     either one's findings (Decisions N8); the stand-alone file's deliberation holds the trace's own."""
     f = card["facts"]
     header = record = ""
-    doc = card["record"].get("document")
-    document, css = (document_html(doc), CSS + DOCUMENT_CSS) if doc else ("", CSS)
     if not embedded:
         when = f["started_at"].replace("T", " ")[:16] + " UTC"
         topo = (f["topology"] or "no topology").replace("_", "-")
@@ -710,9 +654,9 @@ def render(card, embedded: bool = False) -> str:
     return (
         "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-        f"<title>Run report · {e(f['run_id'])}</title><style>{css}</style></head><body>"
+        f"<title>Run report · {e(f['run_id'])}</title><style>{CSS}</style></head><body>"
         # The owner's pyramid: question, answer, what to look at, the measures, the deliberation.
-        f"{defs()}<div class=\"wrap\">{header}{document}{report_html(card, links=not embedded)}{record}"
+        f"{defs()}<div class=\"wrap\">{header}{report_html(card, links=not embedded)}{record}"
         f"<footer>Built from the saved run by code, with no model call.</footer></div>"
         f"<script>{SCRIPT}{EMBEDDED_SCRIPT if embedded else ''}</script></body></html>\n")
 

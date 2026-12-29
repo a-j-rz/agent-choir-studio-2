@@ -252,7 +252,7 @@ def before_fact_citations(was, now) -> bool:
 def case_1(m):
     runs = turns = same = 0
     older = []
-    for folder in sorted(TRACES_DIR.iterdir()) if TRACES_DIR.is_dir() else []:
+    for folder in offline_traces.may_open(sorted(TRACES_DIR.iterdir()) if TRACES_DIR.is_dir() else []):
         file = folder / "events.jsonl"
         if not file.is_file() or '"turn_view"' not in file.read_text(encoding="utf-8") \
                 or liveness(folder) != "live":
@@ -1415,7 +1415,7 @@ def case_22(m):
 def case_23(m):
     """Before the fakes: the real corpora."""
     count, seen = 0, set()
-    for folder in sorted(TRACES_DIR.iterdir()) if TRACES_DIR.is_dir() else []:
+    for folder in offline_traces.may_open(sorted(TRACES_DIR.iterdir()) if TRACES_DIR.is_dir() else []):
         files = [folder / n for n in ("detective_input.json", "detective.json", "summary.json")]
         if not all(f.is_file() for f in files) or liveness(folder) != "live":
             continue

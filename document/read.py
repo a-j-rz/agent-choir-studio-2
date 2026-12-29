@@ -1230,6 +1230,22 @@ def places(text: str) -> dict[str, str]:
     return out
 
 
+def under(text: str) -> dict[str, tuple[str, ...]]:
+    """Each part's id → every place in it, in order: its heading, its pieces, and the parts inside it with theirs. The
+    text before the first heading holds only its own pieces."""
+    out: dict[str, list[str]] = {}
+    open_: list[tuple[int, str]] = []  # the parts the walk is inside, outermost first
+    for id in places(text):
+        if "." not in id:
+            marks, heading = re.search(rf"^(#+) {id} (.*)$", text, re.M).groups()
+            open_ = [(d, i) for d, i in open_ if d < len(marks)]
+            open_.append((99 if heading == UNTITLED["section"] else len(marks), id))  # 99: nothing is inside it
+            out[id] = []
+        for _, part in open_:
+            out[part].append(id)
+    return {i: tuple(held) for i, held in out.items()}
+
+
 def printed(document: Document) -> list[NotRead]:
     """What was not read, as a person is told it."""
     return [n for n in document.not_read if n.kind not in UNPRINTED]

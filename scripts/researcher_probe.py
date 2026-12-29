@@ -1192,7 +1192,7 @@ def select_sources(live_only: bool) -> list[dict]:
     from research.factpack import Gap
     from scripts.run_report import finished_runs, liveness
     chosen = []
-    for run_dir in finished_runs(TRACES_DIR):
+    for run_dir in offline_traces.may_open(finished_runs(TRACES_DIR)):
         record = host_record(run_dir)
         if record is None:
             continue

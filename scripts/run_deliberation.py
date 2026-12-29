@@ -81,7 +81,7 @@ from core.events import Event
 from core.config import SOLO
 from core.runner import relay
 from core.trace import TRACES_DIR
-from document.carry import DocumentPromptRefused, Held, check_frozen, load
+from document.carry import DETAIL, OTHER_LENGTH, DocumentPromptRefused, Held, check_frozen, load
 from host.cast import SEARCH_PASSAGES, load_roster, roster_input
 from host.cast import _search_all as cast_search_all
 from host.records import cast_text_format, seated
@@ -114,6 +114,7 @@ def line(event: Event, document: bool = False) -> str:
     return f"#{event.seq:<3} {event.type:<22} {event.role:<7} {d}"
 
 
+PAGE = "http://127.0.0.1:8000/view"  # where the page is, once uvicorn runs as the README has it
 CHECK_QUERY = "What makes a life go well?"  # --check's corpus search; any question will do
 
 
@@ -405,7 +406,8 @@ async def live(question: str | None, interactive: bool = True, configure=None,
                 e.payload, ensure_ascii=False)[:160]))
     print(f"last event   {events[-1].type}")
     print(f"trace: traces/{run_id}", flush=True)
-    print(f"report       {render_report(run_id, document is not None)}")
+    page = f" · the page {PAGE}#{run_id}" if document is not None else ""  # its recommendations are only there
+    print(f"report       {render_report(run_id, document is not None)}{page}")
     return 0 if events[-1].type == "run_complete" else 1
 
 
@@ -503,6 +505,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                                          or args.scripted_answers is not None):
         parser.error("--replay-host asks no pause: not with --auto, --host-only or "
                      "--scripted-answers")
+    if args.document is not None and args.detail not in (None, DETAIL):
+        parser.error(f"--detail with --document: {OTHER_LENGTH}")
     if args.checked and not (args.host_only or args.replay_host is not None
                              or args.openings_of is not None):
         parser.error("--checked goes with --host-only, --replay-host or --openings-of")

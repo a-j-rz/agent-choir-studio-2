@@ -818,8 +818,8 @@ async def offline(list_file: Path | None) -> int:
     tally13: Counter = Counter()
     not_in = Counter()
     lines, failed = [], [(f"generated {name}", error) for name, error, _ in renders if error]
-    local = [d for d in sorted(TRACES_DIR.iterdir()) if (d / "summary.json").is_file()
-             and (d / "events.jsonl").is_file()] if TRACES_DIR.is_dir() else []
+    local = [d for d in offline_traces.may_open(sorted(TRACES_DIR.iterdir()) if TRACES_DIR.is_dir() else []) if (d / "summary.json").is_file()
+             and (d / "events.jsonl").is_file()]
     for d in local:
         text = (d / "events.jsonl").read_text(encoding="utf-8")
         if '"type": "run_complete"' not in text and '"type":"run_complete"' not in text:

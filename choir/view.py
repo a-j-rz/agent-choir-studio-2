@@ -19,7 +19,9 @@ and `detective.failed`, true where its report was never made (P10-J), and `run.s
 the latest ring turn was composed under (P11-A_02: from round 2 of a token-ring). So is `run.topology`
 (P12-A_01b): `solo` or `openings` where the run is one (its solo_arm or openings_replayed event), and
 then its turns have no round, as hub-and-spoke's have none: neither is a debate, whatever the Host
-chose; absent from every other run. So is an Oracle request's `unshown` (Phase 13): the words of its
+chose; absent from every other run. So is `run.document` (V2.1), true where the question came with a document:
+the page then says that research is off, and has a Recommendations tab; `run.recommendations` is how many are on
+it, once they are counted. So is an Oracle request's `unshown` (Phase 13): the words of its
 concept nobody had shown the figure by then, absent where there are none or it can't be told. load_view
 adds it, from the run's raw files; build_view alone never has it.
 
@@ -280,6 +282,12 @@ def _run(events) -> dict[str, Any]:
     own = _own_topology(events)
     if own:  # P12-A_01b: a solo or openings run; absent from every other
         out["topology"] = own
+    if any(e["type"] == "document_read" for e in events):  # V2.1: its question came with one; absent from every other
+        out["document"] = True
+        points, notes = (next((e["payload"][k] for e in events if e["type"] == kind), None)
+                         for kind, k in (("document_points", "points"), ("document_notes", "notes")))
+        if points is not None:  # how many the page shows: the Editor's groups, or each point alone
+            out["recommendations"] = len(points if notes is None else notes)
     return out
 
 

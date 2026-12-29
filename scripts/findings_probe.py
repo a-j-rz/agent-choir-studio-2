@@ -50,6 +50,7 @@ from choir.findings import (ACCOUNT_LIMIT, CLASS_WORDS, DECLARED_WORDS, DIMENSIO
 from core.trace import TRACES_DIR
 from host.records import DIMENSIONS
 from research.factpack import CLAIM_CHECKS, FORM_FAULTS, CheckedStatus
+from scripts import offline_traces
 from scripts.run_report import finished_runs, liveness, render
 from scripts.skip import Skip, absent, check_tally, closing, tally, verdict
 
@@ -890,7 +891,7 @@ def visible(page: str) -> str:
 
 
 def case_15(m):
-    live = [d for d in (finished_runs(TRACES_DIR) if TRACES_DIR.is_dir() else []) if liveness(d) == "live"]
+    live = [d for d in offline_traces.may_open(finished_runs(TRACES_DIR) if TRACES_DIR.is_dir() else []) if liveness(d) == "live"]
     if not live:
         return Skip("no finished live run in traces/")
     for d in live:

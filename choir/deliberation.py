@@ -215,7 +215,7 @@ async def deliberation_run(trace: RunTrace, question: str, condition: str = "A",
                            detail: DetailLevel = DEFAULT_DETAIL,
                            stance: Stance = DEFAULT_STANCE,
                            document: Held | None = None) -> dict[str, Any]:
-    """document (V2.1; Decisions S21): one read by document.carry.load, for the panel to judge. Its four
+    """document (V2.1; Decisions S21): one read by document.carry.load, for the panel to judge. Its
     frozen prompts are checked before the trace is touched."""
     check_detail(detail)
     if document is not None:

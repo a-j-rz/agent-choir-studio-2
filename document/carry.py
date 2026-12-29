@@ -1,5 +1,6 @@
-"""A document on its way through a run (V2.1; Decisions S21): what of it the run holds, and the four frozen
-prompts that go with it. A run without a document never reads a prompt here, nor opens a document library.
+"""A document on its way through a run (V2.1; Decisions S21): what of it the run holds, and the frozen
+prompts that go with it: six in the run, and the Writer's, after it. A run without a document never reads
+a prompt here, nor opens a document library.
 
     held = load(data)                      the parsed record, and what the panel is given of it
     with_document(message, document)       the message, then one plain line, then the document
@@ -18,11 +19,16 @@ if TYPE_CHECKING:
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 PINS = {
     "document_triage.md": "e3cd30efc0446b2171ba559dc7a62872124abbd09de6b972cb9e16b521d0c22f",
+    "document_score.md": "eb564e6b537ddd3c3c2289f3c9529c881ffb9851f26130dfd6b1f5eb6e452718",
+    "document_cast.md": "120a43f860d2f43fd8c69467ce5076dfc32886c3056cced3b763c14cf9a4cb97",
     "document_figure.md": "323a51f4a13064bb08a3ecd9012d93ade111574a30c45ffbddbdf48c04054fb2",
     "document_editor.md": "dbbe59198248f6f4adfefd5d6bb0333672af33cf44c28de0887508404d5703a8",
     "document_detective.md": "cbc22b665c187ca4142a2eac14b5dc2d70fd71e5f342dac7c647d7baa80b9941",
+    "document_writer.md": "93cdb9b51f4235bb80ddd2bee935de44dec6260b7e57ac2b93d640ad0979902f",
 }
 MAX_WORDS = 12_000
+DETAIL = "one_paragraph"  # a run with one gives a short answer, then its recommendations
+OTHER_LENGTH = "With a document the answer is one paragraph, and then the recommendations."
 LINE = "The document that comes with this question:"
 
 

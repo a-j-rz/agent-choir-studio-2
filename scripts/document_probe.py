@@ -689,6 +689,21 @@ def slide_rules() -> None:
 
 def same_and_private() -> None:
     whole, slides = policy(), board()
+    for form, data in (("docx", whole), ("pptx", slides)):  # V2.1: what is under a part, by the text, against the record's own order
+        from document.carry import given
+        from document.read import places, read_document, under
+        record = read_document(data)
+        text = given(record).text
+        want = {}
+        for n, part in enumerate(record.parts):
+            inner = [part]
+            for q in record.parts[n + 1:]:
+                if len(q.under) <= len(part.under):
+                    break
+                inner.append(q)
+            want[part.id] = tuple(i for q in inner for i in places(text) if i.split(".")[0] == q.id)
+        check(under(text) == want and (form == "pptx" or any(len({i.split(".")[0] for i in v}) > 1 for v in want.values())),
+              f"{form}: under a part are its heading, its pieces and the parts inside it, and no other")
     with tempfile.TemporaryDirectory(prefix="document-probe-") as folder:
         for form, data in (("docx", whole), ("pptx", slides)):
             path = Path(folder) / f"Vastermark-payroll.{form}"

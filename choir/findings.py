@@ -49,6 +49,7 @@ CLASS_WORDS = {"traced": "Backed", "declared": "Says what the texts don’t sett
                "untraced": "No figure said this",
                "untraced_named": "Credited to someone who didn’t say it", "inconsistent": "Couldn’t be checked",
                "pack_only": "From the research, not from a figure",
+               "document": "What the document says",  # V2.1: traced, to the document and to no figure
                "synthesis": "The Editor’s own conclusion", "debate": "About the debate"}
 FAILING = {  # (for one sentence, for several)
     "unsupported": ("One sentence isn’t in the text it points to.",
@@ -172,6 +173,9 @@ STATEMENT_WORDS = {
 ENDED_ROW = {"researcher": "research", "intervention": "research", "editor": "claims"}
 JUDGEMENT = ("Code alone can’t spot a modern idea in old words, or a figure who knows about its own later "
              "life. That part is the Detective’s judgement.")
+MISQUOTED = {"not_found": "These words aren’t in the document.",  # V2.1, as the Recommendations tab says them
+             "elsewhere": "These words aren’t in that place. They are elsewhere in the document.",
+             "length": "These words weren’t checked: a quote is 3 to 40 words."}
 PACK_BLIND = ("The Editor and the Detective weren’t shown the facts from the research in this run, though "
               "the figures were. What they say about a sentence that rests on one of those facts means "
               "nothing. The check for modern words did know the facts.")
@@ -353,6 +357,8 @@ def _class_of(item) -> str:
     did not say it, not that nobody did."""
     if item["class"] == "unsupported" and len(item["figures"]) > 1:
         return "unsupported_many"
+    if item["class"] == "traced" and not item["figures"]:
+        return "document"
     return "untraced_named" if item["class"] == "untraced" and item["figures"] else item["class"]
 
 
@@ -452,11 +458,15 @@ def _groundedness(run) -> dict[str, Any]:
                         note=None if mark is None else f"It came with {run.given}. No figure said it."
                         if mark == GLANCE else run.words(x["reason"]) or "The Detective gave no reason."))
     count = {c: sum(x["class"] == c for x in items) for c in CLASS_WORDS}
+    count["document"] = sum(_class_of(x) == "document" for x in items)
+    count["traced"] -= count["document"]
     beside = count["synthesis"] + count["debate"]
     backing = "a place in the document" if run.document else "a fact"
     summary = [(k, words[k > 1]) for k, words in (
         (count["traced"], (f"is backed by a passage or {backing} that a figure cited",
                            f"are backed by a passage or {backing} that a figure cited")),
+        (count["document"], ("says what the document says, which counts as grounded",
+                             "say what the document says, which counts as grounded")),
         (count["declared"], ("says plainly what a figure’s texts don’t settle, which counts as grounded",
                              "say plainly what a figure’s texts don’t settle, which counts as grounded")),
         (n, ("is the one above", "are the ones above")),
@@ -480,18 +490,39 @@ def _groundedness(run) -> dict[str, Any]:
                              "compared with a newer run’s."))
 
 
+def _misplaced(run) -> list[tuple[str, str, str, str, str, str]]:
+    """(kind, figure, its turn, what it gave, what's wrong, mark) for each quote from the document and each place in it that
+    failed its check (V2.1). None without a document."""
+    out = []
+    for p in (p for note in (run.document or {}).get("notes", ()) for p in note["points"]):
+        who, checks = run.turn(p["figure_id"], p["round"]), p["checks"]
+        if not checks["place_exists"]:
+            out.append(("place", p["figure_id"], who, p["place"], "The document has no such place.", LOOK))
+        if checks["quote"] in MISQUOTED:
+            out.append(("length" if checks["quote"] == "length" else "quote", p["figure_id"], who, f"“{p['quote']}”",
+                        MISQUOTED[checks["quote"]], GLANCE if checks["quote"] == "length" else LOOK))
+    return out
+
+
 def _citations(run) -> dict[str, Any]:
     m, at = run.m["citations"], ("evidence", "citations", "Citations")
     if "cited" not in m:
         return _missing(run, *at, "No figure finished an answer")
     cites = [{"figure_id": f, "round": None if r == "—" else r, "locator": None if loc == "—" else loc,
               "opened": opened} for f, r, _, loc, opened in m["breakdown"]["rows"]]
-    if not cites:
+    misplaced = _misplaced(run)
+    if not cites and not misplaced:
         return _row(*at, "No figure cited a passage.", value="None")
     outside = m["outside"]
     never = len({(f, p) for f, _, p, _, opened in m["breakdown"]["rows"] if opened == "no"})
-    if outside and never:
-        finding = f"{outside + never} citations need care."
+    quotes, places = (sum(x[0] == kind for x in misplaced) for kind in ("quote", "place"))
+    if sum(map(bool, (outside, never, quotes, places))) > 1:
+        finding = f"{outside + never + quotes + places} citations need care."
+    elif quotes:
+        absent = all(x[4] == MISQUOTED["not_found"] for x in misplaced if x[0] == "quote")
+        finding = f"{One(quotes, 'quote isn’t', 'quotes aren’t')} in the " + ("document." if absent else "place a figure named.")
+    elif places:
+        finding = f"{One(places, 'place', 'places')} that a figure named {'isn’t' if places == 1 else 'aren’t'} in the document."
     elif outside:
         finding = f"{One(outside, 'passage')} came from outside a figure’s own texts."
     elif never:
@@ -509,13 +540,20 @@ def _citations(run) -> dict[str, Any]:
             items.append({"title": who, "mark": LOOK, "read": None, "about": [run.name(c["figure_id"])],
                           "parts": [{"title": who, "kind": "text", "lines": [where, wrong]}]})
     some = len(rows) > m["cited"]
+    for _, figure_id, who, given, wrong, mark in misplaced:
+        rows.append(_tr(who, given, mark=mark, note=wrong))
+        if mark == LOOK:
+            items.append({"title": who, "mark": LOOK, "read": None, "about": [run.name(figure_id)],
+                          "parts": [{"title": who, "kind": "text", "lines": [given, wrong]}]})
     return _row(*at, finding, value=m["display"], colour=m["colour"], items=items,
                 read="This can’t tell you whether a passage supports the claim. Groundedness does that.",
                 tables=[_table(every(len(rows), "citation"), ["Figure", "Passage", "What’s wrong"], rows)],
                 how=f"Code compares what each figure cited with what it opened that turn. "
                     f"{many(m['cited'], 'different passage was', 'different passages were')} cited"
                     f"{', some more than once' if some else ''}. Green means all were opened. One never "
-                    "opened is amber, and one from outside a figure’s own texts is red.")
+                    "opened is amber, and one from outside a figure’s own texts is red."
+                    + (" Code also looks for each quote and place a figure gave from the document. One that isn’t "
+                       "there is listed here, and doesn’t change the colour." if run.document else ""))
 
 
 def _hard_item(run, x) -> dict[str, Any]:
@@ -1164,6 +1202,8 @@ def _limits(run) -> dict[str, Any]:
         lines.append(JUDGEMENT)
     if run.found["pack_unseen"]:
         lines.append(PACK_BLIND)
+    if (run.document or {}).get("not_read"):
+        lines.append(f"Some of the document couldn’t be read, so nobody judged it. {' '.join(run.document['not_read'])}")
     n = {2: "two", 3: "three", 4: "four"}.get(len(lines), str(len(lines)))
     return _row("behind", "limits", "What this report can’t see", f"{capital(n)} blind spots.",
                 f"This report has {n} blind spots.", value="Read once", sections=[{"title": None, "facts": [

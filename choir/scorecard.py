@@ -676,8 +676,19 @@ def measure_citations(run_dir, events, facts) -> dict[str, Any]:
             rows.append([e["figure"], "—" if rnd is None else str(rnd), pid,
                          loc.get(key, "—"), "outside the corpus" if outside else
                          "yes" if opened else "no"])
+    failed = {}  # V2.1: a passage a recommendation rests on and its figure never opened is one cited and never opened
+    for e in events:
+        for point in e["payload"]["points"] if e["type"] == "document_points" else ():
+            for x in point["checks"]["passages"]:
+                if not x["opened"] and (point["figure_id"], x["passage_id"]) not in never | unknown:
+                    failed.setdefault((point["figure_id"], x["passage_id"]), (point["round"], x))
+    for (fid, pid), (rnd, x) in failed.items():
+        outside = x["work"] is None  # its figure's own texts have no such passage
+        seen.setdefault((fid, pid), True)
+        (unknown if outside else never).add((fid, pid))
+        rows.append([fid, str(rnd) if topo_ring else "—", pid, x["locator"] or "—", "outside the corpus" if outside else "no"])
     cited = len(seen)
-    opened_n = cited - len(never)
+    opened_n = cited - len(never | (failed.keys() & unknown))
     return _measure("citations", "Citations", "middle", f"{opened_n} of {cited}",
                     value=opened_n, share=opened_n / cited if cited else None,
                     status=citations_status(len(unknown), len(never)) if cited else "signal",

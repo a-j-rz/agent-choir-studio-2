@@ -42,7 +42,7 @@ from typing import Any
 
 from choir.detective import segment_turns, topology_of, load_ring, cast_of
 from choir.oracle_origin import unshown
-from choir.points import in_order
+from choir.points import in_order, where
 
 RING_OBJECTS = ("stances", "withdrawals", "challenges", "challenge_moves")
 
@@ -352,8 +352,9 @@ def intervention_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
 def document_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] | None:
     """What the figures said about the question's document (V2.1), or None without one: the notes in the
     document's order, as document_notes has them, or every point alone where the Editor gave none; `points`
-    None when the run ended before the points were counted. Each point with what code found of it, and its
-    passages' text from editor_input.json. Then what couldn't be read, and what research was left undone."""
+    None when the run ended before the points were counted. A note has an id, C1 on, in that order. Each point with
+    what code found of it, and its passages' text from editor_input.json with the Editor's verdict on each for that
+    figure, None where its audit has none. Then what couldn't be read, and what research was left undone."""
     read = _first(events, "document_read")
     if read is None:
         return None
@@ -367,16 +368,18 @@ def document_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, An
     grouped = _first(events, "document_notes")
     groups = grouped["payload"]["notes"] if grouped else in_order([[p["id"]] for p in points], points, document.ids)
     texts, by_id = _passages(run_dir), {p["id"]: p for p in points}
+    audit = ((editor_record(run_dir, events) or {}).get("audit") or {}).get("figures") or []
+    verdicts = {(f["figure_id"], x["passage_id"]): x["verdict"] for f in audit for x in f["evidence"]}
 
     def drawn(p):
         fid = p["figure_id"]
         return {**p, "name": names[fid], "checks": {**p["checks"], "passages": [
-            {**x, "text": texts.get((fid, x["passage_id"]), {}).get("text")} for x in p["checks"]["passages"]]}}
+            {**x, "text": texts.get((fid, x["passage_id"]), {}).get("text"),
+             "verdict": verdicts.get((fid, x["passage_id"]))} for x in p["checks"]["passages"]]}}
     notes = []
-    for group in groups:
+    for n, group in enumerate(groups, 1):
         mine = [by_id[i] for i in group]
-        notes.append({"places": [{"id": i, "exists": i in own, "heading": own.get(i.split(".")[0]) or None}
-                                 for i in dict.fromkeys(p["place"] for p in mine)],
+        notes.append({"id": f"C{n}", "where": where(mine, own),
                       "quotes": list(dict.fromkeys(p["quote"] for p in mine if p["checks"]["quote"] == "found")),
                       "points": [drawn(p) for p in mine]})
     skipped = [e["payload"] for e in events if e["type"] == "research_skipped"]

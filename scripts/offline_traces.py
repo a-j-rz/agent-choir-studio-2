@@ -2,6 +2,7 @@
 
     sys.exit(offline(main, keep=args.keep))     # main() returns the probe's exit code
     run_folder(run_id)                          # a run made just now, else one kept in traces/
+    may_open(folders)                           # real folders of traces/, without those that may hold a document
 
 Runs made inside offline() are written to a temporary folder, never to traces/, which then holds
 only real runs. The folder is removed when every case passes. When one fails it is kept and its path
@@ -16,6 +17,7 @@ import asyncio
 import contextlib
 import inspect
 from pathlib import Path
+import re
 import shutil
 import tempfile
 
@@ -38,6 +40,21 @@ def run_folder(run_id: str) -> Path:
     """The folder of a run made just now, or of one kept in traces/."""
     made = root() / run_id
     return made if made.is_dir() else TRACES_DIR / run_id
+
+
+# A run with a document holds somebody's own text (V2.1). Which runs have one can't be told without opening them, so
+# every folder from when a run could first take one is left out, by the time in its name, but for the one whose
+# document is invented.
+DOCUMENTS_FROM, INVENTED = "20261229T155600Z", {"20261229T163203Z-9ebe85c0"}
+
+
+def may_open(folders) -> list[Path]:
+    """These folders of traces/ without the ones left out, unopened; says how many those were."""
+    folders = list(folders)
+    begun = {d: re.search(r"\d{8}T\d{6}", d.name) for d in folders}
+    kept = [d for d in folders if d.name in INVENTED or not begun[d] or begun[d][0] < DOCUMENTS_FROM[:15]]
+    print(f"traces/: {len(folders) - len(kept)} folder(s) from when a run could take a document, left out unopened")
+    return kept
 
 
 async def no_wait(_seconds: float) -> None:

@@ -205,6 +205,7 @@ from choir.ring import normalise
 from choir.scorecard import build_scorecard
 from choir.view import CODES, STATUS, build_view, load_names, load_view, sort_years, steps
 from core.trace import TRACES_DIR, new_run_id
+from scripts import offline_traces
 from scripts.run_report import finished_runs, liveness, render
 from scripts.skip import Skip, absent, check_tally, closing, tally, verdict
 
@@ -2574,8 +2575,8 @@ def case_51(m):
     source = PAGE.read_text(encoding="utf-8")
     check("const level = () => document.querySelector('#length :checked').value;" in source
           and "  const detail = level();\n" in source
-          and "body: JSON.stringify({question, detail, stance})" in source, "the level is not posted", m)
-    check("$('length').disabled = live !== null;" in source, "not disabled while a run is live", m)
+          and "body: JSON.stringify({question, detail, stance, ...file})" in source, "the level is not posted", m)
+    check("$('length').disabled = live !== null || on;" in source and "const sendable = () => { brief();" in source, "not disabled while a run is live", m)
 
 
 async def case_82(m):
@@ -2605,14 +2606,14 @@ async def case_82(m):
           "the first screen does not start at Collegiate", m)
     check("const debate = () => document.querySelector('#stance :checked').value;" in source
           and "  const stance = debate();\n" in source
-          and "body: JSON.stringify({question, detail, stance})" in source, "the stance is not posted", m)
+          and "body: JSON.stringify({question, detail, stance, ...file})" in source, "the stance is not posted", m)
     check("$('stance').disabled = live !== null;" in source, "not disabled while a run is live", m)
     async with serving() as (server, client, _root):
         reply = await client.post("/ask", json={"question": "q", "stance": "contrarian"})
         check(reply.status_code == 422 and not server._asking, f"contrarian: {reply.status_code}", m)
         seen, kept = [], (server._rings, server.not_ready)
 
-        async def rings(question, detail, stance="(none passed)"):
+        async def rings(question, detail, stance="(none passed)", document=None):
             seen.append((question, detail, stance))
             yield "data: {}\n\n"
 
@@ -2647,7 +2648,7 @@ async def case_82(m):
               f"{name}: the view's stance {view['run'].get('stance', '(absent)')}", m)
     pane = source[source.index("  answer() {\n"):source.index("  route() {\n")]
     got = run_js("let V;const S={cast:{}},pend=()=>'',names=()=>'';\n"
-                 + page_js("h", "word", "DISP", "LENGTH", "STANCE", "count", "short", "ids", "nameIds", "hn")
+                 + page_js("h", "word", "DISP", "LENGTH", "STANCE", "count", "short", "ids", "nameIds", "hn", "toRecs")
                  + f"\nconst PANE={{{pane}}},VIEWS={json.dumps(views)},OUT={{}};"
                    "for(const k in VIEWS){V=VIEWS[k];OUT[k]=PANE.answer()}")
     for name, words in (("adversarial", "One paragraph, 120 words · Adversarial</p>"),
@@ -2680,7 +2681,7 @@ def case_52(m):
     source = PAGE.read_text(encoding="utf-8")
     pane = source[source.index("  answer() {\n"):source.index("  route() {\n")]
     got = run_js("let V;const S={cast:{}},pend=()=>'',names=()=>'';\n"
-                 + page_js("h", "word", "DISP", "LENGTH", "count", "short", "ids", "nameIds", "hn")
+                 + page_js("h", "word", "DISP", "LENGTH", "count", "short", "ids", "nameIds", "hn", "toRecs")
                  + f"\nconst PANE={{{pane}}},VIEWS={json.dumps(views)},OUT={{}};"
                    "for(const k in VIEWS){V=VIEWS[k];OUT[k]=PANE.answer()}")
     if isinstance(got, Skip):
@@ -3101,7 +3102,7 @@ def drawn(code: str, *names, functions=()):
                   + page_js(*names) + "\n" + (page_fn(*functions) if functions else "") + "\n" + code)
 
 
-NAMING = ("h", "word", "count", "list", "person", "short", "col", "ids", "nameIds", "hn", "keyOf", "dots")
+NAMING = ("h", "word", "count", "list", "person", "short", "col", "ids", "nameIds", "hn", "keyOf", "dots", "toRecs")
 
 
 def plain_text(html) -> str:
@@ -3564,7 +3565,8 @@ def case_72(m):
     check("position:sticky;top:0" in head and "background:var(--bg)" in head and "z-index:1" in head,
           f"its heading row scrolls away, or is seen through: {head}", m)
     check("padding:0 20px 40px" in pane and "overflow-y:auto" in pane, f"a gap above the heading: {pane}", m)
-    check(source.count('<button id="close"') == 1 and "redraw(P, `<header>" in source, "not in every view of it", m)
+    check(source.count('<button id="close"') == 1 and "const paneHtml = () => `<header>" in source
+          and "redraw(P, paneHtml())" in source, "not in every view of it", m)
 
 
 def choosing(order=None, retry=False, streamed=True, first_score=False, ask=False) -> Run:
@@ -4076,7 +4078,7 @@ def case_14(no_history: bool):
     if no_history:
         why = Skip("--no-history")
         return [(label, why, []), (label_ab, why, []), (label_10b, why, [])]
-    live = [d for d in (finished_runs(TRACES_DIR) if TRACES_DIR.is_dir() else [])
+    live = [d for d in offline_traces.may_open(finished_runs(TRACES_DIR) if TRACES_DIR.is_dir() else [])
             if liveness(d) == "live"]
     out = [(f"{label}: {len(live)}", None, [x for d in live for x in history(d)]) if live
            else (label, Skip("no finished live run in traces/"), [])]

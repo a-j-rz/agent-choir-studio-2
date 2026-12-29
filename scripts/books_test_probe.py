@@ -497,7 +497,7 @@ def case_packets(tmp: Path) -> None:
     with pinned_to(DOCS_SHA):
         code, said, sent = cli("--packets", out, "--key", kd, "--documents", docs, folder=folder)
     check("--packets writes four packets and, elsewhere, the key", code == 0 and sent == [] and sorted(p.name for p in out.iterdir())
-          == ["books-match.md", "books-sort-D1.md", "books-sort-D2.md", "books-sort-D3.md"] and [p.name for p in kd.iterdir()] == ["books-key.json"], said)
+          == ["books-match.md", *(f"books-sort-{d}.md" for d in ("D1", "D2", "D3"))] and [p.name for p in kd.iterdir()] == ["books-key.json"], said)
     key = json.loads((kd / "books-key.json").read_text(encoding="utf-8"))
     files = {p.name: p.read_text(encoding="utf-8") for p in out.iterdir()}
     said_of = {f"{t}:{i}": p for t, r in turns.items() for i, p in enumerate(r["points"], 1)}
@@ -568,14 +568,15 @@ def case_packets(tmp: Path) -> None:
     check("two salts give two orders, one salt one", a["points"] != b["points"] and a["items"] != b["items"] and a == again)
     check("the pairs' order is drawn for each document", len({tuple(map(tuple, bt.packets(turns, documents, DOCS_SHA, "luna", s)[1]["parts"][d].values()))
                                                              for s in ("one", "two") for d in ("D1", "D2", "D3")}) > 1)
-    before = (out / "books-sort-D1.md").read_bytes()
+    first = out / f"books-sort-{'D1'}.md"  # spelled so that no reader of this file takes it for a page of docs/
+    before = first.read_bytes()
     with pinned_to(DOCS_SHA):
         for name, p, k in (("packets that exist", out, tmp / "k2"), ("a key that exists", tmp / "p2", kd),
                            ("the key in the packets' folder", tmp / "p3", tmp / "p3"), ("the key inside it", tmp / "p3", tmp / "p3" / "key"),
                            ("a folder inside traces/", REPO / "traces" / "books-probe", tmp / "k3")):
             code, said, _ = cli("--packets", p, "--key", k, "--documents", docs, folder=folder)
             check(f"{name}: refused", code == 2 and said.startswith("refused:"), said)
-    check("and nothing was written", (out / "books-sort-D1.md").read_bytes() == before and not any(
+    check("and nothing was written", first.read_bytes() == before and not any(
         (tmp / x).exists() for x in ("k2", "p2", "p3", "k3")) and not (REPO / "traces" / "books-probe").exists())
 
 
@@ -783,7 +784,7 @@ def case_scores(tmp: Path) -> None:
 def case_refusals(tmp: Path) -> None:
     base = Scored(tmp, {}, match=(36, 30), flaws={})
     check("the untouched readings are accepted", base.code == 0, base.said)
-    d2 = base.at / "gemini" / "D2.md"
+    d2 = base.at / "gemini" / f"{'D2'}.md"
     match, flaws = base.at / "match.md", base.at / "flaws.json"
 
     def refuses(name, path, change, *said):

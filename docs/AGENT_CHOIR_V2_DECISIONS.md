@@ -4554,6 +4554,15 @@ section has yet been tried live unless it says so.
   library; the Editor judged four of the six passages only partly to support their use. *Found by it:* three correct quotes were marked wrong, because the figure named the section and the words were in a
   paragraph under it; and a true claim about what the document says counted against Groundedness. Both open. *Not seen live:* a debate with a document. The Host scored that question 1 of 10 without seeing what it was
   about. *Rejected:* giving the figures pictures directly, since what they saw couldn't be traced.
+- **S23 — From the page: recommendations, then new wording. The Host reads the document.** **DECIDED 2026-12-29 (owner); built** (this commit). *The page* takes the document; the server keeps none of it between reading and asking.
+  A finished run leads to its recommendations, in the document's order, each with its passages and the Editor's verdict on them. *The Writer* (`choir/writer.py`, Luna, `medium`) is a new seat after the run: the asker ticks
+  what he agrees with, may add a fact, and it drafts new words for those places only, in a run of its own that reads the first and never writes to it. It isn't told which figure said what. It may use only facts in the
+  document or typed by the asker, and leaves a marked gap for one it lacks; code flags a number or name found in neither. That compares values and spelling, not meaning, so an overstatement in plain words passes.
+  *The report* is the same for a question and a document; a quote or place that fails its check is a row in Citations. *The answer length* is fixed at one paragraph with a document.
+  *Score and cast now get the document* (replaces that part of S22): on the first run's library plan, one new score gave 5 of 10 where the question alone had given 1, which is just enough for a debate, and one new cast sat Smith in
+  Franklin's place. One call each: it shows that the document changes the score, not that the score is steady. *Also:* a quote may be in any piece under the place named; a true statement of what the document says counts as grounded.
+  *Proof, by the build's reports:* document run 201 of 201, Writer 134 of 134, page 102 of 102; without a document, requests, events, views and reports are unchanged. *Rejected:* the figures writing the new words, since nobody could
+  then tell advice from invention; forcing a debate for every document. *Not seen live yet:* a debate with a document.
 
 ---
 

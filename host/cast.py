@@ -41,6 +41,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from core.config import RETRIEVAL, role_config
 from core.llm import call_model
 from core.trace import RunTrace
+from document.carry import RunDocument, after, with_document
 from host.records import CastOutput, CastRecord, cast_text_format
 from host.triage import DIMENSIONS, normalise
 from retrieval import hybrid, vectors
@@ -351,22 +352,28 @@ class AssessmentReader:
 
 
 async def select_cast(trace: RunTrace, canonical_question: str, primary_archetype: str,
-                      secondary_archetypes: list[str]) -> Cast:
-    """Call 3. Raises (run failed) on invalid output."""
+                      secondary_archetypes: list[str], document: RunDocument | None = None) -> Cast:
+    """Call 3. With a document (V2.1) its prompt follows the Host's own, and the document the rest of the
+    input; the searches use the question alone. Raises (run failed) on invalid output."""
     prompt, sha = load_prompt()
+    more = {}
+    if document is not None:
+        prompt, added = after(prompt, "document_cast.md")
+        more = {"document_prompt": added}
     roster = load_roster()
     search = await search_corpora(canonical_question, roster)
     trace.emit("cast_corpus_search", "host", {
         "query": canonical_question, "passages_per_figure": SEARCH_PASSAGES, "figures": search})
     input_items = build_input(canonical_question, primary_archetype, secondary_archetypes,
                               roster_input(roster, search=search))
+    input_items[-1]["content"] = with_document(input_items[-1]["content"], document)
     text_format = cast_text_format([f.figure_id for f in roster], SECOND_FOUR)
     trace.annotate("host_cast_prompt_sha256", sha)
     trace.emit("host_cast_bound", "host", {
         "prompt_file": str(PROMPT.relative_to(ROOT)), "prompt_sha256": sha,
         "role_config": role_config("host").model_dump(), "max_round_trips": MAX_ROUND_TRIPS,
         "input_items": input_items, "streamed": True,
-        "figure_id_enum": text_format["schema"]["properties"]["selected"]["items"]["enum"]})
+        "figure_id_enum": text_format["schema"]["properties"]["selected"]["items"]["enum"], **more})
 
     result = await call_model(
         role="host",

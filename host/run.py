@@ -20,8 +20,8 @@ that final score. The pack is frozen into ChoirInput. A correction at the bounda
 whole path, the Researcher included, so it spends a second query budget. Any Researcher exception
 fails the run with outcome researcher_failed; a pack with nothing found is not a failure.
 
-With a document (V2.1) triage alone is shown it, and the Researcher is off: what it searches for could
-carry the document outside. The gaps it would have looked into are in one research_skipped event.
+With a document (V2.1) every one of the Host's calls is shown it, after a correction too, and the
+Researcher is off: what it searches for could carry the document outside. The gaps it would have looked into are in one research_skipped event.
 """
 
 from collections import Counter
@@ -147,7 +147,7 @@ def research_skipped(trace: RunTrace, stage: str, gaps: list[str], round: int | 
 
 async def _score_and_cast(trace: RunTrace, t: Triaged, document: RunDocument | None = None) -> HostPath:
     """Score; with a needs_research gap, provisional → Researcher → final. Then the cast. A document
-    turns the Researcher off, and neither call is shown it."""
+    turns the Researcher off, and both calls are shown it."""
     question = t.output.canonical_question
     provisional = summary = fact_pack = change = None
     if document is not None and t.research_needed:
@@ -171,9 +171,9 @@ async def _score_and_cast(trace: RunTrace, t: Triaged, document: RunDocument | N
         scored = await score_canonical(trace, question, status="final", fact_pack=fact_pack)
         change = score_change(provisional, scored)
     else:
-        scored = await score_canonical(trace, question, status="final")
+        scored = await score_canonical(trace, question, status="final", document=document)
     c = scored.classification
-    cast = await select_cast(trace, question, c.primary_archetype, list(c.secondary_archetypes))
+    cast = await select_cast(trace, question, c.primary_archetype, list(c.secondary_archetypes), document)
     return HostPath(scored, provisional, summary, fact_pack, change, cast)
 
 

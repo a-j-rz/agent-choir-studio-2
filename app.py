@@ -1,4 +1,6 @@
 import asyncio
+import base64
+import binascii
 from functools import partial
 import json
 import logging
@@ -11,22 +13,26 @@ from pathlib import Path
 from threading import Lock
 from typing import Annotated, Any, AsyncIterator
 
-from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.responses import (FileResponse, HTMLResponse, RedirectResponse, Response,
                                StreamingResponse)
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from fastapi.routing import APIRoute
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from choir.deliberation import RUN_ID, deliberation_run
 from choir.detective import load_events
 from choir.editor import DEFAULT_DETAIL, DetailLevel
 from choir.figure_turn import DEFAULT_STANCE, Stance
+from choir.record import document_record
 from choir.scorecard import build_scorecard
 from choir.view import load_names, load_view, sort_years
+from choir.writer import WriterRefused, configured, latest_draft, load_source, writer_run
 from core import pause
 from core.events import Event
 from core.llm import get_client
 from core.runner import relay
 from core.trace import TRACES_DIR
+from document.carry import DETAIL, OTHER_LENGTH, DocumentPromptRefused, Held, check_frozen, frozen, load
 from retrieval.vectors import get_model, on_model
 from scripts.run_deliberation import find_problems
 from scripts.run_report import finished_runs, liveness, render
@@ -89,6 +95,59 @@ def respond(run_id: str, body: RespondRequest):
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from None
     return {"status": "accepted", "run_id": run_id, "kind": body.kind}
+
+
+# What may cost money, or read a file: this server's own page only, and a body only so big (V2.1). Both are
+# settled here, before a route sees the request, and the size while it arrives, not after.
+
+MAX_FILE_BYTES = 20 * 1024 * 1024  # document.read's own; that module opens the document libraries, so not here
+FILE_TOO_BIG = "This file is over 20 MB. Make the pictures smaller, or take them out, and try again."
+MAX_FILE_BASE64 = (MAX_FILE_BYTES + 2) // 3 * 4
+
+
+def page_only(most: int) -> type[APIRoute]:
+    class PageOnly(APIRoute):
+        def get_route_handler(self):
+            handle = super().get_route_handler()
+
+            async def limited(request: Request) -> Response:
+                if request.headers.get("sec-fetch-site") not in (None, "same-origin"):  # another site's page
+                    raise HTTPException(status_code=403, detail="only this server's own page may ask")
+                size = 0
+
+                async def receive():
+                    nonlocal size
+                    message = await request.receive()
+                    size += len(message.get("body", b""))
+                    if size > most:
+                        raise HTTPException(status_code=413, detail=FILE_TOO_BIG)
+                    return message
+                return await handle(Request(request.scope, receive))
+            return limited
+    return PageOnly
+
+
+files = APIRouter(route_class=page_only(MAX_FILE_BYTES))
+asks = APIRouter(route_class=page_only(MAX_FILE_BASE64 + 64 * 1024))  # the question and the rest, beside the file
+
+
+async def read_held(data: bytes) -> Held:
+    """The document, or a 422 with the reader's own sentence. Kept nowhere but where the caller puts it."""
+    from document.read import DocumentRefused
+    try:
+        return await asyncio.to_thread(load, data)
+    except DocumentRefused as refusal:
+        raise HTTPException(status_code=422, detail=str(refusal)) from None
+
+
+@files.post("/document/read")
+async def document_read(request: Request):
+    """What the page shows of a file before anything is asked: its parts, and what couldn't be read. No model call,
+    nothing written, nothing kept: /ask is given the file again."""
+    from document.read import part_words, title_of
+    record, given = await read_held(await request.body())
+    return {"format": record.format, "words": record.words, "not_read": given.not_read, "parts": [
+        {"id": p.id, "title": title_of(p), "depth": len(p.under), "words": part_words(p)} for p in record.parts]}
 
 
 # Asking a question from the page (Phase 10c). The trace is written before anything hears of it, so a
@@ -160,10 +219,10 @@ def _ring(event: Event) -> str:
     return f"data: {json.dumps({'run_id': event.run_id, 'seq': event.seq, 'type': event.type})}\n\n"
 
 
-async def _rings(question: str, detail: DetailLevel,
-                 stance: Stance = DEFAULT_STANCE) -> AsyncIterator[str]:
+async def _rings(question: str, detail: DetailLevel, stance: Stance = DEFAULT_STANCE,
+                 document: Held | None = None) -> AsyncIterator[str]:
     body = partial(deliberation_run, question=question, condition="A", interactive=True, detail=detail,
-                   stance=stance)
+                   stance=stance, document=document)
     try:
         async for ring in relay(body, "asked from the page", _ring):
             yield ring
@@ -189,27 +248,46 @@ class AskRequest(BaseModel):
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
     detail: DetailLevel = DEFAULT_DETAIL  # how much of the deliberation the answer carries
     stance: Stance = DEFAULT_STANCE  # P11-A_02: the debate's stance, when the panel takes turns
+    document: str | None = None  # V2.1: a .docx or .pptx file's bytes in base64, never its name
 
 
-@app.post("/ask")
-async def ask(body: AskRequest, sec_fetch_site: Annotated[str | None, Header()] = None):
+async def _held(document: str | None) -> Held | None:
+    if document is None:
+        return None
+    try:
+        data = base64.b64decode(document, validate=True)
+    except (binascii.Error, ValueError):
+        raise HTTPException(status_code=422, detail="The file did not arrive whole. Add it again.") from None
+    if len(data) > MAX_FILE_BYTES:
+        raise HTTPException(status_code=413, detail=FILE_TOO_BIG)
+    return await read_held(data)
+
+
+@asks.post("/ask")
+async def ask(body: AskRequest):
     """Costs money: one whole deliberation run, interactive (its pauses are answered through
     /run/{run_id}/respond). Closing the stream aborts the run."""
     global _asking
-    if sec_fetch_site not in (None, "same-origin"):  # another site, spending through the browser
-        raise HTTPException(status_code=403, detail="only this server's own page may ask")
+    if body.document is not None and body.detail != DETAIL:
+        raise HTTPException(status_code=422, detail=OTHER_LENGTH)
     if _asking:
         raise HTTPException(status_code=409, detail="a run asked from the page is already going")
     _asking = True  # before the first await, so two requests at once cannot both pass
     try:
+        document = await _held(body.document)
         problems = await not_ready()
+        if document is not None and not problems:
+            try:
+                check_frozen()
+            except DocumentPromptRefused as refusal:
+                problems = [str(refusal)]
     except BaseException:
         _asking = False
         raise
     if problems:
         _asking = False
         raise HTTPException(status_code=503, detail=problems)
-    return Doorbell(_rings(body.question, body.detail, body.stance), media_type="text/event-stream",
+    return Doorbell(_rings(body.question, body.detail, body.stance, document), media_type="text/event-stream",
                     headers={"Cache-Control": "no-cache"})
 
 
@@ -331,6 +409,66 @@ def view_run(run_id: str, upto: int | None = None):
         raise HTTPException(status_code=422, detail="no event with this seq") from None
 
 
+# V2.1: the comments of a run that had a document, and new wording for the ones the author ticks.
+
+@app.get("/view/runs/{run_id}/comments")
+def view_comments(run_id: str):
+    """What the Recommendations tab shows, which is the only place it is shown; and the latest draft made for it."""
+    run_dir = _run_dir(run_id)
+    if not (run_dir / "summary.json").is_file():
+        raise HTTPException(status_code=409, detail="the run has not finished")
+    record = document_record(run_dir, load_events(run_dir))
+    if record is None:
+        raise HTTPException(status_code=404, detail="this run had no document")
+    return {**{k: record[k] for k in ("counted", "notes", "counts", "not_read")},
+            "draft": latest_draft(TRACES_DIR, run_id)}
+
+
+class Ticked(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    adds: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500, pattern=r"^[^\r\n]*$")] | None = None
+
+
+class WriteRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    notes: Annotated[list[Ticked], Field(min_length=1)]
+
+
+async def _writes(source, asked: dict[str, str | None]) -> AsyncIterator[str]:
+    try:
+        async for ring in relay(partial(writer_run, source=source, asked=asked), "asked from the page: new wording",
+                                _ring, configure=configured):
+            yield ring
+    except Exception as error:  # its own trace says so already
+        log.warning("a draft asked from the page did not complete: %s", type(error).__name__)
+
+
+@asks.post("/view/runs/{run_id}/write")
+async def write(run_id: str, body: WriteRequest):
+    """Costs money: one model call, in a run of its own. The source run is only read. Closing the stream aborts it."""
+    global _asking
+    run_dir = _run_dir(run_id)
+    if _asking:
+        raise HTTPException(status_code=409, detail="a run asked from the page is already going")
+    _asking = True
+    try:
+        try:
+            frozen("document_writer.md")
+            source = await asyncio.to_thread(load_source, run_dir)
+        except (WriterRefused, DocumentPromptRefused) as refusal:
+            raise HTTPException(status_code=422, detail=str(refusal)) from None
+        asked = {n.id: n.adds or None for n in body.notes}
+        if len(asked) < len(body.notes) or not asked.keys() <= source.notes.keys():
+            raise HTTPException(status_code=422, detail="These are not this run's comments. Open the run again.")
+    except BaseException:
+        _asking = False
+        raise
+    return Doorbell(_writes(source, asked), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+
+
 REPORT_HEADERS = {"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; "
                                              "script-src 'unsafe-inline'; frame-ancestors 'self'"}
 NO_REPORT = """<!doctype html>
@@ -413,3 +551,7 @@ def about(path: str, request: Request) -> Response:
     except ValueError as error:
         log.error("/about/%s is not served: %s", path, error)
         raise HTTPException(status_code=500, detail=f"this map cannot be shown: {error}") from None
+
+
+app.include_router(files)
+app.include_router(asks)

@@ -50,7 +50,8 @@ FIELDS = {"id", "name", "small", "kind", "box", "stack", "what", "given", "never
           "config"}
 OPTIONAL = {"prebuilt", "ran", "ran_alone", "quiet_if"}
 # Offline tooling, never part of a run (core/config.py says so of each). Two have a part all the same.
-OFFLINE_ROLES = {"builder", "normaliser", "normaliser_confirm", "dossier_writer"}
+OFFLINE_ROLES = {"builder", "normaliser", "normaliser_confirm", "dossier_writer",
+                 "writer"}  # V2.1: it works after a run, when the asker wants it, and never in one
 NOT_NUMBERS = ("BM25",)  # a name with a digit in it
 SPELLED = ("nought one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
            "sixteen seventeen eighteen nineteen twenty").split()

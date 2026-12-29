@@ -4,6 +4,8 @@
     numbered(cast, last)                             the points that count: P1… in seat order
     check_notes(groups, points)                      the Editor's groups, or every point alone, and why
     in_order(groups, points, ids)                    the groups by their place in the document
+    stands(point)                                    the piece it is about: where its quote was found, else its place
+    where(group, own)                                a note's parts, each with its heading and the pieces named in it
 
 A figure gives its whole list in every turn, so the points that count are those of its last completed turn.
 """
@@ -21,19 +23,22 @@ def check_points(points, document: RunDocument, opened: set[str],
     """One record a point, in its order. `opened`: the passages this figure opened, in this turn or before.
     `corpus`: its passages by id.
 
-    quote: "none" (there is no quote), "found" (in that place's own words), "elsewhere" (only in another
-    place), "not_found", or "length" (not of 3 to 40 words)."""
-    from document.read import places
-    own = places(document.text)
+    quote: "none" (there is no quote), "found" (in that place's own words or, where the place is a part, in
+    anything under it: `found_in` is then the piece that holds it), "elsewhere" (only outside the place named),
+    "not_found", or "length" (not of 3 to 40 words)."""
+    from document.read import places, under
+    own, parts = places(document.text), under(document.text)
     out = []
     for point in points:
-        quote, there = "none", [own[point.place]] if point.place in own else []
+        quote, found_in = "none", None
         if point.quote is not None:
             words = len(normalise(point.quote).split())
+            there = parts.get(point.place, (point.place,) if point.place in own else ())
+            found_in = next((i for i in there if anchor_valid(point.quote, [own[i]])), None)
             quote = ("length" if not QUOTE_MIN_WORDS <= words <= QUOTE_MAX_WORDS
-                     else "found" if anchor_valid(point.quote, there)
+                     else "found" if found_in
                      else "elsewhere" if anchor_valid(point.quote, list(own.values())) else "not_found")
-        out.append({"place_exists": point.place in own, "quote": quote, "passages": [
+        out.append({"place_exists": point.place in own, "quote": quote, "found_in": found_in, "passages": [
             {"passage_id": p, "opened": p in opened, "work": corpus.get(p, {}).get("work"),
              "locator": corpus.get(p, {}).get("locator")} for p in dict.fromkeys(point.passages)]})
     return out
@@ -69,6 +74,23 @@ def in_order(groups: list[list[str]], points: list[dict[str, Any]], ids: tuple[s
     by_id = {p["id"]: p for p in points}
     number = {p["id"]: n for n, p in enumerate(points)}
 
-    def where(i: str) -> tuple[int, int]:
-        return rank.get(by_id[i]["place"], len(ids)), number[i]
-    return sorted((sorted(g, key=where) for g in groups), key=lambda g: where(g[0]))
+    def at(i: str) -> tuple[int, int]:
+        return rank.get(stands(by_id[i]), len(ids)), number[i]
+    return sorted((sorted(g, key=at) for g in groups), key=lambda g: at(g[0]))
+
+
+def stands(point: dict[str, Any]) -> str:
+    """A run from before `found_in` has only the place."""
+    return point["checks"].get("found_in") or point["place"]
+
+
+def where(group: list[dict[str, Any]], own: dict[str, str]) -> list[dict[str, Any]]:
+    """[{"id": "D6", "heading": "Money", "pieces": ["D6.3", "D6.4"]}]: each place once, in the points' order. A part
+    named for itself has no piece for it."""
+    out: dict[str, list[str]] = {}
+    for place in dict.fromkeys(stands(p) for p in group):
+        part, _, piece = place.partition(".") if place.split(".")[0] in own else (place, "", "")
+        out.setdefault(part, [])
+        if piece:
+            out[part].append(place)
+    return [{"id": i, "heading": own.get(i) or None, "pieces": pieces} for i, pieces in out.items()]

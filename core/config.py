@@ -85,8 +85,14 @@ ROLES: Mapping[str, RoleConfig] = MappingProxyType(
         # a figure run. Sol's price ($2 / $10 per 1M tokens) re-checked against OpenAI's pricing
         # 2026-12-13 (H3).
         "dossier_writer": RoleConfig(model=SOL, reasoning_effort="high"),
+        # V2.1: new wording for the comments an asker ticks, in a run of its own after a run with a document.
+        "writer": RoleConfig(model=LUNA, reasoning_effort="medium"),
     }
 )
+# Roles that work after a run, never in one. A run's own snapshot leaves them out: it says what that run ran with.
+AFTER_A_RUN = ("writer",)
+WRITER_RUN_CAP_USD = 0.10  # set on the Writer's trace alone, source "writer"
+WRITER_TIMEOUT_S = 600  # as the Editor's: it reads a whole document in one call
 
 
 # P12-A_01b (S2): the solo arm (run_deliberation --replay-host ID --arm adopted --solo NAME): the four
@@ -306,7 +312,7 @@ def config_snapshot() -> dict[str, dict[str, Any]]:
     return {
         "roles": {
             role: {**cfg.model_dump(), "usd_per_1m_tokens": price_for(cfg.model).model_dump()}
-            for role, cfg in ROLES.items()
+            for role, cfg in ROLES.items() if role not in AFTER_A_RUN
         },
         "embedding": EMBEDDING.model_dump(),
         "retrieval": RETRIEVAL.model_dump(),

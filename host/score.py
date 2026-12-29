@@ -19,6 +19,7 @@ from pydantic import ValidationError
 from core.config import role_config
 from core.llm import call_model
 from core.trace import RunTrace
+from document.carry import RunDocument, after, with_document
 from host.records import (DIMENSIONS, SCORE_TEXT_FORMAT, Archetype, ClassificationOutput,
                           DimensionChange, FactPackForChoir, ScoreChange, Scoring,
                           question_message)
@@ -183,19 +184,26 @@ def score_change(before: Scored, after: Scored) -> ScoreChange:
 
 
 async def score_canonical(trace: RunTrace, canonical_question: str, status: str = "final",
-                          fact_pack: FactPackForChoir | None = None) -> Scored:
+                          fact_pack: FactPackForChoir | None = None,
+                          document: RunDocument | None = None) -> Scored:
     """Call 2 on a canonical question (with the pack block when there is one: 7b.1; the prompt
-    is unchanged). Raises (run failed) on invalid output."""
+    is unchanged). With a document (V2.1) its prompt follows the Host's own, and the document the
+    question. Raises (run failed) on invalid output."""
     prompt, sha = load_prompt()
+    more = {}
+    if document is not None:
+        prompt, added = after(prompt, "document_score.md")
+        more = {"document_prompt": added}
     trace.annotate("host_score_prompt_sha256", sha)
     trace.emit("host_score_bound", "host", {
         "prompt_file": str(PROMPT.relative_to(ROOT)), "prompt_sha256": sha,
-        "role_config": role_config("host").model_dump(), "max_round_trips": MAX_ROUND_TRIPS})
+        "role_config": role_config("host").model_dump(), "max_round_trips": MAX_ROUND_TRIPS, **more})
 
     result = await call_model(
         role="host",
         instructions=prompt,
-        input_items=[{"role": "user", "content": question_message(canonical_question, fact_pack)}],
+        input_items=[{"role": "user", "content": with_document(
+            question_message(canonical_question, fact_pack), document)}],
         tools=[],
         handlers={},
         trace=trace,
