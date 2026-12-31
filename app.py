@@ -20,6 +20,8 @@ from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from choir.deliberation import RUN_ID, deliberation_run
+from choir.describer import DescriberRefused, chosen, described, describer_run, likely_usd, taken_back
+from choir.describer import configured as describer_configured
 from choir.detective import load_events
 from choir.editor import DEFAULT_DETAIL, DetailLevel
 from choir.figure_turn import DEFAULT_STANCE, Stance
@@ -32,7 +34,7 @@ from core.events import Event
 from core.llm import get_client
 from core.runner import relay
 from core.trace import TRACES_DIR
-from document.carry import DETAIL, OTHER_LENGTH, DocumentPromptRefused, Held, check_frozen, frozen, load
+from document.carry import DETAIL, OTHER_LENGTH, DocumentPromptRefused, Held, check_frozen, frozen, load, with_pictures
 from retrieval.vectors import get_model, on_model
 from scripts.run_deliberation import find_problems
 from scripts.run_print import render_print
@@ -143,12 +145,94 @@ async def read_held(data: bytes) -> Held:
 
 @files.post("/document/read")
 async def document_read(request: Request):
-    """What the page shows of a file before anything is asked: its parts, and what couldn't be read. No model call,
-    nothing written, nothing kept: /ask is given the file again."""
+    """What the page shows of a file before anything is asked: its parts, what couldn't be read, and its pictures, with
+    what each may cost to describe. No model call, nothing written, nothing kept: /ask is given the file again."""
+    from document.pictures import because, different, find
     from document.read import part_words, title_of
-    record, given = await read_held(await request.body())
+    data = await request.body()
+    record, given, _ = await read_held(data)
+    found = await asyncio.to_thread(find, data)
     return {"format": record.format, "words": record.words, "not_read": given.not_read, "parts": [
-        {"id": p.id, "title": title_of(p), "depth": len(p.under), "words": part_words(p)} for p in record.parts]}
+        {"id": p.id, "title": title_of(p), "depth": len(p.under), "words": part_words(p)} for p in record.parts],
+        "pictures": [{"ids": ids, "clutter": p.clutter, "likely_usd": likely_usd(p)} for p, ids in different(found)],
+        "pictures_unread": because([{"count": p.count, "why": p.why} for p in found])}
+
+
+@files.post("/document/pictures/small")
+async def small_pictures(request: Request):
+    """Each picture as the document's page shows it, small, by the id of its first place: for the asker to check a
+    description against. From the file, and kept nowhere."""
+    from document.pictures import Unreadable, different, find, small
+    from document.read import DocumentRefused
+
+    def drawn(data: bytes) -> dict[str, str | None]:
+        out: dict[str, str | None] = {}
+        for picture, ids in different(find(data)):
+            try:
+                out[ids[0]] = f"data:image/jpeg;base64,{base64.b64encode(small(picture)).decode()}"
+            except Unreadable:
+                out[ids[0]] = None
+        return out
+    try:
+        return Response(json.dumps(await asyncio.to_thread(drawn, await request.body())), media_type="application/json",
+                        headers={"Cache-Control": "no-store"})
+    except DocumentRefused as refusal:
+        raise HTTPException(status_code=422, detail=str(refusal)) from None
+
+
+class PicturesRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    document: str  # as AskRequest's
+    pictures: list[str] | None = None  # their ids, where not the usual ones
+
+
+def _picture_ring(event: Event) -> str:
+    """As _ring, and for a picture that is done its places: ids such as S10.p1, never a word of what was said."""
+    if event.type not in ("picture_described", "picture_unread"):
+        return _ring(event)
+    return f"data: {json.dumps({'run_id': event.run_id, 'seq': event.seq, 'type': event.type, 'ids': event.payload['ids']})}\n\n"
+
+
+async def _describes(found, asked) -> AsyncIterator[str]:
+    try:
+        async for ring in relay(partial(describer_run, found=found, asked=asked), "asked from the page: a document's pictures",
+                                _picture_ring, configure=describer_configured):
+            yield ring
+    except Exception as error:  # its own trace says so already
+        log.warning("pictures asked from the page were not all described: %s", type(error).__name__)
+
+
+@asks.post("/document/pictures")
+async def describe_pictures(body: PicturesRequest):
+    """Costs money: one model call for each picture, in a run of its own, before any question. Closing the stream
+    aborts it. The descriptions are read at the GET below, never from the stream."""
+    global _asking
+    from document.pictures import find
+    from document.read import DocumentRefused
+    if _asking:
+        raise HTTPException(status_code=409, detail="a run asked from the page is already going")
+    _asking = True
+    try:
+        try:
+            frozen("document_picture.md")
+            found = await asyncio.to_thread(find, _bytes(body.document))
+            asked = chosen(found, body.pictures)
+        except (DocumentRefused, DocumentPromptRefused, DescriberRefused) as refusal:
+            raise HTTPException(status_code=422, detail=str(refusal)) from None
+    except BaseException:
+        _asking = False
+        raise
+    return Doorbell(_describes(found, asked), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/document/pictures/{run_id}")
+def described_pictures(run_id: str):
+    """What that run has described so far, from its trace."""
+    try:
+        return described(_run_dir(run_id))
+    except DescriberRefused as refusal:
+        raise HTTPException(status_code=404, detail=str(refusal)) from None
 
 
 # Asking a question from the page (Phase 10c). The trace is written before anything hears of it, so a
@@ -243,6 +327,20 @@ class Doorbell(StreamingResponse):
             _asking = False
 
 
+class Described(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: Annotated[str, StringConstraints(pattern=r"^[DS]\d{1,6}\.p\d{1,6}$")]
+    text: Annotated[str, StringConstraints(max_length=20_000)]
+
+
+class DescribedPictures(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    run: str  # the describer's
+    texts: Annotated[list[Described], Field(min_length=1, max_length=2_000)]  # as the asker left them
+
+
 class AskRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -250,18 +348,35 @@ class AskRequest(BaseModel):
     detail: DetailLevel = DEFAULT_DETAIL  # how much of the deliberation the answer carries
     stance: Stance = DEFAULT_STANCE  # P11-A_02: the debate's stance, when the panel takes turns
     document: str | None = None  # V2.1: a .docx or .pptx file's bytes in base64, never its name
+    pictures: DescribedPictures | None = None  # what its pictures show, once a model has described them and he has checked
 
 
-async def _held(document: str | None) -> Held | None:
-    if document is None:
-        return None
+def _bytes(document: str) -> bytes:
     try:
         data = base64.b64decode(document, validate=True)
     except (binascii.Error, ValueError):
         raise HTTPException(status_code=422, detail="The file did not arrive whole. Add it again.") from None
     if len(data) > MAX_FILE_BYTES:
         raise HTTPException(status_code=413, detail=FILE_TOO_BIG)
-    return await read_held(data)
+    return data
+
+
+async def _held(document: str | None, pictures: DescribedPictures | None = None) -> Held | None:
+    if document is None:
+        return None
+    from document.read import DocumentRefused
+    data = _bytes(document)
+    held = await read_held(data)
+    if pictures is None:
+        return held
+
+    def described_too() -> Held:
+        from document.pictures import find
+        return with_pictures(held, taken_back(find(data), _run_dir(pictures.run), {p.id: p.text for p in pictures.texts}))
+    try:
+        return await asyncio.to_thread(described_too)
+    except (DescriberRefused, DocumentRefused) as refusal:
+        raise HTTPException(status_code=422, detail=str(refusal)) from None
 
 
 @asks.post("/ask")
@@ -271,11 +386,13 @@ async def ask(body: AskRequest):
     global _asking
     if body.document is not None and body.detail != DETAIL:
         raise HTTPException(status_code=422, detail=OTHER_LENGTH)
+    if body.pictures is not None and body.document is None:
+        raise HTTPException(status_code=422, detail="Descriptions of pictures go with the document they are in.")
     if _asking:
         raise HTTPException(status_code=409, detail="a run asked from the page is already going")
     _asking = True  # before the first await, so two requests at once cannot both pass
     try:
-        document = await _held(body.document)
+        document = await _held(body.document, body.pictures)
         problems = await not_ready()
         if document is not None and not problems:
             try:
@@ -297,8 +414,8 @@ async def ask(body: AskRequest):
 # event loop never waits.
 
 INDEX_FILE = "view_index.json"  # in traces/ (gitignored)
-INDEX_VERSION = 2  # raise it when _row's judgement or its fields change: older indexes are rebuilt
-ROW_FIELDS = {"run_id", "question", "topology", "status", "arm", "outcome", "cast"}
+INDEX_VERSION = 3  # raise it when _row's judgement or its fields change: older indexes are rebuilt
+ROW_FIELDS = {"run_id", "question", "topology", "status", "arm", "outcome", "cast", "document", "debated"}
 _listed: dict[str, dict[str, Any] | None] = {}  # finished run → its row, or None when not listed
 _listing = Lock()  # two first requests at once: one reads every trace, the other waits for it
 
@@ -332,7 +449,8 @@ def _row(run_dir: Path) -> dict[str, Any] | None:
     reached the Host is a deliberation. One that failed there is listed, with its status."""
     if not RUN_ID.fullmatch(run_dir.name) or liveness(run_dir) != "live":
         return None
-    if not any(e["type"] == "host_bound" for e in load_events(run_dir)):
+    events = load_events(run_dir)
+    if not any(e["type"] == "host_bound" for e in events):
         return None
     view = load_view(run_dir)["view"]
     host = view["host"] or {}
@@ -340,6 +458,9 @@ def _row(run_dir: Path) -> dict[str, Any] | None:
             # P12-A_01b: a solo or openings run's own, never the Host's token_ring
             "topology": view["run"].get("topology") or host.get("topology"),
             "status": view["run"]["status"], "arm": view["run"]["arm"],
+            "document": any(e["type"] == "document_read" for e in events),
+            # whether anyone answered another; None where nobody spoke
+            "debated": any((t["round"] or 1) > 1 for t in view["turns"]) if view["turns"] else None,
             "outcome": (host.get("triage") or {}).get("outcome"),
             # who sat, which need not be the Host's first choice (P10-J)
             "cast": [c["figure_id"] for c in view["cast"]] if host.get("chosen") else []}

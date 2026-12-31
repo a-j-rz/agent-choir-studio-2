@@ -32,7 +32,7 @@ import zipfile
 from lxml import etree
 
 from document.read import (ALTERNATE, FALLBACK, FLDCHAR, NS, P, R, SDT, SP, TBL, TC, TITLES, TR, TXBX, Document,
-                           DocumentRefused, Slides, Word, at, flat, holder_type, on, open_package, opened, pieces, q, qs,
+                           DocumentRefused, Slides, Word, at, flat, holder_type, is_picture, on, open_package, opened, pieces, q, qs,
                            read_document, rows_text, unzip, whole)
 
 AUTHOR = "Agent Choir"
@@ -40,7 +40,8 @@ FORMS = ("tracked", "clean")
 OTHER_FILE = "This isn’t the file this run was about. Pick the one you gave it."
 NO_TRACKING = "PowerPoint has no tracked changes. Take the clean copy instead."
 # Why a change was not put in. The page has the words for each.
-REASONS = ("no_place", "twice", "other_words", "tracked", "field", "shape", "kind", "empty", "section", "unsafe")
+REASONS = ("no_place", "twice", "other_words", "tracked", "field", "shape", "kind", "empty", "section", "unsafe",
+           "picture")  # a picture is not changed: the place holds a model's description, and none of the file's words
 
 
 def element(name: str, **attributes: str):
@@ -818,7 +819,8 @@ def redrafted(data: bytes, changes: list[dict[str, Any]], form: str, when: str) 
     if form not in FORMS or first.format == "pptx" and form == "tracked":
         raise DocumentRefused(NO_TRACKING)
     named = Counter(c["place"] for c in changes)
-    refused = {n: "twice" for n, c in enumerate(changes) if named[c["place"]] > 1}
+    refused = {n: "picture" if is_picture(c["place"]) else "twice" for n, c in enumerate(changes)
+               if is_picture(c["place"]) or named[c["place"]] > 1}
     while True:
         left = [n for n in range(len(changes)) if n not in refused]
         made, expected, more = _attempt(data, [(n, changes[n]) for n in left], form, when)

@@ -42,7 +42,7 @@ from typing import Any
 
 from choir.detective import segment_turns, topology_of, load_ring, cast_of
 from choir.oracle_origin import unshown
-from choir.points import in_order, where
+from choir.points import described_at, in_order, stands, where
 
 RING_OBJECTS = ("stances", "withdrawals", "challenges", "challenge_moves")
 
@@ -132,7 +132,13 @@ def turn_models(events: list[dict[str, Any]]) -> dict[tuple[str, int], str]:
     return out
 
 
-def turn_record(turn: dict[str, Any], names, passages, notices, models) -> dict[str, Any]:
+def _described(quote: str | None, found_in: str | None) -> dict[str, str]:
+    """{"from": …} for a quote that a picture's description holds, and not the author's own text; else nothing."""
+    from document.read import is_picture
+    return {"from": described_at(found_in)} if quote and found_in and is_picture(found_in) else {}
+
+
+def turn_record(turn: dict[str, Any], names, passages, notices, models, checked=None) -> dict[str, Any]:
     fid, events = turn["figure"], turn["events"]
     said = next((e["payload"] for e in events if e["type"] in ("contribution", "ring_turn")), None)
     failed = next((e["payload"] for e in events if e["type"] in ("figure_failed",
@@ -159,7 +165,8 @@ def turn_record(turn: dict[str, Any], names, passages, notices, models) -> dict[
         "change_reasons": body.get("change_reasons"),
     })
     if "points" in body:  # V2.1: with a document
-        out["points"] = body["points"]
+        checks = (checked or {}).get((fid, rnd)) or [{}] * len(body["points"])
+        out["points"] = [{**p, **_described(p["quote"], c.get("found_in"))} for p, c in zip(body["points"], checks)]
     for key in RING_OBJECTS:
         if key not in body:
             continue
@@ -229,20 +236,21 @@ def choir_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] 
     stops = {e["payload"]["round"]: e["payload"].get("stop") for e in events
              if e["type"] == "round_complete"}
     turns, models = segment_turns(events, topology), turn_models(events)
+    checked = {(e["figure"], e.get("round") or 1): e["payload"]["points"] for e in events if e["type"] == "points_check"}
     if topology == "token_ring":
         rounds = []
         for rnd in sorted({t["round"] for t in turns}):
             here = sorted((t for t in turns if t["round"] == rnd), key=lambda t: t["seat"] or 0)
             rounds.append({"round": rnd,
                            "turns": [turn_record(t, names, passages, notices.get((t["figure"], rnd),
-                                                                                 []), models)
+                                                                                 []), models, checked)
                                      for t in here],
                            "stop": stops.get(rnd)})
         return {"topology": topology, "rounds": rounds}
     order = {fid: i for i, fid in enumerate(cast)}
     here = sorted(turns, key=lambda t: order.get(t["figure"], len(order)))
     return {"topology": topology,
-            "contributions": [turn_record(t, names, passages, [], models) for t in here]}
+            "contributions": [turn_record(t, names, passages, [], models, checked) for t in here]}
 
 
 def turns_of(choir: dict[str, Any] | None) -> list[dict[str, Any]]:
@@ -352,16 +360,17 @@ def intervention_record(events: list[dict[str, Any]]) -> dict[str, Any] | None:
 def document_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] | None:
     """What the figures said about the question's document (V2.1), or None without one: the notes in the
     document's order, as document_notes has them, or every point alone where the Editor gave none; `points`
-    None when the run ended before the points were counted. A note has an id, C1 on, in that order. Each point with
+    None when the run ended before the points were counted. A note has an id, C1 on, in that order, and `pictured`
+    where a quote is from a picture's description: the quote → the words that say so. Each point with
     what code found of it, and its passages' text from editor_input.json with the Editor's verdict on each for that
     figure, None where its audit has none. Then what couldn't be read, and what research was left undone."""
     read = _first(events, "document_read")
     if read is None:
         return None
-    from document.carry import given
-    from document.read import Document, places
+    from document.carry import given_in
+    from document.read import is_picture, places
     from host.cast import load_roster
-    document = given(Document.model_validate(read["payload"]))
+    document = given_in(events)
     own, names = places(document.text), {f.figure_id: f.name for f in load_roster()}
     counted = _first(events, "document_points")
     points = counted["payload"]["points"] if counted else []
@@ -379,9 +388,13 @@ def document_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, An
     notes = []
     for n, group in enumerate(groups, 1):
         mine = [by_id[i] for i in group]
+        found = [(p["quote"], stands(p)) for p in mine if p["checks"]["quote"] == "found"]
+        # a quote that a picture's description holds, and no point of the note found in the author's own text
+        pictured = {q: described_at(i) for q, i in found if is_picture(i)
+                    and not any(q == other and not is_picture(j) for other, j in found)}
         notes.append({"id": f"C{n}", "where": where(mine, own),
                       "quotes": list(dict.fromkeys(p["quote"] for p in mine if p["checks"]["quote"] == "found")),
-                      "points": [drawn(p) for p in mine]})
+                      "points": [drawn(p) for p in mine], **({"pictured": pictured} if pictured else {})})
     skipped = [e["payload"] for e in events if e["type"] == "research_skipped"]
     return {"counted": counted is not None, "notes": notes, "places": own,
             "fell_back": bool(grouped and grouped["payload"]["fell_back"]),

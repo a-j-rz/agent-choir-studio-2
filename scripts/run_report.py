@@ -523,6 +523,7 @@ def turn_html(t, ring=None) -> str:
     rows = [("Reasoning", t["reasoning"]), ("Extrapolation", t["extrapolation"])]
     if t.get("points") is not None:  # V2.1: its whole list in this turn; the ones that count are under the answer
         rows.append(("About the document", [f"{p['place']}: " + (f"“{p['quote']}” " if p["quote"] else "")
+                                            + (f"({p['from']}) " if "from" in p else "")
                                             + p["point"] for p in t["points"]]))
     if t.get("insufficiency") is not None:
         rows += [("Insufficiency: looked for", t["insufficiency"].get("looked_for")),

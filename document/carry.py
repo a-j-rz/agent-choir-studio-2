@@ -1,15 +1,17 @@
 """A document on its way through a run (V2.1; Decisions S21): what of it the run holds, and the frozen
-prompts that go with it: six in the run, and the Writer's, after it. A run without a document never reads
-a prompt here, nor opens a document library.
+prompts that go with it: six in the run, the Writer's, after it, and the one that describes a picture, before
+it. A run without a document never reads a prompt here, nor opens a document library.
 
     held = load(data)                      the parsed record, and what the panel is given of it
+    with_pictures(held, described)         the same, with the descriptions the asker sent back in their places
+    given_in(events)                       what the panel was given, from a run's own events
     with_document(message, document)       the message, then one plain line, then the document
     frozen(name)                           a prompt's text and its SHA-256, or DocumentPromptRefused
 """
 
 import hashlib
 from pathlib import Path
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING, Any, NamedTuple
 
 from pydantic import BaseModel, ConfigDict
 
@@ -24,6 +26,7 @@ PINS = {
     "document_figure.md": "323a51f4a13064bb08a3ecd9012d93ade111574a30c45ffbddbdf48c04054fb2",
     "document_editor.md": "dbbe59198248f6f4adfefd5d6bb0333672af33cf44c28de0887508404d5703a8",
     "document_detective.md": "cbc22b665c187ca4142a2eac14b5dc2d70fd71e5f342dac7c647d7baa80b9941",
+    "document_picture.md": "917fe851536e887f622b52ebc0fa2ff95adfd67d5064043325812ac7395d6e3d",
     "document_writer.md": "93cdb9b51f4235bb80ddd2bee935de44dec6260b7e57ac2b93d640ad0979902f",
 }
 MAX_WORDS = 12_000
@@ -51,6 +54,7 @@ class RunDocument(BaseModel):
 class Held(NamedTuple):
     record: "Document"  # the whole parsed record, for the event document_read
     given: RunDocument
+    pictures: dict[str, Any] | None = None  # the event document_pictures, where the asker had any described
 
 
 def load(data: bytes) -> Held:
@@ -63,13 +67,34 @@ def load(data: bytes) -> Held:
     return Held(record, given(record))
 
 
-def given(record: "Document") -> RunDocument:
+def with_pictures(held: Held, described: dict[str, Any]) -> Held:
+    """described: choir.describer.taken_back's. Its words count as the document's do."""
+    from document.read import DocumentRefused, count_words
+    words = sum(count_words(p["text"]) for p in described["pictures"])
+    if held.record.words + words > MAX_WORDS:
+        raise DocumentRefused(f"With its descriptions of pictures this document has {held.record.words + words:,} words, and a run "
+                              f"takes at most {MAX_WORDS:,}. Leave some of the pictures out, or shorten what is said of them.")
+    return Held(held.record, given(held.record, described), described)
+
+
+def given_in(events: list[dict[str, Any]]) -> RunDocument | None:
+    from document.read import Document
+    by = {e["type"]: e["payload"] for e in events if e["type"] in ("document_read", "document_pictures")}
+    return given(Document.model_validate(by["document_read"]), by.get("document_pictures")) if "document_read" in by else None
+
+
+def given(record: "Document", described: dict[str, Any] | None = None) -> RunDocument:
     from document.read import places, printed, render
-    text = render(record)
+    text = render(record, described["pictures"] if described else ())
+    left = [(n.kind, n.sentence, n.parts) for n in printed(record)]
+    if described:  # only what nobody described is still unread, and now it is said why
+        from document.pictures import unread
+        left = [(kind, *unread(described["left"])) if kind == "pictures" else (kind, sentence, parts)
+                for kind, sentence, parts in left if kind != "pictures" or described["left"]]
     return RunDocument(
         text=text, sha256=hashlib.sha256(text.encode("utf-8")).hexdigest(), text_sha256=record.text_sha256,
         ids=tuple(places(text)),
-        not_read=tuple(n.sentence + (f" In {', '.join(n.parts)}." if n.parts else "") for n in printed(record)))
+        not_read=tuple(sentence + (f" In {', '.join(parts)}." if parts else "") for _, sentence, parts in left))
 
 
 def frozen(name: str) -> tuple[str, str]:

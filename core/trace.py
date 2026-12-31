@@ -15,7 +15,7 @@ from typing import Any, Literal, get_args
 
 from core.config import CALLS, config_snapshot
 from core.events import Event, utc_iso
-from core.redact import redact_secrets
+from core.redact import redact_secrets, without_images
 
 TRACES_DIR = Path(__file__).resolve().parent.parent / "traces"
 
@@ -135,12 +135,12 @@ class RunTrace:
         <seq> is the seq the *next* emitted event will get: write the evidence, then emit the
         event that names it. Do not `await` between the two, or another coroutine could take
         that seq first. Not redacted: a raw file holds a request or response body, which carries
-        no key (N8 (2)).
+        no key (N8 (2)). A picture in a request is not kept: its hash, size and type are (V2.1).
         """
         if self._finished:
             raise RuntimeError(f"run {self.run_id} is finished; cannot write raw {stem!r}")
         name = f"{self._seq + 1:04d}-{figure + '-' if figure else ''}{stem}.json"
-        (self.dir / "raw" / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        (self.dir / "raw" / name).write_text(json.dumps(without_images(data), indent=2) + "\n", encoding="utf-8")
         return name
 
     def add_spend(self, usd: float) -> None:

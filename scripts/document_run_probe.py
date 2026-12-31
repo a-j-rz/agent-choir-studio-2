@@ -395,8 +395,9 @@ def part_guard() -> None:
              "document_score.md": "eb564e6b537ddd3c3c2289f3c9529c881ffb9851f26130dfd6b1f5eb6e452718",
              "document_cast.md": "120a43f860d2f43fd8c69467ce5076dfc32886c3056cced3b763c14cf9a4cb97",
              "document_triage.md": "e3cd30efc0446b2171ba559dc7a62872124abbd09de6b972cb9e16b521d0c22f",
+             "document_picture.md": "917fe851536e887f622b52ebc0fa2ff95adfd67d5064043325812ac7395d6e3d",
              "document_writer.md": "93cdb9b51f4235bb80ddd2bee935de44dec6260b7e57ac2b93d640ad0979902f"}
-    check(PINS == brief, "guard: the seven pins are the briefs'")
+    check(PINS == brief, "guard: the eight pins are the briefs'")
 
 
 def part_points() -> None:

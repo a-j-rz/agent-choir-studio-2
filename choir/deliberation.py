@@ -396,6 +396,8 @@ async def _deliberate(trace: RunTrace, question: str, condition: str, interactiv
     ask = (lambda kind, payload: ask_user(trace, kind, payload)) if interactive else None
     if document is not None:
         trace.emit("document_read", "system", document.record.model_dump(mode="json"))
+        if document.pictures is not None:  # the descriptions the asker sent back, as every seat gets them
+            trace.emit("document_pictures", "system", document.pictures)
     decision = await host_decide(trace, question, ask=ask, boundary=True,
                                  document=document.given if document else None)
     if decision.choir_input is None:

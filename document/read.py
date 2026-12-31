@@ -25,7 +25,7 @@ from pathlib import Path
 import re
 import struct
 import sys
-from typing import Literal
+from typing import Any, Literal, Mapping, Sequence
 import zipfile
 import zlib
 
@@ -353,6 +353,9 @@ class Ledger:
         self.where: dict[str, dict[str, int]] = {}  # kind: how many in each part
         self.what: dict[str, int] = {}  # for "unknown": what it was
         self.source = None  # the library's part whose links are being followed
+        # Each thing counted under "pictures": (its parts, how many, its element or None where it lies behind the
+        # page, the library's part it links from, whether the page shows it). For document.pictures.
+        self.pictures: list[tuple] = []
 
     def note(self, kind: str, n: int = 1, where: tuple[str, ...] = (), what: str = "") -> None:
         self.counts[kind] = self.counts.get(kind, 0) + n
@@ -365,9 +368,11 @@ class Ledger:
     def here(self) -> tuple[str, ...]:
         return (self.parts[-1].id,)
 
-    def leave(self, kind: str, n: int = 1, what: str = "") -> None:
-        """Something left out at the place being read."""
+    def leave(self, kind: str, n: int = 1, what: str = "", node=None) -> None:
+        """Something left out at the place being read. node: a picture's element."""
         self.note(kind, n, self.here(), what)
+        if kind == "pictures":
+            self.pictures.append((self.here(), n, node, self.source, True))
 
     def skip(self, node, kind: str = "", what: str = "") -> None:
         """Leave out a node and all it holds. With a kind, count its pieces of text under it."""
@@ -507,6 +512,7 @@ class Word(Ledger):
         self.unclosed: set = set()
         self.para = None
         self.inside = 0  # how many tables deep the walk is
+        self.unseen = False  # in a run the page does not show
         # Met inside a paragraph or a table, and placed once it is known which section that belongs to.
         self.loose: list[tuple] = []
         self.boxes: list = []
@@ -515,8 +521,8 @@ class Word(Ledger):
     def notes_of(self, end: str, tag: str) -> dict:
         return {n.get(q("w:id")): n for part in self.linked(self.main, end) for n in self.tree(part).iter(q(tag))}
 
-    def leave(self, kind: str, n: int = 1, what: str = "") -> None:
-        self.loose.append((kind, n, what))
+    def leave(self, kind: str, n: int = 1, what: str = "", node=None) -> None:
+        self.loose.append((kind, n, what, node, self.source, not self.unseen))
 
     def skip(self, node, kind: str = "", what: str = "") -> None:
         super().skip(node, kind, what)
@@ -777,7 +783,9 @@ class Word(Ledger):
                     self.inline(at(child, "w:rubyBase"), out)
                 self.skip(child, "unknown", "guides to pronunciation")
             elif tag in ("drawing", "pict"):
+                self.unseen = bool(away)
                 self.graphic(child)
+                self.unseen = False
             elif tag == "object":
                 self.skip(child, "unknown", "text on an embedded object")
                 self.leave("embedded_objects")
@@ -820,7 +828,7 @@ class Word(Ledger):
             if tag == TXBX:
                 self.boxes.append(("text_box", child))
             elif tag in qs("pic:pic a:blip v:imagedata"):
-                self.leave("pictures")
+                self.leave("pictures", node=child)
             elif tag in qs("c:chart cx:chart"):
                 self.skip(child)
                 self.leave("charts")
@@ -846,8 +854,10 @@ class Word(Ledger):
         """Place what the last paragraph or table held besides its own text."""
         while self.loose or self.boxes or self.refs:
             part = self.put()
-            for kind, n, what in self.loose:
+            for kind, n, what, node, source, seen in self.loose:
                 self.note(kind, n, (part.id,), what)
+                if kind == "pictures":
+                    self.pictures.append(((part.id,), n, node, source, seen))
             boxes, refs, self.loose, self.boxes, self.refs = self.boxes, self.refs, [], [], []
             for kind, box in boxes:
                 text = box if kind == "diagram" else self.story(box)
@@ -984,7 +994,7 @@ class Slides(Ledger):
                 for kind, text in self.body(at(shape, "p:txBody"), shape):
                     self.put(kind, text, notes)
                 if at(shape, "p:spPr a:blipFill") is not None:
-                    self.leave("pictures")
+                    self.leave("pictures", node=at(shape, "p:spPr a:blipFill"))
             elif shape.tag == GROUP:
                 self.shapes(shape, notes=notes)
             elif shape.tag == PICTURE:
@@ -992,9 +1002,9 @@ class Slides(Ledger):
                 media = inner is not None and any(etree.QName(e).localname in ("videoFile", "audioFile", "wavAudioFile",
                                                                               "audioCd", "quickTimeFile", "media")
                                                   for e in inner.iter())
-                self.leave("media" if media else "pictures")
+                self.leave("media" if media else "pictures", node=shape)
             elif shape.tag == INK:
-                self.leave("pictures")
+                self.leave("pictures", node=shape)
             elif shape.tag == FRAME:
                 self.frame(shape, notes)
             else:
@@ -1144,6 +1154,8 @@ class Slides(Ledger):
                     for kind, count in (("background_text", len(found)), ("pictures", pictures)):
                         if count:
                             self.note(kind, count, tuple(slides))
+                            if kind == "pictures":
+                                self.pictures.append((tuple(slides), count, None, None, True))
         names = [e for e in self.tree(self.presentation.part).iter(q("p14:section")) if e.get("name")]
         if names:
             self.note("unknown", len(names), what="names of the deck's own sections")
@@ -1179,14 +1191,19 @@ def points(node) -> list[str]:
 
 # ---------------------------------------------------------------- the two things given
 
-def read_document(data: bytes) -> Document:
+def walked(data: bytes):
+    """(the document, the walker that read it: document.pictures takes the pictures it met)"""
     form, opened_by_library, trees = open_package(data)
     try:
         walker = (Word if form == "docx" else Slides)(opened_by_library, trees)
         walker.read()
-        return walker.finish(form, data)
+        return walker.finish(form, data), walker
     except (RecursionError, LookupError):  # nested past all reason, or a link to something that is not there
         raise DocumentRefused(BROKEN) from None
+
+
+def read_document(data: bytes) -> Document:
+    return walked(data)[0]
 
 
 UNTITLED = {"section": "(before the first heading)", "slide": "(no title)"}
@@ -1196,28 +1213,42 @@ def title_of(part: Part) -> str:
     return part.heading or UNTITLED[part.kind]
 
 
-def render(document: Document) -> str:
+# What stands before a picture's description, by whether the asker corrected it. No figure sees a picture.
+DESCRIBED = {False: "A picture, described by a model, not the author's words: ",
+             True: "A picture, described by a model and corrected by the asker, not the author's words: "}
+
+
+def is_picture(id: str) -> bool:
+    """S10.p1: a picture's own kind of id, which no block has."""
+    return re.fullmatch(r"[DS]\d+\.p\d+", id) is not None
+
+
+def render(document: Document, pictures: Sequence[Mapping[str, Any]] = ()) -> str:
     """The one text the panel will be given. A block's later lines are indented, so only a real id starts a line.
-    What a part held and nobody could read is said after its blocks, so that the part is not taken to be empty."""
+    What a part held and nobody could read is said after its blocks, so that the part is not taken to be empty.
+    pictures: those that were described, each with its id, its text and whether the asker corrected it."""
     out = []
     for part in document.parts:
         out.append(f"{'#' * ((part.level or 0) + 1)} {part.id} {title_of(part)}")
         out += [f"[{b.id}] " + b.text.replace("\n", "\n    ") for b in part.blocks]
-        lost = unreadable(document, part.id)
+        mine = [p for p in pictures if p["id"].startswith(f"{part.id}.")]
+        out += [f"[{p['id']}] {DESCRIBED[p['corrected']]}" + p["text"].replace("\n", "\n    ") for p in mine]
+        lost = unreadable(document, part.id, len(mine))
         out += [f"[{part.id}: {lost} here could not be read]"] if lost else []
         out.append("")
     return "\n".join(out)
 
 
-def unreadable(document: Document, id: str) -> str:
-    """'3 pictures and 1 chart', or nothing."""
-    found = {n.kind: dict(zip(n.parts, n.each)).get(id, 0) for n in document.not_read}
+def unreadable(document: Document, id: str, described: int = 0) -> str:
+    """'3 pictures and 1 chart', or nothing. described: how many of its pictures were."""
+    found = {n.kind: dict(zip(n.parts, n.each)).get(id, 0) - (described if n.kind == "pictures" else 0) for n in document.not_read}
     said = [f"{found[kind]} {names[found[kind] > 1]}" for kind, names in MARKED.items() if found.get(kind)]
     return " and ".join(filter(None, [", ".join(said[:-1]), *said[-1:]]))
 
 
 def places(text: str) -> dict[str, str]:
-    """render read back: each id's own text (a part's id: its heading), in the document's order."""
+    """render read back: each id's own text (a part's id: its heading; a picture's: its description, without the words
+    before it that say so), in the document's order."""
     out: dict[str, str] = {}
     last = None
     for line in text.split("\n"):
@@ -1225,6 +1256,8 @@ def places(text: str) -> dict[str, str]:
         if part or block:
             last = (part or block)[1]
             out[last] = "" if part and part[2] in UNTITLED.values() else (part or block)[2]
+            if is_picture(last):
+                out[last] = out[last].removeprefix(DESCRIBED[False]).removeprefix(DESCRIBED[True])
         elif line.startswith("    ") and last:
             out[last] += "\n" + line[4:]
     return out

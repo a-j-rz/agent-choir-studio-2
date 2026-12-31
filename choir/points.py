@@ -5,6 +5,7 @@
     check_notes(groups, points)                      the Editor's groups, or every point alone, and why
     in_order(groups, points, ids)                    the groups by their place in the document
     stands(point)                                    the piece it is about: where its quote was found, else its place
+    described_at(id)                                 what is said beside a quote from a picture's description
     where(group, own)                                a note's parts, each with its heading and the pieces named in it
 
 A figure gives its whole list in every turn, so the points that count are those of its last completed turn.
@@ -82,6 +83,12 @@ def in_order(groups: list[list[str]], points: list[dict[str, Any]], ids: tuple[s
 def stands(point: dict[str, Any]) -> str:
     """A run from before `found_in` has only the place."""
     return point["checks"].get("found_in") or point["place"]
+
+
+def described_at(id: str) -> str:
+    """S10.p1 → "from a description of the picture on slide 10"."""
+    part = id.partition(".")[0]
+    return "from a description of the picture " + (f"on slide {part[1:]}" if part[0] == "S" else f"in section {part}")
 
 
 def where(group: list[dict[str, Any]], own: dict[str, str]) -> list[dict[str, Any]]:

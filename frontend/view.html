@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self'; img-src data:">
 <title>Agent Choir</title>
 <!--
   One run, drawn as a chat (Phase 10a): finished, or live while its file grows (10c). Asking a
@@ -35,7 +35,7 @@ h1,h2,h3,p,ul{margin:0}button,select,input,textarea{font:inherit;color:inherit}b
 #side .disc{width:34px;height:34px;border-radius:9px;font-size:12px;color-scheme:dark;background:var(--c);color:#241618}#side .end{margin-left:auto}
 #side p{margin:8px 10px;font-size:13px;color:#d4aeb0}
 #side #askopen{background:#f6e6e4;color:#4a1520;font-weight:600;justify-content:center;margin-bottom:6px}#side #askopen:disabled{opacity:.5;cursor:default}
-#side .one{min-height:38px}#side .one span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#side .one[aria-current=true]{background:#642230}#side #all{color:#f2c9c6;text-decoration:underline;text-underline-offset:3px}#side #all[aria-pressed=true]{color:#4a1520}
+#side .one{min-height:38px}#side .one span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#side .one .ran{display:flex;gap:2px 8px;color:#d4aeb0;opacity:1}#side .one .ran svg{width:14px!important;height:14px!important}#side .one[aria-current=true]{background:#642230}#side #all{color:#f2c9c6;text-decoration:underline;text-underline-offset:3px}#side #all[aria-pressed=true]{color:#4a1520}
 
 #mid{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
 #top{grid-row:1}#relay{grid-row:2}#log,#down,#home,#lib{grid-row:3;grid-column:1}#full,#about{grid-row:3/5;grid-column:1}#about iframe{display:block;width:100%;height:100%;border:0}.bar{grid-row:4}
@@ -102,15 +102,19 @@ textarea{display:block;width:100%;resize:none;max-height:40vh;border:1px solid v
 #askstat{width:100%;min-height:22px;text-align:center}#askstat ul{text-align:left;padding-left:20px}#askstat .quiet{margin-top:8px}
 .wait{display:grid;grid-template-columns:repeat(var(--half,12),minmax(0,1fr));gap:8px;width:100%}.wait .disc{width:100%;height:auto;transition:scale .15s}.wait .disc:is(:hover,:focus-visible){scale:1.12}@media(max-width:760px){.wait{grid-template-columns:repeat(var(--quarter,8),minmax(0,1fr))}}
 #lib{overflow-y:auto}#lib>div{max-width:1080px;margin:0 auto;padding:30px 24px}#lib header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px}#lib h1{font-size:34px}#find{border:1px solid var(--line);border-radius:9px;background:var(--bg);min-height:44px;padding:0 14px;width:260px}
-.group{border-top:1px solid var(--line)}.ask1{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px 64px;gap:20px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:13px 10px}.ask1:hover{background:var(--tint)}.ask1 b{font:500 18px/1.3 var(--serif)}.few{display:flex;padding-left:7px}.few .disc{width:36px;height:36px;margin-left:-7px;border:2px solid var(--bg);border-radius:11px}
-.sub{padding:0 10px 12px 26px}.sub button{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:14px;width:100%;min-height:40px;border:0;background:var(--tint);text-align:left;padding:9px 14px;margin-top:3px;border-radius:7px}.sub button:hover{background:var(--line)}#more{margin-top:16px}
-@media(max-width:760px){.ask1{grid-template-columns:minmax(0,1fr) auto}.ask1 .small:nth-of-type(n+2){grid-row:2}.ask1 .small:last-child{justify-self:end}#lib header{display:block}#find{width:100%;margin-top:12px}.sub{padding-left:10px}.sub button{grid-template-columns:minmax(0,1fr) auto}.sub button span:nth-child(2):empty{display:none}}
+.group{border-top:1px solid var(--line)}.ran{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:14px;color:var(--soft)}.ran svg{width:17px!important;height:17px!important}.ask1{display:grid;grid-template-columns:minmax(0,1fr) 130px 64px;gap:20px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:13px 10px}.ask1:hover{background:var(--tint)}.ask1 b{font:500 18px/1.3 var(--serif)}.few{display:flex;padding-left:7px}.few .disc{width:36px;height:36px;margin-left:-7px;border:2px solid var(--bg);border-radius:11px}
+.sub{padding:0 10px 12px 26px}.sub button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;width:100%;min-height:40px;border:0;background:var(--tint);text-align:left;padding:9px 14px;margin-top:3px;border-radius:7px}.sub button:hover{background:var(--line)}#more{margin-top:16px}
+@media(max-width:760px){.ask1{grid-template-columns:minmax(0,1fr) auto}.ask1>.small{grid-column:1/-1}.ask1{gap:4px 12px}#lib header{display:block}#find{width:100%;margin-top:12px}.sub{padding-left:10px}.sub button{grid-template-columns:minmax(0,1fr) auto}.sub button span:nth-child(2):empty{display:none}}
 /* V2.1: the document beside the question; the Comments tab, wider than the others, and the new wording in it. Cut is
    struck through and added is underlined, a gap has a dashed box and a flagged fact a wavy line: none is colour alone */
 #top:has(#tabs [data-tab=comments]:not([hidden])){flex-wrap:wrap}#top:has(#tabs [data-tab=comments]:not([hidden]))>div:nth-of-type(1){flex:1 1 320px}
 #length[aria-label^="Answer length:"]:disabled{opacity:1}#length[aria-label^="Answer length:"]:disabled>:not(.cap){opacity:.55}
 .acts button.recs{min-height:44px;border:0;border-radius:8px;padding:0 16px;font-size:16px;font-weight:500;background:var(--wall);color:var(--bg)}
 #doc{margin-top:12px;display:grid;gap:6px;justify-items:start}#doc p,#doc ul{margin:0}#doc ul{padding-left:20px}#doc .line{width:100%}#doc b{overflow-wrap:anywhere}#doc details{max-width:100%}.box.over{outline:3px dashed var(--s1);outline-offset:2px}
+#pics{display:grid;gap:12px;margin-top:10px}#pics:empty{display:none}#pics p,#pics h4{margin:0}#pics h4{font-size:15px;overflow-wrap:anywhere}#pics .tick{margin:0}
+.picd{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 16px;align-items:start;border-top:1px solid var(--line);padding-top:12px}.picd>div{display:grid;gap:6px;min-width:0}@media(max-width:599px){.picd{grid-template-columns:minmax(0,1fr)}}
+.picd .shot{max-width:100%;max-height:220px}.shot{display:block;border:1px solid var(--line);border-radius:6px;background:#fff}.clutter .shot{flex:none;max-width:72px;max-height:44px}.clutter .tick input{flex:none}.clutter span{font-weight:400;overflow-wrap:anywhere}
+.box #pics textarea{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:15.5px;min-height:190px;max-height:none;resize:vertical;outline-offset:1px}.box #pics textarea:focus-visible{outline:3px solid var(--s1)}
 @media(min-width:1101px){#app.wide{grid-template-columns:248px minmax(0,1fr) minmax(0,1.25fr)}}@media(max-width:1100px){#app.wide #pane{width:min(760px,100%)}}
 #tabs{flex-wrap:wrap}.note{border-top:1px solid var(--line);padding-block:4px 16px;overflow-wrap:anywhere}#pane .note>h3{font-size:16.5px;margin-top:14px}.pt{margin:12px 0 0 14px}.pt p{margin-block:4px!important}
 .tick{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-weight:500;cursor:pointer}.tick input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--wall)}.adds{display:block;font-size:14px}.adds input{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
@@ -169,7 +173,7 @@ summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justi
 <nav id="side" aria-label="Runs and rooms"><div><button id="askopen">Ask a question</button><div id="livenow"></div><h2>Recent</h2><div id="recent"><p>Loading the list of runs. The first time takes a few minutes.</p></div><button id="all">All past runs</button><div id="rooms"></div><p id="key">Italic lines are scripted by code. Upright text is the model’s. Bold lines with a source are the figure’s own printed words. A greeting without a source is ours.</p></div><div id="foot"><button id="aboutopen">About</button><div id="pages"></div></div></nav>
 <main id="mid"><header id="top"><button id="menu" aria-label="Runs and rooms"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1 id="q">Agent Choir</h1><p class="small" id="stat"></p></div><div id="tabs" role="group" aria-label="Details of this run"></div></header>
 <ol id="relay" aria-label="Who is working" hidden></ol>
-<section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask a panel<br> of history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><div id="doc" role="group" aria-label="A document"></div><input type="file" id="file" accept=".docx,.pptx" hidden><hr><div class="ask"><div class="picks"><fieldset id="length" class="pick" role="radiogroup" aria-label="Answer length"><div class="stops"></div><span class="mark"></span><span class="cap" aria-hidden="true">Answer length</span></fieldset><fieldset id="stance" class="pick" role="radiogroup" aria-label="Debating style"><div class="stops"></div><span class="mark"></span><span class="cap" aria-hidden="true">Debating style</span></fieldset></div><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="All the figures. Arrow keys move between them." data-rove></div></div></section>
+<section id="home" aria-label="Ask a question" hidden><div><h1>What would you ask a panel<br> of history’s brightest?</h1><div class="box"><label class="vh" for="question">Your question</label><textarea id="question" rows="3" maxlength="4000" placeholder="Your tough question…"></textarea><div id="doc" role="group" aria-label="A document"></div><div id="pics" role="group" aria-label="Its pictures"></div><input type="file" id="file" accept=".docx,.pptx" hidden><hr><div class="ask"><div class="picks"><fieldset id="length" class="pick" role="radiogroup" aria-label="Answer length"><div class="stops"></div><span class="mark"></span><span class="cap" aria-hidden="true">Answer length</span></fieldset><fieldset id="stance" class="pick" role="radiogroup" aria-label="Debating style"><div class="stops"></div><span class="mark"></span><span class="cap" aria-hidden="true">Debating style</span></fieldset></div><button id="send" class="go" disabled>Ask</button></div></div><div id="askstat" class="small" role="status"></div><div class="wait" id="wait" role="group" aria-label="All the figures. Arrow keys move between them." data-rove></div></div></section>
 <section id="lib" aria-label="Past runs" hidden><div><header><h1>Past runs</h1><input id="find" type="search" placeholder="Search questions" aria-label="Search questions"></header><div id="groups"></div><button id="more" class="quiet" hidden>Show more</button></div></section>
 <section id="about" aria-label="About" hidden></section>
 <section id="full" aria-label="The full inspection"><p class="small">The whole run</p><div id="frame"></div><button id="back">Back to the chat</button></section>
@@ -746,7 +750,7 @@ function note(n, N) {
   const t = ticks[run]?.[n.id], D = N.draft;
   const mine = (D?.changes ?? []).map((c, i) => [c, i]), here = mine.filter(([c]) => c.under === n.id);
   const above = mine.filter(([c]) => c.under !== n.id && c.under !== null && c.comments.includes(n.id));
-  return `<section class="note" aria-label="${h(whereIs(n))}"><h3>${h(whereIs(n))}</h3>${n.quotes.map(q => `<blockquote>“${h(q)}”</blockquote>`).join('')}${n.points.map(commentPoint).join('')}`
+  return `<section class="note" aria-label="${h(whereIs(n))}"><h3>${h(whereIs(n))}</h3>${n.quotes.map(q => `<blockquote>“${h(q)}”</blockquote>${n.pictured?.[q] ? `<p class="small">${h(n.pictured[q])}</p>` : ''}`).join('')}${n.points.map(commentPoint).join('')}`
     + `<label class="tick"><input type="checkbox" data-tick="${h(n.id)}"${t?.on ? ' checked' : ''}>I agree: use this one</label>`
     + (t?.on ? `<label class="adds">Anything to add? A number, a name.<input type="text" maxlength="500" autocomplete="off" data-adds="${h(n.id)}" value="${h(t.adds)}"></label>` : '')
     + here.map(([c, i]) => wording(c, i)).join('')
@@ -769,14 +773,14 @@ function heard(r) {  // a ring of the Writer's run: only the list is drawn again
   if (run !== drafting.run || tab !== 'comments' || !$('places')) return;
   redraw($('places'), atPlaces()); $('pane').drawn = paneHtml();
 }
-const NOT_IN = {no_place: 'This place isn’t in your document.', twice: 'Two changes were drafted for this place. Leave one of them out, and the other can go in.', other_words: 'This place reads differently in your file.', tracked: 'It already holds someone’s tracked changes.',
+const NOT_IN = {picture: 'This is about a picture, so you’ll need to change it yourself.', no_place: 'This place isn’t in your document.', twice: 'Two changes were drafted for this place. Leave one of them out, and the other can go in.', other_words: 'This place reads differently in your file.', tracked: 'It already holds someone’s tracked changes.',
   field: 'The words are in a field, or in a box that is filled in for you.', shape: 'Its rows, cells or paragraphs aren’t the ones that were there.', kind: 'Nothing can be put here: it is a chart, a diagram, a title or a box.', empty: 'The new wording is empty. Take the old words out yourself, if you want that.', section: 'A page or section break is in the way.', unsafe: 'It couldn’t be put in without a risk to what is around it.',
 };
 function unfit(D) {  // [change, why] of each that can't go in: as the server said, or before it is asked, what is plain already
   const out = leftOut[D.run_id] ?? {}, said = given[D.run_id]?.said;
   if (said) return said.not_in;
   const wanted = D.changes.map((c, i) => [c, i]).filter(([, i]) => !out[i]);
-  return wanted.flatMap(([c, i]) => !c.checks.place_exists ? [[i, 'no_place']] : wanted.some(([x, j]) => j !== i && x.place === c.place) ? [[i, 'twice']] : []);
+  return wanted.flatMap(([c, i]) => !c.checks.place_exists ? [[i, 'no_place']] : /\.p\d+$/.test(c.place) ? [[i, 'picture']] : wanted.some(([x, j]) => j !== i && x.place === c.place) ? [[i, 'twice']] : []);
 }
 function toCheck(D, going) {
   const [g, f] = ['gaps', 'facts'].map(k => going.reduce((n, i) => n + D.changes[i][k], 0));
@@ -948,9 +952,10 @@ function toPart(id) {  // a part of the pane, just under its heading row
 }
 
 // ---- The left: runs, then rooms
-const when = id => `${id.slice(0, 4)}-${id.slice(4, 6)}-${id.slice(6, 8)} ${id.slice(9, 11)}:${id.slice(11, 13)} UTC`;
+const when = id => new Date(Date.UTC(+id.slice(0, 4), id.slice(4, 6) - 1, +id.slice(6, 8), +id.slice(9, 11), +id.slice(11, 13))).toLocaleString(undefined, {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'});  // the id is in UTC; this is the reader's own time
+const ran1 = r => [when(r.run_id), r.debated == null ? '' : r.debated ? 'Debated' : 'Answered alone', TOPOLOGY[r.topology] ?? ''].filter(Boolean).map(x => `<span>${h(x)}</span>`).join('') + (r.document ? `<span role="img" aria-label="With a document" title="With a document">${ic('answer')}</span>` : '');
 const arm = a => a === 'D0' ? 'Without dossiers' : a === 'adopted' || a === 'D1' ? 'With dossiers' : '';
-const TOPOLOGY = {token_ring: 'The chat', hub_and_spoke: 'Four private rooms', solo: 'Four figures alone', openings: 'The openings of a debate, written up'};
+const TOPOLOGY = {solo: 'Four figures alone', openings: 'The openings of a debate, written up'};
 function grouped() {  // the runs by identical question, newest first; null gathers those with none
   const by = new Map();
   (RUNS ?? []).forEach(r => { const q = r.question?.trim() || null; if (!by.has(q)) by.set(q, []); by.get(q).push(r); });
@@ -959,7 +964,7 @@ function grouped() {  // the runs by identical question, newest first; null gath
 function runList() {
   side();
   $('all').setAttribute('aria-pressed', screen === 'lib');
-  if (RUNS) redraw($('recent'), grouped().filter(([q]) => q !== null).slice(0, 5).map(([q, rs]) => `<button class="one" data-run="${h(rs[0].run_id)}" title="${h(q)}" aria-current="${screen === 'run' && rs.some(r => r.run_id === run)}"><span>${h(q)}</span></button>`).join('') || '<p>No runs yet.</p>');
+  if (RUNS) redraw($('recent'), grouped().filter(([q]) => q !== null).slice(0, 5).map(([q, rs]) => `<button class="one" data-run="${h(rs[0].run_id)}" title="${h(q)}" aria-current="${screen === 'run' && rs.some(r => r.run_id === run)}"><span>${h(q)}<small class="ran">${ran1(rs[0])}</small></span></button>`).join('') || '<p>No runs yet.</p>');
   library();
 }
 const opened = new Set(), PAGE = 30;  // the questions whose runs are listed in place; rows shown at a time
@@ -970,8 +975,8 @@ function library() {
   const f = $('find').value.trim().toLowerCase(), hit = grouped().filter(([q]) => (q ?? 'No question recorded').toLowerCase().includes(f));
   patch($('groups'), hit.slice(0, showing).map(([q, rs]) => {
     const one = rs.length === 1, key = q ?? '', open = !one && opened.has(key);
-    return `<div class="group"><button class="ask1" ${one ? `data-run="${h(rs[0].run_id)}"` : `data-group="${h(key)}" aria-expanded="${open}"`}><b>${h(q ?? 'No question recorded')}</b><span class="few">${rs[0].cast.map(c => face(c, fullName(c), {alone: true})).join('')}</span><span class="small">${TOPOLOGY[rs[0].topology] ?? ''}</span><span class="small">${count(rs.length, 'run')}</span></button>`
-      + (open ? `<div class="sub">${rs.map(r => `<button data-run="${h(r.run_id)}"><span>${when(h(r.run_id))}</span><span>${r.status === 'complete' ? '' : word({failed: 'Failed', aborted: 'Stopped'}, r.status)}</span><span class="small">${arm(r.arm)}</span></button>`).join('')}</div>` : '') + '</div>';
+    return `<div class="group"><button class="ask1" ${one ? `data-run="${h(rs[0].run_id)}"` : `data-group="${h(key)}" aria-expanded="${open}"`}><span><b>${h(q ?? 'No question recorded')}</b><span class="ran">${one ? '' : '<span>Latest:</span>'}${ran1(rs[0])}</span></span><span class="few">${rs[0].cast.map(c => face(c, fullName(c), {alone: true})).join('')}</span><span class="small">${count(rs.length, 'run')}</span></button>`
+      + (open ? `<div class="sub">${rs.map(r => `<button data-run="${h(r.run_id)}"><span class="ran">${ran1(r)}</span><span>${r.status === 'complete' ? '' : word({failed: 'Failed', aborted: 'Stopped'}, r.status)}</span><span class="small">${arm(r.arm)}</span></button>`).join('')}</div>` : '') + '</div>';
   }).join('') || '<p class="small">No questions match.</p>');
   $('more').hidden = hit.length <= showing;
 }
@@ -1092,21 +1097,95 @@ function openAsk() {
 }
 // ---- V2.1: a document beside the question. Its name stays here; its bytes are sent to be read, and again with the question
 const MOST = 20 * 1024 * 1024, TOO_BIG = 'This file is over 20 MB. Make the pictures smaller, or take them out, and try again.';  // the reader's own limit and words
-let doc = null;  // {state: 'reading' | 'refused' | 'held', name, bytes, outline, says}
+let doc = null;  // {state: 'reading' | 'refused' | 'held', name, bytes, outline, says, small, want, pics}
 function drawDoc() {
   const add = '<button id="adddoc" class="quiet">Add a document</button>', off = live !== null;
   redraw($('doc'), !doc ? (off ? '' : `<div class="line">${add}<span class="small">Word or PowerPoint. You can also drop it here.</span></div>`)
     : doc.state === 'reading' ? `<p role="status">Reading ${h(doc.name)}</p>`
     : doc.state === 'refused' ? `<p><b>${h(doc.name)}</b></p><p class="flag" role="status">${h(doc.says)}</p><div class="line">${add}<button id="undoc" class="quiet">Go on without it</button></div>`
     : `<p><b>${h(doc.name)}</b></p><details data-k="parts"><summary>${count(doc.outline.parts.length, 'part')}, ${count(doc.outline.words, 'word')}</summary><ul class="small">${doc.outline.parts.map(p => `<li style="margin-left:${Math.min(p.depth, 5)}em">${h(p.id)} ${h(p.title)}, ${count(p.words, 'word')}</li>`).join('')}</ul></details>`
-      + (doc.outline.not_read.length ? `<ul class="small">${doc.outline.not_read.map(x => `<li>${h(x)}</li>`).join('')}</ul>` : '')
+      + (doc.outline.not_read.length ? `<ul class="small">${[...doc.outline.not_read, ...(doc.outline.pictures_unread ?? []).map(x => `Pictures: ${x}`)].map(x => `<li>${h(x)}</li>`).join('')}</ul>` : '')
       + `<p class="small">Its text goes to OpenAI when you ask.</p>${off ? '' : '<button id="undoc" class="quiet">Take it out</button>'}`);
-  sendable();
+  drawPics(); sendable();
 }
+// Its pictures: a model describes them once the asker presses, and he checks what it says. The panel gets the words alone.
+// doc.want: picture → true, a logo to be read all the same. doc.pics: null until pressed, then {run, going, stopped, says,
+// said: picture → its text as it now stands, unread, out, stream}. A picture goes by the id of its first place.
+const PICS_AT_MOST = 60;
+const toRead = () => (doc.outline.pictures ?? []).filter(p => !p.clutter || doc.want[p.ids[0]]).slice(0, PICS_AT_MOST);
+const picAt = p => h(list(p.ids.map(id => { const [part, n] = id.split('.p'), title = doc.outline.parts.find(x => x.id === part)?.title ?? ''; return `${part} ${title}${+n > 1 || doc.outline.pictures.some(x => x.ids.includes(`${part}.p2`)) ? `, picture ${n}` : ''}`; })));
+const shot = p => doc.small?.[p.ids[0]] ? `<img class="shot" src="${h(doc.small[p.ids[0]])}" alt="">` : '';
+function picHtml(p) {
+  const id = p.ids[0], P = doc.pics, text = P.said[id], off = live ? ' disabled' : '';
+  return `<section class="picd" data-of="${h(id)}" aria-label="${picAt(p)}"><div>${shot(p)}</div><div><h4>${picAt(p)}</h4>`
+    + (text == null ? P.unread[id] ? '<p class="flag">This one couldn’t be described. The panel will be told it wasn’t read.</p>' : P.going ? `<p class="small">${dots}Being read</p>` : '<p class="small">Not read.</p>'
+      : (P.out[id] ? '' : `<textarea data-pic="${h(id)}" maxlength="20000" aria-label="What it shows"${off}>\n${h(text)}</textarea>`) + `<label class="tick"><input type="checkbox" data-picout="${h(id)}"${P.out[id] ? ' checked' : ''}${off}>Leave this one out</label>`) + '</div></section>';
+}
+function picsHtml() {
+  if (doc?.state !== 'held' || !doc.outline.pictures?.length) return '';
+  const P = doc.pics, mine = toRead(), n = mine.length, usd = mine.reduce((sum, p) => sum + p.likely_usd, 0), rest = doc.outline.pictures.filter(p => p.clutter);
+  if (!P) return `<div class="line"><button id="readpics" class="go"${n && !live && !drafting ? '' : ' disabled'}>Read the ${n > 1 ? `${n} pictures` : n ? 'picture' : 'pictures'} too</button><span class="small">${n ? `Likely cost: $${Math.max(usd, .001).toFixed(3)}, an estimate from ${n > 1 ? 'their sizes' : 'its size'}. ` : ''}They go to OpenAI now, before you ask.</span></div>`
+    + (rest.length ? `<div class="clutter"><p class="small">Probably a logo or decoration, so not read unless you tick it:</p>${rest.map(p => `<label class="tick"><input type="checkbox" data-picwant="${h(p.ids[0])}"${doc.want[p.ids[0]] ? ' checked' : ''}>${shot(p)}<span class="small">${picAt(p)}</span></label>`).join('')}</div>` : '');
+  const done = mine.filter(p => P.said[p.ids[0]] != null || P.unread[p.ids[0]]).length;
+  return `<div class="line" role="status">${P.going ? `<span class="small">${dots}Reading the pictures: ${done} of ${n}</span><button id="stoppics" class="quiet">Stop</button>` : `<span class="small${P.says ? ' flag' : ''}">${h(P.says || `${count(done, 'picture')} read.`)}</span>${live ? '' : '<button id="againpics" class="quiet">Start again</button>'}`}</div>`
+    + '<p><b>Check these. The panel can’t see the pictures, only your descriptions.</b></p>' + mine.map(picHtml).join('');
+}
+function drawPics() { patch($('pics'), picsHtml()); }
+function keepPics() {  // what is typed is kept, and the box it is typed in is not drawn again
+  const t = document.createElement('template'); t.innerHTML = $('pics').drawn = picsHtml();
+  [...t.content.children].forEach((x, i) => { $('pics').children[i].source = plain(x.outerHTML); });
+}
+$('pics').addEventListener('input', e => { const id = e.target.dataset.pic; if (id) { doc.pics.said[id] = e.target.value; keepPics(); } });
+$('pics').addEventListener('change', e => {
+  const d = e.target.dataset;
+  if (d.picwant) doc.want[d.picwant] = e.target.checked; else if (d.picout) doc.pics.out[d.picout] = e.target.checked; else return;
+  drawPics();
+});
+async function smallPics(of) {
+  try { const reply = await fetch('/document/pictures/small', {method: 'POST', headers: {'Content-Type': 'application/octet-stream'}, body: of.bytes}); if (reply.ok) of.small = await reply.json(); } catch { /* the descriptions stand without them */ }
+  if (doc === of) drawPics();
+}
+async function readPics() {
+  const of = doc, mine = toRead(), ids = mine.some(p => p.clutter) ? {pictures: mine.flatMap(p => p.ids)} : {};
+  const P = of.pics = {run: null, going: true, stopped: false, says: '', said: {}, unread: {}, out: {}, stream: new AbortController(), busy: null, again: false};
+  let last = null;
+  drawPics(); sendable();
+  try {
+    const reply = await fetch('/document/pictures', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({document: await base64(of.bytes), ...ids}), signal: P.stream.signal});
+    if (reply.ok) await eachRing(reply, r => { P.run = r.run_id; last = r.type; if (r.ids) picsCame(of); });
+    else P.says = reply.status === 409 ? 'Another run is going. Only one can run at a time.' : await sentence(reply) ?? 'The server did not read the pictures.';
+  } catch { /* stopped here, or the connection dropped */ }
+  if (P.run) await picsCame(of);
+  P.going = false;
+  if (!P.says && last !== 'run_complete') P.says = `${P.stopped ? 'Stopped.' : 'The reading broke off.'} ${Object.keys(P.said).length ? 'What was read before that is here.' : 'No picture was read.'}`;
+  if (doc === of) { drawPics(); sendable(); }
+}
+function picsCame(of) {  // rings that come while it is out lead to one more request
+  const P = of.pics; P.again = true;
+  return P.busy ??= (async () => {
+    while (P.again) {
+      P.again = false;
+      try {
+        const reply = await fetch(`/document/pictures/${encodeURIComponent(P.run)}`);
+        if (!reply.ok) continue;
+        const got = await reply.json();
+        got.described.forEach(x => { P.said[x.ids[0]] ??= x.text; }); got.unread.forEach(x => { P.unread[x[0]] = true; });
+        if (doc === of && of.pics === P) drawPics();
+      } catch { /* the next ring asks again */ }
+    }
+    P.busy = null;
+  })();
+}
+function picsBack() {  // what goes with the question: every place of each picture that is described and not left out
+  const P = doc?.pics, texts = !P ? [] : doc.outline.pictures.filter(p => !P.out[p.ids[0]] && P.said[p.ids[0]]?.trim()).flatMap(p => p.ids.map(id => ({id, text: P.said[p.ids[0]]})));
+  return texts.length ? {pictures: {run: P.run, texts}} : {};
+}
+function dropDoc() { if (doc?.pics?.going) { doc.pics.stopped = true; doc.pics.stream.abort(); } doc = null; }
 const sentence = async reply => { try { const d = (await reply.json()).detail; return typeof d === 'string' ? d : null; } catch { return null; } };
 async function addDoc(file) {
   if (!file || live) return;
-  const mine = doc = {state: 'reading', name: file.name, bytes: null, outline: null, says: ''};
+  dropDoc();
+  const mine = doc = {state: 'reading', name: file.name, bytes: null, outline: null, says: '', small: null, want: {}, pics: null};
   drawDoc();
   try {
     if (file.size > MOST) mine.says = TOO_BIG;
@@ -1119,6 +1198,7 @@ async function addDoc(file) {
   if (doc !== mine) return;  // taken out, or another one added, meanwhile
   mine.state = mine.outline ? 'held' : 'refused'; if (!mine.outline) mine.bytes = null;
   drawDoc();
+  if (mine.outline?.pictures?.length) smallPics(mine);
 }
 const base64 = bytes => new Promise((done, fail) => { const f = new FileReader(); f.onload = () => done(f.result.slice(f.result.indexOf(',') + 1)); f.onerror = fail; f.readAsDataURL(new Blob([bytes])); });
 $('file').onchange = e => { addDoc(e.target.files[0]); e.target.value = ''; };
@@ -1152,7 +1232,7 @@ function brief() {  // with a document the answer is short, and its recommendati
   const cap = document.querySelector('#length .cap');
   if (cap.textContent !== words) { cap.textContent = words; $('length').setAttribute('aria-label', on ? `Answer length: ${words}` : words); }
 }
-const sendable = () => { brief(); $('stance').disabled = live !== null; $('send').disabled = !ready || live !== null || drafting !== null || (doc !== null && doc.state !== 'held') || !$('question').value.trim(); };
+const sendable = () => { brief(); $('stance').disabled = live !== null; $('send').disabled = !ready || live !== null || drafting !== null || (doc !== null && (doc.state !== 'held' || doc.pics?.going)) || !$('question').value.trim(); };
 function problems(list) {
   $('askstat').innerHTML = list?.length ? `<p class="flag">The server is not ready, so nothing can be asked:</p><ul>${list.map(p => `<li>${h(p)}</li>`).join('')}</ul><button id="recheck" class="quiet">Check again</button>` : '';
 }
@@ -1167,7 +1247,7 @@ async function send() {
   $('question').disabled = true; drawDoc(); $('askstat').textContent = 'Starting';
   window.onbeforeunload = e => { e.preventDefault(); return ''; };
   try {
-    const file = doc ? {document: await base64(doc.bytes)} : {};
+    const file = doc ? {document: await base64(doc.bytes), ...picsBack()} : {};
     const reply = await fetch('/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, detail, stance, ...file}), signal: live.stream.signal});
     if (!reply.ok) {
       const detail = reply.status === 503 ? (await reply.json()).detail : null, says = detail || !doc ? null : await sentence(reply);
@@ -1359,7 +1439,10 @@ document.addEventListener('click', e => {
   else if (d.group != null) { if (!opened.delete(d.group)) opened.add(d.group); library(); }
   else if (b.id === 'send') send();
   else if (b.id === 'adddoc') $('file').click();
-  else if (b.id === 'undoc') { doc = null; drawDoc(); $('adddoc').focus(); }
+  else if (b.id === 'undoc') { dropDoc(); drawDoc(); $('adddoc').focus(); }
+  else if (b.id === 'readpics') readPics();
+  else if (b.id === 'stoppics') { doc.pics.stopped = true; doc.pics.stream.abort(); }
+  else if (b.id === 'againpics') { doc.pics = null; drawPics(); }
   else if (b.id === 'draft') draft();
   else if (b.id === 'undraft') { drafting.stopped = true; drafting.stream.abort(); }
   else if (d.open === 'recs') { tab = 'comments'; pane(); $('close').focus({preventScroll: true}); }

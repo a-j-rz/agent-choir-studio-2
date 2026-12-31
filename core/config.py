@@ -87,12 +87,23 @@ ROLES: Mapping[str, RoleConfig] = MappingProxyType(
         "dossier_writer": RoleConfig(model=SOL, reasoning_effort="high"),
         # V2.1: new wording for the comments an asker ticks, in a run of its own after a run with a document.
         "writer": RoleConfig(model=LUNA, reasoning_effort="medium"),
+        # V2.1: says what is in one picture of a document, in a run of its own before the question is asked.
+        "describer": RoleConfig(model=LUNA, reasoning_effort="medium"),
     }
 )
-# Roles that work after a run, never in one. A run's own snapshot leaves them out: it says what that run ran with.
-AFTER_A_RUN = ("writer",)
+# Roles that work beside a run, never in one. A run's own snapshot leaves them out: it says what that run ran with.
+BESIDE_A_RUN = ("writer", "describer")
 WRITER_RUN_CAP_USD = 0.10  # set on the Writer's trace alone, source "writer"
 WRITER_TIMEOUT_S = 600  # as the Editor's: it reads a whole document in one call
+
+DESCRIBER_RUN_CAP_USD = 0.10  # set on the describer's trace alone, source "describer"
+DESCRIBER_AT_ONCE = 4
+DESCRIBER_MAX_PICTURES = 60
+IMAGE_DETAIL = "original"  # the picture's own size, as document.pictures sends it
+# For the page's estimate alone. An image costs a token for each 32 px square it covers, times a multiplier. OpenAI's
+# images guide, read 2026-12-31, gives 1.2 for gpt-6-astra and gpt-5.6-luna and does not list gpt-6-luna: assumed the same.
+IMAGE_PATCH_PX, IMAGE_TOKENS_PER_PATCH = 32, 1.2
+DESCRIBER_OTHER_TOKENS = (800, 700)  # guessed: the prompt and the schema in, the description and its reasoning out
 
 
 # P12-A_01b (S2): the solo arm (run_deliberation --replay-host ID --arm adopted --solo NAME): the four
@@ -312,7 +323,7 @@ def config_snapshot() -> dict[str, dict[str, Any]]:
     return {
         "roles": {
             role: {**cfg.model_dump(), "usd_per_1m_tokens": price_for(cfg.model).model_dump()}
-            for role, cfg in ROLES.items() if role not in AFTER_A_RUN
+            for role, cfg in ROLES.items() if role not in BESIDE_A_RUN
         },
         "embedding": EMBEDDING.model_dump(),
         "retrieval": RETRIEVAL.model_dump(),

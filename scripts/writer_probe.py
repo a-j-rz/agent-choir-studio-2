@@ -567,7 +567,7 @@ let rung = []; async function eachRing(reply, heard) { rung.forEach(type => hear
 const pane = () => {}, bars = () => {}, side = () => {}, checkReady = () => {}, hungUp = async () => {}, grow = () => {}, problems = () => {}, ring = () => {};
 let left = null, picked = 'one_paragraph', isOver = true;
 const level = () => picked, setLevel = to => { picked = to; }, debate = () => 'collegiate';
-const REFUSED = {403: '403', 409: '409', 422: '422'};
+const REFUSED = {403: '403', 409: '409', 422: '422'}, patch = (el, html) => { el.innerHTML = el.drawn = html; };
 """
 WORDS = ("h", "nameIds", "hn", "count", "dots", "over", "RESEARCH_OFF", "VERDICT", "MISQUOTED", "redraw", "sendable", "sentence", "whereIs", "ticked", "commentPoint", "note", "wording",
          "because", "leftover", "draftBar", "newFile", "unfit", "toCheck", "headed", "NOT_IN", "atWork", "atPlaces", "list2")
@@ -667,7 +667,7 @@ async def part_tab() -> None:
     check(all(x in words for x in ("This one was left out, and no reason was given", "recommendations you didn’t tick", "This place isn’t in your document", "Two changes were drafted")), "tab: each fault is said")
 
     # the box, and what the page sends
-    name, flow = FILE_NAME, ("h", "count", "redraw", "brief", "sendable", "sentence", "drawDoc", "addDoc", "send", "unasked", "MOST", "base64")
+    name, flow = FILE_NAME, ("h", "count", "redraw", "brief", "sendable", "sentence", "drawDoc", "addDoc", "send", "unasked", "MOST", "base64", "drawPics", "picsHtml", "picsBack", "dropDoc")
     outline = {"format": "docx", "words": 7, "not_read": [f"A picture {evil}"], "parts": [{"id": "D1", "title": evil, "depth": 0, "words": 7}]}
     file = f"{{name: '{name}', size: 9, arrayBuffer: async () => 'BYTES'}}"
     got = ran(f"""answers = [said(200, {json.dumps(outline)}), said(200, {{}})];

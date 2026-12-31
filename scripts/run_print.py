@@ -165,7 +165,8 @@ def document_html(run) -> str:
     title, notes = f'<h2>{s(LABELS["recommendations"])}</h2>', ""
     for n in document["notes"]:  # the title and a place stay on one page with the first that speaks of it
         first, *more = [point_html(run, x) for x in n["points"]]
-        notes += (f'<div class="keep">{title}<div class="rec"><h3>{s(where(n))}</h3>' + "".join(f'<p class="q">{s(f"“{q}”")}</p>' for q in n["quotes"])
+        notes += (f'<div class="keep">{title}<div class="rec"><h3>{s(where(n))}</h3>' + "".join(f'<p class="q">{s(f"“{q}”")}</p>' + (p(n["pictured"][q], cls="small") if q in n.get("pictured", ()) else "")
+                            for q in n["quotes"])
                   + f'{first}</div></div>{"".join(more)}')
         title = ""
     notes = notes or title + p(LABELS["nobody"] if document["counted"] else LABELS["uncounted"])

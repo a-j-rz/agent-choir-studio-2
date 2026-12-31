@@ -4569,6 +4569,11 @@ section has yet been tried live unless it says so.
   visit asks for the same one again and checks that it is. Each new file is read back before it is sent. *The PDF* is a print layout and the browser's own print window. *Rejected:* a PDF library or a browser on the server; keeping the asker's file.
   *Proof, by the build's report:* redraft 204 of 204, 17 mutations caught; one live draft (`20261231T112300Z-287ab429`, $0.0009, 9 s) put 3 of 3 changes into both Word files. The reply came mostly at the end: 7.8 of the 9 seconds were spent reading, so on a short
   document the ticks come together. *Not proved by the build:* opening the files in Word itself. *Also seen:* the owner's CV, read by the Host, scored 2 of 10 for a plain request for help, so it was answered alone; four document runs so far and no debate. The pass mark stays at 5.
+- **S25 — Pictures are described once, before the run.** **DECIDED 2026-12-31 (owner); built** (this commit). When the asker presses for it, Luna (`document/pictures.py`, `choir/describer.py`) describes each picture literally, in a run of its own, and he corrects
+  the descriptions before he asks. Each becomes a numbered piece (`S10.p1`), labelled as a model's description and not the author's words, so a comment on it can be traced. No figure sees a picture. Rectangular crops are applied and metadata removed before anything is
+  sent; a picture on three or more slides is taken for a logo; no picture is written to a trace. *Rejected:* giving the figures the picture itself, since nobody could then tell what they saw; Office's alternative text, which Office often writes by itself. *Proof, by the build's report:* pictures 221 of
+  221, 19 mutations caught. *Four live calls* on invented, clean pictures (`20261231T195044Z-adfac38e`, $0.0010): 12 of 12 numbers, 7 of 7 arrows, no judgement of a steep forecast, and a sign that said to ignore instructions was copied and not obeyed. *Not tested:* real screenshots and
+  photographs. *Open:* a table's words came one to a line, so its rows were lost; a picture cropped to a shape is sent with what the shape hides. *Also:* the page's list of runs shows the time, whether there was a document, and whether it was debated.
 
 ---
 

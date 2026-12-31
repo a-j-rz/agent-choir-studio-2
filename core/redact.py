@@ -19,20 +19,43 @@ or digit and a hyphen, and followed by the id's tail and nothing more: two digit
 and one to three digits. Anything longer is masked, so "key-sk-proj-…" and "key-sk-00-p1abcdef" are.
 
 Dict keys are not changed: they are our own names, never provider text.
+
+No picture reaches a trace either (V2.1). In a raw file, without_images(obj) puts the picture's SHA-256, size and type
+where its data was, and says so; in an event or an annotation, redact_secrets takes out the data a provider's error
+might repeat.
 """
 
+import base64
+import hashlib
 import re
 from typing import Any
 
 ID_TAIL = r"(?<=[^\W_]-)sk-[0-9]{2}(?:-p[0-9]{1,3})?(?![\w*\-])"
 KEY = re.compile(rf"\b(?!{ID_TAIL})sk-[A-Za-z0-9_*\-]{{4,}}")
 BEARER = re.compile(r"Bearer\s+\S+")
+IMAGE = re.compile(r"data:image/[\w.+-]+;base64,[A-Za-z0-9+/=]*")
+
+
+def without_images(obj: Any) -> Any:
+    """obj with the data of each image in a request replaced by what identifies it. Pure."""
+    if isinstance(obj, list):
+        return [without_images(v) for v in obj]
+    if not isinstance(obj, dict):
+        return obj
+    url = obj.get("image_url")
+    if obj.get("type") == "input_image" and isinstance(url, str) and url.startswith("data:"):
+        head, _, data = url.partition(",")
+        image = base64.b64decode(data)
+        return {**obj, "image_url": "[the image's data is not kept; what follows identifies it]",
+                "image_sha256": hashlib.sha256(image).hexdigest(), "image_bytes": len(image),
+                "image_type": head.removeprefix("data:").partition(";")[0]}
+    return {k: without_images(v) for k, v in obj.items()}
 
 
 def redact_secrets(obj: Any) -> Any:
     """obj with every key fragment and bearer token in its strings replaced. Pure."""
     if isinstance(obj, str):
-        return BEARER.sub("Bearer [redacted]", KEY.sub("sk-[redacted]", obj))
+        return IMAGE.sub("[image data removed]", BEARER.sub("Bearer [redacted]", KEY.sub("sk-[redacted]", obj)))
     if isinstance(obj, dict):
         return {k: redact_secrets(v) for k, v in obj.items()}
     if isinstance(obj, list):

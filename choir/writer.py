@@ -41,7 +41,7 @@ from choir.record import document_record
 from core.config import WRITER_RUN_CAP_USD, WRITER_TIMEOUT_S, price_for, role_config
 from core.llm import call_model
 from core.trace import RunTrace
-from document.carry import given, frozen
+from document.carry import frozen, given_in
 from document.facts import gaps, invented
 from host.cast import load_roster
 from host.records import seated
@@ -106,16 +106,15 @@ class Source(NamedTuple):
 
 
 def load_source(run_dir: Path) -> Source:
-    from document.read import Document
     if not (run_dir / "summary.json").is_file():
         raise WriterRefused("This run has not finished.")
     events = load_events(run_dir)
-    read = next((e["payload"] for e in events if e["type"] == "document_read"), None)
-    if read is None:
+    document = given_in(events)
+    if document is None:
         raise WriterRefused("This run had no document.")
     record = next((e["payload"] for e in events if e["type"] == "host_decision_record"), None)
     known = {f.figure_id: f.name for f in load_roster()}
-    return Source(run_dir.name, given(Document.model_validate(read)).text,
+    return Source(run_dir.name, document.text,
                   {n["id"]: n for n in document_record(run_dir, events)["notes"]},
                   {f: known.get(f, f) for f in seated(record)})
 

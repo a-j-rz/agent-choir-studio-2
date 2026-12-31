@@ -18,6 +18,7 @@
     python -m scripts.run_deliberation --openings-of RUN_ID
                                                           # live: a debate's round 1, written up
     … "<question>" --document FILE                          # V2.1: live, with a .docx or .pptx for the panel to judge
+    … --document FILE --describe-pictures                  # its pictures described first, shown here, and used if you say so
     … --checked                                            # P12-A_06: the caller ran --check; this run skips it
 
 P9-D_12 (the dossier A/B): --host-only runs choir.deliberation.host_only_run (the Host, the
@@ -81,7 +82,7 @@ from core.events import Event
 from core.config import SOLO
 from core.runner import relay
 from core.trace import TRACES_DIR
-from document.carry import DETAIL, OTHER_LENGTH, DocumentPromptRefused, Held, check_frozen, load
+from document.carry import DETAIL, OTHER_LENGTH, DocumentPromptRefused, Held, check_frozen, load, with_pictures
 from host.cast import SEARCH_PASSAGES, load_roster, roster_input
 from host.cast import _search_all as cast_search_all
 from host.records import cast_text_format, seated
@@ -459,6 +460,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                              "hub Editor")
     parser.add_argument("--document", metavar="FILE", type=Path,
                         help="V2.1: a .docx or .pptx the question is about; with a question alone")
+    parser.add_argument("--describe-pictures", action="store_true",
+                        help="V2.1: have the document's pictures described first, one model call each; the run goes on "
+                             "only when you say so, or with --auto")
     parser.add_argument("--checked", action="store_true",
                         help="P12-A_06: the caller ran --check, so this run skips it; with "
                              "--host-only, --replay-host or --openings-of")
@@ -475,6 +479,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                      "--openings-of")
     if args.document is not None and (args.question is None or args.host_only):
         parser.error("--document goes with a question, and not with --host-only")
+    if args.describe_pictures and (args.document is None or args.scripted_answers is not None):
+        parser.error("--describe-pictures goes with --document, and not with --scripted-answers: someone checks what it says")
     if args.openings_of is not None and (args.arm or args.stance or args.detail or args.solo
                                          or args.auto or args.host_only
                                          or args.scripted_answers is not None):
@@ -537,6 +543,48 @@ def read_document_file(path: Path) -> Held | None:
     return None
 
 
+async def describe_pictures(path: Path, held: Held, ask: bool) -> Held | None:
+    """The document with its pictures described, or None: refused, nothing described, or the asker said no. The
+    descriptions are shown here and nowhere else."""
+    from choir.describer import DescriberRefused, chosen, configured, described, describer_run, likely_usd, taken_back
+    from document.pictures import find
+    from document.read import DocumentRefused
+    try:
+        found = find(path.read_bytes())
+        asked = chosen(found)
+        print(f"pictures     {len(asked)} to describe · likely cost ${sum(likely_usd(p) for p, _ in asked):.4f}, an estimate", flush=True)
+        run_id = None
+        try:
+            async for event in relay(partial(describer_run, found=found, asked=asked), "a document's pictures", render=lambda e: e,
+                                     configure=configured):
+                run_id = event.run_id
+                print(line(event, True), flush=True)
+        except Exception as error:  # noqa: BLE001 — in its trace; what was described before it still counts
+            print(f"not all were described: {type(error).__name__}")
+        got = described(TRACES_DIR / run_id)
+        texts = {i: d["text"] for d in got["described"] for i in d["ids"]}
+        for d in got["described"]:
+            print(f"\n[{', '.join(d['ids'])}]\n{d['text']}")
+        for ids in got["unread"]:
+            print(f"\n[{', '.join(ids)}] could not be described")
+        if not texts:
+            print("No picture was described, so no run was started.")
+            return None
+        held = with_pictures(held, taken_back(found, TRACES_DIR / run_id, texts))
+    except OSError:
+        print("The file couldn't be opened.")
+        return None
+    except (DescriberRefused, DocumentRefused) as refused:
+        print(refused)
+        return None
+    if ask:
+        print("\nThe panel can't see the pictures, only these descriptions. To correct one, use the page.")
+        if (await asyncio.to_thread(input, "Go on with them? [y/N] ")).strip().lower() not in ("y", "yes"):
+            print("No run was started.")
+            return None
+    return held
+
+
 def main():
     args = parse_args()
     detail = args.detail or DEFAULT_DETAIL
@@ -549,6 +597,10 @@ def main():
     if args.document is not None:
         document = read_document_file(args.document)
         if document is None:
+            sys.exit(1)
+    if args.describe_pictures:
+        if check() != 0:  # before anything is paid for
+            print("nothing was described: --check failed (0 model calls)")
             sys.exit(1)
     configure = fault_configure(args.run_cap, args.role_timeouts)
     if args.openings_of is not None:
@@ -571,9 +623,17 @@ def main():
         sys.exit(asyncio.run(live(args.question, configure=configure, body=body,
                                   note="host-only run", scripted=args.scripted_answers,
                                   checked=args.checked)))
-    sys.exit(asyncio.run(live(args.question, interactive=not args.auto, configure=configure,
-                              scripted=args.scripted_answers, arm=args.arm, detail=detail,
-                              stance=stance, document=document)))
+
+    async def asked() -> int:  # one event loop for both runs: the model's client belongs to the first it is used in
+        held = document
+        if args.describe_pictures:
+            held = await describe_pictures(args.document, document, ask=not args.auto)
+            if held is None:
+                return 1
+        return await live(args.question, interactive=not args.auto, configure=configure,
+                          scripted=args.scripted_answers, arm=args.arm, detail=detail,
+                          stance=stance, document=held, checked=args.describe_pictures)
+    sys.exit(asyncio.run(asked()))
 
 
 if __name__ == "__main__":
