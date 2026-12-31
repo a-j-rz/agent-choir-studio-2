@@ -115,6 +115,8 @@ textarea{display:block;width:100%;resize:none;max-height:40vh;border:1px solid v
 #tabs{flex-wrap:wrap}.note{border-top:1px solid var(--line);padding-block:4px 16px;overflow-wrap:anywhere}#pane .note>h3{font-size:16.5px;margin-top:14px}.pt{margin:12px 0 0 14px}.pt p{margin-block:4px!important}
 .tick{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-weight:500;cursor:pointer}.tick input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--wall)}.adds{display:block;font-size:14px}.adds input{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
 #drafts{position:sticky;bottom:-40px;margin:0 -20px -40px;padding:10px 20px 14px;background:var(--bg);border-top:1px solid var(--line)}#drafts p{margin:0 0 6px}
+#atwork{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 22px;align-items:center;margin:14px 0 18px}#atwork .scene{border-radius:12px;height:auto;aspect-ratio:300/260}#pane #atwork h3{font:500 22px/1.2 var(--serif);margin:0 0 8px;text-wrap:balance}@media(max-width:560px){#atwork{grid-template-columns:minmax(0,1fr)}}#atwork ul{list-style:none;padding:0}#atwork li{display:flex;gap:10px;align-items:baseline;padding:4px 0}#atwork li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--line)}#atwork li.ok::before{width:7px;height:13px;margin:0 2px;border:solid var(--ok);border-width:0 2.5px 2.5px 0;border-radius:0;rotate:45deg}
+#take{border:1.5px solid var(--wall);border-radius:10px;padding:12px 16px 14px;margin:14px 0 18px;overflow-wrap:anywhere}#pane #take h3{margin:0 0 4px}#take .line{flex-wrap:wrap}#take .self{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
 .new1{container-type:inline-size;border:1.5px solid var(--wall);border-radius:10px;padding:10px 14px 12px;margin-top:12px}#pane .new1 h4{font-size:15px;margin:0 0 6px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px}@container(max-width:460px){.pair{grid-template-columns:minmax(0,1fr)}}
 .txt{font:16px/1.5 var(--serif);white-space:pre-line;margin-top:2px!important}.txt del{text-decoration:line-through 2px;color:var(--soft)}.txt ins{text-decoration:underline 2px;text-underline-offset:3px;background:light-dark(#e3f1e4,#1f3a22)}.txt mark{padding:0 3px}.txt .gap{background:none;border:1.5px dashed var(--wall)}.txt .inv{text-decoration:underline wavy var(--flag) 2px;text-underline-offset:4px}
 /* A figure's one line, beside whatever portrait is pointed at */
@@ -176,7 +178,7 @@ summary{cursor:pointer;padding-block:7px;font-weight:500}.row{display:flex;justi
 <button id="down" hidden>New messages</button>
 <div id="livebar" class="bar" hidden><div class="line" id="going"><b>Live</b><span class="small" id="clock"></span><button id="halt" class="quiet">Stop</button></div><div class="line" id="sure" hidden><p class="small">Stop this run? What has been said is kept.</p><button id="halted" class="go">Stop it</button><button id="unhalt" class="quiet">Keep going</button></div></div>
 <div id="ctl" class="bar"><button id="play" disabled>Play</button><button id="prev" disabled>Back</button><button id="next" disabled>Next</button><label><span class="small" id="lab"></span><input type="range" id="step" min="0" max="0" disabled aria-label="Position in the run"></label><select id="pace" aria-label="Pace"><option value="1">Reading pace</option><option value="2.5" selected>Quick</option><option value="6">Very quick</option></select></div></main>
-<aside id="pane" aria-label="Details"></aside></div><p id="drafted" class="vh" role="status"></p><div id="bio" aria-hidden="true" hidden></div>
+<aside id="pane" aria-label="Details"></aside></div><input type="file" id="again" accept=".docx,.pptx" hidden><p id="drafted" class="vh" role="status"></p><div id="bio" aria-hidden="true" hidden></div>
 <script src="/view/avatars.js"></script><script src="/view/scenes.js"></script>
 <script>
 {
@@ -438,7 +440,7 @@ function chat() {
   if (E.state === 'invalid') o += card('E', 'Editor', '<p class="flag">Output invalid: no answer</p>', isNew('editor_invalid'));
   if (E.state === 'working' && !watching()) o += card('E', 'Editor', over() ? '<p class="flag">Unfinished when the run ended</p>' : `<p class="small">${dots}Writing</p>`);
   if (V.detective) o += card('D', 'Detective', verdict(), isNew('detective_report', 'detective_skipped'));
-  if (over()) o += nar(gone[run] === 'lost' ? 'The connection was lost, so the run was stopped.' : `<b>${ENDED[V.run.status] ?? ENDED.aborted}</b>`);
+  if (over()) o += nar(gone[run] === 'lost' ? 'The connection was lost, so the run was stopped.' : `<b>${ENDED[V.run.status] ?? ENDED.aborted}</b>`) + (V.detective ? '' : `<div class="acts">${toPdf()}</div>`);
   return o || (watching() ? '' : nar('Nothing in the trace to draw yet'));
 }
 const tally = n => n == null ? 'not assessed' : h(n);
@@ -449,8 +451,9 @@ const detective = () => V.detective.failed ? '<p class="flag">The Detective’s 
 const glass = {};  // one drawing per verdict, so the same message is the same markup and goes on playing
 const size = () => ({rows: Math.max(1, ...V.turns.map(t => t.round ?? 1)), cols: V.cast.length || 1});
 const toRecs = () => V.run.recommendations && over() ? `<button class="recs" data-open="recs">See the recommendations (${h(V.run.recommendations)})</button>` : '';  // V2.1: only where a document's run has any
+const toPdf = () => over() ? '<button data-pdf="1">Save as PDF</button>' : '';  // the run on about two pages, in the browser's own print window
 function verdict() {  // the Detective's message: what it found, and where only when the trace says where
-  const D = V.detective, report = `<div class="acts">${toRecs()}<button data-tab="report">Open the report</button></div>`;
+  const D = V.detective, report = `<div class="acts">${toRecs()}<button data-tab="report">Open the report</button>${toPdf()}</div>`;
   if (D.failed || D.skipped != null) return detective() + report;
   const terms = V.turns.flatMap(t => t.unbridged.map(u => [t, u])), {rows, cols} = size();
   const at = terms.length ? {row: (terms[0][0].round ?? 1) - 1, col: Math.max(0, V.cast.findIndex(c => c.figure_id === terms[0][0].figure_id))} : null;
@@ -643,8 +646,8 @@ const PANE = {
     if (!N) return notes?.run === run && notes.failed ? '<p class="flag">The server did not return the recommendations.</p>' : '<p>Loading.</p>';
     if (!N.counted) return '<p>The run ended before it had any recommendations.</p>';
     if (!N.notes.length) return '<p>Nobody had a recommendation.</p>';
-    const D = N.draft;
-    return '<p><b>Tick the ones you agree with, and get new wording for them.</b></p>'
+    const D = N.draft, busy = drafting?.run === run;
+    return (busy ? atWork() : D ? newFile(N) : '') + '<p><b>Tick the ones you agree with, and get new wording for them.</b></p>' + (busy ? '' : `<div class="line"><button id="useall" class="go"${drafting || live ? ' disabled' : ''}>Use them all and redraft</button></div>`)
       + (N.notes.some(n => n.points.some(p => p.checks.passages.some(x => x.verdict))) ? '<p class="small">The Editor weighed each passage against everything that figure said in the run, not against one recommendation alone.</p>' : '')
       + (D ? '<p class="small">New wording is under the recommendation it answers. Struck through is cut, underlined is added, and a dashed box is a gap for you to fill.</p>' : '')
       + N.notes.map(n => note(n, N)).join('')
@@ -724,7 +727,10 @@ const PANE = {
 let notes = null;     // {run, data, failed}: what /comments gave for the open run
 const ticks = {};     // run → note → {on, adds}. Nothing is ticked at the start
 const toldOf = {};    // run → what became of its last draft, where it made none
-let drafting = null;  // {run, stream, stopped} while the Writer is at work
+let drafting = null;  // {run, stream, stopped, asked, attempt, begun, done} while the Writer is at work; done: the places whose change is whole
+const files = {};     // run → {name, bytes}: the asker's own file, while this page is open. The server keeps none
+const leftOut = {};   // draft → change → true, where it is not to go into the file
+const given = {};     // draft → {busy, says, said}: what came of the last new file asked for
 const whereIs = n => n.where.map(x => `${x.id}${x.heading ? ` ${x.heading}` : ''}${x.pieces.length ? `: ${x.pieces.join(', ')}` : ''}`).join(' · ');
 const ticked = () => Object.entries(ticks[run] ?? {}).filter(([, t]) => t.on);
 function commentPoint(p) {
@@ -747,6 +753,72 @@ function note(n, N) {
     + above.map(([c]) => `<p class="small">Answered by the new wording for ${h(c.place)}, under “${h(whereIs(N.notes.find(x => x.id === c.under)))}”.</p>`).join('') + '</section>';
 }
 const because = s => h(s).replace(/\b(?:comments? )?(C\d+)\b/g, (all, id) => { const n = notes?.data?.notes.find(x => x.id === id); return n ? h(whereIs(n)) : all; });  // the Writer's ids, as places
+const headed = id => { const part = id.split('.')[0]; return notes?.data?.notes.flatMap(n => n.where).find(x => x.id === part)?.heading ?? ''; };
+function atPlaces() {  // the places that the ticked ones are about, each ticked off when its change is whole; and any other the Writer changed
+  if (!drafting.begun) return `<p>${dots}The Writer is reading.</p>`;
+  const rows = new Set(notes.data.notes.filter(n => drafting.asked.includes(n.id)).flatMap(n => n.where.flatMap(x => x.pieces.length ? x.pieces : [x.id])));
+  const covers = (row, p) => p === row || p.startsWith(`${row}.`);  // a place that is a whole part has every piece in it
+  drafting.done.forEach(p => { if (![...rows].some(r => covers(r, p))) rows.add(p); });
+  return list2([...rows].map(r => [`${h(headed(r))} <span class="small">${h(r)}</span>`, drafting.done.some(p => covers(r, p)) ? 'ok' : '']));
+}
+const atWork = () => `<section id="atwork" aria-label="The redraft">${SC.editor()}<div><h3>The Writer is redrafting your document</h3><div id="places">${atPlaces()}</div></div></section>`;
+function heard(r) {  // a ring of the Writer's run: only the list is drawn again, so the picture goes on playing
+  if (r.type !== 'writer_progress' && r.type !== 'round_trip_retry') return;
+  if (r.type === 'round_trip_retry' || r.attempt !== drafting.attempt) Object.assign(drafting, {attempt: r.attempt, begun: false, done: []});  // a new attempt is a new answer
+  if (r.type === 'writer_progress') { drafting.begun = true; if (r.place !== null) drafting.done.push(r.place); }
+  if (run !== drafting.run || tab !== 'comments' || !$('places')) return;
+  redraw($('places'), atPlaces()); $('pane').drawn = paneHtml();
+}
+const NOT_IN = {no_place: 'This place isn’t in your document.', twice: 'Two changes were drafted for this place. Leave one of them out, and the other can go in.', other_words: 'This place reads differently in your file.', tracked: 'It already holds someone’s tracked changes.',
+  field: 'The words are in a field, or in a box that is filled in for you.', shape: 'Its rows, cells or paragraphs aren’t the ones that were there.', kind: 'Nothing can be put here: it is a chart, a diagram, a title or a box.', empty: 'The new wording is empty. Take the old words out yourself, if you want that.', section: 'A page or section break is in the way.', unsafe: 'It couldn’t be put in without a risk to what is around it.',
+};
+function unfit(D) {  // [change, why] of each that can't go in: as the server said, or before it is asked, what is plain already
+  const out = leftOut[D.run_id] ?? {}, said = given[D.run_id]?.said;
+  if (said) return said.not_in;
+  const wanted = D.changes.map((c, i) => [c, i]).filter(([, i]) => !out[i]);
+  return wanted.flatMap(([c, i]) => !c.checks.place_exists ? [[i, 'no_place']] : wanted.some(([x, j]) => j !== i && x.place === c.place) ? [[i, 'twice']] : []);
+}
+function toCheck(D, going) {
+  const [g, f] = ['gaps', 'facts'].map(k => going.reduce((n, i) => n + D.changes[i][k], 0));
+  return !g && !f ? 'No gaps to fill, and no facts to check.' : `${[g ? `${count(g, 'gap')} to fill` : '', f ? `${count(f, 'fact')} to check` : ''].filter(Boolean).join(', ')}. ${g + f === 1 ? 'It is' : 'They are'} highlighted.`;
+}
+function newFile(N) {  // the new document, to download: the asker's own file with the new wording in it
+  const D = N.draft, G = given[D.run_id] ?? {}, not = unfit(D), out = leftOut[D.run_id] ?? {}, word = N.format === 'docx';
+  if (!D.changes.length) return '';
+  const going = D.changes.map((_, i) => i).filter(i => !out[i] && !not.some(([j]) => j === i)), off = G.busy || !going.length ? ' disabled' : '';
+  return `<section id="take" aria-label="The new document"><h3>Download the new document</h3>${G.says ? `<p class="flag">${h(G.says)}</p>` : ''}`
+    + (going.length ? `<p>${toCheck(D, going)}</p>` : '<p>There is no new wording to put in.</p>')
+    + (!files[run] ? '<p>Pick the same file again, so the new wording can go into it.</p><div class="line"><button id="pickagain" class="go">Pick the file</button></div>'
+      : `<div class="line">${word ? `<button class="go" data-take="tracked"${off}>With changes tracked</button><button class="quiet" data-take="clean"${off}>Clean</button>` : `<button class="go" data-take="clean"${off}>Clean</button><span class="small">PowerPoint has no tracked changes, so there is only a clean copy.</span>`}</div>`)
+    + (not.length ? `<div class="self"><p><b>These you’ll need to put in yourself.</b></p>${not.map(([i, why]) => `<h4>${D.changes[i].kind === 'insert_after' ? 'After ' : ''}${h(headed(D.changes[i].place))} ${h(D.changes[i].place)}</h4><p class="small">${NOT_IN[why] ?? NOT_IN.unsafe}</p><p class="txt">${h(D.changes[i].text)}</p><button class="quiet" data-copy="${i}">Copy</button>`).join('')}</div>` : '') + '</section>';
+}
+const renamed = name => /\.[^.]*$/.test(name) ? name.replace(/(\.[^.]*)$/, ' - redraft$1') : `${name} - redraft`;
+async function takeAway(form) {
+  const id = run, D = notes.data.draft, held = files[id], out = leftOut[D.run_id] ?? {}, G = given[D.run_id] = {busy: true};
+  let says = null, said = null;
+  pane();
+  try {
+    const reply = await fetch(`/view/runs/${encodeURIComponent(id)}/document`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({document: await base64(held.bytes), draft: D.run_id, form, leave_out: Object.keys(out).filter(i => out[i]).map(Number)})});
+    if (reply.ok) {
+      said = JSON.parse(reply.headers.get('X-Redraft'));
+      if (said.put_in.length) save(await reply.blob(), renamed(held.name));
+    } else { says = await sentence(reply) ?? 'The server could not make the new document.'; if (reply.status === 422) delete files[id]; }
+  } catch { says = 'The connection dropped, so there is no new document. Try again.'; said = null; }
+  if (given[D.run_id] === G) given[D.run_id] = {says, said};
+  $('drafted').textContent = says ?? (said.put_in.length ? 'The new document is downloaded.' : 'No new wording could be put in.');
+  pane();
+}
+function save(blob, name) {
+  const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(blob), download: name});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+async function pickAgain(file) {
+  const id = run, draft = notes?.data?.draft?.run_id; if (!file || !draft) return;
+  let says = null;
+  try { if (file.size > MOST) says = TOO_BIG; else files[id] = {name: file.name, bytes: await file.arrayBuffer()}; } catch { says = 'The file could not be read. Pick it again.'; }
+  given[draft] = {says}; pane();
+}
+$('again').onchange = e => { pickAgain(e.target.files[0]); e.target.value = ''; };
 function wording(c, i) {
   const bad = s => `<p class="flag">${s}</p>`, K = c.checks, mark = s => !s.mark ? h(s.text) : s.mark === 'gap' ? `<mark class="gap">${h(s.text)}</mark>` : `<mark class="${s.mark.startsWith('gap ') ? 'gap inv' : 'inv'}" title="This isn’t in your document. Check it before you use it.">${h(s.text)}</mark>`;
   const fresh = `<p class="txt">${c.new.map(s => s.added ? `<ins>${mark(s)}</ins>` : mark(s)).join('')}</p>`;
@@ -756,7 +828,7 @@ function wording(c, i) {
     + (K.outside && K.place_exists ? bad('The recommendation is about another part of your document.') : '')
     + (c.old ? `<div class="pair"><div><p class="lab">Now</p><p class="txt">${c.old.map(s => s.cut ? `<del>${h(s.text)}</del>` : h(s.text)).join('')}</p></div><div><p class="lab">New</p>${fresh}</div></div>` : fresh)
     + c.flagged.map(f => bad(`“${h(f)}”: This isn’t in your document. Check it before you use it.`)).join('')
-    + `<p class="small">Why: ${because(c.why)}</p><button class="quiet" data-copy="${i}">Copy</button></div>`;
+    + `<p class="small">Why: ${because(c.why)}</p><button class="quiet" data-copy="${i}">Copy</button><label class="tick"><input type="checkbox" data-leave="${i}"${leftOut[notes?.data?.draft?.run_id]?.[i] ? ' checked' : ''}>Leave this one out</label></div>`;
 }
 function leftover(N) {  // a change for no ticked comment, then what wasn't changed, and why
   const D = N.draft, named = id => { const n = N.notes.find(x => x.id === id); return n ? h(whereIs(n)) : 'one that isn’t here'; };
@@ -782,23 +854,33 @@ async function getNotes(id) {  // the run may be a moment from its last write: 4
   mine.failed = !mine.data;
   if (notes === mine && run === id) pane();
 }
-async function draft() {
-  const mine = drafting = {run, stream: new AbortController(), stopped: false}, asked = ticked().map(([id, t]) => ({id, adds: t.adds.trim() || null}));
+async function draft(all = false) {
+  const were = all ? notes.data.notes.map(n => { const t = (ticks[run] ??= {})[n.id] ??= {on: false, adds: ''}, on = t.on; t.on = true; return [t, on]; }) : [];
+  const asked = ticked().map(([id, t]) => ({id, adds: t.adds.trim() || null})), at = $('pane').scrollTop;
+  const mine = drafting = {run, stream: new AbortController(), stopped: false, asked: asked.map(x => x.id), attempt: null, begun: false, done: []};
   let last = null, says = null;
   toldOf[run] = ''; $('drafted').textContent = 'Drafting new wording'; window.onbeforeunload = e => { e.preventDefault(); return ''; };
-  pane(); sendable();
+  pane(); $('pane').scrollTop = 0; sendable();
   try {
     const reply = await fetch(`/view/runs/${encodeURIComponent(mine.run)}/write`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({notes: asked}), signal: mine.stream.signal});
-    if (reply.ok) await eachRing(reply, r => { last = r.type; });
+    if (reply.ok) await eachRing(reply, r => { last = r.type; heard(r); });
     else says = reply.status === 409 ? 'Another run is going. Only one can run at a time.' : await sentence(reply) ?? 'The server did not start the draft.';
   } catch { /* stopped here, or the connection dropped */ }
   if (last === 'run_complete') await getNotes(mine.run);
-  else toldOf[mine.run] = `${says ?? (mine.stopped ? 'Stopped, so there is no new wording.' : 'The draft failed, so there is no new wording.')} The recommendations and your ticks are as they were.`;
+  else {
+    were.forEach(([t, on]) => { t.on = on; });  // as they were before "Use them all"
+    toldOf[mine.run] = `${says ?? (mine.stopped ? 'Stopped, so there is no new wording.' : 'The draft failed, so there is no new wording.')} The recommendations and your ticks are as they were.`;
+  }
   drafting = null; if (!live) window.onbeforeunload = null;
   $('drafted').textContent = toldOf[mine.run] || 'The new wording is ready, under the recommendations it answers.';
-  pane(); if (screen === 'home') checkReady(); else sendable();
+  pane(); if (run === mine.run && tab === 'comments') $('pane').scrollTop = last === 'run_complete' ? 0 : at;
+  if (screen === 'home') checkReady(); else sendable();
 }
 $('pane').addEventListener('change', e => {
+  if (e.target.dataset.leave) {
+    const D = notes.data.draft.run_id;
+    (leftOut[D] ??= {})[e.target.dataset.leave] = e.target.checked; delete given[D]; pane(); return;
+  }
   const id = e.target.dataset.tick; if (!id) return;
   ((ticks[run] ??= {})[id] ??= {on: false, adds: ''}).on = e.target.checked; pane();
 });
@@ -1116,7 +1198,7 @@ function ring(r) {
   live.final = r.type.startsWith('run_') && r.type !== 'run_started';
   if (live.id === null) {
     live.id = r.run_id; live.began = Date.now(); live.timer = setInterval(clock, 1000);
-    $('question').value = ''; grow($('question')); $('question').disabled = false; $('askstat').textContent = ''; doc = null; drawDoc();
+    $('question').value = ''; grow($('question')); $('question').disabled = false; $('askstat').textContent = ''; if (doc) files[live.id] = {name: doc.name, bytes: doc.bytes}; doc = null; drawDoc();
     if (screen === 'home') watch();
     side();
   }
@@ -1281,6 +1363,10 @@ document.addEventListener('click', e => {
   else if (b.id === 'draft') draft();
   else if (b.id === 'undraft') { drafting.stopped = true; drafting.stream.abort(); }
   else if (d.open === 'recs') { tab = 'comments'; pane(); $('close').focus({preventScroll: true}); }
+  else if (b.id === 'useall') draft(true);
+  else if (b.id === 'pickagain') $('again').click();
+  else if (d.take) takeAway(d.take);
+  else if (d.pdf) window.open(`/view/runs/${encodeURIComponent(run)}/print`, '_blank', 'noopener');
   else if (d.copy) copy(b);
   else if (b.id === 'recheck') { checkReady(); $('question').focus(); }
   else if (d.reply) reply(d.reply);

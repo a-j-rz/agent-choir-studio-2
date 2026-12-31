@@ -4563,6 +4563,12 @@ section has yet been tried live unless it says so.
   Franklin's place. One call each: it shows that the document changes the score, not that the score is steady. *Also:* a quote may be in any piece under the place named; a true statement of what the document says counts as grounded.
   *Proof, by the build's reports:* document run 201 of 201, Writer 134 of 134, page 102 of 102; without a document, requests, events, views and reports are unchanged. *Rejected:* the figures writing the new words, since nobody could
   then tell advice from invention; forcing a debate for every document. *Not seen live yet:* a debate with a document.
+- **S24 — One press, a new document, and the report as a PDF.** **DECIDED 2026-12-31 (owner); built** (this commit). *"Use them all and redraft"* ticks every recommendation and starts the Writer. While it works the page shows the
+  Editor's scene and ticks each place when its wording has arrived whole in the streamed reply, never on a timer; the final response is still the only result. *The download* (`document/redraft.py`) is the asker's own file with the new words in it: Word with
+  the changes tracked, or clean; PowerPoint clean only. Changes go in at the words that changed, so formatting stays; gaps and flagged facts are highlighted in the file; what can't go in safely is left as it was and listed. The server keeps no file, so a later
+  visit asks for the same one again and checks that it is. Each new file is read back before it is sent. *The PDF* is a print layout and the browser's own print window. *Rejected:* a PDF library or a browser on the server; keeping the asker's file.
+  *Proof, by the build's report:* redraft 204 of 204, 17 mutations caught; one live draft (`20261231T112300Z-287ab429`, $0.0009, 9 s) put 3 of 3 changes into both Word files. The reply came mostly at the end: 7.8 of the 9 seconds were spent reading, so on a short
+  document the ticks come together. *Not proved by the build:* opening the files in Word itself. *Also seen:* the owner's CV, read by the Host, scored 2 of 10 for a plain request for help, so it was answered alone; four document runs so far and no debate. The pass mark stays at 5.
 
 ---
 

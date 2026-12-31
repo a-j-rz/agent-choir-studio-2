@@ -5,12 +5,17 @@ in one, and only where the author asks.
     writer_run(trace, source, asked)  a run body, with its own trace: writer_input, one call, writer_output,
                                     writer_checks. The source run is read, and never written to.
     configured(trace)               this run's own cap and time limit, before it begins
+    ChangeReader                    which places have their whole change, in an answer still being written
     latest_draft(root, source_id)   the newest finished draft for a run, as the page draws it, or None
+    to_put_in(run_dir, source_id)   a draft's changes as document.redraft takes them, and when it was made
 
 What it is sent: prompts/document_writer.md, then one JSON message: the document as the panel had it, and each ticked
 note with its points and what the author typed. A point goes without its figure's name; where a point's own words
 name someone of the cast, "another reader" stands there instead (or "this reader", for who says it), unless the
 document has that name too.
+
+The answer is read as it is written (core.llm's on_text) only to say how far it is: writer_progress, once when the
+first change begins and once as each is whole, with its place and none of its words. The final response is the result.
 
 Code checks the answer, records what it finds and repairs nothing:
     place_exists    the place is one of the document's
@@ -25,7 +30,7 @@ import difflib
 import json
 from pathlib import Path
 import re
-from typing import Any, Literal, NamedTuple
+from typing import Any, Callable, Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
@@ -141,6 +146,65 @@ def message(source: Source, asked: dict[str, str | None]) -> str:
     return json.dumps({"document": source.text, "comments": comments}, indent=2, ensure_ascii=False)
 
 
+# ---------------------------------------------------------------- the answer, as it is written
+
+class ChangeReader:
+    """Finds, in an answer still being written, each change that is whole: its closing bracket has come, and its place
+    and its text before it. As host.cast.AssessmentReader, it reads JSON and keeps its place between pieces, so one may
+    end anywhere, and a bracket or a quote inside a text is only text. A new attempt starts again. `tell` gets each
+    writer_progress payload; place is None when the first change has only begun."""
+
+    def __init__(self, tell: Callable[[dict[str, Any]], None]):
+        self._tell, self._attempt = tell, None
+
+    def __call__(self, text: str, attempt: int) -> None:
+        if attempt != self._attempt:
+            self._attempt, self._at = attempt, 0
+            self._open: list[list] = []  # per open { or [: [which, the key now being given a value]
+            self._string: list[str] | None = None  # the characters of a string not yet closed
+            self._escaped = self._begun = False
+            self._held: dict[str, str] = {}  # the open change's strings that are whole
+        for character in text[self._at:]:
+            self._read(character)
+        self._at = len(text)
+
+    def _in_change(self) -> bool:
+        return [which for which, _ in self._open] == ["{", "[", "{"] and self._open[0][1] == "changes"
+
+    def _read(self, c: str) -> None:
+        if self._string is not None:
+            if c == '"' and not self._escaped:
+                word, self._string = json.loads(f'"{"".join(self._string)}"', strict=False), None
+                self._word(word)
+                return
+            self._escaped = c == "\\" and not self._escaped
+            self._string.append(c)
+        elif c == '"':
+            self._string = []
+        elif c in "{[":
+            self._open.append([c, None])
+            if self._in_change():
+                self._held = {}
+                if not self._begun:
+                    self._begun = True
+                    self._say(None)
+        elif c in "}]" and self._open:
+            if self._in_change() and {"place", "text"} <= self._held.keys():
+                self._say(self._held["place"])
+            self._open.pop()
+        elif c == "," and self._open:
+            self._open[-1][1] = None  # what comes next in an object is a key
+
+    def _word(self, word: str) -> None:
+        if self._open and self._open[-1][0] == "{" and self._open[-1][1] is None:
+            self._open[-1][1] = word
+        elif self._in_change():
+            self._held[self._open[-1][1]] = word
+
+    def _say(self, place: str | None) -> None:
+        self._tell({"attempt": self._attempt, "place": place})
+
+
 # ---------------------------------------------------------------- the run
 
 def configured(trace: RunTrace) -> None:
@@ -160,7 +224,8 @@ async def writer_run(trace: RunTrace, source: Source, asked: dict[str, str | Non
     trace.emit("writer_input", ROLE, {"source_run_id": source.run_id, "document_prompt": {f"prompts/{PROMPT}": sha},
                                       "instructions": prompt, "message": sent})
     result = await call_model(role=ROLE, instructions=prompt, input_items=[{"role": "user", "content": sent}],
-                              tools=[], handlers={}, trace=trace, max_round_trips=1, text_format=FORMAT)
+                              tools=[], handlers={}, trace=trace, max_round_trips=1, text_format=FORMAT,
+                              on_text=ChangeReader(lambda how_far: trace.emit("writer_progress", ROLE, how_far)))
     try:
         output = WriterOutput.model_validate_json(result.text)
     except ValidationError as error:
@@ -234,7 +299,8 @@ def _drawn(change: dict[str, Any], found: dict[str, Any], own: dict[str, str], a
             "under": next((i for i in asked if i in change["comments"]), None),
             "old": None if old is None else [{"text": t, "cut": m} for t, m in _runs(old, cut)],
             "new": [{"text": t, "added": m[0], "mark": m[1]} for t, m in _runs(text, list(zip(added, marks)))],
-            "flagged": list(dict.fromkeys(f["text"] for f in found["facts"]))}
+            "flagged": list(dict.fromkeys(f["text"] for f in found["facts"])),
+            "gaps": len(found["gaps"]), "facts": len(found["facts"])}
 
 
 def load_draft(run_dir: Path) -> dict[str, Any]:
@@ -246,6 +312,25 @@ def load_draft(run_dir: Path) -> dict[str, Any]:
     return {"run_id": run_dir.name, "ticked": asked, "not_changed": out["not_changed"],
             "changes": [_drawn(c, f, own, asked) for c, f in zip(out["changes"], found["changes"])],
             "lost": found["lost"], "not_ticked": found["not_ticked"], "counts": found["counts"]}
+
+
+def to_put_in(run_dir: Path, source_id: str) -> tuple[list[dict[str, Any]], str]:
+    """Each change, by its number in the draft, with the piece as the Writer was given it and every gap and flagged fact
+    marked; and the time the draft was made. WriterRefused where this isn't a finished draft for that run."""
+    from document.read import places
+    try:
+        summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        summary = {}
+    if summary.get("status") != "complete" or (summary.get("annotations") or {}).get("writes_for") != source_id:
+        raise WriterRefused("There is no such new wording for this run. Open the run again.")
+    by = {e["type"]: e for e in load_events(run_dir)}
+    own = places(json.loads(by["writer_input"]["payload"]["message"])["document"])
+    return [{"place": c["place"], "kind": c["kind"], "text": c["text"], "old": own.get(c["place"], ""),
+             "gaps": f["gaps"], "facts": [(x["start"], x["end"]) for x in f["facts"]],
+             "marks": [*map(tuple, f["gaps"]), *((x["start"], x["end"]) for x in f["facts"])]}
+            for c, f in zip(by["writer_output"]["payload"]["changes"], by["writer_checks"]["payload"]["changes"])], \
+        by["writer_output"]["ts"][:19] + "Z"
 
 
 _writes_for: dict[Path, tuple[str, str] | None] = {}  # a finished run's folder → (its source, when it began)

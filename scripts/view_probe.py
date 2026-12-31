@@ -2648,7 +2648,7 @@ async def case_82(m):
               f"{name}: the view's stance {view['run'].get('stance', '(absent)')}", m)
     pane = source[source.index("  answer() {\n"):source.index("  route() {\n")]
     got = run_js("let V;const S={cast:{}},pend=()=>'',names=()=>'';\n"
-                 + page_js("h", "word", "DISP", "LENGTH", "STANCE", "count", "short", "ids", "nameIds", "hn", "toRecs")
+                 + page_js("h", "word", "DISP", "LENGTH", "STANCE", "count", "short", "ids", "nameIds", "hn", "toRecs", "toPdf")
                  + f"\nconst PANE={{{pane}}},VIEWS={json.dumps(views)},OUT={{}};"
                    "for(const k in VIEWS){V=VIEWS[k];OUT[k]=PANE.answer()}")
     for name, words in (("adversarial", "One paragraph, 120 words · Adversarial</p>"),
@@ -2681,7 +2681,7 @@ def case_52(m):
     source = PAGE.read_text(encoding="utf-8")
     pane = source[source.index("  answer() {\n"):source.index("  route() {\n")]
     got = run_js("let V;const S={cast:{}},pend=()=>'',names=()=>'';\n"
-                 + page_js("h", "word", "DISP", "LENGTH", "count", "short", "ids", "nameIds", "hn", "toRecs")
+                 + page_js("h", "word", "DISP", "LENGTH", "count", "short", "ids", "nameIds", "hn", "toRecs", "toPdf")
                  + f"\nconst PANE={{{pane}}},VIEWS={json.dumps(views)},OUT={{}};"
                    "for(const k in VIEWS){V=VIEWS[k];OUT[k]=PANE.answer()}")
     if isinstance(got, Skip):
@@ -3102,7 +3102,7 @@ def drawn(code: str, *names, functions=()):
                   + page_js(*names) + "\n" + (page_fn(*functions) if functions else "") + "\n" + code)
 
 
-NAMING = ("h", "word", "count", "list", "person", "short", "col", "ids", "nameIds", "hn", "keyOf", "dots", "toRecs")
+NAMING = ("h", "word", "count", "list", "person", "short", "col", "ids", "nameIds", "hn", "keyOf", "dots", "toRecs", "toPdf")
 
 
 def plain_text(html) -> str:
@@ -3207,7 +3207,7 @@ def case_65(m):
                 check(("so nobody looked for leaks" in page) == says, f"{k}: what to look at", m)
     got = drawn(f"const VIEWS={json.dumps(views)},OUT={{}};const SC={{detective:()=>''}};"
                 "for(const k in VIEWS){V=VIEWS[k];OUT[k]=V.detective?[verdict(),detective(),stations().map(s=>s.note)]:null}",
-                *NAMING, "tally", "claims", "detective", "glass", "size", "SEATS", "ON", functions=("verdict", "stations"))
+                *NAMING, "over", "tally", "claims", "detective", "glass", "size", "SEATS", "ON", functions=("verdict", "stations"))
     if isinstance(got, Skip):
         return got
     for k, (_, says) in runs.items():

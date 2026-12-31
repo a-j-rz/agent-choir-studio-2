@@ -11,7 +11,7 @@ import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from threading import Lock
-from typing import Annotated, Any, AsyncIterator
+from typing import Annotated, Any, AsyncIterator, Literal
 
 from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.responses import (FileResponse, HTMLResponse, RedirectResponse, Response,
@@ -26,7 +26,7 @@ from choir.figure_turn import DEFAULT_STANCE, Stance
 from choir.record import document_record
 from choir.scorecard import build_scorecard
 from choir.view import load_names, load_view, sort_years
-from choir.writer import WriterRefused, configured, latest_draft, load_source, writer_run
+from choir.writer import WriterRefused, configured, latest_draft, load_source, to_put_in, writer_run
 from core import pause
 from core.events import Event
 from core.llm import get_client
@@ -35,6 +35,7 @@ from core.trace import TRACES_DIR
 from document.carry import DETAIL, OTHER_LENGTH, DocumentPromptRefused, Held, check_frozen, frozen, load
 from retrieval.vectors import get_model, on_model
 from scripts.run_deliberation import find_problems
+from scripts.run_print import render_print
 from scripts.run_report import finished_runs, liveness, render
 
 log = logging.getLogger("uvicorn.error")  # uvicorn's own logger, so the line shows in its output
@@ -409,7 +410,11 @@ def view_run(run_id: str, upto: int | None = None):
         raise HTTPException(status_code=422, detail="no event with this seq") from None
 
 
-# V2.1: the comments of a run that had a document, and new wording for the ones the author ticks.
+# V2.1: the comments of a run that had a document, new wording for the ones the author ticks, and his own file with it in.
+
+def _document_read(run_dir: Path) -> dict[str, Any] | None:
+    return next((e["payload"] for e in load_events(run_dir) if e["type"] == "document_read"), None)
+
 
 @app.get("/view/runs/{run_id}/comments")
 def view_comments(run_id: str):
@@ -421,7 +426,7 @@ def view_comments(run_id: str):
     if record is None:
         raise HTTPException(status_code=404, detail="this run had no document")
     return {**{k: record[k] for k in ("counted", "notes", "counts", "not_read")},
-            "draft": latest_draft(TRACES_DIR, run_id)}
+            "format": _document_read(run_dir)["format"], "draft": latest_draft(TRACES_DIR, run_id)}
 
 
 class Ticked(BaseModel):
@@ -437,10 +442,17 @@ class WriteRequest(BaseModel):
     notes: Annotated[list[Ticked], Field(min_length=1)]
 
 
+def _writing_ring(event: Event) -> str:
+    """As _ring, and for the Writer's progress the place whose change is whole: an id such as D6.3, never a word of it."""
+    if event.type != "writer_progress":
+        return _ring(event)
+    return f"data: {json.dumps({'run_id': event.run_id, 'seq': event.seq, 'type': event.type, **event.payload})}\n\n"
+
+
 async def _writes(source, asked: dict[str, str | None]) -> AsyncIterator[str]:
     try:
         async for ring in relay(partial(writer_run, source=source, asked=asked), "asked from the page: new wording",
-                                _ring, configure=configured):
+                                _writing_ring, configure=configured):
             yield ring
     except Exception as error:  # its own trace says so already
         log.warning("a draft asked from the page did not complete: %s", type(error).__name__)
@@ -469,6 +481,50 @@ async def write(run_id: str, body: WriteRequest):
     return Doorbell(_writes(source, asked), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
 
+class RedraftRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    document: str  # the asker's own file again, in base64, never its name: the server kept none
+    draft: str  # the Writer's run
+    form: Literal["tracked", "clean"]
+    leave_out: list[int] = []  # changes not wanted, by their number in the draft
+
+
+def _redraft(run_dir: Path, body: RedraftRequest) -> tuple[bytes, dict[str, Any], str]:
+    """(the new file, what went in and what didn't, its format). Reads both runs, and writes nothing."""
+    from document.read import DocumentRefused
+    from document.redraft import check_same, redrafted
+    was = _document_read(run_dir)
+    if was is None:
+        raise HTTPException(status_code=404, detail="this run had no document")
+    try:
+        data = base64.b64decode(body.document, validate=True)
+    except (binascii.Error, ValueError):
+        raise HTTPException(status_code=422, detail="The file did not arrive whole. Pick it again.") from None
+    if len(data) > MAX_FILE_BYTES:
+        raise HTTPException(status_code=413, detail=FILE_TOO_BIG)
+    try:
+        changes, when = to_put_in(_run_dir(body.draft), run_dir.name)
+        check_same(data, was["file_sha256"], was["text_sha256"])
+        wanted = [n for n in range(len(changes)) if n not in body.leave_out]
+        made = redrafted(data, [changes[n] for n in wanted], body.form, when)
+    except (WriterRefused, DocumentRefused) as refusal:
+        raise HTTPException(status_code=422, detail=str(refusal)) from None
+    held = [changes[wanted[n]] for n in made.put_in]
+    return made.data, {"put_in": [wanted[n] for n in made.put_in], "not_in": [[wanted[n], why] for n, why in made.not_in],
+                       "gaps": sum(len(c["gaps"]) for c in held), "facts": sum(len(c["facts"]) for c in held)}, was["format"]
+
+
+@asks.post("/view/runs/{run_id}/document")
+async def redrafted_document(run_id: str, body: RedraftRequest):
+    """The asker's own file with the new wording in it. No model call; nothing is written, kept or logged. What went in
+    is said in a header, by number and by code, with no word of the document."""
+    data, said, kind = await asyncio.to_thread(_redraft, _run_dir(run_id), body)
+    office = {"docx": "wordprocessingml.document", "pptx": "presentationml.presentation"}[kind]
+    return Response(data, media_type=f"application/vnd.openxmlformats-officedocument.{office}",
+                    headers={"X-Redraft": json.dumps(said), "Cache-Control": "no-store"})
+
+
 REPORT_HEADERS = {"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; "
                                              "script-src 'unsafe-inline'; frame-ancestors 'self'"}
 NO_REPORT = """<!doctype html>
@@ -489,6 +545,20 @@ def view_report(run_id: str):
         page = render(build_scorecard(run_dir), embedded=True)
     except (OSError, ValueError, KeyError, TypeError, IndexError) as error:  # InputMismatch is one
         log.warning("no report for %s: %s", run_id, type(error).__name__)
+        page = NO_REPORT
+    return HTMLResponse(page, headers=REPORT_HEADERS)
+
+
+@app.get("/view/runs/{run_id}/print")
+def view_print(run_id: str):
+    """The run on about two pages, for the browser's own print window. Rendered on request, written nowhere."""
+    run_dir = _run_dir(run_id)
+    if not (run_dir / "summary.json").is_file():
+        raise HTTPException(status_code=409, detail="the run has not finished")
+    try:
+        page = render_print(build_scorecard(run_dir))
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+        log.warning("no print page for %s: %s", run_id, type(error).__name__)
         page = NO_REPORT
     return HTMLResponse(page, headers=REPORT_HEADERS)
 

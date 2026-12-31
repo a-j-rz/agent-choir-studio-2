@@ -557,7 +557,7 @@ const els = {}, $ = id => els[id] ??= {id, value: '', innerHTML: '', textContent
 const window = {}, document = {activeElement: null, hidden: false, querySelector: q => $(q === '#length .cap' ? 'cap' : 'q1'), querySelectorAll: () => []};
 const setTimeout = f => { f(); }, clearInterval = () => {};
 let V = null, S = {cast: {}}, models = null, live = null, run = 'r', tab = 'comments', screen = 'home', ready = true;
-let doc = null, notes = null, drafting = null; const ticks = {}, toldOf = {}, gone = {}, calls = [];
+let doc = null, notes = null, drafting = null; const ticks = {}, toldOf = {}, gone = {}, calls = [], files = {}, leftOut = {}, given = {}, SC = {editor: () => '<svg class="scene"></svg>'};
 class AbortController { constructor() { this.signal = 's'; } abort() {} }
 class Blob { constructor(p) { this.p = p; } }
 class FileReader { readAsDataURL(b) { this.result = 'data:;base64,QUJD'; this.onload(); } }
@@ -570,7 +570,7 @@ const level = () => picked, setLevel = to => { picked = to; }, debate = () => 'c
 const REFUSED = {403: '403', 409: '409', 422: '422'};
 """
 WORDS = ("h", "nameIds", "hn", "count", "dots", "over", "RESEARCH_OFF", "VERDICT", "MISQUOTED", "redraw", "sendable", "sentence", "whereIs", "ticked", "commentPoint", "note", "wording",
-         "because", "leftover", "draftBar")
+         "because", "leftover", "draftBar", "newFile", "unfit", "toCheck", "headed", "NOT_IN", "atWork", "atPlaces", "list2")
 
 
 def ran(code: str, *names):
@@ -705,7 +705,7 @@ async def part_tab() -> None:
     check(view["run"].get("recommendations") == len(ids), "button: the view says how many", view["run"].get("recommendations"))
 
     # a draft that comes to nothing
-    draft = ("sentence", "ticked", "getNotes", "draft")
+    draft = ("sentence", "ticked", "getNotes", "heard", "draft")
     for what, setup, words in (("fails", "answers = [said(200, {})]; rung = ['run_started', 'run_failed'];", "The draft failed, so there is no new wording. The recommendations and your ticks are as they were."),
                                ("is cut off", "answers = [];", "The draft failed, so there is no new wording. The recommendations and your ticks are as they were."),
                                ("is stopped", "answers = [said(200, {})]; rung = ['run_started']; const p = eachRing; eachRing = async (...a) => { drafting.stopped = true; await p(...a); };", "Stopped, so there is no new wording. The recommendations and your ticks are as they were."),
