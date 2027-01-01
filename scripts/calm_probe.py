@@ -590,6 +590,20 @@ async def part_hands() -> None:
                 await fits(t, f"{where}, {p} pressed")
             await t.close()
 
+        # the list of what can't go in, where there is no button to shut it
+        for size, how in ((PHONE, "by touch on a phone"), (DESK, "by keyboard")):
+            t = await w.recs(size, patch="d => d.draft.changes.forEach(c => { c.checks.no_room = true; })")
+            tall = "return [Boolean(document.querySelector('#take details[open]')), document.querySelector('#choosing').getBoundingClientRect().height, document.querySelector('#take summary').getBoundingClientRect().height, Boolean(document.querySelector('#download'))]"
+            got = [await t.js(tall)]
+            for _ in range(2):
+                ok = await (t.tap if t.touch else t.press)("#take summary")
+                await asyncio.sleep(0.15)
+                got.append([ok, *await t.js(tall)])
+            redrawn = await t.js("document.querySelector('#take details').open = false; await new Promise(r => setTimeout(r, 50)); document.querySelector('[data-tick]').click(); return Boolean(document.querySelector('#take details[open]'))")
+            check(got[0][0] and not got[0][3] and got[0][2] >= 44 and got[1][:2] == [True, False] and got[1][2] < got[0][1] - 60 and got[2][:2] == [True, True] and got[2][2] == got[0][1] and redrawn is False,
+                  f"hands: the list under Download closes and opens again where nothing can go in, and stays as it was left, {how}", (got, redrawn))
+            await t.close()
+
         # by keyboard alone, the focus after each press
         t = await w.page(f"#{w.run}", DESK)
         trail = []

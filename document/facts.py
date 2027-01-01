@@ -6,7 +6,8 @@
 
 A number is compared by its value, so "forty" and "40" are one, as are "third" and "3". Its unit isn't compared.
 A name is a capitalised word that isn't only starting a sentence, compared with its capitals: the "Mill" of a
-person isn't the "mill" of a village. The words of a gap that ends in a question mark are not checked; those of one
+person isn't the "mill" of a village. Only the months and the days of the week are compared without them: a typed
+"october" is a source for "October". The words of a gap that ends in a question mark are not checked; those of one
 that doesn't are, since it may state a fact. A place in a text is in code points.
 It can flag what is fine, and can miss a name that only ever starts a sentence: it marks what to look at.
 """
@@ -43,6 +44,8 @@ PLAIN = set("""a an the i we you he she it they me us him her them my our your h
     without under after before between during through until while and but or nor so yet not no yes all any both each
     every few many more most other some such one there here then than also only is are was were be been being am do
     does did has have had will would shall should can could may might must let please mr mrs ms dr prof rev sr jr""".split())
+CALENDAR = set("""january february march april may june july august september october november december
+    monday tuesday wednesday thursday friday saturday sunday""".split())  # compared without their capitals
 STARTS = re.compile(r"(?:(?:^|\n|\|)\s*(?:[-–—•▪◦*]|\d+[.)])?|[.!?…][\"”’')\]]*\s)\s*[\"“‘'(\[]*$")
 SHORTENED = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|St|Prof|Rev|Sr|Jr)|(?:^|[\s.(])[^\W\d_])\.\s+$")
 
@@ -160,11 +163,12 @@ def names(text: str) -> list[tuple[int, int, str]]:
 def invented(text: str, sources: Iterable[str], old: str = "") -> list[dict[str, Any]]:
     held = "\n.\n".join(sources)  # a full stop between, so no number runs on from one source to the next
     values, known = {v for _, _, v in numbers(held)}, {_bare(m[0]) for m in WORD.finditer(held)}
+    dated = CALENDAR & {w.lower() for w in known}
     checked = _without_questions(text, old)
     out = [{"kind": "number", "start": a, "end": b, "text": text[a:b]} for a, b, v in numbers(checked)
            if v not in values]
     for a, b, w in names(checked):
-        if w in known or w.upper() in known:
+        if w in known or w.upper() in known or w.lower() in dated:
             continue
         if out and out[-1]["kind"] == "name" and text[out[-1]["end"]:a] == " ":  # a name of two words is one
             out[-1].update(end=b, text=text[out[-1]["start"]:b])

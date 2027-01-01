@@ -1,8 +1,9 @@
 """A finished run as a short PDF for paper, made by code (V2.1).
 
-    render_pdf(card, asking)   → the PDF's bytes, from choir.scorecard's card, and choir.writer_asks' asking for its to-do
-                                 list, or None. No model call, and nothing is written.
-    choose(card, asking)       → what it says: sections of blocks of lines, in order
+    render_pdf(card, asking, stance)   → the PDF's bytes, from choir.scorecard's card; choir.writer_asks' asking for its
+                                 to-do list, or None; and choir.view's stance of a debate, or None. No model call, and
+                                 nothing is written.
+    choose(card, asking, stance) → what it says: sections of blocks of lines, in order
     draw(sections, run_id)     → those lines on A4
 
 Choosing and drawing are apart. The first half chooses, and finds nothing: every line is a value the run report or the
@@ -42,11 +43,12 @@ STOPPED = {"all_no_material_change": "Nobody’s position had changed in a way t
            "hard_fail": "Two figures had failed, and it can’t go on with two."}
 MEASURES = ("evidence", "deliberation", "run")  # what is behind the report stays in the report
 LABELS = {
+    "stance": {"adversarial": "Adversarial debate", "collegiate": "Collegiate debate"},
     "ended": {"complete": "Run complete", "failed": "Run failed", "aborted": "Run aborted"},
     "asked": "Asked as:", "four": "Who answered:", "none": "Nobody was asked.", "answer": "The answer",
     "no_question": "(no question recorded)",
     "no_answer": "No Editor answer in this run.", "suggested": "Suggested question:",
-    "first": "Before you rely on this", "disagreed": "Where they disagreed", "changed": "Who changed position",
+    "first": "Before you rely on this", "disagreed": "Challenges and questions", "changed": "Who changed position",
     "stopped": "Why it stopped", "after": "It stopped after round", "measures": "The measures", "care": "How to read it:",
     "to_do": "For you to do", "to_do_why": "New words can’t do these.", "unsaid": "Nothing was said of what to do here. Read the recommendation.",
     "recommendations": "Recommendations", "nobody": "Nobody had a recommendation.",
@@ -87,7 +89,7 @@ def serious(found) -> list[dict]:
     return [c for c in found["top"]["cards"] if colours[c["key"]][0] == "evidence" or colours[c["key"]][1] == "red"]
 
 
-def head(card, found) -> list[Section]:
+def head(card, found, stance=None) -> list[Section]:
     f, ended = card["facts"], found["top"]["ended"]
     asked = f["original_question"]
     question = f["question"] or asked or LABELS["no_question"]
@@ -95,7 +97,8 @@ def head(card, found) -> list[Section]:
     lines = [line("title", question)]
     if asked and asked != question:
         lines.append(line("small", f'"{asked}"', label=LABELS["asked"]))
-    lines.append(line("small", f["started_at"].replace("T", " ")[:16] + " UTC", LABELS["ended"].get(f["status"], f["status"]), between=" · "))
+    lines.append(line("small", f["started_at"].replace("T", " ")[:16] + " UTC", LABELS["ended"].get(f["status"], f["status"]),
+                      LABELS["stance"].get(stance), between=" · "))
     lines.append(line("small", *four, between=" · ", label=LABELS["four"]) if four else line("small", LABELS["none"]))
     first = [line("text", ended["text"], ended["why"])] if ended else []
     first += [line("text", c["text"]) for c in serious(found)]
@@ -170,13 +173,18 @@ def point(run, said) -> list[Line]:
         lines.append(line("warn", said["place"], label=LABELS["no_place"]))
     if checks["quote"] in MISQUOTED:
         lines.append(line("warn", f'“{run.words(said["quote"])}”', MISQUOTED[checks["quote"]]))
+    sources: dict[tuple, int] = {}  # (as printed, whether it was opened, the verdict) → how many passages, in order
     for x in checks["passages"]:
         work, at = x["work"] or "", x["locator"] or ""
         source = (at if at.startswith(work) else f"{work}, {at}" if at else work) or x["passage_id"]
-        if not x["opened"]:
+        key = source, x["opened"], x["verdict"]
+        sources[key] = sources.get(key, 0) + 1
+    for (source, opened, verdict), n in sources.items():
+        source += f" ({n} passages)" if n > 1 else ""
+        if not opened:
             lines.append(line("warn", source, label=LABELS["unopened"]))
         else:
-            lines.append(line("small", source, *([f'{LABELS["editor"]} {VERDICT.get(x["verdict"], x["verdict"])}'] if x["verdict"] else []), between=" · "))
+            lines.append(line("small", source, *([f'{LABELS["editor"]} {VERDICT.get(verdict, verdict)}'] if verdict else []), between=" · "))
     return lines if checks["passages"] else [*lines, line("small", LABELS["nothing"])]
 
 
@@ -208,9 +216,9 @@ def recommendations(run) -> list[Section]:
     return [Section(LABELS["recommendations"], blocks), *([Section(LABELS["unread"], [unread])] if unread else [])]
 
 
-def choose(card, asking=None) -> list[Section]:
+def choose(card, asking=None, stance=None) -> list[Section]:
     run, found = _Run(card), findings(card)
-    return [*head(card, found), answer(card["facts"]), look(found), *debate(run, found), *to_do(run, asking),
+    return [*head(card, found, stance), answer(card["facts"]), look(found), *debate(run, found), *to_do(run, asking),
             *recommendations(run), measures(found), Section("", [[line("foot", card["facts"]["run_id"], label=LABELS["foot"])]])]
 
 
@@ -304,5 +312,5 @@ def draw(sections: list[Section], run_id: str) -> bytes:
     return _built(sections, run_id, total)[0]
 
 
-def render_pdf(card, asking=None) -> bytes:
-    return draw(choose(card, asking), card["facts"]["run_id"])
+def render_pdf(card, asking=None, stance=None) -> bytes:
+    return draw(choose(card, asking, stance), card["facts"]["run_id"])

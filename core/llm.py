@@ -27,9 +27,10 @@ event (source account_quota) and raises AccountQuotaExhausted, never retried. Bo
 BudgetExhausted, which every role-level catch-all lets through: a budget stop fails the run.
 
 Storage (P11-A, S1): each request carries `store` from config (CALLS.store_responses, false: the
-provider keeps nothing) and, when not stored, `include: ["reasoning.encrypted_content"]`, so the
+provider keeps no stored response, but by default its abuse-monitoring logs can hold the content for up
+to 30 days) and, when not stored, `include: ["reasoning.encrypted_content"]`, so the
 reasoning items that go back on the next trip (verbatim, with the rest of the model's output) carry
-what the provider no longer holds.
+what the provider has not stored.
 
 Tools (8b, D2): an unknown tool, or arguments that are not JSON or do not bind to the handler,
 raise ToolCallInvalid; a handler's own exception is raised as ToolError, except BudgetExhausted

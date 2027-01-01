@@ -28,7 +28,7 @@ PINS = {
     "document_detective.md": "cbc22b665c187ca4142a2eac14b5dc2d70fd71e5f342dac7c647d7baa80b9941",
     "document_picture.md": "683407c32214ba2ad311fdf5a1ca6822065efdf35b69e264e35a34708a050b7b",
     "document_ask.md": "0771e2e97d7a29a9b4115e58de304c4c6dd989f6c94bd5ef23681ddac2180247",
-    "document_writer.md": "d06a1b3c947494ef6766e601f6dcf93910f2d971c9902830f880095eafeb7ba2",
+    "document_writer.md": "1a1431d77068488b5c74ae5b50428e074ce6d8a57302a5bda690a02c23d2f4e2",
 }
 MAX_WORDS = 12_000
 DETAIL = "one_paragraph"  # a run with one gives a short answer, then its recommendations

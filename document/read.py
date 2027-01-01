@@ -332,6 +332,19 @@ def rows_text(rows: list[list[str]], cell: str = " | ", row: str = "\n") -> str:
 
 # ---------------------------------------------------------------- the ledger both walkers share
 
+def table_rows(text: str) -> list[list[str]]:
+    """rows_text read back, from a new text for a table: each row's cells as they stand, without the empty lines at the end."""
+    lines = text.split("\n")
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return [line.split("|") for line in lines]
+
+
+def other_shape(old: list[list[Any]], new: list[list[Any]]) -> bool:
+    """Whether a table's new rows and cells aren't the old ones': as many rows, and as many cells in each."""
+    return [len(r) for r in new] != [len(r) for r in old]
+
+
 class OpenPart:
     """A part while it is being filled. Tails (footnotes, endnotes, notes) are numbered apart and come last."""
 
@@ -1311,6 +1324,19 @@ def labelled(document: Document) -> dict[str, str]:
     """Each slide with no title, and the words it can be known by: for a person, and never in render."""
     text = {b.id: b.text for p in document.parts for b in p.blocks}
     return {slide: " ".join(" ".join(text[i] for i in pieces if i in text).split()) for slide, pieces in document.labels.items()}
+
+
+# The kinds of piece that nothing can be added after, by format: what document.redraft.insert refuses as `kind`.
+SHUT = {"pptx": ("table", "chart", "diagram"), "docx": ("chart", "diagram", "text_box", "footnote", "endnote")}
+
+
+def no_new_after(document: Document) -> list[str]:
+    """The places that can't have a new piece after them, in the document's order. On a slide also its title, whether or
+    not it has one, and the pieces that stand for one: a piece added there would land in the title's own box."""
+    slides = document.format == "pptx"
+    titles = {i for pieces in document.labels.values() for i in pieces}
+    return [i for p in document.parts for i, shut in
+            [(p.id, slides), *((b.id, b.kind in SHUT[document.format] or b.id in titles) for b in p.blocks)] if shut]
 
 
 # What stands before a picture's description, by whether the asker corrected it. No figure sees a picture.

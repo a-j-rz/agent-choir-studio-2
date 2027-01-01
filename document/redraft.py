@@ -33,8 +33,8 @@ from lxml import etree
 
 from document.colours import SlideColours, WordColours
 from document.read import (ALTERNATE, FALLBACK, FLDCHAR, NS, P, R, SDT, SP, TBL, TC, TITLES, TR, TXBX, Document,
-                           DocumentRefused, Slides, Word, at, flat, holder_type, is_picture, on, open_package, opened, pieces, q, qs,
-                           read_document, rows_text, unzip, whole)
+                           DocumentRefused, Slides, Word, at, flat, holder_type, is_picture, on, open_package, opened, other_shape, pieces, q, qs,
+                           read_document, rows_text, table_rows, unzip, whole)
 
 AUTHOR = "Agent Choir"
 FORMS = ("tracked", "clean")
@@ -767,19 +767,15 @@ def replace_table(writing: Writing, piece: Piece, change: dict[str, Any]) -> str
         raise NotSafe("unsafe")
     text = change["text"]
     marks = change["marks"]
-    new, start = [], 0
-    lines = text.split("\n")
-    while lines and not lines[-1].strip():
-        lines.pop()
-    for line in lines:
-        row, here = [], start
-        for said in line.split("|"):
+    new, here = [], 0
+    for cells_said in table_rows(text):
+        row = []
+        for said in cells_said:
             row.append(settled(said, [(max(a, here) - here, min(b, here + len(said)) - here) for a, b in marks
                                       if a < here + len(said) and b > here]))
-            here += len(said) + 1
+            here += len(said) + 1  # the bar after it, or the line's end
         new.append(row)
-        start += len(line) + 1
-    if [len(r) for r in new] != [len(r) for r in old]:
+    if other_shape(old, new):
         raise NotSafe("shape")
     todo = []
     for r, row in enumerate(new):
@@ -795,12 +791,17 @@ def replace_table(writing: Writing, piece: Piece, change: dict[str, Any]) -> str
     return rows_text([["".join(x for x, _ in chars) for chars in row] for row in new])
 
 
+def shut(writing: Writing, piece: Piece, titles: set[str], place: str) -> bool:
+    """Whether nothing can stand after it as a piece of its own. document.read.no_new_after says the same from the record
+    alone. titles: the pieces that stand for a slide's title."""
+    return (piece.node is None or place in titles or piece.node.tag not in (writing.units.paragraph, TBL)
+            or piece.kind in ("text_box", "footnote", "endnote"))
+
+
 def insert(writing: Writing, piece: Piece, neighbour, change: dict[str, Any]) -> str:
     text = settled(change["text"], change["marks"])
     if not text:
         raise NotSafe("empty")
-    if piece.node.tag not in (writing.units.paragraph, TBL) or piece.kind in ("text_box", "footnote", "endnote"):
-        raise NotSafe("kind")  # nothing can stand after it as a piece of its own
     if piece.kind == "table" and any(c == "|" for c, _ in text):
         raise NotSafe("shape")  # rows for the table, not a paragraph after it
     if at(piece.node, "w:pPr w:sectPr") is not None:
@@ -858,17 +859,19 @@ def _attempt(data: bytes, changes, form: str, when: str):
     own = placed(walker)
     writing = Writing(walker, form, when)
     new, added, refused = {}, {}, {}
+    titles = {i for pieces in walker.known_by.values() for i in pieces}
     # Asked of all before the first is touched: our own marks are not someone else's.
     theirs = {i for i in {c["place"] for _, c in changes} & own.keys() if writing.word and own[i].node is not None
               and holds_changes(own[i].node)}
     for n, c in changes:
         piece = own.get(c["place"])
         try:
-            if piece is None or not piece.text:
-                raise NotSafe("no_place")
+            after = c["kind"] == "insert_after"
+            if piece is None or not piece.text:  # the one piece with no text is a part without a heading
+                raise NotSafe("kind" if piece is not None and after and not writing.word else "no_place")
             if piece.text != c["old"]:
                 raise NotSafe("other_words")
-            if piece.node is None:
+            if piece.node is None or after and shut(writing, piece, titles, c["place"]):
                 raise NotSafe("kind")
             if c["place"] in theirs:
                 raise NotSafe("tracked")

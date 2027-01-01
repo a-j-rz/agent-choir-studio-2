@@ -396,7 +396,7 @@ def part_guard() -> None:
              "document_cast.md": "120a43f860d2f43fd8c69467ce5076dfc32886c3056cced3b763c14cf9a4cb97",
              "document_triage.md": "e3cd30efc0446b2171ba559dc7a62872124abbd09de6b972cb9e16b521d0c22f",
              "document_picture.md": "683407c32214ba2ad311fdf5a1ca6822065efdf35b69e264e35a34708a050b7b",
-             "document_writer.md": "d06a1b3c947494ef6766e601f6dcf93910f2d971c9902830f880095eafeb7ba2",
+             "document_writer.md": "1a1431d77068488b5c74ae5b50428e074ce6d8a57302a5bda690a02c23d2f4e2",
              "document_ask.md": "0771e2e97d7a29a9b4115e58de304c4c6dd989f6c94bd5ef23681ddac2180247"}
     check(PINS == brief, "guard: the nine pins are the briefs'")
 

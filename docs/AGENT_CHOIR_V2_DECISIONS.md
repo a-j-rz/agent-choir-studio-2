@@ -4579,8 +4579,28 @@ section has yet been tried live unless it says so.
   second gap in a piece, a gap in a headline, a headline that grew, a line no recommendation is about, and a fact said twice in the same words. *The page,* by the owner's rule: information appears as a feature is touched, not all at once. One main button on a screen; recommendations are the page and not a side panel;
   a failed check, and that text goes to OpenAI, always show. *The PDF* is made on the server by `reportlab` and downloads. That reverses S24, which rejected a library in favour of the browser's print window.
   *Live, on that deck:* the first asking was put aside whole, because Claude's prompt said both to give ids and never to; mended, and one slip no longer does that. The second, by the page's own routes ($0.0049): 6 questions, no gap, no grown headline, no number or name flagged, one fact said twice and marked.
-  *Known limits, left:* a new piece after a slide's headline goes into the headline's own box at its size, and by measurement may not fit; a fact repeated in other words, and a claim that goes beyond the facts in plain words, aren't caught; some questions still ask two things. *Not seen live:* a debate about a document.
-  With this V2.1 is closed.
+  *Known limits, left:* a new piece after a slide's headline goes into the headline's own box at its size, and by measurement may not fit; a fact repeated in other words, and a claim that goes beyond the facts in plain words, aren't caught; some questions still ask two things. *Not seen live:* a debate about a document (since seen: S27).
+- **S27 — The Writer is told where new words can't go, and the page says so before the press; the PDF names the debate's style.** **DECIDED 2027-01-01 (owner, on finding the fault; the details Claude's); built** (this commit). *Why:* the owner chose one recommendation about a table on a slide. The Writer added a piece after the
+  table, where nothing can go. The button went grey, no file came, and nothing said why. *Now* the Writer's message lists the pieces that no new piece can follow (`no_new_after`): on a slide, a table, a chart, a diagram, and the title or the words that stand for it. Code works that out from the saved record and not from the file, which
+  the server doesn't keep. Code also marks a table whose rows or cells no longer match (`other_shape`), by the same rule the file uses. Where nothing can go in there is no download button, and a press that gives no file says so in words. This mends S26's first limit, a new piece landing in a headline's box, except on a
+  slide whose headline code missed. The names of months and days are matched without their capitals, because a typed "october" had been marked as no source for "October". *The PDF:* "Where they disagreed" is now "Challenges and questions", since questions alone had stood under it; it says whether the debate was collegiate or adversarial; and
+  one source with one verdict is printed once. *Two comments in the code were wrong:* they said the provider keeps nothing. With `store: false` it stores no response, but by its own account its abuse logs can hold the content for up to 30 days.
+  *Live, two calls on the same invented slides, each made once:* in the first (`20270101T175805Z-0d51db2f`) the Writer put its sentence into the table, and the file refused it; that is why `other_shape` exists and the prompt has a line on tables. In the second (`20270101T191658Z-752c291e`) it changed nothing, and said what to add and where.
+  That costs the asker ready wording. One answer doesn't show that it will always do so.
+  *Two live debates about a document, both in the owner's own use, which S26 had as not yet seen:*
+
+  | | `20270101T165651Z-2c03c1e8` | `20270101T172127Z-704a1230` |
+  |---|---|---|
+  | Score, rounds, cost | 5 of 10, 2 rounds, $0.12 | 7 of 10, 3 rounds, $0.29 |
+  | Questions, challenges, changed position | 0, 0, 0 | 7, 0, 0 |
+  | Points with a passage named | 10 of 20 | 20 of 20 |
+  | The Editor's verdict on the passages | every one "partly" | every one "supports" |
+  | How alike the wording was, first round to last | 0.026 to 0.111 | 0.012 to 0.051 |
+
+  The second was set to adversarial, by the owner's account: the PDF of that day didn't say. Document, question, figures and style all differ, so nothing here says what caused the difference. Questions without challenges fits the study, where adversarial debates brought questions in every pair and challenges in 7 of 24. *A lead, not a finding:* the points shown are
+  the last round's, and in the first debate they were near copies; showing each figure's first-round points might keep the four voices apart.
+  *Known limits, left:* three of the seven questions were put in the last round to a figure with no turn left. A merged cell, and a new piece before a Word file's first heading or after a described picture, are still found only later. An invented May isn't marked. S26's other limits stand.
+  With this V2.1 is closed, and tagged `v2.1`.
 
 ---
 

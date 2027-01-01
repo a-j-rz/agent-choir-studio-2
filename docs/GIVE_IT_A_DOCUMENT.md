@@ -36,6 +36,8 @@ flowchart TD
 
 **New words.** The Writer drafts only for the recommendations that new words could answer. It's told to use only facts in the document or typed by you. Where one is missing, it's told to leave the piece as it is and say what it needs, or at most to leave one gap in square brackets. Code marks a piece with more than one gap, and a gap in a title. It also marks a headline that grew much longer, a line that no recommendation is about, and the same new words in two places. It shows these and repairs none. Then you get your own file back: Word with the changes tracked, or a clean copy. PowerPoint has no tracked changes, so a deck comes clean.
 
+**Where new words can't go.** Nothing can be added after a table, a chart or a slide's title, and a table has to keep its rows and cells. The Writer is told so. If it tries anyway, the page says so beside that change, and you can copy the words and place them yourself. If nothing you chose can go in, there's no download button, and the page says why.
+
 ## Following one comment back
 
 We invented a plan for a village library and asked where it was weakest. All four figures named the same place: the money for the second year. Here are two of them, from the record of that run.
@@ -67,7 +69,9 @@ Code also marks any number or name in the new wording that is in neither the doc
 - **When you ask for new wording:** the text again, with the recommendations you ticked and what you typed beside them. It goes once for the questions and once more for the draft, and your answers go with the second.
 - **To a web search:** nothing. The Researcher is switched off, because a search could carry your document with it.
 
-**What's kept:** the text and the descriptions, in the run's folder on your machine. The file itself is never kept, nor its name, nor any picture. So when you come back for a new copy, you're asked for the file again, and code checks that it's the same document.
+**What OpenAI keeps.** By [its own account](https://developers.openai.com/api/docs/guides/your-data), read on 1 January 2027, it doesn't train on what comes through the API unless you opt in. We ask it not to store the responses. But its logs for spotting abuse can hold the text for up to 30 days, or longer where the law or a safety concern requires it. So treat a document you hand over as one that OpenAI holds for about a month.
+
+**What your machine keeps:** the text and the descriptions, in the run's folder, until you delete it. The file itself is never kept, nor its name, nor any picture. So when you come back for a new copy, you're asked for the file again, and code checks that it's the same document.
 
 ## What it can't do
 
@@ -78,12 +82,12 @@ Code also marks any number or name in the new wording that is in neither the doc
 
 ## What isn't known
 
-- **No debate about a document has been seen live.** They've been run only with a stand-in for the model. Of the first four live runs about a document, none was a debate.
+- **Whether a debate helps.** Two debates about a document have been seen live, both on the owner's own. In neither did anyone challenge anyone or change position. In the first, the four ended up giving the same advice in nearly the same words. Ten of their twenty points had no passage behind them, and the Editor judged that every passage named supports its point only partly. In the second, set to be adversarial, they put seven questions to each other. All twenty points had a passage, and the Editor judged that every one supports its point. The document, the question, the figures and the style of debate all differed, so we can't say what made the difference.
 - **Whether it beats a plain chat hasn't been tested.** A good model, handed the same document, might say much the same.
 - **Whether the books shape the advice is only partly known.** In one test, figures asked for a document's faults in plain words said much the same whoever's books they held. In another, asked ordinary questions, they argued from whatever books they were handed. Neither test used this path.
 - **How often the Detective catches a misreading of a document** hasn't been measured.
-- **The questions have worked live once, on one invented deck.** The Writer asked six, and four were answered. It then drafted four changes and left every headline as it was. It still gave one fact on two slides, and code marked it.
-- **A new piece after a headline may not fit.** It goes into the headline's own box, in the headline's size. In that draft three of the four changes were new pieces of this kind, and at least one would run into the text below it. Nothing marks this, so look at each slide before you use the file.
-- **Code can miss a slide's headline.** Where a slide has no title box, code takes its largest words near the top. On one slide of that deck it took a slogan instead, so a headline that grew there wouldn't be marked. Nor would it in a run from before code looked for them.
+- **We've looked closely at the Writer's questions once, on one invented deck.** It asked six, and four were answered. It then drafted four changes and left every headline as it was. It still gave one fact on two slides, and code marked it.
+- **New words may not fit.** Nothing checks whether they run into what's below them, so look at each slide before you use the file.
+- **Code can miss a slide's headline.** Where a slide has no title box, code takes its largest words near the top. On one slide of that deck it took a slogan instead. A headline missed like that isn't marked if it grows, and new words can still land in its box, at its size. The same goes for a run from before code looked for them.
 - **Descriptions have been tried on four invented, clean pictures,** one of them twice. Every printed word and number was right, and one description miscounted a table's columns. Real screenshots and photographs are untested.
 - **The owner found one set of recommendations, on a document of his own, thought-provoking and apt.** That's one reader and one document.

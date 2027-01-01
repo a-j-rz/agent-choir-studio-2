@@ -252,6 +252,11 @@ def _unbound_round(topology) -> int | None:
     return None if topology in ("hub_and_spoke", "solo", "openings") else 1
 
 
+def stance_of(events) -> str | None:
+    """P11-A_02: the stance a ring turn was composed under; None where none says one."""
+    return (_last(events, "turn_view") or {}).get("stance")
+
+
 def _selected(events) -> list[str]:
     """Who sits, in seat order of round 1 (host.records.seated); without a Host, the figures in the order bound."""
     if seats := seated(_last(events, "host_decision_record")):
@@ -276,8 +281,8 @@ def _run(events) -> dict[str, Any]:
         "arm": (_last(events, "dossier_arm") or {}).get("arm"), "elapsed_s": elapsed,
         "cost_usd": round(sum(e["payload"].get("est_cost_usd") or 0 for e in events
                               if e["type"] == "round_trip"), 8)}
-    stance = (_last(events, "turn_view") or {}).get("stance")
-    if stance:  # P11-A_02: the stance a ring turn was composed under; absent where none says one
+    stance = stance_of(events)
+    if stance:  # absent where none says one
         out["stance"] = stance
     own = _own_topology(events)
     if own:  # P12-A_01b: a solo or openings run; absent from every other

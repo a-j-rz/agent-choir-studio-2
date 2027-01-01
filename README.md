@@ -124,7 +124,7 @@ uvicorn app:app
 
 | | |
 |---|---|
-| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, the page you ask from, a fixed set of twelve questions, a study over a hundred, and [the handoff](docs/HANDOFF.md). Version two is closed, tagged `v2.0`. Version 2.1 adds [a document of your own](docs/GIVE_IT_A_DOCUMENT.md): comments on it, and new wording in your own file. No debate about a document has been seen live yet |
+| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, the page you ask from, a fixed set of twelve questions, a study over a hundred, and [the handoff](docs/HANDOFF.md). Version two is closed, tagged `v2.0`. Version 2.1 adds [a document of your own](docs/GIVE_IT_A_DOCUMENT.md): comments on it, and new wording in your own file. Two debates about a document have been seen live, and in neither did a figure change its mind |
 | **Next** | The cloud: the same thing, where the owner's laptop doesn't have to be |
 
 How each phase went, and what it taught, is in the [history](docs/HISTORY.md).

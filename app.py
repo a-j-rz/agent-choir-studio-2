@@ -27,7 +27,7 @@ from choir.editor import DEFAULT_DETAIL, DetailLevel
 from choir.figure_turn import DEFAULT_STANCE, Stance
 from choir.record import document_record
 from choir.scorecard import build_scorecard
-from choir.view import load_names, load_view, sort_years
+from choir.view import load_names, load_view, sort_years, stance_of
 from choir.writer import WriterRefused, configured, latest_draft, load_source, to_put_in, writer_run
 from choir.writer_asks import asking_run, latest_asking, load_asking, to_write
 from core import pause
@@ -717,7 +717,7 @@ def view_pdf(run_id: str):
     if not (run_dir / "summary.json").is_file():
         raise HTTPException(status_code=409, detail="The run has not finished, so there is no PDF yet.")
     try:
-        data = render_pdf(build_scorecard(run_dir), latest_asking(TRACES_DIR, run_id))
+        data = render_pdf(build_scorecard(run_dir), latest_asking(TRACES_DIR, run_id), stance_of(load_events(run_dir)))
     except Exception as error:  # noqa: BLE001 — whatever it is, the page says so in a sentence, and the log has its kind alone
         log.warning("no PDF for %s: %s", run_id, type(error).__name__)
         raise HTTPException(status_code=500, detail="The PDF could not be made for this run.") from None

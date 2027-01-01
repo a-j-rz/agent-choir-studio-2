@@ -13,7 +13,7 @@ What it is sent: prompts/document_writer.md, then one JSON message: the document
 note that new words would answer, with its points and what the author typed; then each question with its answer, or null
 where there was none. A point goes without its figure's name; where a point's own words
 name someone of the cast, "another reader" stands there instead (or "this reader", for who says it), unless the
-document has that name too.
+document has that name too. Last come the places that no new piece can be added after (document.read.no_new_after).
 
 The answer is read as it is written (core.llm's on_text) only to say how far it is: writer_progress, once when the
 first change begins and once as each is whole, with its place and none of its words. The final response is the result.
@@ -30,6 +30,8 @@ Code checks the answer, records what it finds and repairs nothing:
                     and by more than 15 characters
     unmentioned     a replaced piece that none of its ticked notes' points is about, by where each quote was found or else
                     the place named; a point about a whole part is about every piece in it
+    no_room         a new piece after a place that can't have one after it: it can't go into the file by itself
+    other_shape     new words for a table whose rows or cells aren't the old ones': it can't go in by itself either
     also            the other changes that share a run of five words with this one, which neither old piece has
     lost            ticked notes that are in neither `changes` nor `not_changed`
     not_ticked      ids in either that were not ticked
@@ -113,6 +115,23 @@ class Source(NamedTuple):
     notes: dict[str, dict[str, Any]]  # by id, in order: choir.record.document_record's
     cast: dict[str, str]  # figure → name
     labels: dict[str, list[str]] = {}  # a slide with no title → the pieces that stand for one
+    no_new_after: list[str] = []  # the places that can't have a new piece after them
+    tables: list[str] = []
+
+
+def _fixed(events: list[dict[str, Any]]) -> tuple[list[str], list[str]]:
+    """(the places that can't have a new piece after them, the tables) of the run's document, from its record alone."""
+    from document.read import Document, no_new_after
+    record = Document.model_validate(next(e["payload"] for e in events if e["type"] == "document_read"))
+    return no_new_after(record), [b.id for p in record.parts for b in p.blocks if b.kind == "table"]
+
+
+def _cannot(place: str, kind: str, text: str, old: str, shut: list[str], tables: list[str]) -> dict[str, bool]:
+    """What the record alone shows can't go into the file by itself."""
+    from document.read import other_shape, table_rows
+    return {"no_room": kind == "insert_after" and place in shut,
+            "other_shape": kind == "replace" and place in tables
+            and other_shape([line.split("|") for line in old.split("\n")], table_rows(text))}
 
 
 def load_source(run_dir: Path) -> Source:
@@ -127,7 +146,7 @@ def load_source(run_dir: Path) -> Source:
     labels = next(e["payload"] for e in events if e["type"] == "document_read").get("labels") or {}
     return Source(run_dir.name, document.text,
                   {n["id"]: n for n in document_record(run_dir, events)["notes"]},
-                  {f: known.get(f, f) for f in seated(record)}, labels)
+                  {f: known.get(f, f) for f in seated(record)}, labels, *_fixed(events))
 
 
 # ---------------------------------------------------------------- what it is sent
@@ -153,8 +172,8 @@ def message(source: Source, asked: dict[str, str | None], answers: list[dict[str
                 "point": _unnamed(p["point"], p["figure_id"], source)}
     comments = [{"id": i, "points": [point(p) for p in source.notes[i]["points"]], "author_adds": asked[i]}
                 for i in source.notes if i in asked]
-    return json.dumps({"document": source.text, "comments": comments, **({} if answers is None else {"answers": answers})},
-                      indent=2, ensure_ascii=False)
+    drafting = {} if answers is None else {"answers": answers, "no_new_after": source.no_new_after}
+    return json.dumps({"document": source.text, "comments": comments, **drafting}, indent=2, ensure_ascii=False)
 
 
 # ---------------------------------------------------------------- the answer, as it is written
@@ -292,6 +311,7 @@ def check(output: WriterOutput, source: Source, asked: dict[str, str | None],
                         "outside": c.place not in about, "facts": invented(c.text, held, old),
                         "gaps": left, "many_gaps": len(left) > 1, "gap_in_title": bool(left) and titled,
                         "grew": titled and _grew(c.text, old), "also": also,
+                        **_cannot(c.place, c.kind, c.text, old, source.no_new_after, source.tables),
                         "unmentioned": c.kind == "replace" and c.place in own and c.place not in mentioned})
     answered = list(dict.fromkeys([*(i for c in output.changes for i in c.comments),
                                    *(n.comment for n in output.not_changed)]))
@@ -300,7 +320,7 @@ def check(output: WriterOutput, source: Source, asked: dict[str, str | None],
     return {"changes": changes, "lost": lost, "not_ticked": not_ticked, "counts": {
         "changes": len(changes), "gaps": sum(len(c["gaps"]) for c in changes), "not_changed": len(output.not_changed),
         "numbers_flagged": flagged.count("number"), "names_flagged": flagged.count("name"),
-        **{k: sum(c[k] for c in changes) for k in ("twice", "outside", "many_gaps", "gap_in_title", "grew", "unmentioned")},
+        **{k: sum(c[k] for c in changes) for k in ("twice", "outside", "many_gaps", "gap_in_title", "grew", "unmentioned", "no_room", "other_shape")},
         "said_again": sum(bool(c["also"]) for c in changes),
         "no_such_place": sum(not c["place_exists"] for c in changes), "lost": len(lost), "not_ticked": len(not_ticked)}}
 
@@ -342,7 +362,7 @@ def _drawn(change: dict[str, Any], found: dict[str, Any], own: dict[str, str], a
     for f in found["facts"]:  # one inside a gap has both marks
         marks[f["start"]:f["end"]] = [f'gap {f["kind"]}' if m else f["kind"] for m in marks[f["start"]:f["end"]]]
     return {**change, "checks": {**{k: found[k] for k in ("place_exists", "twice", "outside")},
-                                 **{k: found.get(k, False) for k in ("many_gaps", "gap_in_title", "grew", "unmentioned")},
+                                 **{k: found.get(k, False) for k in ("many_gaps", "gap_in_title", "grew", "unmentioned", "no_room", "other_shape")},
                                  "also": found.get("also", [])},  # not in an older draft
             "under": next((i for i in asked if i in change["comments"]), None),
             "old": None if old is None else [{"text": t, "cut": m} for t, m in _runs(old, cut)],
@@ -351,12 +371,17 @@ def _drawn(change: dict[str, Any], found: dict[str, Any], own: dict[str, str], a
             "gaps": len(found["gaps"]), "facts": len(found["facts"])}
 
 
-def load_draft(run_dir: Path) -> dict[str, Any]:
-    """From the Writer's own trace alone. A change stands under the first ticked note it answers."""
+def load_draft(run_dir: Path, source_dir: Path) -> dict[str, Any]:
+    """From the Writer's own trace. A change stands under the first ticked note it answers. Where the draft is from before
+    `no_room` or `other_shape`, it is worked out here from the source run's record; neither trace is written to."""
     from document.read import places
     by = {e["type"]: e["payload"] for e in load_events(run_dir)}
     sent, out, found = json.loads(by["writer_input"]["message"]), by["writer_output"], by["writer_checks"]
     own, asked = places(sent["document"]), [c["id"] for c in sent["comments"]]
+    if any(not {"no_room", "other_shape"} <= f.keys() for f in found["changes"]):
+        fixed = _fixed(load_events(source_dir))
+        found = {**found, "changes": [{**_cannot(c["place"], c["kind"], c["text"], own.get(c["place"], ""), *fixed), **f}
+                                      for c, f in zip(out["changes"], found["changes"])]}
     return {"run_id": run_dir.name, "ticked": asked, "not_changed": out["not_changed"],
             "changes": [_drawn(c, f, own, asked) for c, f in zip(out["changes"], found["changes"])],
             "lost": found["lost"], "not_ticked": found["not_ticked"], "counts": found["counts"]}
@@ -414,4 +439,4 @@ def made_for(root: Path, source_id: str) -> list[tuple[str, str]]:
 
 def latest_draft(root: Path, source_id: str) -> dict[str, Any] | None:
     drafts = [(began, folder) for began, _, folder in _ends(root, source_id) if folder is not None]
-    return load_draft(max(drafts)[1]) if drafts else None
+    return load_draft(max(drafts)[1], root / source_id) if drafts else None

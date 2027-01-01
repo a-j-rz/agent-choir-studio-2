@@ -11,6 +11,11 @@ paper (V2.1). On scripts.document_probe's files, scripts.document_run_probe's fa
     ticks          a place is told only when its change is whole; a stream that breaks, Stop and a failed call
     page           the tab while the Writer works and after it, and the download line, by the page's own code
     pdf            the run on paper, read back: every line chosen, in order; a serious finding first
+    room           what can't have a new piece after it: one list, the same as what the file refuses; the Writer is told, the
+                   draft is marked, an old one too, and the page says so before the press
+    tables         new words for a table that change its rows or cells: marked from the record by the file's own rule, said
+                   before the press, an old draft too
+    folds          the debate's style, and one source behind a point printed once
     paper          markup prints as typed; what the font lacks; headings and short recommendations; the button
 """
 
@@ -604,9 +609,9 @@ async def part_page() -> None:
     has = page(mine + "return PANE.comments();", data)
     check(has.index("With changes tracked") < has.index(">Clean<") and "1 gap to fill, 1 fact to check. They are highlighted." in has, "page: Word: tracked first, then clean, and what to look at", has[has.index('id="take"'):][:900])
     deck = page(mine + "return PANE.comments();", {**data, "format": "pptx"})
-    check("With changes tracked" not in deck and "PowerPoint has no tracked changes, so there is only a clean copy." in deck, "page: PowerPoint: a clean copy only, and says so")
+    check("With changes tracked" not in deck and ">Clean<" not in deck and "tracked changes" not in deck and deck.count("data-take=") == 1 and ">Download the new slides</button>" in deck, "page: PowerPoint: one button, which says what it gives")
     out = page(mine + "leftOut[D] = {0: true}; const x = PANE.comments(); return x;", data)
-    check(has.count("Leave this one out") == 1 and " checked" not in has[has.index("data-leave"):][:30] and 'data-leave="0" checked' in out and "There is no new wording to put in." in out, "page: each change can be left out, and by default none is")
+    check(has.count("Leave this one out") == 1 and " checked" not in has[has.index("data-leave"):][:30] and 'data-leave="0" checked' in out and "because you left every change out" in out, "page: each change can be left out, and by default none is")
     reply = "const good = said(200, {}); good.headers = {get: () => JSON.stringify(WHAT)}; good.blob = async () => 'B';"
     went = page(mine + reply.replace("WHAT", "{put_in: [0], not_in: [], gaps: 1, facts: 1}") + "answers = [good]; await takeAway('tracked'); return {saves, calls, html: PANE.comments()};", data)
     check(went["saves"] == ["vexillum-private-draft - redraft.docx"] and wp.FILE_NAME not in json.dumps(went["calls"]) and json.loads(went["calls"][0][1]["body"]) == {"document": "QUJD", "draft": D, "form": "tracked", "leave_out": []},
@@ -674,7 +679,9 @@ async def part_pdf() -> None:
     import app as server_module
     import scripts.run_pdf as maker
     from choir.findings import _Run, findings
+    from choir.detective import load_events
     from choir.scorecard import build_scorecard
+    from choir.view import stance_of
     from scripts.offline_traces import root
     from scripts.run_report import render
     evil = "<img src=x onerror=alert(1)>"
@@ -721,7 +728,7 @@ async def part_pdf() -> None:
     fixed |= {f'{maker.LABELS["editor"]} {x}' for x in maker.VERDICT.values()}
     for name, data in files.items():
         card, run_id = cards[name], cards[name]["facts"]["run_id"]
-        chosen = maker.choose(card)
+        chosen = maker.choose(card, None, stance_of(load_events(root() / run_id)))
         seen = wp.shown(render(card)) + (" " + tab if name == "a document" else "")
         own = [re.sub(r"\s+", " ", part).strip() for x in lines_in(chosen) for part in ([x] if isinstance(x, str) else [x.label, *x.parts]) if part and part not in fixed]
         lost = [x for x in own if x not in seen]
@@ -754,8 +761,8 @@ async def part_pdf() -> None:
     check(all(x in text for x in (f"Looks at nowhere {evil}.", "That place doesn’t exist:", "These words aren’t in the document.", "They never opened this passage:", "Nothing in their books for this.")), "pdf: with what is wrong with it")
     text = paper(files["a run that failed"])
     check(0 < text.find(maker.LABELS["first"]) < text.find(maker.LABELS["answer"]) and "Run failed" in text, "pdf: a run that failed says so before the answer", text[:400])
-    parts_ = ("Where they disagreed", "Who changed position", "Why it stopped")
-    check(all(x in paper(files["a ring"]) for x in parts_) and not any(x in paper(files["a question"]) for x in parts_), "pdf: a debate has where they disagreed, who changed position and why it stopped, and no other run does")
+    parts_ = ("Challenges and questions", "Who changed position", "Why it stopped")
+    check(all(x in paper(files["a ring"]) for x in parts_) and not any(x in paper(files["a question"]) for x in parts_), "pdf: a debate has its challenges and questions, who changed position and why it stopped, and no other run does")
     said = re.search(r"Why it stopped(.{0,160})", re.sub(r"\s+", " ", paper(files["a ring"])))[1]
     check(re.match(r" It stopped after round \d\. [A-Z][^.]+\.", said) and not re.search(r"round \d [A-Z]", said), "pdf: why it stopped reads as two sentences", said)
 
@@ -772,6 +779,307 @@ async def part_pdf() -> None:
     check(held_ == {"/Title": f"Agent Choir run {folder.name}", "/Creator": "Agent Choir", "/Producer": "ReportLab PDF Library - (opensource)", "/Trapped": "/False",
                     "/CreationDate": "D:20000101000000+00'00'", "/ModDate": "D:20000101000000+00'00'"} and read.xmp_metadata is None and not read.outline,
           "pdf: its properties name the run, no author, and nothing of the question or the document", held_)
+
+
+async def part_folds() -> None:
+    import scripts.run_pdf as maker
+    from choir.detective import load_events
+    from choir.findings import _Run
+    from choir.scorecard import build_scorecard
+    from choir.view import stance_of
+    styles = ("Adversarial debate", "Collegiate debate")
+    for name, scores, more, want in (("collegiate", drp.RING, {"stance": "collegiate"}, styles[1]), ("adversarial", drp.RING, {"stance": "adversarial"}, styles[0]),
+                                     ("no debate", drp.HUB, {"stance": "adversarial"}, None)):
+        model = drp.Model(scores, triage=drp.probe.TRIAGE)
+        with drp.faked(model):
+            _, folder, _ = await drp.run(model, **more)
+        card, events = build_scorecard(folder), load_events(folder)
+        text = paper(maker.render_pdf(card, None, stance_of(events)))
+        check([x for x in styles if x in text] == ([want] if want else []), f"folds: {name}: {f'the line under the question says “{want}”' if want else 'no style is said'}", text[:300])
+        if want:
+            lines = maker.choose(card, None, stance_of(events))[0].blocks[0]
+            check(lines[1].parts[-1] == want and lines[1].parts[1] == "Run complete", f"folds: {name}: beside the date", lines[1])
+            silent = [{**e, "payload": {k: v for k, v in e["payload"].items() if k != "stance"}} for e in events]
+            text = paper(maker.render_pdf(card, None, stance_of(silent)))
+            check(stance_of(silent) is None and not any(x in text for x in styles), f"folds: {name}: a trace that doesn't say has no such words", text[:300])
+
+    held = drp.held()
+    model = drp.Model(drp.HUB, drp.good_points(held.given.text), drp.alone)
+    with drp.faked(model):
+        _, folder, _ = await drp.run(model, document=held)
+    bare = json.loads(json.dumps(build_scorecard(folder)))
+
+    def printed(*passages):
+        card = json.loads(json.dumps(bare))
+        said = _Run(card).document["notes"][0]["points"][0]
+        said["checks"]["passages"] = [{"passage_id": f"p{n}", "work": "The Lantern Book", "locator": at, "opened": opened, "verdict": verdict} for n, (at, opened, verdict) in enumerate(passages)]
+        lines = [x.text for x in maker.point(_Run(card), said) if "Lantern" in x.text]
+        whole = close(paper(maker.render_pdf(card)))
+        check(all(close(x) in whole for x in lines), "folds: and that is what is on paper", lines)
+        return lines
+    yes, part = "The Lantern Book, ch. 2 · The Editor: this supports it", "The Lantern Book, ch. 2 · The Editor: this only partly supports it"
+    unopened = "They never opened this passage: The Lantern Book, ch. 2"
+    got = printed(("ch. 2", True, "supports"), ("ch. 3", True, "supports"), ("ch. 2", True, "supports"))
+    check(got == [yes.replace("ch. 2", "ch. 2 (2 passages)"), yes.replace("ch. 2", "ch. 3")], "folds: two passages with one printed source and one verdict are one line, with how many", got)
+    got = printed(("ch. 2", True, "supports"), ("ch. 2", True, "partly"))
+    check(got == [yes, part], "folds: with two verdicts they stay apart", got)
+    got = printed(("ch. 2", True, None), ("ch. 2", False, None), ("ch. 2", True, None))
+    check(got == ["The Lantern Book, ch. 2 (2 passages)", unopened], "folds: an unopened one is never folded into an opened one", got)
+    got = printed(("ch. 2", True, "supports"), ("ch. 2", False, "supports"))
+    check(got == [yes, unopened], "folds: not even where the verdict is the same", got)
+
+
+# ---------------------------------------------------------------- where there is no room for a new piece
+
+def with_table() -> bytes:
+    """Invented slides: a title, a line and a table on the first; the second has large words and no title."""
+    from pptx.util import Inches, Pt
+
+    def table(s):
+        t = s.shapes.add_table(3, 2, Inches(1), Inches(3), Inches(6), Inches(1)).table
+        for r, row in enumerate((("Lamp", "Nights lit"), ("Harbour", "300"), ("Mill", "120"))):
+            for c, words in enumerate(row):
+                t.cell(r, c).text = words
+
+    def large(s):
+        for top, words, size in ((0.5, "Who tends the lamps", 40), (4, "Two keepers share the round, and nobody is named for the winter.", 14)):
+            r = s.shapes.add_textbox(Inches(1), Inches(top), Inches(6), Inches(1)).text_frame.paragraphs[0].add_run()
+            r.text, r.font.size = words, Pt(size)
+    return dp.deck(("The lamps we keep", [dp.sp(dp.ap("We keep two lamps along the shore.")), table], "", False), ("", [large], "", False))
+
+
+def room_lists() -> None:
+    from document.read import Document, no_new_after
+    from scripts.ask_first_probe import sized
+    files = [*test_files("word"), *test_files("slides"), ("slides with a table", with_table()), ("a headline over two lines", sized((0.5, [("Technology that", 40), ("moves you", 40)]), (4, [("Ordinary words that go on.", 14)])))]
+    wrong, tried, told = [], 0, Counter()
+    for label, data in files:
+        record = read_document(data)
+        said = no_new_after(Document.model_validate(json.loads(record.model_dump_json())))  # from the record alone, as a trace holds it
+        every = [(p.id, p.heading) for p in record.parts] + [(b.id, b.text) for p in record.parts for b in p.blocks]
+        order = [i for p in record.parts for i in (p.id, *(b.id for b in p.blocks))]
+        for form in ("tracked", "clean") if record.format == "docx" else ("clean",):
+            got = redrafted(data, [{"place": i, "kind": "insert_after", "text": "A kestrel's own piece.", "old": old, "marks": []} for i, old in every], form, WHEN)
+            refused = {every[n][0] for n, why in got.not_in if why == "kind"}
+            tried += len(every)
+            told[record.format] += len(refused)
+            if refused != set(said) or said != [i for i in order if i in refused]:
+                wrong.append((label, form, sorted(refused ^ set(said))))
+    check(not wrong and min(told.values()) > 5, f"room: of {tried} new pieces in {len(files)} files, those refused as `kind` are the function's list, in order", wrong[:4] or told)
+    data = dp.board()
+    record = read_document(data)
+    said = no_new_after(record)
+    slide = next(p for p in record.parts if p.heading == "Oil and watches")
+    table, plain = next(b for b in slide.blocks if b.kind == "table"), next(b for p in record.parts for b in p.blocks if b.text == "Why we ask")
+    print(f"      by name: table {table.id} {table.id in said}; title {slide.id} {slide.id in said}; paragraph {plain.id} {plain.id in said}")
+    check((table.id in said, slide.id in said, plain.id in said) == (True, True, False), "room: a slide's table and its title are in it, and an ordinary paragraph isn't", (table.id, slide.id, plain.id, said))
+    deck = read_document(with_table())
+    check(no_new_after(deck) == ["S1", "S1.2", "S2", "S2.1"], "room: so are the large words that stand for a title, and the slide they are on", no_new_after(deck))
+    check(not any(i in no_new_after(read_document(drp.village())) for i in ("D1", "D2")), "room: in Word a heading isn't")
+
+
+NO_ROOM = "New text can’t be added here by itself: this is a table, a chart, a diagram or a title."
+NO_FILE = "There’s no new file to download, because nothing chosen can go in by itself."
+
+
+async def part_room() -> None:
+    from choir.writer import Source, WriterOutput, check as judged, load_source, message
+    from scripts.offline_traces import root
+    room_lists()
+    source = Source("r", "# S1 A title\n[S1.1] Words\n[S1.2] A | B\n", {"C1": {"where": [], "points": []}}, {}, {}, ["S1", "S1.2"])
+    told = json.loads(message(source, {"C1": None}, []))
+    check(list(told) == ["document", "comments", "answers", "no_new_after"] and told["no_new_after"] == ["S1", "S1.2"], "room: the Writer is told where, after the answers", told)
+    check(json.loads(message(source._replace(no_new_after=[]), {"C1": None}, []))["no_new_after"] == [], "room: and is told of none where there is none")
+    check(list(json.loads(message(source, {"C1": None}))) == ["document", "comments"], "room: the call that asks is sent what it was")
+
+    def marked(place, kind):
+        out = WriterOutput.model_validate({"changes": [{"place": place, "kind": kind, "text": "Words.", "comments": ["C1"], "why": "x"}], "not_changed": []})
+        got = judged(out, source, {"C1": None})
+        return got["changes"][0]["no_room"], got["counts"]["no_room"]
+    got = [marked(*x) for x in (("S1.2", "insert_after"), ("S1", "insert_after"), ("S1.1", "insert_after"), ("S1.2", "replace"), ("S9", "insert_after"))]
+    check(got == [(True, 1), (True, 1), (False, 0), (False, 0), (False, 0)], "room: a new piece there is marked and counted; new words for the table, and a new piece elsewhere, aren't", got)
+
+    # through the app
+    data, new, good = with_table(), "The harbour lamp is lit for the boats.", "We keep two lamps along the shore, all year."
+    both = [{"place": "S1.2", "kind": "insert_after", "text": new, "why": "The table doesn't say."}, {"place": "S1.1", "kind": "replace", "text": good, "why": "It says when."}]
+    model = wp.Model(drp.HUB, lambda fid, round, opened: [drp.point("S1.2", None, "The table doesn't say why.")], drp.alone)
+    async with wp.serving(model) as (server, http):
+        run_id = await wp.source_run(server, http, model, data)
+        url = f"/view/runs/{run_id}"
+        ids = [n["id"] for n in (await http.get(f"{url}/comments")).json()["notes"]]
+
+        async def drafted(changes):
+            model.writer = lambda sent: {"changes": [{**c, "comments": [x["id"] for x in sent["comments"]]} for c in changes], "not_changed": []}
+            _, rings, _ = await wp.drafted(http, run_id, [{"id": i} for i in ids])
+            return rings[0]["run_id"], (await http.get(f"{url}/comments")).json()
+
+        async def taken(draft, leave_out=()):
+            reply = await http.post(f"{url}/document", json={"document": wp.b64(data), "draft": draft, "form": "clean", "leave_out": list(leave_out)})
+            return json.loads(reply.headers["x-redraft"]), reply.content
+        two_id, two = await drafted(both)
+        file = await taken(two_id)
+        one_id, one = await drafted(both[:1])
+        none = await taken(one_id)
+        sent = json.loads(next(r for r in reversed(model.sent) if drp.seat(r) == "writer_output")["input"][0]["content"])
+        none_id, empty = await drafted([])
+        was = {r: wp.hashes(r) for r in (run_id, one_id)}
+        # the same draft as the code before this wrote it
+        old = root() / (one_id[:8] + "T235959Z-" + one_id[-8:])
+        old.mkdir()
+        lines = wp.events_of(one_id)
+        for e in lines:
+            if e["type"] == "writer_input":
+                e["payload"]["message"] = json.dumps({k: v for k, v in json.loads(e["payload"]["message"]).items() if k != "no_new_after"})
+            if e["type"] == "writer_checks":
+                del e["payload"]["changes"][0]["no_room"], e["payload"]["counts"]["no_room"]
+        (old / "events.jsonl").write_text("\n".join(map(json.dumps, lines)) + "\n")
+        (old / "summary.json").write_text(json.dumps({**json.loads((root() / one_id / "summary.json").read_text()), "started_at": "2999-01-01T00:00:00.000Z"}))
+        was[old.name] = wp.hashes(old.name)
+        before = (await http.get(f"{url}/comments")).json()
+        after = {r: wp.hashes(r) for r in was}
+    check(sent["no_new_after"] == ["S1", "S1.2", "S2", "S2.1"] == load_source(root() / run_id).no_new_after, "room: in a run the list comes from the source's own record", sent["no_new_after"])
+    check(one["draft"]["changes"][0]["checks"]["no_room"] is True and [c["checks"]["no_room"] for c in two["draft"]["changes"]] == [True, False], "room: the page is given it")
+    check(none[0]["put_in"] == [] and none[0]["not_in"] == [[0, "kind"]] and none[1] == data, "room: and the server, asked all the same, refuses it for that", none[0])
+    record, now = read_document(data), read_document(file[1])
+    check(file[0]["put_in"] == [1] and file[0]["not_in"] == [[0, "kind"]] and not in_place(record, now, [{**both[1], "of": "paragraph", "old": "We keep two lamps along the shore."}]), "room: with a good one beside it the file holds the good one alone", file[0])
+    check(before["draft"]["run_id"] == old.name and before["draft"]["changes"][0]["checks"]["no_room"] is True and after == was, "room: a draft from before has the same mark, and no trace is written to", before["draft"]["changes"][0]["checks"])
+
+    # on the page, before any press
+    mine = "files.r = {name: 'lamps.pptx', bytes: 'BYTES'}; "
+    for name, d in (("a new piece after a table", one), ("the same in a draft from before", before)):
+        html = page(mine + "return PANE.comments();", d)
+        top, _, take = html.partition('id="take"')
+        check("For you to put in yourself." in top and NO_ROOM in top and NO_ROOM in take and "These you’ll need to put in yourself." in take, f"room, page: {name}: said beside the change, and in the list", wp.shown(take)[:400])
+        check(f"{NO_FILE} Copy it from below, or choose more recommendations and press Redraft." in take and not re.search(r'data-take|id="download"|id="pickagain"|Clean', html) and "1 for you to put in yourself." in take,
+              f"room, page: {name}: a sentence, and no button to download", wp.shown(take)[:400])
+    told = page(mine + "const sent = []; globalThis.navigator = {clipboard: {writeText: async t => sent.push(t)}}; await copy({id: '', dataset: {copy: '0'}, textContent: 'Copy'}); return {sent, button: PANE.comments().split('id=\"take\"')[1].includes('data-copy=\"0\"')};", one, ("copy", "toDoText"))
+    check(told == {"sent": [new], "button": True}, "room, page: Copy gives its words", told)
+    html = page("getting = true; " + mine + "return PANE.comments();", two)
+    take = html[html.index('id="take"'):]
+    check(">Download the new slides</button>" in take and 'id="download"' in take and NO_FILE not in html and NO_ROOM in take and new in take and good not in take and html.count("For you to put in yourself.") == 1,
+          "room, page: with a good one beside it there is a button, and only the other is listed", wp.shown(take)[:500])
+    D = two["draft"]["run_id"]
+    out = lambda *n: page(f"{mine}leftOut['{D}'] = {json.dumps({str(i): True for i in n})}; return PANE.comments();", two)  # noqa: E731
+    every, other = out(0, 1), out(1)
+    check("because you left every change out" in every and "Copy it from below" not in every and NO_FILE not in every and "data-take" not in every and 'id="download"' not in every, "room, page: with every change left out it says that, and nothing of copying")
+    check(f"{NO_FILE} Copy it from below" in other and 'id="download"' not in other, "room, page: with the good one left out, the other can only be copied")
+    bare = page(mine + "return PANE.comments();", empty)
+    check(f"{NO_FILE} Choose more recommendations and press Redraft." in bare and "Copy it from below" not in bare and 'id="download"' not in bare, "room, page: a draft with no change says so, with nothing to copy", wp.shown(bare)[-300:])
+
+    # a press that gives no file, for a reason nobody could foresee
+    fine = {**two, "draft": {**two["draft"], "changes": [two["draft"]["changes"][1]]}}
+    press = mine + """getting = true; const good = said(200, {}); good.headers = {get: () => JSON.stringify(WHAT)}; good.blob = async () => 'B';
+        let busy = ''; const real = answers; answers = {shift: () => { busy = PANE.comments(); return ANSWER; }}; await takeAway('clean'); return {busy, saves, html: PANE.comments(), spoken: $('drafted').textContent};"""
+    none_made = "No file was made: none of the new wording could go into yours."
+    for what, answer, want in (("{put_in: [], not_in: [[0, 'unsafe']]}", "good", none_made), ("{}", "said(422, {detail: 'Own sentence.'})", "Own sentence."), ("{}", "said(500, null)", "The server could not make the new document."),
+                               ("{}", "null", "The connection dropped, so there is no new document. Try again.")):
+        got = page(press.replace("WHAT", what).replace("ANSWER", answer), fine)
+        bar = got["html"][got["html"].index('id="take"'):]
+        check(got["saves"] == [] and f'<p class="flag">{want}</p>' in bar and got["spoken"] == want and not re.search(r"data-take[^>]*disabled", bar), f"room, page: a press that gives no file says so in words: {want}", wp.shown(bar)[:500])
+    got = page(press.replace("WHAT", "{put_in: [], not_in: [[0, 'unsafe']]}").replace("ANSWER", "good"), fine)
+    check("Making the file" in got["busy"] and NO_FILE in got["html"] and "data-take" not in got["html"] and "It couldn’t be put in without a risk" in got["html"], "room, page: while it is made the page says so, and after a refusal the button is gone", wp.shown(got["html"])[-500:])
+    got = page(press.replace("WHAT", "{put_in: [], not_in: [[0, 'kind']]}").replace("ANSWER", "good"), fine)
+    check("These words can’t be changed by themselves: they are in a chart, a diagram or a special box." in got["html"] and NO_ROOM not in got["html"], "room, page: new words refused as `kind` have a sentence of their own")
+
+
+NO_SHAPE = "Its rows, cells or paragraphs aren’t the ones that were there."
+
+
+def reshaped(text: str) -> dict[str, str]:
+    """A table's text with its shape changed, four ways or as many as it allows; and with only its words changed."""
+    rows = text.split("\n")
+    out = {"a sentence under it": f"{text}\n\nThe mill shuts in winter.", "a row added": f"{text}\n{rows[-1] if rows[-1].strip() else 'kestrel'}"}
+    if len(rows) > 1:
+        out["a row dropped"] = "\n".join(rows[:-1])
+    if "|" in rows[0]:
+        out["a cell dropped"] = "\n".join([rows[0].rpartition("|")[0], *rows[1:]])
+    return {**out, "only its words changed": anew(text)}
+
+
+def table_lists() -> None:
+    from choir.writer import _cannot
+    wrong, tried, went = [], Counter(), 0
+    for label, data in [*test_files("word"), *test_files("slides"), ("slides with a table", with_table())]:
+        record = read_document(data)
+        tables = {b.id: b.text for p in record.parts for b in p.blocks if b.kind == "table"}
+        for place, old in tables.items():
+            for way, new in reshaped(old).items():
+                marked = _cannot(place, "replace", new, old, [], list(tables))["other_shape"]
+                for form in ("tracked", "clean") if record.format == "docx" else ("clean",):
+                    got = redrafted(data, [{"place": place, "kind": "replace", "text": new, "old": old, "marks": []}], form, WHEN)
+                    why = dict(got.not_in).get(0)
+                    tried[way] += 1
+                    went += way.startswith("only") and why is None
+                    # what the file alone shows is asked first: then it is refused for that
+                    if marked == way.startswith("only") or marked and why not in ("shape", "tracked", "unsafe") or not marked and why == "shape":
+                        wrong.append((label, place, form, way, marked, why))
+    check(not wrong and len(tried) == 5 and went > 5, f"tables: every changed shape is marked and refused, and changed words are neither: {dict(tried)}, {went} went in", wrong[:4])
+
+
+async def part_tables() -> None:
+    from scripts.offline_traces import root
+    table_lists()
+    data, good = with_table(), "We keep two lamps along the shore, all year."
+    old_table = next(b.text for p in read_document(data).parts for b in p.blocks if b.kind == "table")
+    model = wp.Model(drp.HUB, lambda fid, round, opened: [drp.point("S1.2", None, "The table doesn't say why.")], drp.alone)
+    async with wp.serving(model) as (server, http):
+        run_id = await wp.source_run(server, http, model, data)
+        url = f"/view/runs/{run_id}"
+        ids = [n["id"] for n in (await http.get(f"{url}/comments")).json()["notes"]]
+        made = {}
+        for way, new in {**reshaped(old_table), "beside a good one": reshaped(old_table)["a sentence under it"]}.items():
+            changes = [{"place": "S1.2", "kind": "replace", "text": new, "why": "x"}] + ([{"place": "S1.1", "kind": "replace", "text": good, "why": "y"}] if way.startswith("beside") else [])
+            model.writer = lambda sent, changes=changes: {"changes": [{**c, "comments": [x["id"] for x in sent["comments"]]} for c in changes], "not_changed": []}
+            _, rings, _ = await wp.drafted(http, run_id, [{"id": i} for i in ids])
+            draft = rings[0]["run_id"]
+            reply = await http.post(f"{url}/document", json={"document": wp.b64(data), "draft": draft, "form": "clean"})
+            made[way] = draft, (await http.get(f"{url}/comments")).json(), json.loads(reply.headers["x-redraft"]), reply.content, wp.payload(wp.events_of(draft), "writer_checks")
+        # drafts as the code wrote them before this, and before M_01
+        olds = []
+        for n, gone in enumerate((("other_shape",), ("other_shape", "no_room"))):
+            first = made["a sentence under it"][0]
+            old = root() / (first[:8] + f"T23595{n}Z-" + first[-8:])
+            old.mkdir()
+            lines = wp.events_of(first)
+            for e in lines:
+                if e["type"] == "writer_checks":
+                    for k in gone:
+                        del e["payload"]["changes"][0][k], e["payload"]["counts"][k]
+            (old / "events.jsonl").write_text("\n".join(map(json.dumps, lines)) + "\n")
+            (old / "summary.json").write_text(json.dumps({**json.loads((root() / first / "summary.json").read_text()), "started_at": f"299{n}-01-01T00:00:00.000Z"}))
+            was = wp.hashes(run_id), wp.hashes(old.name)
+            then = (await http.get(f"{url}/comments")).json()["draft"]
+            olds.append((then["run_id"] == old.name, then["changes"][0]["checks"]["other_shape"], then["changes"][0]["checks"]["no_room"], was == (wp.hashes(run_id), wp.hashes(old.name))))
+    for way, (_, d, said, file, checks) in made.items():
+        flat = way.startswith("only")
+        check(checks["changes"][0]["other_shape"] is not flat and checks["counts"]["other_shape"] == (not flat) and d["draft"]["changes"][0]["checks"]["other_shape"] is not flat,
+              f"tables: {way}: {'not marked' if flat else 'marked, counted, and given to the page'}", checks["counts"])
+        check(said["not_in"] == ([] if flat else [[0, "shape"]]) and said["put_in"] == ([0] if flat else [1] if way.startswith("beside") else []) and (file == data) == (said["put_in"] == []), f"tables: {way}: {'it goes in' if flat else 'the file refuses it too'}", said)
+    check(olds == [(True, True, False, True)] * 2, "tables: a draft from before is worked out, and no trace is written to", olds)
+
+    mine = "files.r = {name: 'lamps.pptx', bytes: 'BYTES'}; "
+    for way, (_, d, _, _, _) in made.items():
+        html = page(f"{mine}getting = {json.dumps(way.startswith(('only', 'beside')))}; return PANE.comments();", d)
+        top, _, take = html.partition('id="take"')
+        if way.startswith("only"):
+            check(NO_SHAPE not in html and "data-take" in take and NO_FILE not in html, "tables, page: changed words have a button and no warning", wp.shown(take)[:300])
+            continue
+        alone = not way.startswith("beside")
+        check("For you to put in yourself." in top and NO_SHAPE in top and NO_SHAPE in take and 'data-copy="0"' in take, f"tables, page: {way}: said beside the change and in the list, with Copy", wp.shown(take)[:400])
+        check((NO_FILE in take, 'id="download"' in take, "data-take" in take) == (alone, not alone, not alone), f"tables, page: {way}: {'no button before any press' if alone else 'the good one has its button'}", wp.shown(take)[:400])
+
+    # the list, closed and opened; and the sentence for a Word file
+    shut = page(mine + "const a = PANE.comments(); opens.r = {self: false}; return [a, PANE.comments()];", made["a row added"][1])
+    check('data-k="self" open' in shut[0] and 'data-k="self"><summary>' in shut[1] and NO_FILE in shut[1], "tables, page: the list begins open, stays closed once closed, and the sentence stays in sight", [x[x.index('id="take"'):][:400] for x in shut])
+    new = json.loads(json.dumps(made["a row added"][1]))
+    new["draft"]["changes"][0]["kind"] = "insert_after"
+    new["draft"]["changes"][0]["checks"].update(no_room=True, other_shape=False)
+    in_word = "New text can’t be added here by itself: this is a diagram, a text box or a note."
+    slides, word = (page(mine + "return PANE.comments();", {**new, "format": f}) for f in ("pptx", "docx"))
+    check(NO_ROOM in slides and in_word not in slides and in_word in word and NO_ROOM not in word, "tables, page: what can't be followed is named as the file's own kind has it")
+    from document.read import SHUT, no_new_after
+    found = {b.kind for _, data in test_files("word") for r in [read_document(data)] for p in r.parts for b in p.blocks if b.id in no_new_after(r)}
+    check(found == {"diagram", "text_box", "footnote", "endnote"} and set(SHUT["docx"]) - found == {"chart"}, "tables: and in Word those are what the files hold: a chart there is never read as a piece", found)
 
 
 async def part_paper() -> None:
@@ -842,7 +1150,7 @@ async def part_all_ticks() -> None:
 
 
 PARTS = {"word": part_word, "slides": part_slides, "look": part_look, "cannot": part_cannot, "route": part_route,
-         "ticks": part_all_ticks, "page": part_page, "pdf": part_pdf, "paper": part_paper}
+         "ticks": part_all_ticks, "page": part_page, "pdf": part_pdf, "room": part_room, "tables": part_tables, "folds": part_folds, "paper": part_paper}
 
 
 def main() -> int:

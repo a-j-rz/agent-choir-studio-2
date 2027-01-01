@@ -130,7 +130,7 @@ textarea{display:block;width:100%;resize:none;max-height:40vh;border:1px solid v
 .same{margin:10px 0 0 49px;color:var(--soft)}.adds{display:block;font-size:14px;margin-top:16px}.adds input,.lacks input{display:block;width:100%;min-height:44px;margin-top:5px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
 .fold{border-top:1px solid var(--line);padding:14px 0}.fold>summary{font:500 19px/1.3 var(--serif);padding-block:10px}.fold p{margin-block:7px}.do{margin:6px 0}.do .tick{margin:0}.do .small{margin:0 0 0 32px}.lacks{margin-top:30px}.lacks label{display:block;font:500 19px/1.35 var(--serif)}.lacks input{margin-top:10px}.lacks .small{margin-top:5px}
 #choosing{border-top:1px solid var(--line);background:var(--bg)}#choosing:empty{display:none}#choosing>div{max-width:768px;margin:0 auto;padding:12px 24px 14px}#choosing .row1{display:flex;align-items:center;gap:8px 18px}#choosing .row1 .small{flex:1}#choosing .go+.small{margin:0}#choosing p{margin-bottom:4px}#choosing .go{padding:0 24px;font-size:16px}
-#take{max-height:46vh;overflow-y:auto;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--line)}#take h3{font:500 19px/1.3 var(--serif);margin-bottom:6px}#take .self{margin-top:16px}#take h4{font-size:15px;margin:14px 0 0}@media(max-width:760px){#reading{padding:24px 20px 36px}#choosing>div{padding:10px 20px 12px}#choosing .row1{gap:8px 13px}#choosing .row1:has(#download) .word{display:none}#home>div:has(.chip [aria-expanded=true],.chip[aria-expanded=true]) h1{display:none}#aboutdoc,#pics{max-height:34vh}}
+#take{max-height:46vh;overflow-y:auto;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--line)}#take h3{font:500 19px/1.3 var(--serif);margin-bottom:6px}#take .self{margin-top:8px}#take .self>summary{font-weight:600;min-height:44px;padding-block:10px}#take h4{font-size:15px;margin:14px 0 0}@media(max-width:760px){#reading{padding:24px 20px 36px}#choosing>div{padding:10px 20px 12px}#choosing .row1{gap:8px 13px}#choosing .row1:has(#download) .word{display:none}#home>div:has(.chip [aria-expanded=true],.chip[aria-expanded=true]) h1{display:none}#aboutdoc,#pics{max-height:34vh}}
 #atwork{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 24px;align-items:center;margin-bottom:34px}#atwork .scene{border-radius:12px;height:auto;width:100%;aspect-ratio:300/260}#atwork h3{font:500 22px/1.2 var(--serif);margin:0 0 8px;text-wrap:balance}@media(max-width:560px){#atwork{grid-template-columns:110px minmax(0,1fr);gap:16px}#atwork h3{font-size:19px}}#atwork ul{list-style:none;padding:0}#atwork li{display:flex;gap:10px;align-items:baseline;padding:4px 0}#atwork li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--line)}#atwork li.ok::before{width:7px;height:13px;margin:0 2px;border:solid var(--ok);border-width:0 2.5px 2.5px 0;border-radius:0;rotate:45deg}
 .new1{container-type:inline-size;margin-top:22px}.new1 h4{font-size:15px;font-weight:600;margin:0 0 6px}.new1 .flag{margin-top:6px}.new1>.small{margin-top:10px}.new1 .line{margin-top:4px}.new1 .tick{margin:0;font-weight:400}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px}@container(max-width:460px){.pair{grid-template-columns:minmax(0,1fr)}}
 .txt{font:16px/1.5 var(--serif);white-space:pre-line;margin-top:2px!important}.txt del{text-decoration:line-through 2px;color:var(--soft)}.txt ins{text-decoration:underline 2px;text-underline-offset:3px;background:light-dark(#e3f1e4,#1f3a22)}.txt mark{padding:0 3px}.txt .gap{background:none;border:1.5px dashed var(--wall)}.txt .inv{text-decoration:underline wavy var(--flag) 2px;text-underline-offset:4px}
@@ -843,13 +843,14 @@ function heard(r) {  // a ring of the Writer's run: only the list is drawn again
   redraw($('places'), atPlaces()); $('reading').drawn = recsPage();
 }
 const NOT_IN = {picture: 'This is about a picture, so you’ll need to change it yourself.', no_place: 'This place isn’t in your document.', twice: 'Two changes were drafted for this place. Leave one of them out, and the other can go in.', other_words: 'This place reads differently in your file.', tracked: 'It already holds someone’s tracked changes.',
-  field: 'The words are in a field, or in a box that is filled in for you.', shape: 'Its rows, cells or paragraphs aren’t the ones that were there.', kind: 'Nothing can be put here: it is a chart, a diagram, a title or a box.', empty: 'The new wording is empty. Take the old words out yourself, if you want that.', section: 'A page or section break is in the way.', unsafe: 'It couldn’t be put in without a risk to what is around it.',
+  field: 'The words are in a field, or in a box that is filled in for you.', shape: 'Its rows, cells or paragraphs aren’t the ones that were there.', kind: 'New text can’t be added here by itself: this is a table, a chart, a diagram or a title.', kind_word: 'New text can’t be added here by itself: this is a diagram, a text box or a note.', kind_replace: 'These words can’t be changed by themselves: they are in a chart, a diagram or a special box. Change them by hand in your file.', empty: 'The new wording is empty. Take the old words out yourself, if you want that.', section: 'A page or section break is in the way.', unsafe: 'It couldn’t be put in without a risk to what is around it.',
 };
+const whyNot = (c, why) => NOT_IN[why === 'kind' && c.kind === 'replace' ? 'kind_replace' : why === 'kind' && notes?.data?.format === 'docx' ? 'kind_word' : why] ?? NOT_IN.unsafe;
 function unfit(D) {  // [change, why] of each that can't go in: as the server said, or before it is asked, what is plain already
   const out = leftOut[D.run_id] ?? {}, said = given[D.run_id]?.said;
   if (said) return said.not_in;
   const wanted = D.changes.map((c, i) => [c, i]).filter(([, i]) => !out[i]);
-  return wanted.flatMap(([c, i]) => !c.checks.place_exists ? [[i, 'no_place']] : /\.p\d+$/.test(c.place) ? [[i, 'picture']] : wanted.some(([x, j]) => j !== i && x.place === c.place) ? [[i, 'twice']] : []);
+  return wanted.flatMap(([c, i]) => !c.checks.place_exists ? [[i, 'no_place']] : /\.p\d+$/.test(c.place) ? [[i, 'picture']] : c.checks.no_room ? [[i, 'kind']] : c.checks.other_shape ? [[i, 'shape']] : wanted.some(([x, j]) => j !== i && x.place === c.place) ? [[i, 'twice']] : []);
 }
 const alsoAt = (D, i) => (D.changes[i].checks.also ?? []).filter(j => !leftOut[D.run_id]?.[j]);  // the other changes that say the same new thing, without those left out
 function toCheck(D, going) {
@@ -857,13 +858,17 @@ function toCheck(D, going) {
   const odd = going.filter(i => D.changes[i].checks.grew || D.changes[i].checks.unmentioned || alsoAt(D, i).length).length;
   return (!g && !f ? 'No gaps to fill, and no facts to check.' : `${[g ? `${count(g, 'gap')} to fill` : '', f ? `${count(f, 'fact')} to check` : ''].filter(Boolean).join(', ')}. ${g + f === 1 ? 'It is' : 'They are'} highlighted.`) + (odd ? ` ${count(odd, 'change')} to look at again: the reason is beside ${odd === 1 ? 'it' : 'each'}.` : '');
 }
-function newFile(N) {  // what "Download" opens: the asker's own file with the new wording in it, and what he must put in himself
-  const D = N.draft, G = given[D.run_id] ?? {}, not = unfit(D), word = N.format === 'docx', off = G.busy || !goesIn(D).length ? ' disabled' : '';
+function newFile(N) {  // what "Download" opens: the asker's own file with the new wording in it, and what they must put in themselves. Open by itself where nothing can go in, for then there is no button
+  const D = N.draft, G = given[D.run_id] ?? {}, not = unfit(D), word = N.format === 'docx', off = G.busy ? ' disabled' : '', any = goesIn(D).length > 0;
   return `<section id="take" aria-label="The new document"><h3>The new document</h3>`
-    + (!goesIn(D).length ? '<p>There is no new wording to put in.</p>' : '')
-    + (!files[run] ? '<p>Pick the same file again, so the new wording can go into it.</p><div class="line"><button id="pickagain" class="quiet">Pick the file</button></div>'
-      : `<div class="line">${word ? `<button class="quiet" data-take="tracked"${off}>With changes tracked</button>` : ''}<button class="quiet" data-take="clean"${off}>Clean</button>${word ? '' : '<span class="small">PowerPoint has no tracked changes, so there is only a clean copy.</span>'}</div>`)
-    + (not.length ? `<div class="self"><p><b>These you’ll need to put in yourself.</b></p>${not.map(([i, why]) => `<h4>${D.changes[i].kind === 'insert_after' ? 'After ' : ''}${h(headed(D.changes[i].place))}<span class="pid">${h(D.changes[i].place)}</span></h4><p class="small">${NOT_IN[why] ?? NOT_IN.unsafe}</p><p class="txt">${h(D.changes[i].text)}</p><button class="link" data-copy="${i}">Copy</button>`).join('')}</div>` : '') + '</section>';
+    + (!any ? `<p>${noFile(D)}</p>` : !files[run] ? '<p>Pick the same file again, so the new wording can go into it.</p><div class="line"><button id="pickagain" class="quiet">Pick the file</button></div>'
+      : `<div class="line">${word ? `<button class="quiet" data-take="tracked"${off}>With changes tracked</button>` : ''}<button class="quiet" data-take="clean"${off}>${word ? 'Clean' : 'Download the new slides'}</button>${G.busy ? `<span class="small">${dots}Making the file</span>` : ''}</div>`)
+    + (not.length ? fold('self', 'self', `These you’ll need to put in yourself.`, not.map(([i, why]) => `<h4>${D.changes[i].kind === 'insert_after' ? 'After ' : ''}${h(headed(D.changes[i].place))}<span class="pid">${h(D.changes[i].place)}</span></h4><p class="small">${whyNot(D.changes[i], why)}</p><p class="txt">${h(D.changes[i].text)}</p><button class="link" data-copy="${i}">Copy</button>`).join(''), true) : '') + '</section>';
+}
+function noFile(D) {  // why there is no button: every change was left out, or none that is left can go in by itself
+  const out = leftOut[D.run_id] ?? {}, all = D.changes.length > 0 && D.changes.every((_, i) => out[i]);
+  return all ? 'There’s no new file to download, because you left every change out. Untick “Leave this one out” beside one, or choose more recommendations and press Redraft.'
+    : `There’s no new file to download, because nothing chosen can go in by itself. ${unfit(D).length ? 'Copy it from below, or choose' : 'Choose'} more recommendations and press Redraft.`;
 }
 const goesIn = D => { const out = leftOut[D.run_id] ?? {}, not = unfit(D); return D.changes.map((_, i) => i).filter(i => !out[i] && !not.some(([j]) => j === i)); };  // the changes that will be in the file
 const renamed = name => /\.[^.]*$/.test(name) ? name.replace(/(\.[^.]*)$/, ' - redraft$1') : `${name} - redraft`;
@@ -878,8 +883,9 @@ async function takeAway(form) {
       if (said.put_in.length) save(await reply.blob(), renamed(held.name));
     } else { says = await sentence(reply) ?? 'The server could not make the new document.'; if (reply.status === 422) delete files[id]; }
   } catch { says = 'The connection dropped, so there is no new document. Try again.'; said = null; }
+  if (said && !said.put_in.length) says = 'No file was made: none of the new wording could go into yours.';
   if (given[D.run_id] === G) given[D.run_id] = {says, said};
-  $('drafted').textContent = says ?? (said.put_in.length ? 'The new document is downloaded.' : 'No new wording could be put in.');
+  $('drafted').textContent = says ?? 'The new document is downloaded.';
   recs();
 }
 function save(blob, name) {
@@ -896,10 +902,12 @@ $('again').onchange = e => { pickAgain(e.target.files[0]); e.target.value = ''; 
 function wording(c, i) {
   const bad = s => `<p class="flag">${s}</p>`, K = c.checks, mark = s => !s.mark ? h(s.text) : s.mark === 'gap' ? `<mark class="gap">${h(s.text)}</mark>` : `<mark class="${s.mark.startsWith('gap ') ? 'gap inv' : 'inv'}" title="This isn’t in your document. Check it before you use it.">${h(s.text)}</mark>`;
   const D = notes?.data?.draft, same = D ? alsoAt(D, i).map(j => D.changes[j]) : [], at = same.filter(x => x.kind === 'replace'), beside = same.filter(x => x.kind !== 'replace'), ids = a => list([...new Set(a.map(x => h(x.place)))]);
+  const no = D ? unfit(D).find(([j]) => j === i)?.[1] : null;  // why it can't go in by itself. Two reasons have lines of their own
   const fresh = `<p class="txt">${c.new.map(s => s.added ? `<ins>${mark(s)}</ins>` : mark(s)).join('')}</p>`;
   return `<div class="new1"><h4>${c.kind === 'insert_after' ? 'A new piece, after' : 'New wording for'} <span class="pid">${h(c.place)}</span></h4>`
     + (K.place_exists ? '' : bad(`This place isn’t in your document: ${h(c.place)}.`))
     + (K.twice ? bad('Two changes were drafted for this place. Use one of them.') : '')
+    + (no && no !== 'no_place' && no !== 'twice' ? bad(`<b>For you to put in yourself.</b> ${whyNot(c, no)}`) : '')
     + (K.many_gaps ? bad('There is more than one gap in this piece. The old wording may be better until you can fill them.') : '')
     + (K.gap_in_title ? bad('There is a gap in a headline. Fill it, or leave this one out.') : '')
     + (K.grew ? bad('This headline is much longer than the old one. It may not fit.') : '')
@@ -922,14 +930,14 @@ const COSTS = 'sends the text to OpenAI, at a small cost.';  // beside the butto
 function recsBar() {  // the bar at the foot: what is chosen, what to check, and the one main button
   const N = notes?.run === run ? notes.data : null, busy = drafting?.run === run, A = posed[run];
   if (!N?.notes.length) return '';
-  const D = N.draft?.changes.length ? N.draft : null, G = D && given[D.run_id], not = D ? unfit(D).length : 0, n = ticked().length, off = drafting || live ? ' disabled' : '';
+  const D = N.draft?.changes.length ? N.draft : null, G = D && given[D.run_id], not = D ? unfit(D).length : 0, any = D !== null && goesIn(D).length > 0, n = ticked().length, off = drafting || live ? ' disabled' : '';
   const told = [toldOf[run], !busy && !A && G?.says].filter(Boolean).map(x => `<p class="flag">${h(x)}</p>`).join('');
   const only = live ? 'A run is live. Only one can run at a time.' : drafting ? 'New wording is being drafted for another run.' : '';
-  const says = busy ? '' : A ? only || `“Write it” ${COSTS} The questions stay open for thirty minutes.` : `${D ? `<b>${toCheck(D, goesIn(D))}${not ? ` ${not} for you to put in yourself.` : ''}</b> ` : ''}${only || `“Redraft” ${COSTS}`}`;
+  const says = busy ? '' : A ? only || `“Write it” ${COSTS} The questions stay open for thirty minutes.` : `${D ? `<b>${[any && toCheck(D, goesIn(D)), not && `${not} for you to put in yourself.`].filter(Boolean).join(' ')}</b> ` : N.draft ? `${noFile(N.draft)} ` : ''}${only || `“Redraft” ${COSTS}`}`;
   const row = busy ? `<span class="small">${dots}${drafting.asking ? 'Looking for what is missing' : 'Drafting new wording'}</span><button id="undraft" class="quiet">Stop</button>`
     : A ? `<span class="small"><button id="unask" class="link">Stop</button></span><button id="writeit" class="go"${off}>Write it</button>`
-    : `<button id="chooseall" class="link">${n === N.notes.length ? 'Choose none' : 'Choose all'}</button><span class="small">${n} of ${N.notes.length}<span class="word"> chosen</span></span><button id="draft" class="${D ? 'link' : 'go'}"${n ? off : ' disabled'}>Redraft</button>${D ? `<button id="download" class="go" aria-expanded="${getting}" aria-controls="take">Download</button>` : ''}`;
-  return `<div>${D && getting && !busy && !A ? newFile(N) : ''}${told}${says ? `<p class="small">${says}</p>` : ''}<div class="row1">${row}</div></div>`;
+    : `<button id="chooseall" class="link">${n === N.notes.length ? 'Choose none' : 'Choose all'}</button><span class="small">${n} of ${N.notes.length}<span class="word"> chosen</span></span><button id="draft" class="${any ? 'link' : 'go'}"${n ? off : ' disabled'}>Redraft</button>${any ? `<button id="download" class="go" aria-expanded="${getting}" aria-controls="take">Download</button>` : ''}`;
+  return `<div>${D && (getting || !any) && !busy && !A ? newFile(N) : ''}${told}${says ? `<p class="small">${says}</p>` : ''}<div class="row1">${row}</div></div>`;
 }
 const hasRecs = () => Boolean(V && over() && V.run.recommendations);  // V2.1: only where a document's run has any
 function recs() {  // the recommendations and their bar, drawn again only where they changed. The focus is never lost
@@ -1033,7 +1041,7 @@ $('recs').addEventListener('input', e => {  // what is typed is kept, and the fi
 });
 $('recs').addEventListener('toggle', e => {  // what is opened stays open, whatever is drawn again around it
   if (!e.target.dataset.k || !e.target.isConnected) return;
-  (opens[run] ??= {})[e.target.dataset.k] = e.target.open; $('reading').drawn = recsPage();
+  (opens[run] ??= {})[e.target.dataset.k] = e.target.open; $('reading').drawn = recsPage(); $('choosing').drawn = recsBar();
 }, true);
 const toDoText = (A, N) => [...A.to_do.map(x => `- ${x.do}${x.where.length ? ` (${whereIs(x)})` : ''}`), ...A.unsaid.map(id => N.notes.find(n => n.id === id)).filter(Boolean).map(n => `- ${whereIs(n)}`)].join('\n');
 async function copy(b) {

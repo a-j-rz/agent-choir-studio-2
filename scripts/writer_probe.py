@@ -362,6 +362,14 @@ def part_facts() -> None:
             ("It costs [how much, 700 or Lydia?] a year.", [], "the words of a gap that asks aren't"),
             ("It costs [how much?] and 700.", [("number", "700")], "and what stands after a gap is")):
         check(found(text) == want, f"facts: {what}", found(text))
+    for text, typed, want, what in (
+            ("It shuts in October, on Mondays and Friday.", ["cos it shuts in october on friday"], ["Mondays"], "a month and a day typed in small letters are sources"),
+            ("It shuts in October.", ["It shuts in OCTOBER."], [], "and so in capitals"),
+            ("It shuts in October.", [], ["October"], "a month that is nowhere is flagged"),
+            ("It shuts in October.", ["It shuts in november."], ["October"], "and so beside another month"),
+            ("Ask Periander, at the Mill.", ["ask periander"], ["Periander", "Mill"], "every other name is still compared with its capitals")):
+        check([t for _, t in found(text, *typed)] == want, f"facts: {what}", found(text, *typed))
+    check([f["text"] for f in invented("It shuts in October.", ["The room shuts each October."])] == [], "facts: a month that the document has isn't flagged")
     check(found("Ask Periander for 90.", "Periander has 90") == [] and found("Ask Periander for 90.") == [("name", "Periander"), ("number", "90")],
           "facts: a name and a number the author typed aren't flagged, and without them they are")
     check(gaps("a [how much?] b [who pays]") == [(2, 13), (16, 26)] and not gaps("a (how much?) b [ ]"), "facts: a gap is words in square brackets")
@@ -586,7 +594,7 @@ const level = () => picked, setLevel = to => { picked = to; }, debate = () => 'c
 const REFUSED = {403: '403', 409: '409', 422: '422'}, patch = (el, html) => { el.innerHTML = el.drawn = html; };
 """
 WORDS = ("h", "nameIds", "hn", "count", "dots", "over", "RESEARCH_OFF", "VERDICT", "MISQUOTED", "redraw", "sendable", "sentence", "whereIs", "ticked", "commentPoint", "note", "wording", "placed", "called", "doubted", "faulty", "folded", "fold", "sayings", "face", "col", "list", "recsPage", "recsBar", "NUMBER", "COSTS", "goesIn", "toDos",
-         "because", "leftover", "aboutPlaces", "toDo", "keeps", "asking", "newFile", "unfit", "toCheck", "alsoAt", "headed", "NOT_IN", "atWork", "atPlaces", "list2")
+         "because", "leftover", "aboutPlaces", "toDo", "keeps", "asking", "newFile", "unfit", "toCheck", "alsoAt", "headed", "NOT_IN", "whyNot", "noFile", "atWork", "atPlaces", "list2")
 
 
 def ran(code: str, *names):

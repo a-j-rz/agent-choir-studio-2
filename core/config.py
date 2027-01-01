@@ -230,7 +230,8 @@ class CallsConfig(BaseModel):
     # and searches counted alike. A run may set its own (run_deliberation --run-cap) on its trace.
     # $0.20 until P10-I: a whole chat with four rounds, the later ones on Terra, was estimated at 17 to 19 cents.
     run_cap_usd: float
-    # P11-A (S1): the provider keeps nothing. False: every request says store false and asks for its
+    # P11-A (S1): the provider keeps no stored response, but by default its abuse-monitoring logs can hold the
+    # content for up to 30 days. False: every request says store false and asks for its
     # reasoning items' encrypted_content, which call_model sends back verbatim on the next trip.
     store_responses: bool
 
