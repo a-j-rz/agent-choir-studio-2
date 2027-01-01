@@ -45,11 +45,12 @@ frame listed decides:
     host/triage.py → host_triage     host/score.py → host_score     host/cast.py → host_cast
     host/intervention.py → intervention                             research/ → researcher
     choir/editor* → editor           choir/detective* → detective   choir/writer* → writer
+    choir/describer* → describer
     any other choir/ → choir
 
 Frames anywhere else (core/, retrieval/, epistemic/, scripts/, host/run.py, …) are passed over;
 when no frame is listed the stage is unknown. The role follows a stage that names one: host_triage,
-host_score, host_cast and intervention → host; researcher, editor and detective → themselves. For
+host_score, host_cast and intervention → host; researcher, editor, detective, writer and describer → themselves. For
 choir and unknown it is the last round_trip_failed's role, else system.
 
 Exceptions are recognised by class name and module, so core imports nothing from host/ or
@@ -59,7 +60,7 @@ choir/. A Host call's error is recognised by the last round_trip_failed event: r
 account_quota) is class budget_exhausted, its stage the one that was running when it fired (from
 the last budget_exhausted event: a figure or the Oracle → choir; the Host → its last *_bound;
 host_intervention → intervention; the Researcher → researcher, or intervention when staged so;
-the Editor → editor), with source, spent_usd (the run's final spend), cap_usd and overshoot_usd
+the Editor → editor; the Detective, the Writer and the describer → themselves), with source, spent_usd (the run's final spend), cap_usd and overshoot_usd
 (spend beyond the cap: up to four lanes can be in flight when it is crossed). Then
 FigureInternalError (D2: a bug in our own code inside a lane): stage choir, internal_error, the
 figure named, and `where` read by the same frame rule from the wrapped exception's own traceback
@@ -81,7 +82,7 @@ HOST_STAGES = {"host_bound": "host_triage", "host_score_bound": "host_score",
 FRAME_STAGES = (("host/triage.py", "host_triage"), ("host/score.py", "host_score"),
                 ("host/cast.py", "host_cast"), ("host/intervention.py", "intervention"),
                 ("research/", "researcher"), ("choir/editor", "editor"),
-                ("choir/detective", "detective"), ("choir/writer", "writer"), ("choir/", "choir"))
+                ("choir/detective", "detective"), ("choir/writer", "writer"), ("choir/describer", "describer"), ("choir/", "choir"))
 _BY_CLASS = {  # (module, class name) → (stage, role, class)
     # R10 (P11-A_07): a refused replay is a refusal, not our own crash in the Choir; where stays null
     ("choir.deliberation", "ReplayRefused"): ("preflight", "system", "replay_refused"),
@@ -147,7 +148,7 @@ def _repo_frames(exc: BaseException) -> list[tuple[str, int, str]]:
 # The role a mapped stage names (P11-A); choir and unknown name none.
 STAGE_ROLES = {"host_triage": "host", "host_score": "host", "host_cast": "host",
                "intervention": "host", "researcher": "researcher", "editor": "editor",
-               "detective": "detective", "writer": "writer"}
+               "detective": "detective", "writer": "writer", "describer": "describer"}
 
 
 def _where(frames: list[tuple[str, int, str]]) -> str | None:
@@ -166,7 +167,7 @@ def _stage_of(frames: list[tuple[str, int, str]]) -> str:
 
 BUDGET_STAGES = {"figure": "choir", "oracle": "choir", "host_intervention": "intervention",
                  "researcher": "researcher", "editor": "editor", "detective": "detective",
-                 "writer": "writer"}
+                 "writer": "writer", "describer": "describer"}
 
 
 def _budget(exc: BaseException, trace, out: dict[str, Any]) -> dict[str, Any]:

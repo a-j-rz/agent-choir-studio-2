@@ -7,6 +7,7 @@ panel as words. On scripts.document_run_probe's fake model, with a describer tha
     find      the crop, what a photograph carries, sideways ones, every format, a huge one, clutter: both kinds of file
     run       one call a picture, four at once; one that fails, the cap, Stop; what is refused, listed, kept or logged
     given     what the asker corrected is what every seat gets; another file's pictures are refused; hostile words
+    shapes    what a shape hides is in no request; a turned one is sent as the page shows it; the rest wait for the asker
     quotes    a quote from a description is found, and marked on the tab, in the report and on paper; the Writer's change
     page      the box and the Recommendations tab, by the page's own code
     list      the list of runs, in two time zones
@@ -432,6 +433,150 @@ def part_find() -> None:
     check([p.why for p in find(out.getvalue())] == ["outside"] and away is None, "find, Word: one that is only linked to is never fetched")
 
 
+# ---------------------------------------------------------------- shapes and turns
+
+def marked(size=(240, 160), block=(30, 20)) -> Image.Image:
+    """Green, with a red block in each corner: an ellipse hides all of every block."""
+    image = tinted(GREEN, size)
+    for x in (0, size[0] - block[0]):
+        for y in (0, size[1] - block[1]):
+            image.paste(tinted(RED, block), (x, y))
+    return image
+
+
+def shaped(kind: str, data: bytes, form="rect", guide=None, xfrm=None, more="", times=1) -> bytes:
+    """One picture in a file of this kind, in this shape, with these on its frame (rot, flipH, flipV)."""
+    space = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+
+    def dress(root):
+        for pr in root.iter("{*}spPr"):
+            if (pic := pr.getparent()).tag.endswith("}pic"):
+                for k, v in (xfrm or {}).items():
+                    pr.find(f"{A}xfrm").set(k, v)
+                old = pr.find(f"{A}prstGeom")
+                inner = f'<a:gd name="adj" fmla="val {guide}"/>' if guide is not None else ""
+                new = etree.fromstring(f'<a:custGeom {space}><a:pathLst/></a:custGeom>' if form == "custom" else f'<a:prstGeom {space} prst="{form}"><a:avLst>{inner}</a:avLst></a:prstGeom>')
+                pr.replace(old, new)
+                if more:
+                    pr.append(etree.fromstring(more.replace(">", f" {space}>", 1)))
+    if kind == "slides":
+        return deck(*((f"S{n}", [(data, {})]) for n in range(times)), change=lambda d: [dress(s._element) for s in d.slides])
+    d = docx.Document(io.BytesIO(book((data, {}))))
+    dress(d.element.body)
+    out = io.BytesIO()
+    d.save(out)
+    return out.getvalue()
+
+
+async def part_shapes() -> None:
+    from document.pictures import clean, find, small
+    from choir.describer import chosen
+    from document.read import read_document
+    opened = lambda p: Image.open(io.BytesIO(clean(p))).convert("RGB")  # noqa: E731
+    red = lambda image: sum(1 for r, g, b in image.get_flattened_data() if r > 130 and g < 110 and b < 110)  # noqa: E731
+
+    def far(a, b):
+        """The most any of an eighth-size copy's pixels differ, its edges left out."""
+        size = (a.width // 8, a.height // 8)
+        x, y = (i.convert("RGB").resize(size, Image.Resampling.BOX).crop((1, 1, size[0] - 1, size[1] - 1)) for i in (a, b))
+        return max(abs(m - n) for p, q in zip(x.get_flattened_data(), y.get_flattened_data()) for m, n in zip(p, q))
+    whole, up = saved(marked()), halves()
+    T = Image.Transpose
+    for kind in ("Word", "slides"):
+        one = lambda *a, **k: find(shaped(kind, *a, **k))[0]  # noqa: B023, E731
+        cut = one(whole, "ellipse")
+        check(red(marked()) > 2_000 and red(opened(cut)) == 0 and opened(cut).getpixel((120, 4))[1] > 120 and opened(cut).size == (240, 160) and not cut.aside,
+              f"shapes, {kind}: the corners an ellipse hides are cut away, and no more", (red(opened(cut)), cut.aside))
+        check(red(Image.open(io.BytesIO(small(cut))).convert("RGB")) == 0, f"shapes, {kind}: and in the small one the page shows")
+        rounded = saved(marked(block=(7, 7)))
+        soft, wide = one(rounded, "roundRect"), one(whole, "roundRect", guide=50_000)
+        check(red(opened(soft)) == 0 and opened(soft).getpixel((30, 3))[1] > 120, f"shapes, {kind}: so are a rounded rectangle's", red(opened(soft)))
+        check(opened(wide).getpixel((2, 2)) == (255, 255, 255) and opened(wide).getpixel((120, 2))[1] > 120, f"shapes, {kind}: by as much as it is rounded")
+        for form in ("star5", "round2SameRect", "custom"):
+            p = one(whole, form)
+            check((p.aside, p.why) == ("shape", "") and len(chosen([p._replace(id="S1.p1")], ["S1.p1"])) == 1, f"shapes, {kind}: {form} waits for the asker, and can be included", (p.aside, p.why))
+        faded = one(whole, more='<a:effectLst><a:softEdge rad="99"/></a:effectLst>')
+        tipped = one(whole, more='<a:scene3d><a:camera prst="perspectiveLeft"/><a:lightRig rig="threePt" dir="t"/></a:scene3d>')
+        check((faded.aside, tipped.aside) == ("shape", "turned"), f"shapes, {kind}: so do a faded edge and a picture tipped in depth", (faded.aside, tipped.aside))
+        for name, frame, want in (("a quarter turn", {"rot": "5400000"}, up.transpose(T.ROTATE_270)), ("half a turn", {"rot": "10800000"}, up.transpose(T.ROTATE_180)),
+                                  ("three quarters", {"rot": "16200000"}, up.transpose(T.ROTATE_90)), ("mirrored", {"flipH": "1"}, up.transpose(T.FLIP_LEFT_RIGHT)),
+                                  ("upside down", {"flipV": "1"}, up.transpose(T.FLIP_TOP_BOTTOM)),
+                                  ("mirrored, then turned", {"flipH": "1", "rot": "5400000"}, up.transpose(T.FLIP_LEFT_RIGHT).transpose(T.ROTATE_270))):
+            p = one(saved(up), xfrm=frame)
+            made = opened(p)
+            check(made.size == want.size == (p.width, p.height) and far(made, want) < 30 and not p.aside, f"shapes, {kind}: {name}: sent as the page shows it", (made.size, want.size))
+        p = one(saved(up), xfrm={"rot": str(30 * 60_000)})
+        want = up.rotate(-30, Image.Resampling.BICUBIC, expand=True, fillcolor="white")
+        check(opened(p).size == (p.width, p.height) and max(abs(a - b) for a, b in zip(opened(p).size, want.size)) < 3 and far(opened(p).resize(want.size), want) < 90 and not p.aside, f"shapes, {kind}: a turn off the square too", (opened(p).size, want.size))
+        p = one(photograph(6), xfrm={"rot": "5400000"})
+        check(opened(p).size == (160, 240) and far(opened(p), halves().transpose(T.ROTATE_270)) < 40, f"shapes, {kind}: a photograph the program itself turned upright is not turned twice", opened(p).size)
+        p = one(whole, "ellipse", xfrm={"rot": "5400000"})
+        check(opened(p).size == (160, 240) and red(opened(p)) == 0, f"shapes, {kind}: cut and turned")
+        p = one(photograph(6, "TIFF"), xfrm={"rot": "5400000"})
+        check(p.aside == "turned" and opened(p).size == (160, 240), f"shapes, {kind}: one that can't be followed waits too, and is sent unturned if included", p.aside)
+
+    # in a group, as a shape's paint, in a placeholder
+    def grouped(frame, mine, ext=(900_000, 600_000)):
+        def change(d):
+            s = d.slides[0]
+            pic = s.shapes[1]
+            group = s.shapes.add_group_shape([pic])
+            for k, v in mine.items():
+                pic._element.spPr.find(f"{A}xfrm").set(k, v)
+            x = group._element.grpSpPr.find(f"{A}xfrm")
+            for k, v in frame.items():
+                x.set(k, v)
+        return find(deck(("One", [(saved(up), {})]), change=change))[0]
+    for name, frame, mine, want in (("turned", {"rot": "5400000"}, {}, up.transpose(T.ROTATE_270)), ("turned inside a turned one", {"rot": "5400000"}, {"rot": "5400000"}, up.transpose(T.ROTATE_180)),
+                                    ("turned inside a mirrored one", {"flipH": "1"}, {"rot": "5400000"}, up.transpose(T.ROTATE_270).transpose(T.FLIP_LEFT_RIGHT))):
+        p = grouped(frame, mine)
+        check(opened(p).size == want.size and far(opened(p), want) < 30, f"shapes: in a group, {name}", opened(p).size)
+
+    def painted(form, attrs="", turn="", inner="<a:stretch><a:fillRect/></a:stretch>"):
+        def change(d):
+            from pptx.oxml import parse_xml
+            s = d.slides[0]
+            rel = s.shapes[1]._element.blipFill.blip.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed")
+            space = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+            s.shapes._spTree.append(parse_xml(f'<p:sp {space}><p:nvSpPr><p:cNvPr id="77" name="f"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm {turn}><a:off x="0" y="0"/><a:ext cx="900000" cy="600000"/></a:xfrm>'
+                                              f'<a:prstGeom prst="{form}"><a:avLst/></a:prstGeom><a:blipFill {attrs}><a:blip r:embed="{rel}"/>{inner}</a:blipFill></p:spPr></p:sp>'))
+        return find(deck(("One", [(whole, {})]), change=change))[1]
+    p = painted("ellipse")
+    check(red(opened(p)) == 0 and not p.aside, "shapes: an ellipse painted with a picture is cut as well")
+    check([painted("star5").aside, painted("rect", inner="<a:tile/>").aside, painted("ellipse", inner='<a:stretch><a:fillRect l="20000"/></a:stretch>').aside, painted("rect", turn='rot="5400000"').aside,
+           painted("rect", 'rotWithShape="1"', 'rot="5400000"').aside, painted("rect", 'rotWithShape="1"', 'flipH="1"').aside] == ["shape"] * 3 + ["turned", "", "turned"], "shapes: paint that is tiled, smaller than its shape, or may not turn with it, waits")
+
+    def held(d):
+        layout = d.slide_layouts[8]  # picture with caption
+        ph = next(x for x in layout.placeholders if x.placeholder_format.type is not None and "PICTURE" in str(x.placeholder_format.type))
+        pr = ph._element.spPr
+        for g in pr.findall(f"{A}prstGeom"):
+            pr.remove(g)
+        pr.append(etree.fromstring('<a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="ellipse"><a:avLst/></a:prstGeom>'))
+        s = d.slides.add_slide(layout)
+        next(x for x in s.placeholders if "PICTURE" in str(x.placeholder_format.type)).insert_picture(io.BytesIO(whole))
+    p = find(deck(("One", []), change=held))[0]
+    check(p.look.corner == (0.5, 0.5) and not p.aside and opened(p).getpixel((1, 1)) == (255, 255, 255), "shapes: a placeholder's shape is its layout's", (p.look, p.aside))
+
+    # over HTTP: nothing hidden is sent unless he includes it
+    star = shaped("slides", whole, "star5")
+    both = deck(("One", [(saved(tinted(BLUE)), {})]), ("Two", [(whole, {})]), change=lambda d: d.slides[1].shapes[1]._element.spPr.find(f"{A}prstGeom").set("prst", "star5"))
+    model = Model(drp.HUB)
+    async with wp.serving(model) as (server, http):
+        read = (await http.post("/document/read", content=both)).json()
+        usual = await describe(http, both)
+        sent = [colour_of(Image.open(io.BytesIO(i))) for i in model.images]
+        alone = (await describe(http, star))[0]
+        ask = {"question": drp.QUESTION, "document": wp.b64(both), "pictures": {"run": usual[2], "texts": texts(usual[3])}}
+        _, rings, _ = await wp.follow(http, "/ask", ask)
+        await wp.ended(rings[0]["run_id"])
+        asked = await describe(http, both, ["S2.p1"])
+    check([p["aside"] for p in read["pictures"]] == ["", "shape"] and sent == ["blue"] and alone == 422, "shapes: a star is not sent when the button is pressed, and the page is told why", (read["pictures"], sent, alone))
+    check([d["ids"] for d in asked[3]["described"]] == [["S2.p1"]] and len(model.images) == 2, "shapes: it is when the asker includes it")
+    told = wp.payload(wp.events_of(rings[0]["run_id"]), "choir_input")["document"]["not_read"]
+    check(any("1 in a shape that hides part of it, and that part would be sent too." in x for x in told) and read_document(both).words, "shapes: and the panel is told why it wasn't read", told)
+
+
 # ---------------------------------------------------------------- the describer's run
 
 async def part_run() -> None:
@@ -440,7 +585,7 @@ async def part_run() -> None:
     from choir.describer import PROMPT
     from core.config import config_snapshot
     from document.carry import PINS
-    check(PINS[PROMPT] == "917fe851536e887f622b52ebc0fa2ff95adfd67d5064043325812ac7395d6e3d", "run: the picture prompt is pinned to the brief's hash")
+    check(PINS[PROMPT] == "683407c32214ba2ad311fdf5a1ca6822065efdf35b69e264e35a34708a050b7b", "run: the picture prompt is pinned to the brief's hash")
     check("describer" not in config_snapshot()["roles"], "run: a deliberation's record of its config doesn't change")
     logo = saved(tinted(GOLD, (90, 60)))
     shot, cut = photograph(), saved(halves((260, 180)))
@@ -516,7 +661,7 @@ async def part_run() -> None:
     check(nothing and little.status_code == 200 and little.headers["cache-control"] == "no-store", "run: reading a file and drawing its pictures small makes no call and writes nothing")
     drawn = little.json()
     check([p["ids"] for p in read["pictures"]] == [["S1.p1", "S2.p1", "S3.p1"], ["S1.p2"], ["S2.p2"], ["S3.p2", "S3.p3"], *([f"S4.p{n}"] for n in range(1, 5))]
-          and [p["clutter"] for p in read["pictures"]] == [True] + [False] * 7 and set(drawn) == {p["ids"][0] for p in read["pictures"]}, "run: the page is given each different picture, its places, and which are clutter", read["pictures"])
+          and [p["aside"] for p in read["pictures"]] == ["clutter"] + [""] * 7 and set(drawn) == {p["ids"][0] for p in read["pictures"]}, "run: the page is given each different picture, its places, and which are clutter", read["pictures"])
     check(all(v.startswith("data:image/jpeg;base64,") for v in drawn.values()) and all(0 < p["likely_usd"] < 0.01 for p in read["pictures"]), "run: and its likely cost")
     status, rings, run_id, got = usual
     folder = offline_traces.root() / run_id
@@ -558,7 +703,7 @@ async def part_run() -> None:
     check(lost == [["S2.p2"], ["S3.p2", "S3.p3"]] and len(failing[3]["described"]) == 5 and json.loads((offline_traces.root() / failing[2] / "summary.json").read_text())["status"] == "complete",
           "run: one that fails and one that can't be read are said to be unread, and the rest go on", failing[3])
     ending = json.loads((offline_traces.root() / capped[2] / "summary.json").read_text())
-    check(ending["status"] == "failed" and ending["annotations"]["failure"]["class"] == "budget_exhausted" and 1 <= capped_calls <= 4 and len(capped[3]["described"]) + len(capped[3]["unread"]) == 7,
+    check(ending["status"] == "failed" and ending["annotations"]["failure"]["class"] == "budget_exhausted" and [ending["annotations"]["failure"][k] for k in ("stage", "role")] == ["describer"] * 2 and 1 <= capped_calls <= 4 and len(capped[3]["described"]) + len(capped[3]["unread"]) == 7,
           "run: the cap stops it, and each picture is accounted for", (ending["status"], ending["annotations"].get("failure"), capped_calls, capped[3]))
     from choir.describer import chosen
     from document.pictures import find
@@ -736,7 +881,7 @@ async def part_quotes() -> None:
 
 # ---------------------------------------------------------------- the page
 
-BOX = ("h", "count", "redraw", "brief", "sendable", "sentence", "drawDoc", "addDoc", "send", "unasked", "MOST", "base64", "dots", "list", "PICS_AT_MOST", "toRead", "picAt", "shot", "picHtml", "picsHtml", "drawPics", "smallPics",
+BOX = ("h", "count", "redraw", "brief", "sendable", "sentence", "drawDoc", "addDoc", "send", "unasked", "MOST", "base64", "dots", "list", "PICS_AT_MOST", "ASIDE", "toRead", "picAt", "shot", "picHtml", "picsHtml", "drawPics", "smallPics",
        "readPics", "picsCame", "picsBack", "dropDoc")
 
 
@@ -744,7 +889,7 @@ def part_page() -> None:
     evil = "<img src=x onerror=alert(1)>"
     outline = {"format": "pptx", "words": 7, "not_read": ["Pictures were not read, nor any words inside them: 6."], "pictures_unread": ["1 in a format that can't be read; replace it with a PNG if it matters."],
                "parts": [{"id": f"S{n}", "title": f"{t} {evil}", "depth": 0, "words": 7} for n, t in ((1, "Plan"), (2, "Money"), (3, "Risks"))],
-               "pictures": [{"ids": ["S1.p1", "S2.p1", "S3.p1"], "clutter": True, "likely_usd": 0.001}, {"ids": ["S1.p2"], "clutter": False, "likely_usd": 0.002}, {"ids": ["S2.p2", "S3.p2"], "clutter": False, "likely_usd": 0.0025}]}
+               "pictures": [{"ids": ["S1.p1", "S2.p1", "S3.p1"], "aside": "clutter", "likely_usd": 0.001}, {"ids": ["S1.p2"], "aside": "", "likely_usd": 0.002}, {"ids": ["S2.p2", "S3.p2"], "aside": "", "likely_usd": 0.0025}]}
     small = {"S1.p1": "data:image/jpeg;base64,AA", "S1.p2": "data:image/jpeg;base64,BB", "S2.p2": None}
     file = "{name: 'secret-deck.pptx', size: 9, arrayBuffer: async () => 'BYTES'}"
     start = f"answers = [said(200, {json.dumps(outline)}), said(200, {json.dumps(small)})]; $('question').value = 'Why?'; await addDoc({file}); await 0; await 0; await 0; const box = () => $('pics').innerHTML; const list1 = {json.dumps([evil + ' the red one', 'the blue one'])};"
@@ -753,6 +898,8 @@ def part_page() -> None:
     check([c[0] for c in got["calls"]] == ["/document/read", "/document/pictures/small"], "page: and describes nothing until it is pressed", got["calls"])
     check("Probably a logo or decoration" in got["pics"] and 'data-picwant="S1.p1"' in got["pics"] and "data:image/jpeg;base64,AA" in got["pics"], "page: a logo is listed, with a way to include it")
     check("1 in a format that can&#39;t be read; replace it with a PNG if it matters." in got["doc"], "page: what can't be read says why", got["doc"][-600:])
+    odd = wp.ran(start + "doc.outline.pictures[0].aside = 'shape'; doc.outline.pictures[2].aside = 'turned'; drawPics(); return box();", *BOX)
+    check("Its shape hides part of it, and that part would be sent too" in odd and "It is turned in a way" in odd and odd.count("data-picwant") == 2 and "Read the picture too" in odd, "page: one whose shape hides part of it is listed with that reason", odd[:900])
     more = wp.ran(start + "doc.want['S1.p1'] = true; drawPics(); const a = box(); answers = [said(200, {})]; await readPics(); return [a, calls[2]];", *BOX)
     check("Read the 3 pictures too" in more[0] and json.loads(more[1][1]["body"]) == {"document": "QUJD", "pictures": ["S1.p1", "S2.p1", "S3.p1", "S1.p2", "S2.p2", "S3.p2"]}, "page: a logo that is ticked is asked for by its places", more)
     flow = start + """const steps = []; const now = {run_id: 'w', described: [], unread: []};
@@ -869,7 +1016,7 @@ async def part_cli() -> None:
     check(refused == [2, 2], "cli: it needs a document, and someone to check it")
 
 
-PARTS = {"plain": part_plain, "find": part_find, "run": part_run, "given": part_given, "quotes": part_quotes, "page": part_page, "list": part_list, "cli": part_cli}
+PARTS = {"plain": part_plain, "find": part_find, "run": part_run, "shapes": part_shapes, "given": part_given, "quotes": part_quotes, "page": part_page, "list": part_list, "cli": part_cli}
 
 
 def main() -> int:

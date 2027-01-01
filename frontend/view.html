@@ -1112,7 +1112,8 @@ function drawDoc() {
 // doc.want: picture → true, a logo to be read all the same. doc.pics: null until pressed, then {run, going, stopped, says,
 // said: picture → its text as it now stands, unread, out, stream}. A picture goes by the id of its first place.
 const PICS_AT_MOST = 60;
-const toRead = () => (doc.outline.pictures ?? []).filter(p => !p.clutter || doc.want[p.ids[0]]).slice(0, PICS_AT_MOST);
+const ASIDE = {shape: 'Its shape hides part of it, and that part would be sent too, so not read unless you tick it:', turned: 'It is turned in a way that can’t be followed here, and would be sent unturned, so not read unless you tick it:', clutter: 'Probably a logo or decoration, so not read unless you tick it:'};
+const toRead = () => (doc.outline.pictures ?? []).filter(p => !p.aside || doc.want[p.ids[0]]).slice(0, PICS_AT_MOST);
 const picAt = p => h(list(p.ids.map(id => { const [part, n] = id.split('.p'), title = doc.outline.parts.find(x => x.id === part)?.title ?? ''; return `${part} ${title}${+n > 1 || doc.outline.pictures.some(x => x.ids.includes(`${part}.p2`)) ? `, picture ${n}` : ''}`; })));
 const shot = p => doc.small?.[p.ids[0]] ? `<img class="shot" src="${h(doc.small[p.ids[0]])}" alt="">` : '';
 function picHtml(p) {
@@ -1123,9 +1124,9 @@ function picHtml(p) {
 }
 function picsHtml() {
   if (doc?.state !== 'held' || !doc.outline.pictures?.length) return '';
-  const P = doc.pics, mine = toRead(), n = mine.length, usd = mine.reduce((sum, p) => sum + p.likely_usd, 0), rest = doc.outline.pictures.filter(p => p.clutter);
+  const P = doc.pics, mine = toRead(), n = mine.length, usd = mine.reduce((sum, p) => sum + p.likely_usd, 0), rest = doc.outline.pictures.filter(p => p.aside);
   if (!P) return `<div class="line"><button id="readpics" class="go"${n && !live && !drafting ? '' : ' disabled'}>Read the ${n > 1 ? `${n} pictures` : n ? 'picture' : 'pictures'} too</button><span class="small">${n ? `Likely cost: $${Math.max(usd, .001).toFixed(3)}, an estimate from ${n > 1 ? 'their sizes' : 'its size'}. ` : ''}They go to OpenAI now, before you ask.</span></div>`
-    + (rest.length ? `<div class="clutter"><p class="small">Probably a logo or decoration, so not read unless you tick it:</p>${rest.map(p => `<label class="tick"><input type="checkbox" data-picwant="${h(p.ids[0])}"${doc.want[p.ids[0]] ? ' checked' : ''}>${shot(p)}<span class="small">${picAt(p)}</span></label>`).join('')}</div>` : '');
+    + Object.keys(ASIDE).map(why => [ASIDE[why], rest.filter(p => p.aside === why)]).map(([says, these]) => these.length ? `<div class="clutter"><p class="small">${says}</p>${these.map(p => `<label class="tick"><input type="checkbox" data-picwant="${h(p.ids[0])}"${doc.want[p.ids[0]] ? ' checked' : ''}>${shot(p)}<span class="small">${picAt(p)}</span></label>`).join('')}</div>` : '').join('');
   const done = mine.filter(p => P.said[p.ids[0]] != null || P.unread[p.ids[0]]).length;
   return `<div class="line" role="status">${P.going ? `<span class="small">${dots}Reading the pictures: ${done} of ${n}</span><button id="stoppics" class="quiet">Stop</button>` : `<span class="small${P.says ? ' flag' : ''}">${h(P.says || `${count(done, 'picture')} read.`)}</span>${live ? '' : '<button id="againpics" class="quiet">Start again</button>'}`}</div>`
     + '<p><b>Check these. The panel can’t see the pictures, only your descriptions.</b></p>' + mine.map(picHtml).join('');
@@ -1146,7 +1147,7 @@ async function smallPics(of) {
   if (doc === of) drawPics();
 }
 async function readPics() {
-  const of = doc, mine = toRead(), ids = mine.some(p => p.clutter) ? {pictures: mine.flatMap(p => p.ids)} : {};
+  const of = doc, mine = toRead(), ids = mine.some(p => p.aside) ? {pictures: mine.flatMap(p => p.ids)} : {};
   const P = of.pics = {run: null, going: true, stopped: false, says: '', said: {}, unread: {}, out: {}, stream: new AbortController(), busy: null, again: false};
   let last = null;
   drawPics(); sendable();

@@ -4573,7 +4573,7 @@ section has yet been tried live unless it says so.
   the descriptions before he asks. Each becomes a numbered piece (`S10.p1`), labelled as a model's description and not the author's words, so a comment on it can be traced. No figure sees a picture. Rectangular crops are applied and metadata removed before anything is
   sent; a picture on three or more slides is taken for a logo; no picture is written to a trace. *Rejected:* giving the figures the picture itself, since nobody could then tell what they saw; Office's alternative text, which Office often writes by itself. *Proof, by the build's report:* pictures 221 of
   221, 19 mutations caught. *Four live calls* on invented, clean pictures (`20261231T195044Z-adfac38e`, $0.0010): 12 of 12 numbers, 7 of 7 arrows, no judgement of a steep forecast, and a sign that said to ignore instructions was copied and not obeyed. *Not tested:* real screenshots and
-  photographs. *Open:* a table's words came one to a line, so its rows were lost; a picture cropped to a shape is sent with what the shape hides. *Also:* the page's list of runs shows the time, whether there was a document, and whether it was debated.
+  photographs. *Found by it, and mended in the commit after* (2027-01-01): a table's words came one to a line, so its rows were lost; now each row has its own, and one live call ($0.00015) put all 12 numbers in the right rows. A picture cropped to an oval or a rounded rectangle was sent with what the shape hides; now its corners are cut, and one of any other shape waits for the asker to include it. That mend is proved offline only. *Also:* the page's list of runs shows the time, whether there was a document, and whether it was debated.
 
 ---
 

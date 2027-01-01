@@ -26,7 +26,7 @@ PINS = {
     "document_figure.md": "323a51f4a13064bb08a3ecd9012d93ade111574a30c45ffbddbdf48c04054fb2",
     "document_editor.md": "dbbe59198248f6f4adfefd5d6bb0333672af33cf44c28de0887508404d5703a8",
     "document_detective.md": "cbc22b665c187ca4142a2eac14b5dc2d70fd71e5f342dac7c647d7baa80b9941",
-    "document_picture.md": "917fe851536e887f622b52ebc0fa2ff95adfd67d5064043325812ac7395d6e3d",
+    "document_picture.md": "683407c32214ba2ad311fdf5a1ca6822065efdf35b69e264e35a34708a050b7b",
     "document_writer.md": "93cdb9b51f4235bb80ddd2bee935de44dec6260b7e57ac2b93d640ad0979902f",
 }
 MAX_WORDS = 12_000

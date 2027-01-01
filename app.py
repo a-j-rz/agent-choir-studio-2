@@ -154,7 +154,7 @@ async def document_read(request: Request):
     found = await asyncio.to_thread(find, data)
     return {"format": record.format, "words": record.words, "not_read": given.not_read, "parts": [
         {"id": p.id, "title": title_of(p), "depth": len(p.under), "words": part_words(p)} for p in record.parts],
-        "pictures": [{"ids": ids, "clutter": p.clutter, "likely_usd": likely_usd(p)} for p, ids in different(found)],
+        "pictures": [{"ids": ids, "aside": p.aside, "likely_usd": likely_usd(p)} for p, ids in different(found)],
         "pictures_unread": because([{"count": p.count, "why": p.why} for p in found])}
 
 

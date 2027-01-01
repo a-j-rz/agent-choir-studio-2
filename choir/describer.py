@@ -77,11 +77,11 @@ def together(d: Description) -> str:
 # ---------------------------------------------------------------- which, and what it may cost
 
 def chosen(found, wanted: list[str] | None = None) -> list[tuple[Any, tuple[str, ...]]]:
-    """(a picture, its places) for each call. Without `wanted`, each that isn't probably a logo or decoration. The same
+    """(a picture, its places) for each call. Without `wanted`, each that isn't set aside (document.pictures: aside). The same
     picture in several places is described once."""
     from document.pictures import different
     if wanted is None:
-        asked = [(p, ids) for p, ids in different(found) if not p.clutter]
+        asked = [(p, ids) for p, ids in different(found) if not p.aside]
     else:
         if unknown := set(wanted) - {p.id for p in found if not p.why}:
             raise DescriberRefused(f"{len(unknown)} of these pictures can't be described, or are not in this file. Add the file again.")
@@ -112,7 +112,7 @@ async def describer_run(trace: RunTrace, found, asked: list[tuple[Any, tuple[str
     trace.emit("pictures_found", ROLE, {
         "document_prompt": {f"prompts/{PROMPT}": sha}, "instructions": prompt, "image_detail": IMAGE_DETAIL,
         "asked": [{"ids": list(ids), "key": p.key} for p, ids in asked],
-        "not_asked": [{"id": p.id or None, "parts": list(p.parts), "count": p.count, "why": p.why or ("clutter" if p.clutter else "too_many")}
+        "not_asked": [{"id": p.id or None, "parts": list(p.parts), "count": p.count, "why": p.why or p.aside or "too_many"}
                       for p in found if not any(p.id in ids for _, ids in asked)]})
     turns, spent = asyncio.Semaphore(DESCRIBER_AT_ONCE), []
 
@@ -193,5 +193,5 @@ def taken_back(found, run_dir: Path, texts: dict[str, str]) -> dict[str, Any]:
         "pictures": [{"id": i, "key": p.key, "image_sha256": was[i]["image_sha256"], "text": said[i], "text_sha256": _sha(said[i]),
                       "corrected": said[i] != was[i]["text"]} for i, p in by.items() if i in said],
         "left": [{"id": p.id or None, "parts": list(p.parts), "count": p.count, "why": p.why or (
-            "left_out" if p.id in was else "failed" if p.id in failed else "clutter" if p.clutter else "too_many")}
+            "left_out" if p.id in was else "failed" if p.id in failed else p.aside or "too_many")}
             for p in found if p.id not in said]}

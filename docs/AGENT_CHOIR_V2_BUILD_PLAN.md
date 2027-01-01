@@ -40,7 +40,8 @@ flowchart TD
     P10 --> P11["11 · Regression set +<br/>external trace comparison"]:::done
     P11 --> P12["12 · Behaviour study<br/>a hundred questions"]:::done
     P12 --> P13["13 · V2 closed<br/>and handed on"]:::done
-    P13 --> V21["V2.1 · A document<br/>for the panel"]:::next
+    P13 --> V21["V2.1 · A document<br/>for the panel"]:::done
+    V21 --> CLOUD["Next · The cloud"]:::next
 
     subgraph Machine["Prove the machine — on four figures"]
         P1
@@ -1256,8 +1257,11 @@ killed mid-run and resumed without repeating a question, shown offline and once 
 distribution report, from code; the blind sample's sealed scores. *Out:* changing anything on the
 results during the study; a prompt change mid-batch voids the batch.
 
-**V2.1 — a document upload, next** (owner, 2026-12-03; placed after V2's close and before the cloud move,
-2026-12-26, S18; go-ahead to build, Word and PowerPoint first, 2026-12-29, S21). *A plan, not a result.* After Phase
+**V2.1 — a document upload** (owner, 2026-12-03; placed after V2's close and before the cloud move,
+2026-12-26, S18; go-ahead to build, Word and PowerPoint first, 2026-12-29, S21). ✅ **Done 2027-01-01** (Decisions S21 to
+S25): a document reaches the panel, its comments are traced, a Writer drafts new wording into the asker's own file,
+and its pictures are described if asked ([GIVE_IT_A_DOCUMENT.md](GIVE_IT_A_DOCUMENT.md)). Not seen live: a debate about a
+document. Not measured: the question at the end of the plan below. Next: the cloud. *The plan follows as written.* After Phase
 12, on V2 as tagged: a user's document given to the Choir as the subject of a question, following
 the fact pack's pattern. Text intake, split at the document's own headings, frozen and hashed,
 given whole to every figure, cited by section id, with its own `proposal` reconciliation channel,

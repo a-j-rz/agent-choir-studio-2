@@ -1,6 +1,6 @@
 # How it works
 
-*One question, from the moment you ask it to the moment the Detective signs off. For a picture of the parts, see [How it is built](https://a-j-rz.github.io/agent-choir-studio-2/built/). For why any of this exists, see [Why](WHY.md).*
+*One question, from the moment you ask it to the moment the Detective signs off. For a picture of the parts, see [How it is built](https://a-j-rz.github.io/agent-choir-studio-2/built/). For why any of this exists, see [Why](WHY.md). For a question about a file of your own, see [Give it a document](GIVE_IT_A_DOCUMENT.md).*
 
 ## The rule underneath
 
@@ -35,7 +35,7 @@ The Host never answers a question worth debating. It decides what should happen 
 
 That first decision is the cheapest one in the system and may be the most valuable. A question that doesn't need four philosophers shouldn't get them.
 
-If it goes ahead, the Host restates the question as one neutral sentence. A question about the panel's own lives or beliefs is asked of "each thinker", so they answer for themselves. That sentence is what the figures see. They never see your own words, your opinion, the score, or why they were picked. If they did, you couldn't tell whether they were reasoning or just agreeing with you.
+If it goes ahead, the Host restates the question as one neutral sentence. A question about the panel's own lives or beliefs is asked of "each thinker", so they answer for themselves. That sentence is what the figures see. If the question is about a document, they see the whole document too. They never see your own words, your opinion, the score, or why they were picked. If they did, you couldn't tell whether they were reasoning or just agreeing with you.
 
 ## 2. The Researcher finds facts, if any are missing
 
@@ -45,9 +45,11 @@ Then code opens the page itself and looks for those words. If they aren't there,
 
 The figures get the fact, its date, how good the source is, and a note if it's disputed. They don't get the link.
 
+**With a document, the Researcher is switched off,** before the debate and during it. A search could carry your document outside. What it would have looked for is recorded.
+
 ## 3. The score picks the route
 
-The Host marks the question from 0 to 2 on five things:
+The Host marks the question from 0 to 2 on five things. If there's a document, it reads that first, and scores what judging this one takes:
 
 - **Value conflict:** do people who disagree want different things?
 - **Interpretive ambiguity:** do the key words mean different things to different people?
@@ -59,7 +61,7 @@ Code adds them up. A question with several parts is scored part by part, and the
 
 ## 4. The Host picks four
 
-Code searches every figure's books for the question and shows the Host the opening of the three best passages from each. The Host then assesses every figure, one by one, on whether the question falls in their field, whether it suits them, and whether their books have anything to say about it. It picks four. Then it picks a second four from those left over.
+Code searches every figure's books for the question and shows the Host the opening of the three best passages from each. The Host then assesses every figure, one by one, on whether the question falls in their field, whether it suits them, and whether their books have anything to say about it. It picks four, with the document in front of it if there is one. Then it picks a second four from those left over.
 
 You see both, and the restated question. You can correct the question once, and the Host starts again. You can ask either four, usually: the second is missing if the Host got it wrong, and after you correct the question it's the first four again. You can't name a figure, because how well the Host chooses is one of the things being studied, and it's judged on its first four.
 
@@ -91,6 +93,8 @@ If it meets something modern it can ask the **Oracle**, up to three times a turn
 
 If its books don't settle the matter, a figure can say so. That counts as an answer.
 
+With a document, a figure also gives up to five points about it. Each names a place, and the passages behind it, if any.
+
 ## 6. Alone, or in a debate
 
 **Alone:** each of the four takes one turn and never learns who else was asked.
@@ -113,7 +117,7 @@ After each round but the last, the Host checks whether the argument has come to 
 
 ## 7. The Editor writes the answer
 
-The Editor gets the whole debate, with every passage anyone cited. It audits first, figure by figure: did they answer, and do their passages support them? Then it writes, in its own voice, saying who said what. You choose the length: a paragraph, three, or a short essay.
+The Editor gets the whole debate, with every passage anyone cited. It audits first, figure by figure: did they answer, and do their passages support them? Then it writes, in its own voice, saying who said what. You choose the length: a paragraph, three, or a short essay. With a document it's always one paragraph, and the figures' points follow it as recommendations.
 
 It isn't a fifth voice. It can't search, can't add an argument nobody made, and can't say a figure changed its mind unless the figure said so. It must always say what would change the answer, and it never gives a percentage.
 
@@ -134,6 +138,7 @@ The Detective reads everything and changes nothing. It's separate from the Edito
 | The Oracle | The figure carries on without the explanation, and the gap is recorded |
 | The Detective's reading | The answer stands, without it. The word check and the report still run |
 | Spending reaches 50 cents | The run stops |
+| One picture can't be described | The others are, and you're told which wasn't |
 | You close the page, or leave a question unanswered for 15 minutes | The run is abandoned |
 
 **A poor answer is never retried.** Asking again until it looks right would hide exactly what this is meant to show.
@@ -148,6 +153,10 @@ Every part of a run starts on the cheapest model, with more or less thinking tim
 
 One has. When a figure answered a colleague who'd made a planted mistake, the cheap model, as it was set up, never objected, and with other wording or more thinking time it managed 10 turns of 16. The next one up objected in 14. So rounds two and three use that one, and they're most of what a debate costs.
 
+Two more work beside a run and never in one: the one that describes a document's pictures, and the Writer, which drafts new wording. Both use the cheapest.
+
 ## What leaves your machine
 
 The books, the indexes and all the searching stay on your machine. What goes to the model is the question, the instructions, the openings of a few passages from every figure for the Host to choose by, and whatever a figure asked to see: the first 200 characters of each search result, and the passages it opened. Research questions also go to a web search service, and the pages it returns go to the Researcher.
+
+If you ask about a document, the whole of its text goes to the model as well, and nothing goes to a search. Its pictures go only if you press for them to be read. [What is sent, and when](GIVE_IT_A_DOCUMENT.md#what-leaves-your-machine-and-when).

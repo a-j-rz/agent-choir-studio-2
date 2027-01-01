@@ -4,6 +4,8 @@
 
 Ask a question. A Host picks four historical figures from twenty-eight and has them argue it out, each from nothing but their own books. An Editor writes the answer. Then a Detective goes through everything that was said, looking for anything the figures shouldn't have known.
 
+Or hand them a Word or PowerPoint file of your own. The four judge it from their books, and each comment can be traced to a place in your file and the passage behind it, if it has one. [Give it a document](docs/GIVE_IT_A_DOCUMENT.md) follows one all the way.
+
 ![A debate in the browser, in its second round](docs/images/debate.png)
 
 *A debate in progress. Each figure can search only its own books, and every search is recorded.*
@@ -112,7 +114,9 @@ Then start it, and open http://127.0.0.1:8000:
 uvicorn app:app
 ```
 
-**What it costs:** recent debates took five to ten minutes and 10 to 16 cents. A simpler question, where each figure answers alone, took three to four and a half minutes and under 2 cents. A run stops itself at 50 cents.
+**To ask about a document,** add it under the question: a `.docx` or a `.pptx`, up to 12,000 words. Its text goes to OpenAI when you ask, and its pictures only if you press for them to be read.
+
+**What it costs:** recent debates took five to ten minutes and 10 to 16 cents. A simpler question, where each figure answers alone, took three to four and a half minutes and under 2 cents. A run stops itself at 50 cents. Reading a document's pictures, and drafting new wording for it, are runs of their own that stop at 10 cents each.
 
 **What it leaves out on purpose:** agent frameworks, hosted vector databases and ready-made retrieval pipelines. Building those loops by hand is how you find out what they do.
 
@@ -120,8 +124,8 @@ uvicorn app:app
 
 | | |
 |---|---|
-| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, the page you ask from, a fixed set of twelve questions, a study over a hundred, and [the handoff](docs/HANDOFF.md). Version two is closed, tagged `v2.0` |
-| **Next** | Version 2.1: giving the panel a document of your own |
+| **Done** | All twenty-eight figures, both kinds of run, the Researcher, the Detective, the page you ask from, a fixed set of twelve questions, a study over a hundred, and [the handoff](docs/HANDOFF.md). Version two is closed, tagged `v2.0`. Version 2.1 adds [a document of your own](docs/GIVE_IT_A_DOCUMENT.md): comments on it, and new wording in your own file. No debate about a document has been seen live yet |
+| **Next** | The cloud: the same thing, where the owner's laptop doesn't have to be |
 
 How each phase went, and what it taught, is in the [history](docs/HISTORY.md).
 
@@ -131,6 +135,7 @@ How each phase went, and what it taught, is in the [history](docs/HISTORY.md).
 |---|---|
 | Why it exists, and what it hasn't shown | [Why](docs/WHY.md) |
 | A question followed from start to finish | [How it works](docs/HOW_IT_WORKS.md) |
+| What happens to a document of your own | [Give it a document](docs/GIVE_IT_A_DOCUMENT.md) |
 | Who the figures are, and what's wrong with the line-up | [The figures](docs/THE_FIGURES.md) |
 | How leaks are found, and what's missed | [Finding leaks](docs/FINDING_LEAKS.md) |
 | What a hundred questions showed | [The hundred](docs/THE_HUNDRED.md) |

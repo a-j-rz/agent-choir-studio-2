@@ -14,6 +14,8 @@
 | **Oracle** | Explains a modern idea to a figure, without saying what to think of it |
 | **Editor** | Writes the answer from what the figures said |
 | **Detective** | Looks for anything a figure used that nobody gave it |
+| **Describer** | Says what is in a document's pictures, before the question is asked, if you press for it |
+| **Writer** | Drafts new wording for a document, after a run, for the recommendations you tick |
 
 ## The question
 
@@ -26,6 +28,15 @@
 | **Debate** (token-ring) | Up to three rounds, taking turns. For scores of 5 to 10 |
 | **Opening answers** (Round 1 baseline) | What each figure said before hearing anyone else |
 | **Disposition** | The shape of the answer: a conclusion, an even split, or not enough to go on |
+
+## A document
+
+| Word | Meaning |
+|---|---|
+| **Place** | A numbered piece of your document: `D6.3` is the third piece of the sixth section, `S10` a slide, `S10.p1` the first picture on it |
+| **Point** | One thing a figure would say to the document's author, about one place |
+| **Recommendation** (note) | One point, or several that say the same thing, as the page shows them |
+| **Gap** | A question in square brackets where the Writer lacked a fact: *[how much?]* |
 
 ## The books
 

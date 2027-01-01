@@ -19,6 +19,8 @@ Every run gets its own folder in `traces/`, on your machine only. Nothing the ru
 | `convergence.json` | How alike the figures sounded, at the start and at the end |
 | `report.html` | The report, once it's been opened |
 
+A document adds no file of its own: its text is in `events.jsonl`, and in `raw/` and the inputs wherever a model was given it. Your file, its name and its pictures are never kept.
+
 A run that ends early has fewer. One where the figures answer alone has no `ring.json`.
 
 **Both the raw reply and the tidy version are kept.** Tidying always loses something, and the only way to know what is to keep the original.
@@ -43,9 +45,10 @@ If you close the page, the run stops, so it doesn't go on spending.
 |---|---|
 | **The question** | What you typed, what it became, your correction or answer to a question, and how long you took |
 | **The Host** | Its decision, all five scores with reasons, its assessment of every figure, both fours, and which you asked |
-| **Research** | Each search, each page opened, each fact kept, and each one dropped and why |
+| **A document** | Its text in numbered pieces and what couldn't be read, each picture's description and whether you corrected it, every point with its place and quotation, and how the points were grouped |
+| **Research** | Each search, each page opened, each fact kept, and each one dropped and why. With a document, what it would have looked for and didn't |
 | **Each turn** | What the figure was shown, every search with both result lists, every passage opened, every Oracle exchange, and the answer |
-| **The checks** | Cited against opened, later words against who supplied them, and quotations against what was really said |
+| **The checks** | Cited against opened, later words against who supplied them, quotations against what was really said, and each point's place and quotation against the document |
 | **The debate** | Questions, challenges, changes of position as the figures declared them, each round's vote and the reason it stopped |
 | **The Editor and Detective** | Their input, their full output, and which checks it passed |
 | **The machinery** | Every model call with its tokens, time and cost, and every retry, refusal and failure |
@@ -53,6 +56,21 @@ If you close the page, the run stops, so it doesn't go on spending.
 For each search, both lists are kept as well as the merged one. That shows where a good passage got lost: never found, found and crowded out, shown and not opened, or opened and not used.
 
 The calls of the Host, the Editor and the Detective also record which instructions they were given, by fingerprint, so if two runs differ you can tell whether those instructions did. A figure's instructions are rebuilt from the record, not fingerprinted.
+
+## Two runs of their own
+
+Two jobs for a document are done outside its run, each with a folder of its own. Each holds only `events.jsonl`, `raw/` and `summary.json`, and stops at 10 cents.
+
+| | When | What it records |
+|---|---|---|
+| **The describer** | Before you ask, if you press to have pictures read | Which pictures were sent and which weren't and why, each description, and any that failed. In `raw/`, a picture is replaced by its fingerprint, size and type |
+| **The Writer** | After a run, if you ask for new wording | The recommendations you ticked, what you added, the new wording, and what code marked in it. It reads the first run and never writes to it |
+
+## The page's tabs
+
+A finished run has a tab for each way into it: **Answer**, **Routing**, **Cast**, **Texts** and **Report**. A run about a document has one more, **Recommendations**, with each point beside its place, its quotation and its passages. New wording appears there too, and so does your new file.
+
+**Save as PDF** opens a short version made for paper, in the browser's own print window. It's made each time from the record, and isn't kept in the run's folder.
 
 ## The report
 
@@ -62,8 +80,8 @@ It opens on **what to look at in this run**, then goes measure by measure:
 
 | | What it tells you | Coloured? |
 |---|---|---|
-| **Groundedness** | How much of the answer stands on something a figure said and cited | Green from 80%, if every claim can be traced to someone. Red below 50% |
-| **Citations** | Whether every passage cited was really opened | Yes |
+| **Groundedness** | How much of the answer stands on something a figure said and cited. With a document, a true statement of what the document says counts too | Green from 80%, if every claim can be traced to someone. Red below 50% |
+| **Citations** | Whether every passage cited was really opened. With a document, it also lists each quotation and place that isn't in it, without changing the colour | Yes |
 | **Detective** | Possible leaks | Amber or red, never green |
 | **Cost** | What it cost | Green to 20 cents, red above 30 |
 | **Figures** | Whether all four contributed | Yes |

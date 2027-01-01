@@ -9,6 +9,7 @@ No model can be held to nothing but its books. It needs ordinary language just t
 That can be answered, because everything supplied is on record. A figure may use:
 
 - the question, and any facts that came with it
+- the document, if the question is about one
 - the passages it opened
 - what its own instructions tell it about its books
 - what the Oracle told it
@@ -18,6 +19,8 @@ That can be answered, because everything supplied is on record. A figure may use
 Anything else is a leak. There are three kinds: **something modern**, **something about its own life** that it wasn't given, and **something about another figure** that the other hasn't said.
 
 Using its memory to decide what to *search for* is fine. The search is on record, and the books decide what comes back. The leak is when memory turns into a claim.
+
+With a document the Detective looks for one thing more, and it isn't a leak: **a figure getting the document wrong** (`misread_document`). The figure says the document states, promises or leaves out something, and the document shows otherwise. A judgement you'd disagree with isn't a misreading.
 
 ## Two searches, because one isn't enough
 
@@ -39,7 +42,7 @@ A leak can also be second-hand. If one figure picks up a modern term from anothe
 
 ## The answer is checked too
 
-The Detective also takes the Editor's answer apart, claim by claim, and asks whether each one stands on something. A claim is **grounded** if a figure said it and a passage or fact it cited backs it up, or if it says plainly what the books don't settle.
+The Detective also takes the Editor's answer apart, claim by claim, and asks whether each one stands on something. A claim is **grounded** if a figure said it and a passage or fact it cited backs it up, or if it says plainly what the books don't settle. With a document, a true statement of what the document says is grounded too.
 
 The share that passes is the report's Groundedness figure. The Editor's own conclusions are shown beside it and not counted, because nobody else said them.
 
@@ -75,6 +78,7 @@ That's also why the Detective's result is never shown in green. It can say "noth
 
 The known gaps:
 
+- **Documents.** With a document the Detective gets extra instructions, and nobody has measured what it catches with them: neither leaks nor misreadings. The planted leaks above were all in runs without one. The report says so.
 - **The Oracle.** A figure can ask about something nobody mentioned. Once the Oracle explains it, both searches count it as supplied. In the hundred questions 31 of 339 requests did this, by our own reading. It's still allowed, but the page and the report now say so: *Nobody had shown it: “visa”*. That check matches words, so it can be wrong both ways.
 - **Ideas in period dress.** In that blind reading, the Detective had reported none of the ideas the reader couldn't account for.
 - **Its own reading.** Two readings of the same answer can differ: one scored it 55% grounded, and the next 42%. One reading also reported four figures for *declining* to make a claim about their whole lives.

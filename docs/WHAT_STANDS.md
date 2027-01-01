@@ -35,8 +35,19 @@
 - **Only its own books,** searched by itself, each figure with its own separate index. (B5)
 - **Its world ends the year it died,** or with the date of its text if that year isn't known. Nietzsche's ends in 1889, when his mind gave out, by the owner's one exception. The date never moves to suit one idea. (K15, O13, O67)
 - **The Oracle explains modern words to it, privately.** The Oracle is told the figure's era, never its name. (C5, L4)
-- **Current facts come only from the Researcher,** and each must be found word for word on a page our own code fetched. (M1, M2)
+- **Current facts come only from the Researcher,** and each must be found word for word on a page our own code fetched. With a document there are none, because the Researcher is off. (M1, M2)
 - **27 of the 28 carry a short description of how they write and reason.** Testing on the first 24 found that it did no harm and no measurable good; the four women's were kept by the same rule, untested. Confucius goes without. (O80, Q24, Q26)
+
+## A document
+
+- **The document is judged, and each figure's own books are what it's judged by.** Code reads the file and numbers its pieces. No model does. Word and PowerPoint only, up to 12,000 words. (S21, S22)
+- **The figures, the Host, the Editor and the Detective all get the whole of it.** So the Host scores this document, not documents in general. (S22, S23)
+- **Every point names a place, and the passages behind it or none.** Code checks the place, the quotation and the opening. (S22)
+- **Nothing of it goes to a search.** The Researcher is off, since a search could carry it outside. (S22)
+- **New wording comes from a separate Writer, after the run,** for the recommendations you tick. It isn't told which figure said what, and leaves a gap for a fact it lacks. (S23)
+- **Your file comes back with the new words in it, and is never kept.** (S24)
+- **No figure sees a picture.** A model describes each one if you press for it, you correct the description, and the panel gets that, marked. (S25)
+- **What set the direction was two tests before any building.** Told to list a document's faults plainly, figures hardly differed with other books. On version two's own machinery, they argued from the books they were handed. (S19, S20)
 
 ## Checking
 

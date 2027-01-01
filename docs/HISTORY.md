@@ -24,6 +24,7 @@ Version one kept one question fixed and changed how the agents worked together. 
 | **11** | 21 Dec | Twelve fixed questions, and a tool that compares finished runs | Asked to contest, figures question and challenge far more. Left alone, they're polite |
 | **12** | 25 Dec | A hundred questions, with nine expectations sealed first | Four of the nine were wrong. The checks found few leaks, and a blind reader found some they'd missed. Run again with the machinery off, books alone did as well as everything, in a small test. [The study](THE_HUNDRED.md) |
 | **13** | 26 Dec | The last fixes, and [the handoff](HANDOFF.md) | A check that had passed every test accused three figures wrongly in its first real debate. The tests had only shown that it agreed with the old one |
+| **2.1** | 1 Jan 2027 | [A document of your own](GIVE_IT_A_DOCUMENT.md) as the subject: comments, new wording, pictures described | See below |
 
 ## Phase 10
 
@@ -36,6 +37,14 @@ Until now everything had been tested by running it. This was the first time some
 - **"Each thinker" meant somebody else.** Asked a question of each thinker, three of four figures first said they couldn't speak for the others. Nobody had told them they were the thinkers. One line now does, and in a test it cut the misreadings from 11 in 12 to none.
 - **The Detective accused a figure of knowing what we'd told it.** It's now shown the same instructions.
 - **The line-up was 22 men and 2 women,** and nobody had written that down. [The figures](THE_FIGURES.md) does now.
+
+## Version 2.1
+
+- **The first test sent us back to think.** Asked for a document's faults in plain words, figures said much the same whoever's books they held. A second test, on version two's own machinery, went the other way: handed Machiavelli's books as his own, Kant found a case for deceit. Then it was built.
+- **The Host can't score what it hasn't seen.** Shown only the question, it gave the invented library plan 1 of 10. Shown the plan as well, it gave 5, the one time we tried.
+- **A check can be wrong in the other direction too.** In the first live run, three correct quotations were marked wrong: each figure had named a section, and the words were in a paragraph of it.
+- **A number check isn't a truth check.** Code marks new numbers and names in the Writer's draft. It can't see a claim that says too much in plain words.
+- **What's hidden is still in the file.** A picture cropped on a slide keeps the part you cropped away. That part is now cut off before a picture is sent, and so are the corners an oval hides.
 
 ## Lessons that outlasted their phase
 
