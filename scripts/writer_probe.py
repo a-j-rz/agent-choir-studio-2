@@ -10,7 +10,7 @@ scripts.document_run_probe's fake model and its invented documents; the page's o
     checks    each other check on the Writer's answer, both ways
     input     what the Writer is sent, and the source run's files afterwards
     failed    a call that fails, is stopped or can't be read; one at a time; what may not be asked
-    tab       the box and the Recommendations tab, drawn by the page's own code: the button that leads there, the length
+    tab       the box and the recommendations, drawn by the page's own code: the button that leads there, the length
               held, everything escaped, each failed check beside its recommendation
 
 `--plain-ask` and `--draw` are what the first part runs in each of the two trees.
@@ -50,22 +50,37 @@ FILE_NAME = "vexillum-private-draft.docx"
 # ---------------------------------------------------------------- the app, on the fakes
 
 class Model(drp.Model):
-    """The deliberation's fakes, and a Writer. writer(message) → its answer, an error to raise, or a wait."""
+    """The deliberation's fakes, and a Writer. writer(message) → its answer, an error to raise, or a wait. asker(message)
+    the same, for the call before the draft: unless told otherwise everything is to rewrite, and nothing is asked."""
 
-    def __init__(self, *args, writer=None, **more):
+    def __init__(self, *args, writer=None, asker=None, **more):
         super().__init__(*args, **more)
-        self.writer = writer
+        self.writer, self.asker = writer, asker or sorts()
 
     async def create(self, *, timeout=None, **request):
-        if drp.seat(request) != "writer_output":
+        if drp.seat(request) not in ("writer_output", "writer_asking"):
             return await super().create(timeout=timeout, **request)
         self.sent.append(json.loads(json.dumps(request)))
-        got = self.writer(json.loads(request["input"][0]["content"]))
+        got = (self.writer if drp.seat(request) == "writer_output" else self.asker)(json.loads(request["input"][0]["content"]))
         if asyncio.iscoroutine(got):
             got = await got
         if isinstance(got, Exception):
             raise got
         return probe.FakeRaw({"output": [probe.message(got)]}, request)
+
+
+def sorts(kinds=None, questions=(), to_do=()):
+    """An asker: each comment `rewrite`, or what kinds says of it."""
+    return lambda sent: {"sorted": [{"id": c["id"], "kind": (kinds or {}).get(c["id"], "rewrite")} for c in sent["comments"]],
+                         "questions": list(questions), "to_do": list(to_do)}
+
+
+async def drafted(http, run_id, notes, answers=(), until=None):
+    """Asking, then the draft, as the page does it: what `follow` gives of the draft, or of the asking where it is refused."""
+    status, rings, detail = await follow(http, f"/view/runs/{run_id}/asking", {"notes": notes})
+    if status != 200 or rings[-1]["type"] != "run_complete":
+        return status, rings, detail
+    return await follow(http, f"/view/runs/{run_id}/write", {"asking": rings[0]["run_id"], "answers": list(answers)}, until)
 
 
 @contextlib.asynccontextmanager
@@ -435,16 +450,16 @@ async def part_input() -> None:
         ticked = [named["id"], notes[-1]["id"]]
         model.writer = writes(text=f"Forty crowns pay for the {MARK} room, says Periander, and ninety for the next [who gives it?].")
         model.sent.clear()
-        status, rings, detail = await follow(http, f"/view/runs/{run_id}/write", {"notes": [{"id": i, "adds": x} for i, x in zip(ticked, ("ask Lydia, 12", None))]})
+        status, rings, detail = await drafted(http, run_id, [{"id": i, "adds": x} for i, x in zip(ticked, ("ask Lydia, 12", None))])
         check(status == 200, "input: the Writer's run begins", detail)
         if status != 200:
             return
         new, summary = rings[0]["run_id"], await ended(rings[0]["run_id"])
         events = events_of(new)
-        sent, told = model.sent[0], payload(events, "writer_input")
+        sent, told = model.sent[-1], payload(events, "writer_input")
         message = json.loads(sent["input"][0]["content"])
-        check(len(model.sent) == 1 and new != run_id and summary["status"] == "complete" and summary["annotations"]["writes_for"] == run_id,
-              "input: one call, in a run of its own, and its summary names the source", summary)
+        check([drp.seat(r) for r in model.sent] == ["writer_asking", "writer_output"] and new != run_id and summary["status"] == "complete" and summary["annotations"]["writes_for"] == run_id,
+              "input: one call to ask and one to draft, each in a run of its own, and its summary names the source", summary)
         check((sent["instructions"], sent["input"][0]["content"]) == (told["instructions"], told["message"])
               and sent["instructions"] == (REPO / "prompts" / "document_writer.md").read_text(encoding="utf-8"), "input: writer_input is exactly what was sent")
         from core.config import role_config
@@ -467,13 +482,13 @@ async def part_input() -> None:
         flagged = [(p["text"], p["mark"]) for p in draft["changes"][0]["new"] if p["mark"]]
         check(flagged == [("Periander", "name"), ("ninety", "number"), ("[who gives it?]", "gap")],
               "input: a name and a number from a comment are flagged; “Forty” where a table says forty isn't; the gap is marked", flagged)
-        check({k: v for k, v in after.items() if k != "draft"} == {k: v for k, v in first.items() if k != "draft"} and first["draft"] is None,
+        check({k: v for k, v in after.items() if k not in ("draft", "asking")} == {k: v for k, v in first.items() if k not in ("draft", "asking")} and first["draft"] is None and first["asking"] is None,
               "input: the comments are as they were")
         check((await http.get(f"/view/runs/{run_id}/report")).text == report, "input: the panel's report doesn't change")
         rows = (await http.get("/view/runs")).json()["runs"]
         check([r["run_id"] for r in rows] == [r["run_id"] for r in listed] and new not in json.dumps(rows), "input: it isn't listed among the deliberations")
         model.writer = writes(text="Another try.")
-        _, again, _ = await follow(http, f"/view/runs/{run_id}/write", {"notes": [{"id": ticked[0]}]})
+        _, again, _ = await drafted(http, run_id, [{"id": ticked[0]}])
         await ended(again[0]["run_id"])
         latest = (await http.get(f"/view/runs/{run_id}/comments")).json()["draft"]
         check(latest["run_id"] == again[0]["run_id"] and (offline_traces.root() / new / "events.jsonl").is_file(), "input: drafting again shows the latest, and replaces none")
@@ -486,11 +501,12 @@ async def part_failed() -> None:
     model = Model(drp.HUB, named_points(held.given.text), drp.alone, writer=writes())
     async with serving(model) as (server, http):
         run_id = await source_run(server, http, model)
-        url = f"/view/runs/{run_id}/write"
+        url = f"/view/runs/{run_id}/asking"
         first = (await http.get(f"/view/runs/{run_id}/comments")).json()
         ids = [n["id"] for n in first["notes"]]
-        await follow(http, url, {"notes": [{"id": ids[0]}]})
+        await drafted(http, run_id, [{"id": ids[0]}])
         good = (await http.get(f"/view/runs/{run_id}/comments")).json()
+        still = lambda x: json.dumps({**x, "asking": {**x["asking"], "left_s": 0}})  # noqa: E731  only its clock goes on
         was = hashes(run_id)
 
         async def forever(_=None):
@@ -500,7 +516,7 @@ async def part_failed() -> None:
                 ("an answer that can't be read", lambda m: {"changes": "none"}, None, "failed"),
                 ("a call that is stopped", lambda m: forever(), lambda r: r["type"] == "writer_input", "aborted")):
             model.writer = writer
-            status, rings, _ = await follow(http, url, {"notes": [{"id": i} for i in ids]}, until)
+            status, rings, _ = await drafted(http, run_id, [{"id": i} for i in ids], until=until)
             summary = await ended(rings[0]["run_id"])
             for _ in range(100):
                 if not server._asking:
@@ -509,7 +525,7 @@ async def part_failed() -> None:
             now = (await http.get(f"/view/runs/{run_id}/comments")).json()
             check(status == 200 and summary["status"] == want and rings[-1]["type"] != "run_complete" and not server._asking, f"failed: {name}: the run says so, and the place is free",
                   (summary["status"], rings[-1]))
-            check(now == good and hashes(run_id) == was, f"failed: {name}: the comments and the earlier draft are as they were")
+            check(still(now) == still(good) and hashes(run_id) == was, f"failed: {name}: the comments and the earlier draft are as they were")
         # one at a time, both ways
         gate = asyncio.Event()
 
@@ -518,8 +534,8 @@ async def part_failed() -> None:
             return writes()(m)
         model.writer = lambda m: waits(m)
         n = len(model.sent)
-        going = asyncio.create_task(follow(http, url, {"notes": [{"id": ids[0]}]}))
-        while len(model.sent) == n:  # its own request, not the one before
+        going = asyncio.create_task(drafted(http, run_id, [{"id": ids[0]}]))
+        while len(model.sent) < n + 2:  # its own request, not the one before
             await asyncio.sleep(0.01)
         n = len(model.sent)
         busy = [(await follow(http, u, b))[0] for u, b in ((url, {"notes": [{"id": ids[0]}]}), ("/ask", {"question": "q"}))]
@@ -536,7 +552,7 @@ async def part_failed() -> None:
         plain = Model(drp.HUB, triage=probe.TRIAGE)
         with drp.faked(plain):
             _, other, _ = await drp.run(plain)
-        check([(await http.get(f"/view/runs/{other.name}/comments")).status_code, (await follow(http, f"/view/runs/{other.name}/write", {"notes": [{"id": "C1"}]}))[0],
+        check([(await http.get(f"/view/runs/{other.name}/comments")).status_code, (await drafted(http, other.name, [{"id": "C1"}]))[0],
                (await http.get("/view/runs/20260101T000007Z-0000/comments")).status_code] == [404, 422, 404], "failed: a run without a document has neither")
 
 
@@ -556,21 +572,21 @@ DOM = """
 const els = {}, $ = id => els[id] ??= {id, value: '', innerHTML: '', textContent: '', classList: {toggle(){}, remove(){}}, disabled: false, focus(){}, setAttribute(k, v) { this[k] = v; }, addEventListener(){}, contains: () => false, querySelectorAll: () => []};
 const window = {}, document = {activeElement: null, hidden: false, querySelector: q => $(q === '#length .cap' ? 'cap' : 'q1'), querySelectorAll: () => []};
 const setTimeout = f => { f(); }, clearInterval = () => {};
-let V = null, S = {cast: {}}, models = null, live = null, run = 'r', tab = 'comments', screen = 'home', ready = true;
-let doc = null, notes = null, drafting = null; const ticks = {}, toldOf = {}, gone = {}, calls = [], files = {}, leftOut = {}, given = {}, SC = {editor: () => '<svg class="scene"></svg>'};
+let V = null, S = {cast: {}}, models = null, live = null, run = 'r', tab = null, screen = 'home', ready = true, part = 'recs', getting = false;
+let doc = null, notes = null, drafting = null; const ticks = {}, toldOf = {}, posed = {}, didIt = {}, gone = {}, opens = {}, unfolded = {}, recsAt = {}, calls = [], files = {}, leftOut = {}, given = {}, AV = {person: () => '<svg></svg>'}, BIO = {}, SC = {editor: () => '<svg class="scene"></svg>'};
 class AbortController { constructor() { this.signal = 's'; } abort() {} }
 class Blob { constructor(p) { this.p = p; } }
 class FileReader { readAsDataURL(b) { this.result = 'data:;base64,QUJD'; this.onload(); } }
 const said = (status, data) => ({ok: status < 400, status, json: async () => data});
 let answers = []; const fetch = async (url, more) => { calls.push([url, more ?? null]); const a = answers.shift(); if (!a) throw new Error('dropped'); return a; };
 let rung = []; async function eachRing(reply, heard) { rung.forEach(type => heard({type, run_id: 'w'})); }
-const pane = () => {}, bars = () => {}, side = () => {}, checkReady = () => {}, hungUp = async () => {}, grow = () => {}, problems = () => {}, ring = () => {};
+const pane = () => {}, recs = () => {}, refocus = () => {}, bars = () => {}, side = () => {}, checkReady = () => {}, hungUp = async () => {}, grow = () => {}, problems = () => {}, ring = () => {};
 let left = null, picked = 'one_paragraph', isOver = true;
 const level = () => picked, setLevel = to => { picked = to; }, debate = () => 'collegiate';
 const REFUSED = {403: '403', 409: '409', 422: '422'}, patch = (el, html) => { el.innerHTML = el.drawn = html; };
 """
-WORDS = ("h", "nameIds", "hn", "count", "dots", "over", "RESEARCH_OFF", "VERDICT", "MISQUOTED", "redraw", "sendable", "sentence", "whereIs", "ticked", "commentPoint", "note", "wording",
-         "because", "leftover", "draftBar", "newFile", "unfit", "toCheck", "headed", "NOT_IN", "atWork", "atPlaces", "list2")
+WORDS = ("h", "nameIds", "hn", "count", "dots", "over", "RESEARCH_OFF", "VERDICT", "MISQUOTED", "redraw", "sendable", "sentence", "whereIs", "ticked", "commentPoint", "note", "wording", "placed", "called", "doubted", "faulty", "folded", "fold", "sayings", "face", "col", "list", "recsPage", "recsBar", "NUMBER", "COSTS", "goesIn", "toDos",
+         "because", "leftover", "aboutPlaces", "toDo", "keeps", "asking", "newFile", "unfit", "toCheck", "alsoAt", "headed", "NOT_IN", "atWork", "atPlaces", "list2")
 
 
 def ran(code: str, *names):
@@ -588,13 +604,22 @@ def ran(code: str, *names):
     return got
 
 
+FLOW = ("sentence", "ticked", "getNotes", "heard", "draft", "atWriter", "rested", "atWriting", "unask", "tooLate", "write", "answered")
+
+
+def none_asked(ids) -> str:
+    """The server's asking where everything is to rewrite and there is nothing to ask, as JavaScript."""
+    return json.dumps({"run_id": "a", "sorted": dict.fromkeys(ids, "rewrite"), "questions": [], "to_do": [], "unsaid": [], "faults": [], "adds": {}, "left_s": 1800})
+
+
 def comments_js() -> str:
-    source = PAGE.read_text(encoding="utf-8")
-    return "const PANE = {\n" + re.search(r"^  comments\(\) \{(?s:.*?)^  \},$", source, re.M).group(0) + "\n};"
+    """The recommendations as they are drawn: the column, then the bar at its foot."""
+    return "const PANE = {comments: () => recsPage() + recsBar()};"
 
 
-def tab_html(data, ticks=None, told="") -> str:
-    return ran(f"{comments_js()} V = {{cast: [], run: {{document: true, status: 'complete'}}}}; notes = {{run: 'r', data: {json.dumps(data)}}}; ticks.r = {json.dumps(ticks or {})}; "
+def tab_html(data, ticks=None, told="", unfold=False) -> str:
+    more = f"unfolded.r = {json.dumps({n['id']: True for n in data['notes']})};" if unfold else ""
+    return ran(f"{comments_js()} {more} V = {{cast: [], run: {{document: true, status: 'complete'}}}}; notes = {{run: 'r', data: {json.dumps(data)}}}; ticks.r = {json.dumps(ticks or {})}; "
                f"toldOf.r = {json.dumps(told)}; return PANE.comments();", *WORDS)
 
 
@@ -625,19 +650,16 @@ async def part_tab() -> None:
               and len(model.sent) == n and not server._asking, "tab: /ask refuses a document with another length, before anything starts", [r.text[:80] for r in other])
         model.writer = writes({"why": f"Because {ids[2]} {evil}"}, [{"comment": ids[1], "why": f"No {evil}"}],
                               f"<script>alert('{MARK}')</script> {evil} Periander gives [how <b>much</b>?] now.")
-        await follow(http, f"/view/runs/{run_id}/write", {"notes": [{"id": i} for i in ids]})
+        await drafted(http, run_id, [{"id": i} for i in ids])
         data = (await http.get(f"/view/runs/{run_id}/comments")).json()
     check(view["run"].get("document") is True, "tab: the view says that this run had a document")
-    first = tab_html(plain)
-    html = tab_html(data, {ids[0]: {"on": True, "adds": f'"{evil}'}}, f"It failed {evil}")
-    page, at = shown(first), 0
-    check(page.startswith("Tick the ones you agree with, and get new wording for them."), "tab: its top line says what to do", page[:90])
-    order = []
-    for n in plain["notes"]:
-        for words in (n["where"][0]["id"], *(f"“{q}”" for q in n["quotes"]), *(p["point"] for p in n["points"])):
-            at = page.find(re.sub(r"\s+", " ", words), at)
-            order.append(at)
-    check(-1 not in order and order == sorted(order), "tab: every recommendation, in full, with its place and what it is about, in the document's order", order)
+    first = tab_html(plain, unfold=True)
+    html = tab_html(data, {ids[0]: {"on": True, "adds": f'"{evil}'}}, f"It failed {evil}", True)
+    page = shown(first)
+    check(re.match(r"\w+ recommendations, in your document’s order\. Choose the ones you agree with\. You’ll get new wording for them\.", page), "tab: its top lines say how many, and what to do", page[:130])
+    sections = [shown(s) for s in first.split('<section class="note"')[1:]]
+    order = [[s.find(re.sub(r"\s+", " ", w)) for w in (n["where"][0]["id"], *(f"“{q}”" for q in n["quotes"]), *(p["point"] for p in n["points"]))] for n, s in zip(plain["notes"], sections)]
+    check(len(sections) == len(ids) and all(-1 not in x and x[0] == min(x) for x in order), "tab: every recommendation, in full, with its place and what it is about, in the document's order", order)
     parts_ = {s.split("</section>")[0] for s in first.split('<section class="note"')[1:]}
     for said_, fault in (("Looks at nowhere.", "That place doesn’t exist: D9.b9."), ("Quotes what isn't there.", "These words aren’t in the document."),
                          ("Quotes another place.", "They are elsewhere in the document."), ("Never opened it.", "They never opened this passage")):
@@ -646,37 +668,37 @@ async def part_tab() -> None:
     check(all(x in page for x in ("What couldn’t be read", held.given.not_read[0], "Nothing in their books for this.")) and "doesn’t hold this passage" not in page, "tab: what couldn't be read is said; a passage opens to its text")
     ours = re.compile(r"\b[PC]\d+\b|\b(?:notes?|points?|comments?)\b|Writer", re.I)
     check(not ours.search(page + shown(html)), "tab: none of our own words or ids, on the tab or in a draft", ours.findall(page + shown(html)))
-    check(first.count("I agree: use this one") == len(ids) and shown(first).endswith("Draft new wording Tick a recommendation first."), "tab: the box to tick says so, and the button why it waits")
+    check(first.count('<span>Use<span class="vh"> this one: ') == len(ids) and shown(first).endswith(f"Choose all 0 of {len(ids)} chosen Redraft"), "tab: the box to tick says so, and the button why it waits", shown(first)[-120:])
     check(f"Why: Because {shown(re.search('<h3>(.*?)</h3>', first.split('<section class=')[3]).group(1))}" in shown(html), "tab: an id in the draft's reasons is shown as its place")
-    check("The Editor: this " in shown(first) and shown(first).count("not against one recommendation alone") == 1, "tab: the Editor's verdict beside a passage, and once what it weighed")
+    check("The Editor: this " in shown(first) and first.count("not against one recommendation alone") == first.count("The Editor: this "), "tab: the Editor's verdict beside a passage, and with it what it weighed")
     check(first.count('type="checkbox"') == len(ids) and " checked" not in first and 'data-adds' not in first and re.search(r'id="draft"[^>]* disabled', first),
           "tab: nothing is ticked at the start, and then nothing can be drafted")
-    check(html.count(" checked") == 1 and html.count("Anything to add? A number, a name.") == 1 and "1 ticked" in html, "tab: a ticked comment has its line to type in, and is counted")
+    check(html.count(" checked") == 1 and html.count("Anything to add? A number, a name.") == 1 and f"1 of {len(ids)} chosen" in shown(html), "tab: a ticked comment has its line to type in, and is counted")
     tags = set(re.findall(r"<(\w+)", html))
     check(not tags & {"img", "script", "b" * 9} and "onerror=alert(1)&#62;" in html and re.search(r'value="&#34;&#60;img', html) and html.count("&#60;img") >= 6,
           "tab: HTML in the document, in a point, in a typed line, in a draft and in its reasons shows as text", (tags, html.count("&#60;img")))
     new = html[html.index('class="new1"'):]
     check("<ins>" in new and "<del>" in new and re.search(r'<mark class="gap">\[how &#60;b&#62;much', new) and re.search(r'<mark class="inv" title="This isn’t in your document[^"]*">Periander</mark>', new)
           and "“Periander”: This isn’t in your document. Check it before you use it." in new and "data-copy" in new, "tab: cut, added, a gap and a flagged name are each marked in place", new[:700])
-    check(html.index('class="new1"') > html.index(plain["notes"][0]["points"][0]["name"]) and html.index("What wasn’t changed, and why") > max(html.rindex('class="new1"'), html.index("What couldn’t be read"))
+    check(html.index('class="new1"') > html.index(plain["notes"][0]["points"][0]["name"]) and html.rindex('class="new1"') < html.index("What wasn’t changed, and why") < html.index("What couldn’t be read")
           and "It failed &#60;img" in html, "tab: the draft stands under its comment, and what wasn't changed comes last")
     lost = json.loads(json.dumps(data))
     lost["draft"].update(lost=[ids[2]], not_ticked=[ids[3]])
     lost["draft"]["changes"][0]["checks"] = {"place_exists": False, "twice": True, "outside": True}
     words = shown(tab_html(lost))
-    check(all(x in words for x in ("This one was left out, and no reason was given", "recommendations you didn’t tick", "This place isn’t in your document", "Two changes were drafted")), "tab: each fault is said")
+    check(all(x in words for x in ("This one was left out, and no reason was given", "recommendations you didn’t choose", "This place isn’t in your document", "Two changes were drafted")), "tab: each fault is said")
 
     # the box, and what the page sends
-    name, flow = FILE_NAME, ("h", "count", "redraw", "brief", "sendable", "sentence", "drawDoc", "addDoc", "send", "unasked", "MOST", "base64", "drawPics", "picsHtml", "picsBack", "dropDoc")
+    name, flow = FILE_NAME, ("h", "count", "redraw", "brief", "sendable", "sentence", "drawDoc", "addDoc", "send", "unasked", "MOST", "base64", "drawPics", "picsHtml", "picsBack", "dropDoc", "chips", "picChip", "inIt", "lostSome", "toRead", "cents", "ic", "ICON")
     outline = {"format": "docx", "words": 7, "not_read": [f"A picture {evil}"], "parts": [{"id": "D1", "title": evil, "depth": 0, "words": 7}]}
     file = f"{{name: '{name}', size: 9, arrayBuffer: async () => 'BYTES'}}"
     got = ran(f"""answers = [said(200, {json.dumps(outline)}), said(200, {{}})];
-        await addDoc({file}); const held = $('doc').innerHTML, open = $('send').disabled; $('question').value = 'Why?'; sendable(); const ok = $('send').disabled;
+        await addDoc({file}); doc.open = 'doc'; drawDoc(); const held = $('doc').innerHTML + $('aboutdoc').innerHTML, open = $('send').disabled; $('question').value = 'Why?'; sendable(); const ok = $('send').disabled;
         await send(); return {{held, open, ok, calls, state: doc && doc.state}};""", *flow)
     check(got["calls"][0][0] == "/document/read" and got["calls"][0][1]["body"] == "BYTES" and json.loads(got["calls"][1][1]["body"]) == {
         "question": "Why?", "detail": "one_paragraph", "stance": "collegiate", "document": "QUJD"}, "tab: the page sends the bytes to be read, then again with the question", got["calls"])
     check(name in got["held"] and name not in json.dumps(got["calls"]), "tab: the file's name is shown, and never sent")
-    check("1 part, 7 words" in got["held"] and "Its text goes to OpenAI when you ask." in got["held"] and "<img" not in got["held"] and "Take it out" in got["held"]
+    check("1 section" in got["held"] and "7 words" in got["held"] and "The text goes to OpenAI when you ask." in PAGE.read_text(encoding="utf-8") and "<img" not in got["held"] and "Take it out" in got["held"]
           and got["open"] and not got["ok"], "tab: the box shows its parts, words and what wasn't read, escaped", got["held"])
     got = ran("answers = [said(200, {})]; $('question').value = 'Why?'; await send(); return calls;", *flow)
     check([c[1]["body"] for c in got] == ['{"question":"Why?","detail":"one_paragraph","stance":"collegiate"}'], "tab: without a document the request is as it was, byte for byte", got)
@@ -688,13 +710,14 @@ async def part_tab() -> None:
     check((got["kept"], got["said"], got["live"]) == ("held", "Own words.", None), "tab: a refused question keeps its document", got)
 
     # the length: held with a document, and given back as it was left
-    got = ran(f"""const now = () => [picked, $('length').disabled, $('cap').textContent, $('stance').disabled]; const out = [];
+    got = ran(f"""const now = () => [picked, $('length').disabled, $('length').hidden, !$('goes').hidden, $('stance').disabled]; const out = [];
         setLevel('short_essay'); sendable(); out.push(now()); answers = [said(200, {json.dumps(outline)})]; await addDoc({file}); out.push(now()); sendable(); out.push(now());
         doc = null; sendable(); out.push(now()); setLevel('three_paragraphs'); answers = [said(422, {{detail: 'No.'}})]; await addDoc({file}); out.push(now()); return out;""", *flow)
-    free, kept_ = ["short_essay", False, "Answer length", False], ["one_paragraph", True, "A short answer, then recommendations", False]
-    check(got[:3] == [free, kept_, kept_], "tab: with a document the length is greyed, says what comes, and is one paragraph; the style is untouched", got)
+    free, kept_ = ["short_essay", False, False, False, False], ["one_paragraph", True, True, True, False]
+    check(got[:3] == [free, kept_, kept_], "tab: with a document the length can't be chosen, what comes is said, and it is one paragraph; the style is untouched", got)
+    check(re.search(r'id="goes"[^>]*>You’ll get a short answer, then recommendations\.', PAGE.read_text(encoding="utf-8")), "tab: and that is what is said")
     check(got[3] == free, "tab: taking the document out gives the length back as it was left", got)
-    check(got[4] == ["three_paragraphs", False, "Answer length", False], "tab: and a file that was refused holds nothing", got)
+    check(got[4] == ["three_paragraphs", False, False, False, False], "tab: and a file that was refused holds nothing", got)
 
     # the button that leads there
     button = lambda run_: ran(f"V = {{run: {json.dumps(run_)}}}; return toRecs();", "h", "over", "toRecs")  # noqa: E731
@@ -705,24 +728,26 @@ async def part_tab() -> None:
     check(view["run"].get("recommendations") == len(ids), "button: the view says how many", view["run"].get("recommendations"))
 
     # a draft that comes to nothing
-    draft = ("sentence", "ticked", "getNotes", "heard", "draft")
+    draft = FLOW
     for what, setup, words in (("fails", "answers = [said(200, {})]; rung = ['run_started', 'run_failed'];", "The draft failed, so there is no new wording. The recommendations and your ticks are as they were."),
                                ("is cut off", "answers = [];", "The draft failed, so there is no new wording. The recommendations and your ticks are as they were."),
                                ("is stopped", "answers = [said(200, {})]; rung = ['run_started']; const p = eachRing; eachRing = async (...a) => { drafting.stopped = true; await p(...a); };", "Stopped, so there is no new wording. The recommendations and your ticks are as they were."),
                                ("is refused", "answers = [said(409, {})];", "Another run is going. Only one can run at a time. The recommendations and your ticks are as they were.")):
-        got = ran(f"""globalThis.sendable = () => {{}}; notes = {{run: 'r', data: {{notes: []}}}}; ticks.r = {{C1: {{on: true, adds: ' 12 '}}, C2: {{on: false, adds: 'x'}}}}; const was = JSON.stringify([notes, ticks]);
-            {setup} await draft(); return {{same: was === JSON.stringify([notes, ticks]), told: toldOf.r, drafting, sent: calls[0][1].body}};""", *draft)
-        check(got["same"] and got["told"] == words and got["drafting"] is None and json.loads(got["sent"]) == {"notes": [{"id": "C1", "adds": "12"}]},
-              f"tab: a draft that {what} leaves the comments and ticks, and says so", got)
-    got = ran("""globalThis.sendable = () => {}; ticks.r = {C1: {on: true, adds: ''}}; answers = [said(200, {}), said(409, {}), said(200, {notes: [], draft: 1})]; rung = ['run_complete']; await draft(); return [notes.data, toldOf.r, calls.map(c => c[0])];""", *draft)
-    check(got == [{"notes": [], "draft": 1}, "", ["/view/runs/r/write", "/view/runs/r/comments", "/view/runs/r/comments"]], "tab: one that is made is fetched and shown", got)
+        for stage in ("asking", "write"):  # each of the two calls
+            asked_ = "" if stage == "asking" else f"const real = eachRing; let n = 0; eachRing = async (r, heard) => {{ if (!n++) heard({{type: 'run_complete', run_id: 'a'}}); else await later(r, heard); }}; let later = real;"
+            setup_ = setup if stage == "asking" else setup.replace("answers = [", f"answers = [said(200, {{}}), said(200, {none_asked(['C1'])}), ").replace("const p = eachRing; eachRing = async", "const p = real; later = async")
+            got = ran(f"""globalThis.sendable = () => {{}}; notes = {{run: 'r', data: {{notes: []}}}}; ticks.r = {{C1: {{on: true, adds: ' 12 '}}, C2: {{on: false, adds: 'x'}}}}; const was = JSON.stringify([notes, ticks]);
+                {asked_} {setup_} await draft(); return {{same: was === JSON.stringify([notes, ticks]), told: toldOf.r, drafting, sent: calls[0][1].body}};""", *draft)
+            check(got["same"] and got["told"] == words and got["drafting"] is None and json.loads(got["sent"]) == {"notes": [{"id": "C1", "adds": "12"}]},
+                  f"tab: {stage}: a draft that {what} leaves the comments and ticks, and says so", got)
+    got = ran("""globalThis.sendable = () => {}; ticks.r = {C1: {on: true, adds: ''}}; answers = [said(200, {}), said(200, ASKED), said(200, {}), said(409, {}), said(200, {notes: [], draft: 1})]; rung = ['run_complete']; await draft(); return [notes.data, toldOf.r, calls.map(c => c[0])];""".replace("ASKED", none_asked(["C1"])), *draft)
+    check(got == [{"notes": [], "draft": 1}, "", ["/view/runs/r/asking", "/view/runs/r/asking/w", "/view/runs/r/write", "/view/runs/r/comments", "/view/runs/r/comments"]], "tab: one that is made is fetched and shown", got)
     source = PAGE.read_text(encoding="utf-8")
-    check(source.count('>Open the report</button>') == source.count('${toRecs()}<button data-tab="report">Open the report</button>') == 1 and
-          '<div class="acts">${toRecs()}<button data-tab="answer">' in source and "(toRecs() && `<div class=\"acts\">${toRecs()}</div>`)" in source,
-          "button: beside and before each “Open the report”, on the answer, and at the end of it")
-    check("else if (d.open === 'recs') { tab = 'comments'; pane();" in source and re.search(r"comments: ?'Recommendations'|>Recommendations<", source), "button: it opens the Recommendations tab")
-    check(source.count("V.run.document ? 'Off, because of your document'") == 1 and source.count("${RESEARCH_OFF}") == 2 and "hidden = !V?.run.document" in source,
-          "tab: where the page would show research it says that it is off, and why; the tab is there only with a document")
+    check('<div class="acts">${toRecs()}<button class="link" data-tab="answer">' in source and "if (E.state !== 'answered' && toRecs()) o +=" in source and source.count("${toRecs()}") == 2,
+          "button: once, after the Editor's answer, or where the answer would be")
+    check("else if (d.open === 'recs') turnTo('recs');" in source and "'Recommendations'" in source, "button: it opens the recommendations")
+    check(source.count("V.run.document ? 'Off, because of your document'") == 1 and source.count("${RESEARCH_OFF}") == 2 and "hasRecs() ?" in source,
+          "tab: where the page would show research it says that it is off, and why; the recommendations are there only with a document")
 
 
 PARTS = {"plain": part_plain, "routes": part_routes, "facts": part_facts, "gaps": part_gaps, "checks": part_checks, "input": part_input, "failed": part_failed, "tab": part_tab}

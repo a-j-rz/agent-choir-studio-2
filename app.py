@@ -29,6 +29,7 @@ from choir.record import document_record
 from choir.scorecard import build_scorecard
 from choir.view import load_names, load_view, sort_years
 from choir.writer import WriterRefused, configured, latest_draft, load_source, to_put_in, writer_run
+from choir.writer_asks import asking_run, latest_asking, load_asking, to_write
 from core import pause
 from core.events import Event
 from core.llm import get_client
@@ -37,7 +38,7 @@ from core.trace import TRACES_DIR
 from document.carry import DETAIL, OTHER_LENGTH, DocumentPromptRefused, Held, check_frozen, frozen, load, with_pictures
 from retrieval.vectors import get_model, on_model
 from scripts.run_deliberation import find_problems
-from scripts.run_print import render_print
+from scripts.run_pdf import render_pdf
 from scripts.run_report import finished_runs, liveness, render
 
 log = logging.getLogger("uvicorn.error")  # uvicorn's own logger, so the line shows in its output
@@ -148,12 +149,13 @@ async def document_read(request: Request):
     """What the page shows of a file before anything is asked: its parts, what couldn't be read, and its pictures, with
     what each may cost to describe. No model call, nothing written, nothing kept: /ask is given the file again."""
     from document.pictures import because, different, find
-    from document.read import part_words, title_of
+    from document.read import labelled, part_words, title_of
     data = await request.body()
     record, given, _ = await read_held(data)
+    labels = labelled(record)
     found = await asyncio.to_thread(find, data)
     return {"format": record.format, "words": record.words, "not_read": given.not_read, "parts": [
-        {"id": p.id, "title": title_of(p), "depth": len(p.under), "words": part_words(p)} for p in record.parts],
+        {"id": p.id, "title": labels.get(p.id) or title_of(p), "depth": len(p.under), "words": part_words(p)} for p in record.parts],
         "pictures": [{"ids": ids, "aside": p.aside, "likely_usd": likely_usd(p)} for p, ids in different(found)],
         "pictures_unread": because([{"count": p.count, "why": p.why} for p in found])}
 
@@ -539,7 +541,8 @@ def _document_read(run_dir: Path) -> dict[str, Any] | None:
 
 @app.get("/view/runs/{run_id}/comments")
 def view_comments(run_id: str):
-    """What the Recommendations tab shows, which is the only place it is shown; and the latest draft made for it."""
+    """What the page's recommendations show, which is the only place it is shown; the latest draft made for it; and the asking
+    behind the newest thing made, for its to-do list."""
     run_dir = _run_dir(run_id)
     if not (run_dir / "summary.json").is_file():
         raise HTTPException(status_code=409, detail="the run has not finished")
@@ -547,7 +550,8 @@ def view_comments(run_id: str):
     if record is None:
         raise HTTPException(status_code=404, detail="this run had no document")
     return {**{k: record[k] for k in ("counted", "notes", "counts", "not_read")},
-            "format": _document_read(run_dir)["format"], "draft": latest_draft(TRACES_DIR, run_id)}
+            "format": _document_read(run_dir)["format"], "draft": latest_draft(TRACES_DIR, run_id),
+            "asking": latest_asking(TRACES_DIR, run_id)}
 
 
 class Ticked(BaseModel):
@@ -557,10 +561,18 @@ class Ticked(BaseModel):
     adds: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500, pattern=r"^[^\r\n]*$")] | None = None
 
 
-class WriteRequest(BaseModel):
+class AskingRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     notes: Annotated[list[Ticked], Field(min_length=1)]
+
+
+class WriteRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    asking: str  # the run that sorted the comments and asked
+    # one for each question, in their order; None or nothing for one that is skipped
+    answers: list[Annotated[str, StringConstraints(strip_whitespace=True, max_length=500, pattern=r"^[^\r\n]*$")] | None] = []
 
 
 def _writing_ring(event: Event) -> str:
@@ -570,18 +582,16 @@ def _writing_ring(event: Event) -> str:
     return f"data: {json.dumps({'run_id': event.run_id, 'seq': event.seq, 'type': event.type, **event.payload})}\n\n"
 
 
-async def _writes(source, asked: dict[str, str | None]) -> AsyncIterator[str]:
+async def _writes(body, note: str) -> AsyncIterator[str]:
     try:
-        async for ring in relay(partial(writer_run, source=source, asked=asked), "asked from the page: new wording",
-                                _writing_ring, configure=configured):
+        async for ring in relay(body, note, _writing_ring, configure=configured):
             yield ring
     except Exception as error:  # its own trace says so already
         log.warning("a draft asked from the page did not complete: %s", type(error).__name__)
 
 
-@asks.post("/view/runs/{run_id}/write")
-async def write(run_id: str, body: WriteRequest):
-    """Costs money: one model call, in a run of its own. The source run is only read. Closing the stream aborts it."""
+async def _for_the_writer(run_id: str, prompt: str, made) -> Doorbell:
+    """Holds the one place for a run, then starts what `made` gives for the source: (a run body, its note)."""
     global _asking
     run_dir = _run_dir(run_id)
     if _asking:
@@ -589,17 +599,47 @@ async def write(run_id: str, body: WriteRequest):
     _asking = True
     try:
         try:
-            frozen("document_writer.md")
-            source = await asyncio.to_thread(load_source, run_dir)
+            frozen(prompt)
+            work = made(await asyncio.to_thread(load_source, run_dir))
         except (WriterRefused, DocumentPromptRefused) as refusal:
             raise HTTPException(status_code=422, detail=str(refusal)) from None
-        asked = {n.id: n.adds or None for n in body.notes}
-        if len(asked) < len(body.notes) or not asked.keys() <= source.notes.keys():
-            raise HTTPException(status_code=422, detail="These are not this run's comments. Open the run again.")
     except BaseException:
         _asking = False
         raise
-    return Doorbell(_writes(source, asked), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+    return Doorbell(_writes(*work), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+
+
+@asks.post("/view/runs/{run_id}/asking")
+async def asking(run_id: str, body: AskingRequest):
+    """Costs money: one model call, in a run of its own, which sorts the ticked comments and asks for missing facts. The
+    source run is only read. Nothing waits here for the answers: they come back with /write."""
+    asked = {n.id: n.adds or None for n in body.notes}
+
+    def made(source):
+        if len(asked) < len(body.notes) or not asked.keys() <= source.notes.keys():
+            raise WriterRefused("These are not this run's comments. Open the run again.")
+        return partial(asking_run, source=source, asked=asked), "asked from the page: what new wording needs"
+    return await _for_the_writer(run_id, "document_ask.md", made)
+
+
+@app.get("/view/runs/{run_id}/asking/{asking_id}")
+def view_asking(run_id: str, asking_id: str):
+    try:
+        return load_asking(_run_dir(asking_id), _run_dir(run_id).name)
+    except WriterRefused as refusal:
+        raise HTTPException(status_code=404, detail=str(refusal)) from None
+
+
+@asks.post("/view/runs/{run_id}/write")
+async def write(run_id: str, body: WriteRequest):
+    """Costs money: one model call, in a run of its own, for what an asking left to rewrite. Which comments, and what was
+    typed beside them, are that run's. Closing the stream aborts it."""
+    asking_dir = _run_dir(body.asking)
+
+    def made(source):
+        asked, answers = to_write(load_asking(asking_dir, run_id), body.answers)
+        return partial(writer_run, source=source, asked=asked, answers=answers, asking=body.asking), "asked from the page: new wording"
+    return await _for_the_writer(run_id, "document_writer.md", made)
 
 
 class RedraftRequest(BaseModel):
@@ -670,18 +710,19 @@ def view_report(run_id: str):
     return HTMLResponse(page, headers=REPORT_HEADERS)
 
 
-@app.get("/view/runs/{run_id}/print")
-def view_print(run_id: str):
-    """The run on about two pages, for the browser's own print window. Rendered on request, written nowhere."""
+@app.get("/view/runs/{run_id}/pdf")
+def view_pdf(run_id: str):
+    """The run as a short PDF, to download. Made on request, written nowhere."""
     run_dir = _run_dir(run_id)
     if not (run_dir / "summary.json").is_file():
-        raise HTTPException(status_code=409, detail="the run has not finished")
+        raise HTTPException(status_code=409, detail="The run has not finished, so there is no PDF yet.")
     try:
-        page = render_print(build_scorecard(run_dir))
-    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
-        log.warning("no print page for %s: %s", run_id, type(error).__name__)
-        page = NO_REPORT
-    return HTMLResponse(page, headers=REPORT_HEADERS)
+        data = render_pdf(build_scorecard(run_dir), latest_asking(TRACES_DIR, run_id))
+    except Exception as error:  # noqa: BLE001 — whatever it is, the page says so in a sentence, and the log has its kind alone
+        log.warning("no PDF for %s: %s", run_id, type(error).__name__)
+        raise HTTPException(status_code=500, detail="The PDF could not be made for this run.") from None
+    return Response(data, media_type="application/pdf", headers={
+        "Content-Disposition": f'attachment; filename="agent-choir-{run_dir.name}.pdf"', "Cache-Control": "no-store"})
 
 
 # The About screen (Phase 10). One source each: the maps are the files GitHub Pages serves, the

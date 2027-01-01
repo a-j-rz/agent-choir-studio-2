@@ -95,6 +95,7 @@ ROLES: Mapping[str, RoleConfig] = MappingProxyType(
 BESIDE_A_RUN = ("writer", "describer")
 WRITER_RUN_CAP_USD = 0.10  # set on the Writer's trace alone, source "writer"
 WRITER_TIMEOUT_S = 600  # as the Editor's: it reads a whole document in one call
+ASKING_WAIT_S = 30 * 60  # how long the Writer's questions may be answered, from the end of the run that asked them
 
 DESCRIBER_RUN_CAP_USD = 0.10  # set on the describer's trace alone, source "describer"
 DESCRIBER_AT_ONCE = 4

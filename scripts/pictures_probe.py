@@ -9,7 +9,7 @@ panel as words. On scripts.document_run_probe's fake model, with a describer tha
     given     what the asker corrected is what every seat gets; another file's pictures are refused; hostile words
     shapes    what a shape hides is in no request; a turned one is sent as the page shows it; the rest wait for the asker
     quotes    a quote from a description is found, and marked on the tab, in the report and on paper; the Writer's change
-    page      the box and the Recommendations tab, by the page's own code
+    page      the box and the recommendations, by the page's own code
     list      the list of runs, in two time zones
     cli       --describe-pictures, with and without someone to ask
 
@@ -220,15 +220,12 @@ async def plain_asks(out: Path) -> None:
 
 
 def draw(folder: Path, out: Path) -> None:
-    """The view, the report, the paper and the recommendations of one saved run, by this tree's code."""
+    """The view, the report and the recommendations of one saved run, by this tree's code."""
     from choir.detective import load_events
     from choir.record import document_record
-    from choir.scorecard import build_scorecard
     from choir.view import load_view
-    from scripts.run_print import render_print
     from scripts.run_report import render_run
-    out.write_text(json.dumps([load_view(folder), render_run(folder), render_print(build_scorecard(folder)),
-                               document_record(folder, load_events(folder))], ensure_ascii=False), encoding="utf-8")
+    out.write_text(json.dumps([load_view(folder), render_run(folder), document_record(folder, load_events(folder))], ensure_ascii=False), encoding="utf-8")
 
 
 def part_plain() -> None:
@@ -259,7 +256,7 @@ def part_plain() -> None:
             check(b["status"] == n["status"] == [200, "complete"], f"plain, {name}: both ran to the end", (b["status"], n["status"]))
             for key in ("requests", "events", "summary", "files", "rings"):
                 check(not drp.differences(b[key], n[key]), f"plain, {name}: the same {key}", drp.differences(b[key], n[key])[:6])
-            check((d / f"{i}-base.json").read_bytes() == (d / f"{i}-now.json").read_bytes(), f"plain, {name}: its view, report, paper and recommendations, byte for byte",
+            check((d / f"{i}-base.json").read_bytes() == (d / f"{i}-now.json").read_bytes(), f"plain, {name}: its view, report and recommendations, byte for byte",
                   (told[name, "base"], told[name, "now"]))
         asked = json.dumps(now["a deck, hub"]["requests"])
         check("[S2: 2 pictures here could not be read]" in asked and "described" not in asked.split("The document that comes")[1][:3000], "plain: and the panel is told as before that they couldn't be read")
@@ -816,7 +813,7 @@ async def part_quotes() -> None:
     from choir.scorecard import build_scorecard
     from document.read import read_document
     from document.redraft import redrafted
-    from scripts.run_print import render_print
+    from scripts.run_pdf import choose
     from scripts.run_report import render_run
     where = "from a description of the picture in section D3"
     seen = "A field of red, and nothing beside it."
@@ -839,7 +836,7 @@ async def part_quotes() -> None:
         run_id = await quoted_run(server, http, model, data)
         bare_id = await quoted_run(server, http, model, data, with_pictures=False)
         tabs = {i: (await http.get(f"/view/runs/{i}/comments")).json() for i in (run_id, bare_id)}
-        await wp.follow(http, f"/view/runs/{run_id}/write", {"notes": [{"id": n["id"]} for n in tabs[run_id]["notes"]]})
+        await wp.drafted(http, run_id, [{"id": n["id"]} for n in tabs[run_id]["notes"]])
         drafted = (await http.get(f"/view/runs/{run_id}/comments")).json()
         reply = {form: await http.post(f"/view/runs/{run_id}/document", json={"document": wp.b64(data), "draft": drafted["draft"]["run_id"], "form": form}) for form in ("tracked", "clean")}
     checks = next(e["payload"]["points"] for e in wp.events_of(run_id) if e["type"] == "points_check")
@@ -851,15 +848,16 @@ async def part_quotes() -> None:
     check(any(p for _, p in marked) and all((p is not None and set(p.values()) == {where}) == ("red" in " ".join(q)) for q, p in marked), "quotes: the tab is told which are from a description, and where", marked[:4])
     check("pictured" not in json.dumps(tabs[bare_id]) and "from a description" not in json.dumps(tabs[bare_id]), "quotes: and nothing where no picture was described")
     names = [n for n in dict.fromkeys([*wp.WORDS, "leftover"])]
-    html = wp.ran(f"{wp.comments_js()} V = {{cast: [], run: {{document: true, status: 'complete'}}}}; notes = {{run: 'r', data: {json.dumps(drafted)}}}; files.r = {{name: 'x', bytes: 'B'}}; return PANE.comments();", *names)
+    html = wp.ran(f"{wp.comments_js()} V = {{cast: [], run: {{document: true, status: 'complete'}}}}; notes = {{run: 'r', data: {json.dumps(drafted)}}}; files.r = {{name: 'x', bytes: 'B'}}; getting = true; return PANE.comments();", *names)
     blocks = re.findall(r"<blockquote>“([^<]*)”</blockquote>(<p class=\"small\">([^<]*)</p>)?", html)
-    check(blocks and all((said == where) == ("red" in q) for q, _, said in blocks), "quotes: on the Recommendations tab it is marked, and the author's own aren't", blocks[:4])
+    check(blocks and all((said == where) == ("red" in q) for q, _, said in blocks), "quotes: among the recommendations it is marked, and the author's own aren't", blocks[:4])
     folder = offline_traces.root() / run_id
-    report, paper = render_run(folder), render_print(build_scorecard(folder))
+    report, chosen = render_run(folder), choose(build_scorecard(folder))
     lines = [unescape(x) for x in re.findall(r"D[23](?:\.p?\d)?: “[^<]*", report)]
     check(lines and all((f"({where})" in x) == ("field of red" in x) for x in lines), "quotes: so in the report", lines[:4])
-    quotes = re.findall(r'<p class="q"><span>“([^<]*)”</span></p>(?:<p class="small"><span>([^<]*)</span></p>)?', paper)
-    check(quotes and all((unescape(said) == where) == ("red" in q) for q, said in quotes), "quotes: and on paper", quotes[:4])
+    lines = [x for section in chosen for block in section.blocks for x in block]
+    quotes = [(x.text, after.text if after.look == "small" else "") for x, after in zip(lines, lines[1:]) if x.look == "quote"]
+    check(quotes and all((said == where) == ("red" in q) for q, said in quotes), "quotes: and on paper", quotes[:4])
     from choir.points import described_at
     check(described_at("S10.p2") == "from a description of the picture on slide 10", "quotes: on a deck, with its slide")
 
@@ -882,7 +880,7 @@ async def part_quotes() -> None:
 # ---------------------------------------------------------------- the page
 
 BOX = ("h", "count", "redraw", "brief", "sendable", "sentence", "drawDoc", "addDoc", "send", "unasked", "MOST", "base64", "dots", "list", "PICS_AT_MOST", "ASIDE", "toRead", "picAt", "shot", "picHtml", "picsHtml", "drawPics", "smallPics",
-       "readPics", "picsCame", "picsBack", "dropDoc")
+       "readPics", "picsCame", "picsBack", "dropDoc", "chips", "picChip", "inIt", "lostSome", "cents", "ic", "ICON")
 
 
 def part_page() -> None:
@@ -892,16 +890,16 @@ def part_page() -> None:
                "pictures": [{"ids": ["S1.p1", "S2.p1", "S3.p1"], "aside": "clutter", "likely_usd": 0.001}, {"ids": ["S1.p2"], "aside": "", "likely_usd": 0.002}, {"ids": ["S2.p2", "S3.p2"], "aside": "", "likely_usd": 0.0025}]}
     small = {"S1.p1": "data:image/jpeg;base64,AA", "S1.p2": "data:image/jpeg;base64,BB", "S2.p2": None}
     file = "{name: 'secret-deck.pptx', size: 9, arrayBuffer: async () => 'BYTES'}"
-    start = f"answers = [said(200, {json.dumps(outline)}), said(200, {json.dumps(small)})]; $('question').value = 'Why?'; await addDoc({file}); await 0; await 0; await 0; const box = () => $('pics').innerHTML; const list1 = {json.dumps([evil + ' the red one', 'the blue one'])};"
-    got = wp.ran(start + "return {doc: $('doc').innerHTML, pics: box(), calls};", *BOX)
-    check("Read the 2 pictures too" in got["pics"] and "Likely cost: $0.005, an estimate from their sizes." in got["pics"].replace("0.004,", "0.005,") and "They go to OpenAI now, before you ask." in got["pics"], "page: it offers to read them, with the likely cost and where they go", got["pics"][:500])
+    start = f"answers = [said(200, {json.dumps(outline)}), said(200, {json.dumps(small)})]; $('question').value = 'Why?'; await addDoc({file}); await 0; await 0; await 0; doc.open = 'pics'; drawDoc(); const box = () => {{ const was = doc && doc.open; if (doc) doc.open = 'pics'; drawPics(); const both = doc ? $('doc').innerHTML + $('pics').innerHTML : $('pics').innerHTML; if (doc) doc.open = was; return both; }}; const list1 = {json.dumps([evil + ' the red one', 'the blue one'])};"
+    got = wp.ran(start + "const shut = (doc.open = 'doc', drawDoc(), $('aboutdoc').innerHTML); return {doc: shut, pics: box(), calls};", *BOX)
+    check("Read the 2 pictures<" in got["pics"] and "Read its 2 pictures" in got["pics"] and "under 1¢" in got["pics"] and "Likely cost: $0.005, an estimate from their sizes." in got["pics"].replace("0.004,", "0.005,") and "They go to OpenAI now, before you ask, and a model describes them." in got["pics"], "page: it offers to read them, with the likely cost and where they go", got["pics"][:500])
     check([c[0] for c in got["calls"]] == ["/document/read", "/document/pictures/small"], "page: and describes nothing until it is pressed", got["calls"])
     check("Probably a logo or decoration" in got["pics"] and 'data-picwant="S1.p1"' in got["pics"] and "data:image/jpeg;base64,AA" in got["pics"], "page: a logo is listed, with a way to include it")
     check("1 in a format that can&#39;t be read; replace it with a PNG if it matters." in got["doc"], "page: what can't be read says why", got["doc"][-600:])
     odd = wp.ran(start + "doc.outline.pictures[0].aside = 'shape'; doc.outline.pictures[2].aside = 'turned'; drawPics(); return box();", *BOX)
-    check("Its shape hides part of it, and that part would be sent too" in odd and "It is turned in a way" in odd and odd.count("data-picwant") == 2 and "Read the picture too" in odd, "page: one whose shape hides part of it is listed with that reason", odd[:900])
+    check("Its shape hides part of it, and that part would be sent too" in odd and "It is turned in a way" in odd and odd.count("data-picwant") == 2 and "Read the picture<" in odd, "page: one whose shape hides part of it is listed with that reason", odd[:900])
     more = wp.ran(start + "doc.want['S1.p1'] = true; drawPics(); const a = box(); answers = [said(200, {})]; await readPics(); return [a, calls[2]];", *BOX)
-    check("Read the 3 pictures too" in more[0] and json.loads(more[1][1]["body"]) == {"document": "QUJD", "pictures": ["S1.p1", "S2.p1", "S3.p1", "S1.p2", "S2.p2", "S3.p2"]}, "page: a logo that is ticked is asked for by its places", more)
+    check("Read the 3 pictures<" in more[0] and json.loads(more[1][1]["body"]) == {"document": "QUJD", "pictures": ["S1.p1", "S2.p1", "S3.p1", "S1.p2", "S2.p2", "S3.p2"]}, "page: a logo that is ticked is asked for by its places", more)
     flow = start + """const steps = []; const now = {run_id: 'w', described: [], unread: []};
         eachRing = async (reply, heard) => { steps.push([box(), $('send').disabled]); RINGS };
         answers = [said(200, {})]; FETCH await readPics();"""
@@ -912,9 +910,9 @@ def part_page() -> None:
     (began, waits), (one, still) = got["steps"][:2]
     check("Reading the pictures: 0 of 2" in began and "textarea" not in began and waits and 'id="stoppics"' in began, "page: while they are read it says how many, Ask waits, and it can be stopped", began[:500])
     check("Reading the pictures: 1 of 2" in one and one.count("<textarea") == 1 and still, "page: each appears when it arrives", one[:700])
-    check(got["end"].count("<textarea") == 2 and "2 pictures read." in got["end"] and not got["off"] and "Check these. The panel can’t see the pictures, only your descriptions." in got["end"] and got["end"].count("Leave this one out") == 2,
+    check(got["end"].count("<textarea") == 2 and "2 pictures read" in got["end"] and not got["off"] and "Check these. The panel can’t see the pictures, only your descriptions." in got["end"] and got["end"].count("Leave this one out") == 2,
           "page: then each beside its box, with a way to leave it out, and what to check", got["end"][:600])
-    check("&#60;img src=x onerror=alert(1)&#62; the red one</textarea>" in got["end"] and "<img src=x" not in got["end"] and "S2 Money" in got["end"] and "S3 Risks" in got["end"], "page: with its slides; hostile titles and words are text")
+    check("&#60;img src=x onerror=alert(1)&#62; the red one</textarea>" in got["end"] and "<img src=x" not in got["end"] and re.search(r'Money[^<]*(?:<(?!/h4)[^>]*>)*S2<', got["end"]) and re.search(r'Risks[^<]*(?:<(?!/h4)[^>]*>)*S3<', got["end"]), "page: with its slides; hostile titles and words are text")
     check(got["calls"][2][0] == "/document/pictures" and json.loads(got["calls"][2][1]["body"]) == {"document": "QUJD"} and "secret" not in json.dumps(got["calls"]), "page: the file goes without its name", got["calls"][2])
     sent = "answers = [said(422, {detail: 'No.'})]; await send(); return JSON.parse(calls.at(-1)[1].body);"
     back = wp.ran(whole + "doc.pics.said['S1.p2'] = 'My own words'; " + sent, *BOX)

@@ -44,7 +44,7 @@
 - **The figures, the Host, the Editor and the Detective all get the whole of it.** So the Host scores this document, not documents in general. (S22, S23)
 - **Every point names a place, and the passages behind it or none.** Code checks the place, the quotation and the opening. (S22)
 - **Nothing of it goes to a search.** The Researcher is off, since a search could carry it outside. (S22)
-- **New wording comes from a separate Writer, after the run,** for the recommendations you tick. It isn't told which figure said what, and leaves a gap for a fact it lacks. (S23)
+- **New wording comes from a separate Writer, after the run,** for the recommendations you tick. It isn't told which figure said what. It asks you first for a fact it lacks, and leaves the piece alone without one. (S23)
 - **Your file comes back with the new words in it, and is never kept.** (S24)
 - **No figure sees a picture.** A model describes each one if you press for it, you correct the description, and the panel gets that, marked. (S25)
 - **What set the direction was two tests before any building.** Told to list a document's faults plainly, figures hardly differed with other books. On version two's own machinery, they argued from the books they were handed. (S19, S20)

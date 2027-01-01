@@ -1,12 +1,14 @@
 """What each figure said about which place in a document (V2.1; Decisions S21). Pure: no model, no trace.
 
     check_points(points, document, opened, corpus)   what code found of each point; nothing is repaired
+    runs_on(quote, own)                              the neighbouring pieces a quote runs over
     numbered(cast, last)                             the points that count: P1… in seat order
     check_notes(groups, points)                      the Editor's groups, or every point alone, and why
     in_order(groups, points, ids)                    the groups by their place in the document
     stands(point)                                    the piece it is about: where its quote was found, else its place
     described_at(id)                                 what is said beside a quote from a picture's description
     where(group, own)                                a note's parts, each with its heading and the pieces named in it
+    parts_of(ids, own)                               the same for any places
 
 A figure gives its whole list in every turn, so the points that count are those of its last completed turn.
 """
@@ -26,7 +28,8 @@ def check_points(points, document: RunDocument, opened: set[str],
 
     quote: "none" (there is no quote), "found" (in that place's own words or, where the place is a part, in
     anything under it: `found_in` is then the piece that holds it), "elsewhere" (only outside the place named),
-    "not_found", or "length" (not of 3 to 40 words)."""
+    "not_found", or "length" (not of 3 to 40 words). A quote may run on from one piece to the next: `found_in` is then
+    the first, and it is "found" where any piece it runs over is in the place named."""
     from document.read import places, under
     own, parts = places(document.text), under(document.text)
     out = []
@@ -36,12 +39,38 @@ def check_points(points, document: RunDocument, opened: set[str],
             words = len(normalise(point.quote).split())
             there = parts.get(point.place, (point.place,) if point.place in own else ())
             found_in = next((i for i in there if anchor_valid(point.quote, [own[i]])), None)
-            quote = ("length" if not QUOTE_MIN_WORDS <= words <= QUOTE_MAX_WORDS
-                     else "found" if found_in
-                     else "elsewhere" if anchor_valid(point.quote, list(own.values())) else "not_found")
+            fits = QUOTE_MIN_WORDS <= words <= QUOTE_MAX_WORDS
+            across = runs_on(point.quote, own) if fits and not found_in else []
+            found_in = found_in or next((run[0] for run in across if set(run) & set(there)), None)
+            quote = ("length" if not fits else "found" if found_in
+                     else "elsewhere" if across or anchor_valid(point.quote, list(own.values())) else "not_found")
         out.append({"place_exists": point.place in own, "quote": quote, "found_in": found_in, "passages": [
             {"passage_id": p, "opened": p in opened, "work": corpus.get(p, {}).get("work"),
              "locator": corpus.get(p, {}).get("locator")} for p in dict.fromkeys(point.passages)]})
+    return out
+
+
+def runs_on(quote: str, own: dict[str, str]) -> list[tuple[str, ...]]:
+    """Each run of neighbouring pieces that holds the quote only together. Neighbours are in one part and follow each other
+    there: its heading and its pieces, or its notes of one kind. A picture's description is nobody's neighbour."""
+    lines: dict[tuple[str, str], list[str]] = {}
+    for i, text in own.items():
+        part, _, piece = i.partition(".")
+        kind = piece[:1] if piece[:1].isalpha() else ""
+        if kind != "p" and text.strip():
+            lines.setdefault((part, kind), []).append(i)
+    wanted, out = normalise(quote), []
+    for ids in lines.values():
+        for first in range(len(ids) - 1):
+            held = normalise(own[ids[first]])
+            for last in range(first + 1, len(ids)):
+                after = normalise(" ".join(own[i] for i in ids[first + 1:last + 1]))
+                if wanted in f"{held} {after}":
+                    if wanted not in after and wanted not in normalise(" ".join(own[i] for i in ids[first:last])):
+                        out.append(tuple(ids[first:last + 1]))
+                    break
+                if len(after) > len(wanted):
+                    break
     return out
 
 
@@ -94,8 +123,12 @@ def described_at(id: str) -> str:
 def where(group: list[dict[str, Any]], own: dict[str, str]) -> list[dict[str, Any]]:
     """[{"id": "D6", "heading": "Money", "pieces": ["D6.3", "D6.4"]}]: each place once, in the points' order. A part
     named for itself has no piece for it."""
+    return parts_of([stands(p) for p in group], own)
+
+
+def parts_of(ids, own: dict[str, str]) -> list[dict[str, Any]]:
     out: dict[str, list[str]] = {}
-    for place in dict.fromkeys(stands(p) for p in group):
+    for place in dict.fromkeys(ids):
         part, _, piece = place.partition(".") if place.split(".")[0] in own else (place, "", "")
         out.setdefault(part, [])
         if piece:

@@ -153,7 +153,7 @@ Every part of a run starts on the cheapest model, with more or less thinking tim
 
 One has. When a figure answered a colleague who'd made a planted mistake, the cheap model, as it was set up, never objected, and with other wording or more thinking time it managed 10 turns of 16. The next one up objected in 14. So rounds two and three use that one, and they're most of what a debate costs.
 
-Two more work beside a run and never in one: the one that describes a document's pictures, and the Writer, which drafts new wording. Both use the cheapest.
+Two more work beside a run and never in one: the one that describes a document's pictures, and the Writer, which asks you for the facts it lacks and then drafts new wording. Both use the cheapest.
 
 ## What leaves your machine
 

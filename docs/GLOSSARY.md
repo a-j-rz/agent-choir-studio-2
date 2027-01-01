@@ -15,7 +15,7 @@
 | **Editor** | Writes the answer from what the figures said |
 | **Detective** | Looks for anything a figure used that nobody gave it |
 | **Describer** | Says what is in a document's pictures, before the question is asked, if you press for it |
-| **Writer** | Drafts new wording for a document, after a run, for the recommendations you tick |
+| **Writer** | After a run about a document, asks for the facts it lacks, then drafts new wording for the recommendations you tick |
 
 ## The question
 
@@ -36,7 +36,8 @@
 | **Place** | A numbered piece of your document: `D6.3` is the third piece of the sixth section, `S10` a slide, `S10.p1` the first picture on it |
 | **Point** | One thing a figure would say to the document's author, about one place |
 | **Recommendation** (note) | One point, or several that say the same thing, as the page shows them |
-| **Gap** | A question in square brackets where the Writer lacked a fact: *[how much?]* |
+| **To-do list** | What the recommendations you ticked ask for that new wording can't do, such as taking out a slide |
+| **Gap** | A question in square brackets where the Writer lacked a fact: *[how much?]*. At most one in a piece, and none in a title, or code marks it |
 
 ## The books
 

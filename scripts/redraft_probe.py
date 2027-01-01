@@ -10,7 +10,8 @@ paper (V2.1). On scripts.document_probe's files, scripts.document_run_probe's fa
     route          the right file, the same words saved again, another file; nothing kept, logged or named
     ticks          a place is told only when its change is whole; a stream that breaks, Stop and a failed call
     page           the tab while the Writer works and after it, and the download line, by the page's own code
-    print          the run on paper: every line is in the report or the tab; a serious finding first; HTML is text
+    pdf            the run on paper, read back: every line chosen, in order; a serious finding first
+    paper          markup prints as typed; what the font lacks; headings and short recommendations; the button
 """
 
 import argparse
@@ -22,7 +23,10 @@ import json
 import logging
 import os
 import re
+import socket
+import subprocess
 import sys
+from unittest import mock
 import zipfile
 
 from lxml import etree
@@ -432,7 +436,7 @@ async def part_route() -> None:
     async with wp.serving(model) as (server, http):
         run_id, second = await wp.source_run(server, http, model), await wp.source_run(server, http, model)
         ids = [n["id"] for n in (await http.get(f"/view/runs/{run_id}/comments")).json()["notes"]]
-        await wp.follow(http, f"/view/runs/{run_id}/write", {"notes": [{"id": i} for i in ids]})
+        await wp.drafted(http, run_id, [{"id": i} for i in ids])
         got = (await http.get(f"/view/runs/{run_id}/comments")).json()
         draft = got["draft"]["run_id"]
         bare = wp.Model(drp.HUB, triage=drp.probe.TRIAGE)
@@ -533,8 +537,8 @@ async def live_ticks() -> None:
     model = wp.Model(drp.HUB, drp.good_points(drp.held().given.text), drp.alone, writer=wp.writes())
     async with wp.serving(model) as (server, http):
         run_id = await wp.source_run(server, http, model)
-        url, first = f"/view/runs/{run_id}/write", (await http.get(f"/view/runs/{run_id}/comments")).json()
-        _, rings, _ = await wp.follow(http, url, {"notes": [{"id": n["id"]} for n in first["notes"]]})
+        first = (await http.get(f"/view/runs/{run_id}/comments")).json()
+        _, rings, _ = await wp.drafted(http, run_id, [{"id": n["id"]} for n in first["notes"]])
         place = drp.place_of(drp.held().given.text, "One gift pays")
         told = [r for r in rings if r["type"] == "writer_progress"]
         check([(r["place"], r["attempt"]) for r in told] == [(None, 1), (place, 1)] and all(set(r) == {"run_id", "seq", "type", "attempt", "place"} for r in told), "ticks: the page hears the place and no word of it", told)
@@ -545,11 +549,11 @@ async def live_ticks() -> None:
 
 # ---------------------------------------------------------------- the page, by its own code
 
-FLOW = ("sentence", "ticked", "getNotes", "heard", "draft", "base64", "renamed", "takeAway", "pickAgain", "MOST", "leftover")
+FLOW = (*wp.FLOW, "base64", "renamed", "takeAway", "pickAgain", "MOST", "leftover")
 
 
 def page(code: str, data, extra=()):
-    names = [n for n in dict.fromkeys([*wp.WORDS, *FLOW, *extra]) if n != "sendable"]
+    names = [n for n in dict.fromkeys([*wp.WORDS, *FLOW, "chooseAll", *extra]) if n != "sendable"]
     before = f"{wp.comments_js()} globalThis.sendable = () => {{}}; globalThis.paneHtml = () => ''; const saves = []; globalThis.save = (blob, name) => saves.push(name); V = {{cast: [], run: {{document: true, status: 'complete'}}}}; notes = {{run: 'r', data: {json.dumps(data)}}};"
     return wp.ran(before + code, *names)
 
@@ -563,18 +567,18 @@ async def part_page() -> None:
         run_id = await wp.source_run(server, http, model)
         plain = (await http.get(f"/view/runs/{run_id}/comments")).json()
         ids = [n["id"] for n in plain["notes"]]
-        await wp.follow(http, f"/view/runs/{run_id}/write", {"notes": [{"id": i} for i in ids]})
+        await wp.drafted(http, run_id, [{"id": i} for i in ids])
         data = (await http.get(f"/view/runs/{run_id}/comments")).json()
     D = data["draft"]["run_id"]
     place, script = (drp.place_of(held.given.text, x) for x in ("One gift pays", "<script>"))
 
-    # "Use them all and redraft", and the picture while the Writer works
+    # all of them chosen, and the picture while the Writer works
     top = page("return PANE.comments();", plain)
-    check(top.index('id="useall"') < top.index('class="note"') and "Use them all and redraft" in top and "Draft new wording" in top and "disabled" not in top[top.index('id="useall"'):top.index('id="useall"') + 40],
-          "page: the main button is at the top, and the other stays")
+    check(top.index('class="note"') < top.index('id="chooseall"') < top.index('id="draft"') and ">Choose all<" in top and ">Redraft<" in top and re.search(r'id="draft" class="go" disabled', top) and "disabled" not in top[top.index('id="chooseall"'):top.index('id="chooseall"') + 40],
+          "page: all can be chosen in one press, and the main button is beside it")
     rings = lambda *more: json.dumps([{"type": "run_started"}, *more])  # noqa: E731
-    works = f"""const seen = []; eachRing = async (reply, heard) => {{ for (const r of RINGS) {{ heard(r); seen.push(PANE.comments()); }} END }}; ticks.r = {{{ids[0]}: {{on: false, adds: 'twelve'}}}};
-        answers = [said(200, {{}}), said(200, {json.dumps(data)})]; await draft(true); return {{seen, body: JSON.parse(calls[0][1].body), ticks, told: toldOf.r, drafting, after: PANE.comments(), same: JSON.stringify(notes.data) === {json.dumps(json.dumps(plain, separators=(",", ":"), ensure_ascii=False))}}};"""
+    works = f"""const seen = []; let first = true; eachRing = async (reply, heard) => {{ if (first) {{ first = false; heard({{type: 'run_complete', run_id: 'a'}}); return; }} for (const r of RINGS) {{ heard(r); seen.push(PANE.comments()); }} END }}; ticks.r = {{{ids[0]}: {{on: false, adds: 'twelve'}}}};
+        answers = [said(200, {{}}), said(200, {wp.none_asked(ids)}), said(200, {{}}), said(200, {json.dumps(data)})]; chooseAll(); await draft(); return {{seen, body: JSON.parse(calls[0][1].body), ticks, told: toldOf.r, drafting, after: PANE.comments(), same: JSON.stringify(notes.data) === {json.dumps(json.dumps(plain, separators=(",", ":"), ensure_ascii=False))}}};"""
     begun, whole = {"type": "writer_progress", "attempt": 1, "place": None}, {"type": "writer_progress", "attempt": 1, "place": place}
     got = page(works.replace("RINGS", rings(begun, whole, {"type": "run_complete"})).replace("END", ""), plain)
     check([n["id"] for n in got["body"]["notes"]] == ids and got["body"]["notes"][0]["adds"] == "twelve" and all(got["ticks"]["r"][i]["on"] for i in ids), "page: it ticks every one and keeps what was typed", (got["told"], got["ticks"]))
@@ -587,16 +591,16 @@ async def part_page() -> None:
     check(len(ok(then)) == 1 and place in ok(then)[0], "page: a place is ticked when its change is whole, and no other", ok(then))
     again = page(works.replace("RINGS", rings(begun, whole, {"type": "round_trip_retry"}, {**begun, "attempt": 2})).replace("END", ""), plain)
     check("The Writer is reading." in again["seen"][3] and not ok(again["seen"][4]), "page: a second attempt takes the ticks away")
-    check(got["drafting"] is None and 'id="atwork"' not in got["after"] and 'id="take"' in got["after"], "page: and at the end the draft and its download are there")
+    check(got["drafting"] is None and 'id="atwork"' not in got["after"] and 'id="download"' in got["after"], "page: and at the end the draft and its download are there")
     for name, how, says in (("a stream that breaks", "throw new Error('cut');", "The draft failed"), ("Stop", "drafting.stopped = true; throw new Error('aborted');", "Stopped, so"), ("a failed call", "heard({type: 'run_failed'});", "The draft failed")):
         bad = page(works.replace("RINGS", rings(begun, whole)).replace("END", how), plain)
-        check(bad["same"] and not any(t["on"] for t in bad["ticks"]["r"].values()) and bad["ticks"]["r"][ids[0]]["adds"] == "twelve" and bad["told"].startswith(says) and 'id="atwork"' not in bad["after"],
+        check(bad["same"] and all(bad["ticks"]["r"][i]["on"] for i in ids) and bad["ticks"]["r"][ids[0]]["adds"] == "twelve" and bad["told"].startswith(says) and 'id="atwork"' not in bad["after"],
               f"page: {name} leaves the recommendations, the ticks and what was typed as they were, and says so", (bad["told"], bad["ticks"]))
 
     # the download
-    none = page("return PANE.comments();", data)
+    none = page("getting = true; return PANE.comments();", data)
     check("Pick the same file again, so the new wording can go into it." in none and "data-take" not in none, "page: without the file it asks for it again")
-    mine = f"files.r = {{name: '{wp.FILE_NAME}', bytes: 'BYTES'}}; const D = '{D}'; "
+    mine = f"getting = true; files.r = {{name: '{wp.FILE_NAME}', bytes: 'BYTES'}}; const D = '{D}'; "
     has = page(mine + "return PANE.comments();", data)
     check(has.index("With changes tracked") < has.index(">Clean<") and "1 gap to fill, 1 fact to check. They are highlighted." in has, "page: Word: tracked first, then clean, and what to look at", has[has.index('id="take"'):][:900])
     deck = page(mine + "return PANE.comments();", {**data, "format": "pptx"})
@@ -618,13 +622,57 @@ async def part_page() -> None:
 
 # ---------------------------------------------------------------- the run on paper
 
-def lines_of(html: str) -> list[str]:
-    from html import unescape
-    return [re.sub(r"\s+", " ", unescape(x)).strip() for x in re.findall(r"<span[^>]*>([^<]*)</span>", html)]
+def leaves(data: bytes) -> tuple[list[str], list[str]]:
+    """A PDF read back: what each page says, and its foot."""
+    from pypdf import PdfReader
+    bodies, feet = [], []
+    for p in PdfReader(io.BytesIO(data)).pages:
+        text = p.extract_text()
+        foot = re.search(r"\S+-[0-9a-f]+\s*Page \d+ of \d+", text)
+        feet.append(" ".join(foot[0].split()) if foot else "")
+        bodies.append(text.replace(foot[0], "", 1).strip() if foot else text)
+    return bodies, feet
 
 
-async def part_print() -> None:
-    import scripts.run_print as paper
+def only_words(data: bytes) -> bool:
+    """Nothing in it but words, in a font it carries: no link, and no picture."""
+    from pypdf import PdfReader
+    pages = PdfReader(io.BytesIO(data)).pages
+    fonts = [f.get_object() for p in pages for f in p["/Resources"]["/Font"].values()]
+    used = [f for f in fonts if f["/Subtype"] == "/TrueType"]
+    return not any(p.get("/Annots") or list(p.images) for p in pages) and bool(used) and all("/FontFile2" in f["/FontDescriptor"] for f in used)
+
+
+def paper(data: bytes) -> str:
+    return " ".join(" ".join(leaves(data)[0]).split())
+
+
+def close(text: str) -> str:  # a line may break anywhere on paper, so no space counts
+    return re.sub(r"\s+", "", text)
+
+
+def lines_in(sections) -> list:
+    return [x for section in sections for x in [*([section.title] if section.title else []), *(x for block in section.blocks for x in block)]]
+
+
+def said_in(sections) -> list[str]:
+    return [x if isinstance(x, str) else x.text for x in lines_in(sections)]
+
+
+class Essay(drp.Model):
+    """Its Editor writes at length, as for a short essay."""
+    def answer(self, request):
+        got = super().answer(request)
+        if request["text"]["format"]["name"] == "editor_output":
+            out = json.loads(got[0]["content"][0]["text"])
+            out["synthesis"]["answer"] = "\n\n".join(f"Part {n} of the essay. " + f"It weighs the {n}th reason “slowly” — and ≤ fairly, as Brontë would. " * 14 for n in range(1, 9))
+            return [drp.probe.message(out)]
+        return got
+
+
+async def part_pdf() -> None:
+    import app as server_module
+    import scripts.run_pdf as maker
     from choir.findings import _Run, findings
     from choir.scorecard import build_scorecard
     from scripts.offline_traces import root
@@ -637,59 +685,155 @@ async def part_print() -> None:
     def points(fid, round, opened):
         return good(fid, round, opened) if fid != liar else [drp.point("D9.b9", None, f"Looks at nowhere {evil}."), drp.point(money, "words that are nowhere in it", "Quotes what isn't there."),
                                                              drp.point(money, None, "Never opened it.", opened[1:2])]
-    model = wp.Model(drp.HUB, points, drp.alone)
-    pages, cards = {}, {}
+    model = wp.Model(drp.HUB, points, lambda ids: [ids[:3], *([i] for i in ids[3:])])  # one recommendation is made by three
+    files, cards, told = {}, {}, []
     async with wp.serving(model) as (server, http):
         async def look(name, run_id):
-            reply = await http.get(f"/view/runs/{run_id}/print")
-            check(reply.status_code == 200, f"print, {name}: it is there", reply.status_code)
-            cards[name], pages[name] = build_scorecard(root() / run_id), reply.text
+            reply = await http.get(f"/view/runs/{run_id}/pdf")
+            check((reply.status_code, reply.headers["content-type"], reply.headers.get("content-disposition")) == (200, "application/pdf", f'attachment; filename="agent-choir-{run_id}.pdf"')
+                  and reply.content.startswith(b"%PDF-"), f"pdf, {name}: it comes as a file to keep, named by the run", (reply.status_code, dict(reply.headers)))
+            cards[name], files[name] = build_scorecard(root() / run_id), reply.content
         run_id = await wp.source_run(server, http, model)
         was = wp.hashes(run_id)
         await look("a document", run_id)
         cast = (await http.get(f"/view/runs/{run_id}")).json()["view"]["cast"]
-        tab = wp.shown(page(f"V.cast = {json.dumps(cast)}; S.cast = {json.dumps({f: {'short': n} for f, n in _Run(cards['a document']).names.items()})}; return PANE.comments();", (await http.get(f"/view/runs/{run_id}/comments")).json(), ("ids", "short")))
+        tab = wp.shown(page(f"unfolded.r = new Proxy({{}}, {{get: () => true}}); V.cast = {json.dumps(cast)}; S.cast = {json.dumps({f: {'short': n} for f, n in _Run(cards['a document']).names.items()})}; return PANE.comments();", (await http.get(f"/view/runs/{run_id}/comments")).json(), ("ids", "short")))
         lost = tuple((f, 1) for f in drp.probe.CAST[:2])
-        for name, bare in (("a question", drp.Model(drp.HUB, triage=drp.probe.TRIAGE)), ("a ring", drp.Model(drp.RING, triage=drp.probe.TRIAGE)),
-                           ("a run that failed", drp.Model(drp.HUB, triage=drp.probe.TRIAGE, fails=lost))):
+        for name, bare, more in (("a question", drp.Model(drp.HUB, triage=drp.probe.TRIAGE), {}), ("a ring", drp.Model(drp.RING, triage=drp.probe.TRIAGE), {}),
+                                 ("a run that failed", drp.Model(drp.HUB, triage=drp.probe.TRIAGE, fails=lost), {}), ("an essay", Essay(drp.HUB, triage=drp.probe.TRIAGE), {"detail": "short_essay"})):
             with drp.faked(bare):
-                _, folder, _ = await drp.run(bare)
+                _, folder, _ = await drp.run(bare, **more)
             await look(name, folder.name)
-        check(wp.hashes(run_id) == was, "print: nothing is written")
-        missing = (await http.get("/view/runs/20260101T000007Z-0000/print")).status_code
-    check(missing == 404, "print: a run that isn't there")
-    fixed = {re.sub(r"\s+", " ", x) for v in [*paper.LABELS.values(), *paper.VERDICT.values(), *paper.MISQUOTED.values(), *paper.STOPPED.values()] for x in (v.values() if isinstance(v, dict) else [v])}
-    fixed |= {f'{paper.LABELS["editor"]} {x}' for x in paper.VERDICT.values()}
-    for name, html in pages.items():
+        check(wp.hashes(run_id) == was, "pdf: nothing is written")
+        again = (await http.get(f"/view/runs/{run_id}/pdf")).content
+        gone = [(await http.get(f"/view/runs/{x}")).status_code for x in ("20260101T000007Z-0000/pdf", f"{run_id}/print")]
+        # a failure
+        def broken(*_):
+            raise RuntimeError(f"words of the {drp.MARK} document")
+        with mock.patch.object(server_module, "render_pdf", broken), mock.patch.object(server_module.log, "warning", lambda said, *more: told.append(said % more)):
+            bad = await http.get(f"/view/runs/{run_id}/pdf")
+    check(gone == [404, 404], "pdf: none for a run that isn't there, and the print page is gone", gone)
+    check((bad.status_code, bad.json()) == (500, {"detail": "The PDF could not be made for this run."}) and any("RuntimeError" in x for x in told) and drp.MARK not in "".join(told),
+          "pdf: a failure is one sentence, and the log has its kind and none of its words", (bad.status_code, bad.text, told))
+
+    # what it says
+    fixed = {x for v in [*maker.LABELS.values(), *maker.VERDICT.values(), *maker.MISQUOTED.values(), *maker.STOPPED.values()] for x in (v.values() if isinstance(v, dict) else [v])}
+    fixed |= {f'{maker.LABELS["editor"]} {x}' for x in maker.VERDICT.values()}
+    for name, data in files.items():
         card, run_id = cards[name], cards[name]["facts"]["run_id"]
+        chosen = maker.choose(card)
         seen = wp.shown(render(card)) + (" " + tab if name == "a document" else "")
-        own = [x for x in lines_of(html) if x and x not in fixed]
+        own = [re.sub(r"\s+", " ", part).strip() for x in lines_in(chosen) for part in ([x] if isinstance(x, str) else [x.label, *x.parts]) if part and part not in fixed]
         lost = [x for x in own if x not in seen]
-        check(len(own) > 15 and not lost, f"print, {name}: each of {len(own)} lines is in the report or on the tab", lost[:6])
-        rest = re.sub(r"<(style|script|title|button)[^>]*>.*?</\1>|<span[^>]*>[^<]*</span>|<[^>]+>", "", html, flags=re.S)
-        check(not re.sub(r"[\s·:•,]", "", rest), f"print, {name}: and no words stand outside such a line", rest.strip()[:200])
-        check(run_id in html[html.index("<footer>"):] and run_id in html[:html.index("</style>")] and "prefers-color-scheme" not in html and "<a " not in html, f"print, {name}: the run's id at the foot, light colours, no links")
-        check(not set(re.findall(r"<(\w+)", html)) & {"img", "a", "iframe"}, f"print, {name}: HTML shows as text")
-    html = pages["a document"]
-    grave = paper.serious(findings(cards["a document"]))
-    box = html[html.index('class="first"'):html.index("</section>")] if 'class="first"' in html else ""
-    told = wp.shown(box)
-    check(grave and all(re.sub(r"\s+", " ", c["text"]) in told for c in grave) and html.index('class="first"') < html.index(paper.LABELS["answer"] + "</span></h2>"), "print: every serious finding is said before the answer", [c["text"] for c in grave])
-    every = [c["text"] for c in findings(cards["a document"])["top"]["cards"]]
-    start = html.index(f"<h2><span>{findings(cards['a document'])['top']['title']}</span></h2>")
-    look_at = wp.shown(html[start:html.index("</section>", start)])
-    check(every and all(re.sub(r"\s+", " ", x) in look_at for x in every), "print: every finding of the report's first page is there, in its own section", every)
-    notes = cards["a document"]["document"]["notes"] if isinstance(cards["a document"].get("document"), dict) and "notes" in cards["a document"]["document"] else None
-    said = wp.shown(html)
-    check("onerror=alert(1)>" in said and all(x in said for x in ("Looks at nowhere", "That place doesn’t exist:", "These words aren’t in the document.", "They never opened this passage:", "Nothing in their books for this.")), "print: each recommendation whole, with what is wrong with it")
-    check(notes is None or all(re.sub(r"\s+", " ", q) in said for n in notes for q in n["quotes"]), "print: and the document's words each is about")
-    html = pages["a run that failed"]
-    check('class="first"' in html and html.index('class="first"') < html.index(paper.LABELS["answer"] + "</span></h2>") and "Run failed" in html, "print: a run that failed says so before the answer", html[html.index("<header"):][:500])
-    check("Why it stopped" in pages["a ring"] and "Who changed position" in pages["a ring"] and "Where they disagreed" in pages["a ring"], "print: a debate has where they disagreed, who changed position and why it stopped")
-    check("Why it stopped" not in pages["a question"], "print: and a run with no debate has none of it")
+        check(len(own) > 15 and not lost, f"pdf, {name}: each of {len(own)} values is in the report or on the tab", lost[:6])
+        (bodies, feet), at, missing = leaves(data), 0, []
+        whole = close("".join(bodies))
+        for x in said_in(chosen):
+            found = whole.find(close(x), at)
+            missing += [x] if found < 0 else []
+            at = max(at, found + len(close(x)))
+        check(not missing, f"pdf, {name}: every line chosen is in it, in order", missing[:3])
+        check(whole == close("".join(said_in(chosen))), f"pdf, {name}: and no other words are", len(whole))
+        check(feet == [f"{run_id} Page {n} of {len(feet)}" for n in range(1, len(feet) + 1)], f"pdf, {name}: each page's foot has the run and its number of all there are", feet)
+        check(only_words(data), f"pdf, {name}: no link, no picture, and its font inside")
+    check(len(leaves(files["an essay"])[0]) > 2, "pdf: the essay runs over pages")
+
+    text = paper(files["a document"])
+    found = findings(cards["a document"])
+    grave = maker.serious(found)
+    first, then = text.find(maker.LABELS["first"]), text.find(maker.LABELS["answer"])
+    check(grave and 0 < first < then and all(first < text.find(c["text"]) < then for c in grave), "pdf: every serious finding is said before the answer", [c["text"] for c in grave])
+    start = text.find(found["top"]["title"], then)
+    section = text[start:text.find(maker.LABELS["recommendations"], start)]
+    check(found["top"]["cards"] and all(c["text"] in section for c in found["top"]["cards"]), "pdf: every finding of the report's first page is there, in its own section")
+    names = _Run(cards["a document"])
+    notes = names.document["notes"]
+    every = [close(p["name"] + names.words(p["point"])) for n in notes for p in n["points"]]
+    check(len(every) > 6 and all(close(text).count(x) >= every.count(x) for x in every), "pdf: every recommendation is there, with who made it", [x for x in every if close(text).count(x) < every.count(x)][:3])
+    check(all(close(q) in close(text) for n in notes for q in n["quotes"]), "pdf: and the document's words each is about")
+    check(all(x in text for x in (f"Looks at nowhere {evil}.", "That place doesn’t exist:", "These words aren’t in the document.", "They never opened this passage:", "Nothing in their books for this.")), "pdf: with what is wrong with it")
+    text = paper(files["a run that failed"])
+    check(0 < text.find(maker.LABELS["first"]) < text.find(maker.LABELS["answer"]) and "Run failed" in text, "pdf: a run that failed says so before the answer", text[:400])
+    parts_ = ("Where they disagreed", "Who changed position", "Why it stopped")
+    check(all(x in paper(files["a ring"]) for x in parts_) and not any(x in paper(files["a question"]) for x in parts_), "pdf: a debate has where they disagreed, who changed position and why it stopped, and no other run does")
+    said = re.search(r"Why it stopped(.{0,160})", re.sub(r"\s+", " ", paper(files["a ring"])))[1]
+    check(re.match(r" It stopped after round \d\. [A-Z][^.]+\.", said) and not re.search(r"round \d [A-Z]", said), "pdf: why it stopped reads as two sentences", said)
+
+    # the same bytes, here and in another process
+    folder = root() / cards["a document"]["facts"]["run_id"]
+    made = subprocess.run([sys.executable, "-c", "import sys; from pathlib import Path; from choir.scorecard import build_scorecard; from scripts.run_pdf import render_pdf; "
+                           "sys.stdout.buffer.write(render_pdf(build_scorecard(Path(sys.argv[1]))))", str(folder)], capture_output=True, env={**os.environ, "PYTHONHASHSEED": "7"})
+    check(again == files["a document"] == made.stdout, "pdf: the same run gives the same file, byte for byte, in another process too", (len(again), len(made.stdout), made.stderr[-300:]))
+
+    # its properties
+    from pypdf import PdfReader
+    read = PdfReader(io.BytesIO(files["a document"]))
+    held_ = {k: str(v) for k, v in read.metadata.items() if str(v)}
+    check(held_ == {"/Title": f"Agent Choir run {folder.name}", "/Creator": "Agent Choir", "/Producer": "ReportLab PDF Library - (opensource)", "/Trapped": "/False",
+                    "/CreationDate": "D:20000101000000+00'00'", "/ModDate": "D:20000101000000+00'00'"} and read.xmp_metadata is None and not read.outline,
+          "pdf: its properties name the run, no author, and nothing of the question or the document", held_)
+
+
+async def part_paper() -> None:
+    import scripts.run_pdf as maker
+    from choir.scorecard import build_scorecard
+    model = drp.Model(drp.HUB, triage=drp.probe.TRIAGE)
+    with drp.faked(model):
+        _, folder, _ = await drp.run(model)
+    # markup, and characters
+    asked = 'Is <b>bold</b> & <img src="http://127.0.0.1:9/x.png"/> or <a href="http://127.0.0.1:9/">this</a> &amp; <para> </b> <br/> &#65; typed?'
+    odd = "“Curly” ‘quotes’ – dashes — … ≤ ≥ éèüñçøœŁřşİ £€ αβγ Жя ☐ → ½ ²"
+    card = json.loads(json.dumps(build_scorecard(folder)))
+    card["facts"] = {**card["facts"], "question": asked, "answer": {"answer": f"{asked}\n  {odd}", "shortfall": None}}
+    fetched, real_open = [], socket.socket.connect
+
+    def noted(self, where_):
+        fetched.append(where_)
+        return real_open(self, where_)
+    with mock.patch.object(socket.socket, "connect", noted):
+        try:
+            data, error = maker.render_pdf(card), None
+        except Exception as e:  # noqa: BLE001 — markup that is read may be refused, or fetched
+            data, error = maker.draw([], "r-0"), type(e).__name__
+    text = close(paper(data))
+    check(error is None and text.count(close(asked)) == 2 and not fetched and only_words(data), "paper: markup prints as it was typed, and nothing is fetched", (error, text[:300], fetched))
+    check(close(odd) in text, "paper: curly quotes, dashes, ≤ and accents come out right", text[200:500])
+    lacking = "漢字 \U00012000 a\x00b\x07c \ud800 end"
+    card["facts"]["answer"]["answer"] = f"Before {lacking} after"
+    text = close(paper(maker.render_pdf(card)))
+    check(re.search(r"Before[\x00\ufffd]{3}a\ufffdb\ufffdc\ufffdendafter", text), "paper: a character the font lacks is a box, and no error", repr(text[text.find("Before"):][:60]))
+    from reportlab.pdfbase import pdfmetrics
+    face = pdfmetrics.getFont(maker.PLAIN).face
+    check(ord("漢") not in face.charToGlyph and face.getCharWidth(ord("漢")) > 0 and 0xfffd in face.charToGlyph, "paper: and the box takes up room")
+
+    # on the page: headings and short recommendations
+    def laid(filler, *blocks):
+        return leaves(maker.draw([maker.Section("", [[maker.line("text", f"Filler {n}")] for n in range(filler)]), *blocks], "r-0"))[0]
+    words = "Some words that fill a line and go on to the next one. "
+    alone, split = [], []
+    for filler in range(20, 46):
+        for size in (1, 5, 120):
+            pages = laid(filler, maker.Section("A section", [[maker.line("h3", "A name"), maker.line("pre", words * size)], [maker.line("h3", "Another name"), maker.line("pre", words * size)]]))
+            alone += [(filler, size) for p in pages if p.strip().split("\n")[-1].strip() in ("A section", "A name", "Another name")]
+        block = [maker.line("place", "S1 A place"), maker.line("quote", "“Quoted”"), maker.line("h3", "A name"), maker.line("pre", words * 5), maker.line("small", "The last line")]
+        split += [filler for p in laid(filler, maker.Section("", [block])) if ("S1 A place" in p) != ("The last line" in p)]
+    check(not alone, "paper: no heading stands alone at the foot of a page", alone[:6])
+    check(not split, "paper: a short recommendation is never split", split[:6])
+    long = laid(3, maker.Section("A section", [[maker.line("h3", "A name"), maker.line("pre", words * 400)], [maker.line("pre", "x" * 9000)]]), maker.Section("M", [[maker.line("h3", "N"), maker.Line("text", ("",)), maker.line("text", words * 200)]], "measures"))
+    check(len(long) > 3 and close("".join(long)).count("Somewords") == 600 and close("".join(long)).count("x") >= 9000, "paper: one longer than a page, a word longer than a line and a long measure are drawn whole", len(long))
+
+    # the button
     source = wp.PAGE.read_text(encoding="utf-8")
-    pdf = lambda run: wp.ran(f"V = {{run: {json.dumps(run)}}}; return toPdf();", "over", "toPdf")  # noqa: E731
-    check(source.count('data-tab="report">Open the report</button>${toPdf()}') == 1 and "Save as PDF" in pdf({"status": "failed"}) and pdf({"status": "running"}) == "", "print: the button stands by “Open the report”, on every finished run and on no other")
+    ran = lambda run, code="return toPdf();": wp.ran(f"globalThis.draw = () => {{}}; globalThis.saved = []; globalThis.save = (b, n) => saved.push([b, n]); globalThis.ways = () => {{}}; V = {{run: {json.dumps(run)}}}; {code}", "over", "pdfs", "toPdf", "getPdf", "sentence", "h")  # noqa: E731
+    check(source.count("${toPdf()}") == 1 and "Object.entries(TABS)" in source.split("${toPdf()}")[0].split("\n")[-1] and ">Download PDF<" in ran({"status": "failed"}) and ran({"status": "running"}) == "" and "window.print" not in source and "Save as PDF" not in source,
+          "paper: the button stands under the report in “Behind it”, on every finished run and on no other")
+    press = "answers = [ANSWER]; await getPdf(); return [calls[0], saved, toPdf()];"
+    done = ran({"status": "complete"}, press.replace("ANSWER", "{ok: true, blob: async () => 'B'}"))
+    check(done[0] == ["/view/runs/r/pdf", None] and done[1] == [["B", "agent-choir-r.pdf"]] and "flag" not in done[2] and "disabled" not in done[2], "paper: a press downloads it under its name", done)
+    for what, reply, sentence in (("the server's own", "{ok: false, json: async () => ({detail: 'No <b>PDF</b> today.'})}", "No &#60;b&#62;PDF"), ("one of ours", "{ok: false, json: async () => { throw 1; }}", "The PDF could not be made for this run."),
+                                  ("and for a dropped line", "null", "The connection dropped, so there is no PDF.")):
+        got = ran({"status": "complete"}, press.replace("ANSWER", reply))
+        check(sentence in got[2] and got[1] == [] and "disabled" not in got[2], f"paper: if it fails the page says so in a sentence: {what}", got)
 
 
 async def part_all_ticks() -> None:
@@ -698,7 +842,7 @@ async def part_all_ticks() -> None:
 
 
 PARTS = {"word": part_word, "slides": part_slides, "look": part_look, "cannot": part_cannot, "route": part_route,
-         "ticks": part_all_ticks, "page": part_page, "print": part_print}
+         "ticks": part_all_ticks, "page": part_page, "pdf": part_pdf, "paper": part_paper}
 
 
 def main() -> int:

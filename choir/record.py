@@ -138,7 +138,7 @@ def _described(quote: str | None, found_in: str | None) -> dict[str, str]:
     return {"from": described_at(found_in)} if quote and found_in and is_picture(found_in) else {}
 
 
-def turn_record(turn: dict[str, Any], names, passages, notices, models, checked=None) -> dict[str, Any]:
+def turn_record(turn: dict[str, Any], names, passages, notices, models, checked=None, labels=None) -> dict[str, Any]:
     fid, events = turn["figure"], turn["events"]
     said = next((e["payload"] for e in events if e["type"] in ("contribution", "ring_turn")), None)
     failed = next((e["payload"] for e in events if e["type"] in ("figure_failed",
@@ -166,7 +166,9 @@ def turn_record(turn: dict[str, Any], names, passages, notices, models, checked=
     })
     if "points" in body:  # V2.1: with a document
         checks = (checked or {}).get((fid, rnd)) or [{}] * len(body["points"])
-        out["points"] = [{**p, **_described(p["quote"], c.get("found_in"))} for p, c in zip(body["points"], checks)]
+        out["points"] = [{**p, **_described(p["quote"], c.get("found_in")),
+                          **({"elsewhere": True} if c.get("quote") == "elsewhere" else {}),
+                          **({"called": labels[part]} if (part := p["place"].split(".")[0]) in (labels or {}) else {})} for p, c in zip(body["points"], checks)]
     for key in RING_OBJECTS:
         if key not in body:
             continue
@@ -237,20 +239,25 @@ def choir_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, Any] 
              if e["type"] == "round_complete"}
     turns, models = segment_turns(events, topology), turn_models(events)
     checked = {(e["figure"], e.get("round") or 1): e["payload"]["points"] for e in events if e["type"] == "points_check"}
+    read = _first(events, "document_read")
+    labels = {}
+    if read is not None:  # V2.1: a slide with no title, by its largest words
+        from document.read import Document, labelled
+        labels = labelled(Document.model_validate(read["payload"]))
     if topology == "token_ring":
         rounds = []
         for rnd in sorted({t["round"] for t in turns}):
             here = sorted((t for t in turns if t["round"] == rnd), key=lambda t: t["seat"] or 0)
             rounds.append({"round": rnd,
                            "turns": [turn_record(t, names, passages, notices.get((t["figure"], rnd),
-                                                                                 []), models, checked)
+                                                                                 []), models, checked, labels)
                                      for t in here],
                            "stop": stops.get(rnd)})
         return {"topology": topology, "rounds": rounds}
     order = {fid: i for i, fid in enumerate(cast)}
     here = sorted(turns, key=lambda t: order.get(t["figure"], len(order)))
     return {"topology": topology,
-            "contributions": [turn_record(t, names, passages, [], models, checked) for t in here]}
+            "contributions": [turn_record(t, names, passages, [], models, checked, labels) for t in here]}
 
 
 def turns_of(choir: dict[str, Any] | None) -> list[dict[str, Any]]:
@@ -368,10 +375,11 @@ def document_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, An
     if read is None:
         return None
     from document.carry import given_in
-    from document.read import is_picture, places
+    from document.read import Document, is_picture, labelled, places
     from host.cast import load_roster
     document = given_in(events)
     own, names = places(document.text), {f.figure_id: f.name for f in load_roster()}
+    called = own | labelled(Document.model_validate(read["payload"]))  # a slide with no title, by its largest words
     counted = _first(events, "document_points")
     points = counted["payload"]["points"] if counted else []
     grouped = _first(events, "document_notes")
@@ -392,7 +400,7 @@ def document_record(run_dir: Path, events: list[dict[str, Any]]) -> dict[str, An
         # a quote that a picture's description holds, and no point of the note found in the author's own text
         pictured = {q: described_at(i) for q, i in found if is_picture(i)
                     and not any(q == other and not is_picture(j) for other, j in found)}
-        notes.append({"id": f"C{n}", "where": where(mine, own),
+        notes.append({"id": f"C{n}", "where": where(mine, called),
                       "quotes": list(dict.fromkeys(p["quote"] for p in mine if p["checks"]["quote"] == "found")),
                       "points": [drawn(p) for p in mine], **({"pictured": pictured} if pictured else {})})
     skipped = [e["payload"] for e in events if e["type"] == "research_skipped"]

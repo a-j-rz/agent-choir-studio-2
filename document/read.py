@@ -25,14 +25,14 @@ from pathlib import Path
 import re
 import struct
 import sys
-from typing import Any, Literal, Mapping, Sequence
+from typing import Any, Literal, Mapping, NamedTuple, Sequence
 import zipfile
 import zlib
 
 import docx
 from lxml import etree
 import pptx
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_serializer
 
 REPO = Path(__file__).resolve().parent.parent
 MAX_FILE_BYTES = 20 * 1024 * 1024
@@ -83,6 +83,16 @@ class Document(BaseModel):
     words: int
     parts: tuple[Part, ...]
     not_read: tuple[NotRead, ...]
+    # A slide with no title → the pieces that read as one: its largest words near the top. For a person to know the slide
+    # by, never for a model: render doesn't have it. Left out of the record where there is none.
+    labels: dict[str, tuple[str, ...]] = {}
+
+    @model_serializer(mode="wrap")
+    def _without_empty(self, handler):
+        out = handler(self)
+        if not self.labels:
+            out.pop("labels", None)
+        return out
 
 
 class DocumentRefused(Exception):
@@ -356,6 +366,7 @@ class Ledger:
         # Each thing counted under "pictures": (its parts, how many, its element or None where it lies behind the
         # page, the library's part it links from, whether the page shows it). For document.pictures.
         self.pictures: list[tuple] = []
+        self.known_by: dict[str, tuple[str, ...]] = {}  # Document's
 
     def note(self, kind: str, n: int = 1, where: tuple[str, ...] = (), what: str = "") -> None:
         self.counts[kind] = self.counts.get(kind, 0) + n
@@ -452,7 +463,7 @@ class Ledger:
         said = json.dumps([[p.model_dump(mode="json") for p in parts], [n.model_dump(mode="json") for n in not_read]],
                           ensure_ascii=False, sort_keys=True)
         return Document(format=form, file_sha256=sha(data), text_sha256=sha(said.encode()),
-                        words=sum(part_words(p) for p in parts), parts=parts, not_read=not_read)
+                        words=sum(part_words(p) for p in parts), parts=parts, not_read=not_read, labels=self.known_by)
 
 
 def sha(data: bytes) -> str:
@@ -921,6 +932,7 @@ class Slides(Ledger):
         super().__init__(trees)
         self.presentation = presentation
         self.layout = self.master = None  # XML of what lies behind the slide being read
+        self.lines: list[Line] = []  # the slide's own, outside tables, charts and notes
 
     # ---- text
 
@@ -951,19 +963,7 @@ class Slides(Ledger):
 
     def bullet(self, p, body, shape) -> str | None:
         """'number' or 'bullet' where one is drawn: said by the paragraph, its shape, or what lies behind it."""
-        own = at(p, "a:pPr")
-        level = f"a:lvl{min(whole(own.get('lvl') if own is not None else None), 8) + 1}pPr"
-        said = [own, at(body, f"a:lstStyle {level}")]
-        ph = holder_of(shape) if shape is not None else None
-        if ph is not None and self.layout is not None:
-            kind = ph.get("type", "obj")
-            family = "title" if kind in TITLES else "body"
-            for root, same in ((self.layout, lambda e: e.get("idx", "0") == ph.get("idx", "0")),
-                               (self.master, lambda e: e.get("type", "obj") == family)):
-                said += [at(sp, f"p:txBody a:lstStyle {level}") for sp in root.iter(SP)
-                         if holder_of(sp) is not None and same(holder_of(sp))][:1]
-            said.append(at(self.master, f"p:txStyles p:{family}Style {level}"))
-        for source in said:
+        for source in said_of(p, body, shape, self.layout, self.master):
             for tag, answer in (("a:buNone", None), ("a:buAutoNum", "number"), ("a:buChar", "bullet"), ("a:buBlip", "bullet")):
                 if at(source, tag) is not None:
                     return answer
@@ -991,8 +991,12 @@ class Slides(Ledger):
                     self.skip(shape)
                     self.leave("placeholders")
             elif shape.tag == SP:
-                for kind, text in self.body(at(shape, "p:txBody"), shape):
+                said, had = self.body(at(shape, "p:txBody"), shape), len(self.parts[-1].blocks)
+                for kind, text in said:
                     self.put(kind, text, notes)
+                held = [] if notes or not said else [p for p in at(shape, "p:txBody").iter(q("a:p")) if pieces(p)]
+                if len(held) == len(said):
+                    self.lines += [Line(had + n, text, p, shape) for n, ((_, text), p) in enumerate(zip(said, held), 1)]
                 if at(shape, "p:spPr a:blipFill") is not None:
                     self.leave("pictures", node=at(shape, "p:spPr a:blipFill"))
             elif shape.tag == GROUP:
@@ -1100,6 +1104,24 @@ class Slides(Ledger):
 
     # ---- slides
 
+    def label(self) -> None:
+        """The slide's largest words near the top, where they stand out: larger than the most of its other words, and no
+        other shape up there has any as large."""
+        height = self.presentation.slide_height or 0
+        sizes = [size_of(x, self.layout, self.master, self.presentation.element) for x in self.lines]
+        near = [n for n, x in enumerate(self.lines) if (y := top_of(x.shape, self.layout, self.master)) is not None
+                and y < LABEL_ABOVE * height]
+        if not near:
+            return
+        largest = max(sizes[n] for n in near)
+        mine = [n for n in near if sizes[n] == largest]
+        others = sorted(size for n, size in enumerate(sizes) if n not in mine for _ in self.lines[n].text)
+        together = mine == list(range(mine[0], mine[-1] + 1)) and all(self.lines[n].shape is self.lines[mine[0]].shape for n in mine)
+        if (together and len(mine) <= LABEL_LINES and sum(count_words(self.lines[n].text) for n in mine) <= LABEL_WORDS
+                and (not others or largest >= LABEL_LARGER * others[len(others) // 2])):
+            slide = self.parts[-1].id
+            self.known_by[slide] = tuple(f"{slide}.{self.lines[n].block}" for n in mine)
+
     def behind(self, slide_part) -> list:
         """The layout and the master, each with whether its own shapes show on the slide."""
         layout = self.linked(slide_part, "/slideLayout")[0]
@@ -1126,7 +1148,10 @@ class Slides(Ledger):
         title = next((s for s in opened(tree) if s.tag == SP and holder_type(s) in TITLES and pieces(s)), None)
         if title is not None:
             self.parts[-1].heading = " ".join(" ".join(t for _, t in self.body(at(title, "p:txBody"), title)).split())
+        self.lines = []
         self.shapes(tree, title)
+        if not self.parts[-1].heading:
+            self.label()
         if at(root, "p:cSld p:bg") is not None and any(True for _ in at(root, "p:cSld p:bg").iter(q("a:blip"))):
             self.leave("pictures")
         if at(root, "p:cSld p:controls") is not None:
@@ -1159,6 +1184,75 @@ class Slides(Ledger):
         names = [e for e in self.tree(self.presentation.part).iter(q("p14:section")) if e.get("name")]
         if names:
             self.note("unknown", len(names), what="names of the deck's own sections")
+
+
+# What counts as standing out, for a slide's label: judged by eye on a few decks, not measured.
+LABEL_ABOVE, LABEL_LARGER, LABEL_LINES, LABEL_WORDS = 0.4, 1.15, 3, 25
+
+
+class Line(NamedTuple):
+    block: int  # its number in the slide
+    text: str
+    p: Any
+    shape: Any
+
+
+def holders(shape, layout, master) -> list:
+    """The shapes behind one that fills a place: the layout's, then the master's."""
+    ph = holder_of(shape) if shape is not None else None
+    if ph is None or layout is None:
+        return []
+    family = "title" if ph.get("type", "obj") in TITLES else "body"
+    return [sp for root, same in ((layout, lambda e: e.get("idx", "0") == ph.get("idx", "0")),
+                                  (master, lambda e: e.get("type", "obj") == family))
+            for sp in [sp for sp in root.iter(SP) if holder_of(sp) is not None and same(holder_of(sp))][:1]]
+
+
+def said_of(p, body, shape, layout, master, presentation=None) -> list:
+    """Where a paragraph's look is said, the nearest first: itself, its shape, and what lies behind a shape that fills a
+    place. With the presentation, then what every other shape starts from. Any may be None."""
+    own = at(p, "a:pPr")
+    level = f"a:lvl{min(whole(own.get('lvl') if own is not None else None), 8) + 1}pPr"
+    said = [own, at(body, f"a:lstStyle {level}")]
+    ph = holder_of(shape) if shape is not None else None
+    if ph is not None and layout is not None:
+        family = "title" if ph.get("type", "obj") in TITLES else "body"
+        said += [at(sp, f"p:txBody a:lstStyle {level}") for sp in holders(shape, layout, master)]
+        said.append(at(master, f"p:txStyles p:{family}Style {level}"))
+    elif presentation is not None:
+        said += [at(master, f"p:txStyles p:otherStyle {level}"), at(presentation, f"p:defaultTextStyle {level}")]
+    return said
+
+
+def size_of(line: Line, layout, master, presentation) -> int:
+    """The size most of its characters have, in hundredths of a point, as shrunk to fit."""
+    body = at(line.shape, "p:txBody")
+    behind = next((whole(e.get("sz")) for s in said_of(line.p, body, line.shape, layout, master, presentation)
+                   if (e := at(s, "a:defRPr")) is not None and e.get("sz")), 1800)
+    sizes: dict[int, int] = {}
+    for t in pieces(line.p):
+        props = at(t.getparent(), "a:rPr")
+        size = whole(props.get("sz") if props is not None else None) or behind
+        sizes[size] = sizes.get(size, 0) + len(t.text)
+    fit = at(body, "a:bodyPr a:normAutofit")
+    return max(sizes, key=sizes.get, default=behind) * (whole(fit.get("fontScale") if fit is not None else None) or 100000) // 100000
+
+
+def top_of(shape, layout, master) -> float | None:
+    """How far down the slide it begins, or None where nothing says: its own, or that of the shape behind it."""
+    off = next((e for s in (shape, *holders(shape, layout, master)) if (e := at(s, "p:spPr a:xfrm a:off")) is not None), None)
+    if off is None:
+        return None
+    try:
+        y = float(off.get("y"))
+        for group in shape.iterancestors(GROUP):
+            moved = at(group, "p:grpSpPr a:xfrm")
+            if at(moved, "a:chOff") is not None:
+                inner, outer = (float(at(moved, tag).get("cy")) for tag in ("a:chExt", "a:ext"))
+                y = (y - float(at(moved, "a:chOff").get("y"))) * (outer / inner if inner else 1) + float(at(moved, "a:off").get("y"))
+        return y
+    except (TypeError, ValueError, AttributeError):  # a place that is no number
+        return None
 
 
 def chart_type(kind) -> str:
@@ -1211,6 +1305,12 @@ UNTITLED = {"section": "(before the first heading)", "slide": "(no title)"}
 
 def title_of(part: Part) -> str:
     return part.heading or UNTITLED[part.kind]
+
+
+def labelled(document: Document) -> dict[str, str]:
+    """Each slide with no title, and the words it can be known by: for a person, and never in render."""
+    text = {b.id: b.text for p in document.parts for b in p.blocks}
+    return {slide: " ".join(" ".join(text[i] for i in pieces if i in text).split()) for slide, pieces in document.labels.items()}
 
 
 # What stands before a picture's description, by whether the asker corrected it. No figure sees a picture.

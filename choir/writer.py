@@ -1,8 +1,8 @@
 """The Writer (V2.1): new wording for the places an author's chosen comments are about. It works after a run, never
-in one, and only where the author asks.
+in one, and only where the author asks. It asks first (choir.writer_asks), and this is the draft that follows.
 
     load_source(run_dir)            the document, the notes and the cast of a finished run, or WriterRefused
-    writer_run(trace, source, asked)  a run body, with its own trace: writer_input, one call, writer_output,
+    writer_run(trace, source, asked, …)  a run body, with its own trace: writer_input, one call, writer_output,
                                     writer_checks. The source run is read, and never written to.
     configured(trace)               this run's own cap and time limit, before it begins
     ChangeReader                    which places have their whole change, in an answer still being written
@@ -10,7 +10,8 @@ in one, and only where the author asks.
     to_put_in(run_dir, source_id)   a draft's changes as document.redraft takes them, and when it was made
 
 What it is sent: prompts/document_writer.md, then one JSON message: the document as the panel had it, and each ticked
-note with its points and what the author typed. A point goes without its figure's name; where a point's own words
+note that new words would answer, with its points and what the author typed; then each question with its answer, or null
+where there was none. A point goes without its figure's name; where a point's own words
 name someone of the cast, "another reader" stands there instead (or "this reader", for who says it), unless the
 document has that name too.
 
@@ -21,7 +22,15 @@ Code checks the answer, records what it finds and repairs nothing:
     place_exists    the place is one of the document's
     twice           another change names the same place
     outside         the place is in none of the parts that the change's ticked notes are about
-    facts           numbers and names that neither the document nor the author holds (document.facts)
+    facts           numbers and names that neither the document nor the author holds (document.facts). What he answered
+                    counts; the question's own words don't
+    many_gaps       more than one gap in the piece
+    gap_in_title    a gap in a heading, a slide's title, or the large words that stand for one
+    grew            a heading, or a slide's title or the words that stand for one, more than half as long again as the old,
+                    and by more than 15 characters
+    unmentioned     a replaced piece that none of its ticked notes' points is about, by where each quote was found or else
+                    the place named; a point about a whole part is about every piece in it
+    also            the other changes that share a run of five words with this one, which neither old piece has
     lost            ticked notes that are in neither `changes` nor `not_changed`
     not_ticked      ids in either that were not ticked
 """
@@ -103,6 +112,7 @@ class Source(NamedTuple):
     text: str  # the document, as the panel had it
     notes: dict[str, dict[str, Any]]  # by id, in order: choir.record.document_record's
     cast: dict[str, str]  # figure → name
+    labels: dict[str, list[str]] = {}  # a slide with no title → the pieces that stand for one
 
 
 def load_source(run_dir: Path) -> Source:
@@ -114,9 +124,10 @@ def load_source(run_dir: Path) -> Source:
         raise WriterRefused("This run had no document.")
     record = next((e["payload"] for e in events if e["type"] == "host_decision_record"), None)
     known = {f.figure_id: f.name for f in load_roster()}
+    labels = next(e["payload"] for e in events if e["type"] == "document_read").get("labels") or {}
     return Source(run_dir.name, document.text,
                   {n["id"]: n for n in document_record(run_dir, events)["notes"]},
-                  {f: known.get(f, f) for f in seated(record)})
+                  {f: known.get(f, f) for f in seated(record)}, labels)
 
 
 # ---------------------------------------------------------------- what it is sent
@@ -132,9 +143,9 @@ def _unnamed(said: str, speaker: str, source: Source) -> str:
     return re.sub(rf"\b(?:{any_})\b", lambda m: "this reader" if who[m[0]] == speaker else "another reader", said)
 
 
-def message(source: Source, asked: dict[str, str | None]) -> str:
+def message(source: Source, asked: dict[str, str | None], answers: list[dict[str, str | None]] | None = None) -> str:
     """asked: each ticked note's id → what the author typed for it, or None. A quote goes only where the document
-    has it, and a place only where it exists."""
+    has it, and a place only where it exists. answers: None while the Writer is still to ask."""
     def point(p):
         checks = p["checks"]
         return {"place": stands(p) if checks["place_exists"] or checks.get("found_in") else None,
@@ -142,7 +153,8 @@ def message(source: Source, asked: dict[str, str | None]) -> str:
                 "point": _unnamed(p["point"], p["figure_id"], source)}
     comments = [{"id": i, "points": [point(p) for p in source.notes[i]["points"]], "author_adds": asked[i]}
                 for i in source.notes if i in asked]
-    return json.dumps({"document": source.text, "comments": comments}, indent=2, ensure_ascii=False)
+    return json.dumps({"document": source.text, "comments": comments, **({} if answers is None else {"answers": answers})},
+                      indent=2, ensure_ascii=False)
 
 
 # ---------------------------------------------------------------- the answer, as it is written
@@ -211,16 +223,19 @@ def configured(trace: RunTrace) -> None:
     trace.set_role_timeout(ROLE, WRITER_TIMEOUT_S)
 
 
-async def writer_run(trace: RunTrace, source: Source, asked: dict[str, str | None]) -> dict[str, Any]:
+async def writer_run(trace: RunTrace, source: Source, asked: dict[str, str | None], answers: list[dict[str, str | None]] = (),
+                     asking: str | None = None) -> dict[str, Any]:
+    """asked and answers: choir.writer_asks.to_write's. asking: the run that asked."""
     unknown = [i for i in asked if i not in source.notes]
     if unknown or not asked:
         raise WriterRefused("Tick at least one comment of this run.")
     cfg = role_config(ROLE)
     trace.annotate("writes_for", source.run_id)
+    trace.annotate("asking_run", asking)
     trace.annotate(ROLE, {**cfg.model_dump(), "usd_per_1m_tokens": price_for(cfg.model).model_dump()})
     prompt, sha = frozen(PROMPT)
-    sent = message(source, asked)
-    trace.emit("writer_input", ROLE, {"source_run_id": source.run_id, "document_prompt": {f"prompts/{PROMPT}": sha},
+    sent = message(source, asked, list(answers))
+    trace.emit("writer_input", ROLE, {"source_run_id": source.run_id, "asking_run_id": asking, "document_prompt": {f"prompts/{PROMPT}": sha},
                                       "instructions": prompt, "message": sent})
     result = await call_model(role=ROLE, instructions=prompt, input_items=[{"role": "user", "content": sent}],
                               tools=[], handlers={}, trace=trace, max_round_trips=1, text_format=FORMAT,
@@ -230,23 +245,54 @@ async def writer_run(trace: RunTrace, source: Source, asked: dict[str, str | Non
     except ValidationError as error:
         raise WriterInvalid(f"the Writer's answer could not be read: {error.error_count()} fault(s)") from None
     trace.emit("writer_output", ROLE, output.model_dump())
-    found = check(output, source, asked)
+    found = check(output, source, asked, answers)
     trace.emit("writer_checks", ROLE, found)
     return {"writes_for": source.run_id, **found["counts"]}
 
 
-def check(output: WriterOutput, source: Source, asked: dict[str, str | None]) -> dict[str, Any]:
+HEADLINE_BY, HEADLINE_OVER = 1.5, 15  # a headline has grown where it is longer than both of these allow
+SAME_WORDS = 5
+
+
+def _grew(text: str, old: str) -> bool:
+    new, was = len(text.strip()), len(old.strip())
+    return bool(was) and new > HEADLINE_BY * was and new - was > HEADLINE_OVER
+
+
+def _runs_of(text: str) -> set[tuple[str, ...]]:
+    """Every run of SAME_WORDS words, whatever their capitals and what stands between them."""
+    words = re.findall(r"\w+(?:['’]\w+)*", text.casefold().replace("’", "'"))
+    return {tuple(words[n:n + SAME_WORDS]) for n in range(len(words) - SAME_WORDS + 1)}
+
+
+def _said_again(changes: list[tuple[str, str]]) -> list[list[int]]:
+    """For each (new text, old text): the other changes that say the same new thing."""
+    fresh = [(_runs_of(new), _runs_of(old)) for new, old in changes]
+    return [[j for j, (other, was) in enumerate(fresh) if j != i and (mine & other) - had - was]
+            for i, (mine, had) in enumerate(fresh)]
+
+
+def check(output: WriterOutput, source: Source, asked: dict[str, str | None],
+          answers: list[dict[str, str | None]] = ()) -> dict[str, Any]:
     from document.read import places, under
     own, parts = places(source.text), under(source.text)
-    held = [*own.values(), *(typed for typed in asked.values() if typed)]
+    headlines = {i for ids in source.labels.values() for i in ids}
+    held = [*own.values(), *(typed for typed in (*asked.values(), *(a["answer"] for a in answers)) if typed)]
     named = [c.place for c in output.changes]
+    olds = [own.get(c.place, "") if c.kind == "replace" else "" for c in output.changes]  # a new piece has no old one
+    again = _said_again([(c.text, old) for c, old in zip(output.changes, olds)])
     changes = []
-    for c in output.changes:
+    for c, old, also in zip(output.changes, olds, again):
         about = {i for n in c.comments if n in asked for w in source.notes[n]["where"] for i in parts.get(w["id"], ())}
-        old = own.get(c.place, "") if c.kind == "replace" else ""  # a new piece has no old one
+        pointed = {stands(p) for n in c.comments if n in asked for p in source.notes[n].get("points", ())}
+        mentioned = {i for place in pointed for i in parts.get(place, (place,))}  # a whole part is all that is in it
+        left = gaps(c.text, old)
+        titled = c.kind == "replace" and c.place in own and ("." not in c.place or c.place in headlines)
         changes.append({"place_exists": c.place in own, "twice": named.count(c.place) > 1,
                         "outside": c.place not in about, "facts": invented(c.text, held, old),
-                        "gaps": gaps(c.text, old)})
+                        "gaps": left, "many_gaps": len(left) > 1, "gap_in_title": bool(left) and titled,
+                        "grew": titled and _grew(c.text, old), "also": also,
+                        "unmentioned": c.kind == "replace" and c.place in own and c.place not in mentioned})
     answered = list(dict.fromkeys([*(i for c in output.changes for i in c.comments),
                                    *(n.comment for n in output.not_changed)]))
     lost, not_ticked = [i for i in asked if i not in answered], [i for i in answered if i not in asked]
@@ -254,7 +300,8 @@ def check(output: WriterOutput, source: Source, asked: dict[str, str | None]) ->
     return {"changes": changes, "lost": lost, "not_ticked": not_ticked, "counts": {
         "changes": len(changes), "gaps": sum(len(c["gaps"]) for c in changes), "not_changed": len(output.not_changed),
         "numbers_flagged": flagged.count("number"), "names_flagged": flagged.count("name"),
-        **{k: sum(c[k] for c in changes) for k in ("twice", "outside")},
+        **{k: sum(c[k] for c in changes) for k in ("twice", "outside", "many_gaps", "gap_in_title", "grew", "unmentioned")},
+        "said_again": sum(bool(c["also"]) for c in changes),
         "no_such_place": sum(not c["place_exists"] for c in changes), "lost": len(lost), "not_ticked": len(not_ticked)}}
 
 
@@ -294,7 +341,9 @@ def _drawn(change: dict[str, Any], found: dict[str, Any], own: dict[str, str], a
         added[start:end] = [old is not None] * (end - start)  # one box: the old piece may share a word or a bracket
     for f in found["facts"]:  # one inside a gap has both marks
         marks[f["start"]:f["end"]] = [f'gap {f["kind"]}' if m else f["kind"] for m in marks[f["start"]:f["end"]]]
-    return {**change, "checks": {k: found[k] for k in ("place_exists", "twice", "outside")},
+    return {**change, "checks": {**{k: found[k] for k in ("place_exists", "twice", "outside")},
+                                 **{k: found.get(k, False) for k in ("many_gaps", "gap_in_title", "grew", "unmentioned")},
+                                 "also": found.get("also", [])},  # not in an older draft
             "under": next((i for i in asked if i in change["comments"]), None),
             "old": None if old is None else [{"text": t, "cut": m} for t, m in _runs(old, cut)],
             "new": [{"text": t, "added": m[0], "mark": m[1]} for t, m in _runs(text, list(zip(added, marks)))],
@@ -332,24 +381,37 @@ def to_put_in(run_dir: Path, source_id: str) -> tuple[list[dict[str, Any]], str]
         by["writer_output"]["ts"][:19] + "Z"
 
 
-_writes_for: dict[Path, tuple[str, str] | None] = {}  # a finished run's folder → (its source, when it began)
+_made_for: dict[Path, tuple[str, str, str | None, bool] | None] = {}
+# a finished run's folder → (its source, when it began, the asking it rests on, whether it is a draft), or None: no end
 
 
-def latest_draft(root: Path, source_id: str) -> dict[str, Any] | None:
-    """A failed or stopped one hides no earlier one. A finished run never changes, so each summary is read once."""
+def _ends(root: Path, source_id: str) -> list[tuple[str, str | None, Path | None]]:
+    """(when it began, its asking's run, the draft's folder or None) of each draft, and of each asking that left nothing to
+    draft. A failed or stopped one hides no earlier one. A finished run never changes, so each summary is read once."""
     found = []
     for run_dir in root.iterdir():
         if run_dir.name[:16] < source_id[:16] or not RUN_ID.fullmatch(run_dir.name):  # begun before its source
             continue
-        if run_dir not in _writes_for:
+        if run_dir not in _made_for:
             try:
                 summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
             except (OSError, ValueError):  # not finished
                 continue
-            source = (summary.get("annotations") or {}).get("writes_for")
-            _writes_for[run_dir] = ((source, summary["started_at"]) if source and summary["status"] == "complete"
-                                    else None)
-        about = _writes_for[run_dir]
-        if about is not None and about[0] == source_id:
-            found.append((about[1], run_dir))
-    return load_draft(max(found)[1]) if found else None
+            notes, done = summary.get("annotations") or {}, summary["status"] == "complete"
+            asked_all = notes.get("asks_for") and not (notes.get("asking") or {"rewrite": 1})["rewrite"]
+            _made_for[run_dir] = ((notes["writes_for"], summary["started_at"], notes.get("asking_run"), True) if done and notes.get("writes_for")
+                                  else (notes["asks_for"], summary["started_at"], run_dir.name, False) if done and asked_all else None)
+        made = _made_for[run_dir]
+        if made is not None and made[0] == source_id:
+            found.append((made[1], made[2], run_dir if made[3] else None))
+    return found
+
+
+def made_for(root: Path, source_id: str) -> list[tuple[str, str]]:
+    """(when it began, the asking it rests on, or nothing) of each."""
+    return [(began, asking or "") for began, asking, _ in _ends(root, source_id)]
+
+
+def latest_draft(root: Path, source_id: str) -> dict[str, Any] | None:
+    drafts = [(began, folder) for began, _, folder in _ends(root, source_id) if folder is not None]
+    return load_draft(max(drafts)[1]) if drafts else None

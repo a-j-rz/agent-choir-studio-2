@@ -173,7 +173,7 @@ STATEMENT_WORDS = {
 ENDED_ROW = {"researcher": "research", "intervention": "research", "editor": "claims"}
 JUDGEMENT = ("Code alone can’t spot a modern idea in old words, or a figure who knows about its own later "
              "life. That part is the Detective’s judgement.")
-MISQUOTED = {"not_found": "These words aren’t in the document.",  # V2.1, as the Recommendations tab says them
+MISQUOTED = {"not_found": "These words aren’t in the document.",  # V2.1, as the page says them
              "elsewhere": "These words aren’t in that place. They are elsewhere in the document.",
              "length": "These words weren’t checked: a quote is 3 to 40 words."}
 PACK_BLIND = ("The Editor and the Detective weren’t shown the facts from the research in this run, though "
@@ -499,8 +499,9 @@ def _misplaced(run) -> list[tuple[str, str, str, str, str, str]]:
         if not checks["place_exists"]:
             out.append(("place", p["figure_id"], who, p["place"], "The document has no such place.", LOOK))
         if checks["quote"] in MISQUOTED:
-            out.append(("length" if checks["quote"] == "length" else "quote", p["figure_id"], who, f"“{p['quote']}”",
-                        MISQUOTED[checks["quote"]], GLANCE if checks["quote"] == "length" else LOOK))
+            nowhere = checks["quote"] == "not_found"  # only then is it worth a reader's first look
+            out.append(("quote" if nowhere else checks["quote"], p["figure_id"], who, f"“{p['quote']}”",
+                        MISQUOTED[checks["quote"]], LOOK if nowhere else GLANCE))
     return out
 
 
@@ -519,8 +520,7 @@ def _citations(run) -> dict[str, Any]:
     if sum(map(bool, (outside, never, quotes, places))) > 1:
         finding = f"{outside + never + quotes + places} citations need care."
     elif quotes:
-        absent = all(x[4] == MISQUOTED["not_found"] for x in misplaced if x[0] == "quote")
-        finding = f"{One(quotes, 'quote isn’t', 'quotes aren’t')} in the " + ("document." if absent else "place a figure named.")
+        finding = f"{One(quotes, 'quote isn’t', 'quotes aren’t')} in the document."
     elif places:
         finding = f"{One(places, 'place', 'places')} that a figure named {'isn’t' if places == 1 else 'aren’t'} in the document."
     elif outside:

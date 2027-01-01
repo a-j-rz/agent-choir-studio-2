@@ -16,11 +16,13 @@ flowchart TD
     J --> A["<b>The Editor</b> writes<br/>a short answer"]
     A --> R["Recommendations,<br/>in the document's order"]
     A --> D["<b>The Detective</b><br/>checks the run"]
-    R -->|"you tick some"| W["<b>The Writer</b> drafts<br/>new words for those places"]
+    R -->|"you tick some"| Q["<b>The Writer</b> asks you<br/>for the facts it lacks"]
+    Q -->|"you answer, or skip"| W["<b>The Writer</b> drafts<br/>new words for those places"]
+    Q --> T["A list for you:<br/>what new words can't do"]
     W --> O(["Your own file,<br/>with the new words in it"])
 ```
 
-**Pieces.** Code reads the file, and no model does. Each section, slide, paragraph and table gets a number: `D6` is the sixth section, and `D6.3` its third piece. Slides start with `S`. What code couldn't read is listed on the page before you ask. Where a picture or a chart went unread, the text the figures get says so.
+**Pieces.** Code reads the file, and no model does. Each section, slide, paragraph and table gets a number: `D6` is the sixth section, and `D6.3` its third piece. Slides start with `S`. A slide with no title is shown to you under the largest words near its top, if any stand out. What code couldn't read is listed on the page before you ask. Where a picture or a chart went unread, the text the figures get says so.
 
 **Pictures.** No figure ever sees one. If you press for it, a model describes each picture, literally, and you check the words before you ask. What goes to the panel is marked as a model's description, not the author's words.
 
@@ -28,7 +30,11 @@ flowchart TD
 
 **The answer** is one paragraph. The points follow as **recommendations**, those that say the same thing side by side.
 
-**New words.** Tick the recommendations you agree with, and add a fact if you have one. The Writer drafts new wording for those places alone. It's told to use only facts in the document or typed by you, and to leave a gap in square brackets where it lacks one. Then you get your own file back: Word with the changes tracked, or a clean copy. PowerPoint has no tracked changes, so a deck comes clean.
+**Questions first.** Tick the recommendations you agree with, and add a fact if you have one. Before it drafts anything, the Writer sorts them three ways: those that new words could answer, those that only you can act on, and those that are praise. Then it asks for the facts it lacks, in six questions at most. Answer what you can in a line each, and skip the rest. You have thirty minutes. If it needs nothing, it goes straight on.
+
+**Your to-do list.** "Take out the last three slides" isn't a job for new words. What you'd have to do yourself goes on a list after the recommendations, and in the PDF. You can copy it. The ticks on it last only while the page is open.
+
+**New words.** The Writer drafts only for the recommendations that new words could answer. It's told to use only facts in the document or typed by you. Where one is missing, it's told to leave the piece as it is and say what it needs, or at most to leave one gap in square brackets. Code marks a piece with more than one gap, and a gap in a title. It also marks a headline that grew much longer, a line that no recommendation is about, and the same new words in two places. It shows these and repairs none. Then you get your own file back: Word with the changes tracked, or a clean copy. PowerPoint has no tracked changes, so a deck comes clean.
 
 ## Following one comment back
 
@@ -46,19 +52,19 @@ The run showed us two faults. The Host scored the question 1 of 10, because in t
 
 | | What is checked |
 |---|---|
-| **Code** | That the place exists. That the quoted words are there. That each passage named was opened. That no point is lost when they're grouped. That each change goes in where it should, and the rest of the file still reads as it did |
+| **Code** | That the place exists. That the quoted words are there. That each passage named was opened. That no point is lost when they're grouped, and no recommendation when the Writer sorts them. That each change goes in where it should, and the rest of the file still reads as it did |
 | **A model** | Whether a passage supports the point (the Editor). Whether a figure used something nobody supplied, or got the document wrong (the Detective) |
-| **You** | Whether a picture's description is right. Which recommendations to take. The new wording, before you use it |
-| **Nobody** | Whether the advice is good. Whether what your document says is true |
+| **You** | Whether a picture's description is right. Which recommendations to take, and the facts the Writer asks for. The new wording, before you use it |
+| **Nobody** | Whether the advice is good. Whether what your document says, or what you answer, is true. Whether the Writer sorted a recommendation rightly |
 
 Code also marks any number or name in the new wording that is in neither the document nor what you typed. **It compares numbers and names, not meaning.** An overstatement in plain words passes. In one draft of the library plan the Writer had its authors say they "should tell" the donor what might happen to the gift. They had never said they would. Nothing was marked, because there was no new number or name in it.
 
 ## What leaves your machine, and when
 
 - **When you add the file:** nothing. Code on your machine reads it.
-- **When you press to have pictures read:** those pictures, to OpenAI. What was cropped away isn't sent, nor what a photograph says about where and when it was taken. If a picture's shape hides part of it, the corners of an oval or a rounded rectangle are cut off first. Any other shape waits until you choose to include it. Something laid over a picture doesn't hide it: the whole picture goes.
+- **When you press to have pictures read:** those pictures, to OpenAI. What was cropped away isn't sent, nor what a photograph says about where and when it was taken. If a picture's shape hides part of it, the corners of an oval or a rounded rectangle are cut off first. Any other shape waits until you choose to include it. Something laid over a picture doesn't hide it, and nor does the edge of the slide: a picture that hangs off it is sent whole.
 - **When you ask:** the document's text, and your descriptions, to OpenAI. The Host, each figure, the Editor and the Detective are all given them.
-- **When you ask for new wording:** the text again, with the recommendations you ticked.
+- **When you ask for new wording:** the text again, with the recommendations you ticked and what you typed beside them. It goes once for the questions and once more for the draft, and your answers go with the second.
 - **To a web search:** nothing. The Researcher is switched off, because a search could carry your document with it.
 
 **What's kept:** the text and the descriptions, in the run's folder on your machine. The file itself is never kept, nor its name, nor any picture. So when you come back for a new copy, you're asked for the file again, and code checks that it's the same document.
@@ -76,5 +82,8 @@ Code also marks any number or name in the new wording that is in neither the doc
 - **Whether it beats a plain chat hasn't been tested.** A good model, handed the same document, might say much the same.
 - **Whether the books shape the advice is only partly known.** In one test, figures asked for a document's faults in plain words said much the same whoever's books they held. In another, asked ordinary questions, they argued from whatever books they were handed. Neither test used this path.
 - **How often the Detective catches a misreading of a document** hasn't been measured.
+- **The questions have worked live once, on one invented deck.** The Writer asked six, and four were answered. It then drafted four changes and left every headline as it was. It still gave one fact on two slides, and code marked it.
+- **A new piece after a headline may not fit.** It goes into the headline's own box, in the headline's size. In that draft three of the four changes were new pieces of this kind, and at least one would run into the text below it. Nothing marks this, so look at each slide before you use the file.
+- **Code can miss a slide's headline.** Where a slide has no title box, code takes its largest words near the top. On one slide of that deck it took a slogan instead, so a headline that grew there wouldn't be marked. Nor would it in a run from before code looked for them.
 - **Descriptions have been tried on four invented, clean pictures,** one of them twice. Every printed word and number was right, and one description miscounted a table's columns. Real screenshots and photographs are untested.
 - **The owner found one set of recommendations, on a document of his own, thought-provoking and apt.** That's one reader and one document.

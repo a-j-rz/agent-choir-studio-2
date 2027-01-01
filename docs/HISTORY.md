@@ -44,6 +44,7 @@ Until now everything had been tested by running it. This was the first time some
 - **The Host can't score what it hasn't seen.** Shown only the question, it gave the invented library plan 1 of 10. Shown the plan as well, it gave 5, the one time we tried.
 - **A check can be wrong in the other direction too.** In the first live run, three correct quotations were marked wrong: each figure had named a section, and the words were in a paragraph of it.
 - **A number check isn't a truth check.** Code marks new numbers and names in the Writer's draft. It can't see a claim that says too much in plain words.
+- **Accepting everything made a worse document, because the Writer had advice and no facts.** So now it asks for the facts first, and leaves a piece alone where it has none. With four of its six questions answered, it changed four places on an invented deck and left every headline alone. But it put three new pieces into the headlines' own boxes, where they may not fit.
 - **What's hidden is still in the file.** A picture cropped on a slide keeps the part you cropped away. That part is now cut off before a picture is sent, and so are the corners an oval hides.
 
 ## Lessons that outlasted their phase

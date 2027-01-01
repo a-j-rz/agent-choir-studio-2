@@ -396,8 +396,9 @@ def part_guard() -> None:
              "document_cast.md": "120a43f860d2f43fd8c69467ce5076dfc32886c3056cced3b763c14cf9a4cb97",
              "document_triage.md": "e3cd30efc0446b2171ba559dc7a62872124abbd09de6b972cb9e16b521d0c22f",
              "document_picture.md": "683407c32214ba2ad311fdf5a1ca6822065efdf35b69e264e35a34708a050b7b",
-             "document_writer.md": "93cdb9b51f4235bb80ddd2bee935de44dec6260b7e57ac2b93d640ad0979902f"}
-    check(PINS == brief, "guard: the eight pins are the briefs'")
+             "document_writer.md": "d06a1b3c947494ef6766e601f6dcf93910f2d971c9902830f880095eafeb7ba2",
+             "document_ask.md": "0771e2e97d7a29a9b4115e58de304c4c6dd989f6c94bd5ef23681ddac2180247"}
+    check(PINS == brief, "guard: the nine pins are the briefs'")
 
 
 def part_points() -> None:
@@ -533,7 +534,7 @@ def parts_of(page: str) -> list[str]:
 
 
 def recommended(folder: Path) -> dict:
-    """What the page's Recommendations tab is given."""
+    """What the page's recommendations are given."""
     from choir.detective import load_events
     from choir.record import document_record
     return document_record(folder, load_events(folder))
@@ -654,7 +655,7 @@ async def part_hub() -> None:
     for name, words in (("a quote that is nowhere", MISQUOTED["not_found"]), ("a quote from another place", MISQUOTED["elsewhere"]),
                         ("a place that doesn't exist", "The document has no such place."), ("a passage never opened", "It was cited and never opened.")):
         check(words in told_ and words in unescape(shown), f"hub report: Citations: {name}", wrong)
-    check(row["colour"] == "amber" and row["finding"] == "4 citations need care." and len(row["items"]) == 4, "hub report: its colour as its rule gives it, and what to look at",
+    check(row["colour"] == "amber" and row["finding"] == "3 citations need care." and len(row["items"]) == 3, "hub report: its colour as its rule gives it, and what to look at: all but the quote from another place",
           (row["colour"], row["finding"], len(row["items"])))
     check(any("couldn’t be read" in f for f in json.dumps(row_of(folder, "limits"), ensure_ascii=False).split('"')) and given.not_read[0] in unescape(shown),
           "hub report: what couldn't be read is in what the report can't see")

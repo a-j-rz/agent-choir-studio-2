@@ -2648,7 +2648,7 @@ async def case_82(m):
               f"{name}: the view's stance {view['run'].get('stance', '(absent)')}", m)
     pane = source[source.index("  answer() {\n"):source.index("  route() {\n")]
     got = run_js("let V;const S={cast:{}},pend=()=>'',names=()=>'';\n"
-                 + page_js("h", "word", "DISP", "LENGTH", "STANCE", "count", "short", "ids", "nameIds", "hn", "toRecs", "toPdf")
+                 + page_js("h", "word", "DISP", "LENGTH", "STANCE", "count", "short", "ids", "nameIds", "hn", "toRecs", "pdfs", "toPdf")
                  + f"\nconst PANE={{{pane}}},VIEWS={json.dumps(views)},OUT={{}};"
                    "for(const k in VIEWS){V=VIEWS[k];OUT[k]=PANE.answer()}")
     for name, words in (("adversarial", "One paragraph, 120 words · Adversarial</p>"),
@@ -2681,7 +2681,7 @@ def case_52(m):
     source = PAGE.read_text(encoding="utf-8")
     pane = source[source.index("  answer() {\n"):source.index("  route() {\n")]
     got = run_js("let V;const S={cast:{}},pend=()=>'',names=()=>'';\n"
-                 + page_js("h", "word", "DISP", "LENGTH", "count", "short", "ids", "nameIds", "hn", "toRecs", "toPdf")
+                 + page_js("h", "word", "DISP", "LENGTH", "count", "short", "ids", "nameIds", "hn", "toRecs", "pdfs", "toPdf")
                  + f"\nconst PANE={{{pane}}},VIEWS={json.dumps(views)},OUT={{}};"
                    "for(const k in VIEWS){V=VIEWS[k];OUT[k]=PANE.answer()}")
     if isinstance(got, Skip):
@@ -3080,7 +3080,7 @@ def case_63(m):
           == {"S.asks", "S.editor"}, f"the caption shows {caption}", m)
     label = page[page.index("function stepLabel(s) {"):page.index("function draw(mode) {")]
     check("S." not in label and "own" not in label, "a step's label reads the script", m)
-    key = re.search(r'<p id="key">(.*?)</p>', page).group(1)
+    key = re.search(r'<details id="key"><summary>How to read this</summary><p>(.*?)</p>', page).group(1)
     check(key == "Italic lines are scripted by code. Upright text is the model’s. Bold lines with a source are the "
           "figure’s own printed words. A greeting without a source is ours.", f"the key: {key}", m)
     check("lind mode" not in page, "the page still speaks of a blind mode", m)
@@ -3102,7 +3102,7 @@ def drawn(code: str, *names, functions=()):
                   + page_js(*names) + "\n" + (page_fn(*functions) if functions else "") + "\n" + code)
 
 
-NAMING = ("h", "word", "count", "list", "person", "short", "col", "ids", "nameIds", "hn", "keyOf", "dots", "toRecs", "toPdf")
+NAMING = ("h", "word", "count", "list", "person", "short", "col", "ids", "nameIds", "hn", "keyOf", "dots", "toRecs", "pdfs", "toPdf")
 
 
 def plain_text(html) -> str:
@@ -3207,7 +3207,7 @@ def case_65(m):
                 check(("so nobody looked for leaks" in page) == says, f"{k}: what to look at", m)
     got = drawn(f"const VIEWS={json.dumps(views)},OUT={{}};const SC={{detective:()=>''}};"
                 "for(const k in VIEWS){V=VIEWS[k];OUT[k]=V.detective?[verdict(),detective(),stations().map(s=>s.note)]:null}",
-                *NAMING, "over", "tally", "claims", "detective", "glass", "size", "SEATS", "ON", functions=("verdict", "stations"))
+                *NAMING, "over", "tally", "claims", "unread", "counts", "detective", "glass", "size", "SEATS", "ON", functions=("found1", "verdict", "stations"))
     if isinstance(got, Skip):
         return got
     for k, (_, says) in runs.items():
@@ -3304,7 +3304,7 @@ async def case_67(m):
 
 def case_68(m):
     source = PAGE.read_text(encoding="utf-8")
-    box = source[source.index('<div class="box">'):source.index('<div id="askstat"')]
+    box = source[source.index('<div class="box">'):source.index('<p id="goes"')]
     order = [box.index(x) for x in ("<textarea", "<hr>", '<fieldset id="length"', '<button id="send"')]
     check(order == sorted(order) and "<p" not in box, f"the box: {order}", m)
     check(re.search(r"#home h1\{[^}]*font-style:italic", source), "the heading is not in italic", m)

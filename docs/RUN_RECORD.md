@@ -57,20 +57,23 @@ For each search, both lists are kept as well as the merged one. That shows where
 
 The calls of the Host, the Editor and the Detective also record which instructions they were given, by fingerprint, so if two runs differ you can tell whether those instructions did. A figure's instructions are rebuilt from the record, not fingerprinted.
 
-## Two runs of their own
+## Runs of their own
 
-Two jobs for a document are done outside its run, each with a folder of its own. Each holds only `events.jsonl`, `raw/` and `summary.json`, and stops at 10 cents.
+Three jobs for a document are done outside its run, each with a folder of its own. Each holds only `events.jsonl`, `raw/` and `summary.json`, and stops at 10 cents.
 
 | | When | What it records |
 |---|---|---|
 | **The describer** | Before you ask, if you press to have pictures read | Which pictures were sent and which weren't and why, each description, and any that failed. In `raw/`, a picture is replaced by its fingerprint, size and type |
-| **The Writer** | After a run, if you ask for new wording | The recommendations you ticked, what you added, the new wording, and what code marked in it. It reads the first run and never writes to it |
+| **The Writer's questions** | After a run, if you ask for new wording | The recommendations you ticked, what you added, how each was sorted, the questions, the to-do list, and every slip code dropped or put right, such as a place that isn't there. Only an answer that can't be read is put aside: then nothing is asked, and every recommendation goes on to the draft |
+| **The Writer's draft** | Once you've answered or skipped the questions | Which questions it follows, your answers, the new wording, and what code marked in it |
 
-## The page's tabs
+The Writer reads the run about the document and never writes to it. While you think about the questions, nothing is running. If you never answer, the record holds the questions and no draft.
 
-A finished run has a tab for each way into it: **Answer**, **Routing**, **Cast**, **Texts** and **Report**. A run about a document has one more, **Recommendations**, with each point beside its place, its quotation and its passages. New wording appears there too, and so does your new file.
+## The record on the page
 
-**Save as PDF** opens a short version made for paper, in the browser's own print window. It's made each time from the record, and isn't kept in the run's folder.
+A finished run opens on **Answer**: the debate, as it went, and the Editor's answer after it. **Behind it** is a menu with the rest: **Routing**, **Cast**, **Texts** and **Report**. **Replay** steps through the run again. A run about a document also has **Recommendations**, with each point under its place and its quotation, and its passages to open. The Writer's questions, the new wording, your to-do list and your new file appear there too.
+
+**Download PDF**, in the same menu, gives you a short version made for paper. Code makes it on your machine, each time from the record, and it isn't kept in the run's folder.
 
 ## The report
 

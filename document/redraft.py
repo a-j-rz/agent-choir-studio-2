@@ -5,7 +5,7 @@
 
 A change: {"place", "kind": "replace" | "insert_after", "text", "old", "marks": [(start, end)]}. `old`: the piece as
 the Writer was given it, so a piece that reads otherwise here is not touched. `marks`: each gap and each flagged fact
-in `text`; both are highlighted.
+in `text`; both are highlighted: in yellow, or under light words, where yellow couldn't be read, in a dark red.
 
 How it works, in order:
   1. The reader (document.read) walks the file as ever. Placing and PlacingSlides are that same walk; they only keep
@@ -31,6 +31,7 @@ import zipfile
 
 from lxml import etree
 
+from document.colours import SlideColours, WordColours
 from document.read import (ALTERNATE, FALLBACK, FLDCHAR, NS, P, R, SDT, SP, TBL, TC, TITLES, TR, TXBX, Document,
                            DocumentRefused, Slides, Word, at, flat, holder_type, is_picture, on, open_package, opened, pieces, q, qs,
                            read_document, rows_text, unzip, whole)
@@ -99,6 +100,7 @@ class PlacingSlides(Slides):
     def __init__(self, *args):
         super().__init__(*args)
         self.heads: dict[str, Any] = {}
+        self.slides: dict[Any, Any] = {}  # a slide's XML → its part
 
     def body(self, body, shape=None):
         said = super().body(body, shape)
@@ -111,6 +113,7 @@ class PlacingSlides(Slides):
 
     def slide(self, n: int, part):
         behind = super().slide(n, part)
+        self.slides[self.tree(part)] = part
         if self.parts and self.parts[-1].id == f"S{n}":
             tree = at(self.tree(part), "p:cSld p:spTree")
             title = next((s for s in opened(tree) if s.tag == SP and holder_type(s) in TITLES and pieces(s)), None)
@@ -201,6 +204,7 @@ class WordUnits:
 
     def __init__(self, walker):
         self.walker = walker
+        self.colours = WordColours(walker)
         self.fields: dict[Any, set] = {}
 
     def of(self, p) -> list[Unit]:
@@ -258,12 +262,13 @@ class WordUnits:
                 props.remove(e)
         return props
 
-    def text_run(self, props, text: str, mark: bool):
+    def text_run(self, props, text: str, mark: bool, p):
+        """p: the paragraph it goes in, or whose look it takes: None where there is none."""
         run = element("w:r")
         props = deepcopy(props) if props is not None else None
         if mark:
             props = _highlighted(props if props is not None else element("w:rPr"), "w:highlight", AFTER_WORD)
-            at(props, "w:highlight").set(q("w:val"), "yellow")
+            at(props, "w:highlight").set(q("w:val"), "darkRed" if p is not None and self.colours.light(props, p) else "yellow")
         if props is not None and len(props):
             run.append(props)
         for n, line in enumerate(text.split("\n")):
@@ -298,6 +303,9 @@ class SlideUnits:
     """Units of a PowerPoint piece. A run holds one text; a line's end is an element of its own, beside the runs."""
     paragraph, run = q("a:p"), q("a:r")
 
+    def __init__(self, walker):
+        self.colours = SlideColours(walker)
+
     def of(self, p) -> list[Unit]:
         out = []
         shut = "kind" if any(a.tag == ALTERNATE for a in p.iterancestors()) else ""  # stored twice, for new and old
@@ -326,12 +334,12 @@ class SlideUnits:
             props.tag = q("a:rPr")
         return props
 
-    def text_run(self, props, text: str, mark: bool):
+    def text_run(self, props, text: str, mark: bool, p):
         out = []
         props = deepcopy(props) if props is not None else element("a:rPr")
         if mark:
             colour = element("a:srgbClr")
-            colour.set("val", "FFFF00")
+            colour.set("val", "8B0000" if p is not None and self.colours.light(props, p) else "FFFF00")
             at(_highlighted(props, "a:highlight", AFTER_SLIDE), "a:highlight").append(colour)
         for n, line in enumerate(text.split("\n")):
             if n:
@@ -454,7 +462,7 @@ class Writing:
 
     def __init__(self, walker, form: str, when: str):
         self.word = isinstance(walker, Word)
-        self.units = WordUnits(walker) if self.word else SlideUnits()
+        self.units = WordUnits(walker) if self.word else SlideUnits(walker)
         self.tracked = form == "tracked" and self.word
         self.when = when
         self.used = {e.get(q("w:id")) for root in walker.trees.values() for e in root.iter() if e.get(q("w:id"))} if self.word else set()
@@ -513,14 +521,14 @@ class Writing:
             first = gone[0] if same else next((u for u, x in zip(gone, links) if x is None), gone[0])
             run = first.atoms[0][0]
             last = [a for u in gone for a in u.atoms if a[0] is run][-1]
-            plan[run]["after"].setdefault(last[1:], []).extend(self._new(U.look(run, U.link(run) is not None), e.new))
+            plan[run]["after"].setdefault(last[1:], []).extend(self._new(U.look(run, U.link(run) is not None), e.new, self._paragraph(run)))
             return
         before = next((u.atoms[-1] for u in units[e.start - 1:e.start] if not u.lock), None) if e.start else None
         after = next((u.atoms[0] for u in units[e.start:e.start + 1] if not u.lock), None)
         if before is None and after is None:
             if units or empty is None:
                 raise NotSafe(next((u.lock for u in units[max(0, e.start - 1):e.start + 1] if u.lock), "unsafe"))
-            outside.append(("in", empty, self._new(U.empty_look(empty), e.new)))
+            outside.append(("in", empty, self._new(U.empty_look(empty), e.new, empty)))
             return
         ends = [None if x is None else U.link(x[0]) for x in (before, after)]
         within = before is not None and after is not None and ends[0] is not None and ends[0] == ends[1]
@@ -531,7 +539,7 @@ class Writing:
         else:  # only a link beside it: next to the link, not in it
             atom = before or after
             plain = next((u.atoms[0][0] for u in units if u.atoms and not u.lock and U.link(u.atoms[0][0]) is None), None)
-            made = self._new(U.look(plain if plain is not None else atom[0], False), e.new)
+            made = self._new(U.look(plain if plain is not None else atom[0], False), e.new, self._paragraph(atom[0]))
             if self.word:
                 outside.append(("after" if before else "before", U.link(atom[0]), made))
             else:
@@ -539,10 +547,13 @@ class Writing:
             return
         run = atom[0]
         plan.setdefault(run, {"cut": set(), "after": {}, "before": {}})[side].setdefault(atom[1:], []).extend(
-            self._new(U.look(run, within), e.new))
+            self._new(U.look(run, within), e.new, self._paragraph(run)))
 
-    def _new(self, props, segments) -> list:
-        runs = [r for text, mark in segments for r in self.units.text_run(props, text, mark)]
+    def _paragraph(self, run):
+        return next(run.iterancestors(self.units.paragraph), None)
+
+    def _new(self, props, segments, p) -> list:
+        runs = [r for text, mark in segments for r in self.units.text_run(props, text, mark, p)]
         if not self.tracked:
             return runs
         added = self.marked("w:ins")
@@ -646,7 +657,7 @@ class Writing:
             props[-1].append(self.marked("w:ins"))
         if props is not None:
             new.append(props)
-        for made in self._new(self._usual(style_from), _segments(text)):
+        for made in self._new(self._usual(style_from), _segments(text), style_from if style_from is not None else node):
             new.append(made)
         end = at(style_from, "a:endParaRPr") if not self.word and style_from is not None else None
         if end is not None:

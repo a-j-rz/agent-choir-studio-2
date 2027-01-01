@@ -20,8 +20,8 @@ the latest ring turn was composed under (P11-A_02: from round 2 of a token-ring)
 (P12-A_01b): `solo` or `openings` where the run is one (its solo_arm or openings_replayed event), and
 then its turns have no round, as hub-and-spoke's have none: neither is a debate, whatever the Host
 chose; absent from every other run. So is `run.document` (V2.1), true where the question came with a document:
-the page then says that research is off, and has a Recommendations tab; `run.recommendations` is how many are on
-it, once they are counted. So is an Oracle request's `unshown` (Phase 13): the words of its
+the page then says that research is off, and has recommendations to open; `run.recommendations` is how many there
+are, once they are counted. So is an Oracle request's `unshown` (Phase 13): the words of its
 concept nobody had shown the figure by then, absent where there are none or it can't be told. load_view
 adds it, from the run's raw files; build_view alone never has it.
 
